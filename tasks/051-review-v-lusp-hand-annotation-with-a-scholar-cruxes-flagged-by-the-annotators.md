@@ -8,10 +8,14 @@ tags:
   - norse
   - voluspa
 created_at: 2026-09-30T09:01:13.593151-05:00
-updated_at: 2026-09-30T09:01:13.605917-05:00
+updated_at: 2026-11-29T20:51:24.091415741-06:00
 ---
 
 # Review Völuspá hand annotation with a scholar: cruxes flagged by the annotators
+
+## Acceptance
+
+- [ ] Each crux listed in this pin's note has a recorded resolution in texts/edda-voluspa (notes or curated overlay) citing the reviewing scholar, the reviewed changesets read status: reviewed, and weft check passes
 
 ## Notes
 
