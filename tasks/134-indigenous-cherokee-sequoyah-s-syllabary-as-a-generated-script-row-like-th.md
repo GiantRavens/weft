@@ -1,7 +1,7 @@
 ---
 id: 134
 title: 'Indigenous: Cherokee: Sequoyah''s syllabary as a generated script row (like th...'
-state: BEGUN
+state: TODO
 priority: 2
 tags:
   - indigenous
@@ -9,7 +9,7 @@ tags:
   - script
   - pilot
 created_at: 2026-10-02T19:33:06.62895023-05:00
-updated_at: 2026-10-13T17:05:05.619154913-05:00
+updated_at: 2026-11-29T20:51:24.129179146-06:00
 started_at: 2026-10-13T10:06:02.334506774-05:00
 ---
 
@@ -26,8 +26,10 @@ started_at: 2026-10-13T10:06:02.334506774-05:00
 - 2026-10-13T19:35:12Z: Article I calibration (pending skeptic): blind 9/1280 sign errors (0.7%) vs settled; Tesseract 256/1280 (20.0%, line-aligned). 6 of 9 hand errors one class: curled-arm U = Ꮰ, plain U = Ꮜ (ᎠᏂᎫᏌ). Others: ᏥᏕᎬᎫᏗ (Ꮥ), ᎤᏂᏩᏛᏗ (Ꮹ not Ꮸ), ᎤᏣᏘᏂ (curled-spur G = Ꮳ). Type rules found: straight-spur G = Ꮯ, curled-spur G = Ꮳ, spiral G = Ꮆ; Ꮥ bar top-right vs Ꭶ bar through middle; closed P = Ꮲ, flat or curled F = Ꮅ; Ꮔ loop upper-left vs Ꮈ tick mid-left. Files: scratchpad art1/{blind.frozen,settled}.txt
 - 2026-10-13T19:40:20Z: skeptic on Article I calibration: a31 ᏚᎾᏓᎯᏠᏛ was a 10th hand error the settling missed (curled U). Corrected: hand 10/1280 (0.8%, lower bound: agreed positions spot-checked ~35, not adjudicated); Tesseract 235/1280 by Levenshtein (18.4%). Seven of ten hand errors are the sa/tlo class; Ꮰ is a shape-based identification, not lexically confirmed. 'Blind' = OCR-blind, lexicon-assisted. c03 ᎩᎳᏉ: W shows an inner stroke (Ꮤ?), lexicon chose Ꮃ; mark uncertain.
 - 2026-10-13T22:05:05Z: Article I added to the edition 2026-10-13: sections a1s1 (29 lines) and a1s2 (17), 299 tokens, overlay curated/article1.yaml (draft, sources tagged CED/NOQ/CWL/RRD/CN/NT), 7 notes, English aligned (scan-p5 pinned for the last clause). Calibration: hand 11/1280 (0.9%), pinned OCR witness 242 (18.9%). Correction found while glossing: b08 ᏭᏕᎵᎬ (west), both readings had Ꭶ. Curled U = Ꮰ: hand had Ꮜ, Tesseract Ꮰ; stem attested for ᏚᎾᏠᎯᏍᏓᏅ (treaty) and ᏚᏠᏏᎸ (meet), Ꮜ forms unattested. Three skeptics run; fixes applied. Follow-ups: pin 169 (preamble citation sources), pin 170 (order-aware witness_check).
+- 2026-11-30T02:51:24Z: Triage 2026-11-29: back to TODO. Pilot done (cherokee.py, texts/cherokee-constitution-1827 preamble + Article I); still open on this strand: Cherokee Phoenix and NT 1860 texts, remaining articles; speaker review is pin 168.
 
 ## Log
 
 - 2026-10-03T00:33:06Z: Created task
 - 2026-10-13T15:06:02Z: State changed from TODO to BEGUN
+- 2026-11-30T02:51:24Z: State changed from BEGUN to TODO
