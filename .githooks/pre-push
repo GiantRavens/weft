@@ -1,0 +1,5 @@
+#!/bin/sh
+# relnote: remind about a missing release note before a push (.githooks/relnote-check).
+# It warns and lets the push go, unless RELNOTE_REQUIRED=1.
+relnote_check="$(git rev-parse --show-toplevel)/.githooks/relnote-check"
+if [ -f "$relnote_check" ]; then sh "$relnote_check" </dev/null || exit 1; fi
