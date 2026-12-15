@@ -1,0 +1,64 @@
+work: hebban-olla-vogala
+title: 'Hebban olla vogala: the Old Dutch pen trial in Oxford, Bodleian Library, MS Bodley 340 (about 1100), the two lines'
+short_title: Hebban olla vogala
+author: unknown scribe, trained on the Continent and probably Flemish, writing at Rochester (active 1075-1100)
+language: odt
+lang_name: Old Dutch of about 1100, as the language is usually named; West Flemish or Kentish features are disputed
+kind: poetry
+wikipedia: {title: "Hebban olla vogala", match: work}
+prefix: hov                        # hov.1.<line>[.<token>]: one section, two lines
+urn: urn:weft:odt:anon.hebban-olla-vogala   # no CTS URN; Weft-local identifier
+unit: section
+section_noun: section
+written:
+  year: 1100
+  display: 'c. 1100'
+  label: 'written about 1100, in the last quarter of the 11th century by the hand, in the lower margin of folio 169v of a manuscript of Ælfric''s homilies at the cathedral priory of Rochester, Kent, as a probatio pennae, a scribe trying his pen; found by Kenneth Sisam in 1931 and published by M. Schönfeld in 1933'
+status: phase-0
+extent: {is: whole, of: "the two Old Dutch lines of the pen trial; the Latin line written beside them is given in a note"}
+pilot:
+  sections: ['1']
+edition:
+  id: usual-transcription
+  name: 'the usual transcription of the two lines (Hebban olla uogala nestas hagunnan hinase hic enda thu uuat unbidan uue nu), as the English Wikipedia article gives it (revision 1384074400) and as Kwakkel (2005) prints it in the letters v and w; the uncertain letters that Louwen (2009) and the Corpus Gysseling (II-1, 130) mark are listed in the notes'
+  format: weft-edition
+  file: edition.yaml
+  license: text public domain (about 1100); Wikipedia transcription CC BY-SA 4.0; Weft line division and reading forms CC BY-SA 4.0
+treebank: null                     # no treebank for Old Dutch: lemma and morphology by hand against the ONW, draft
+schemes:
+- odt1100
+- classroom
+scheme_labels:
+  odt1100: 'Old Dutch of about 1100, West Flanders (approximate)'
+  classroom: 'As Middle Dutch is read aloud in Dutch classrooms today, applied to the Old Dutch spelling (not a reconstruction)'
+sound_confidence: low
+sources_extra:
+- id: wp-hov
+  name: Hebban olla vogala, English Wikipedia, revision 1384074400 (2026-11-06), the usual transcription of the two lines and the Latin
+  file: sources/wp-hov.php
+  url: https://en.wikipedia.org/w/index.php?oldid=1384074400&action=raw
+  sha256: 698b5c52f0a5de749a74ef1f190f3f29cd25497dbf6dadc1f39f6205f9ee18be
+  license: text public domain (about 1100); Wikipedia article CC BY-SA 4.0
+  license_url: https://en.wikipedia.org/wiki/Hebban_olla_vogala
+- id: schonfeld1933
+  name: 'M. Schönfeld, Een Oudnederlandsche zin uit de elfde eeuw (met reproduktie), Tijdschrift voor Nederlandsche Taal- en Letterkunde 52 (1933), pp. 1-8, on DBNL: the first edition of the line, reading hi anda thu and not yet the second half'
+  file: sources/schonfeld1933.php
+  url: https://www.dbnl.org/tekst/scho074oudn01_01/scho074oudn01_01_0001.php
+  sha256: 608614ad9fc5cbae4a0be916c9ff0dd03ccebf26ac34750879bbb9c8a5793640
+  license: public domain in life-plus-seventy countries since 2025 (Schönfeld d. 1954); DBNL marks it possibly protected
+  license_url: https://www.dbnl.org/tekst/scho074oudn01_01/
+translations:
+- id: weft-editorial
+  kind: editorial
+  translator: Weft editorial translation, draft
+  year: 2026
+  form: prose, literal, one span per line
+  license: CC BY-SA 4.0
+predicted_gaps:
+- 'the odt1100 scheme applies the sound values described for the Wachtendonck Psalms (East Low Franconian, 10th century) to a text of about 1100 whose features are West Flemish, Old English or both; the vowel lengths are the edition''s macrons, since the scribe wrote none, and the a of the unstressed syllables (olla, vogala, nestas, hinase, enda) is read as written though it may already have been a reduced vowel'
+- 'no treebank: lemma and morphology are hand-annotated against the Oudnederlands Woordenboek (ONW) and marked draft; the ONW itself marks several letters of the line as uncertain'
+- 'the text is the usual transcription; the manuscript is faded, and hic, enda, unbidan and uue are read otherwise by other editors (the notes list the variants); no public-domain scholarly transcription covers the second line, which was first read after Schönfeld''s 1933 edition, so the second line is verified against the Wikipedia article alone'
+- 'whether the lines are Old Dutch, Kentish Old English or a blend of the two is disputed; the page names the language Old Dutch after the ONW and the usual account, and the notes give the other view'
+- 'the Latin line written beside the Old Dutch is quoted in a note and not built as a parallel line'
+- 'the translation is Weft''s own, literal and draft; no public-domain English translation of the line exists to print'
+- "hic and hinase are read without their h: both h's are unetymological and are the standard evidence that the scribe's own speech had lost h; the earlier draft sounded them"

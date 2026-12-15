@@ -1,0 +1,125 @@
+# Weft edition of Eugène N. Marais, Winternag (Land en Volk, Pretoria, 23 June 1905), the two stanzas, in the text of
+# Leon Rousseau's Versamelde werke (Pretoria: Van Schaik, 1984), volume 2, pages 1013-1014, which follows the
+# Versamelde Gedigte of 1934 in the standardized spelling; the pinned source is DBNL's plain-text file of the whole
+# edition (sources/dbnl-vw1984.txt), and each line is checked verbatim against it. The 1905 newspaper print was not
+# seen (manifest, predicted_gaps). Rousseau says he began lines with a small letter throughout; the capitals that
+# remain (O, En, In) are his sentence heads.
+#   t     the word as printed in 1984, punctuation attached (skraal,)
+#   n     the standard spelling of the same word form (Afrikaanse Woordelys en Spelreëls), from which the sound is
+#         computed (pipeline/weft/afrikaans.py with pipeline/weft/data/af_lexicon.yaml); here it is the printed
+#         word without its punctuation, since the print is already standardized. The article 'n and elk' stay as
+#         written
+#   ipa   {scheme: ipa} override for this occurrence (ooswind: the module reads its w as [w] after the s)
+#   Lines are the verses as printed; sections are the two stanzas.
+work: marais-winternag
+joiner: ' '
+verify_in: sources/dbnl-vw1984.txt
+verify_strip: '\{==\d+==\} \{>>pagina-aanduiding<<\}'
+sections:
+- id: '1'
+  title: Stanza 1
+  lines:
+  - tokens:
+    - {t: O, n: o}
+    - {t: koud, n: koud}
+    - {t: is, n: is}
+    - {t: die, n: die}
+    - {t: windjie, n: windjie}
+  - tokens:
+    - {t: en, n: en}
+    - {t: "skraal,", n: skraal}
+  - tokens:
+    - {t: En, n: en}
+    - {t: blink, n: blink}
+    - {t: in, n: in}
+    - {t: die, n: die}
+    - {t: doflig, n: doflig}
+  - tokens:
+    - {t: en, n: en}
+    - {t: "kaal,", n: kaal}
+  - tokens:
+    - {t: so, n: so}
+    - {t: wyd, n: wyd}
+    - {t: as, n: as}
+    - {t: die, n: die}
+    - {t: Heer, n: Heer}
+    - {t: se, n: se}
+    - {t: "genade,", n: genade}
+  - tokens:
+    - {t: lê, n: lê}
+    - {t: die, n: die}
+    - {t: velde, n: velde}
+    - {t: in, n: in}
+    - {t: sterlig, n: sterlig}
+    - {t: en, n: en}
+    - {t: skade., n: skade}
+  - tokens:
+    - {t: En, n: en}
+    - {t: hoog, n: hoog}
+    - {t: in, n: in}
+    - {t: die, n: die}
+    - {t: "rande,", n: rande}
+  - tokens:
+    - {t: versprei, n: versprei}
+    - {t: in, n: in}
+    - {t: die, n: die}
+    - {t: "brande,", n: brande}
+  - tokens:
+    - {t: is, n: is}
+    - {t: die, n: die}
+    - {t: grassaad, n: grassaad}
+    - {t: aan, n: aan}
+    - {t: roere, n: roere}
+  - tokens:
+    - {t: soos, n: soos}
+    - {t: winkende, n: winkende}
+    - {t: hande., n: hande}
+- id: '2'
+  title: Stanza 2
+  lines:
+  - tokens:
+    - {t: O, n: o}
+    - {t: treurig, n: treurig}
+    - {t: die, n: die}
+    - {t: wysie, n: wysie}
+  - tokens:
+    - {t: op, n: op}
+    - {t: die, n: die}
+    - {t: ooswind, n: ooswind, ipa: {standard: "ˈuəs.vənt"}}
+    - {t: se, n: se}
+    - {t: "maat,", n: maat}
+  - tokens:
+    - {t: soos, n: soos}
+    - {t: die, n: die}
+    - {t: lied, n: lied}
+    - {t: van, n: van}
+    - {t: "'n", n: "'n"}
+    - {t: meisie, n: meisie}
+  - tokens:
+    - {t: in, n: in}
+    - {t: haar, n: haar}
+    - {t: liefde, n: liefde}
+    - {t: verlaat., n: verlaat}
+  - tokens:
+    - {t: In, n: in}
+    - {t: "elk'", n: "elk'"}
+    - {t: grashalm, n: grashalm}
+    - {t: se, n: se}
+    - {t: vou, n: vou}
+  - tokens:
+    - {t: blink, n: blink}
+    - {t: "'n", n: "'n"}
+    - {t: druppel, n: druppel}
+    - {t: van, n: van}
+    - {t: "dou,", n: dou}
+  - tokens:
+    - {t: en, n: en}
+    - {t: vinnig, n: vinnig}
+    - {t: verbleek, n: verbleek}
+    - {t: dit, n: dit}
+  - tokens:
+    - {t: tot, n: tot}
+    - {t: ryp, n: ryp}
+    - {t: in, n: in}
+    - {t: die, n: die}
+    - {t: kou!, n: kou}

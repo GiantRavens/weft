@@ -327,3 +327,29 @@ files elsewhere or lacks, add it to `pipeline/weft/data/grc_lemma_ok.yaml` with 
 - Old English is not yet buildable from archive.org OCR: the scans of Plummer and Earle (1892) and of the EETS
   editions render þ, ð, æ and the Tironian 7 as noise in nearly every word, and the clean electronic texts online
   are under copyright notices. Wait for a high-resolution copy or a proofread transcription (pin 104, 105).
+
+- `weft pin --edition` is for an edition read from the pinned file itself (stanza-text, conllu). On a work in the
+  weft-edition format it points `edition.file` at the fetched text, which `weft draft` then tries to parse as the
+  edition. Pin a verify source without `--edition` (it lands in `sources_extra`) and keep `edition.file: edition.yaml`.
+- The library build loads every manifest in `texts/` for the ordering, so one manifest that fails to parse (an
+  unquoted `: ` inside a `name`) blocks `weft build` for every work in the checkout. When several builders work in
+  parallel, quote every manifest string that contains a colon as you write it, and run `python -c "import yaml, ..."`
+  on the manifest before anything else.
+- Several builders appending to one shared lexicon at the same time: append only, in one shell command (`cat >>`
+  with a heredoc), with the key check (`grep -c '^"word":'`) run inside the same command, because the file moves
+  between the check and the write. Never rewrite the file. Run the duplicate-key recipe once more when the batch is
+  done (the 2026-11-06 batch: ten builders, zero duplicates by this rule).
+- DBNL (dbnl.org) marks each edition's rights: look for "Auteursrechtvrij" against "mogelijk auteursrechtelijk
+  beschermd" on the edition page, and prefer a diplomatic transcription of the old print (Vondel's 1654 Lucifer,
+  `vond001luci01`). A modern critical edition (Stutterheim's Bredero, Kuiper's Geuzenliedboek) may still serve as a
+  verify source for the public-domain text it prints, with the apparatus set aside, and the manifest says so. The
+  whole-edition plain text is at `https://www.dbnl.org/nieuws/text.php?id=<id>`; `weft pin` keeps the URL's
+  extension, so a DBNL page lands as `sources/<name>.php` (plain text inside; harmless). Some DBNL editions are
+  withheld at the rightsholder's request (Lulofs's Reynaert) or are scans only; Project Gutenberg had the only
+  proofread public-domain Comburg text.
+- A verse work in a language without a metre module uses `unit: section` with `section_noun: stanza` (La
+  Marseillaise, the Wilhelmus, Winternag): `weft check` demands a `metre` on every line for `unit: stanza-line`,
+  and a guessed metre is worse than none.
+- A Wikipedia title that names a namesake (the journal Itinerario, not Linschoten's book) fetches cleanly and
+  wrongly; `weft check` cannot tell. Read the lead of `about.yaml` once after `weft about`. Where no article on the
+  text exists, name the author article with `match: author` and write `curated/about.yaml` for search.

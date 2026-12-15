@@ -1,0 +1,1066 @@
+# Weft edition of the opening of Max Havelaar, of De koffij-veilingen der Nederlandsche Handel-Maatschappij,
+# by Multatuli (Eduard Douwes Dekker), in the first edition (Amsterdam: J. de Ruyter, 1860), pages 1 to 4:
+# chapter 1 from its first sentence to the end of the passage on verse ("Eén van beiden is dan gelogen").
+# The text was read from the page images of the Google scan on the Internet Archive (item
+# bub_gb_0CpAAAAAYAAJ, leaves 12 to 15) and is checked verbatim against that copy's OCR
+# (sources/ruyter1860.txt); a second scan of the same edition (sources/ruyter1860-copy2.txt) was read
+# where the first OCR is unclear. verify_strip sets aside the scan's page furniture (page numbers, the
+# Google line), rejoins words the OCR breaks at a line end, drops the OCR's space before a comma or
+# semicolon, and removes the quotation marks, which the OCR renders as // and "; verify_fold removes
+# the print's „ ” and the curly apostrophe on the edition's side for the same comparison. Each place
+# where the OCR misreads the page is declared in verify_corrections, every one checked against the
+# page image (cn for en, een1 for een', Jcati for the italic kan, broer for broêr, memand for niemand,
+# Arlis for Artis, zeiven for zelven, H for 't, dat for dàt, weer for weêr, of for òf, and so on).
+# Weft divides the text into lines at the sentence and, in the longest sentences, at a clause.
+#
+#   t     the word as printed in 1860, punctuation attached (Koffij,); the print's „ ” and ’ are kept
+#   n     the modern Dutch spelling of the same word form (Koffij: koffie, zoo: zo, menschen: mensen);
+#         inflected forms of the period stay (mijne, eene, hunne, den, zoude); a clitic group or a
+#         contraction is written apart (uittegeven: uit te geven); a number is written as said
+#         (37: zevenendertig). The page shows it as "Modern spelling"; the sound of every scheme is
+#         computed from it (pipeline/weft/dutch.py with pipeline/weft/data/nl_lexicon.yaml)
+#   p     a dash the print sets off by spaces (vak — ik ben), carried by the word before it
+#   ipa   {scheme: ipa} for this occurrence, where the letter rules reduce a full vowel (Ulevellen, deviesen)
+work: multatuli-max-havelaar
+joiner: ' '
+verify_in: sources/ruyter1860.txt
+verify_strip: '(?m)^\s*\d+[*.]?\s*$|Digitized\s+by\s+Google|(?<=[a-zë])-[ ]*\n\s*|[ ]+(?=[,;:?!])|//|["”„«]'
+verify_fold: {"„": "", "”": "", "’": "'"}
+verify_corrections:
+- {ocr: "Koffij, cn woon op de Lauriergracht, N°. 37. Het", print: "Koffij, en woon op de Lauriergracht, N°. 37. Het"}
+- {ocr: "naar een1 roman", print: "naar een' roman"}
+- {ocr: "zijn Jcati. Als", print: "zijn kan. Als"}
+- {ocr: "aan een1 principaal", print: "aan een' principaal"}
+- {ocr: "mijn broer Gerrit", print: "mijn broêr Gerrit"}
+- {ocr: "van Pauweitje Winser", print: "van Pauweltje Winser"}
+- {ocr: "hadden, dat is de zaak", print: "hadden, dàt is de zaak"}
+- {ocr: "later weer andere leugens", print: "later weêr andere leugens"}
+- {ocr: "Wie dat het eerst", print: "Wie dàt het eerst"}
+- {ocr: "Last & C0., makelaars", print: "Last & C°., makelaars"}
+- {ocr: "memand kan iets", print: "niemand kan iets"}
+- {ocr: "lid van Arlis,", print: "lid van Artis,"}
+- {ocr: "(ïïits zegt: t/Uhlefeldjes? ik weet niet waarom,)", print: "(Frits zegt: Uhlefeldjes, ik weet niet waarom,)"}
+- {ocr: "op zich zeiven.", print: "op zich zelven."}
+- {ocr: "en H is vier uur? Dat", print: "en 't is vier uur. Dat"}
+- {ocr: "vier uur is.* Maar", print: "vier uur is. Maar"}
+- {ocr: "en H is kwartier voor drieën? De", print: "en 't is kwartier voor drieën. De"}
+- {ocr: "knoeijen; of het weer moet veranderd, of de tijd.", print: "knoeijen; òf het weêr moet veranderd, òf de tijd."}
+sections:
+- id: '1'
+  title: "Eerste hoofdstuk (chapter 1: Batavus Droogstoppel introduces himself; the opening, pages 1 to 4 of 1860)"
+  lines:
+  - tokens:
+    - {t: "Ik", n: "ik"}
+    - {t: "ben", n: "ben"}
+    - {t: "makelaar", n: "makelaar"}
+    - {t: "in", n: "in"}
+    - {t: "Koffij,", n: "koffie"}
+    - {t: "en", n: "en"}
+    - {t: "woon", n: "woon"}
+    - {t: "op", n: "op"}
+    - {t: "de", n: "de"}
+    - {t: "Lauriergracht,", n: "Lauriergracht"}
+    - {t: "N°.", n: "nummer"}
+    - {t: "37.", n: "zevenendertig"}
+  - tokens:
+    - {t: "Het", n: "het"}
+    - {t: "is", n: "is"}
+    - {t: "mijne", n: "mijne"}
+    - {t: "gewoonte", n: "gewoonte"}
+    - {t: "niet", n: "niet"}
+    - {t: "romans", n: "romans"}
+    - {t: "te", n: "te"}
+    - {t: "schrijven", n: "schrijven"}
+    - {t: "of", n: "of"}
+    - {t: "zulke", n: "zulke"}
+    - {t: "dingen,", n: "dingen"}
+  - tokens:
+    - {t: "en", n: "en"}
+    - {t: "het", n: "het"}
+    - {t: "heeft", n: "heeft"}
+    - {t: "dan", n: "dan"}
+    - {t: "ook", n: "ook"}
+    - {t: "lang", n: "lang"}
+    - {t: "geduurd,", n: "geduurd"}
+    - {t: "voor", n: "voor"}
+    - {t: "ik", n: "ik"}
+    - {t: "er", n: "er"}
+    - {t: "toe", n: "toe"}
+    - {t: "overging", n: "overging"}
+    - {t: "een", n: "een"}
+    - {t: "paar", n: "paar"}
+    - {t: "riem", n: "riem"}
+    - {t: "papier", n: "papier"}
+    - {t: "extra", n: "extra"}
+    - {t: "te", n: "te"}
+    - {t: "bestellen,", n: "bestellen"}
+  - tokens:
+    - {t: "en", n: "en"}
+    - {t: "het", n: "het"}
+    - {t: "werk", n: "werk"}
+    - {t: "aan", n: "aan"}
+    - {t: "te", n: "te"}
+    - {t: "vangen,", n: "vangen"}
+    - {t: "dat", n: "dat"}
+    - {t: "gij,", n: "gij"}
+    - {t: "lieve", n: "lieve"}
+    - {t: "lezer,", n: "lezer"}
+    - {t: "zoo", n: "zo"}
+    - {t: "even", n: "even"}
+    - {t: "in", n: "in"}
+    - {t: "de", n: "de"}
+    - {t: "hand", n: "hand"}
+    - {t: "hebt", n: "hebt"}
+    - {t: "genomen,", n: "genomen"}
+  - tokens:
+    - {t: "en", n: "en"}
+    - {t: "dat", n: "dat"}
+    - {t: "gij", n: "gij"}
+    - {t: "lezen", n: "lezen"}
+    - {t: "moet", n: "moet"}
+    - {t: "als", n: "als"}
+    - {t: "ge", n: "ge"}
+    - {t: "makelaar", n: "makelaar"}
+    - {t: "in", n: "in"}
+    - {t: "Koffij", n: "koffie"}
+    - {t: "zijt,", n: "zijt"}
+    - {t: "of", n: "of"}
+    - {t: "als", n: "als"}
+    - {t: "ge", n: "ge"}
+    - {t: "iets", n: "iets"}
+    - {t: "anders", n: "anders"}
+    - {t: "zijt.", n: "zijt"}
+  - tokens:
+    - {t: "Niet", n: "niet"}
+    - {t: "alleen,", n: "alleen"}
+    - {t: "dat", n: "dat"}
+    - {t: "ik", n: "ik"}
+    - {t: "nooit", n: "nooit"}
+    - {t: "iets", n: "iets"}
+    - {t: "schreef", n: "schreef"}
+    - {t: "wat", n: "wat"}
+    - {t: "naar", n: "naar"}
+    - {t: "een’", n: "een"}
+    - {t: "roman", n: "roman"}
+    - {t: "geleek,", n: "geleek"}
+    - {t: "maar", n: "maar"}
+    - {t: "ik", n: "ik"}
+    - {t: "houd", n: "houd"}
+    - {t: "er", n: "er"}
+    - {t: "zelfs", n: "zelfs"}
+    - {t: "niet", n: "niet"}
+    - {t: "van,", n: "van"}
+    - {t: "iets", n: "iets"}
+    - {t: "dergelijks", n: "dergelijks"}
+    - {t: "te", n: "te"}
+    - {t: "lezen,", n: "lezen"}
+    - {t: "omdat", n: "omdat"}
+    - {t: "ik", n: "ik"}
+    - {t: "een", n: "een"}
+    - {t: "man", n: "man"}
+    - {t: "van", n: "van"}
+    - {t: "zaken", n: "zaken"}
+    - {t: "ben.", n: "ben"}
+  - tokens:
+    - {t: "Sedert", n: "sedert"}
+    - {t: "jaren", n: "jaren"}
+    - {t: "vraag", n: "vraag"}
+    - {t: "ik", n: "ik"}
+    - {t: "mij", n: "mij"}
+    - {t: "af,", n: "af"}
+    - {t: "waartoe", n: "waartoe"}
+    - {t: "zulke", n: "zulke"}
+    - {t: "dingen", n: "dingen"}
+    - {t: "dienen,", n: "dienen"}
+  - tokens:
+    - {t: "en", n: "en"}
+    - {t: "ik", n: "ik"}
+    - {t: "sta", n: "sta"}
+    - {t: "verbaasd", n: "verbaasd"}
+    - {t: "over", n: "over"}
+    - {t: "de", n: "de"}
+    - {t: "onbeschaamdheid,", n: "onbeschaamdheid"}
+  - tokens:
+    - {t: "waarmede", n: "waarmede"}
+    - {t: "een", n: "een"}
+    - {t: "dichter", n: "dichter"}
+    - {t: "of", n: "of"}
+    - {t: "romanverteller", n: "romanverteller"}
+    - {t: "u", n: "u"}
+    - {t: "iets", n: "iets"}
+    - {t: "op", n: "op"}
+    - {t: "de", n: "de"}
+    - {t: "mouw", n: "mouw"}
+    - {t: "durft", n: "durft"}
+    - {t: "spelden", n: "spelden"}
+    - {t: "dat", n: "dat"}
+    - {t: "nooit", n: "nooit"}
+    - {t: "gebeurd", n: "gebeurd"}
+    - {t: "is,", n: "is"}
+    - {t: "en", n: "en"}
+    - {t: "meestal", n: "meestal"}
+    - {t: "niet", n: "niet"}
+    - {t: "gebeurd", n: "gebeurd"}
+    - {t: "zijn", n: "zijn"}
+    - {t: "kan.", n: "kan"}
+  - tokens:
+    - {t: "Als", n: "als"}
+    - {t: "ik", n: "ik"}
+    - {t: "in", n: "in"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "vak", n: "vak", p: "—"}
+    - {t: "ik", n: "ik"}
+    - {t: "ben", n: "ben"}
+    - {t: "makelaar", n: "makelaar"}
+    - {t: "in", n: "in"}
+    - {t: "Koffij,", n: "koffie"}
+    - {t: "en", n: "en"}
+    - {t: "woon", n: "woon"}
+    - {t: "op", n: "op"}
+    - {t: "de", n: "de"}
+    - {t: "Lauriergracht,", n: "Lauriergracht"}
+    - {t: "N°.", n: "nummer"}
+    - {t: "37,", n: "zevenendertig", p: "—"}
+  - tokens:
+    - {t: "aan", n: "aan"}
+    - {t: "een’", n: "een"}
+    - {t: "principaal", n: "principaal", p: "—"}
+    - {t: "een", n: "een"}
+    - {t: "principaal", n: "principaal"}
+    - {t: "is", n: "is"}
+    - {t: "iemand", n: "iemand"}
+    - {t: "die", n: "die"}
+    - {t: "Koffij", n: "koffie"}
+    - {t: "verkoopt,", n: "verkoopt", p: "—"}
+  - tokens:
+    - {t: "eene", n: "eene"}
+    - {t: "opgave", n: "opgave"}
+    - {t: "deed,", n: "deed"}
+    - {t: "waarin", n: "waarin"}
+    - {t: "maar", n: "maar"}
+    - {t: "een", n: "een"}
+    - {t: "klein", n: "klein"}
+    - {t: "gedeelte", n: "gedeelte"}
+    - {t: "der", n: "der"}
+    - {t: "onwaarheden", n: "onwaarheden"}
+    - {t: "voorkwam,", n: "voorkwam"}
+    - {t: "die", n: "die"}
+    - {t: "in", n: "in"}
+    - {t: "gedichten", n: "gedichten"}
+    - {t: "en", n: "en"}
+    - {t: "romans", n: "romans"}
+    - {t: "de", n: "de"}
+    - {t: "hoofdzaak", n: "hoofdzaak"}
+    - {t: "uitmaken,", n: "uitmaken"}
+  - tokens:
+    - {t: "zoude", n: "zoude"}
+    - {t: "hij", n: "hij"}
+    - {t: "terstond", n: "terstond"}
+    - {t: "Busselinck", n: "Busselinck"}
+    - {t: "&", n: "en"}
+    - {t: "Waterman", n: "Waterman"}
+    - {t: "nemen.", n: "nemen"}
+  - tokens:
+    - {t: "Dat", n: "dat"}
+    - {t: "zijn", n: "zijn"}
+    - {t: "ook", n: "ook"}
+    - {t: "makelaars", n: "makelaars"}
+    - {t: "in", n: "in"}
+    - {t: "Koffij,", n: "koffie"}
+    - {t: "doch", n: "doch"}
+    - {t: "hun", n: "hun"}
+    - {t: "adres", n: "adres"}
+    - {t: "behoeft", n: "behoeft"}
+    - {t: "gij", n: "gij"}
+    - {t: "niet", n: "niet"}
+    - {t: "te", n: "te"}
+    - {t: "weten.", n: "weten"}
+  - tokens:
+    - {t: "Ik", n: "ik"}
+    - {t: "pas", n: "pas"}
+    - {t: "er", n: "er"}
+    - {t: "dus", n: "dus"}
+    - {t: "wel", n: "wel"}
+    - {t: "op,", n: "op"}
+    - {t: "dat", n: "dat"}
+    - {t: "ik", n: "ik"}
+    - {t: "geen", n: "geen"}
+    - {t: "romans", n: "romans"}
+    - {t: "schrijf,", n: "schrijf"}
+    - {t: "of", n: "of"}
+    - {t: "andere", n: "andere"}
+    - {t: "valsche", n: "valse"}
+    - {t: "opgaven", n: "opgaven"}
+    - {t: "doe.", n: "doe"}
+  - tokens:
+    - {t: "Ik", n: "ik"}
+    - {t: "heb", n: "heb"}
+    - {t: "dan", n: "dan"}
+    - {t: "ook", n: "ook"}
+    - {t: "altijd", n: "altijd"}
+    - {t: "opgemerkt,", n: "opgemerkt"}
+    - {t: "dat", n: "dat"}
+    - {t: "menschen,", n: "mensen"}
+    - {t: "die", n: "die"}
+    - {t: "zich", n: "zich"}
+    - {t: "met", n: "met"}
+    - {t: "zoo", n: "zo"}
+    - {t: "iets", n: "iets"}
+    - {t: "inlaten,", n: "inlaten"}
+    - {t: "gewoonlijk", n: "gewoonlijk"}
+    - {t: "slecht", n: "slecht"}
+    - {t: "wegkomen.", n: "wegkomen"}
+  - tokens:
+    - {t: "Ik", n: "ik"}
+    - {t: "ben", n: "ben"}
+    - {t: "drie", n: "drie"}
+    - {t: "en", n: "en"}
+    - {t: "veertig", n: "veertig"}
+    - {t: "jaren", n: "jaren"}
+    - {t: "oud,", n: "oud"}
+    - {t: "bezoek", n: "bezoek"}
+    - {t: "sedert", n: "sedert"}
+    - {t: "twintig", n: "twintig"}
+    - {t: "jaren", n: "jaren"}
+    - {t: "de", n: "de"}
+    - {t: "beurs,", n: "beurs"}
+    - {t: "en", n: "en"}
+    - {t: "kan", n: "kan"}
+    - {t: "dus", n: "dus"}
+    - {t: "voor", n: "voor"}
+    - {t: "den", n: "den"}
+    - {t: "dag", n: "dag"}
+    - {t: "treden", n: "treden"}
+    - {t: "als", n: "als"}
+    - {t: "men", n: "men"}
+    - {t: "iemand", n: "iemand"}
+    - {t: "roept", n: "roept"}
+    - {t: "die", n: "die"}
+    - {t: "ondervinding", n: "ondervinding"}
+    - {t: "heeft.", n: "heeft"}
+  - tokens:
+    - {t: "Ik", n: "ik"}
+    - {t: "heb", n: "heb"}
+    - {t: "al", n: "al"}
+    - {t: "wat", n: "wat"}
+    - {t: "huizen", n: "huizen"}
+    - {t: "zien", n: "zien"}
+    - {t: "vallen!", n: "vallen"}
+  - tokens:
+    - {t: "En", n: "en"}
+    - {t: "meestal,", n: "meestal"}
+    - {t: "wanneer", n: "wanneer"}
+    - {t: "ik", n: "ik"}
+    - {t: "de", n: "de"}
+    - {t: "oorzaken", n: "oorzaken"}
+    - {t: "naging,", n: "naging"}
+    - {t: "kwam", n: "kwam"}
+    - {t: "het", n: "het"}
+    - {t: "mij", n: "mij"}
+    - {t: "voor,", n: "voor"}
+    - {t: "dat", n: "dat"}
+    - {t: "die", n: "die"}
+    - {t: "moesten", n: "moesten"}
+    - {t: "gezocht", n: "gezocht"}
+    - {t: "worden", n: "worden"}
+    - {t: "in", n: "in"}
+    - {t: "de", n: "de"}
+    - {t: "verkeerde", n: "verkeerde"}
+    - {t: "rigting,", n: "richting"}
+    - {t: "die", n: "die"}
+    - {t: "de", n: "de"}
+    - {t: "meesten", n: "meesten"}
+    - {t: "ontvingen", n: "ontvingen"}
+    - {t: "in", n: "in"}
+    - {t: "hunne", n: "hunne"}
+    - {t: "jeugd.", n: "jeugd"}
+  - tokens:
+    - {t: "Ik", n: "ik"}
+    - {t: "zeg:", n: "zeg"}
+    - {t: "waarheid", n: "waarheid"}
+    - {t: "en", n: "en"}
+    - {t: "gezond", n: "gezond"}
+    - {t: "verstand;", n: "verstand"}
+    - {t: "daar", n: "daar"}
+    - {t: "blijf", n: "blijf"}
+    - {t: "ik", n: "ik"}
+    - {t: "bij.", n: "bij"}
+  - tokens:
+    - {t: "Voor", n: "voor"}
+    - {t: "de", n: "de"}
+    - {t: "Schrift", n: "Schrift"}
+    - {t: "maak", n: "maak"}
+    - {t: "ik", n: "ik"}
+    - {t: "natuurlijk", n: "natuurlijk"}
+    - {t: "eene", n: "eene"}
+    - {t: "uitzondering.", n: "uitzondering"}
+  - tokens:
+    - {t: "De", n: "de"}
+    - {t: "fout", n: "fout"}
+    - {t: "begint", n: "begint"}
+    - {t: "al", n: "al"}
+    - {t: "van", n: "van"}
+    - {t: "van", n: "van"}
+    - {t: "Alphen", n: "Alphen"}
+    - {t: "af,", n: "af"}
+    - {t: "en", n: "en"}
+    - {t: "wel", n: "wel"}
+    - {t: "dadelijk", n: "dadelijk"}
+    - {t: "bij", n: "bij"}
+    - {t: "den", n: "den"}
+    - {t: "eersten", n: "eersten"}
+    - {t: "regel", n: "regel"}
+    - {t: "over", n: "over"}
+    - {t: "de", n: "de"}
+    - {t: "„lieve", n: "lieve"}
+    - {t: "wichtjes”.", n: "wichtjes"}
+  - tokens:
+    - {t: "Wat", n: "wat"}
+    - {t: "drommel", n: "drommel"}
+    - {t: "kon", n: "kon"}
+    - {t: "dien", n: "dien"}
+    - {t: "ouden", n: "ouden"}
+    - {t: "heer", n: "heer"}
+    - {t: "bewegen,", n: "bewegen"}
+    - {t: "zich", n: "zich"}
+    - {t: "uittegeven", n: "uit te geven"}
+    - {t: "voor", n: "voor"}
+    - {t: "een", n: "een"}
+    - {t: "aanbidder", n: "aanbidder"}
+    - {t: "van", n: "van"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "zusje", n: "zusje"}
+    - {t: "Truitje,", n: "Truitje"}
+    - {t: "die", n: "die"}
+    - {t: "zeere", n: "zere"}
+    - {t: "oogen", n: "ogen"}
+    - {t: "had,", n: "had"}
+    - {t: "of", n: "of"}
+    - {t: "van", n: "van"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "broêr", n: "broer"}
+    - {t: "Gerrit,", n: "Gerrit"}
+    - {t: "die", n: "die"}
+    - {t: "altijd", n: "altijd"}
+    - {t: "met", n: "met"}
+    - {t: "zijn’", n: "zijn"}
+    - {t: "neus", n: "neus"}
+    - {t: "speelde?", n: "speelde", p: "—"}
+  - tokens:
+    - {t: "en", n: "en"}
+    - {t: "toch,", n: "toch"}
+    - {t: "hij", n: "hij"}
+    - {t: "zegt:", n: "zegt"}
+    - {t: "„dat", n: "dat"}
+    - {t: "hij", n: "hij"}
+    - {t: "die", n: "die"}
+    - {t: "versjes", n: "versjes"}
+    - {t: "zong,", n: "zong"}
+    - {t: "door", n: "door"}
+    - {t: "liefde", n: "liefde"}
+    - {t: "gedrongen”.", n: "gedrongen"}
+  - tokens:
+    - {t: "Ik", n: "ik"}
+    - {t: "dacht", n: "dacht"}
+    - {t: "dikwijls", n: "dikwijls"}
+    - {t: "als", n: "als"}
+    - {t: "kind:", n: "kind"}
+    - {t: "„man,", n: "man"}
+    - {t: "ik", n: "ik"}
+    - {t: "wilde", n: "wilde"}
+    - {t: "u", n: "u"}
+    - {t: "graag", n: "graag"}
+    - {t: "eens", n: "eens"}
+    - {t: "ontmoeten,", n: "ontmoeten"}
+  - tokens:
+    - {t: "en", n: "en"}
+    - {t: "als", n: "als"}
+    - {t: "ge", n: "ge"}
+    - {t: "mij", n: "mij"}
+    - {t: "de", n: "de"}
+    - {t: "marmerknikkers", n: "marmerknikkers"}
+    - {t: "weigert,", n: "weigert"}
+    - {t: "die", n: "die"}
+    - {t: "ik", n: "ik"}
+    - {t: "u", n: "u"}
+    - {t: "vragen", n: "vragen"}
+    - {t: "zou,", n: "zou"}
+    - {t: "of", n: "of"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "naam", n: "naam"}
+    - {t: "voluit", n: "voluit"}
+    - {t: "in", n: "in"}
+    - {t: "banket,", n: "banket", p: "—"}
+    - {t: "ik", n: "ik"}
+    - {t: "heet", n: "heet"}
+    - {t: "Batavus", n: "Batavus", p: "—"}
+    - {t: "dan", n: "dan"}
+    - {t: "houd", n: "houd"}
+    - {t: "ik", n: "ik"}
+    - {t: "u", n: "u"}
+    - {t: "voor", n: "voor"}
+    - {t: "een", n: "een"}
+    - {t: "leugenaar.”", n: "leugenaar"}
+  - tokens:
+    - {t: "Maar", n: "maar"}
+    - {t: "ik", n: "ik"}
+    - {t: "heb", n: "heb"}
+    - {t: "van", n: "van"}
+    - {t: "Alphen", n: "Alphen"}
+    - {t: "nooit", n: "nooit"}
+    - {t: "gezien;", n: "gezien"}
+    - {t: "hij", n: "hij"}
+    - {t: "was,", n: "was"}
+    - {t: "geloof", n: "geloof"}
+    - {t: "ik,", n: "ik"}
+    - {t: "al", n: "al"}
+    - {t: "dood,", n: "dood"}
+    - {t: "toen", n: "toen"}
+    - {t: "hij", n: "hij"}
+    - {t: "ons", n: "ons"}
+    - {t: "vertelde,", n: "vertelde"}
+    - {t: "dat", n: "dat"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "vader", n: "vader"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "beste", n: "beste"}
+    - {t: "vrind", n: "vrind"}
+    - {t: "was,", n: "was", p: "—"}
+  - tokens:
+    - {t: "ik", n: "ik"}
+    - {t: "hield", n: "hield"}
+    - {t: "meer", n: "meer"}
+    - {t: "van", n: "van"}
+    - {t: "Pauweltje", n: "Pauweltje"}
+    - {t: "Winser,", n: "Winser"}
+    - {t: "die", n: "die"}
+    - {t: "naast", n: "naast"}
+    - {t: "ons", n: "ons"}
+    - {t: "woonde", n: "woonde"}
+    - {t: "in", n: "in"}
+    - {t: "de", n: "de"}
+    - {t: "Batavierstraat,", n: "Batavierstraat"}
+    - {t: "en", n: "en"}
+    - {t: "dat", n: "dat"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "kleine", n: "kleine"}
+    - {t: "hond", n: "hond"}
+    - {t: "zoo", n: "zo"}
+    - {t: "dankbaar", n: "dankbaar"}
+    - {t: "was;", n: "was", p: "—"}
+    - {t: "wij", n: "wij"}
+    - {t: "hielden", n: "hielden"}
+    - {t: "geen", n: "geen"}
+    - {t: "honden,", n: "honden"}
+    - {t: "omdat", n: "omdat"}
+    - {t: "ze", n: "ze"}
+    - {t: "zoo", n: "zo"}
+    - {t: "onzindelijk", n: "onzindelijk"}
+    - {t: "zijn.", n: "zijn"}
+  - tokens:
+    - {t: "Alles", n: "alles"}
+    - {t: "leugens.", n: "leugens"}
+    - {t: "Zóó", n: "zo"}
+    - {t: "gaat", n: "gaat"}
+    - {t: "dan", n: "dan"}
+    - {t: "de", n: "de"}
+    - {t: "opvoeding", n: "opvoeding"}
+    - {t: "voort.", n: "voort"}
+  - tokens:
+    - {t: "Het", n: "het"}
+    - {t: "nieuwe", n: "nieuwe"}
+    - {t: "zusje", n: "zusje"}
+    - {t: "is", n: "is"}
+    - {t: "van", n: "van"}
+    - {t: "de", n: "de"}
+    - {t: "groenvrouw", n: "groenvrouw"}
+    - {t: "gekomen", n: "gekomen"}
+    - {t: "in", n: "in"}
+    - {t: "eene", n: "eene"}
+    - {t: "groote", n: "grote"}
+    - {t: "kool.", n: "kool"}
+  - tokens:
+    - {t: "Alle", n: "alle"}
+    - {t: "Hollanders", n: "Hollanders"}
+    - {t: "zijn", n: "zijn"}
+    - {t: "dapper", n: "dapper"}
+    - {t: "en", n: "en"}
+    - {t: "edelmoedig.", n: "edelmoedig"}
+    - {t: "De", n: "de"}
+    - {t: "Romeinen", n: "Romeinen"}
+    - {t: "waren", n: "waren"}
+    - {t: "blij", n: "blij"}
+    - {t: "dat", n: "dat"}
+    - {t: "de", n: "de"}
+    - {t: "Batavieren", n: "Batavieren"}
+    - {t: "hen", n: "hen"}
+    - {t: "lieten", n: "lieten"}
+    - {t: "leven.", n: "leven"}
+  - tokens:
+    - {t: "De", n: "de"}
+    - {t: "Bey", n: "Bey"}
+    - {t: "van", n: "van"}
+    - {t: "Tunis", n: "Tunis"}
+    - {t: "kreeg", n: "kreeg"}
+    - {t: "een", n: "een"}
+    - {t: "kolijk", n: "koliek"}
+    - {t: "als", n: "als"}
+    - {t: "hij", n: "hij"}
+    - {t: "het", n: "het"}
+    - {t: "wapperen", n: "wapperen"}
+    - {t: "hoorde", n: "hoorde"}
+    - {t: "van", n: "van"}
+    - {t: "de", n: "de"}
+    - {t: "nederlandsche", n: "Nederlandse"}
+    - {t: "vlag.", n: "vlag"}
+  - tokens:
+    - {t: "De", n: "de"}
+    - {t: "hertog", n: "hertog"}
+    - {t: "van", n: "van"}
+    - {t: "Alva", n: "Alva"}
+    - {t: "was", n: "was"}
+    - {t: "een", n: "een"}
+    - {t: "ondier.", n: "ondier"}
+    - {t: "De", n: "de"}
+    - {t: "eb,", n: "eb"}
+    - {t: "in", n: "in"}
+    - {t: "1672", n: "zestienhonderd tweeënzeventig"}
+    - {t: "geloof", n: "geloof"}
+    - {t: "ik,", n: "ik"}
+    - {t: "duurde", n: "duurde"}
+    - {t: "wat", n: "wat"}
+    - {t: "langer", n: "langer"}
+    - {t: "dan", n: "dan"}
+    - {t: "gewoonlijk,", n: "gewoonlijk"}
+    - {t: "expres", n: "expres"}
+    - {t: "om", n: "om"}
+    - {t: "Nederland", n: "Nederland"}
+    - {t: "te", n: "te"}
+    - {t: "beschermen.", n: "beschermen"}
+  - tokens:
+    - {t: "Leugens.", n: "leugens"}
+    - {t: "Nederland", n: "Nederland"}
+    - {t: "is", n: "is"}
+    - {t: "Nederland", n: "Nederland"}
+    - {t: "gebleven,", n: "gebleven"}
+    - {t: "omdat", n: "omdat"}
+    - {t: "onze", n: "onze"}
+    - {t: "oude", n: "oude"}
+    - {t: "lui", n: "lui"}
+    - {t: "goed", n: "goed"}
+    - {t: "op", n: "op"}
+    - {t: "hunne", n: "hunne"}
+    - {t: "zaken", n: "zaken"}
+    - {t: "pasten", n: "pasten"}
+    - {t: "en", n: "en"}
+    - {t: "omdat", n: "omdat"}
+    - {t: "zij", n: "zij"}
+    - {t: "het", n: "het"}
+    - {t: "ware", n: "ware"}
+    - {t: "geloof", n: "geloof"}
+    - {t: "hadden,", n: "hadden"}
+    - {t: "dàt", n: "dat"}
+    - {t: "is", n: "is"}
+    - {t: "de", n: "de"}
+    - {t: "zaak.", n: "zaak"}
+  - tokens:
+    - {t: "En", n: "en"}
+    - {t: "dan", n: "dan"}
+    - {t: "komen", n: "komen"}
+    - {t: "later", n: "later"}
+    - {t: "weêr", n: "weer"}
+    - {t: "andere", n: "andere"}
+    - {t: "leugens.", n: "leugens"}
+    - {t: "Een", n: "een"}
+    - {t: "meisje", n: "meisje"}
+    - {t: "is", n: "is"}
+    - {t: "een", n: "een"}
+    - {t: "engel.", n: "engel"}
+  - tokens:
+    - {t: "Wie", n: "wie"}
+    - {t: "dàt", n: "dat"}
+    - {t: "het", n: "het"}
+    - {t: "eerst", n: "eerst"}
+    - {t: "ontdekte,", n: "ontdekte"}
+    - {t: "heeft", n: "heeft"}
+    - {t: "nooit", n: "nooit"}
+    - {t: "zusters", n: "zusters"}
+    - {t: "gehad.", n: "gehad"}
+  - tokens:
+    - {t: "Liefde", n: "liefde"}
+    - {t: "is", n: "is"}
+    - {t: "eene", n: "eene"}
+    - {t: "zaligheid;", n: "zaligheid"}
+    - {t: "men", n: "men"}
+    - {t: "vlugt", n: "vlucht"}
+    - {t: "met", n: "met"}
+    - {t: "het", n: "het"}
+    - {t: "een", n: "een"}
+    - {t: "of", n: "of"}
+    - {t: "ander", n: "ander"}
+    - {t: "voorwerp", n: "voorwerp"}
+    - {t: "naar", n: "naar"}
+    - {t: "het", n: "het"}
+    - {t: "einde", n: "einde"}
+    - {t: "der", n: "der"}
+    - {t: "aarde.", n: "aarde"}
+  - tokens:
+    - {t: "De", n: "de"}
+    - {t: "aarde", n: "aarde"}
+    - {t: "heeft", n: "heeft"}
+    - {t: "geen", n: "geen"}
+    - {t: "einden,", n: "einden"}
+    - {t: "en", n: "en"}
+    - {t: "die", n: "die"}
+    - {t: "liefde", n: "liefde"}
+    - {t: "is", n: "is"}
+    - {t: "ook", n: "ook"}
+    - {t: "gekheid.", n: "gekheid"}
+  - tokens:
+    - {t: "Niemand", n: "niemand"}
+    - {t: "kan", n: "kan"}
+    - {t: "zeggen,", n: "zeggen"}
+    - {t: "dat", n: "dat"}
+    - {t: "ik", n: "ik"}
+    - {t: "niet", n: "niet"}
+    - {t: "goed", n: "goed"}
+    - {t: "leef", n: "leef"}
+    - {t: "met", n: "met"}
+    - {t: "mijne", n: "mijne"}
+    - {t: "vrouw,", n: "vrouw", p: "—"}
+    - {t: "zij", n: "zij"}
+    - {t: "is", n: "is"}
+    - {t: "eene", n: "eene"}
+    - {t: "dochter", n: "dochter"}
+    - {t: "van", n: "van"}
+    - {t: "Last", n: "Last"}
+    - {t: "&", n: "en"}
+    - {t: "C°.,", n: "compagnie"}
+    - {t: "makelaars", n: "makelaars"}
+    - {t: "in", n: "in"}
+    - {t: "Koffij,", n: "koffie", p: "—"}
+    - {t: "niemand", n: "niemand"}
+    - {t: "kan", n: "kan"}
+    - {t: "iets", n: "iets"}
+    - {t: "op", n: "op"}
+    - {t: "ons", n: "ons"}
+    - {t: "huwelijk", n: "huwelijk"}
+    - {t: "aanmerken;", n: "aanmerken"}
+  - tokens:
+    - {t: "ik", n: "ik"}
+    - {t: "ben", n: "ben"}
+    - {t: "lid", n: "lid"}
+    - {t: "van", n: "van"}
+    - {t: "Artis,", n: "Artis"}
+    - {t: "en", n: "en"}
+    - {t: "zij", n: "zij"}
+    - {t: "heeft", n: "heeft"}
+    - {t: "een", n: "een"}
+    - {t: "sjaallong", n: "sjaallong"}
+    - {t: "van", n: "van"}
+    - {t: "twee-en-negentig", n: "tweeënnegentig"}
+    - {t: "gulden,", n: "gulden"}
+    - {t: "en", n: "en"}
+    - {t: "van", n: "van"}
+    - {t: "zulk", n: "zulk"}
+    - {t: "eene", n: "eene"}
+    - {t: "malle", n: "malle"}
+    - {t: "liefde,", n: "liefde"}
+    - {t: "die", n: "die"}
+    - {t: "volstrekt", n: "volstrekt"}
+    - {t: "aan", n: "aan"}
+    - {t: "het", n: "het"}
+    - {t: "einde", n: "einde"}
+    - {t: "der", n: "der"}
+    - {t: "aarde", n: "aarde"}
+    - {t: "wil", n: "wil"}
+    - {t: "wonen,", n: "wonen"}
+    - {t: "is", n: "is"}
+    - {t: "tusschen", n: "tussen"}
+    - {t: "ons", n: "ons"}
+    - {t: "toch", n: "toch"}
+    - {t: "nooit", n: "nooit"}
+    - {t: "sprake", n: "sprake"}
+    - {t: "geweest.", n: "geweest"}
+  - tokens:
+    - {t: "Toen", n: "toen"}
+    - {t: "wij", n: "wij"}
+    - {t: "getrouwd", n: "getrouwd"}
+    - {t: "waren,", n: "waren"}
+    - {t: "hebben", n: "hebben"}
+    - {t: "wij", n: "wij"}
+    - {t: "een", n: "een"}
+    - {t: "toertje", n: "toertje"}
+    - {t: "gemaakt", n: "gemaakt"}
+    - {t: "naar", n: "naar"}
+    - {t: "den", n: "den"}
+    - {t: "Haag", n: "Haag", p: "—"}
+    - {t: "zij", n: "zij"}
+    - {t: "heeft", n: "heeft"}
+    - {t: "daar", n: "daar"}
+    - {t: "flanel", n: "flanel"}
+    - {t: "gekocht,", n: "gekocht", p: "—"}
+    - {t: "waarvan", n: "waarvan"}
+    - {t: "ik", n: "ik"}
+    - {t: "nog", n: "nog"}
+    - {t: "borstrokken", n: "borstrokken"}
+    - {t: "draag,", n: "draag", p: "—"}
+    - {t: "en", n: "en"}
+    - {t: "verder", n: "verder"}
+    - {t: "heeft", n: "heeft"}
+    - {t: "ons", n: "ons"}
+    - {t: "de", n: "de"}
+    - {t: "liefde", n: "liefde"}
+    - {t: "nooit", n: "nooit"}
+    - {t: "de", n: "de"}
+    - {t: "wereld", n: "wereld"}
+    - {t: "in", n: "in"}
+    - {t: "gejaagd.", n: "gejaagd"}
+  - tokens:
+    - {t: "Dus", n: "dus"}
+    - {t: "alles", n: "alles"}
+    - {t: "gekheid", n: "gekheid"}
+    - {t: "en", n: "en"}
+    - {t: "leugens!", n: "leugens"}
+  - tokens:
+    - {t: "En", n: "en"}
+    - {t: "zou", n: "zou"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "huwelijk", n: "huwelijk"}
+    - {t: "nu", n: "nu"}
+    - {t: "minder", n: "minder"}
+    - {t: "gelukkig", n: "gelukkig"}
+    - {t: "zijn,", n: "zijn"}
+    - {t: "dan", n: "dan"}
+    - {t: "van", n: "van"}
+    - {t: "de", n: "de"}
+    - {t: "menschen,", n: "mensen"}
+    - {t: "die", n: "die"}
+    - {t: "zich", n: "zich"}
+    - {t: "uit", n: "uit"}
+    - {t: "liefde", n: "liefde"}
+    - {t: "de", n: "de"}
+    - {t: "tering", n: "tering"}
+    - {t: "op", n: "op"}
+    - {t: "den", n: "den"}
+    - {t: "hals", n: "hals"}
+    - {t: "haalden,", n: "haalden"}
+    - {t: "of", n: "of"}
+    - {t: "de", n: "de"}
+    - {t: "haren", n: "haren"}
+    - {t: "uit", n: "uit"}
+    - {t: "het", n: "het"}
+    - {t: "hoofd?", n: "hoofd"}
+  - tokens:
+    - {t: "Of", n: "of"}
+    - {t: "denkt", n: "denkt"}
+    - {t: "ge,", n: "ge"}
+    - {t: "dat", n: "dat"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "huishouden", n: "huishouden"}
+    - {t: "iets", n: "iets"}
+    - {t: "minder", n: "minder"}
+    - {t: "wel", n: "wel"}
+    - {t: "geregeld", n: "geregeld"}
+    - {t: "is", n: "is"}
+    - {t: "dan", n: "dan"}
+    - {t: "het", n: "het"}
+    - {t: "wezen", n: "wezen"}
+    - {t: "zou,", n: "zou"}
+    - {t: "als", n: "als"}
+    - {t: "ik", n: "ik"}
+    - {t: "voor", n: "voor"}
+    - {t: "zeventien", n: "zeventien"}
+    - {t: "jaar", n: "jaar"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "meisje", n: "meisje"}
+    - {t: "in", n: "in"}
+    - {t: "verzen", n: "verzen"}
+    - {t: "gezegd", n: "gezegd"}
+    - {t: "had,", n: "had"}
+    - {t: "dat", n: "dat"}
+    - {t: "ik", n: "ik"}
+    - {t: "haar", n: "haar"}
+    - {t: "trouwen", n: "trouwen"}
+    - {t: "wilde?", n: "wilde"}
+  - tokens:
+    - {t: "Gekheid.", n: "gekheid"}
+    - {t: "Ik", n: "ik"}
+    - {t: "had", n: "had"}
+    - {t: "dat", n: "dat"}
+    - {t: "toch", n: "toch"}
+    - {t: "even", n: "even"}
+    - {t: "goed", n: "goed"}
+    - {t: "kunnen", n: "kunnen"}
+    - {t: "doen", n: "doen"}
+    - {t: "als", n: "als"}
+    - {t: "ieder", n: "ieder"}
+    - {t: "ander,", n: "ander"}
+    - {t: "want", n: "want"}
+    - {t: "verzenmaken", n: "verzenmaken"}
+    - {t: "is", n: "is"}
+    - {t: "een", n: "een"}
+    - {t: "ambacht,", n: "ambacht"}
+    - {t: "zeker", n: "zeker"}
+    - {t: "minder", n: "minder"}
+    - {t: "moeijelijk", n: "moeilijk"}
+    - {t: "dan", n: "dan"}
+    - {t: "ivoordraaijer.", n: "ivoordraaier"}
+  - tokens:
+    - {t: "Hoe", n: "hoe"}
+    - {t: "zouden", n: "zouden"}
+    - {t: "anders", n: "anders"}
+    - {t: "de", n: "de"}
+    - {t: "Ulevellen", n: "ulevellen", ipa: {h1596: "ˈy.lə.vɛ.lən", nl1860: "ˈy.lə.vɛ.lən", modern: "ˈy.lə.vɛ.lə"}}
+    - {t: "met", n: "met"}
+    - {t: "deviesen", n: "deviezen", ipa: {h1596: "deː.ˈvi.zən", nl1860: "deː.ˈvi.zən", modern: "deː.ˈvi.zə"}}
+    - {t: "zoo", n: "zo"}
+    - {t: "goedkoop", n: "goedkoop"}
+    - {t: "kunnen", n: "kunnen"}
+    - {t: "wezen?", n: "wezen"}
+    - {t: "(Frits", n: "Frits"}
+    - {t: "zegt:", n: "zegt"}
+    - {t: "„Uhlefeldjes,”", n: "Uhlefeldjes"}
+    - {t: "ik", n: "ik"}
+    - {t: "weet", n: "weet"}
+    - {t: "niet", n: "niet"}
+    - {t: "waarom,)", n: "waarom"}
+    - {t: "en", n: "en"}
+    - {t: "vraag", n: "vraag"}
+    - {t: "eens", n: "eens"}
+    - {t: "naar", n: "naar"}
+    - {t: "den", n: "den"}
+    - {t: "prijs", n: "prijs"}
+    - {t: "van", n: "van"}
+    - {t: "een", n: "een"}
+    - {t: "stel", n: "stel"}
+    - {t: "billardballen!", n: "biljartballen"}
+  - tokens:
+    - {t: "Ik", n: "ik"}
+    - {t: "heb", n: "heb"}
+    - {t: "niets", n: "niets"}
+    - {t: "tegen", n: "tegen"}
+    - {t: "verzen", n: "verzen"}
+    - {t: "op", n: "op"}
+    - {t: "zich", n: "zich"}
+    - {t: "zelven.", n: "zelven"}
+    - {t: "Wil", n: "wil"}
+    - {t: "men", n: "men"}
+    - {t: "de", n: "de"}
+    - {t: "woorden", n: "woorden"}
+    - {t: "in", n: "in"}
+    - {t: "gelid", n: "gelid"}
+    - {t: "zetten,", n: "zetten"}
+    - {t: "goed,", n: "goed"}
+    - {t: "maar", n: "maar"}
+    - {t: "zeg", n: "zeg"}
+    - {t: "niets", n: "niets"}
+    - {t: "wat", n: "wat"}
+    - {t: "niet", n: "niet"}
+    - {t: "waar", n: "waar"}
+    - {t: "is.", n: "is"}
+  - tokens:
+    - {t: "„De", n: "de"}
+    - {t: "lucht", n: "lucht"}
+    - {t: "is", n: "is"}
+    - {t: "guur,", n: "guur"}
+    - {t: "en", n: "en"}
+    - {t: "’t", n: "'t"}
+    - {t: "is", n: "is"}
+    - {t: "vier", n: "vier"}
+    - {t: "uur.”", n: "uur"}
+    - {t: "Dat", n: "dat"}
+    - {t: "laat", n: "laat"}
+    - {t: "ik", n: "ik"}
+    - {t: "gelden,", n: "gelden"}
+    - {t: "als", n: "als"}
+    - {t: "het", n: "het"}
+    - {t: "werkelijk", n: "werkelijk"}
+    - {t: "guur", n: "guur"}
+    - {t: "en", n: "en"}
+    - {t: "vier", n: "vier"}
+    - {t: "uur", n: "uur"}
+    - {t: "is.", n: "is"}
+  - tokens:
+    - {t: "Maar", n: "maar"}
+    - {t: "als", n: "als"}
+    - {t: "’t", n: "'t"}
+    - {t: "kwartier", n: "kwartier"}
+    - {t: "voor", n: "voor"}
+    - {t: "drieën", n: "drieën"}
+    - {t: "is,", n: "is"}
+    - {t: "kan", n: "kan"}
+    - {t: "ik,", n: "ik"}
+    - {t: "die", n: "die"}
+    - {t: "mijne", n: "mijne"}
+    - {t: "woorden", n: "woorden"}
+    - {t: "niet", n: "niet"}
+    - {t: "in", n: "in"}
+    - {t: "gelid", n: "gelid"}
+    - {t: "zet,", n: "zet"}
+    - {t: "zeggen:", n: "zeggen"}
+    - {t: "„de", n: "de"}
+    - {t: "lucht", n: "lucht"}
+    - {t: "is", n: "is"}
+    - {t: "guur", n: "guur"}
+    - {t: "en", n: "en"}
+    - {t: "’t", n: "'t"}
+    - {t: "is", n: "is"}
+    - {t: "kwartier", n: "kwartier"}
+    - {t: "voor", n: "voor"}
+    - {t: "drieën.”", n: "drieën"}
+  - tokens:
+    - {t: "De", n: "de"}
+    - {t: "verzenmaker", n: "verzenmaker"}
+    - {t: "echter", n: "echter"}
+    - {t: "is", n: "is"}
+    - {t: "door", n: "door"}
+    - {t: "de", n: "de"}
+    - {t: "guurheid", n: "guurheid"}
+    - {t: "van", n: "van"}
+    - {t: "den", n: "den"}
+    - {t: "eersten", n: "eersten"}
+    - {t: "regel", n: "regel"}
+    - {t: "aan", n: "aan"}
+    - {t: "een", n: "een"}
+    - {t: "vol", n: "vol"}
+    - {t: "uur", n: "uur"}
+    - {t: "gebonden;", n: "gebonden"}
+    - {t: "het", n: "het"}
+    - {t: "moet", n: "moet"}
+    - {t: "juist", n: "juist"}
+    - {t: "vier,", n: "vier"}
+    - {t: "vijf,", n: "vijf"}
+    - {t: "twee,", n: "twee"}
+    - {t: "één", n: "één"}
+    - {t: "uur", n: "uur"}
+    - {t: "wezen,", n: "wezen"}
+    - {t: "of", n: "of"}
+    - {t: "de", n: "de"}
+    - {t: "lucht", n: "lucht"}
+    - {t: "mag", n: "mag"}
+    - {t: "niet", n: "niet"}
+    - {t: "guur", n: "guur"}
+    - {t: "zijn.", n: "zijn"}
+  - tokens:
+    - {t: "Daar", n: "daar"}
+    - {t: "gaat", n: "gaat"}
+    - {t: "hij", n: "hij"}
+    - {t: "dan", n: "dan"}
+    - {t: "aan", n: "aan"}
+    - {t: "’t", n: "'t"}
+    - {t: "knoeijen;", n: "knoeien"}
+    - {t: "òf", n: "of"}
+    - {t: "het", n: "het"}
+    - {t: "weêr", n: "weer"}
+    - {t: "moet", n: "moet"}
+    - {t: "veranderd,", n: "veranderd"}
+    - {t: "òf", n: "of"}
+    - {t: "de", n: "de"}
+    - {t: "tijd.", n: "tijd"}
+    - {t: "Eén", n: "één"}
+    - {t: "van", n: "van"}
+    - {t: "beiden", n: "beiden"}
+    - {t: "is", n: "is"}
+    - {t: "dan", n: "dan"}
+    - {t: "gelogen.", n: "gelogen"}

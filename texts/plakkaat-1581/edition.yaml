@@ -1,0 +1,683 @@
+# Weft edition of the Plakkaat van Verlatinghe (the Act of Abjuration) of the States General of the United
+# Netherlands, dated at The Hague 26 July 1581: the preamble (the prince's duty and the right of subjects to
+# abandon a tyrant) and the abjuration clause. The text is the Leiden print of 1581, "Placcaert vande Staten
+# generael vande ghevnieerde Nederlanden ... Tot Leyden, By Charles Silvius, ghesworen Drucker der Staten
+# s'landts van Hollande, M.D.LXXXI", in the copy of Utrecht University Library (1874-261494), as transcribed on
+# Dutch Wikisource (Pagina:Plakkaat van Verlatinghe, Leiden, 1581.pdf, pages 2-3 and 9-10; proofread, level 3).
+# The transcription keeps the spelling of the print (gheunieerde, selue, vryheyt, voorsz.). Each line is
+# checked verbatim against the pinned page revisions; a section names its two pages, read together, so the
+# lines that cross a page break (1.8 begins page 3; 2.5 runs from page 9 into page 10 at "als vore gedrongen")
+# are still found. verify_strip sets aside the page's markup: the drop-capital template {{Initiaal|D}}E is
+# stripped in two pieces so that DE stays, as is {{sp|DOEN TE WETENE}}; the other templates, the tags and the
+# noinclude blocks are removed whole.
+# Weft divides the text at the sentence, the colon and, in the longest sentences, at a clause.
+#   t     the word as printed in 1581, punctuation attached (Nederlanden.)
+#   n     the modern Dutch spelling of the same word form (vryheyt: vrijheid; ende stays ende; voorsz. is
+#         written out as voorschreven); clitic groups are written apart (d'ondersaten: de onderzaten,
+#         vande: van de, Twelck: 't welk). The page shows it as "Modern spelling"; the sound of both schemes
+#         is computed from it (pipeline/weft/dutch.py with pipeline/weft/data/nl_lexicon.yaml)
+#   ipa   {scheme: ipa} override for this occurrence (the Latin ipso jure)
+work: plakkaat-1581
+joiner: " "
+verify_strip: \{\{Initiaal\||\{\{sp\||\{\{[^{}]*\}\}|<[^>]+>|\}\}|''
+sections:
+  - id: "1"
+    title: "The preamble: the prince's duty, and the right of subjects to abandon a tyrant"
+    verify_in: [sources/ws-pag2.txt, sources/ws-pag3.txt]
+    lines:
+      - tokens:
+        - {t: "DE", n: "de"}
+        - {t: "Staten", n: "Staten"}
+        - {t: "generael", n: "generaal"}
+        - {t: "vande", n: "van de"}
+        - {t: "gheunieerde", n: "geünieerde"}
+        - {t: "Nederlanden.", n: "Nederlanden"}
+        - {t: "Allen", n: "allen"}
+        - {t: "dengenen", n: "dengenen"}
+        - {t: "die", n: "die"}
+        - {t: "dese", n: "deze"}
+        - {t: "teghenwoordighe", n: "tegenwoordige"}
+        - {t: "sullen", n: "zullen"}
+        - {t: "sien", n: "zien"}
+        - {t: "ofte", n: "ofte"}
+        - {t: "hooren", n: "horen"}
+        - {t: "lesen,", n: "lezen"}
+        - {t: "saluyt.", n: "saluut"}
+      - tokens:
+        - {t: "Also", n: "alzo"}
+        - {t: "een", n: "een"}
+        - {t: "yegelick", n: "iegelijk"}
+        - {t: "kennelick", n: "kennelijk"}
+        - {t: "is,", n: "is"}
+        - {t: "dat", n: "dat"}
+        - {t: "een", n: "een"}
+        - {t: "Prince", n: "prins"}
+        - {t: "van", n: "van"}
+        - {t: "den", n: "den"}
+        - {t: "lande", n: "lande"}
+        - {t: "van", n: "van"}
+        - {t: "Godt", n: "God"}
+        - {t: "gestelt", n: "gesteld"}
+        - {t: "is", n: "is"}
+        - {t: "hooft", n: "hoofd"}
+        - {t: "over", n: "over"}
+        - {t: "zijne", n: "zijne"}
+        - {t: "ondersaten,", n: "onderzaten"}
+      - tokens:
+        - {t: "om", n: "om"}
+        - {t: "de", n: "de"}
+        - {t: "selue", n: "zelve"}
+        - {t: "te", n: "te"}
+        - {t: "bewaren", n: "bewaren"}
+        - {t: "ende", n: "ende"}
+        - {t: "beschermen", n: "beschermen"}
+        - {t: "van", n: "van"}
+        - {t: "alle", n: "alle"}
+        - {t: "onghelijk,", n: "ongelijk"}
+        - {t: "overlast", n: "overlast"}
+        - {t: "en", n: "en"}
+        - {t: "ghewelt,", n: "geweld"}
+        - {t: "ghelijck", n: "gelijk"}
+        - {t: "een", n: "een"}
+        - {t: "herder", n: "herder"}
+        - {t: "tot", n: "tot"}
+        - {t: "bewaernisse", n: "bewarenisse"}
+        - {t: "van", n: "van"}
+        - {t: "zijne", n: "zijne"}
+        - {t: "Schapen:", n: "schapen"}
+      - tokens:
+        - {t: "En", n: "en"}
+        - {t: "dat", n: "dat"}
+        - {t: "d'ondersaten", n: "de onderzaten"}
+        - {t: "niet", n: "niet"}
+        - {t: "en", n: "en"}
+        - {t: "sijn", n: "zijn"}
+        - {t: "van", n: "van"}
+        - {t: "Godt", n: "God"}
+        - {t: "geschapen", n: "geschapen"}
+        - {t: "tot", n: "tot"}
+        - {t: "behoef", n: "behoef"}
+        - {t: "van", n: "van"}
+        - {t: "den", n: "den"}
+        - {t: "Prince,", n: "prins"}
+        - {t: "om", n: "om"}
+        - {t: "hem", n: "hem"}
+        - {t: "in", n: "in"}
+        - {t: "alles", n: "alles"}
+        - {t: "wat", n: "wat"}
+        - {t: "hy", n: "hij"}
+        - {t: "beveelt,", n: "beveelt"}
+        - {t: "weder", n: "weder"}
+        - {t: "het", n: "het"}
+        - {t: "goddelick", n: "goddelijk"}
+        - {t: "oft", n: "oft"}
+        - {t: "ongoddelick,", n: "ongoddelijk"}
+        - {t: "recht", n: "recht"}
+        - {t: "oft", n: "oft"}
+        - {t: "onrecht", n: "onrecht"}
+        - {t: "is,", n: "is"}
+        - {t: "onderdanig", n: "onderdanig"}
+        - {t: "te", n: "te"}
+        - {t: "wesen", n: "wezen"}
+        - {t: "en", n: "en"}
+        - {t: "als", n: "als"}
+        - {t: "slaven", n: "slaven"}
+        - {t: "te", n: "te"}
+        - {t: "dienen:", n: "dienen"}
+      - tokens:
+        - {t: "maer", n: "maar"}
+        - {t: "den", n: "den"}
+        - {t: "Prince", n: "prins"}
+        - {t: "om", n: "om"}
+        - {t: "d'ondersaten", n: "de onderzaten"}
+        - {t: "wille,", n: "wille"}
+        - {t: "sonder", n: "zonder"}
+        - {t: "dewelcke", n: "dewelke"}
+        - {t: "hy", n: "hij"}
+        - {t: "egheen", n: "egeen"}
+        - {t: "Prince", n: "prins"}
+        - {t: "en", n: "en"}
+        - {t: "is,", n: "is"}
+        - {t: "om", n: "om"}
+        - {t: "de", n: "de"}
+        - {t: "selve", n: "zelve"}
+        - {t: "met", n: "met"}
+        - {t: "recht", n: "recht"}
+        - {t: "en", n: "en"}
+        - {t: "redene", n: "redene"}
+        - {t: "te", n: "te"}
+        - {t: "regeeren,", n: "regeren"}
+        - {t: "ende", n: "ende"}
+        - {t: "voor", n: "voor"}
+        - {t: "te", n: "te"}
+        - {t: "staen,", n: "staan"}
+      - tokens:
+        - {t: "en", n: "en"}
+        - {t: "lief", n: "lief"}
+        - {t: "te", n: "te"}
+        - {t: "hebben", n: "hebben"}
+        - {t: "als", n: "als"}
+        - {t: "een", n: "een"}
+        - {t: "vader", n: "vader"}
+        - {t: "zijne", n: "zijne"}
+        - {t: "kinderen,", n: "kinderen"}
+        - {t: "en", n: "en"}
+        - {t: "een", n: "een"}
+        - {t: "herder", n: "herder"}
+        - {t: "zijne", n: "zijne"}
+        - {t: "schapen,", n: "schapen"}
+        - {t: "die", n: "die"}
+        - {t: "zijn", n: "zijn"}
+        - {t: "lijf", n: "lijf"}
+        - {t: "en", n: "en"}
+        - {t: "leven", n: "leven"}
+        - {t: "set", n: "zet"}
+        - {t: "om", n: "om"}
+        - {t: "deselve", n: "dezelve"}
+        - {t: "te", n: "te"}
+        - {t: "bewaren.", n: "bewaren"}
+      - tokens:
+        - {t: "En", n: "en"}
+        - {t: "so", n: "zo"}
+        - {t: "wanneer", n: "wanneer"}
+        - {t: "hy", n: "hij"}
+        - {t: "sulcks", n: "zulks"}
+        - {t: "niet", n: "niet"}
+        - {t: "en", n: "en"}
+        - {t: "doet,", n: "doet"}
+        - {t: "maer", n: "maar"}
+        - {t: "in", n: "in"}
+        - {t: "stede", n: "stede"}
+        - {t: "van", n: "van"}
+        - {t: "zijne", n: "zijne"}
+        - {t: "ondersaten", n: "onderzaten"}
+        - {t: "te", n: "te"}
+        - {t: "beschermen,", n: "beschermen"}
+        - {t: "deselve", n: "dezelve"}
+        - {t: "soeckt", n: "zoekt"}
+        - {t: "te", n: "te"}
+        - {t: "verdrucken,", n: "verdrukken"}
+        - {t: "t'ouerlasten,", n: "te overlasten"}
+        - {t: "heure", n: "heure"}
+        - {t: "oude", n: "oude"}
+        - {t: "vryheyt,", n: "vrijheid"}
+        - {t: "privilegien", n: "privilegiën"}
+        - {t: "en", n: "en"}
+        - {t: "oude", n: "oude"}
+        - {t: "hercomen", n: "herkomen"}
+        - {t: "te", n: "te"}
+        - {t: "benemen,", n: "benemen"}
+        - {t: "en", n: "en"}
+        - {t: "heur", n: "heur"}
+        - {t: "te", n: "te"}
+        - {t: "gebieden", n: "gebieden"}
+        - {t: "ende", n: "ende"}
+        - {t: "gebruycken", n: "gebruiken"}
+        - {t: "als", n: "als"}
+        - {t: "slaven,", n: "slaven"}
+      - tokens:
+        - {t: "moet", n: "moet"}
+        - {t: "ghehouden", n: "gehouden"}
+        - {t: "worden", n: "worden"}
+        - {t: "niet", n: "niet"}
+        - {t: "als", n: "als"}
+        - {t: "Prince,", n: "prins"}
+        - {t: "maer", n: "maar"}
+        - {t: "als", n: "als"}
+        - {t: "een", n: "een"}
+        - {t: "Tyran", n: "tiran"}
+      - tokens:
+        - {t: "ende", n: "ende"}
+        - {t: "voor", n: "voor"}
+        - {t: "sulcks", n: "zulks"}
+        - {t: "nae", n: "na"}
+        - {t: "recht", n: "recht"}
+        - {t: "ende", n: "ende"}
+        - {t: "redene", n: "redene"}
+        - {t: "mach", n: "mag"}
+        - {t: "ten", n: "ten"}
+        - {t: "minsten", n: "minsten"}
+        - {t: "van", n: "van"}
+        - {t: "zijne", n: "zijne"}
+        - {t: "ondersaten,", n: "onderzaten"}
+        - {t: "besondere", n: "bezondere"}
+        - {t: "by", n: "bij"}
+        - {t: "deliberatie", n: "deliberatie"}
+        - {t: "vande", n: "van de"}
+        - {t: "Staten", n: "Staten"}
+        - {t: "vanden", n: "van den"}
+        - {t: "Lande,", n: "lande"}
+        - {t: "voor", n: "voor"}
+        - {t: "egeen", n: "egeen"}
+        - {t: "Prince", n: "prins"}
+        - {t: "meer", n: "meer"}
+        - {t: "bekent,", n: "bekend"}
+        - {t: "maer", n: "maar"}
+        - {t: "verlaeten,", n: "verlaten"}
+      - tokens:
+        - {t: "ende", n: "ende"}
+        - {t: "een", n: "een"}
+        - {t: "ander", n: "ander"}
+        - {t: "in", n: "in"}
+        - {t: "zijn", n: "zijn"}
+        - {t: "stede", n: "stede"}
+        - {t: "tot", n: "tot"}
+        - {t: "beschermenisse", n: "beschermenisse"}
+        - {t: "van", n: "van"}
+        - {t: "henlieden,", n: "henlieden"}
+        - {t: "voor", n: "voor"}
+        - {t: "ouerhooft,", n: "overhoofd"}
+        - {t: "sonder", n: "zonder"}
+        - {t: "misbruycken", n: "misbruiken"}
+        - {t: "gecosen", n: "gekozen"}
+        - {t: "werde:", n: "werde"}
+      - tokens:
+        - {t: "Te", n: "te"}
+        - {t: "meer,", n: "meer"}
+        - {t: "so", n: "zo"}
+        - {t: "wanneer", n: "wanneer"}
+        - {t: "d'ondersaten", n: "de onderzaten"}
+        - {t: "met", n: "met"}
+        - {t: "ootmoedighe", n: "ootmoedige"}
+        - {t: "verthooninghe", n: "vertoninge"}
+        - {t: "niet", n: "niet"}
+        - {t: "en", n: "en"}
+        - {t: "hebben", n: "hebben"}
+        - {t: "heuren", n: "heuren"}
+        - {t: "voorsz.", n: "voorschreven"}
+        - {t: "Prince", n: "prins"}
+        - {t: "connen", n: "konnen"}
+        - {t: "vermorwen,", n: "vermurwen"}
+        - {t: "noch", n: "noch"}
+        - {t: "van", n: "van"}
+        - {t: "sijn", n: "zijn"}
+        - {t: "tirannich", n: "tirannig"}
+        - {t: "opset", n: "opzet"}
+        - {t: "gekeeren", n: "gekeren"}
+      - tokens:
+        - {t: "ende", n: "ende"}
+        - {t: "also", n: "alzo"}
+        - {t: "egeen", n: "egeen"}
+        - {t: "ander", n: "ander"}
+        - {t: "middel", n: "middel"}
+        - {t: "en", n: "en"}
+        - {t: "hebben", n: "hebben"}
+        - {t: "om", n: "om"}
+        - {t: "heure", n: "heure"}
+        - {t: "eyghene,", n: "eigene"}
+        - {t: "heure", n: "heure"}
+        - {t: "huysvrouwen,", n: "huisvrouwen"}
+        - {t: "kinderen,", n: "kinderen"}
+        - {t: "ende", n: "ende"}
+        - {t: "naecomelinghen", n: "nakomelingen"}
+        - {t: "aengeboren", n: "aangeboren"}
+        - {t: "vryheyt", n: "vrijheid"}
+        - {t: "(daer", n: "daar"}
+        - {t: "sy", n: "zij"}
+        - {t: "na", n: "na"}
+        - {t: "de", n: "de"}
+        - {t: "Wet", n: "wet"}
+        - {t: "der", n: "der"}
+        - {t: "natueren", n: "naturen"}
+        - {t: "goet", n: "goed"}
+        - {t: "en", n: "en"}
+        - {t: "bloet", n: "bloed"}
+        - {t: "schuldich", n: "schuldig"}
+        - {t: "zijn", n: "zijn"}
+        - {t: "voor", n: "voor"}
+        - {t: "op", n: "op"}
+        - {t: "te", n: "te"}
+        - {t: "setten),", n: "zetten"}
+        - {t: "te", n: "te"}
+        - {t: "bewaren", n: "bewaren"}
+        - {t: "ende", n: "ende"}
+        - {t: "beschermen,", n: "beschermen"}
+      - tokens:
+        - {t: "gelijck", n: "gelijk"}
+        - {t: "tot", n: "tot"}
+        - {t: "diversche", n: "diverse"}
+        - {t: "reysen", n: "reizen"}
+        - {t: "uut", n: "uit"}
+        - {t: "ghelijcke", n: "gelijke"}
+        - {t: "oorsaken", n: "oorzaken"}
+        - {t: "in", n: "in"}
+        - {t: "diuersche", n: "diverse"}
+        - {t: "Landen,", n: "landen"}
+        - {t: "ende", n: "ende"}
+        - {t: "tot", n: "tot"}
+        - {t: "diuersche", n: "diverse"}
+        - {t: "tijden", n: "tijden"}
+        - {t: "geschiet,", n: "geschied"}
+        - {t: "en", n: "en"}
+        - {t: "d'exempelen", n: "de exempelen"}
+        - {t: "genoegh", n: "genoeg"}
+        - {t: "bekent", n: "bekend"}
+        - {t: "zijn:", n: "zijn"}
+      - tokens:
+        - {t: "Twelck", n: "'t welk"}
+        - {t: "principalick", n: "principalijk"}
+        - {t: "in", n: "in"}
+        - {t: "dese", n: "deze"}
+        - {t: "voorsz.", n: "voorschreven"}
+        - {t: "Landen", n: "landen"}
+        - {t: "behoort", n: "behoort"}
+        - {t: "plaetse", n: "plaatse"}
+        - {t: "te", n: "te"}
+        - {t: "hebben,", n: "hebben"}
+        - {t: "en", n: "en"}
+        - {t: "stadt", n: "stad"}
+        - {t: "te", n: "te"}
+        - {t: "grijpen,", n: "grijpen"}
+      - tokens:
+        - {t: "die", n: "die"}
+        - {t: "van", n: "van"}
+        - {t: "allen", n: "allen"}
+        - {t: "tijden", n: "tijden"}
+        - {t: "zijn", n: "zijn"}
+        - {t: "gheregeert", n: "geregeerd"}
+        - {t: "geweest,", n: "geweest"}
+        - {t: "en", n: "en"}
+        - {t: "hebben", n: "hebben"}
+        - {t: "ook", n: "ook"}
+        - {t: "moeten", n: "moeten"}
+        - {t: "geregeert", n: "geregeerd"}
+        - {t: "worden", n: "worden"}
+        - {t: "navolgdende", n: "navolgende"}
+        - {t: "den", n: "den"}
+        - {t: "eedt", n: "eed"}
+        - {t: "by", n: "bij"}
+        - {t: "heure", n: "heure"}
+        - {t: "Princen", n: "prinsen"}
+        - {t: "t'heuren", n: "te heuren"}
+        - {t: "aencome", n: "aankome"}
+        - {t: "gedaen,", n: "gedaan"}
+        - {t: "na", n: "na"}
+        - {t: "uutwijsen", n: "uitwijzen"}
+        - {t: "heurer", n: "heurer"}
+        - {t: "privilegien,", n: "privilegiën"}
+        - {t: "costumen", n: "costumen"}
+        - {t: "en", n: "en"}
+        - {t: "ouden", n: "ouden"}
+        - {t: "hercomen:", n: "herkomen"}
+      - tokens:
+        - {t: "hebbende", n: "hebbende"}
+        - {t: "oock", n: "ook"}
+        - {t: "meest", n: "meest"}
+        - {t: "alle", n: "alle"}
+        - {t: "de", n: "de"}
+        - {t: "voorsz.", n: "voorschreven"}
+        - {t: "Landen", n: "landen"}
+        - {t: "haren", n: "haren"}
+        - {t: "Prince", n: "prins"}
+        - {t: "ontfangen", n: "ontvangen"}
+        - {t: "op", n: "op"}
+        - {t: "conditie,", n: "conditie"}
+        - {t: "contracten", n: "contracten"}
+        - {t: "ende", n: "ende"}
+        - {t: "accoorden,", n: "akkoorden"}
+        - {t: "die", n: "die"}
+        - {t: "welcke", n: "welke"}
+        - {t: "brekende,", n: "brekende"}
+        - {t: "oock", n: "ook"}
+        - {t: "nae", n: "na"}
+        - {t: "recht", n: "recht"}
+        - {t: "den", n: "den"}
+        - {t: "Prince", n: "prins"}
+        - {t: "vande", n: "van de"}
+        - {t: "heerschappye", n: "heerschappij"}
+        - {t: "vanden", n: "van den"}
+        - {t: "Lande", n: "lande"}
+        - {t: "is", n: "is"}
+        - {t: "vervallen.", n: "vervallen"}
+  - id: "2"
+    title: "The abjuration: the law of nature, and the King of Spain declared fallen from his lordship"
+    verify_in: [sources/ws-pag9.txt, sources/ws-pag10.txt]
+    lines:
+      - tokens:
+        - {t: "soo", n: "zo"}
+        - {t: "dat", n: "dat"}
+        - {t: "gantselick", n: "ganselijk"}
+        - {t: "van", n: "van"}
+        - {t: "alle", n: "alle"}
+        - {t: "middele", n: "middele"}
+        - {t: "van", n: "van"}
+        - {t: "reconciliatie", n: "reconciliatie"}
+        - {t: "wanhopende,", n: "wanhopende"}
+        - {t: "ende", n: "ende"}
+        - {t: "oock", n: "ook"}
+        - {t: "van", n: "van"}
+        - {t: "alle", n: "alle"}
+        - {t: "andere", n: "andere"}
+        - {t: "remedie", n: "remedie"}
+        - {t: "ende", n: "ende"}
+        - {t: "secours", n: "secours"}
+        - {t: "verlaten", n: "verlaten"}
+        - {t: "wesende,", n: "wezende"}
+      - tokens:
+        - {t: "hebben,", n: "hebben"}
+        - {t: "volgende", n: "volgende"}
+        - {t: "de", n: "de"}
+        - {t: "wet", n: "wet"}
+        - {t: "der", n: "der"}
+        - {t: "natueren,", n: "naturen"}
+        - {t: "tot", n: "tot"}
+        - {t: "beschermenisse", n: "beschermenisse"}
+        - {t: "ende", n: "ende"}
+        - {t: "bewaernisse", n: "bewarenisse"}
+        - {t: "van", n: "van"}
+        - {t: "onsen", n: "onzen"}
+        - {t: "ende", n: "ende"}
+        - {t: "den", n: "den"}
+        - {t: "andere", n: "andere"}
+        - {t: "Landtsaten", n: "landzaten"}
+        - {t: "rechten,", n: "rechten"}
+        - {t: "priuilegien,", n: "privilegiën"}
+        - {t: "oude", n: "oude"}
+        - {t: "hercomen", n: "herkomen"}
+        - {t: "ende", n: "ende"}
+        - {t: "vrijheden", n: "vrijheden"}
+        - {t: "van", n: "van"}
+        - {t: "ons", n: "ons"}
+        - {t: "Vaderlant,", n: "vaderland"}
+      - tokens:
+        - {t: "van", n: "van"}
+        - {t: "het", n: "het"}
+        - {t: "leven", n: "leven"}
+        - {t: "ende", n: "ende"}
+        - {t: "eere", n: "ere"}
+        - {t: "van", n: "van"}
+        - {t: "onse", n: "onze"}
+        - {t: "huysvrouwen,", n: "huisvrouwen"}
+        - {t: "kinderen", n: "kinderen"}
+        - {t: "ende", n: "ende"}
+        - {t: "nacomelinghen,", n: "nakomelingen"}
+        - {t: "opdat", n: "opdat"}
+        - {t: "se", n: "ze"}
+        - {t: "niet", n: "niet"}
+        - {t: "en", n: "en"}
+        - {t: "souden", n: "zouden"}
+        - {t: "vallen", n: "vallen"}
+        - {t: "in", n: "in"}
+        - {t: "de", n: "de"}
+        - {t: "slavernije", n: "slavernij"}
+        - {t: "van", n: "van"}
+        - {t: "de", n: "de"}
+        - {t: "Spaegnaerden,", n: "Spanjaarden"}
+      - tokens:
+        - {t: "verlatende", n: "verlatende"}
+        - {t: "met", n: "met"}
+        - {t: "rechte", n: "rechte"}
+        - {t: "den", n: "den"}
+        - {t: "Coninc", n: "koning"}
+        - {t: "van", n: "van"}
+        - {t: "Spaegnien,", n: "Spanje"}
+        - {t: "andere", n: "andere"}
+        - {t: "middelen", n: "middelen"}
+        - {t: "bedwongen", n: "bedwongen"}
+        - {t: "gheweest", n: "geweest"}
+        - {t: "voor", n: "voor"}
+        - {t: "te", n: "te"}
+        - {t: "wenden,", n: "wenden"}
+        - {t: "die", n: "die"}
+        - {t: "wy", n: "wij"}
+        - {t: "tot", n: "tot"}
+        - {t: "onse", n: "onze"}
+        - {t: "meeste", n: "meeste"}
+        - {t: "versekeringhe", n: "verzekeringe"}
+        - {t: "ende", n: "ende"}
+        - {t: "bewaernisse", n: "bewarenisse"}
+        - {t: "van", n: "van"}
+        - {t: "onse", n: "onze"}
+        - {t: "rechten,", n: "rechten"}
+        - {t: "privilegien", n: "privilegiën"}
+        - {t: "ende", n: "ende"}
+        - {t: "vryheden", n: "vrijheden"}
+        - {t: "voorsz.", n: "voorschreven"}
+        - {t: "hebben", n: "hebben"}
+        - {t: "te", n: "te"}
+        - {t: "rade", n: "rade"}
+        - {t: "gevonden.", n: "gevonden"}
+      - tokens:
+        - {t: "DOEN", n: "doen"}
+        - {t: "TE", n: "te"}
+        - {t: "WETENE,", n: "wetene"}
+        - {t: "dat", n: "dat"}
+        - {t: "wy", n: "wij"}
+        - {t: "t'ghene", n: "'t gene"}
+        - {t: "voorsz.", n: "voorschreven"}
+        - {t: "ouergemerckt", n: "overgemerkt"}
+        - {t: "ende", n: "ende"}
+        - {t: "door", n: "door"}
+        - {t: "den", n: "den"}
+        - {t: "uutersten", n: "uitersten"}
+        - {t: "noot,", n: "nood"}
+        - {t: "als", n: "als"}
+        - {t: "vore", n: "vore"}
+        - {t: "gedrongen", n: "gedrongen"}
+        - {t: "zijnde,", n: "zijnde"}
+        - {t: "by", n: "bij"}
+        - {t: "ghemeynen", n: "gemenen"}
+        - {t: "accoorde,", n: "akkoorde"}
+        - {t: "deliberatie", n: "deliberatie"}
+        - {t: "ende", n: "ende"}
+        - {t: "ouerdraghe,", n: "overdrage"}
+      - tokens:
+        - {t: "den", n: "den"}
+        - {t: "Coninc", n: "koning"}
+        - {t: "van", n: "van"}
+        - {t: "Spaegnien", n: "Spanje"}
+        - {t: "verclaert", n: "verklaard"}
+        - {t: "hebben,", n: "hebben"}
+        - {t: "ende", n: "ende"}
+        - {t: "verclaren", n: "verklaren"}
+        - {t: "mits", n: "mits"}
+        - {t: "desen,", n: "dezen"}
+        - {t: "ipso", n: "ipso", ipa: {h1596: "ˈɪp.soː", modern: "ˈɪp.soː"}}
+        - {t: "jure,", n: "jure", ipa: {h1596: "ˈjy.rə", modern: "ˈjy.rə"}}
+        - {t: "vervallen", n: "vervallen"}
+        - {t: "van", n: "van"}
+        - {t: "zijne", n: "zijne"}
+        - {t: "Heerschappye,", n: "heerschappij"}
+        - {t: "gerechticheyt,", n: "gerechtigheid"}
+        - {t: "en", n: "en"}
+        - {t: "erffenisse", n: "erfenisse"}
+        - {t: "van", n: "van"}
+        - {t: "de", n: "de"}
+        - {t: "voorsz.", n: "voorschreven"}
+        - {t: "Landen:", n: "landen"}
+      - tokens:
+        - {t: "ende", n: "ende"}
+        - {t: "voortaene", n: "voortane"}
+        - {t: "van", n: "van"}
+        - {t: "egheene", n: "egene"}
+        - {t: "meyninghe", n: "meninge"}
+        - {t: "te", n: "te"}
+        - {t: "zijne", n: "zijne"}
+        - {t: "den", n: "den"}
+        - {t: "seluen", n: "zelven"}
+        - {t: "te", n: "te"}
+        - {t: "kennen", n: "kennen"}
+        - {t: "in", n: "in"}
+        - {t: "eenighe", n: "enige"}
+        - {t: "saken,", n: "zaken"}
+        - {t: "den", n: "den"}
+        - {t: "Prince,", n: "prins"}
+        - {t: "zijne", n: "zijne"}
+        - {t: "Hoocheyt,", n: "hoogheid"}
+        - {t: "Jurisdictie", n: "jurisdictie"}
+        - {t: "ende", n: "ende"}
+        - {t: "Domeynen", n: "domeinen"}
+        - {t: "van", n: "van"}
+        - {t: "dese", n: "deze"}
+        - {t: "voorsz.", n: "voorschreven"}
+        - {t: "landen", n: "landen"}
+        - {t: "raeckende,", n: "rakende"}
+      - tokens:
+        - {t: "sijnen", n: "zijnen"}
+        - {t: "naem", n: "naam"}
+        - {t: "als", n: "als"}
+        - {t: "Overheer", n: "overheer"}
+        - {t: "meer", n: "meer"}
+        - {t: "te", n: "te"}
+        - {t: "gebruycken", n: "gebruiken"}
+        - {t: "oft", n: "oft"}
+        - {t: "by", n: "bij"}
+        - {t: "yemanden", n: "iemanden"}
+        - {t: "toelaten", n: "toelaten"}
+        - {t: "gebruyct", n: "gebruikt"}
+        - {t: "te", n: "te"}
+        - {t: "worden", n: "worden"}
+      - tokens:
+        - {t: "Verclarende", n: "verklarende"}
+        - {t: "oock", n: "ook"}
+        - {t: "dien", n: "dien"}
+        - {t: "volghende", n: "volgende"}
+        - {t: "alle", n: "alle"}
+        - {t: "Officiers,", n: "officiers"}
+        - {t: "Justiciers,", n: "justiciers"}
+        - {t: "Smale", n: "smalle"}
+        - {t: "Heeren,", n: "heren"}
+        - {t: "Vassalen,", n: "vazallen"}
+        - {t: "ende", n: "ende"}
+        - {t: "alle", n: "alle"}
+        - {t: "andere", n: "andere"}
+        - {t: "Inghesetene", n: "ingezetene"}
+        - {t: "van", n: "van"}
+        - {t: "den", n: "den"}
+        - {t: "voorsz.", n: "voorschreven"}
+        - {t: "Lande,", n: "lande"}
+        - {t: "van", n: "van"}
+        - {t: "wat", n: "wat"}
+        - {t: "conditie", n: "conditie"}
+        - {t: "oft", n: "oft"}
+        - {t: "qualiteyt", n: "kwaliteit"}
+        - {t: "die", n: "die"}
+        - {t: "zijn,", n: "zijn"}
+      - tokens:
+        - {t: "voortaene", n: "voortane"}
+        - {t: "ontslaghen", n: "ontslagen"}
+        - {t: "vanden", n: "van den"}
+        - {t: "eede", n: "ede"}
+        - {t: "die", n: "die"}
+        - {t: "sy", n: "zij"}
+        - {t: "den", n: "den"}
+        - {t: "Coninck", n: "koning"}
+        - {t: "van", n: "van"}
+        - {t: "Spaegnien,", n: "Spanje"}
+        - {t: "als", n: "als"}
+        - {t: "Heere", n: "here"}
+        - {t: "van", n: "van"}
+        - {t: "dese", n: "deze"}
+        - {t: "voorsz.", n: "voorschreven"}
+        - {t: "Landen", n: "landen"}
+        - {t: "gheweest", n: "geweest"}
+        - {t: "hebbende,", n: "hebbende"}
+        - {t: "moghen", n: "mogen"}
+        - {t: "eenichsins", n: "enigszins"}
+        - {t: "ghedaen", n: "gedaan"}
+        - {t: "hebben", n: "hebben"}
+        - {t: "oft", n: "oft"}
+        - {t: "in", n: "in"}
+        - {t: "hem", n: "hem"}
+        - {t: "ghehouden", n: "gehouden"}
+        - {t: "wesen.", n: "wezen"}

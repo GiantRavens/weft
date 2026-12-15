@@ -111,7 +111,17 @@ shows no invitation.
 | Spanish | `spanish` | Columbus, 1493 | c1492 (first), modern | medium |
 | Portuguese | `portuguese` | Camões, Os Lusíadas I.1-3 | lisboa1540 (first), europeu, brasileiro | medium |
 | | | Caminha, letter of 1500 | lisboa1540 (first), europeu, brasileiro | medium |
+| Old Dutch | `middledutch` | Hebban olla vogala (about 1100) | odt1100 (first), classroom | low |
+| Middle Dutch | `middledutch` | Willem, Van den vos Reynaerde, the prologue and the opening (about 1260) | mnl1260 (first), classroom | medium |
 | Dutch | `dutch` | Linschoten | h1596 (first), modern | medium |
+| | | Wilhelmus (Geuzenliedboek 1581, c. 1570) | h1596 (first), modern | medium |
+| | | Plakkaat van Verlatinghe (States General, 1581), preamble and abjuration | h1596 (first), modern | medium |
+| | | Bredero, Spaanschen Brabander (1617), Act I verses 1 to 68 | h1596 (first), modern | medium |
+| | | Vondel, Lucifer (1654), Act I lines 1 to 43 | h1596 (first), modern | medium |
+| | | Multatuli, Max Havelaar (1860), chapter 1 opening | nl1860 (first), modern | medium |
+| Afrikaans | `afrikaans` | Marais, Winternag (1905) | standard (only) | medium |
+| | | Meurant, Zamenspraak (1861) | standard (only), labeled for 1861 | medium |
+| | | Celliers, Die vlakte (1908) | standard (only) | medium |
 | French | `french` | Montaigne | m1580 (first), modern | medium |
 | | | Declaration of the Rights of Man (1789) | fr1791 (first), modern | medium |
 | | | de Gouges, Rights of Woman (1791) | fr1791 (first), modern | medium |
@@ -819,20 +829,125 @@ Columbus's own Genoese and Portuguese-colored speech is not modeled.
 
 **Schemes.**
 - `h1596`, "Holland Dutch about 1596: Linschoten's day (approximate)": ij as [ei] kept apart from ei,
-  ui [øy], ou and au [ɔu], g [ɣ], -en with its n, final devoicing, trilled r.
+  ui [øy], ou and au [ɔu], g [ɣ], -en with its n, final devoicing, trilled r. The Wilhelmus (about
+  1570), the Plakkaat van Verlatinghe (1581), Bredero (1617) and Vondel (1654) use the same scheme
+  under their own labels; each manifest states how far its date lies from the model and what had
+  probably changed (ui opening toward [œy] and ij falling together with ei by the 1650s).
+- `nl1860`, "Dutch of the 1860s read aloud: Multatuli's day (approximate)": the modern vowels (ij and
+  ei merged as [ɛi], ui [œy]) with what formal reading kept and the grammars of the day prescribe: the n
+  of -en, ou [ɔu], g voiced, w [ʋ], a tongue-tip r. A scheme for the page read out, not for conversation.
 - `modern`, "Modern Standard Dutch".
+
+A token may carry `d`, a dialect spelling: where the print records a speaker's own dialect (the
+Antwerp Brabantic of Bredero's Jerolimo, moor for maar), the historical schemes sound `d` by the same
+letter rules and the modern scheme sounds the standard word `n`.
 
 **What it rests on.** The *Twe-spraack vande Nederduitsche letterkunst* (1584); de Heuiter,
 *Nederduitse orthographie* (1581); Schönfeld, *Historische grammatica van het Nederlands*, revised
-by van Loey (1959); de Vooys, *Geschiedenis van de Nederlandse taal* (1952) (module). Syllables and
-stress come from `pipeline/weft/data/nl_lexicon.yaml`.
+by van Loey (1959); de Vooys, *Geschiedenis van de Nederlandse taal* (1952) (module). For `nl1860`,
+Brill, *Nederlandsche spraakleer* (1846-1849) and te Winkel and de Vries, *Grondbeginselen der
+Nederlandsche spelling* (1863). Syllables and stress come from `pipeline/weft/data/nl_lexicon.yaml`.
 
 **Where it is weakest.** Whether ij was a diphthong or still [iː] in Amsterdam in 1596; the n of -en;
 the stress of French and Latin loans (manifest). The sound is computed from modern spelling, so the
-sharp-long and soft-long ee and oo are not shown.
+sharp-long and soft-long ee and oo are not shown. The Brabantic of Bredero is the playwright's comic
+respelling read by Holland letter rules, not a record of Antwerp speech.
+
+**Dutch of 1596 beside Afrikaans.** Afrikaans descends from the colloquial Hollandic of the Cape
+settlers of the 1650s to 1700s, two generations after Linschoten, so the 1596 scheme sits between it
+and modern Dutch, and the features split three ways. Closer to Afrikaans than modern Dutch is: the
+rounded ou [ɔu] (Afrikaans [œu], where the Netherlands has lowered it), the tongue-tip r, and two Holland
+features the module leaves unmodeled, initial s for z (the 1596 print wavers between seer and zeer;
+Afrikaans fixed seer, see, sewe) and the North Holland sk for sch (Afrikaans skip, skool). Closer to
+modern Dutch: the merger of ij with ei (Afrikaans y and ei are one sound), the lost n of -en (Afrikaans
+loop, mense), and the voiceless g. Matching neither: Afrikaans w as [v], ee and oo as the glides [iə]
+and [uə], aa backed to [ɑː], and the lost t of nag and lug. The Afrikaans merger of y and ei, both
+diphthongs, is consistent with the diphthongization of long i being well advanced in Holland speech by
+the mid-1600s; it supports the choice of [ei] over [iː] for 1596 only weakly, since the settlers' speech
+was already mixed. Sources: Schönfeld and van Loey (1959) on the Hollandic of the 17th century; le Roux
+and Pienaar, *Afrikaanse fonetiek* (1927), and de Villiers and Ponelis, *Afrikaanse klankleer* (1987),
+for Afrikaans. The Afrikaans module below sounds Marais's Winternag by the same descriptions.
 
 **What a specialist could improve.** Lexicon entries; the two long ee and oo, if a per-word source
-exists.
+exists; the 1860 scheme's r and the date at which ou lowered.
+
+## Middle Dutch
+
+**Schemes.**
+- `mnl1260`, "Middle Dutch of Flanders about 1260: Willem's day (approximate)": the sound is read from
+  the medieval spelling itself, not from a modern form. ij, y and i in an open syllable still [iː]; uu
+  and u in an open syllable [yː]; ie [iə] and oe [uə]; ou [ɔu]; ei [ɛi]; a, e and o lengthened in open
+  syllables; sc and sch [sk] at the start of a word, sch after a vowel already [s] (malsch, dietsche); g
+  and gh [ɣ], ch [x], h sounded where etymological, w bilabial; s voiced before a vowel at the start of a
+  word, between vowels and after a prefix; final -e a full syllable, -en with its n; trilled r.
+- `classroom`, "As read in Dutch classrooms today (not a reconstruction)": the modern Dutch letter
+  values applied to the medieval spelling, ij as [ɛi], ie as [i], oe as [u], sc as [sk].
+
+The token's `n` is the modern Dutch cognate, shown as a row and never sounded. `s` gives a normalized
+reading form (u for v, i for j, and u for the scribe's hu: the unetymological h of coastal Flemish writing
+is not sounded); `syl` gives syllables and stress where the rule errs, which it does on prefixed words
+(onghemaket against dinghen).
+
+**What it rests on.** Schönfeld and van Loey (1959); van Loey, *Middelnederlandse spraakkunst II,
+Klankleer* (1976); Franck, *Mittelniederländische Grammatik* (1910) (module). Syllables and stress
+come from `pipeline/weft/data/dum_lexicon.yaml`.
+
+**Where it is weakest.** The manuscripts of Van den vos Reynaerde (Comburg, Dyck) are a century
+younger than the poem. The glide values of ie and oe, the voicing of s, the date at which sch after a
+vowel simplified, and the quality of unstressed vowels other than e are the historical grammars'
+judgments, not readings any one scribe attests. A skeptic review on 2026-11-06 corrected the clitics te
+and ne, the medial s, the final sch, the n before x and the hypercorrect h; what remains is listed here. The Flemish lowering of i and u before r and l and the sharp-long against soft-long e and o are
+not modeled.
+
+**What a specialist could improve.** Lexicon entries; the vowel values for East Flanders against
+Brabant; a check of the rhymes against the scheme.
+
+## Old Dutch
+
+**Schemes.**
+- `odt1100`, "Old Dutch about 1100 (approximate)", for Hebban olla vogala: the sound values of the
+  Wachtendonck Psalms applied to the two lines. th still [θ], h sounded where etymological (hebban) and
+  silent where the scribe added it (hic, hinase: the edition's reading form drops it), u the back [u],
+  unstressed vowels not yet reduced (olla, nestas keep their a), length from the edition's macrons (nū, wē).
+- `classroom`, as for Middle Dutch.
+
+**What it rests on.** Quak and van der Horst, *Inleiding Oudnederlands* (2002); Schönfeld and van
+Loey (1959) (module).
+
+**Where it is weakest.** Two lines, in a hand writing at Rochester in Kent, with readings disputed word
+by word (hic, enda, unbidan) and features that may be West Flemish or Kentish Old English rather than
+Old Dutch; the vowel lengths are the edition's, since the scribe wrote none. `sound_confidence` is
+`low`.
+
+## Afrikaans
+
+**Schemes.**
+- `standard`, "Standard Afrikaans (the handbooks of 1927 and later)", the only scheme: y and ei [əi],
+  ui [œy], ou [œu]; ee and oo and e and o in a stressed open syllable [iə] and [uə], but the plain long
+  [eː] and [oː] before r (meer, oor), as eu is [øə] and [øː] before r; aa and stressed open a [ɑː]; short
+  i [ə], and the -ig- syllable [ə]; ê and ô [ɛː] and [ɔː]; g [x], voiced [ɣ] after r or l before a vowel
+  inside a root (berge) but not across a prefix or compound boundary (vergeet, weergalm); v [f]; w [v]
+  except after a consonant in the same onset (kwaad, twee); tj and dj the palatal stop [c], with n before
+  them [ɲ] (windjie); sj [ʃ]; final devoicing; trilled r. A lexicon entry may mark the second element of a
+  compound with ˌ, which keeps its full vowel and closes the root-internal rules at the boundary. The sound is computed from the standard spelling (`n`), which the Afrikaanse
+  Woordelys en Spelreëls fixed from 1917; Marais's 1905 print spells some words otherwise (wijd).
+
+**What it rests on.** Le Roux and Pienaar, *Afrikaanse fonetiek* (1927); de Villiers and Ponelis,
+*Afrikaanse klankleer* (1987); Wissing, "Afrikaans phonology" (Taalportaal) (module). Syllables and
+stress come from `pipeline/weft/data/af_lexicon.yaml`; compounds need an entry because the rule
+divides them as simple words.
+
+**Where it is weakest.** There is no description of Afrikaans before 1927, so the pronunciation of
+1905, when Winternag was written, is not separately recoverable and the scheme models the educated
+northern speech the first handbook records. The Western Cape uvular r, the raised northern a and e,
+vowel length before r and the casual loss of final t are not modeled. The adverb so is given the open
+[sɔː]; the dictionaries also record [suə], and a reader may prefer it. A skeptic review on 2026-11-06
+corrected the vowels before r, the w after t and d, the g across a prefix boundary and the -ig- syllable;
+the Meurant page sounds the Cape Dutch of 1861 with these standard values and says so. `sound_confidence` is `medium`:
+the sounds are documented, but by a generation later than the text.
+
+**What a specialist could improve.** Lexicon entries; a note on what the 1905 Transvaal speech of
+Marais's circle would have differed in, if a source exists.
 
 ## French
 

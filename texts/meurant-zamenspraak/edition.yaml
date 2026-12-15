@@ -1,0 +1,565 @@
+# Weft edition of the opening of L. H. Meurant's Zamenspraak tusschen Klaas Waarzegger en Jan Twyfelaar
+# (Cradock: J. S. Bold and Co., 1861), dialogue No. I, pages 5 to 6 of the pamphlet, from the beginning to
+# Klaas's "anders zal ik de helfte vergeet." The text is that of the 1973 facsimile of the 1861 pamphlet
+# (Suid-Afrikaanse Biblioteek, Herdrukreeks 3), read from the page images (sources/gb-scan-pa5.png,
+# gb-scan-pa6.png, 300 pixels wide, the largest Google Books serves without a session token) and checked
+# verbatim against Google Books' own OCR of the same pages (sources/gb-text-pa5.md, the accessible-text
+# view captured through a browser on 2026-11-06; see the manifest for why it is not fetched by weft acquire).
+# Where the OCR misreads the print, verify_corrections declares it: the print's dashes (binnen,—alwaar),
+# which the OCR drops or renders as a hyphen, and the closing bracket of a stage direction. The print's
+# italics (Holloway's Pille en Zalf, Spracie, Sukkelatie, Twintig Duizend, the stage directions) and its
+# typographic quotation marks are not reproduced; the quotes are given straight, as the OCR has them.
+#
+# Lines are Weft's division at the sentences; sections are the speakers' turns, in the print's order, with
+# the speaker label (KLAAS WAARZEGGER.—, JAN.—) as the section title rather than as tokens. The print
+# gives no label before the first speech, though its words (Goede morgen, neef Klaas) are Jan's.
+#
+#   t     the word as printed, punctuation attached ([KLAAS, Zalf,")
+#   n     the standard Afrikaans spelling of the same word form (Afrikaanse Woordelys en Spelreëls), from
+#         which the sound is computed: ik -> ek, zoo -> so, zal -> sal, binnen -> binne, kinderen -> kinders.
+#         Where the print keeps a Dutch form that standard Afrikaans does not have, n is the nearest
+#         spelling in Afrikaans letters that gives the sound, listed here: de (the article, sounded də),
+#         het (article and pronoun, sounded ət), je (jy, sounded jə), myn, zyn -> syn, paard, gaat -> gaan,
+#         klimt -> klim, zaalt -> saal, spreekt -> spreek, wordt -> word, heb -> het, kleine, nigge, hebbe,
+#         segge, seg, leg, west, over, vraag, klaag, perbeer, andere, grote, nieuwe, rooye -> rooie.
+#         For rooken and wagen the n is the Afrikaans word (rook, wa) and the sound of the print's form
+#         is given outright in ipa.
+#   p     punctuation the print sets off or that the module cannot split from the word: the dashes (—),
+#         "is ?", and the closing ".]" of a stage direction
+#   ipa   {standard: ipa} override for this occurrence: the forms whose sound the rule misreads (zoo as so,
+#         which standard Afrikaans says with the long open o of sô, not the gliding o the rule gives an open
+#         syllable; O! likewise), the Dutch inflections, and the -en of kinderen, rooken and wagen, kept
+#         in the sound as a schwa (Cape speech had dropped the n) while n gives the Afrikaans form
+work: meurant-zamenspraak
+joiner: ' '
+verify_in: sources/gb-text-pa5.md
+verify_strip: '\\'
+verify_corrections:
+- {ocr: "naar binnen, alwaar", print: "naar binnen, — alwaar", in: sources/gb-text-pa5.md}
+- {ocr: "rooken, -en", print: "rooken, — en", in: sources/gb-text-pa5.md}
+- {ocr: "aan :-]", print: "aan :—]", in: sources/gb-text-pa5.md}
+- {ocr: "gaat binnen.]", print: "gaat binnen .]", in: sources/gb-text-pa5.md}
+- {ocr: "segge,-jy", print: "segge, — jy", in: sources/gb-text-pa5.md}
+- {ocr: "noem, dit", print: "noem, — dit", in: sources/gb-text-pa5.md}
+- {ocr: "val,-ik", print: "val, — ik", in: sources/gb-text-pa5.md}
+sections:
+- id: '1'
+  title: "No. I. The scene (stage direction, in Dutch)"
+  lines:
+  - tokens:
+    - {t: "[KLAAS", n: "Klaas"}
+    - {t: "WAARZEGGER", n: "Waarsegger", ipa: {standard: "ˈvɑːr.sɛ.xər"}}
+    - {t: "klimt", n: "klim", ipa: {standard: "kləmt"}}
+    - {t: "voor", n: "voor"}
+    - {t: "de", n: "de"}
+    - {t: "deur", n: "deur"}
+    - {t: "van", n: "van"}
+    - {t: "Jan", n: "Jan"}
+    - {t: "Twyfelaar", n: "Twyfelaar"}
+    - {t: "af,", n: "af"}
+    - {t: "laat", n: "laat"}
+    - {t: "zyn", n: "syn"}
+    - {t: "paard", n: "paard"}
+    - {t: "voor", n: "voor"}
+    - {t: "de", n: "de"}
+    - {t: "deur", n: "deur"}
+    - {t: "staan,", n: "staan"}
+    - {t: "en", n: "en"}
+    - {t: "gaat", n: "gaan", ipa: {standard: "xɑːt"}}
+    - {t: "naar", n: "na", ipa: {standard: "nɑːr"}}
+    - {t: "binnen,", n: "binne", p: "—"}
+  - tokens:
+    - {t: "alwaar", n: "alwaar"}
+    - {t: "Jan", n: "Jan"}
+    - {t: "Twyfelaar", n: "Twyfelaar"}
+    - {t: "in", n: "in"}
+    - {t: "het", n: "het", ipa: {standard: "ət"}}
+    - {t: "voorhuis", n: "voorhuis"}
+    - {t: "zit", n: "sit"}
+    - {t: "te", n: "te"}
+    - {t: "rooken,", n: "rook", p: "—", ipa: {standard: "ˈruə.kə"}}
+    - {t: "en", n: "en"}
+    - {t: "Klaas", n: "Klaas"}
+    - {t: "hem", n: "hom", ipa: {standard: "hɛm"}}
+    - {t: "te", n: "te"}
+    - {t: "gemoet", n: "gemoet"}
+    - {t: "gaande,", n: "gaande"}
+    - {t: "spreekt", n: "spreek", ipa: {standard: "spriəkt"}}
+    - {t: "hem", n: "hom", ipa: {standard: "hɛm"}}
+    - {t: "aan", n: "aan", p: ":—]"}
+- id: '2'
+  title: "Jan Twyfelaar (the print gives no speaker label)"
+  lines:
+  - tokens:
+    - {t: "Goede", n: "goeie"}
+    - {t: "morgen,", n: "môre"}
+    - {t: "neef", n: "neef"}
+    - {t: "Klaas,", n: "Klaas"}
+    - {t: "ik", n: "ek"}
+    - {t: "heb", n: "het", ipa: {standard: "hɛp"}}
+    - {t: "jou", n: "jou"}
+    - {t: "al", n: "al"}
+    - {t: "lang", n: "lang"}
+    - {t: "verwagt,", n: "verwag", ipa: {standard: "fər.ˈvaxt"}}
+    - {t: "en", n: "en"}
+    - {t: "ik", n: "ek"}
+    - {t: "is", n: "is"}
+    - {t: "zoo", n: "so", ipa: {standard: "sɔː"}}
+    - {t: "reg", n: "reg"}
+    - {t: "bly", n: "bly"}
+    - {t: "dat", n: "dat"}
+    - {t: "je", n: "jy", ipa: {standard: "jə"}}
+    - {t: "my", n: "my"}
+    - {t: "tog", n: "tog"}
+    - {t: "kom", n: "kom"}
+    - {t: "besoek.", n: "besoek"}
+  - tokens:
+    - {t: "Wil", n: "wil"}
+    - {t: "jy", n: "jy"}
+    - {t: "nie", n: "nie"}
+    - {t: "afzaal", n: "afsaal"}
+    - {t: "nie?", n: "nie"}
+- id: '3'
+  title: "KLAAS WAARZEGGER.—"
+  lines:
+  - tokens:
+    - {t: "Ja", n: "ja"}
+    - {t: "oom,", n: "oom"}
+    - {t: "ik", n: "ek"}
+    - {t: "zal", n: "sal"}
+    - {t: "een", n: "'n"}
+    - {t: "kleine", n: "kleine"}
+    - {t: "rukkie", n: "rukkie"}
+    - {t: "afsaal.", n: "afsaal"}
+  - tokens:
+    - {t: "[Hy", n: "hy"}
+    - {t: "zaalt", n: "saal", ipa: {standard: "sɑːlt"}}
+    - {t: "af", n: "af"}
+    - {t: "en", n: "en"}
+    - {t: "gaat", n: "gaan", ipa: {standard: "xɑːt"}}
+    - {t: "binnen", n: "binne", p: ".]"}
+- id: '4'
+  title: "JAN TWYFELAAR.—"
+  lines:
+  - tokens:
+    - {t: "Wel,", n: "wel"}
+    - {t: "neef", n: "neef"}
+    - {t: "Klaas,", n: "Klaas"}
+    - {t: "en", n: "en"}
+    - {t: "hoe", n: "hoe"}
+    - {t: "gaat", n: "gaan", ipa: {standard: "xɑːt"}}
+    - {t: "het", n: "het", ipa: {standard: "ət"}}
+    - {t: "nog", n: "nog"}
+    - {t: "alles", n: "alles"}
+    - {t: "tuis?", n: "tuis"}
+  - tokens:
+    - {t: "Is", n: "is"}
+    - {t: "nigge", n: "nigge"}
+    - {t: "Saartje", n: "Saartjie"}
+    - {t: "en", n: "en"}
+    - {t: "de", n: "de"}
+    - {t: "kinderen", n: "kinders", ipa: {standard: "ˈkən.də.rə"}}
+    - {t: "nog", n: "nog"}
+    - {t: "fris?", n: "fris"}
+- id: '5'
+  title: "KLAAS.—"
+  lines:
+  - tokens:
+    - {t: "Zy", n: "sy"}
+    - {t: "is", n: "is"}
+    - {t: "nog", n: "nog"}
+    - {t: "redelyk", n: "redelik"}
+    - {t: "oom.", n: "oom"}
+  - tokens:
+    - {t: "Oom", n: "oom"}
+    - {t: "moet", n: "moet"}
+    - {t: "ook", n: "ook"}
+    - {t: "de", n: "de"}
+    - {t: "groetenis", n: "groetenis"}
+    - {t: "hebbe.", n: "hebbe"}
+  - tokens:
+    - {t: "Maar", n: "maar"}
+    - {t: "ik", n: "ek"}
+    - {t: "het", n: "het"}
+    - {t: "amper", n: "amper"}
+    - {t: "vergeet", n: "vergeet"}
+    - {t: "om", n: "om"}
+    - {t: "oom", n: "oom"}
+    - {t: "te", n: "te"}
+    - {t: "vraag", n: "vraag"}
+    - {t: "hoe", n: "hoe"}
+    - {t: "Tante", n: "tante"}
+    - {t: "Elsie", n: "Elsie"}
+    - {t: "is", n: "is", p: "?"}
+- id: '6'
+  title: "JAN.—"
+  lines:
+  - tokens:
+    - {t: "Wel,", n: "wel"}
+    - {t: "myn", n: "myn"}
+    - {t: "neef,", n: "neef"}
+    - {t: "wat", n: "wat"}
+    - {t: "zal", n: "sal"}
+    - {t: "ik", n: "ek"}
+    - {t: "jou", n: "jou"}
+    - {t: "segge,", n: "segge", p: "—"}
+    - {t: "jy", n: "jy"}
+    - {t: "weet", n: "weet"}
+    - {t: "mos", n: "mos"}
+    - {t: "wat", n: "wat"}
+    - {t: "een", n: "'n"}
+    - {t: "arme", n: "arme"}
+    - {t: "sukkelaar", n: "sukkelaar"}
+    - {t: "zy", n: "sy"}
+    - {t: "is.", n: "is"}
+  - tokens:
+    - {t: "Zy", n: "sy"}
+    - {t: "klaag", n: "klaag"}
+    - {t: "nog", n: "nog"}
+    - {t: "maar", n: "maar"}
+    - {t: "altoos", n: "altoos"}
+    - {t: "van", n: "van"}
+    - {t: "die", n: "die"}
+    - {t: "steek", n: "steek"}
+    - {t: "agter", n: "agter"}
+    - {t: "haar", n: "haar"}
+    - {t: "linker", n: "linker"}
+    - {t: "blat.", n: "blad"}
+  - tokens:
+    - {t: "En", n: "en"}
+    - {t: "ons", n: "ons"}
+    - {t: "weet", n: "weet"}
+    - {t: "nie", n: "nie"}
+    - {t: "meer", n: "meer"}
+    - {t: "wat", n: "wat"}
+    - {t: "te", n: "te"}
+    - {t: "doen", n: "doen"}
+    - {t: "nie.", n: "nie"}
+  - tokens:
+    - {t: "Ik", n: "ek"}
+    - {t: "het", n: "het"}
+    - {t: "die", n: "die"}
+    - {t: "kleine", n: "kleine"}
+    - {t: "rooye", n: "rooie"}
+    - {t: "dokterje", n: "doktertjie"}
+    - {t: "van", n: "van"}
+    - {t: "Cradock", n: "Cradock"}
+    - {t: "laat", n: "laat"}
+    - {t: "roep,", n: "roep"}
+    - {t: "en", n: "en"}
+    - {t: "nouw", n: "nou"}
+    - {t: "is", n: "is"}
+    - {t: "zy", n: "sy"}
+    - {t: "tog", n: "tog"}
+    - {t: "een", n: "'n"}
+    - {t: "klein", n: "klein"}
+    - {t: "beetje", n: "bietjie"}
+    - {t: "beter.", n: "beter"}
+- id: '7'
+  title: "Klaas.—"
+  lines:
+  - tokens:
+    - {t: "Waarom", n: "waarom"}
+    - {t: "perbeer", n: "perbeer"}
+    - {t: "oom", n: "oom"}
+    - {t: "nie", n: "nie"}
+    - {t: "\"Holloway's", n: "Holloway's"}
+    - {t: "Pille", n: "pille"}
+    - {t: "en", n: "en"}
+    - {t: "Zalf,\"", n: "salf"}
+    - {t: "of", n: "of"}
+    - {t: "een", n: "'n"}
+    - {t: "teelepel", n: "teelepel"}
+    - {t: "vol", n: "vol"}
+    - {t: "gestampte", n: "gestampte"}
+    - {t: "borrie", n: "borrie"}
+    - {t: "in", n: "in"}
+    - {t: "een", n: "'n"}
+    - {t: "koppie", n: "koppie"}
+    - {t: "water.", n: "water"}
+  - tokens:
+    - {t: "Saartje", n: "Saartjie"}
+    - {t: "had", n: "had"}
+    - {t: "ook", n: "ook"}
+    - {t: "zoo", n: "so", ipa: {standard: "sɔː"}}
+    - {t: "een", n: "'n"}
+    - {t: "steek,", n: "steek"}
+    - {t: "en", n: "en"}
+    - {t: "Holloway's", n: "Holloway's"}
+    - {t: "Pille", n: "pille"}
+    - {t: "het", n: "het"}
+    - {t: "haar", n: "haar"}
+    - {t: "heeltemal", n: "heeltemal"}
+    - {t: "fris", n: "fris"}
+    - {t: "gemaak.", n: "gemaak"}
+- id: '8'
+  title: "Jan.—"
+  lines:
+  - tokens:
+    - {t: "Maar", n: "maar"}
+    - {t: "ik", n: "ek"}
+    - {t: "is", n: "is"}
+    - {t: "tog", n: "tog"}
+    - {t: "altoos", n: "altoos"}
+    - {t: "zoo", n: "so", ipa: {standard: "sɔː"}}
+    - {t: "twyfelagtig", n: "twyfelagtig"}
+    - {t: "voor", n: "voor"}
+    - {t: "die", n: "die"}
+    - {t: "Engelsche", n: "Engelse"}
+    - {t: "Pille.", n: "pille"}
+  - tokens:
+    - {t: "Ik", n: "ek"}
+    - {t: "houw", n: "hou"}
+    - {t: "meer", n: "meer"}
+    - {t: "van", n: "van"}
+    - {t: "Pollegris", n: "Pollegris"}
+    - {t: "Pille.", n: "pille"}
+  - tokens:
+    - {t: "Maar", n: "maar"}
+    - {t: "dat", n: "dat"}
+    - {t: "ik", n: "ek"}
+    - {t: "van", n: "van"}
+    - {t: "de", n: "de"}
+    - {t: "os", n: "os"}
+    - {t: "op", n: "op"}
+    - {t: "de", n: "de"}
+    - {t: "ezel", n: "esel"}
+    - {t: "kom.", n: "kom"}
+  - tokens:
+    - {t: "Ik", n: "ek"}
+    - {t: "hoor", n: "hoor"}
+    - {t: "neef", n: "neef"}
+    - {t: "Klaas,", n: "Klaas"}
+    - {t: "dat", n: "dat"}
+    - {t: "jy", n: "jy"}
+    - {t: "nouw", n: "nou"}
+    - {t: "binne", n: "binne"}
+    - {t: "kort", n: "kort"}
+    - {t: "van", n: "van"}
+    - {t: "de", n: "de"}
+    - {t: "Baai", n: "Baai"}
+    - {t: "kom,", n: "kom"}
+  - tokens:
+    - {t: "en", n: "en"}
+    - {t: "de", n: "de"}
+    - {t: "mense", n: "mense"}
+    - {t: "praat", n: "praat"}
+    - {t: "hier", n: "hier"}
+    - {t: "zoo", n: "so", ipa: {standard: "sɔː"}}
+    - {t: "veel", n: "veel"}
+    - {t: "van", n: "van"}
+    - {t: "die", n: "die"}
+    - {t: "nieuwe", n: "nieuwe"}
+    - {t: "ding", n: "ding"}
+    - {t: "met", n: "met"}
+    - {t: "zoo", n: "so", ipa: {standard: "sɔː"}}
+    - {t: "een", n: "'n"}
+    - {t: "koddige", n: "koddige"}
+    - {t: "naam,", n: "naam"}
+    - {t: "Spracie,", n: "Spracie"}
+    - {t: "of", n: "of"}
+    - {t: "Sukkelatie,", n: "Sukkelatie"}
+    - {t: "of", n: "of"}
+    - {t: "zoo", n: "so", ipa: {standard: "sɔː"}}
+    - {t: "omtrent,", n: "omtrent"}
+    - {t: "wat", n: "wat"}
+    - {t: "is", n: "is"}
+    - {t: "het", n: "het", ipa: {standard: "ət"}}
+    - {t: "tog?", n: "tog"}
+  - tokens:
+    - {t: "hulle", n: "hulle"}
+    - {t: "seg", n: "seg"}
+    - {t: "dat", n: "dat"}
+    - {t: "kom", n: "kom"}
+    - {t: "van", n: "van"}
+    - {t: "de", n: "de"}
+    - {t: "Baai,", n: "Baai"}
+    - {t: "en", n: "en"}
+    - {t: "dat", n: "dat"}
+    - {t: "de", n: "de"}
+    - {t: "mense", n: "mense"}
+    - {t: "van", n: "van"}
+    - {t: "de", n: "de"}
+    - {t: "Baai", n: "Baai"}
+    - {t: "alleen", n: "alleen"}
+    - {t: "daarvoor", n: "daarvoor"}
+    - {t: "Twintig", n: "twintig"}
+    - {t: "Duizend", n: "duisend"}
+    - {t: "Ryksdaalders", n: "riksdaalders"}
+    - {t: "ingeteekend", n: "ingeteken", ipa: {standard: "ˈən.xə.tiə.kənt"}}
+    - {t: "het.", n: "het"}
+  - tokens:
+    - {t: "Vertel", n: "vertel"}
+    - {t: "my", n: "my"}
+    - {t: "tog", n: "tog"}
+    - {t: "van", n: "van"}
+    - {t: "die", n: "die"}
+    - {t: "ding,", n: "ding"}
+    - {t: "want", n: "want"}
+    - {t: "jy", n: "jy"}
+    - {t: "weet", n: "weet"}
+    - {t: "ik", n: "ek"}
+    - {t: "is", n: "is"}
+    - {t: "altoos", n: "altoos"}
+    - {t: "twyfelmoedig", n: "twyfelmoedig"}
+    - {t: "over", n: "over"}
+    - {t: "die", n: "die"}
+    - {t: "nieuwe", n: "nieuwe"}
+    - {t: "dinge.", n: "dinge"}
+- id: '9'
+  title: "Klaas.—"
+  lines:
+  - tokens:
+    - {t: "O!", n: "o"}
+    - {t: "wil", n: "wil"}
+    - {t: "oom", n: "oom"}
+    - {t: "daarvaan", n: "daarvan"}
+    - {t: "hoor?", n: "hoor"}
+  - tokens:
+    - {t: "Wel", n: "wel"}
+    - {t: "ik", n: "ek"}
+    - {t: "kan", n: "kan"}
+    - {t: "oom", n: "oom"}
+    - {t: "alles", n: "alles"}
+    - {t: "vertel,", n: "vertel"}
+    - {t: "van", n: "van"}
+    - {t: "stukkie", n: "stukkie"}
+    - {t: "tot", n: "tot"}
+    - {t: "beentje.", n: "beentjie"}
+  - tokens:
+    - {t: "Oom", n: "oom"}
+    - {t: "weet", n: "weet"}
+    - {t: "mos", n: "mos"}
+    - {t: "wel,", n: "wel"}
+    - {t: "dat", n: "dat"}
+    - {t: "daar", n: "daar"}
+    - {t: "een", n: "'n"}
+    - {t: "dorp", n: "dorp"}
+    - {t: "is,", n: "is"}
+    - {t: "wat", n: "wat"}
+    - {t: "hulle", n: "hulle"}
+    - {t: "Kaapstad", n: "Kaapstad"}
+    - {t: "noem,", n: "noem", p: "—"}
+  - tokens:
+    - {t: "dit", n: "dit"}
+    - {t: "leg", n: "leg"}
+    - {t: "reg", n: "reg"}
+    - {t: "west", n: "west"}
+    - {t: "van", n: "van"}
+    - {t: "hier", n: "hier"}
+    - {t: "van", n: "van"}
+    - {t: "daan,", n: "daan"}
+    - {t: "veertig", n: "veertig"}
+    - {t: "schofte", n: "skofte"}
+    - {t: "met", n: "met"}
+    - {t: "de", n: "de"}
+    - {t: "ossen", n: "osse"}
+    - {t: "wagen,", n: "wa", ipa: {standard: "ˈvɑː.xə"}}
+    - {t: "en", n: "en"}
+    - {t: "dan", n: "dan"}
+    - {t: "moet", n: "moet"}
+    - {t: "een", n: "'n"}
+    - {t: "mens", n: "mens"}
+    - {t: "niks", n: "niks"}
+    - {t: "verzuim", n: "versuim"}
+    - {t: "nie.", n: "nie"}
+  - tokens:
+    - {t: "Wel,", n: "wel"}
+    - {t: "oom,", n: "oom"}
+    - {t: "in", n: "in"}
+    - {t: "de", n: "de"}
+    - {t: "Kaapstad", n: "Kaapstad"}
+    - {t: "woon", n: "woon"}
+    - {t: "de", n: "de"}
+    - {t: "Gouverneur", n: "goewerneur"}
+    - {t: "en", n: "en"}
+    - {t: "andere", n: "andere"}
+    - {t: "groote", n: "grote"}
+    - {t: "lui,", n: "lui"}
+  - tokens:
+    - {t: "en", n: "en"}
+    - {t: "daar", n: "daar"}
+    - {t: "is", n: "is"}
+    - {t: "ook", n: "ook"}
+    - {t: "al", n: "al"}
+    - {t: "de", n: "de"}
+    - {t: "groote", n: "grote"}
+    - {t: "kantore,", n: "kantore"}
+    - {t: "en", n: "en"}
+    - {t: "daar", n: "daar"}
+    - {t: "wordt", n: "word", ipa: {standard: "vɔrt"}}
+    - {t: "ook", n: "ook"}
+    - {t: "al", n: "al"}
+    - {t: "de", n: "de"}
+    - {t: "wette", n: "wette"}
+    - {t: "gemaak", n: "gemaak"}
+    - {t: "in", n: "in"}
+    - {t: "die", n: "die"}
+    - {t: "Parlement.", n: "parlement"}
+- id: '10'
+  title: "Jan,—"
+  lines:
+  - tokens:
+    - {t: "Wag", n: "wag"}
+    - {t: "tog,", n: "tog"}
+    - {t: "neef", n: "neef"}
+    - {t: "Klaas,", n: "Klaas"}
+    - {t: "dat", n: "dat"}
+    - {t: "ik", n: "ek"}
+    - {t: "jou", n: "jou"}
+    - {t: "in", n: "in"}
+    - {t: "de", n: "de"}
+    - {t: "rede", n: "rede"}
+    - {t: "val,", n: "val", p: "—"}
+  - tokens:
+    - {t: "ik", n: "ek"}
+    - {t: "het", n: "het"}
+    - {t: "zoo", n: "so", ipa: {standard: "sɔː"}}
+    - {t: "veel", n: "veel"}
+    - {t: "van", n: "van"}
+    - {t: "de", n: "de"}
+    - {t: "Parlement", n: "parlement"}
+    - {t: "gehoor", n: "gehoor"}
+    - {t: "wat", n: "wat"}
+    - {t: "de", n: "de"}
+    - {t: "wette", n: "wette"}
+    - {t: "maak;", n: "maak"}
+    - {t: "hoe", n: "hoe"}
+    - {t: "een", n: "'n"}
+    - {t: "kerel", n: "kêrel"}
+    - {t: "is", n: "is"}
+    - {t: "hy", n: "hy"}
+    - {t: "tog?", n: "tog"}
+  - tokens:
+    - {t: "Is", n: "is"}
+    - {t: "hy", n: "hy"}
+    - {t: "een", n: "'n"}
+    - {t: "Kaapenaar?", n: "Kapenaar"}
+- id: '11'
+  title: "KLAAS.—"
+  lines:
+  - tokens:
+    - {t: "Geduld", n: "geduld"}
+    - {t: "tog,", n: "tog"}
+    - {t: "oom", n: "oom"}
+    - {t: "Jan,", n: "Jan"}
+    - {t: "en", n: "en"}
+    - {t: "ik", n: "ek"}
+    - {t: "zal", n: "sal"}
+    - {t: "jou", n: "jou"}
+    - {t: "alles", n: "alles"}
+    - {t: "vertel;", n: "vertel"}
+  - tokens:
+    - {t: "maar", n: "maar"}
+    - {t: "oom", n: "oom"}
+    - {t: "moet", n: "moet"}
+    - {t: "my", n: "my"}
+    - {t: "nie", n: "nie"}
+    - {t: "hinder", n: "hinder"}
+    - {t: "nie,", n: "nie"}
+    - {t: "anders", n: "anders"}
+    - {t: "zal", n: "sal"}
+    - {t: "ik", n: "ek"}
+    - {t: "de", n: "de"}
+    - {t: "helfte", n: "helfte"}
+    - {t: "vergeet.", n: "vergeet"}

@@ -1,0 +1,74 @@
+work: marais-winternag
+title: 'Winternag (1905): Eugène N. Marais, the two stanzas, the first poem of the Second Afrikaans Language Movement'
+short_title: Winternag
+author: Eugène Nielen Marais (1871-1936)
+language: af
+lang_name: Afrikaans of 1905
+kind: poetry
+wikipedia: {title: "Eugène Marais", match: author}     # no article on the poem itself in the English or the Afrikaans Wikipedia (checked 2026-11-06)
+prefix: wn                        # wn.<stanza>.<line>[.<token>]
+urn: urn:weft:af:marais.winternag   # Weft-local identifier
+unit: section                     # the check asks every stanza-line unit for a metre; Afrikaans accentual verse is left unscanned, so the stanzas are sections, as La Marseillaise's couplets are
+section_noun: stanza
+written:
+  year: 1905
+  display: '1905'
+  label: written at Pretoria in 1905 and printed in Marais's newspaper Land en Volk on 23 June 1905, three years after the end of the
+    South African War; reprinted by Gustav Preller in De Volkstem that year as evidence that Afrikaans could carry poetry
+status: phase-0
+extent: {is: whole, of: "the two stanzas, 18 lines; the whole poem"}
+pilot:
+  sections:
+  - '1'
+  - '2'
+edition:
+  id: dbnl-vw1984
+  name: 'Eugène N. Marais, Versamelde werke, ed. Leon Rousseau (Pretoria: Van Schaik, 1984), volume 2, pages 1013-1014, Winternag; DBNL
+    plain-text file of the whole edition (mara002vers01), the poem in the standardized spelling of the 1934 Versamelde Gedigte'
+  format: weft-edition
+  file: edition.yaml
+  license: Marais's text (1905; Marais d. 1936) is public domain; Rousseau's 1984 apparatus is in copyright and is set aside; DBNL digitization
+    used as a witness only; Weft line division and standard spellings CC BY-SA 4.0
+treebank: null                    # no treebank for Afrikaans verse of 1905; lemma, morphology and gloss by hand against HAT and WAT, draft
+schemes:
+- standard
+scheme_labels:
+  standard: 'Standard Afrikaans (the handbooks of 1927 and later); Marais''s Transvaal speech of 1905 is not separately recoverable'
+sound_confidence: medium
+sources_extra:
+- id: dbnl-vw1984-text
+  name: 'Eugène Marais, Versamelde werke, ed. Leon Rousseau (1984), DBNL plain-text file of the whole edition (mara002vers01, exemplaar
+    universiteitsbibliotheek Leiden 1752 B 10-11); Winternag at pages 1013-1014. The verify source of edition.yaml'
+  file: sources/dbnl-vw1984.txt
+  url: https://www.dbnl.org/nieuws/text.php?id=mara002vers01
+  sha256: a6a5ad8297032eb824cf1567c3bbaf9a090aa915fb829221bc909c53d2c907fe
+  license: Marais's text public domain (d. 1936); the 1984 edition's apparatus in copyright and not used; DBNL terms of use apply to the
+    digitization (https://www.dbnl.org/overdbnl/gebruiksvoorwaarden.php)
+  license_url: https://www.dbnl.org/tekst/mara002vers01_01/mara002vers01_01_0118.php
+translations:
+- id: weft-editorial
+  kind: editorial
+  translator: Weft editorial translation, draft
+  year: 2026
+  form: prose, line group by line group, literal; skade is rendered as damage, not shade
+  license: CC BY-SA 4.0
+predicted_gaps:
+- 'the text is Rousseau''s 1984 printing, which follows Van Schaik''s Versamelde Gedigte (1934) in the standardized spelling (wyd, doflig,
+  wysie); the Land en Volk print of 23 June 1905 was not found online and was not seen, so the 1905 spelling (said to have followed Dutch
+  conventions in part, such as ij for the later y) is not shown; a scan of the 1905 newspaper or of Gedigte (Nasionale Pers, 1925) would
+  let t carry the print and n the standard'
+- 'Rousseau states that he began lines with a small letter throughout and made four named changes in other poems; the capitals at the
+  heads of lines here are therefore his, and the 1958 radio-script text on the multilingual Wikisource (Die wonder van Afrikaans) writes
+  dof-lig with a hyphen and no comma after maat, so the punctuation of the two witnesses differs in small points'
+- 'no treebank; lemma, morphology (Universal Dependencies features, after UD Afrikaans-AfriBooms) and gloss by hand against the
+  Handwoordeboek van die Afrikaanse Taal, draft'
+- 'the sound is the standard Afrikaans of the handbooks (le Roux and Pienaar, 1927, onward), each word said alone; the Transvaal speech of
+  1905 is not separately described, and the Western Cape uvular r, the raising of a and e before some consonants, the lengthening before r,
+  and connected-speech reductions are not modeled; the module reads w after a syllable-final s of the word before it as [w], which is wrong
+  in the compound ooswind, so that token carries its sound outright'
+- 'no public-domain English translation is known; the English versions in the Wikipedia article on Marais (J. W. Marchant, Farrell Hope,
+  At de Lange) are free verse renderings whose rights are not established on the page, so Weft gives a literal editorial translation
+  instead; a published translation such as one in an anthology of South African verse could be named as a reference once identified'
+- 'the usual reading, that brande and skade speak of the veld scorched in the South African War, is an inference from the date and from
+  Marais''s politics; the poem names neither the war nor the farms'
+- "the adverb so is sounded with the open [sɔː]; the dictionaries also give [suə], and the module chooses between them by convention, not evidence"
