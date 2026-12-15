@@ -1,0 +1,1496 @@
+# Weft edition of Jan F. E. Celliers, Die vlakte, the title poem of Die vlakte en andere gedigte (Pretoria:
+# Volkstem-drukkerij, 1908), pp. 21-24, in the DBNL transcription of the first printing (sources/dbnl1908.php);
+# each line is checked verbatim against that file after its HTML tags are stripped. The six stanzas are the
+# blank-line groups of the print (the break before Als die son falls on the page break, which DBNL does not mark;
+# the 1917 print shows it). The dash the print sets at the head of four lines and before the last words
+# (wijd - in sij majesteit) rides as p on the token before it, as Weft's French verse carries set-off punctuation.
+#   t     the word as printed in 1908, punctuation attached (gesus,); the elided d' is its own token, glued
+#         to its word where the print runs them together (d'geheim)
+#   n     the standard spelling of the same word form (Afrikaanse Woordelys en Spelreëls), from which the sound
+#         is computed (pipeline/weft/afrikaans.py with pipeline/weft/data/af_lexicon.yaml): ik > ek, mij > my,
+#         wijd > wyd, so's > soos, o'er > oor, staat > staan. A Dutch form Afrikaans did not keep (kwam, brag,
+#         der, gewend 'giving', kome, grote, ende) stays as printed with only its letters normalized; the notes say so
+#   ipa   {standard: ipa} override for this occurrence: the elided d', 't, 'k and 'n (= en); the clipped rhymes
+#         ongehoor and ongestoor; waa'tre; o'erend; the exclamation O; ongesien, ongewek and breedte, where the
+#         module's letter rules read n before the prefix ge- as [ŋ] and dt as two sounds; aangesweef (the same n);
+#         weergalm, where the voicing of g after r is applied across the compound boundary; perde-kommande and
+#         sterregewemel, whose main stress falls on the first element
+#   p     a dash the print sets off by a space
+# One transcription slip is declared below (verify_corrections): DBNL's kolossaai for the print's kolossaal.
+work: celliers-die-vlakte
+joiner: ' '
+verify_in: sources/dbnl1908.php
+verify_strip: <[^>]+>|&nbsp;
+verify_corrections:
+- ocr: kolossaai
+  print: kolossaal
+  in: sources/dbnl1908.php
+- ocr: l&ecirc;
+  print: lê
+  in: sources/dbnl1908.php
+sections:
+- id: '1'
+  title: Stanza 1
+  lines:
+  - tokens:
+    - t: Ik
+      n: Ek
+    - t: slaap
+      n: slaap
+    - t: in
+      n: in
+    - t: die
+      n: die
+    - t: rus
+      n: rus
+    - t: van
+      n: van
+    - t: die
+      n: die
+    - t: eeuwe
+      n: eeue
+    - t: gesus,
+      n: gesus
+  - tokens:
+    - t: ongesien,
+      n: ongesien
+      ipa:
+        standard: ɔn.xə.ˈsin
+    - t: ongehoor,
+      n: ongehoor
+      ipa:
+        standard: ɔn.xə.ˈhuər
+  - tokens:
+    - t: en
+      n: en
+    - t: dof
+      n: dof
+    - t: en
+      n: en
+    - t: loom
+      n: loom
+    - t: in
+      n: in
+    - t: mij
+      n: my
+    - t: sonne-droom,
+      n: sonnedroom
+  - tokens:
+    - t: ongewek,
+      n: ongewek
+      ipa:
+        standard: ɔn.xə.ˈvɛk
+    - t: ongestoor.
+      n: ongestoor
+      ipa:
+        standard: ɔn.xə.ˈstuər
+  - tokens:
+    - t: Tot
+      n: Tot
+    - t: die
+      n: die
+    - t: ijl-blouwe
+      n: ylbloue
+    - t: bande
+      n: bande
+    - t: der
+      n: der
+    - t: ver-verre
+      n: ver-verre
+    - t: rande
+      n: rande
+  - tokens:
+    - t: skuif
+      n: skuif
+    - t: mij
+      n: my
+    - t: breedte
+      n: breedte
+      ipa:
+        standard: ˈbriə.tə
+    - t: uit,
+      n: uit
+  - tokens:
+    - t: wijd-kringend
+      n: wydkringend
+    - t: aan
+      n: aan
+    - t: d'
+      n: die
+      ipa:
+        standard: d
+    - t: puur
+      n: puur
+    - t: alomwelwend
+      n: alomwelwend
+    - t: asuur
+      n: asuur
+  - tokens:
+    - t: dat
+      n: dat
+    - t: mij
+      n: my
+    - t: swijgend
+      n: swygend
+    - t: omsluit.
+      n: omsluit
+- id: '2'
+  title: Stanza 2
+  lines:
+  - tokens:
+    - t: Die
+      n: Die
+    - t: aarde
+      n: aarde
+    - t: was
+      n: was
+    - t: jong
+      n: jong
+    - t: toen
+      n: toe
+    - t: mij
+      n: my
+    - t: bodem
+      n: bodem
+    - t: sig
+      n: sig
+    - t: wrong
+      n: wrong
+  - tokens:
+    - t: uit
+      n: uit
+    - t: die
+      n: die
+    - t: diep
+      n: diep
+    - t: van
+      n: van
+    - t: d'
+      n: die
+      ipa:
+        standard: d
+    - t: meer;
+      n: meer
+  - tokens:
+    - t: en
+      n: en
+    - t: die
+      n: die
+    - t: waa'tre
+      n: waters
+      ipa:
+        standard: ˈvɑː.trə
+    - t: o'erswewend
+      n: oorswewend
+    - t: kwam
+      n: kwam
+    - t: lewenskrag
+      n: lewenskrag
+    - t: gewend
+      n: gewend
+  - tokens:
+    - t: die
+      n: die
+    - t: gees
+      n: gees
+    - t: van
+      n: van
+    - t: die
+      n: die
+    - t: Heer.
+      n: Heer
+  - tokens:
+    - t: Uit
+      n: Uit
+    - t: die
+      n: die
+    - t: woelende
+      n: woelende
+    - t: nag
+      n: nag
+    - t: van
+      n: van
+    - t: haar
+      n: haar
+    - t: jeugdige
+      n: jeugdige
+    - t: krag
+      n: krag
+  - tokens:
+    - t: brag
+      n: brag
+    - t: die
+      n: die
+    - t: aarde
+      n: aarde
+    - t: voort
+      n: voort
+  - tokens:
+    - t: Lewiatansgeslagte,
+      n: Lewiatansgeslagte
+    - t: geweldig
+      n: geweldig
+    - t: van
+      n: van
+    - t: kragte,
+      n: kragte
+      p: '-'
+  - tokens:
+    - t: storm-ontruk
+      n: storm-ontruk
+    - t: aan
+      n: aan
+    - t: haar
+      n: haar
+    - t: skoot.
+      n: skoot
+  - tokens:
+    - t: Diep
+      n: Diep
+    - t: in
+      n: in
+    - t: mij
+      n: my
+    - t: gesteente
+      n: gesteente
+    - t: berg
+      n: berg
+    - t: ik
+      n: ek
+    - t: hul
+      n: hul
+    - t: gebeente
+      n: gebeente
+  - tokens:
+    - t: d'
+      n: die
+      glue: true
+      ipa:
+        standard: d
+    - t: geheim
+      n: geheim
+    - t: van
+      n: van
+    - t: hul
+      n: hul
+    - t: lewe
+      n: lewe
+    - t: en
+      n: en
+    - t: lot;
+      n: lot
+  - tokens:
+    - t: maar
+      n: maar
+    - t: gewek
+      n: gewek
+    - t: uit
+      n: uit
+    - t: die
+      n: die
+    - t: sode
+      n: sode
+    - t: herleef
+      n: herleef
+    - t: uit
+      n: uit
+    - t: die
+      n: die
+    - t: dode,
+      n: dode
+  - tokens:
+    - t: naar
+      n: na
+    - t: d'
+      n: die
+      glue: true
+      ipa:
+        standard: d
+    - t: eeuwig
+      n: ewig
+    - t: hernieuwingsgebod,
+      n: hernuwingsgebod
+  - tokens:
+    - t: die
+      n: die
+    - t: stof
+      n: stof
+    - t: van
+      n: van
+    - t: d'
+      n: die
+      ipa:
+        standard: d
+    - t: verlede
+      n: verlede
+    - t: in
+      n: in
+    - t: vorme
+      n: vorme
+    - t: van
+      n: van
+    - t: d'
+      n: die
+      ipa:
+        standard: d
+    - t: heden,
+      n: hede
+  - tokens:
+    - t: in
+      n: in
+    - t: eindeloos
+      n: eindeloos
+    - t: kome
+      n: kome
+    - t: en
+      n: en
+    - t: gaan;
+      n: gaan
+  - tokens:
+    - t: wat
+      n: wat
+    - t: die
+      n: die
+    - t: dood
+      n: dood
+    - t: mij
+      n: my
+    - t: vertrouwt,
+      n: vertrou
+    - t: ik
+      n: ek
+    - t: bewaar
+      n: bewaar
+    - t: '''t'
+      n: dit
+      ipa:
+        standard: t
+    - t: als
+      n: as
+    - t: goud,
+      n: goud
+  - tokens:
+    - t: en
+      n: en
+    - t: geen
+      n: geen
+    - t: grein
+      n: grein
+    - t: die
+      n: die
+    - t: '''k'
+      n: ek
+      ipa:
+        standard: k
+    - t: verlore
+      n: verlore
+    - t: laat
+      n: laat
+    - t: gaan.
+      n: gaan
+- id: '3'
+  title: Stanza 3
+  lines:
+  - tokens:
+    - t: Als
+      n: As
+    - t: die
+      n: die
+    - t: son
+      n: son
+    - t: o'er
+      n: oor
+    - t: mij
+      n: my
+    - t: vloer
+      n: vloer
+    - t: in
+      n: in
+    - t: die
+      n: die
+    - t: more
+      n: môre
+    - t: kom
+      n: kom
+    - t: loer
+      n: loer
+  - tokens:
+    - t: en
+      n: en
+    - t: die
+      n: die
+    - t: douw
+      n: dou
+    - t: van
+      n: van
+    - t: mij
+      n: my
+    - t: lippe
+      n: lippe
+    - t: kus,
+      n: kus
+  - tokens:
+    - t: dan
+      n: dan
+    - t: draai
+      n: draai
+    - t: ik
+      n: ek
+    - t: mij
+      n: my
+    - t: stom
+      n: stom
+    - t: met
+      n: met
+    - t: '''n'
+      n: '''n'
+    - t: glimlag
+      n: glimlag
+    - t: om
+      n: om
+  - tokens:
+    - t: en
+      n: en
+    - t: lê
+      n: lê
+    - t: maar
+      n: maar
+    - t: weer
+      n: weer
+    - t: stil
+      n: stil
+    - t: in
+      n: in
+    - t: mij
+      n: my
+    - t: rus.
+      n: rus
+  - tokens:
+    - t: Hoog
+      n: Hoog
+    - t: bowe
+      n: bowe
+    - t: die
+      n: die
+    - t: kim
+      n: kim
+    - t: op
+      n: op
+    - t: sij
+      n: sy
+    - t: troon
+      n: troon
+    - t: geklim,
+      n: geklim
+  - tokens:
+    - t: is
+      n: is
+    - t: hij
+      n: hy
+    - t: heer
+      n: heer
+    - t: van
+      n: van
+    - t: lewe
+      n: lewe
+    - t: en
+      n: en
+    - t: dood;
+      n: dood
+  - tokens:
+    - t: naar
+      n: na
+    - t: wil
+      n: wil
+    - t: en
+      n: en
+    - t: luim
+      n: luim
+    - t: geef
+      n: gee
+    - t: hij,
+      n: hy
+    - t: skraal
+      n: skraal
+    - t: of
+      n: of
+    - t: ruim,
+      n: ruim
+  - tokens:
+    - t: verderf
+      n: verderf
+    - t: of
+      n: of
+    - t: lewensbrood.
+      n: lewensbrood
+  - tokens:
+    - t: Uit
+      n: Uit
+    - t: gloeiende
+      n: gloeiende
+    - t: sfeer
+      n: sfeer
+    - t: brand
+      n: brand
+    - t: hij
+      n: hy
+    - t: wreed
+      n: wreed
+    - t: op
+      n: op
+    - t: mij
+      n: my
+    - t: neer
+      n: neer
+  - tokens:
+    - t: tot
+      n: tot
+    - t: mij
+      n: my
+    - t: naaktheid
+      n: naaktheid
+    - t: kraak
+      n: kraak
+    - t: en
+      n: en
+    - t: skroei,
+      n: skroei
+  - tokens:
+    - t: en
+      n: en
+    - t: mij
+      n: my
+    - t: koorsige
+      n: koorsige
+    - t: asem
+      n: asem
+    - t: in
+      n: in
+    - t: bewende
+      n: bewende
+    - t: wasem
+      n: wasem
+  - tokens:
+    - t: al
+      n: al
+    - t: hijgend
+      n: hygend
+    - t: mij
+      n: my
+    - t: bors
+      n: bors
+    - t: ontvloei.
+      n: ontvloei
+  - tokens:
+    - t: In
+      n: In
+    - t: sij
+      n: sy
+    - t: skaduwtje
+      n: skadutjie
+    - t: rond-om
+      n: rondom
+    - t: sij
+      n: sy
+    - t: stam
+      n: stam
+    - t: op
+      n: op
+    - t: die
+      n: die
+    - t: grond
+      n: grond
+  - tokens:
+    - t: staat
+      n: staan
+    - t: '''n'
+      n: '''n'
+    - t: eensame
+      n: eensame
+    - t: dorenboom,
+      n: dorenboom
+  - tokens:
+    - t: so's
+      n: soos
+    - t: die
+      n: die
+    - t: Stilte
+      n: Stilte
+    - t: op
+      n: op
+    - t: haar
+      n: haar
+    - t: troon,
+      n: troon
+    - t: met
+      n: met
+    - t: doorne
+      n: doorne
+    - t: gekroon,
+      n: gekroon
+  - tokens:
+    - t: wat
+      n: wat
+    - t: roerloos
+      n: roerloos
+    - t: die
+      n: die
+    - t: eeuwe
+      n: eeue
+    - t: verdroom.
+      n: verdroom
+  - tokens:
+    - t: Geen
+      n: Geen
+    - t: drop
+      n: drop
+    - t: v'r
+      n: vir
+    - t: die
+      n: die
+    - t: dors
+      n: dors
+    - t: aan
+      n: aan
+    - t: mij
+      n: my
+    - t: stofdroge
+      n: stofdroë
+    - t: bors,
+      n: bors
+  - tokens:
+    - t: mij
+      n: my
+    - t: kinders
+      n: kinders
+    - t: versmag
+      n: versmag
+    - t: en
+      n: en
+    - t: beswijk,
+      n: beswyk
+  - tokens:
+    - t: en
+      n: en
+    - t: die
+      n: die
+    - t: stowwe
+      n: stowwe
+    - t: staan
+      n: staan
+    - t: so's
+      n: soos
+    - t: hul
+      n: hul
+    - t: trek
+      n: trek
+    - t: en
+      n: en
+    - t: gaan
+      n: gaan
+  - tokens:
+    - t: om
+      n: om
+    - t: mij
+      n: my
+    - t: skrale
+      n: skrale
+    - t: dis
+      n: dis
+    - t: te
+      n: te
+    - t: ontwijk.
+      n: ontwyk
+- id: '4'
+  title: Stanza 4
+  lines:
+  - tokens:
+    - t: So's
+      n: Soos
+    - t: '''n'
+      n: '''n'
+    - t: vlokkie
+      n: vlokkie
+    - t: skuim
+      n: skuim
+    - t: uit
+      n: uit
+    - t: die
+      n: die
+    - t: sfeere
+      n: sfere
+    - t: se
+      n: se
+    - t: ruim
+      n: ruim
+  - tokens:
+    - t: kom
+      n: kom
+    - t: '''n'
+      n: '''n'
+    - t: wolkie
+      n: wolkie
+    - t: aangesweef,
+      n: aangesweef
+      ipa:
+        standard: ˈɑːn.xə.swiəf
+  - tokens:
+    - t: maar
+      n: maar
+    - t: hij
+      n: hy
+    - t: groei
+      n: groei
+    - t: in
+      n: in
+    - t: die
+      n: die
+    - t: blouw
+      n: blou
+    - t: tot
+      n: tot
+    - t: '''n'
+      n: '''n'
+    - t: stapelbouw
+      n: stapelbou
+  - tokens:
+    - t: van
+      n: van
+    - t: marmer
+      n: marmer
+    - t: wat
+      n: wat
+    - t: krul
+      n: krul
+    - t: en
+      n: en
+    - t: leef,
+      n: leef
+      p: '-'
+  - tokens:
+    - t: kolossaal
+      n: kolossaal
+    - t: monument
+      n: monument
+    - t: op
+      n: op
+    - t: sij
+      n: sy
+    - t: swart
+      n: swart
+    - t: fondament,
+      n: fondament
+  - tokens:
+    - t: waar
+      n: waar
+    - t: die
+      n: die
+    - t: bliksem
+      n: bliksem
+    - t: in
+      n: in
+    - t: brul
+      n: brul
+    - t: en
+      n: en
+    - t: beef.
+      n: beef
+  - tokens:
+    - t: En
+      n: En
+    - t: O,
+      n: O
+      ipa:
+        standard: oː
+    - t: met
+      n: met
+    - t: mij
+      n: my
+    - t: is
+      n: is
+    - t: die
+      n: die
+    - t: windjes
+      n: windjies
+    - t: blij,
+      n: bly
+  - tokens:
+    - t: hul
+      n: hul
+    - t: spring
+      n: spring
+    - t: uit
+      n: uit
+    - t: die
+      n: die
+    - t: stof
+      n: stof
+    - t: o'erend,
+      n: orent
+      ipa:
+        standard: o.ˈrɛnt
+  - tokens:
+    - t: en
+      n: en
+    - t: wals
+      n: wals
+    - t: en
+      n: en
+    - t: draai
+      n: draai
+    - t: in
+      n: in
+    - t: dwarrelswaai
+      n: dwarrelswaai
+  - tokens:
+    - t: o'er
+      n: oor
+    - t: mij
+      n: my
+    - t: vloer,
+      n: vloer
+    - t: van
+      n: van
+    - t: end
+      n: end
+    - t: tot
+      n: tot
+    - t: end;
+      n: end
+  - tokens:
+    - t: die
+      n: die
+    - t: gras
+      n: gras
+    - t: skud
+      n: skud
+    - t: hul
+      n: hul
+    - t: wakker
+      n: wakker
+    - t: om
+      n: om
+    - t: same
+      n: same
+    - t: te
+      n: te
+    - t: jakker
+      n: jakker
+  - tokens:
+    - t: tot
+      n: tot
+    - t: hij
+      n: hy
+    - t: opspring
+      n: opspring
+    - t: uit
+      n: uit
+    - t: sij
+      n: sy
+    - t: kooi.
+      n: kooi
+  - tokens:
+    - t: en
+      n: en
+    - t: so's
+      n: soos
+    - t: mane
+      n: mane
+    - t: en
+      n: en
+    - t: sterde
+      n: sterte
+    - t: van
+      n: van
+    - t: ja'ende
+      n: jaende
+    - t: perde
+      n: perde
+  - tokens:
+    - t: sij
+      n: sy
+    - t: stengels
+      n: stengels
+    - t: golf
+      n: golf
+    - t: en
+      n: en
+    - t: gooi.
+      n: gooi
+  - tokens:
+    - t: Met
+      n: Met
+    - t: dof-sware
+      n: dof-sware
+    - t: plof,
+      n: plof
+    - t: so's
+      n: soos
+    - t: ko'els
+      n: koeëls
+    - t: in
+      n: in
+    - t: die
+      n: die
+    - t: stof,
+      n: stof
+  - tokens:
+    - t: kom
+      n: kom
+    - t: die
+      n: die
+    - t: eerste
+      n: eerste
+    - t: druppels
+      n: druppels
+    - t: neer,
+      n: neer
+  - tokens:
+    - t: tot
+      n: tot
+    - t: '''t'
+      n: dit
+      ipa:
+        standard: t
+    - t: ruis
+      n: ruis
+    - t: alom
+      n: alom
+    - t: so
+      n: so
+    - t: deur
+      n: deur
+    - t: die
+      n: die
+    - t: gebrom
+      n: gebrom
+  - tokens:
+    - t: en
+      n: en
+    - t: gekraak
+      n: gekraak
+    - t: van
+      n: van
+    - t: die
+      n: die
+    - t: donderweer.
+      n: donderweer
+  - tokens:
+    - t: Met
+      n: Met
+    - t: klouwe
+      n: kloue
+    - t: vooruit
+      n: vooruit
+    - t: om
+      n: om
+    - t: te
+      n: te
+    - t: grijp
+      n: gryp
+    - t: en
+      n: en
+    - t: buit
+      n: buit
+  - tokens:
+    - t: jaag
+      n: jaag
+    - t: '''n'
+      n: '''n'
+    - t: ha'elwolk
+      n: haelwolk
+    - t: langs
+      n: langs
+    - t: verbij,
+      n: verby
+  - tokens:
+    - t: so's
+      n: soos
+    - t: '''n'
+      n: '''n'
+    - t: perde-kommande
+      n: perdekommande
+      ipa:
+        standard: ˈpɛr.də.kɔ.man.də
+    - t: wat
+      n: wat
+    - t: dreun
+      n: dreun
+    - t: o'er
+      n: oor
+    - t: die
+      n: die
+    - t: lande
+      n: lande
+  - tokens:
+    - t: vertrap
+      n: vertrap
+    - t: en
+      n: en
+    - t: geesel
+      n: gesel
+    - t: hij,
+      n: hy
+      p: '-'
+  - tokens:
+    - t: en
+      n: en
+    - t: sij
+      n: sy
+    - t: lijke-kleed
+      n: lykekleed
+    - t: sien
+      n: sien
+    - t: ik
+      n: ek
+    - t: ver
+      n: ver
+    - t: en
+      n: en
+    - t: breed
+      n: breed
+  - tokens:
+    - t: in
+      n: in
+    - t: die
+      n: die
+    - t: awendson
+      n: awendson
+    - t: gesprei.
+      n: gesprei
+- id: '5'
+  title: Stanza 5
+  lines:
+  - tokens:
+    - t: Stil
+      n: Stil
+    - t: in
+      n: in
+    - t: die
+      n: die
+    - t: duister
+      n: duister
+    - t: lê
+      n: lê
+    - t: '''k'
+      n: ek
+      ipa:
+        standard: k
+    - t: so
+      n: so
+    - t: '''n'
+      n: en
+      ipa:
+        standard: ən
+    - t: luister
+      n: luister
+  - tokens:
+    - t: hoe
+      n: hoe
+    - t: die
+      n: die
+    - t: spruite
+      n: spruite
+    - t: gesels
+      n: gesels
+    - t: en
+      n: en
+    - t: lach;
+      n: lag
+  - tokens:
+    - t: maar
+      n: maar
+    - t: bowe
+      n: bowe
+    - t: die
+      n: die
+    - t: pak
+      n: pak
+    - t: van
+      n: van
+    - t: mij
+      n: my
+    - t: wolke-dak
+      n: wolkedak
+  - tokens:
+    - t: het
+      n: het
+    - t: die
+      n: die
+    - t: maan
+      n: maan
+    - t: al
+      n: al
+    - t: lang
+      n: lang
+    - t: gewag;
+      n: gewag
+  - tokens:
+    - t: nou
+      n: nou
+    - t: breek
+      n: breek
+    - t: en
+      n: en
+    - t: skeur
+      n: skeur
+    - t: hij
+      n: hy
+    - t: '''n'
+      n: '''n'
+    - t: baan
+      n: baan
+    - t: daardeur
+      n: daardeur
+  - tokens:
+    - t: om
+      n: om
+    - t: te
+      n: te
+    - t: deel
+      n: deel
+    - t: in
+      n: in
+    - t: mij
+      n: my
+    - t: vreug
+      n: vreug
+    - t: benede,
+      n: benede
+  - tokens:
+    - t: hij
+      n: hy
+    - t: sprei
+      n: sprei
+    - t: die
+      n: die
+    - t: waas
+      n: waas
+    - t: van
+      n: van
+    - t: sij
+      n: sy
+    - t: romig-blouw
+      n: romigblou
+    - t: gaas,
+      n: gaas
+      p: '-'
+  - tokens:
+    - t: en
+      n: en
+    - t: ik
+      n: ek
+    - t: lach
+      n: lag
+    - t: so
+      n: so
+    - t: stil-tevrede.
+      n: stil-tevrede
+  - tokens:
+    - t: Plek
+      n: Plek
+    - t: op
+      n: op
+    - t: plek,
+      n: plek
+    - t: so's
+      n: soos
+    - t: die
+      n: die
+    - t: wolke
+      n: wolke
+    - t: trek,
+      n: trek
+  - tokens:
+    - t: sweef
+      n: sweef
+    - t: die
+      n: die
+    - t: skaduwe
+      n: skaduwe
+    - t: onder
+      n: onder
+    - t: mee,
+      n: mee
+  - tokens:
+    - t: so's
+      n: soos
+    - t: eilande
+      n: eilande
+    - t: wijd
+      n: wyd
+    - t: o'er
+      n: oor
+    - t: die
+      n: die
+    - t: waat're
+      n: waters
+      ipa:
+        standard: ˈvɑː.trə
+    - t: verspreid
+      n: verspreid
+  - tokens:
+    - t: op
+      n: op
+    - t: die
+      n: die
+    - t: boesem
+      n: boesem
+    - t: der
+      n: der
+    - t: grote
+      n: grote
+    - t: see.
+      n: see
+  - tokens:
+    - t: Met
+      n: Met
+    - t: '''n'
+      n: '''n'
+    - t: afskeidskus
+      n: afskeidskus
+    - t: gaat
+      n: gaan
+    - t: die
+      n: die
+    - t: maan
+      n: maan
+    - t: ook
+      n: ook
+    - t: ter
+      n: ter
+    - t: rus
+      n: rus
+  - tokens:
+    - t: en
+      n: en
+    - t: ik
+      n: ek
+    - t: wag
+      n: wag
+    - t: op
+      n: op
+    - t: die
+      n: die
+    - t: dageraad,
+      n: dageraad
+  - tokens:
+    - t: so
+      n: so
+    - t: skoon
+      n: skoon
+    - t: en
+      n: en
+    - t: so
+      n: so
+    - t: mooi
+      n: mooi
+    - t: so's
+      n: soos
+    - t: '''n'
+      n: '''n'
+    - t: fris
+      n: fris
+    - t: jong
+      n: jong
+    - t: nooi
+      n: nooi
+  - tokens:
+    - t: wat
+      n: wat
+    - t: lach
+      n: lag
+    - t: in
+      n: in
+    - t: haar
+      n: haar
+    - t: bruidsgewaad.
+      n: bruidsgewaad
+- id: '6'
+  title: Stanza 6
+  lines:
+  - tokens:
+    - t: O'er
+      n: Oor
+    - t: die
+      n: die
+    - t: bulte
+      n: bulte
+    - t: se
+      n: se
+    - t: rug
+      n: rug
+    - t: slaat
+      n: slaan
+    - t: die
+      n: die
+    - t: gloed
+      n: gloed
+    - t: in
+      n: in
+    - t: die
+      n: die
+    - t: lug
+      n: lug
+  - tokens:
+    - t: van
+      n: van
+    - t: brande
+      n: brande
+    - t: wat
+      n: wat
+    - t: ver-weg
+      n: ver-weg
+    - t: kwijn,
+      n: kwyn
+  - tokens:
+    - t: en
+      n: en
+    - t: doornbome
+      n: doornbome
+    - t: fluister
+      n: fluister
+    - t: in
+      n: in
+    - t: die
+      n: die
+    - t: rooi
+      n: rooi
+    - t: skemerduister
+      n: skemerduister
+  - tokens:
+    - t: van
+      n: van
+    - t: gevare
+      n: gevare
+    - t: wat
+      n: wat
+    - t: kom
+      n: kom
+    - t: of
+      n: of
+    - t: verdwijn.
+      n: verdwyn
+  - tokens:
+    - t: Uit
+      n: Uit
+    - t: slote
+      n: slote
+    - t: en
+      n: en
+    - t: plas,
+      n: plas
+    - t: uit
+      n: uit
+    - t: die
+      n: die
+    - t: geurende
+      n: geurende
+    - t: gras,
+      n: gras
+  - tokens:
+    - t: stijg
+      n: styg
+    - t: '''n'
+      n: '''n'
+    - t: danklied
+      n: danklied
+    - t: op
+      n: op
+    - t: ten
+      n: ten
+    - t: hemel,
+      n: hemel
+  - tokens:
+    - t: en
+      n: en
+    - t: '''t'
+      n: dit
+      ipa:
+        standard: t
+    - t: is
+      n: is
+    - t: of
+      n: of
+    - t: ik
+      n: ek
+    - t: hoor
+      n: hoor
+    - t: hoe
+      n: hoe
+    - t: die
+      n: die
+    - t: krekies
+      n: krekies
+    - t: se
+      n: se
+    - t: koor
+      n: koor
+  - tokens:
+    - t: weergalm
+      n: weergalm
+    - t: uit
+      n: uit
+    - t: die
+      n: die
+    - t: sterregewemel;
+      n: sterregewemel
+      ipa:
+        standard: ˈstɛ.rə.xə.viə.məl
+  - tokens:
+    - t: waar
+      n: waar
+    - t: werelde
+      n: wêrelde
+    - t: gaan
+      n: gaan
+    - t: op
+      n: op
+    - t: hul
+      n: hul
+    - t: stille
+      n: stille
+    - t: baan
+      n: baan
+  - tokens:
+    - t: tot
+      n: tot
+    - t: die
+      n: die
+    - t: ende
+      n: ende
+    - t: van
+      n: van
+    - t: ruimte
+      n: ruimte
+    - t: en
+      n: en
+    - t: tijd;
+      n: tyd
+  - tokens:
+    - t: so,
+      n: so
+    - t: groots
+      n: groots
+    - t: en
+      n: en
+    - t: klaar,
+      n: klaar
+    - t: staat
+      n: staan
+    - t: Gods
+      n: Gods
+    - t: tempel
+      n: tempel
+    - t: daar,
+      n: daar
+  - tokens:
+    - t: wijd
+      n: wyd
+      p: '-'
+    - t: in
+      n: in
+    - t: sij
+      n: sy
+    - t: majesteit.
+      n: majesteit

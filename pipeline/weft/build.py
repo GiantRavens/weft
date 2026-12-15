@@ -366,6 +366,15 @@ def display_date(written: dict) -> str:
     return f"{-y} BC" if y < 0 else (f"AD {y}" if y < 1000 else str(y))
 
 
+def plural(noun: str) -> str:
+    """The English plural of a section noun: speeches, stanzas, chapters, entries."""
+    if noun.endswith("y") and noun[-2:-1] not in "aeiou":
+        return noun[:-1] + "ies"
+    if noun.endswith(("ch", "sh", "s", "x", "z")):
+        return noun + "es"
+    return noun + "s"
+
+
 def stanza_ranges(xs: list) -> str:
     """1, 2, 3, 76, 77 -> '1–3, 76–77'."""
     out: list[list] = []
@@ -550,7 +559,7 @@ def write_index(repo: Path, out_dir: Path, private: bool = False) -> Path:
         if pl.get("sections"):
             noun = m.get("section_noun", "section")
             k = len(pl["sections"])
-            span = (f"{noun}{'' if k == 1 else 's'} " + stanza_ranges([int(x) if str(x).isdigit() else x for x in pl["sections"]])) if noun == "chapter" else f"{k} {noun if k == 1 else (noun[:-1] + 'ies' if noun.endswith('y') and noun[-2:-1] not in 'aeiou' else noun + 's')}"
+            span = (f"{noun}{'' if k == 1 else 's'} " + stanza_ranges([int(x) if str(x).isdigit() else x for x in pl["sections"]])) if noun == "chapter" else f"{k} {noun if k == 1 else plural(noun)}"
         elif pl.get("inscriptions"):
             span = f"{len(pl['inscriptions'])} inscriptions"
         elif pl.get("stanzas"):

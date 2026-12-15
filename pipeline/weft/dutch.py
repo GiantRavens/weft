@@ -38,9 +38,19 @@ h1596    The Dutch of Holland (Amsterdam) around 1596, approximate. Evidence: th
          against lengthened short ones), which the grammarians describe but which a per-word
          respelling cannot show reliably; the Holland pronunciation of initial z as s, which the
          print reflects in its wavering between seer and zeer.
+nl1860   Dutch of the 1860s read aloud (Multatuli): the modern values, ij and ei fallen together as
+         [ɛi] and ui [œy], but with what the period's formal reading kept and the grammars of the day
+         still prescribe (Brill, Nederlandsche spraakleer, 1846-1849; Te Winkel and De Vries,
+         Grondbeginselen, 1863): the n of -en sounded, ou still [ɔu], g voiced [ɣ], w [ʋ], a
+         tongue-tip r. Approximate: a scheme for the printed page read out, not for conversation.
 modern   Standard Dutch of the Netherlands, the word said alone: ij and ei both [ɛi], ui [œy],
          ou [ʌu], w [ʋ], the final -n of -en dropped as in ordinary speech. g is written [ɣ]; most
          speakers in the Netherlands today devoice it toward [x].
+
+A token may carry d, a dialect spelling: where the print records a speaker's own dialect (the
+Brabantic of Bredero's Jerolimo: moor for maar, ick, sulcken), d gives that form in the same
+near-phonemic respelling as n, and every scheme but modern sounds d instead of n, by the same
+letter rules. The modern scheme reads n, the standard word. The page shows n as "Modern spelling".
 
 Stress falls on the syllable the lexicon marks (ˈ). Native words stress the first syllable of
 the root; the prefixes be-, ge-, ver-, ont- and er- are unstressed; French and Latin loans keep the
@@ -54,6 +64,7 @@ t      the word as printed, punctuation attached (landt,); the punctuation moves
 n      the modern spelling of the same form; clitic groups apart (van 't, dat er)
 ocr    the OCR's reading of this token where it differs from the printed page (see weft.ocr.hocr_check)
 ipa    {scheme: ipa} override for this occurrence
+d      the dialect spelling sounded in the historical schemes (see above), where the print is dialect
 """
 from __future__ import annotations
 
@@ -63,7 +74,7 @@ from pathlib import Path
 
 import yaml
 
-VERSION = "0.1"
+VERSION = "0.2"
 SHOW_TRANSLIT = True
 TRANSLIT_LABEL = "Modern spelling"
 
@@ -76,11 +87,15 @@ _LEX: dict | None = None
 # monosyllables said without stress in running text (articles, clitics, prepositions,
 # conjunctions); everything else of one syllable is stressed
 UNSTRESSED = {"de", "het", "'t", "een", "en", "te", "ze", "er", "van", "in", "met", "bij", "om",
-              "op", "tot", "als", "of", "die", "dat", "men", "al", "haar", "zij", "wij"}
+              "op", "tot", "als", "of", "die", "dat", "men", "al", "haar", "zij", "wij",
+              "me", "ge", "je", "we", "den", "'s", "d'", "'k"}   # the clitic pronouns, the article den, the elided article (mistme, watghe, 's lands, d'eer)
 FIXED = {   # function words whose reduced form is not what the letters give
-    "'t": {"h1596": "ət", "modern": "ət"},
-    "een": {"h1596": "ən", "modern": "ən"},
-    "er": {"h1596": "ər", "modern": "ər"},
+    "'t": {"h1596": "ət", "nl1860": "ət", "modern": "ət"},
+    "een": {"h1596": "ən", "nl1860": "ən", "modern": "ən"},
+    "er": {"h1596": "ər", "nl1860": "ər", "modern": "ər"},
+    "'s": {"h1596": "s", "nl1860": "s", "modern": "s"},
+    "d'": {"h1596": "d", "nl1860": "d", "modern": "d"},
+    "'k": {"h1596": "k", "nl1860": "k", "modern": "k"},
 }
 
 
@@ -98,7 +113,7 @@ def key(word: str) -> str:
 
 # ---------------------------------------------------------------- spelling -> syllables
 VOWEL_G = ["ieuw", "eeuw", "aai", "ooi", "oei", "ouw", "auw", "ieu", "aa", "ee", "oo", "uu", "ie",
-           "oe", "eu", "ei", "ij", "ui", "ou", "au", "a", "e", "i", "o", "u", "y", "ë", "é", "ï"]
+           "oe", "eu", "ei", "ij", "ui", "ou", "au", "a", "e", "i", "o", "u", "y", "ë", "é", "ï", "ü", "ÿ"]
 CONS_G = ["sch", "ch", "ng", "th", "ph", "qu", "dt", "b", "c", "d", "f", "g", "h", "j", "k", "l", "m",
           "n", "p", "r", "s", "t", "v", "w", "x", "z", "'"]
 ONSETS2 = {"bl", "br", "dr", "dw", "fl", "fr", "gl", "gr", "kl", "kn", "kr", "kw", "pl", "pr", "sl",
@@ -150,7 +165,7 @@ def lex_entry(word: str) -> tuple[list[str], int | None, dict]:
     e = lexicon().get(key(word))
     over = {}
     if isinstance(e, dict):
-        over = {k: v for k, v in e.items() if k in ("h1596", "modern")}
+        over = {k: v for k, v in e.items() if k in SCHEMES}
         e = e.get("syl")
     if isinstance(e, str):
         sylls = e.split(".")
@@ -163,6 +178,8 @@ def lex_entry(word: str) -> tuple[list[str], int | None, dict]:
 
 
 # ---------------------------------------------------------------- syllable -> IPA
+SCHEMES = ("h1596", "nl1860", "modern")
+KEEP_N = ("h1596", "nl1860")          # the n of -en sounded
 REDUCED_CODA = {"n", "l", "r", "ns", "nd", "nt", "s", "ls", "rs", "lt", "rt", "rd", "nst", "st", "ts", "t"}
 FRONT = ("e", "i", "ij", "y", "ie", "ee", "ei", "ë", "é", "eu")
 
@@ -171,9 +188,10 @@ def nucleus(v: str, scheme: str, stressed: bool, open_: bool, coda: str, last: b
     old = scheme == "h1596"
     fixed = {"aa": "aː", "ee": "eː", "oo": "oː", "uu": "y", "ie": "i", "oe": "u", "eu": "øː",
              "ei": "ɛi", "ij": "ei" if old else "ɛi", "y": "ei" if old else "ɛi",
-             "ui": "øy" if old else "œy", "ou": "ɔu" if old else "ʌu", "au": "ɔu" if old else "ʌu",
-             "ouw": "ɔu" if old else "ʌu", "auw": "ɔu" if old else "ʌu", "eeuw": "eːu",
-             "ieuw": "iu", "ieu": "iu", "aai": "aːi", "ooi": "oːi", "oei": "ui", "ï": "i"}
+             "ui": "øy" if old else "œy", "ou": "ɔu" if scheme in KEEP_N else "ʌu", "au": "ɔu" if scheme in KEEP_N else "ʌu",
+             "ouw": "ɔu" if scheme in KEEP_N else "ʌu", "auw": "ɔu" if scheme in KEEP_N else "ʌu", "eeuw": "eːu",
+             "ieuw": "iu", "ieu": "iu", "aai": "aːi", "ooi": "oːi", "oei": "ui", "ï": "i",
+             "ü": "y", "ÿ": "ei" if old else "ɛi"}     # the diaeresis marks a vowel said apart (geünieerde, reünie)
     if v in fixed:
         return fixed[v]
     if v == "a":
@@ -233,8 +251,8 @@ def syllable_ipa(syl: str, scheme: str, stressed: bool, last: bool, poly: bool =
         if g == "n" and nx in ("k", "c", "g", "ch"):
             cod += "ŋ"; continue
         cod += consonant(g, scheme, True, nx)
-    # the -en of plurals and infinitives: n kept in 1596, dropped in modern speech
-    if scheme == "modern" and last and not stressed and out.endswith("ə") and cod == "n":
+    # the -en of plurals and infinitives: n kept in 1596 and in the formal reading of 1860, dropped in modern speech
+    if scheme not in KEEP_N and last and not stressed and out.endswith("ə") and cod == "n":
         cod = ""
     return out + cod
 
@@ -312,10 +330,12 @@ def token_fields(surface: str, et: dict, group: dict) -> tuple[dict, list[tuple[
     if not n:
         fails.append(("modern-spelling-missing", surface))
     else:
-        for w in n.split():
+        for w in (n + " " + et.get("d", "")).split():
             sylls, _, _ = lex_entry(w)
             if len(sylls) > 1 and key(w) not in lexicon() and not et.get("ipa"):
                 fails.append(("syllables-by-rule", w))
+        if et.get("d"):
+            fields["dialect"] = et["d"]
     return fields, fails
 
 
@@ -327,6 +347,8 @@ def phonemize(word: str, scheme: str = "h1596", quantities=None, etok: dict | No
     ov = (etok.get("ipa") or {}).get(scheme) if etok and etok.get("n") == word else None
     if ov:
         return {"ipa": ov, "respell": respell(ov), "syllables": len(re.split(r"[. ]", ov))}
+    if etok and etok.get("n") == word and etok.get("d") and scheme != "modern":
+        word = etok["d"]                  # the print's dialect, sounded as written
     parts, n = [], 0
     for w in word.split():
         ipa, k, _ = word_ipa(w, scheme)
@@ -359,6 +381,23 @@ KEY = {
         ("r", "a trilled r with the tip of the tongue"),
         ("-uhn", "the -en of plurals and infinitives, with its n"),
     ],
+    "nl1860": [
+        ("", "Dutch of the 1860s read aloud from the page, approximate: the modern vowels with the n of -en sounded, as the grammars of the day prescribe."),
+        ("CAPS", "the stressed syllable; hyphens divide syllables. Small words (de, het, van, die) are unstressed"),
+        ("uh", "the reduced vowel of unstressed syllables (ə)"),
+        ("ei", "ij and ei, one sound: e as in bet gliding to ee"),
+        ("öy", "ui: a rounded open e gliding to a rounded ee"),
+        ("ow", "ou, au: o as in hot gliding to oo"),
+        ("aa ay oh öö", "long vowels: a as in father, ay as in say without a glide, oh as in so without a glide, öö a long rounded ay"),
+        ("ah", "short a, as in father but short"),
+        ("ö ü", "ü: say ee with rounded lips; ö: a short rounded vowel"),
+        ("gh", "g: a voiced fricative made at the back of the mouth, as in Spanish lago"),
+        ("kh", "ch: the ch of Scottish loch"),
+        ("skh", "sch at the start of a word: s followed by kh"),
+        ("w", "w made with the lower lip against the upper teeth, softer than English v"),
+        ("r", "a trilled r with the tip of the tongue"),
+        ("-uhn", "the -en of plurals and infinitives, with its n, as in reading aloud"),
+    ],
     "modern": [
         ("", "Standard Dutch of the Netherlands today, each word said alone."),
         ("CAPS", "the stressed syllable; hyphens divide syllables. Small words (de, het, van, die) are unstressed"),
@@ -376,4 +415,5 @@ KEY = {
     ],
 }
 SCHEME_LABELS = {"h1596": "Holland Dutch about 1596: Linschoten's day (approximate)",
+                 "nl1860": "Dutch of the 1860s read aloud: Multatuli's day (approximate)",
                  "modern": "Modern Standard Dutch"}

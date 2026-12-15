@@ -84,7 +84,7 @@ server, so a page or the whole folder can be sent as an attachment.
 
 ## Status
 
-Eighty-two works built across twenty-eight languages, oldest first in the library:
+One hundred and seven works built across thirty-one languages, oldest first in the library:
 
 | Work | Passage | Schemes | Translations |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Eighty-two works built across twenty-eight languages, oldest first in the librar
 | Sunzi, The Art of War | chapter 1, Laying Plans | Old Chinese (Baxter-Sagart), Tang, Mandarin | Giles 1910, Calthrop 1908 |
 | Daodejing (Laozi) | chapters 1-2 | Old Chinese (Baxter-Sagart), Tang, Mandarin | Legge 1891, Chalmers 1868 |
 | The Gospel of Mark in Sahidic Coptic | 1:1-20 | Sahidic (approximate, 4th-5th c.), Bohairic church reading | Horner 1911 (from the Coptic), King James 1611 |
-| Epictetus, Enchiridion | the whole of chapter 1 | Koine, restored, Erasmian | Long 1877, Higginson 1865 |
+| Epictetus, Enchiridion | complete: all 53 chapters | Koine, restored, Erasmian | Long 1877, Higginson 1865 |
 | Marcus Aurelius, Meditations | Books 1 and 2, complete | Koine, restored, Erasmian | Long 1862, Casaubon 1634 |
 | Völuspá (Poetic Edda) | complete, stanzas 1-66 | Old Norse, modern Icelandic | Bellows 1923, Thorpe 1866 |
 | Hávamál (Poetic Edda) | all 164 stanzas: the guest's wisdom, Odin's loves, the counsels to Loddfáfnir, the Rúnatal and the eighteen charms | Old Norse, modern Icelandic | Bellows 1923, Thorpe 1866 |
@@ -139,9 +139,11 @@ Eighty-two works built across twenty-eight languages, oldest first in the librar
 | Bayeux Tapestry, the embroidered captions | complete: every caption, scenes 1 to 58; a picture of each scene | Anglo-Norman Latin (about 1070), classical | Fowke 1898, Bruce 1856 (partial) |
 | The Rus' Primary Chronicle: the calling of the Varangians | annals 859-862 | Old East Slavic about 1100 (approximate), modern Russian reading | Cross 1930; Cross and Sherbowitz-Wetzor 1953 cited |
 | The charters of Saer de Quincy, earl of Winchester | two grants: Gask to Brackley Hospital (1218-19) and Duglyn to Cambuskenneth (c. 1207-14) | Anglo-Latin (England, early 13th c.), classical | the 1908 and 1872 editors' English abstracts, Weft editorial |
+| Hebban olla vogala (about 1100) | the two Old Dutch lines of the pen trial in Bodley 340, fol. 169v, with the Latin beside it | odt1100 (first), classroom | Weft editorial (draft) |
 | Charter of Liberties of Henry I | complete: the Worcestershire copy's address, fourteen chapters, witnesses (1100) | Anglo-Latin (England, 1100), classical | Cheyney 1901 (chapters 1-14), Weft editorial (address and witnesses) |
 | Magna Carta | chapters 39-40 | Anglo-Latin (England, 1215), classical | McKechnie 1905, Bell 1910 |
 | The Secret History of the Mongols | sections 1-10, the wolf and the doe to Alan Qo'a's sons; Ming transcription with its own word glosses | Middle Mongolian about 1250 (reconstructed) | Weft editorial, the Ming summary translation; de Rachewiltz 2015 cited |
+| Willem, Van den vos Reynaerde | the prologue and the opening of the court, lines 1 to 97 | Middle Dutch of Flanders about 1260, classroom reading | Caxton 1481 (from line 41), editorial |
 | Dante, Inferno 1 | the whole canto, 136 lines | Florentine (about 1307), modern Italian; lemma and form from UD Italian-Old | Longfellow 1867, Cary 1814 |
 | Pero Vaz de Caminha, letter on the finding of Brazil | folios 1r-3r (1 May 1500): the salutation, the sighting of Monte Pascoal, the first men on the beach, the reef harbor, and the description of the people, with their lip-plugs and feather head-dress; the manuscript's spelling | Lisbon about 1500-1540, modern European, modern Brazilian | Weft editorial (draft); Greenlee 1938 cited |
 | Columbus, letter of 1493 | the landfall and first description | Castilian of about 1492, modern Spanish | Major 1870, Quaritch 1893 |
@@ -155,7 +157,11 @@ Eighty-two works built across twenty-eight languages, oldest first in the librar
 | Luther's German Bible (1545) | John 1:1-14, Psalm 23 | East Central German of the 1540s, modern German | Tyndale 1534, Coverdale 1535, King James |
 | Luther, the Ninety-five Theses | all 95, with the preamble | Latin as read in Saxony (about 1517), ecclesiastical, classical | Works of Martin Luther (Philadelphia, 1915) |
 | More, Utopia | Book 1, the sheep that devour men | Tudor English Latin (about 1516), classical | Robinson 1551, Burnet 1684 |
+| Wilhelmus van Nassouwe (the Wilhelmus), c. 1570 | all fifteen stanzas of the Geuzenliedboek of 1581 (Kuiper 1924, DBNL), 120 lines | h1596 (as the Geuzenliedboek was sung, approximate), modern | English Wikisource translation (CC BY-SA) |
+| Plakkaat van Verlatinghe (1581): the preamble and the abjuration | the preamble (the prince's duty and the right to abandon a tyrant) and the abjuration clause, pages 2–3 and 9–10 of the Leiden print of 1581 | h1596 (Dutch of the States General at The Hague, 1581, approximate), modern | Thatcher 1901 (older anonymous English, public domain); Kossmann and Mellink 1974 (reference) |
 | Linschoten, Itinerario: Japan | chapter 26, opening | Holland Dutch of about 1596, modern Dutch | Phillip 1598 |
+| Spaanschen Brabander Jerolimo, Act I, the opening (Bredero, 1617) | verses 1 to 68: Jerolimo's monologue in Antwerp Brabantic, Robbeknol's first speech in Amsterdam Dutch, and their first exchange | h1596 (each speaker's own dialect, on the 1596 model), modern | Weft editorial (draft); Brumble 1982 named as reference |
+| Vondel, Lucifer | Act I, lines 1 to 43: Belzebub, Belial and Apollion's return from Eden | Amsterdam Dutch of about 1654 (on the 1596 model), modern Dutch | van Noppen 1898 |
 | Montaigne, Essais | To the Reader; I.19 opening | French of about 1580, modern French | Florio 1603, Cotton 1685, Hazlitt 1877 |
 | Laws for the Military Houses (Buke shohatto) | the 1615 text, 13 articles, with return marks and a whole-line Japanese reading | as read about 1615, modern | Murdoch 1903 (digest, partial), Weft editorial |
 | The Akō retainers' statement (the Forty-seven Rōnin) | the declaration of 1703 | Genroku Edo (1703), modern | Mitford 1871, Weft editorial |
@@ -167,9 +173,13 @@ Eighty-two works built across twenty-eight languages, oldest first in the librar
 | Napoleon, farewell to the Old Guard | the whole speech at Fontainebleau (20 April 1814) as Baron Fain recorded it, with his account of the kiss of the flag, from the Correspondance de Napoléon Ier (1869) | Paris reading of the early 19th century, modern | Weft editorial (draft); Tarbell 1897 (a variant version, the address only) |
 | Constitution of the Cherokee Nation (1827), in Cherokee | the preamble and Article I (the boundaries of the Nation, and its common land), transcribed from the bilingual printing of 1828 in Sequoyah's syllabary, with a romanization; glosses a draft awaiting a Cherokee speaker's review | the New Echota press, 1828 (approximate), Oklahoma today | the convention's English text, printed beside it (1828) |
 | Marx and Engels, Manifest der Kommunistischen Partei | the opening, the first lines of section I, the ten measures and the closing call (London, 1848), in the first printing's spelling | educated German of the 1840s, modern | Samuel Moore 1888 (Kerr edition, 1910) |
+| Multatuli, Max Havelaar | chapter 1, opening (pages 1-4 of 1860) | Dutch of 1860 read aloud, modern Dutch | Nahuijs 1868, Siebenhaar 1927 |
+| Meurant (Klaas Waarzegger), Zamenspraak tusschen Klaas Waarzegger en Jan Twyfelaar | the opening of dialogue No. I (Cradock, 1861), the first published prose in Afrikaans, in the 1973 facsimile of the 1861 pamphlet | Cape Dutch of 1861 read with the sounds of standard Afrikaans (only) | Weft editorial (draft) |
 | Verdi, La traviata: the Brindisi | 'Libiam ne' lieti calici' (Piave, 1853) | stage Italian of Verdi's day, modern | Weft editorial (draft); Macfarren cited |
 | Verdi, Otello: Iago's Credo | 'Credo in un Dio crudel' and the lines before it (Boito, 1887) | stage Italian of Verdi's day, modern | Weft editorial (draft); Hueffer cited |
 | Einstein, Is the inertia of a body dependent on its energy content? | the whole three-page note of 1905, its eight equations shown as equations, each with the words a physicist says for it | educated German of 1905, modern | Weft editorial (draft); Perrett and Jeffery 1923 cited |
+| Marais, Winternag | the whole poem: two stanzas, 18 lines (1905) | Standard Afrikaans (the handbooks of 1927 and later) | Weft editorial |
+| Celliers, Die vlakte | the title poem of Die vlakte en andere gedigte (Pretoria, 1908), all six stanzas, 96 lines, in DBNL's transcription of the first printing | standard Afrikaans (the handbooks of 1927 and later) | Weft editorial (draft) |
 | Kant, Was ist Aufklärung? | the 1784 essay, opening | northern German before 1898, modern German | Richardson 1798 |
 | Kant, Critik der practischen Vernunft | the 1788 conclusion, first paragraph (the starry heavens) | northern German before 1898, modern German | Abbott |
 | Descartes, Principia philosophiae | part 1, section 7, the cogito (1644) | as first read (French manner), classical | Veitch 1853 |
@@ -193,8 +203,8 @@ row, generated from the transliteration, and a labeled Weft translation where no
 modern one exists. The Rigveda page reads the accent strokes of the Devanagari back into pitch
 accents, checks them against the transliteration, and computes the gāyatrī meter.
 
-Each page and library card carries an extent pill: complete work (22 works, among them the seven
-Eddic poems and the Zhouyi), complete section (a canto, a chapter, a hymn: 32 works) or excerpt (28
+Each page and library card carries an extent pill: complete work (38 works, among them the seven
+Eddic poems, the Zhouyi and the Wilhelmus), complete section (a canto, a chapter, a hymn: 41 works) or excerpt (28
 works). Every built line is glossed; the pill says how much of the work is built, and it changes as
 more lands. The field is `extent` in the manifest (`docs/schema.md`).
 

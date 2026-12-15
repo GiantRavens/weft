@@ -1,0 +1,59 @@
+work: vondel-lucifer
+title: "Lucifer, treurspel (1654), Act I, lines 1 to 43: Belzebub, Belial and the return of Apollion from Eden"
+short_title: Lucifer, Act I opening
+author: Joost van den Vondel (1587–1679)
+language: nl
+lang_name: Dutch of 1654
+kind: poetry
+wikipedia: {title: "Lucifer (play)", match: work}
+prefix: luc                        # luc.<speech>.<line>[.<token>]; sections are the speeches of the opening scene
+urn: urn:weft:nl:vondel.lucifer     # Weft-local identifier
+unit: section
+section_noun: speech
+written:
+  year: 1654
+  display: "1654"
+  label: "written in Amsterdam and printed there for Abraham de Wees in 1654; first played at the Schouwburg on 2 February 1654, banned after the second performance on 5 February"
+status: phase-0
+extent: {is: excerpt, of: "lines 1 to 43 of Act I; the play has five acts and about 2,180 lines"}
+pilot: {sections: ["1", "2", "3", "4", "5", "6", "7"]}
+edition:
+  id: dbnl1654
+  name: "J. v. Vondels Lucifer. Treurspel (t'Amsterdam, voor Abraham de Wees, 1654), pages 1-2, in the diplomatic transcription of the DBNL (dbnl id vond001luci01_01, 2011; copy Theater Instituut Nederland 3 C 60), which keeps the spelling and punctuation of the print. Weft's token division and modern spellings"
+  format: weft-edition
+  file: edition.yaml
+  license: "Vondel's text (1654) is public domain; the DBNL transcription is marked Auteursrechtvrij and consulted via DBNL (KB, nationale bibliotheek). Weft's token division, modern spellings and annotation CC BY-SA 4.0"
+treebank: null                     # no treebank for 17th-century Dutch verse; lemma, morphology and gloss by hand, draft
+schemes: [h1596, modern]           # default = Amsterdam Dutch about 1654, on the 1596 model (approximate)
+scheme_labels:
+  h1596: "Amsterdam Dutch about 1654: Vondel's day (approximate, on the 1596 model)"
+sound_confidence: medium
+sources_extra:
+  - id: dbnl-vond001luci01
+    name: "Joost van den Vondel, Lucifer, treurspel (Amsterdam: Abraham de Wees, 1654), the DBNL diplomatic transcription of the copy Theater Instituut Nederland 3 C 60 (dbnl id vond001luci01_01, 2011), plain-text download of the whole book"
+    file: sources/dbnl-vond001luci01.php
+    url: https://www.dbnl.org/nieuws/text.php?id=vond001luci01
+    sha256: 72f39bba739ad4a47396f2f356fc7371d15007cdddc73cd386bd190b7056b8c1
+    license: "Vondel's text (1654) is public domain (DBNL: Auteursrechtvrij); consulted via DBNL (KB, nationale bibliotheek)"
+    license_url: https://www.dbnl.org/titels/gebruiksvoorwaarden.php?id=vond001luci01
+translations:
+  - id: vannoppen1898
+    translator: Leonard Charles van Noppen
+    year: 1898
+    form: "blank verse, Vondel's Lucifer, translated from the Dutch (New York and London: Continental Publishing Company, 1898), Act I; the text used is the Project Gutenberg transcription (eBook 37659) of the 1917 printing by Chas. L. van Noppen, Greensboro, North Carolina, which reprints the 1898 translation. Van Noppen's line numbers are left out; his lines are joined with spaces"
+    license: public-domain
+    license_url: https://www.gutenberg.org/ebooks/37659
+    file: sources/vannoppen1898.txt
+    url: https://www.gutenberg.org/cache/epub/37659/pg37659.txt
+    sha256: c1082e9411cc0c40251fe9ada27ad5f1b1693837f2fb7489d0327a5f95cc20b3
+    note: "public domain by the translator's death (1935) plus seventy years, and by publication before 1930 in the United States"
+predicted_gaps:
+  - "the first sound scheme applies the reconstruction made for Holland Dutch about 1596 to a text of 1654: by then ui had probably opened from [øy] toward [œy], and ij and ei were falling together in Holland speech, though Vondel keeps them apart in rhyme (dryven: blyven, kristalyn: zonneschyn); the scheme keeps the 1596 values and says so"
+  - "the n of -en is kept in the first scheme because stage declamation and the grammarians kept it; Holland speech was dropping it, and how Vondel's actors said it is not known"
+  - "Vondel was born in Cologne to parents from Antwerp and came to Amsterdam in 1597; the Dutch of his home was Brabantic, and the scheme models the Amsterdam speech of his audience, not his own"
+  - "the sound is computed word by word from the modern spelling of each form: the elision of a final -e before a vowel that the verse requires (heene op, offere u) and the apocope the print marks (naem', mann', t'zamen) are not modeled across words; the apocopes carry a per-token ipa override so the word has the verse's syllable count"
+  - "the sharp-long and soft-long ee and oo that the grammarians describe (keeren, hooren against beneden, wegen) are not distinguished by either scheme; the 1654 print doubles the vowel in words of both classes"
+  - "no treebank; lemma, morphology and gloss by hand, draft"
+  - "the edition stops at line 43, before Apollion's account of his descent and his description of Eden, the garden, the air and Adam and Eve, which fill the rest of the scene to about line 200, before Gabriel enters, and the chorus that closes the act"
+  - "the edition is checked against the DBNL transcription, not against the page images of the 1654 print; DBNL records one correction elsewhere in the book (p. 11, veiigh to veiligh) and none on pages 1-2"
+  - "one English translation only: van Noppen's blank verse of 1898, which expands and reorders within each speech; the alignment is by speech, not by line"

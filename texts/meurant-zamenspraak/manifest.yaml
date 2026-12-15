@@ -1,0 +1,72 @@
+work: meurant-zamenspraak
+title: "Zamenspraak tusschen Klaas Waarzegger en Jan Twyfelaar, No. I (the opening)"
+short_title: Meurant, Zamenspraak
+author: Louis Henri Meurant, writing as Klaas Waarzegger (1812–1893)
+language: af
+lang_name: "Cape Dutch of 1861 (early Afrikaans)"
+kind: law                          # a political pamphlet for the separation of the Eastern Province; "Law and politics"
+wikipedia: {title: "Klaas Waarzegger", match: author, lang: af}   # no English article on Meurant or the Zamenspraak (checked 2026-11-06, weft about reported article-missing); the Afrikaans article, which covers the man and the text, is used
+prefix: zs                         # zs.<turn>.<line>[.<token>]
+urn: urn:weft:af:meurant.zamenspraak   # Weft-local identifier
+unit: section
+section_noun: turn
+written: {year: 1860, display: "1860–1861", label: "written at Cradock in December 1860 as a Dutch supplement to The Cradock News; the six dialogues collected as a pamphlet, Cradock, J. S. Bold and Co., April 1861"}
+status: phase-0
+extent: {is: excerpt, of: "the opening of dialogue No. I, of the six dialogues of the 1861 pamphlet (pages 5 to 6 of 74)"}
+pilot: {sections: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]}
+edition:
+  id: bold1861
+  name: "Zamenspraak tusschen Klaas Waarzegger en Jan Twyfelaar over het onderwerp van Afscheiding tusschen de Oostelyke en Westelyke Provincie (Cradock: gedrukt door J. S. Bold en Co., aan het kantoor van het Cradocksche Nieuwsblad, 1861), pages 5 to 6, in the facsimile of the Suid-Afrikaanse Biblioteek (Cape Town, 1973, Herdrukreeks 3, with an introduction by J. du P. Scholtz, set aside). Transcribed by Weft from the page images Google Books serves of the facsimile and checked against Google Books' OCR of the same pages"
+  format: weft-edition
+  file: edition.yaml
+  license: "Meurant's text (1861; Meurant died 1893) is public domain; the 1973 facsimile reproduces it without change, and Scholtz's introduction is not used. Weft's transcription, line division, standard spellings and sound CC BY-SA 4.0"
+treebank: null                     # no treebank for nineteenth-century Cape Dutch; lemma, morphology and gloss by hand, draft
+schemes: [standard]
+scheme_labels:
+  standard: "Cape Dutch of 1861 read with the sounds of standard Afrikaans (approximate; no description of the speech of 1861 exists)"
+sound_confidence: medium
+sources_extra:
+  - id: gb-text-pa5
+    name: "Google Books, accessible-text view of the 1973 facsimile (Google Books id _QriAAAAMAAJ, University of Wisconsin–Madison copy, digitized 2009), pages 5 to 9: the Voorrede and the opening of dialogue No. I, Google's OCR; captured through a browser (mdbrowse, headless Chromium) on 2026-11-06, since Google Books answers HTTP 403 to weft's own fetch"
+    file: sources/gb-text-pa5.md
+    url: https://books.google.com/books?id=_QriAAAAMAAJ&pg=PA5&output=text
+    sha256: 00035e40e16ba9fffcf69f0a20d4fa6c90f676495552f0961985eccedc1fd0ad
+    license: "public domain (Meurant's text of 1861); the OCR is Google's and carries no text of its own"
+    license_url: https://books.google.com/books?id=_QriAAAAMAAJ
+  - id: gb-scan-pp1
+    name: "Google Books, the title page of the 1973 facsimile (reproducing the 1861 title page), 300 pixels wide: the largest image Google Books serves without a session token; fetched with curl and the User-Agent 'Weft (skip@giantravens.com)' on 2026-11-06"
+    file: sources/gb-scan-pp1.png
+    url: https://books.google.com/books/content?id=_QriAAAAMAAJ&pg=PP1&img=1&zoom=5
+    sha256: bd9f606d4d26e0a8d0f260c3bffd35035739077ee26ca49bb7034af01b9ac74d
+    license: "public domain (the 1861 title page, reproduced in facsimile)"
+    license_url: https://books.google.com/books?id=_QriAAAAMAAJ
+  - id: gb-scan-pa5
+    name: "Google Books, page 5 of the 1973 facsimile (the heading and the opening of dialogue No. I), 300 pixels wide; fetched as gb-scan-pp1 was"
+    file: sources/gb-scan-pa5.png
+    url: https://books.google.com/books/content?id=_QriAAAAMAAJ&pg=PA5&img=1&zoom=5
+    sha256: a8bf343223f05b019adfe1b848648b0e727bbb8d4abb9dd1222c75432040dff8
+    license: "public domain (Meurant's text of 1861, reproduced in facsimile)"
+    license_url: https://books.google.com/books?id=_QriAAAAMAAJ
+  - id: gb-scan-pa6
+    name: "Google Books, page 6 of the 1973 facsimile (dialogue No. I continued, to Klaas's description of Cape Town), 300 pixels wide; fetched as gb-scan-pp1 was"
+    file: sources/gb-scan-pa6.png
+    url: https://books.google.com/books/content?id=_QriAAAAMAAJ&pg=PA6&img=1&zoom=5
+    sha256: f245d279884f5256b76faebe56e464e5882b25e0b6a943d0387817de9a513267
+    license: "public domain (Meurant's text of 1861, reproduced in facsimile)"
+    license_url: https://books.google.com/books?id=_QriAAAAMAAJ
+translations:
+  - id: weft-editorial
+    kind: editorial
+    translator: Weft editorial translation, draft
+    year: 2026
+    form: "prose, literal, one span per line; no English translation of the Zamenspraak is known (searched 2026-11-06: the English columns of The Cradock News of December 1860 are not digitized, and no later English version was found)"
+    license: CC BY-SA 4.0
+predicted_gaps:
+  - "the sound scheme reads the 1861 text with the sounds standard Afrikaans gives its letters, as the handbooks of 1927 and later describe them; no description of Cape Dutch speech before 1927 exists, and the Eastern Cape farm speech Meurant imitated may have differed in its r, in the length of its vowels and in the vowels of words he spelled in the Dutch way (ik, zoo, morgen), so the sound is approximate"
+  - "the standard spelling (n) is the Afrikaans spelling of the same word form where one exists (ik -> ek, zoo -> so, binnen -> binne, kinderen -> kinders), and the sound follows it; where the print keeps a Dutch form that Afrikaans lacks (the article de, the article and pronoun het, je, myn, the inflected verbs klimt, gaat, zaalt, wordt), the sound is supplied by rule or outright (de as də, het as ət), which is a judgment, not a record"
+  - "the source is Google Books' view of the 1973 facsimile: Google Books refuses weft's own User-Agent (HTTP 403 on the text view) and serves page images of only 300 pixels width without a session token, so the pinned text capture was made through a browser and weft acquire cannot reproduce its sha256; the page images were read at that size, and the OCR text, not a proofread transcription, is the verify source, with its misreadings of the print's dashes declared in edition.yaml"
+  - "the 1861 pamphlet itself was not seen; the 1973 facsimile (Suid-Afrikaanse Biblioteek) is taken as a faithful reproduction of it, which its publisher states"
+  - "no treebank; lemma, morphology and gloss by hand against the Handwoordeboek van die Afrikaanse Taal, Van Dale and the Woordenboek der Nederlandsche Taal, draft"
+  - "the excerpt stops where Klaas begins his account of the Cape's offices and the cost of every transaction to a farmer of the east; the rest of No. I, Tante Elsie's part, and dialogues II to VI with the Voorrede are not built"
+  - "no English translation exists; the translation is Weft's own, literal and draft"
+  - "the adverb so is sounded with the open [sɔː]; the dictionaries also give [suə], and the module chooses between them by convention, not evidence"

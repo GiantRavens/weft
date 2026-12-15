@@ -1,0 +1,61 @@
+work: bredero-spaanschen-brabander
+title: "Spaanschen Brabander Jerolimo (1617), Act I, the opening: Jerolimo's monologue, Robbeknol's first speech and their first exchange"
+short_title: Spaanschen Brabander
+author: Gerbrand Adriaensz. Bredero (1585–1618)
+language: nl
+lang_name: Dutch of 1617 (Antwerp Brabantic and Amsterdam Dutch)
+kind: poetry
+wikipedia: {title: "Spaanschen Brabander", match: work, lang: nl}
+prefix: sb                        # sb.<section>.<line>[.<token>]
+urn: urn:weft:nl:bredero.spaanschen-brabander
+unit: section
+section_noun: scene
+written:
+  year: 1617
+  display: "1617"
+  label: "written at Amsterdam in 1617 for the chamber of rhetoric De Eglentier, and printed there in 1618 by Cornelis Lodewijcksz. vander Plasse; the play is set in Amsterdam about 1577"
+status: phase-0
+extent: {is: excerpt, of: "verses 1 to 68 of Act I; the play has 2,235 verses in five acts"}
+pilot: {sections: ["1", "2", "3"]}
+edition:
+  id: stutterheim1974
+  name: "G. A. Bredero, Spaanschen Brabander, ed. C. F. P. Stutterheim (Culemborg: Tjeenk Willink/Noorduijn, 1974; De werken van Gerbrand Adriaensz. Bredero), Eerste deel, pages 154 to 159, as published on DBNL (dbnl.org/tekst/bred001spaa01_01): the text of the 1618 print (copy B2, Leiden University Library) in its own spelling; the long s and the virgule are normalized, abbreviations expanded and plain misprints corrected with a footnote"
+  format: weft-edition
+  file: edition.yaml
+  license: "Bredero's text (1617, printed 1618) is public domain; Stutterheim's introduction, apparatus and glosses (1974) are in copyright and are not reproduced; Weft's line division, modern spellings and dialect respellings CC BY-SA 4.0"
+treebank: null                    # no treebank for early modern Dutch drama; lemma, morphology and gloss by hand, draft
+schemes: [h1596, modern]          # default = each speaker's own dialect on the Holland model of 1596 (approximate)
+scheme_labels:
+  h1596: "As staged in Amsterdam, 1617: each speaker in his own dialect, Antwerp Brabantic and Amsterdam Dutch (approximate, on the 1596 model)"
+sound_confidence: medium
+sources_extra:
+  - id: stutterheim1974-dbnl
+    name: "Spaanschen Brabander, ed. C. F. P. Stutterheim (1974), Eerste deel, the DBNL page bred001spaa01_01_0027 (HTML, with the verse text of pages 154 to 159 and the editor's notes)"
+    file: sources/stutterheim1974.php
+    url: https://www.dbnl.org/tekst/bred001spaa01_01/bred001spaa01_01_0027.php
+    sha256: 962bac40471151dcc0ff3ba5421f6416ad215f32973212ba94fb004966da024e
+    license: "Bredero's text public domain; the edition's apparatus (1974) in copyright, used for verification of the verse text only"
+    license_url: https://www.dbnl.org/titels/gebruiksvoorwaarden.php?id=bred001spaa01
+translations:
+  - id: weft-editorial
+    kind: editorial
+    translator: Weft editorial translation, draft
+    year: 2026
+    form: "prose, literal and plain, one span per sentence or speech; the speaker is named in the exchange"
+    license: CC BY-SA 4.0
+  - id: brumble1982
+    kind: reference
+    translator: H. David Brumble III
+    year: 1982
+    title: "The Spanish Brabanter: A Seventeenth-Century Dutch Social Satire in Five Acts"
+    publisher: "Center for Medieval and Early Renaissance Studies, State University of New York at Binghamton (Medieval and Renaissance Texts and Studies, 11)"
+    note: "the English verse translation, in copyright; no public-domain English translation of the play is known"
+predicted_gaps:
+  - "the Brabantic of Jerolimo is Bredero's comic rendering of Antwerp speech for an Amsterdam audience, not a record of the dialect; the d field carries the forms as he spells them, and the first scheme sounds those forms"
+  - "the vowel values of Antwerp speech about 1617 are not reconstructed on their own evidence: Bredero's respelling (moor, sayn, mayn, Kaserlaijcke) is read by the Holland letter rules of the 1596 scheme, so the Brabantic aa comes out as [oː] where Bredero writes oo, and the Brabantic ij as [aːi] where he writes ay or aij; Antwerp may have had [ɔː] and a lower or shorter diphthong"
+  - "the first scheme is the 1596 reconstruction for Holland applied to Amsterdam speech twenty years later; the diphthongization of ij and ui and the loss of the n of -en may have gone further by 1617 than the scheme shows"
+  - "the modern scheme reads the standard Dutch word (n), not the dialect: for moor it says maar; the dialect contrast is heard in the first scheme only"
+  - "no treebank; lemma, morphology and gloss by hand against Van Dale and the WNT, with Stutterheim's glosses consulted for the sense of the Brabantic and the slang; draft"
+  - "the translation is Weft's own, literal and plain, draft; Brumble's English verse translation (1982) is in copyright and is named only"
+  - "the excerpt stops at verse 68, inside the first exchange; Robbeknol's account of his parents and his former masters (verses 69 to 98), the rest of the scene and the remaining four acts are not built"
+  - "the text is Stutterheim's 1974 edition of the 1618 print, not the print itself; his normalizations (long s, virgule as comma, expanded abbreviations) and his corrections of misprints were accepted without checking the 1618 pages"

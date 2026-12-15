@@ -9,6 +9,28 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Ten works in Dutch, Middle Dutch and Afrikaans
+
+The library now reads Dutch across nine centuries, and Afrikaans for the first
+time. Ten works were added: the two Old Dutch lines known as Hebban olla
+vogala (about 1100); the opening of the beast epic Van den vos Reynaerde
+(about 1260); all fifteen stanzas of the Wilhelmus, now the Dutch national
+anthem, from the print of 1581; the preamble and abjuration of the Act of
+Abjuration of 1581; openings from Bredero's Spaanschen Brabander (1617),
+Vondel's Lucifer (1654) and Multatuli's Max Havelaar (1860); and in Afrikaans
+the opening of Meurant's Zamenspraak (1861) and two whole poems, Marais's
+Winternag (1905) and Celliers's Die vlakte (1908).
+
+Each page gives the sound of its own time and place first, with a modern
+reading second. The Middle Dutch and Afrikaans sound rules are new and are
+marked approximate where the evidence is thin; `docs/languages.md` says what
+each rests on. Lemma, grammar and gloss are by hand against named
+dictionaries, and all of it is draft until a reader of these languages has
+reviewed it.
+
+To read them, open the library at [weftlibrary.org](https://weftlibrary.org/)
+and look under Dutch, Middle Dutch and Afrikaans.
+
 ## The library so far, December 5, 2026
 
 Weft is a library of interlinear editions of classical texts. An interlinear

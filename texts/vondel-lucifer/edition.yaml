@@ -1,0 +1,478 @@
+# Weft edition of the opening of Act I of Joost van den Vondel's Lucifer, treurspel (Amsterdam: Abraham de
+# Wees, 1654), lines 1 to 43 in the standard numbering: Belzebub's first speech, Belial's report of Apollion's
+# ascent, and the first exchange over the fruit Apollion brings from Eden. Text of the DBNL diplomatic
+# transcription of the 1654 print (copy Theater Instituut Nederland 3 C 60; sources/dbnl-vond001luci01.php,
+# pinned in the manifest); each line is checked verbatim against it. The transcription keeps the print's spelling
+# (MYn with the initial capital of the first word, dryven and blyven beside zijn and mijn, ick, wolcken, ghy,
+# magh) and its punctuation (a period inside a line followed by a lower-case word: breecken. hy). The speaker
+# labels (Beli. Belz. Apol.) stand on their own lines in the source and are not part of any verse line.
+#
+#   t     the word as printed, punctuation attached (dryven,). An elision written to the next word (d'Almogentheden)
+#         is its own token with glue: true
+#   n     the modern Dutch spelling of the same word form (dryven: drijven; heene: hene; andren stays andren), clitic
+#         groups apart (mistme: mist me; watghe: wat ge). The page shows it as "Modern spelling"; the sound of both
+#         schemes is computed from it (pipeline/weft/dutch.py with pipeline/weft/data/nl_lexicon.yaml)
+#   glue  no space after this token
+#   ipa   {scheme: ipa} override where the letter rules do not give the sound: an apocope the print marks
+#         with an apostrophe (naem' for naeme, mann' for manna, t'zamen for te zamen; zyn' for zynen drops an inflection only, so n
+#         is the uninflected zijn and needs none), the elided d' and 's, the unstressed clitics
+#         me and ge (mistme, watghe), and the full vowel of the second part of a compound (Almogentheden, hemelklooten,
+#         aengesteegen), which the rules reduce
+#   Lines are the verses of the alexandrine couplets; a verse split between two speakers (23, 29) appears as the
+#   last line of one speech and the first of the next. Sections are the speeches.
+work: vondel-lucifer
+joiner: ' '
+verify_in: sources/dbnl-vond001luci01.php
+sections:
+- id: '1'
+  title: Belzebub (lines 1 to 9)
+  lines:
+  - tokens:
+    - {t: MYn, n: mijn}
+    - {t: Belial, n: Belial}
+    - {t: ging, n: ging}
+    - {t: heene, n: hene}
+    - {t: op, n: op}
+    - {t: lucht, n: lucht}
+    - {t: en, n: en}
+    - {t: vleugels, n: vleugels}
+    - {t: 'dryven,', n: drijven}
+  - tokens:
+    - {t: Om, n: om}
+    - {t: uit, n: uit}
+    - {t: te, n: te}
+    - {t: zien, n: zien}
+    - {t: waer, n: waar}
+    - {t: ons, n: ons}
+    - {t: Apollion, n: Apollion}
+    - {t: magh, n: mag}
+    - {t: blyven., n: blijven}
+  - tokens:
+    - {t: Vorst, n: vorst}
+    - {t: Lucifer, n: Lucifer}
+    - {t: zondt, n: zond}
+    - {t: 'hem,', n: hem}
+    - {t: tot, n: tot}
+    - {t: dezen, n: dezen}
+    - {t: toght, n: tocht}
+    - {t: 'bequaem,', n: bekwaam}
+  - tokens:
+    - {t: Naer, n: naar}
+    - {t: '''t', n: '''t'}
+    - {t: 'aertrijck,', n: aardrijk}
+    - {t: op, n: op}
+    - {t: dat, n: dat}
+    - {t: hy, n: hij}
+    - {t: eens, n: eens}
+    - {t: nader, n: nader}
+    - {t: kennis, n: kennis}
+    - {t: naem', n: name, ipa: {h1596: naːm, modern: naːm}}
+  - tokens:
+    - {t: Van, n: van}
+    - {t: Adams, n: Adams}
+    - {t: heil, n: heil}
+    - {t: en, n: en}
+    - {t: 'staet,', n: staat}
+    - {t: waer, n: waar}
+    - {t: in, n: in}
+    - {t: d', n: de, glue: true, ipa: {h1596: d, modern: d}}
+    - {t: Almogentheden, n: almogendheden, ipa: {h1596: ɑl.ˈmoː.ɣənt.heː.dən, modern: ɑl.ˈmoː.ɣənt.heː.də}}
+  - tokens:
+    - {t: Hem, n: hem}
+    - {t: 'stelden,', n: stelden}
+    - {t: het, n: het}
+    - {t: wort, n: wordt}
+    - {t: tyt, n: tijd}
+    - {t: om, n: om}
+    - {t: weder, n: weder}
+    - {t: van, n: van}
+    - {t: beneden, n: beneden}
+  - tokens:
+    - {t: Te, n: te}
+    - {t: keeren, n: keren}
+    - {t: hier, n: hier}
+    - {t: te, n: te}
+    - {t: 'stede:', n: stede}
+    - {t: ick, n: ik}
+    - {t: gis, n: gis}
+    - {t: hy, n: hij}
+    - {t: is, n: is}
+    - {t: niet, n: niet}
+    - {t: veer., n: veer}
+  - tokens:
+    - {t: Een, n: een}
+    - {t: wacker, n: wakker}
+    - {t: dienaer, n: dienaar}
+    - {t: vlieght, n: vliegt}
+    - {t: op, n: op}
+    - {t: '''t', n: '''t'}
+    - {t: wencken, n: wenken}
+    - {t: van, n: van}
+    - {t: zyn', n: zijn}
+    - {t: Heer;, n: heer}
+  - tokens:
+    - {t: En, n: en}
+    - {t: stut, n: stut}
+    - {t: zyn, n: zijn}
+    - {t: meesters, n: meesters}
+    - {t: troon, n: troon}
+    - {t: getrou, n: getrouw}
+    - {t: met, n: met}
+    - {t: hals, n: hals}
+    - {t: en, n: en}
+    - {t: schouder., n: schouder}
+- id: '2'
+  title: Belial (lines 10 to 23)
+  lines:
+  - tokens:
+    - {t: Heer, n: heer}
+    - {t: 'Belzebub,', n: Belzebub}
+    - {t: ghy, n: gij}
+    - {t: Raet, n: raad}
+    - {t: van, n: van}
+    - {t: '''s', n: '''s', ipa: {h1596: s, modern: s}}
+    - {t: hemels, n: hemels}
+    - {t: 'Stedehouder,', n: stedehouder}
+  - tokens:
+    - {t: Hy, n: hij}
+    - {t: steigert, n: steigert}
+    - {t: 'steil,', n: steil}
+    - {t: van, n: van}
+    - {t: kreits, n: kreits}
+    - {t: in, n: in}
+    - {t: 'kreits,', n: kreits}
+    - {t: op, n: op}
+    - {t: ons, n: ons}
+    - {t: gezicht., n: gezicht}
+  - tokens:
+    - {t: Hy, n: hij}
+    - {t: streeft, n: streeft}
+    - {t: den, n: den}
+    - {t: wint, n: wind}
+    - {t: 'voorby,', n: voorbij}
+    - {t: en, n: en}
+    - {t: laet, n: laat}
+    - {t: een, n: een}
+    - {t: spoor, n: spoor}
+    - {t: van, n: van}
+    - {t: licht, n: licht}
+  - tokens:
+    - {t: En, n: en}
+    - {t: glanssen, n: glansen}
+    - {t: achter, n: achter}
+    - {t: 'zich,', n: zich}
+    - {t: waer, n: waar}
+    - {t: zyn, n: zijn}
+    - {t: gezwinde, n: gezwinde}
+    - {t: wiecken, n: wieken}
+  - tokens:
+    - {t: De, n: de}
+    - {t: wolcken, n: wolken}
+    - {t: breecken., n: breken}
+    - {t: hy, n: hij}
+    - {t: begint, n: begint}
+    - {t: ons, n: ons}
+    - {t: lucht, n: lucht}
+    - {t: te, n: te}
+    - {t: 'riecken,', n: rieken}
+  - tokens:
+    - {t: In, n: in}
+    - {t: eenen, n: eenen}
+    - {t: andren, n: andren}
+    - {t: dagh, n: dag}
+    - {t: en, n: en}
+    - {t: schooner, n: schoner}
+    - {t: 'zonneschyn,', n: zonneschijn}
+  - tokens:
+    - {t: Daer, n: daar}
+    - {t: '''t', n: '''t'}
+    - {t: licht, n: licht}
+    - {t: zich, n: zich}
+    - {t: spiegelt, n: spiegelt}
+    - {t: in, n: in}
+    - {t: het, n: het}
+    - {t: blaeuwe, n: blauwe}
+    - {t: kristalyn., n: kristallijn}
+  - tokens:
+    - {t: De, n: de}
+    - {t: hemelklooten, n: hemelkloten, ipa: {h1596: ˈheː.məl.kloː.tən, modern: ˈheː.məl.kloː.tə}}
+    - {t: zien, n: zien}
+    - {t: met, n: met}
+    - {t: hun, n: hun}
+    - {t: 'gezicht,', n: gezicht}
+    - {t: van, n: van}
+    - {t: 'onder,', n: onder}
+  - tokens:
+    - {t: Terwyl, n: terwijl}
+    - {t: hy, n: hij}
+    - {t: 'ryst,', n: rijst}
+    - {t: hem, n: hem}
+    - {t: 'na,', n: na}
+    - {t: een, n: een}
+    - {t: ieder, n: ieder}
+    - {t: in, n: in}
+    - {t: '''t', n: '''t'}
+    - {t: 'byzonder,', n: bijzonder}
+  - tokens:
+    - {t: Verwondert, n: verwonderd}
+    - {t: om, n: om}
+    - {t: dien, n: dien}
+    - {t: vaert, n: vaart}
+    - {t: en, n: en}
+    - {t: goddelycken, n: goddelijken}
+    - {t: 'zwier,', n: zwier}
+  - tokens:
+    - {t: Die, n: die}
+    - {t: hun, n: hun}
+    - {t: geen, n: geen}
+    - {t: Engel, n: engel}
+    - {t: 'schynt,', n: schijnt}
+    - {t: maer, n: maar}
+    - {t: eer, n: eer}
+    - {t: een, n: een}
+    - {t: vliegend, n: vliegend}
+    - {t: vier., n: vier}
+  - tokens:
+    - {t: Geen, n: geen}
+    - {t: star, n: star}
+    - {t: verschiet, n: verschiet}
+    - {t: zoo, n: zo}
+    - {t: snel., n: snel}
+    - {t: hier, n: hier}
+    - {t: komt, n: komt}
+    - {t: hy, n: hij}
+    - {t: 'aengesteegen,', n: aangestegen, ipa: {h1596: ˈaːn.ɣə.steː.ɣən, modern: ˈaːn.ɣə.steː.ɣə}}
+  - tokens:
+    - {t: Met, n: met}
+    - {t: eenen, n: eenen}
+    - {t: gouden, n: gouden}
+    - {t: 'tack,', n: tak}
+    - {t: en, n: en}
+    - {t: heeft, n: heeft}
+    - {t: de, n: de}
+    - {t: steile, n: steile}
+    - {t: wegen, n: wegen}
+  - tokens:
+    - {t: Voorspoedigh, n: voorspoedig}
+    - {t: afgeleit., n: afgeleid}
+- id: '3'
+  title: Belzebub (line 23)
+  lines:
+  - tokens:
+    - {t: Wat, n: wat}
+    - {t: brengt, n: brengt}
+    - {t: 'Apollion?', n: Apollion}
+- id: '4'
+  title: Apollion (lines 24 to 29)
+  lines:
+  - tokens:
+    - {t: Heer, n: heer}
+    - {t: 'Belzebub,', n: Belzebub}
+    - {t: ick, n: ik}
+    - {t: 'heb,', n: heb}
+    - {t: zoo, n: zo}
+    - {t: vlytigh, n: vlijtig}
+    - {t: als, n: als}
+    - {t: ick, n: ik}
+    - {t: 'kon,', n: kon}
+  - tokens:
+    - {t: Het, n: het}
+    - {t: laegh, n: laag}
+    - {t: gewest, n: gewest}
+    - {t: 'bespiet,', n: bespied}
+    - {t: en, n: en}
+    - {t: offere, n: offere}
+    - {t: u, n: u}
+    - {t: de, n: de}
+    - {t: 'vruchten,', n: vruchten}
+  - tokens:
+    - {t: Zoo, n: zo}
+    - {t: diep, n: diep}
+    - {t: beneden, n: beneden}
+    - {t: 'ons,', n: ons}
+    - {t: in, n: in}
+    - {t: andre, n: andre}
+    - {t: zon, n: zon}
+    - {t: en, n: en}
+    - {t: 'luchten,', n: luchten}
+  - tokens:
+    - {t: 'Gesprooten:', n: gesproten}
+    - {t: 'oordeel,', n: oordeel}
+    - {t: uit, n: uit}
+    - {t: de, n: de}
+    - {t: 'vruchten,', n: vruchten}
+    - {t: van, n: van}
+    - {t: het, n: het}
+    - {t: 'lant,', n: land}
+  - tokens:
+    - {t: En, n: en}
+    - {t: van, n: van}
+    - {t: den, n: den}
+    - {t: 'hof,', n: hof}
+    - {t: door, n: door}
+    - {t: Godt, n: God}
+    - {t: 'gezegent,', n: gezegend}
+    - {t: en, n: en}
+    - {t: 'geplant,', n: geplant}
+  - tokens:
+    - {t: Tot, n: tot}
+    - {t: wellust, n: wellust}
+    - {t: van, n: van}
+    - {t: den, n: den}
+    - {t: mensch., n: mens}
+- id: '5'
+  title: Belzebub (lines 29 to 38)
+  lines:
+  - tokens:
+    - {t: ick, n: ik}
+    - {t: zie, n: zie}
+    - {t: de, n: de}
+    - {t: goude, n: goude}
+    - {t: 'blaeden,', n: bladen}
+  - tokens:
+    - {t: Met, n: met}
+    - {t: perlen, n: perlen}
+    - {t: van, n: van}
+    - {t: de, n: de}
+    - {t: 'lucht,', n: lucht}
+    - {t: den, n: den}
+    - {t: zilvren, n: zilvren}
+    - {t: 'dau,', n: dauw}
+    - {t: gelaeden., n: geladen}
+  - tokens:
+    - {t: Hoe, n: hoe}
+    - {t: lieflijck, n: lieflijk}
+    - {t: rieckt, n: riekt}
+    - {t: dit, n: dit}
+    - {t: 'loof,', n: loof}
+    - {t: dat, n: dat}
+    - {t: zijne, n: zijne}
+    - {t: verf, n: verf}
+    - {t: behoudt!, n: behoudt}
+  - tokens:
+    - {t: Hoe, n: hoe}
+    - {t: gloeit, n: gloeit}
+    - {t: dit, n: dit}
+    - {t: vrolijck, n: vrolijk}
+    - {t: ooft, n: ooft}
+    - {t: van, n: van}
+    - {t: 'karmozijn,', n: karmozijn}
+    - {t: en, n: en}
+    - {t: gout!, n: goud}
+  - tokens:
+    - {t: '''t', n: '''t'}
+    - {t: Waer, n: waar}
+    - {t: jammer, n: jammer}
+    - {t: zoo, n: zo}
+    - {t: men, n: men}
+    - {t: dit, n: dit}
+    - {t: ontwijde, n: ontwijde}
+    - {t: met, n: met}
+    - {t: de, n: de}
+    - {t: handen., n: handen}
+  - tokens:
+    - {t: '''t', n: '''t'}
+    - {t: Gezicht, n: gezicht}
+    - {t: bekoort, n: bekoort}
+    - {t: den, n: den}
+    - {t: mont., n: mond}
+    - {t: wie, n: wie}
+    - {t: zou, n: zou}
+    - {t: niet, n: niet}
+    - {t: watertanden, n: watertanden}
+  - tokens:
+    - {t: Naer, n: naar}
+    - {t: aertsche, n: aardse}
+    - {t: 'leckerny?', n: lekkernij}
+    - {t: hy, n: hij}
+    - {t: walght, n: walgt}
+    - {t: van, n: van}
+    - {t: onzen, n: onzen}
+    - {t: 'dagh,', n: dag}
+  - tokens:
+    - {t: En, n: en}
+    - {t: hemelsch, n: hemels}
+    - {t: 'mann'',', n: manna, ipa: {h1596: mɑn, modern: mɑn}}
+    - {t: die, n: die}
+    - {t: '''t', n: '''t'}
+    - {t: ooft, n: ooft}
+    - {t: der, n: der}
+    - {t: aerde, n: aarde}
+    - {t: plucken, n: plukken}
+    - {t: magh., n: mag}
+  - tokens:
+    - {t: Men, n: men}
+    - {t: zou, n: zou}
+    - {t: ons, n: ons}
+    - {t: Paradijs, n: paradijs}
+    - {t: om, n: om}
+    - {t: Adams, n: Adams}
+    - {t: hof, n: hof}
+    - {t: verwenschen., n: verwensen}
+  - tokens:
+    - {t: '''t', n: '''t'}
+    - {t: Geluck, n: geluk}
+    - {t: der, n: der}
+    - {t: Engelen, n: engelen}
+    - {t: moet, n: moet}
+    - {t: wijcken, n: wijken}
+    - {t: voor, n: voor}
+    - {t: de, n: de}
+    - {t: menschen., n: mensen}
+- id: '6'
+  title: Apollion (lines 39 to 42)
+  lines:
+  - tokens:
+    - {t: Niet, n: niet}
+    - {t: 'waer,', n: waar}
+    - {t: heer, n: heer}
+    - {t: 'Belzebub?', n: Belzebub}
+    - {t: al, n: al}
+    - {t: schijnt, n: schijnt}
+    - {t: de, n: de}
+    - {t: hemel, n: hemel}
+    - {t: 'hoogh,', n: hoog}
+  - tokens:
+    - {t: Wy, n: wij}
+    - {t: leggen, n: leggen}
+    - {t: veel, n: veel}
+    - {t: te, n: te}
+    - {t: laegh., n: laag}
+    - {t: het, n: het}
+    - {t: geen, n: geen}
+    - {t: ick, n: ik}
+    - {t: met, n: met}
+    - {t: mijn, n: mijn}
+    - {t: oogh, n: oog}
+  - tokens:
+    - {t: Gezien, n: gezien}
+    - {t: 'heb,', n: heb}
+    - {t: mistme, n: mist me, ipa: {h1596: ˈmɪst mə, modern: ˈmɪst mə}}
+    - {t: niet., n: niet}
+    - {t: '''t', n: '''t'}
+    - {t: vermaeck, n: vermaak}
+    - {t: van, n: van}
+    - {t: '''s', n: '''s', ipa: {h1596: s, modern: s}}
+    - {t: weerelts, n: werelds}
+    - {t: 'hoven,', n: hoven}
+  - tokens:
+    - {t: Een, n: een}
+    - {t: eenigh, n: enig}
+    - {t: Eden, n: Eden}
+    - {t: gaet, n: gaat}
+    - {t: ons, n: ons}
+    - {t: Paradijs, n: paradijs}
+    - {t: te, n: te}
+    - {t: boven., n: boven}
+- id: '7'
+  title: Belzebub (line 43)
+  lines:
+  - tokens:
+    - {t: Laet, n: laat}
+    - {t: hooren, n: horen}
+    - {t: watghe, n: wat ge, ipa: {h1596: ˈwɑt ɣə, modern: ˈʋɑt ɣə}}
+    - {t: 'zaeght:', n: zaagt}
+    - {t: wy, n: wij}
+    - {t: luistren, n: luistren}
+    - {t: t'zamen, n: tezamen, ipa: {h1596: ˈtsaː.mən, modern: ˈtsaː.mə}}
+    - {t: toe., n: toe}

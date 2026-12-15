@@ -1,0 +1,99 @@
+# Human overlay for Eugène Marais, Winternag (1905). No treebank covers Afrikaans verse of this date. Lemmas are
+# the headwords of the Handwoordeboek van die Afrikaanse Taal (HAT), with the Woordeboek van die Afrikaanse Taal
+# (WAT) for roere and brande; a diminutive (windjie) is entered under its base word, wind, and the gloss carries
+# the diminutive. Morphology is Universal Dependencies features as UD Afrikaans-AfriBooms writes them: Afrikaans
+# nouns carry number only, finite verbs tense, and the possessive particle se is PART|Poss=Yes. Grammar rides in
+# the English gloss (little-wind, burnt-places, grass-stalk's). Written in the compact spec and expanded by weft overlay.
+- by: "Claude (Weft phase 0), hand lemma, morphology and gloss against HAT; for review by Skip and a scholar"
+  date: "2026-11-06"
+  why: "no treebank for the text; a hand parse with hand glosses"
+  status: "draft"
+  set:
+    wn.1.1.1: {lemma: "o", morph: "INTJ", gloss: "O"}   # O
+    wn.1.1.2: {lemma: "koud", morph: "ADJ|Degree=Pos", gloss: "cold"}   # koud
+    wn.1.1.3: {lemma: "wees", morph: "AUX|Tense=Pres|VerbForm=Fin", gloss: "is"}   # is
+    wn.1.1.4: {lemma: "die", morph: "DET|Definite=Def|PronType=Art", gloss: "the"}   # die
+    wn.1.1.5: {lemma: "wind", morph: "NOUN|Number=Sing", gloss: "little-wind"}   # windjie
+    wn.1.2.1: {lemma: "en", morph: "CCONJ", gloss: "and"}   # en
+    wn.1.2.2: {lemma: "skraal", morph: "ADJ|Degree=Pos", gloss: "spare"}   # skraal
+    # wn.1.3: blink here is the adjective, parallel to koud and kaal; the verb blink stands in 2.6
+    wn.1.3.1: {lemma: "en", morph: "CCONJ", gloss: "and"}   # En
+    wn.1.3.2: {lemma: "blink", morph: "ADJ|Degree=Pos", gloss: "bright"}   # blink
+    wn.1.3.3: {lemma: "in", morph: "ADP", gloss: "in"}   # in
+    wn.1.3.4: {lemma: "die", morph: "DET|Definite=Def|PronType=Art", gloss: "the"}   # die
+    wn.1.3.5: {lemma: "doflig", morph: "NOUN|Number=Sing", gloss: "dim-light"}   # doflig
+    wn.1.4.1: {lemma: "en", morph: "CCONJ", gloss: "and"}   # en
+    wn.1.4.2: {lemma: "kaal", morph: "ADJ|Degree=Pos", gloss: "bare"}   # kaal
+    wn.1.5.1: {lemma: "so", morph: "ADV", gloss: "as"}   # so
+    wn.1.5.2: {lemma: "wyd", morph: "ADJ|Degree=Pos", gloss: "wide"}   # wyd
+    wn.1.5.3: {lemma: "as", morph: "SCONJ", gloss: "as"}   # as
+    wn.1.5.4: {lemma: "die", morph: "DET|Definite=Def|PronType=Art", gloss: "the"}   # die
+    wn.1.5.5: {lemma: "Heer", morph: "PROPN|Number=Sing", gloss: "Lord"}   # Heer
+    wn.1.5.6: {lemma: "se", morph: "PART|Poss=Yes", gloss: "'s"}   # se
+    wn.1.5.7: {lemma: "genade", morph: "NOUN|Number=Sing", gloss: "mercy"}   # genade
+    # wn.1.6: skade is damage, harm (HAT); skadu, shade, is a different word
+    wn.1.6.1: {lemma: "lê", morph: "VERB|Tense=Pres|VerbForm=Fin", gloss: "lie"}   # lê
+    wn.1.6.2: {lemma: "die", morph: "DET|Definite=Def|PronType=Art", gloss: "the"}   # die
+    wn.1.6.3: {lemma: "veld", morph: "NOUN|Number=Plur", gloss: "fields"}   # velde
+    wn.1.6.4: {lemma: "in", morph: "ADP", gloss: "in"}   # in
+    wn.1.6.5: {lemma: "sterlig", morph: "NOUN|Number=Sing", gloss: "starlight"}   # sterlig
+    wn.1.6.6: {lemma: "en", morph: "CCONJ", gloss: "and"}   # en
+    wn.1.6.7: {lemma: "skade", morph: "NOUN|Number=Sing", gloss: "damage"}   # skade
+    wn.1.7.1: {lemma: "en", morph: "CCONJ", gloss: "and"}   # En
+    wn.1.7.2: {lemma: "hoog", morph: "ADV", gloss: "high"}   # hoog
+    wn.1.7.3: {lemma: "in", morph: "ADP", gloss: "in"}   # in
+    wn.1.7.4: {lemma: "die", morph: "DET|Definite=Def|PronType=Art", gloss: "the"}   # die
+    wn.1.7.5: {lemma: "rand", morph: "NOUN|Number=Plur", gloss: "ridges"}   # rande
+    # wn.1.8: brand, a veld fire or the ground it has burnt (WAT); the plural names the burnt stretches
+    wn.1.8.1: {lemma: "versprei", morph: "VERB|Tense=Past|VerbForm=Part", gloss: "spread"}   # versprei
+    wn.1.8.2: {lemma: "in", morph: "ADP", gloss: "in"}   # in
+    wn.1.8.3: {lemma: "die", morph: "DET|Definite=Def|PronType=Art", gloss: "the"}   # die
+    wn.1.8.4: {lemma: "brand", morph: "NOUN|Number=Plur", gloss: "burnt-places"}   # brande
+    # wn.1.9: aan roere, astir: the infinitive with the old -e ending kept in the fixed phrase (Dutch aan het roeren)
+    wn.1.9.1: {lemma: "wees", morph: "AUX|Tense=Pres|VerbForm=Fin", gloss: "is"}   # is
+    wn.1.9.2: {lemma: "die", morph: "DET|Definite=Def|PronType=Art", gloss: "the"}   # die
+    wn.1.9.3: {lemma: "grassaad", morph: "NOUN|Number=Sing", gloss: "grass-seed"}   # grassaad
+    wn.1.9.4: {lemma: "aan", morph: "ADP", gloss: "at"}   # aan
+    wn.1.9.5: {lemma: "roer", morph: "VERB|VerbForm=Inf", gloss: "stirring"}   # roere
+    wn.1.10.1: {lemma: "soos", morph: "SCONJ", gloss: "like"}   # soos
+    wn.1.10.2: {lemma: "wink", morph: "VERB|Tense=Pres|VerbForm=Part", gloss: "beckoning"}   # winkende
+    wn.1.10.3: {lemma: "hand", morph: "NOUN|Number=Plur", gloss: "hands"}   # hande
+    wn.2.1.1: {lemma: "o", morph: "INTJ", gloss: "O"}   # O
+    wn.2.1.2: {lemma: "treurig", morph: "ADJ|Degree=Pos", gloss: "sad"}   # treurig
+    wn.2.1.3: {lemma: "die", morph: "DET|Definite=Def|PronType=Art", gloss: "the"}   # die
+    wn.2.1.4: {lemma: "wysie", morph: "NOUN|Number=Sing", gloss: "tune"}   # wysie
+    wn.2.2.1: {lemma: "op", morph: "ADP", gloss: "to"}   # op
+    wn.2.2.2: {lemma: "die", morph: "DET|Definite=Def|PronType=Art", gloss: "the"}   # die
+    wn.2.2.3: {lemma: "ooswind", morph: "NOUN|Number=Sing", gloss: "east-wind"}   # ooswind
+    wn.2.2.4: {lemma: "se", morph: "PART|Poss=Yes", gloss: "'s"}   # se
+    wn.2.2.5: {lemma: "maat", morph: "NOUN|Number=Sing", gloss: "measure"}   # maat
+    wn.2.3.1: {lemma: "soos", morph: "SCONJ", gloss: "like"}   # soos
+    wn.2.3.2: {lemma: "die", morph: "DET|Definite=Def|PronType=Art", gloss: "the"}   # die
+    wn.2.3.3: {lemma: "lied", morph: "NOUN|Number=Sing", gloss: "song"}   # lied
+    wn.2.3.4: {lemma: "van", morph: "ADP", gloss: "of"}   # van
+    wn.2.3.5: {lemma: "'n", morph: "DET|Definite=Ind|PronType=Art", gloss: "a"}   # 'n
+    wn.2.3.6: {lemma: "meisie", morph: "NOUN|Number=Sing", gloss: "girl"}   # meisie
+    wn.2.4.1: {lemma: "in", morph: "ADP", gloss: "in"}   # in
+    wn.2.4.2: {lemma: "haar", morph: "PRON|Number=Sing|Person=3|Poss=Yes|PronType=Prs", gloss: "her"}   # haar
+    wn.2.4.3: {lemma: "liefde", morph: "NOUN|Number=Sing", gloss: "love"}   # liefde
+    wn.2.4.4: {lemma: "verlaat", morph: "VERB|Tense=Past|VerbForm=Part", gloss: "forsaken"}   # verlaat
+    # wn.2.5: elk' is elke with its final e cut before the stressed grashalm
+    wn.2.5.1: {lemma: "in", morph: "ADP", gloss: "in"}   # In
+    wn.2.5.2: {lemma: "elke", morph: "DET|PronType=Tot", gloss: "each"}   # elk'
+    wn.2.5.3: {lemma: "grashalm", morph: "NOUN|Number=Sing", gloss: "grass-stalk"}   # grashalm
+    wn.2.5.4: {lemma: "se", morph: "PART|Poss=Yes", gloss: "'s"}   # se
+    wn.2.5.5: {lemma: "vou", morph: "NOUN|Number=Sing", gloss: "fold"}   # vou
+    wn.2.6.1: {lemma: "blink", morph: "VERB|Tense=Pres|VerbForm=Fin", gloss: "glistens"}   # blink
+    wn.2.6.2: {lemma: "'n", morph: "DET|Definite=Ind|PronType=Art", gloss: "a"}   # 'n
+    wn.2.6.3: {lemma: "druppel", morph: "NOUN|Number=Sing", gloss: "drop"}   # druppel
+    wn.2.6.4: {lemma: "van", morph: "ADP", gloss: "of"}   # van
+    wn.2.6.5: {lemma: "dou", morph: "NOUN|Number=Sing", gloss: "dew"}   # dou
+    wn.2.7.1: {lemma: "en", morph: "CCONJ", gloss: "and"}   # en
+    wn.2.7.2: {lemma: "vinnig", morph: "ADV", gloss: "quickly"}   # vinnig
+    wn.2.7.3: {lemma: "verbleek", morph: "VERB|Tense=Pres|VerbForm=Fin", gloss: "pales"}   # verbleek
+    wn.2.7.4: {lemma: "dit", morph: "PRON|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # dit
+    wn.2.8.1: {lemma: "tot", morph: "ADP", gloss: "to"}   # tot
+    wn.2.8.2: {lemma: "ryp", morph: "NOUN|Number=Sing", gloss: "frost"}   # ryp
+    wn.2.8.3: {lemma: "in", morph: "ADP", gloss: "in"}   # in
+    wn.2.8.4: {lemma: "die", morph: "DET|Definite=Def|PronType=Art", gloss: "the"}   # die
+    wn.2.8.5: {lemma: "kou", morph: "NOUN|Number=Sing", gloss: "cold"}   # kou

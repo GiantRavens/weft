@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-from . import __version__, akkadian, cherokee, chinese, coptic, dutch, egyptian, elvish, esperanto, french, german, greek, hebrew, italian, japanese, latin, mongolian, norse, oldeastslavic, oldenglish, oldfrench, oldirish, persian, portuguese, runic, sanskrit, spanish, sumerian, swahili, tamil, treebank, welsh
+from . import __version__, afrikaans, akkadian, cherokee, chinese, coptic, dutch, egyptian, elvish, esperanto, french, german, greek, hebrew, italian, japanese, latin, middledutch, mongolian, norse, oldeastslavic, oldenglish, oldfrench, oldirish, persian, portuguese, runic, sanskrit, spanish, sumerian, swahili, tamil, treebank, welsh
 
 TEI = "{http://www.tei-c.org/ns/1.0}"
 INDECLINABLE = set("dcgriebz")   # b: GLAUx coordinating conjunction
@@ -23,7 +23,8 @@ PHON = {"grc": greek, "lat": latin, "non": norse, "ang": oldenglish, "hbo": hebr
         "akk": akkadian, "fa": persian, "ta": tamil, "it": italian, "fr": french,
         "es": spanish, "nl": dutch, "fro": oldfrench, "de": german, "egy": egyptian, "sux": sumerian, "orv": oldeastslavic, "xng": mongolian, "cop": coptic, "sw": swahili, "chr": cherokee,
         "qya": elvish, "sjn": elvish, "eo": esperanto, "sga": oldirish, "wlm": welsh,      # Quenya and Sindarin share one module; private works only
-        "pt": portuguese}
+        "pt": portuguese, "dum": middledutch, "odt": middledutch,   # Middle and Old Dutch share one module
+        "af": afrikaans}
 NORMALIZE = {"heyne-to-macron": oldenglish.heyne_to_macron}
 LEAD = re.compile(r"^([(\[“«‹\"]+|[-–—]+\u00a0)")
 TRAIL = re.compile(r"((?:[,.·;:!?)\]”»›\"\u0387\u037e]|\u00a0[-–—]+)+)$")

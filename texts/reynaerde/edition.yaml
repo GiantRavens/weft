@@ -1,0 +1,647 @@
+# Weft edition of the opening of Van den vos Reynaerde (Willem die Madocke maecte, East Flanders, about
+# 1260): the prologue (lines 1 to 40) and the beginning of the story at King Nobel's Whitsun court through
+# Isengrijn's complaint (lines 41 to 97), in the text of the Comburg manuscript (Stuttgart, Württembergische
+# Landesbibliothek, Cod. poet. et phil. 2° 22, about 1400) as printed by F. Buitenrust Hettema, Van den Vos
+# Reynaerde, tweede herziene druk (Zwolsche Herdrukken, Zwolle, 1921), "Handschrift A", from the Project
+# Gutenberg transcription (ebook 42293, sources/pg42293.txt). Each line is checked verbatim against that file;
+# verify_strip sets aside the folio marks "(fo. 192c i.m.)" and the footnote numbers "[2]". Hettema keeps the
+# manuscript's spelling (u for v in auonture, heuet; i for j in iaer; ij for long i), prints a two-letter VV
+# for the rubricated W of line 1, expands abbreviations, and adds capitals and a sparse punctuation of his own;
+# he emends only evident slips, three of them in this passage (his footnotes 2 to 4): Madoc for the manuscript's
+# "vele bouke" (line 1, after the Dyck manuscript), dede supplied in line 7, zwijghic for zwijghics in line 94.
+#   t     the word as Hettema prints it, punctuation attached (Reynaerde.)
+#   src   the source's form where t differs from it: the straight quotation marks of the transcription are
+#         printed as ‘ ’ (‘coninc, onghewroken.’); used for the verbatim check only
+#   s     the spelling the sound is read from where t misleads it: u for v (auonture: avonture, heuet:
+#         hevet, houe: hove), v for u (Nv: nu, vp: up), VV for W (VVillem: Willem), the hyphen of a
+#         compound removed (staer-blent: staerblent), y as a consonant (crayeren: crajeren)
+#   n     the modern Dutch spelling of the same word form, shown on the page as "Modern Dutch"; a clitic
+#         group is written apart (hise: hij ze, datter: dat er, tlaken: het laken); the negative particle
+#         ne/en, which modern Dutch has lost, is given as the archaic "en"; a word with no modern descendant
+#         gives the nearest modern word (saen: weldra, vernoyde: verdroot, lachter: laster)
+#   The sound is read from s or t by pipeline/weft/middledutch.py with pipeline/weft/data/dum_lexicon.yaml;
+#   lines are the verses, numbered within three sections: the prologue (1 to 40), the court (41 to 60) and
+#   Isengrijn's complaint (61 to 97).
+work: reynaerde
+joiner: ' '
+verify_in: sources/pg42293.txt
+verify_strip: '\(fo\. [^)]*\)|\[\d+\]'
+sections:
+- id: '1'
+  title: "Prologue: Willem and his book (lines 1 to 40)"
+  lines:
+  - tokens:
+    - {t: "VVillem,", n: "Willem", s: "Willem"}
+    - {t: "die", n: "die"}
+    - {t: "Madoc", n: "Madoc"}
+    - {t: "maecte,", n: "maakte"}
+  - tokens:
+    - {t: "Daer", n: "daar"}
+    - {t: "hi", n: "hij"}
+    - {t: "dicken", n: "dikwijls"}
+    - {t: "omme", n: "om"}
+    - {t: "waecte,", n: "waakte"}
+  - tokens:
+    - {t: "Hem", n: "hem"}
+    - {t: "vernoyde", n: "verdroot"}
+    - {t: "so", n: "zo"}
+    - {t: "haerde", n: "hard"}
+  - tokens:
+    - {t: "Dat", n: "dat"}
+    - {t: "die", n: "de"}
+    - {t: "auonture", n: "avonturen", s: "avonture"}
+    - {t: "van", n: "van"}
+    - {t: "Reynaerde", n: "Reinaert"}
+  - tokens:
+    - {t: "In", n: "in"}
+    - {t: "dietsche", n: "Diets"}
+    - {t: "onghemaket", n: "ongemaakt"}
+    - {t: "bleuen", n: "bleven", s: "bleven"}
+  - tokens:
+    - {t: "(Die", n: "die"}
+    - {t: "Willem", n: "Willem"}
+    - {t: "niet", n: "niet"}
+    - {t: "heuet", n: "heeft", s: "hevet"}
+    - {t: "vulscreuen),", n: "volschreven", s: "vulscreven"}
+  - tokens:
+    - {t: "Dat", n: "dat"}
+    - {t: "hi", n: "hij"}
+    - {t: "die", n: "de"}
+    - {t: "vijte", n: "vita"}
+    - {t: "van", n: "van"}
+    - {t: "Reynaerde", n: "Reinaert"}
+    - {t: "dede", n: "deed"}
+    - {t: "soucken", n: "zoeken"}
+  - tokens:
+    - {t: "Ende", n: "en"}
+    - {t: "hise", n: "hij ze"}
+    - {t: "na", n: "naar"}
+    - {t: "den", n: "de"}
+    - {t: "walschen", n: "Waalse"}
+    - {t: "boucken", n: "boeken"}
+  - tokens:
+    - {t: "In", n: "in"}
+    - {t: "dietsche", n: "Diets"}
+    - {t: "dus", n: "dus"}
+    - {t: "heuet", n: "heeft", s: "hevet"}
+    - {t: "begonnen.", n: "begonnen"}
+  - tokens:
+    - {t: "God", n: "God"}
+    - {t: "moete", n: "moge"}
+    - {t: "ons", n: "ons"}
+    - {t: "ziere", n: "zijner"}
+    - {t: "hulpen", n: "hulp"}
+    - {t: "jonnen!", n: "gunnen"}
+  - tokens:
+    - {t: "Nu", n: "nu"}
+    - {t: "keert", n: "keert"}
+    - {t: "hem", n: "zich"}
+    - {t: "daer", n: "daar"}
+    - {t: "toe", n: "toe"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "zin", n: "zin"}
+  - tokens:
+    - {t: "Dat", n: "dat"}
+    - {t: "ic", n: "ik"}
+    - {t: "bidde", n: "bid"}
+    - {t: "in", n: "in"}
+    - {t: "dit", n: "dit"}
+    - {t: "beghin", n: "begin"}
+  - tokens:
+    - {t: "Beede", n: "beide"}
+    - {t: "den", n: "de"}
+    - {t: "dorpren", n: "dorpers"}
+    - {t: "enten", n: "en de"}
+    - {t: "doren,", n: "dwazen"}
+  - tokens:
+    - {t: "Ofte", n: "of"}
+    - {t: "si", n: "zij"}
+    - {t: "commen", n: "komen"}
+    - {t: "daer", n: "daar"}
+    - {t: "si", n: "zij"}
+    - {t: "horen", n: "horen"}
+  - tokens:
+    - {t: "Dese", n: "deze"}
+    - {t: "rijme", n: "rijmen"}
+    - {t: "ende", n: "en"}
+    - {t: "dese", n: "deze"}
+    - {t: "woort", n: "woorden"}
+  - tokens:
+    - {t: "(Die", n: "die"}
+    - {t: "hem", n: "hun"}
+    - {t: "onnutte", n: "onnut"}
+    - {t: "sijn", n: "zijn"}
+    - {t: "ghehoort),", n: "gehoord"}
+  - tokens:
+    - {t: "Dat", n: "dat"}
+    - {t: "sise", n: "zij ze"}
+    - {t: "laten", n: "laten"}
+    - {t: "onbescauen:", n: "onbeschaafd", s: "onbescaven"}
+  - tokens:
+    - {t: "Te", n: "te"}
+    - {t: "vele", n: "veel"}
+    - {t: "slachten", n: "slachten"}
+    - {t: "si", n: "zij"}
+    - {t: "den", n: "de"}
+    - {t: "rauen", n: "raven", s: "raven"}
+  - tokens:
+    - {t: "Die", n: "die"}
+    - {t: "emmer", n: "immer"}
+    - {t: "es", n: "is"}
+    - {t: "al", n: "al"}
+    - {t: "euen", n: "even", s: "even"}
+    - {t: "malsch.", n: "mals"}
+  - tokens:
+    - {t: "Si", n: "zij"}
+    - {t: "maken", n: "maken"}
+    - {t: "sulke", n: "zulke"}
+    - {t: "rijme", n: "rijmen"}
+    - {t: "valsch,", n: "vals"}
+  - tokens:
+    - {t: "Daer", n: "daar"}
+    - {t: "si", n: "zij"}
+    - {t: "niet", n: "niet"}
+    - {t: "meer", n: "meer"}
+    - {t: "of", n: "af"}
+    - {t: "ne", n: "en"}
+    - {t: "weten", n: "weten"}
+  - tokens:
+    - {t: "Dan", n: "dan"}
+    - {t: "ic", n: "ik"}
+    - {t: "doe", n: "doe"}
+    - {t: "hoe", n: "hoe"}
+    - {t: "datsi", n: "dat zij"}
+    - {t: "heeten", n: "heten"}
+  - tokens:
+    - {t: "Die", n: "die"}
+    - {t: "nu", n: "nu"}
+    - {t: "in", n: "in"}
+    - {t: "Babilonien", n: "Babylonië"}
+    - {t: "leuen.", n: "leven", s: "leven"}
+  - tokens:
+    - {t: "Daden", n: "deden"}
+    - {t: "si", n: "zij"}
+    - {t: "wel,", n: "wel"}
+    - {t: "si", n: "zij"}
+    - {t: "soudens", n: "zouden het"}
+    - {t: "begheuen.", n: "begeven", s: "begheven"}
+  - tokens:
+    - {t: "Dat", n: "dat"}
+    - {t: "en", n: "en"}
+    - {t: "segghic", n: "zeg ik"}
+    - {t: "niet", n: "niet"}
+    - {t: "dor", n: "door"}
+    - {t: "minen", n: "mijn"}
+    - {t: "wille:", n: "wil"}
+  - tokens:
+    - {t: "Mijns", n: "mijns"}
+    - {t: "dichtens", n: "dichtens"}
+    - {t: "ware", n: "ware"}
+    - {t: "een", n: "een"}
+    - {t: "ghestille,", n: "stilte"}
+  - tokens:
+    - {t: "Ne", n: "en"}
+    - {t: "hads", n: "had het"}
+    - {t: "mi", n: "mij"}
+    - {t: "eene", n: "ene"}
+    - {t: "niet", n: "niet"}
+    - {t: "ghebeden", n: "gebeden"}
+  - tokens:
+    - {t: "Die", n: "die"}
+    - {t: "in", n: "in"}
+    - {t: "groeter", n: "grote"}
+    - {t: "houesscheden", n: "hoofsheden", s: "hovesscheden"}
+  - tokens:
+    - {t: "Gherne", n: "gaarne"}
+    - {t: "keert", n: "keert"}
+    - {t: "hare", n: "haar"}
+    - {t: "saken.", n: "zaken"}
+  - tokens:
+    - {t: "Soe", n: "zij"}
+    - {t: "bat", n: "bad"}
+    - {t: "mi", n: "mij"}
+    - {t: "dat", n: "dat"}
+    - {t: "ic", n: "ik"}
+    - {t: "soude", n: "zou"}
+    - {t: "maken", n: "maken"}
+  - tokens:
+    - {t: "Dese", n: "deze"}
+    - {t: "auontuere", n: "avontuur", s: "avontuere"}
+    - {t: "van", n: "van"}
+    - {t: "Reynaerde.", n: "Reinaert"}
+  - tokens:
+    - {t: "Al", n: "al"}
+    - {t: "begripic", n: "berisp ik"}
+    - {t: "die", n: "de"}
+    - {t: "grongaerde", n: "mopperaars"}
+  - tokens:
+    - {t: "Ende", n: "en"}
+    - {t: "die", n: "de"}
+    - {t: "dorpren", n: "dorpers"}
+    - {t: "ende", n: "en"}
+    - {t: "die", n: "de"}
+    - {t: "doren,", n: "dwazen"}
+  - tokens:
+    - {t: "Ic", n: "ik"}
+    - {t: "wille", n: "wil"}
+    - {t: "dat", n: "dat"}
+    - {t: "die", n: "de"}
+    - {t: "ghene", n: "genen"}
+    - {t: "horen", n: "horen"}
+  - tokens:
+    - {t: "Die", n: "die"}
+    - {t: "gherne", n: "gaarne"}
+    - {t: "pleghen", n: "plegen"}
+    - {t: "der", n: "der"}
+    - {t: "eeren", n: "ere"}
+  - tokens:
+    - {t: "Ende", n: "en"}
+    - {t: "haren", n: "hun"}
+    - {t: "zin", n: "zin"}
+    - {t: "daer", n: "daar"}
+    - {t: "toe", n: "toe"}
+    - {t: "keeren", n: "keren"}
+  - tokens:
+    - {t: "Datsi", n: "dat zij"}
+    - {t: "leuen", n: "leven", s: "leven"}
+    - {t: "hoofschelike,", n: "hoofselijk"}
+  - tokens:
+    - {t: "Sijn", n: "zijn"}
+    - {t: "si", n: "zij"}
+    - {t: "arem,", n: "arm"}
+    - {t: "sijn", n: "zijn"}
+    - {t: "si", n: "zij"}
+    - {t: "rike,", n: "rijk"}
+  - tokens:
+    - {t: "Diet", n: "die het"}
+    - {t: "verstaen", n: "verstaan"}
+    - {t: "met", n: "met"}
+    - {t: "goeden", n: "goede"}
+    - {t: "sinne.", n: "zin"}
+  - tokens:
+    - {t: "Nu", n: "nu"}
+    - {t: "hoert", n: "hoort"}
+    - {t: "hoe", n: "hoe"}
+    - {t: "ic", n: "ik"}
+    - {t: "hier", n: "hier"}
+    - {t: "beghinne.", n: "begin"}
+- id: '2'
+  title: "The court at Whitsun (lines 41 to 60)"
+  lines:
+  - tokens:
+    - {t: "Het", n: "het"}
+    - {t: "was", n: "was"}
+    - {t: "in", n: "in"}
+    - {t: "eenen", n: "een"}
+    - {t: "tsinxen", n: "Pinkster"}
+    - {t: "daghe,", n: "dag"}
+  - tokens:
+    - {t: "Dat", n: "dat"}
+    - {t: "beede", n: "beide"}
+    - {t: "bosch", n: "bos"}
+    - {t: "ende", n: "en"}
+    - {t: "haghe", n: "haag"}
+  - tokens:
+    - {t: "Met", n: "met"}
+    - {t: "groenen", n: "groene"}
+    - {t: "loueren", n: "loveren", s: "loveren"}
+    - {t: "waren", n: "waren"}
+    - {t: "beuaen.", n: "bevangen", s: "bevaen"}
+  - tokens:
+    - {t: "Nobel", n: "Nobel"}
+    - {t: "die", n: "de"}
+    - {t: "coninc", n: "koning"}
+    - {t: "hadde", n: "had"}
+    - {t: "ghedaen", n: "gedaan"}
+  - tokens:
+    - {t: "Sijn", n: "zijn"}
+    - {t: "hof", n: "hof"}
+    - {t: "crayeren", n: "uitroepen", s: "crajeren"}
+    - {t: "ouer", n: "over", s: "over"}
+    - {t: "al", n: "al"}
+  - tokens:
+    - {t: "Dat", n: "dat"}
+    - {t: "hi", n: "hij"}
+    - {t: "waende,", n: "waande"}
+    - {t: "hadde", n: "had"}
+    - {t: "hijs", n: "hij het"}
+    - {t: "gheual,", n: "geval", s: "gheval"}
+  - tokens:
+    - {t: "Houden", n: "houden"}
+    - {t: "ten", n: "ten"}
+    - {t: "wel", n: "wel"}
+    - {t: "groeten", n: "grote"}
+    - {t: "loue.", n: "lof", s: "love"}
+  - tokens:
+    - {t: "Doe", n: "toen"}
+    - {t: "quamen", n: "kwamen"}
+    - {t: "tes", n: "tot des"}
+    - {t: "sconinx", n: "konings"}
+    - {t: "houe", n: "hove", s: "hove"}
+  - tokens:
+    - {t: "Alle", n: "alle"}
+    - {t: "die", n: "de"}
+    - {t: "diere,", n: "dieren"}
+    - {t: "groet", n: "groot"}
+    - {t: "ende", n: "en"}
+    - {t: "cleene,", n: "kleine"}
+  - tokens:
+    - {t: "Sonder", n: "zonder"}
+    - {t: "vos", n: "vos"}
+    - {t: "Reynaert", n: "Reinaert"}
+    - {t: "alleene.", n: "alleen"}
+  - tokens:
+    - {t: "Hi", n: "hij"}
+    - {t: "hadde", n: "had"}
+    - {t: "te", n: "te"}
+    - {t: "houe", n: "hove", s: "hove"}
+    - {t: "so", n: "zo"}
+    - {t: "vele", n: "veel"}
+    - {t: "mesdaen", n: "misdaan"}
+  - tokens:
+    - {t: "Dat", n: "dat"}
+    - {t: "hire", n: "hij er"}
+    - {t: "niet", n: "niet"}
+    - {t: "dorste", n: "durfde"}
+    - {t: "gaen:", n: "gaan"}
+  - tokens:
+    - {t: "Die", n: "die"}
+    - {t: "hem", n: "zich"}
+    - {t: "besculdich", n: "schuldig"}
+    - {t: "kent,", n: "kent"}
+    - {t: "ontsiet.", n: "ontziet"}
+  - tokens:
+    - {t: "Also", n: "alzo"}
+    - {t: "was", n: "was"}
+    - {t: "Reynaerde", n: "Reinaert"}
+    - {t: "ghesciet,", n: "geschied"}
+  - tokens:
+    - {t: "Ende", n: "en"}
+    - {t: "hier", n: "hier"}
+    - {t: "omme", n: "om"}
+    - {t: "scuwedi", n: "schuwde hij"}
+    - {t: "sconinx", n: "konings"}
+    - {t: "hof", n: "hof"}
+  - tokens:
+    - {t: "Daer", n: "daar"}
+    - {t: "hi", n: "hij"}
+    - {t: "in", n: "in"}
+    - {t: "hadde", n: "had"}
+    - {t: "crancken", n: "kranke"}
+    - {t: "lof.", n: "lof"}
+  - tokens:
+    - {t: "Doe", n: "toen"}
+    - {t: "al", n: "al"}
+    - {t: "dat", n: "dat"}
+    - {t: "hof", n: "hof"}
+    - {t: "versamet", n: "verzameld"}
+    - {t: "was,", n: "was"}
+  - tokens:
+    - {t: "Was", n: "was"}
+    - {t: "daer", n: "daar"}
+    - {t: "niemen", n: "niemand"}
+    - {t: "sonder", n: "zonder"}
+    - {t: "die", n: "de"}
+    - {t: "das,", n: "das"}
+  - tokens:
+    - {t: "Hine", n: "hij en"}
+    - {t: "hadde", n: "had"}
+    - {t: "te", n: "te"}
+    - {t: "claghene", n: "klagen"}
+    - {t: "ouer", n: "over", s: "over"}
+    - {t: "Reynaerde,", n: "Reinaert"}
+  - tokens:
+    - {t: "Den", n: "de"}
+    - {t: "fellen", n: "felle"}
+    - {t: "metten", n: "met de"}
+    - {t: "grijsen", n: "grijze"}
+    - {t: "baerde.", n: "baard"}
+- id: '3'
+  title: "Isengrijn's complaint (lines 61 to 97)"
+  lines:
+  - tokens:
+    - {t: "Nv", n: "nu", s: "nu"}
+    - {t: "gaet", n: "gaat"}
+    - {t: "hier", n: "hier"}
+    - {t: "vp", n: "op", s: "up"}
+    - {t: "eene", n: "een"}
+    - {t: "claghe.", n: "klacht"}
+  - tokens:
+    - {t: "Isingrijn", n: "Isegrim"}
+    - {t: "ende", n: "en"}
+    - {t: "sine", n: "zijn"}
+    - {t: "maghe", n: "magen"}
+  - tokens:
+    - {t: "Ghinghen", n: "gingen"}
+    - {t: "voer", n: "voor"}
+    - {t: "den", n: "de"}
+    - {t: "coninc", n: "koning"}
+    - {t: "staen.", n: "staan"}
+  - tokens:
+    - {t: "Ysengrijn", n: "Isegrim"}
+    - {t: "begonste", n: "begon"}
+    - {t: "saen", n: "weldra"}
+  - tokens:
+    - {t: "Ende", n: "en"}
+    - {t: "sprac:", n: "sprak"}
+    - {t: "‘coninc", src: "'coninc", n: "koning"}
+    - {t: "heere,", n: "heer"}
+  - tokens:
+    - {t: "Dor", n: "door"}
+    - {t: "hu", s: "u", n: "u"}
+    - {t: "edelheit", n: "edelheid"}
+    - {t: "ende", n: "en"}
+    - {t: "dor", n: "door"}
+    - {t: "hu", s: "u", n: "u"}
+    - {t: "eere", n: "eer"}
+  - tokens:
+    - {t: "Ende", n: "en"}
+    - {t: "dor", n: "door"}
+    - {t: "recht", n: "recht"}
+    - {t: "ende", n: "en"}
+    - {t: "dor", n: "door"}
+    - {t: "ghenade", n: "genade"}
+  - tokens:
+    - {t: "Ontfaerme", n: "ontferm"}
+    - {t: "hu", s: "u", n: "u"}
+    - {t: "miere", n: "mijner"}
+    - {t: "scade", n: "schade"}
+  - tokens:
+    - {t: "Die", n: "die"}
+    - {t: "mi", n: "mij"}
+    - {t: "Reynaert", n: "Reinaert"}
+    - {t: "heeft", n: "heeft"}
+    - {t: "ghedaen,", n: "gedaan"}
+  - tokens:
+    - {t: "Daer", n: "daar"}
+    - {t: "ic", n: "ik"}
+    - {t: "af", n: "af"}
+    - {t: "dicken", n: "dikwijls"}
+    - {t: "hebbe", n: "heb"}
+    - {t: "ontfaen", n: "ontvangen"}
+  - tokens:
+    - {t: "Groeten", n: "grote"}
+    - {t: "lachter", n: "laster"}
+    - {t: "ende", n: "en"}
+    - {t: "verlies.", n: "verlies"}
+  - tokens:
+    - {t: "Voer", n: "voor"}
+    - {t: "al", n: "al"}
+    - {t: "dandre", n: "de andere"}
+    - {t: "ontfaerme", n: "ontferm"}
+    - {t: "hu", s: "u", n: "u"}
+    - {t: "dies", n: "dies"}
+  - tokens:
+    - {t: "Dat", n: "dat"}
+    - {t: "hi", n: "hij"}
+    - {t: "mijn", n: "mijn"}
+    - {t: "wijf", n: "wijf"}
+    - {t: "heuet", n: "heeft", s: "hevet"}
+    - {t: "verhoert,", n: "onteerd"}
+  - tokens:
+    - {t: "Ende", n: "en"}
+    - {t: "mine", n: "mijn"}
+    - {t: "kindre", n: "kinderen"}
+    - {t: "so", n: "zo"}
+    - {t: "mesvoert", n: "mishandeld"}
+  - tokens:
+    - {t: "Dat", n: "dat"}
+    - {t: "hise", n: "hij ze"}
+    - {t: "beseekede", n: "bezeikte"}
+    - {t: "daer", n: "daar"}
+    - {t: "si", n: "zij"}
+    - {t: "laghen,", n: "lagen"}
+  - tokens:
+    - {t: "Datter", n: "dat er"}
+    - {t: "twee", n: "twee"}
+    - {t: "noint", n: "nooit"}
+    - {t: "ne", n: "en"}
+    - {t: "saghen", n: "zagen"}
+  - tokens:
+    - {t: "Ende", n: "en"}
+    - {t: "si", n: "zij"}
+    - {t: "worden", n: "werden"}
+    - {t: "staer-blent.", n: "staarblind", ipa: {"mnl1260": "ˈstaːr.blɛnt", "classroom": "ˈstaːr.blɛnt"}, s: "staerblent"}
+  - tokens:
+    - {t: "Nochtan", n: "nochtans"}
+    - {t: "hoendi", n: "hoonde hij"}
+    - {t: "mi", n: "mij"}
+    - {t: "sent:", n: "sindsdien"}
+  - tokens:
+    - {t: "Het", n: "het"}
+    - {t: "was", n: "was"}
+    - {t: "sint", n: "sinds"}
+    - {t: "so", n: "zo"}
+    - {t: "verre", n: "ver"}
+    - {t: "comen", n: "gekomen"}
+  - tokens:
+    - {t: "Datter", n: "dat er"}
+    - {t: "eenen", n: "een"}
+    - {t: "dach", n: "dag"}
+    - {t: "af", n: "af"}
+    - {t: "was", n: "was"}
+    - {t: "ghenomen,", n: "genomen"}
+  - tokens:
+    - {t: "Ende", n: "en"}
+    - {t: "Reynaerd", n: "Reinaert"}
+    - {t: "soude", n: "zou"}
+    - {t: "hebben", n: "hebben"}
+    - {t: "ghedaen", n: "gedaan"}
+  - tokens:
+    - {t: "Sine", n: "zijn"}
+    - {t: "onsculde,", n: "onschuld"}
+    - {t: "ende", n: "en"}
+    - {t: "also", n: "alzo"}
+    - {t: "saen", n: "weldra"}
+  - tokens:
+    - {t: "Alse", n: "als"}
+    - {t: "die", n: "de"}
+    - {t: "heleghe", n: "heiligen"}
+    - {t: "waren", n: "waren"}
+    - {t: "brocht,", n: "gebracht"}
+  - tokens:
+    - {t: "Was", n: "was"}
+    - {t: "hi", n: "hij"}
+    - {t: "ander-sins", n: "anderszins", s: "andersins"}
+    - {t: "bedocht", n: "bedacht"}
+  - tokens:
+    - {t: "Ende", n: "en"}
+    - {t: "ontfoer", n: "ontvoer"}
+    - {t: "ons", n: "ons"}
+    - {t: "in", n: "in"}
+    - {t: "sine", n: "zijn"}
+    - {t: "veste.", n: "veste"}
+  - tokens:
+    - {t: "Heere,", n: "heer"}
+    - {t: "dit", n: "dit"}
+    - {t: "kennen", n: "kennen"}
+    - {t: "noch", n: "nog"}
+    - {t: "die", n: "de"}
+    - {t: "beste", n: "beste"}
+  - tokens:
+    - {t: "Die", n: "die"}
+    - {t: "te", n: "te"}
+    - {t: "houe", n: "hove", s: "hove"}
+    - {t: "zijn", n: "zijn"}
+    - {t: "commen", n: "gekomen"}
+    - {t: "hier.", n: "hier"}
+  - tokens:
+    - {t: "Mi", n: "mij"}
+    - {t: "heuet", n: "heeft", s: "hevet"}
+    - {t: "Reynaert,", n: "Reinaert"}
+    - {t: "dat", n: "dat"}
+    - {t: "felle", n: "felle"}
+    - {t: "dier,", n: "dier"}
+  - tokens:
+    - {t: "So", n: "zo"}
+    - {t: "vele", n: "veel"}
+    - {t: "te", n: "te"}
+    - {t: "leede", n: "leed"}
+    - {t: "ghedaen,", n: "gedaan"}
+  - tokens:
+    - {t: "Ic", n: "ik"}
+    - {t: "weet", n: "weet"}
+    - {t: "wel", n: "wel"}
+    - {t: "al", n: "al"}
+    - {t: "sonder", n: "zonder"}
+    - {t: "waen,", n: "waan"}
+  - tokens:
+    - {t: "Al", n: "al"}
+    - {t: "ware", n: "ware"}
+    - {t: "al", n: "al"}
+    - {t: "tlaken", n: "het laken"}
+    - {t: "paerkement", n: "perkament"}
+  - tokens:
+    - {t: "Datmen", n: "dat men"}
+    - {t: "maket", n: "maakt"}
+    - {t: "nu", n: "nu"}
+    - {t: "te", n: "te"}
+    - {t: "Ghent,", n: "Gent"}
+  - tokens:
+    - {t: "In", n: "ik en"}
+    - {t: "ne", n: "en"}
+    - {t: "ghescreeft", n: "schreef het"}
+    - {t: "niet", n: "niet"}
+    - {t: "daer", n: "daar"}
+    - {t: "an.", n: "aan"}
+  - tokens:
+    - {t: "Dies", n: "dies"}
+    - {t: "zwijghic", n: "zwijg ik"}
+    - {t: "nochtan,", n: "nochtans"}
+  - tokens:
+    - {t: "Ne", n: "en"}
+    - {t: "ware", n: "ware"}
+    - {t: "mijns", n: "mijns"}
+    - {t: "wiues", n: "wijfs", s: "wives"}
+    - {t: "lachter", n: "laster"}
+  - tokens:
+    - {t: "Ne", n: "en"}
+    - {t: "mach", n: "mag"}
+    - {t: "niet", n: "niet"}
+    - {t: "bliuen", n: "blijven", s: "bliven"}
+    - {t: "achter", n: "achter"}
+  - tokens:
+    - {t: "No", n: "noch"}
+    - {t: "onversweghen", n: "onverzwegen"}
+    - {t: "no", n: "noch"}
+    - {t: "onghewroken.’", src: "onghewroken.'", n: "ongewroken", s: "onghewroken"}

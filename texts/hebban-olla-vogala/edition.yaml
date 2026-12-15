@@ -1,0 +1,43 @@
+# Weft edition of the Old Dutch pen trial (probatio pennae) written about 1100 in the lower margin of folio 169v
+# of Oxford, Bodleian Library, MS Bodley 340, a manuscript of Ælfric's homilies that belonged to the cathedral
+# priory of Rochester. The text follows the usual transcription as the English Wikipedia article gives it (pinned
+# in the manifest, revision 1384074400), which agrees with Kwakkel (2005) and, in the letters, with Louwen (2009);
+# each line is checked verbatim against the pinned page. verify_strip sets aside the page's markup.
+#   t     the word as the transcription prints it: the manuscript's u for v (uogala) and uu for w (uuat, uue)
+#   s     the spelling the sound is read from, where t does not give it: v and w restored, and a macron on the
+#         vowels the grammars read long (thū, unbīdan, wē, nū, hinasē); the manuscript writes no length
+#   n     the modern Dutch spelling of the same word form, shown on the page as "Modern Dutch"; hinase has no
+#         modern descendant in the same shape and is given its ONW modern lemma, tenzij
+#   Lines are Weft's division of the text at the sentence break, the statement and the question, which the
+#   Latin beside it also divides (nisi ego et tu | quid expectamus nunc); the one section is the pen trial.
+#   The manuscript and the transcription carry no punctuation, so the tokens carry none.
+work: hebban-olla-vogala
+joiner: ' '
+verify_in: sources/wp-hov.php
+verify_strip: \{\{[^{}]*\}\}|<[^>]+>|''
+sections:
+- id: '1'
+  title: The pen trial, Bodley 340, folio 169v
+  figure:
+    file: "art/works/hebban-olla-vogala/fragment.jpg"
+    caption: "The Old Dutch line as it stands on folio 169v, photographed from the manuscript. The ink is faded, and the letters that editors mark as uncertain (the c of hic, the e of enda, the ending of unbidan) are the ones hardest to make out here."
+    alt: "A narrow strip of worn parchment with one line of faded brown medieval script, the Old Dutch pen trial."
+    credit: "Oxford, Bodleian Library, MS Bodley 340, fol. 169v, about 1100; photograph from the collection of Paul Kempeneers, via Wikimedia Commons"
+    license: "Public domain (Commons: PD, unknown author, 11th century)"
+    source: "https://commons.wikimedia.org/wiki/File:Hebban_olla_vogala_fragment.jpg"
+  lines:
+  - tokens:
+    - {t: Hebban, n: hebben}
+    - {t: olla, n: alle}
+    - {t: uogala, s: vogala, n: vogels}
+    - {t: nestas, n: nesten}
+    - {t: hagunnan, n: begonnen}
+    - {t: hinase, s: inasē, n: tenzij}
+    - {t: hic, s: ic, n: ik}
+    - {t: enda, n: en}
+    - {t: thu, s: thū, n: jij}
+  - tokens:
+    - {t: uuat, s: wat, n: wat}
+    - {t: unbidan, s: unbīdan, n: wachten}
+    - {t: uue, s: wē, n: we}
+    - {t: nu, s: nū, n: nu}

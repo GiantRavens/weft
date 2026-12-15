@@ -1,0 +1,727 @@
+# Weft edition of the Wilhelmus (Wilhelmus van Nassouwe), all fifteen stanzas, in the text of the Geuzenliedboek of
+# 1581 (Een nieu Geusen lieden boecxken) as printed by E. T. Kuiper and P. Leendertz Jr., Het Geuzenliedboek (Zutphen,
+# 1924), volume 1, no. 44, pages 97-100 ("Naar A", their siglum for the 1581 print), in the DBNL digitization
+# (sources/kuiper1924.php). Each line is checked verbatim against that page; verify_strip removes the HTML, the editors'
+# footnote anchors (with the whitespace before them, so a line's final punctuation rejoins its word), the line numbers
+# and the non-breaking spaces of the layout. The editors' notes are not used. The heading of the print (Een nieuw
+# Christelick Liedt ...) and the label Prince before the last stanza are not lines of the song and are not tokenized;
+# the heading is quoted in the notes.
+#   t     the word as printed, punctuation attached (bloet,)
+#   n     the modern Dutch spelling of the same word form (Duytschen: Duitsen; ende stays ende); clitic groups are
+#         written apart (inden: in den, Hebbent: hebben 't, tsuer: 't zuur, datmen: dat men). The page shows it as
+#         "Modern spelling"; the sound of both schemes is computed from it (pipeline/weft/dutch.py with
+#         pipeline/weft/data/nl_lexicon.yaml)
+#   ipa   {scheme: ipa} override for this occurrence (hert, herten: the print's e was the sound in the 1570s)
+#   Lines are the verses, eight to a stanza; sections are the fifteen stanzas, titled by the letter each gives to the
+#   acrostic WILLEM VAN NASSOV.
+work: wilhelmus
+joiner: ' '
+verify_in: sources/kuiper1924.php
+verify_strip: \s*<a href="#\d+" name="\d+T">(?:[^<]|<(?!/a>))*</a>|<[^>]+>|&nbsp;|\d+\[regelnummer\]
+sections:
+- id: '1'
+  title: Stanza 1 (W)
+  lines:
+  - tokens:
+    - {t: Wilhelmus, n: Wilhelmus}
+    - {t: van, n: van}
+    - {t: Nassouwe, n: Nassouwe}
+  - tokens:
+    - {t: Ben, n: ben}
+    - {t: ick, n: ik}
+    - {t: van, n: van}
+    - {t: Duytschen, n: Duitsen}
+    - {t: 'bloet,', n: bloed}
+  - tokens:
+    - {t: Den, n: den}
+    - {t: Vaderlant, n: vaderland}
+    - {t: ghetrouwe, n: getrouwe}
+  - tokens:
+    - {t: Blijf, n: blijf}
+    - {t: ick, n: ik}
+    - {t: tot, n: tot}
+    - {t: inden, n: in den}
+    - {t: 'doot:', n: dood}
+  - tokens:
+    - {t: Een, n: een}
+    - {t: Prince, n: prinse}
+    - {t: van, n: van}
+    - {t: Oraengien, n: Oranje}
+  - tokens:
+    - {t: Ben, n: ben}
+    - {t: ick, n: ik}
+    - {t: vrij, n: vrij}
+    - {t: 'onverveert,', n: onverveerd}
+  - tokens:
+    - {t: Den, n: den}
+    - {t: Coninck, n: koning}
+    - {t: van, n: van}
+    - {t: Hispaengien, n: Hispanje}
+  - tokens:
+    - {t: Heb, n: heb}
+    - {t: ick, n: ik}
+    - {t: altijt, n: altijd}
+    - {t: gheeert., n: geëerd}
+- id: '2'
+  title: Stanza 2 (I)
+  lines:
+  - tokens:
+    - {t: In, n: in}
+    - {t: Godes, n: Godes}
+    - {t: vrees, n: vrees}
+    - {t: te, n: te}
+    - {t: leven, n: leven}
+  - tokens:
+    - {t: Heb, n: heb}
+    - {t: ick, n: ik}
+    - {t: altijt, n: altijd}
+    - {t: 'betracht,', n: betracht}
+  - tokens:
+    - {t: Daerom, n: daarom}
+    - {t: ben, n: ben}
+    - {t: ick, n: ik}
+    - {t: verdreven, n: verdreven}
+  - tokens:
+    - {t: Om, n: om}
+    - {t: Landt, n: land}
+    - {t: om, n: om}
+    - {t: Luyd, n: luid}
+    - {t: 'ghebracht:', n: gebracht}
+  - tokens:
+    - {t: Maer, n: maar}
+    - {t: Godt, n: God}
+    - {t: sal, n: zal}
+    - {t: my, n: mij}
+    - {t: regeren, n: regeren}
+  - tokens:
+    - {t: Als, n: als}
+    - {t: een, n: een}
+    - {t: goet, n: goed}
+    - {t: 'Instrument,', n: instrument}
+  - tokens:
+    - {t: Dat, n: dat}
+    - {t: ick, n: ik}
+    - {t: sal, n: zal}
+    - {t: wederkeeren, n: wederkeren}
+  - tokens:
+    - {t: In, n: in}
+    - {t: mijnen, n: mijnen}
+    - {t: Regiment., n: regiment}
+- id: '3'
+  title: Stanza 3 (L)
+  lines:
+  - tokens:
+    - {t: Lijdt, n: lijdt}
+    - {t: u, n: u}
+    - {t: mijn, n: mijn}
+    - {t: Ondersaten, n: onderzaten}
+  - tokens:
+    - {t: Die, n: die}
+    - {t: oprecht, n: oprecht}
+    - {t: zijn, n: zijn}
+    - {t: van, n: van}
+    - {t: 'aert,', n: aard}
+  - tokens:
+    - {t: Godt, n: God}
+    - {t: sal, n: zal}
+    - {t: u, n: u}
+    - {t: niet, n: niet}
+    - {t: 'verlaten,', n: verlaten}
+  - tokens:
+    - {t: Al, n: al}
+    - {t: zijt, n: zijt}
+    - {t: ghy, n: gij}
+    - {t: nu, n: nu}
+    - {t: 'beswaert:', n: bezwaard}
+  - tokens:
+    - {t: Die, n: die}
+    - {t: vroom, n: vroom}
+    - {t: begheert, n: begeert}
+    - {t: te, n: te}
+    - {t: leven, n: leven}
+  - tokens:
+    - {t: Bidt, n: bidt}
+    - {t: Godt, n: God}
+    - {t: nacht, n: nacht}
+    - {t: ende, n: ende}
+    - {t: 'dach,', n: dag}
+  - tokens:
+    - {t: Dat, n: dat}
+    - {t: hy, n: hij}
+    - {t: my, n: mij}
+    - {t: cracht, n: kracht}
+    - {t: wil, n: wil}
+    - {t: gheven, n: geven}
+  - tokens:
+    - {t: Dat, n: dat}
+    - {t: ick, n: ik}
+    - {t: u, n: u}
+    - {t: helpen, n: helpen}
+    - {t: mach., n: mag}
+- id: '4'
+  title: Stanza 4 (L)
+  lines:
+  - tokens:
+    - {t: Lijf, n: lijf}
+    - {t: en, n: en}
+    - {t: goet, n: goed}
+    - {t: al, n: al}
+    - {t: te, n: te}
+    - {t: samen, n: samen}
+  - tokens:
+    - {t: Heb, n: heb}
+    - {t: ick, n: ik}
+    - {t: u, n: u}
+    - {t: niet, n: niet}
+    - {t: 'verschoont,', n: verschoond}
+  - tokens:
+    - {t: Mijn, n: mijn}
+    - {t: Broeders, n: broeders}
+    - {t: hooch, n: hoog}
+    - {t: van, n: van}
+    - {t: Namen, n: namen}
+  - tokens:
+    - {t: Hebbent, n: hebben 't}
+    - {t: u, n: u}
+    - {t: oock, n: ook}
+    - {t: 'vertoont:', n: vertoond}
+  - tokens:
+    - {t: Graef, n: graaf}
+    - {t: Adolff, n: Adolf}
+    - {t: is, n: is}
+    - {t: 'ghebleven,', n: gebleven}
+  - tokens:
+    - {t: In, n: in}
+    - {t: Vrieslandt, n: Friesland}
+    - {t: in, n: in}
+    - {t: den, n: den}
+    - {t: 'Slach,', n: slag}
+  - tokens:
+    - {t: Zijn, n: zijn}
+    - {t: Siel, n: ziel}
+    - {t: int, n: in 't}
+    - {t: eewich, n: eeuwig}
+    - {t: Leven, n: leven}
+  - tokens:
+    - {t: Verwacht, n: verwacht}
+    - {t: den, n: den}
+    - {t: Jongsten, n: jongsten}
+    - {t: dach., n: dag}
+- id: '5'
+  title: Stanza 5 (E)
+  lines:
+  - tokens:
+    - {t: Edel, n: edel}
+    - {t: en, n: en}
+    - {t: Hooch, n: hoog}
+    - {t: gheboren, n: geboren}
+  - tokens:
+    - {t: Van, n: van}
+    - {t: Keyserlicken, n: keizerlijken}
+    - {t: 'Stam:', n: stam}
+  - tokens:
+    - {t: Een, n: een}
+    - {t: Vorst, n: vorst}
+    - {t: des, n: des}
+    - {t: Rijcks, n: rijks}
+    - {t: vercoren, n: verkoren}
+  - tokens:
+    - {t: Als, n: als}
+    - {t: een, n: een}
+    - {t: vroom, n: vroom}
+    - {t: Christen, n: christen}
+    - {t: 'Man,', n: man}
+  - tokens:
+    - {t: Voor, n: voor}
+    - {t: Godes, n: Godes}
+    - {t: Woort, n: woord}
+    - {t: 'ghepreesen,', n: geprezen}
+  - tokens:
+    - {t: Heb, n: heb}
+    - {t: ick, n: ik}
+    - {t: vrij, n: vrij}
+    - {t: 'onversaecht,', n: onversaagd}
+  - tokens:
+    - {t: Als, n: als}
+    - {t: een, n: een}
+    - {t: Helt, n: held}
+    - {t: sonder, n: zonder}
+    - {t: vreesen, n: vrezen}
+  - tokens:
+    - {t: Mijn, n: mijn}
+    - {t: Edel, n: edel}
+    - {t: bloet, n: bloed}
+    - {t: ghewaecht., n: gewaagd}
+- id: '6'
+  title: Stanza 6 (M)
+  lines:
+  - tokens:
+    - {t: Mijn, n: mijn}
+    - {t: Schilt, n: schild}
+    - {t: ende, n: ende}
+    - {t: betrouwen, n: betrouwen}
+  - tokens:
+    - {t: Sijt, n: zijt}
+    - {t: 'ghy,', n: gij}
+    - {t: o, n: o}
+    - {t: Godt, n: God}
+    - {t: mijn, n: mijn}
+    - {t: 'Heer,', n: Heer}
+  - tokens:
+    - {t: Op, n: op}
+    - {t: u, n: u}
+    - {t: soo, n: zo}
+    - {t: wil, n: wil}
+    - {t: ick, n: ik}
+    - {t: bouwen, n: bouwen}
+  - tokens:
+    - {t: Verlaet, n: verlaat}
+    - {t: my, n: mij}
+    - {t: 'nemmermeer:', n: nemmermeer}
+  - tokens:
+    - {t: Dat, n: dat}
+    - {t: ick, n: ik}
+    - {t: doch, n: doch}
+    - {t: vroom, n: vroom}
+    - {t: mach, n: mag}
+    - {t: blijven, n: blijven}
+  - tokens:
+    - {t: U, n: u}
+    - {t: dienaer, n: dienaar}
+    - t: taller
+      n: t' aller
+      ipa: {h1596: ˈtɑ.lər, modern: ˈtɑ.lər}
+    - {t: stondt, n: stond}
+  - tokens:
+    - {t: Die, n: die}
+    - {t: Tyranny, n: tirannie}
+    - {t: 'verdrijven,', n: verdrijven}
+  - tokens:
+    - {t: Die, n: die}
+    - {t: my, n: mij}
+    - {t: mijn, n: mijn}
+    - t: hert
+      n: hart
+      ipa: {h1596: ˈhɛrt}
+    - {t: doorwondt., n: doorwondt}
+- id: '7'
+  title: Stanza 7 (V)
+  lines:
+  - tokens:
+    - {t: Van, n: van}
+    - {t: al, n: al}
+    - {t: die, n: die}
+    - {t: my, n: mij}
+    - {t: 'beswaren,', n: bezwaren}
+  - tokens:
+    - {t: End, n: end}
+    - {t: mijn, n: mijn}
+    - {t: Vervolghers, n: vervolgers}
+    - {t: 'zijn,', n: zijn}
+  - tokens:
+    - {t: Mijn, n: mijn}
+    - {t: Godt, n: God}
+    - {t: wilt, n: wilt}
+    - {t: doch, n: doch}
+    - {t: bewaren, n: bewaren}
+  - tokens:
+    - {t: Den, n: den}
+    - {t: trouwen, n: trouwen}
+    - {t: dienaer, n: dienaar}
+    - {t: 'dijn:', n: dijn}
+  - tokens:
+    - {t: Dat, n: dat}
+    - {t: sy, n: zij}
+    - {t: my, n: mij}
+    - {t: niet, n: niet}
+    - {t: verrasschen, n: verrassen}
+  - tokens:
+    - {t: In, n: in}
+    - {t: haren, n: haren}
+    - {t: boosen, n: bozen}
+    - {t: 'moet,', n: moed}
+  - tokens:
+    - {t: Haer, n: haar}
+    - {t: handen, n: handen}
+    - {t: niet, n: niet}
+    - {t: en, n: en}
+    - {t: wasschen, n: wassen}
+  - tokens:
+    - {t: In, n: in}
+    - {t: mijn, n: mijn}
+    - {t: onschuldich, n: onschuldig}
+    - {t: bloet., n: bloed}
+- id: '8'
+  title: Stanza 8 (A)
+  lines:
+  - tokens:
+    - {t: Als, n: als}
+    - {t: David, n: David}
+    - {t: moeste, n: moeste}
+    - {t: vluchten, n: vluchten}
+  - tokens:
+    - {t: Voor, n: voor}
+    - {t: Saul, n: Saul}
+    - {t: den, n: den}
+    - {t: 'Tyran:', n: tiran}
+  - tokens:
+    - {t: Soo, n: zo}
+    - {t: heb, n: heb}
+    - {t: ick, n: ik}
+    - {t: moeten, n: moeten}
+    - {t: suchten, n: zuchten}
+  - tokens:
+    - {t: Met, n: met}
+    - {t: menich, n: menig}
+    - {t: 'Edelman:', n: edelman}
+  - tokens:
+    - {t: Maer, n: maar}
+    - {t: Godt, n: God}
+    - {t: heeft, n: heeft}
+    - {t: hem, n: hem}
+    - {t: 'verheven,', n: verheven}
+  - tokens:
+    - {t: Verlost, n: verlost}
+    - {t: uut, n: uit}
+    - {t: alder, n: alder}
+    - {t: 'noot,', n: nood}
+  - tokens:
+    - {t: Een, n: een}
+    - {t: Coninckrijck, n: koninkrijk}
+    - {t: ghegheven, n: gegeven}
+  - tokens:
+    - {t: In, n: in}
+    - {t: Israel, n: Israël}
+    - {t: seer, n: zeer}
+    - {t: groot., n: groot}
+- id: '9'
+  title: Stanza 9 (N)
+  lines:
+  - tokens:
+    - {t: Nae, n: na}
+    - {t: tsuer, n: '''t zuur'}
+    - {t: sal, n: zal}
+    - {t: ick, n: ik}
+    - {t: ontfanghen, n: ontvangen}
+  - tokens:
+    - {t: Van, n: van}
+    - {t: Godt, n: God}
+    - {t: mijn, n: mijn}
+    - {t: Heer, n: Heer}
+    - {t: dat, n: dat}
+    - {t: 'soet,', n: zoet}
+  - tokens:
+    - {t: Daer, n: daar}
+    - {t: na, n: na}
+    - {t: so, n: zo}
+    - {t: doet, n: doet}
+    - {t: verlanghen, n: verlangen}
+  - tokens:
+    - {t: Mijn, n: mijn}
+    - {t: Vorstelick, n: vorstelijk}
+    - {t: 'ghemoet,', n: gemoed}
+  - tokens:
+    - {t: Dat, n: dat}
+    - {t: is, n: is}
+    - {t: dat, n: dat}
+    - {t: ick, n: ik}
+    - {t: mach, n: mag}
+    - {t: sterven, n: sterven}
+  - tokens:
+    - {t: Met, n: met}
+    - {t: eeren, n: eren}
+    - {t: in, n: in}
+    - {t: dat, n: dat}
+    - {t: 'Velt,', n: veld}
+  - tokens:
+    - {t: Een, n: een}
+    - {t: eewich, n: eeuwig}
+    - {t: Rijck, n: rijk}
+    - {t: verwerven, n: verwerven}
+  - tokens:
+    - {t: Als, n: als}
+    - {t: een, n: een}
+    - {t: ghetrouwe, n: getrouwe}
+    - {t: Helt., n: held}
+- id: '10'
+  title: Stanza 10 (N)
+  lines:
+  - tokens:
+    - {t: Niet, n: niet}
+    - {t: doet, n: doet}
+    - {t: my, n: mij}
+    - {t: meer, n: meer}
+    - {t: erbarmen, n: erbarmen}
+  - tokens:
+    - {t: In, n: in}
+    - {t: mijnen, n: mijnen}
+    - {t: 'wederspoet,', n: wederspoed}
+  - tokens:
+    - {t: Dan, n: dan}
+    - {t: datmen, n: dat men}
+    - {t: siet, n: ziet}
+    - {t: verarmen, n: verarmen}
+  - tokens:
+    - {t: Des, n: des}
+    - {t: Conincks, n: konings}
+    - {t: Landen, n: landen}
+    - {t: 'goet,', n: goed}
+  - tokens:
+    - {t: Dat, n: dat}
+    - {t: u, n: u}
+    - {t: de, n: de}
+    - {t: Spaengiaerts, n: Spanjaards}
+    - {t: crencken, n: krenken}
+  - tokens:
+    - {t: O, n: o}
+    - {t: Edel, n: edel}
+    - {t: Neerlandt, n: Neerland}
+    - {t: 'soet,', n: zoet}
+  - tokens:
+    - {t: Als, n: als}
+    - {t: ick, n: ik}
+    - {t: daer, n: daar}
+    - {t: aen, n: aan}
+    - {t: ghedencke, n: gedenke}
+  - tokens:
+    - {t: Mijn, n: mijn}
+    - {t: Edel, n: edel}
+    - t: hert
+      n: hart
+      ipa: {h1596: ˈhɛrt}
+    - {t: dat, n: dat}
+    - {t: bloet., n: bloedt}
+- id: '11'
+  title: Stanza 11 (A)
+  lines:
+  - tokens:
+    - {t: Als, n: als}
+    - {t: een, n: een}
+    - {t: Prins, n: prins}
+    - {t: op, n: op}
+    - {t: gheseten, n: gezeten}
+  - tokens:
+    - {t: Met, n: met}
+    - {t: mijner, n: mijner}
+    - {t: Heyres, n: heires}
+    - {t: 'cracht,', n: kracht}
+  - tokens:
+    - {t: Vanden, n: van den}
+    - {t: Tyran, n: tiran}
+    - {t: vermeten, n: vermeten}
+  - tokens:
+    - {t: Heb, n: heb}
+    - {t: ick, n: ik}
+    - {t: den, n: den}
+    - {t: Slach, n: slag}
+    - {t: 'verwacht,', n: verwacht}
+  - tokens:
+    - {t: Die, n: die}
+    - {t: by, n: bij}
+    - {t: Maestricht, n: Maastricht}
+    - {t: begraven, n: begraven}
+  - tokens:
+    - {t: Bevreesde, n: bevreesde}
+    - {t: mijn, n: mijn}
+    - {t: 'ghewelt,', n: geweld}
+  - tokens:
+    - {t: Mijn, n: mijn}
+    - {t: Ruyters, n: ruiters}
+    - {t: sachmen, n: zag men}
+    - {t: draven, n: draven}
+  - tokens:
+    - {t: Seer, n: zeer}
+    - {t: moedich, n: moedig}
+    - {t: door, n: door}
+    - {t: dat, n: dat}
+    - {t: Velt., n: veld}
+- id: '12'
+  title: Stanza 12 (S)
+  lines:
+  - tokens:
+    - {t: Soo, n: zo}
+    - {t: het, n: het}
+    - {t: den, n: den}
+    - {t: wille, n: wille}
+    - {t: des, n: des}
+    - {t: Heeren, n: Heren}
+  - tokens:
+    - {t: Op, n: op}
+    - {t: die, n: die}
+    - {t: tijt, n: tijd}
+    - {t: had, n: had}
+    - {t: 'gheweest,', n: geweest}
+  - tokens:
+    - {t: Had, n: had}
+    - {t: ick, n: ik}
+    - {t: gheern, n: geern}
+    - {t: willen, n: willen}
+    - {t: keeren, n: keren}
+  - tokens:
+    - {t: Van, n: van}
+    - {t: u, n: u}
+    - {t: dit, n: dit}
+    - {t: swaer, n: zwaar}
+    - {t: 'tempeest:', n: tempeest}
+  - tokens:
+    - {t: Maer, n: maar}
+    - {t: de, n: de}
+    - {t: Heer, n: Heer}
+    - {t: van, n: van}
+    - {t: hier, n: hier}
+    - {t: boven, n: boven}
+  - tokens:
+    - {t: Die, n: die}
+    - {t: alle, n: alle}
+    - {t: dinck, n: ding}
+    - {t: 'regeert,', n: regeert}
+  - tokens:
+    - {t: Diemen, n: die men}
+    - {t: altijt, n: altijd}
+    - {t: moet, n: moet}
+    - {t: loven, n: loven}
+  - tokens:
+    - {t: En, n: en}
+    - {t: heeftet, n: heeft het}
+    - {t: niet, n: niet}
+    - {t: begheert., n: begeerd}
+- id: '13'
+  title: Stanza 13 (S)
+  lines:
+  - tokens:
+    - {t: Seer, n: zeer}
+    - {t: Prinslick, n: prinslijk}
+    - {t: was, n: was}
+    - {t: ghedreven, n: gedreven}
+  - tokens:
+    - {t: Mijn, n: mijn}
+    - {t: Princelick, n: prinselijk}
+    - {t: 'ghemoet,', n: gemoed}
+  - tokens:
+    - {t: Stantvastich, n: standvastig}
+    - {t: is, n: is}
+    - {t: ghebleven, n: gebleven}
+  - tokens:
+    - {t: Mijn, n: mijn}
+    - t: hert
+      n: hart
+      ipa: {h1596: ˈhɛrt}
+    - {t: in, n: in}
+    - {t: 'teghenspoet,', n: tegenspoed}
+  - tokens:
+    - {t: Den, n: den}
+    - {t: Heer, n: Heer}
+    - {t: heb, n: heb}
+    - {t: ick, n: ik}
+    - {t: ghebeden, n: gebeden}
+  - tokens:
+    - {t: Van, n: van}
+    - {t: mijnes, n: mijnes}
+    - t: herten
+      n: harten
+      ipa: {h1596: ˈhɛr.tən}
+    - {t: 'gront,', n: grond}
+  - tokens:
+    - {t: Dat, n: dat}
+    - {t: hy, n: hij}
+    - {t: mijn, n: mijn}
+    - {t: saeck, n: zaak}
+    - {t: wil, n: wil}
+    - {t: 'reden,', n: reden}
+  - tokens:
+    - {t: Mijn, n: mijn}
+    - {t: onschult, n: onschuld}
+    - {t: doen, n: doen}
+    - {t: bekant., n: bekant}
+- id: '14'
+  title: Stanza 14 (O)
+  lines:
+  - tokens:
+    - {t: Oorlof, n: oorlof}
+    - {t: mijn, n: mijn}
+    - {t: arme, n: arme}
+    - {t: Schapen, n: schapen}
+  - tokens:
+    - {t: Die, n: die}
+    - {t: zijt, n: zijt}
+    - {t: in, n: in}
+    - {t: grooten, n: groten}
+    - {t: 'noot,', n: nood}
+  - tokens:
+    - {t: U, n: u}
+    - {t: Herder, n: herder}
+    - {t: sal, n: zal}
+    - {t: niet, n: niet}
+    - {t: slapen, n: slapen}
+  - tokens:
+    - {t: Al, n: al}
+    - {t: zijt, n: zijt}
+    - {t: ghy, n: gij}
+    - {t: nu, n: nu}
+    - {t: 'verstroyt:', n: verstrooid}
+  - tokens:
+    - {t: Tot, n: tot}
+    - {t: Godt, n: God}
+    - {t: wilt, n: wilt}
+    - {t: u, n: u}
+    - {t: 'begheven,', n: begeven}
+  - tokens:
+    - {t: Sijn, n: zijn}
+    - {t: heylsaem, n: heilzaam}
+    - {t: Woort, n: woord}
+    - {t: neemt, n: neemt}
+    - {t: 'aen,', n: aan}
+  - tokens:
+    - {t: Als, n: als}
+    - {t: vrome, n: vrome}
+    - {t: Christen, n: christen}
+    - {t: 'leven,', n: leven}
+  - tokens:
+    - {t: Tsal, n: '''t zal'}
+    - {t: hier, n: hier}
+    - {t: haest, n: haast}
+    - {t: zijn, n: zijn}
+    - {t: ghedaan., n: gedaan}
+- id: '15'
+  title: Stanza 15 (V), Prince
+  lines:
+  - tokens:
+    - {t: Voor, n: voor}
+    - {t: Godt, n: God}
+    - {t: wil, n: wil}
+    - {t: ick, n: ik}
+    - {t: belijden, n: belijden}
+  - tokens:
+    - {t: End, n: end}
+    - {t: zijner, n: zijner}
+    - {t: grooter, n: groter}
+    - {t: 'Macht,', n: macht}
+  - tokens:
+    - {t: Dat, n: dat}
+    - {t: ick, n: ik}
+    - {t: tot, n: tot}
+    - {t: gheenen, n: genen}
+    - {t: tijden, n: tijden}
+  - tokens:
+    - {t: Den, n: den}
+    - {t: Coninck, n: koning}
+    - {t: heb, n: heb}
+    - {t: 'veracht:', n: veracht}
+  - tokens:
+    - {t: Dan, n: dan}
+    - {t: dat, n: dat}
+    - {t: ick, n: ik}
+    - {t: Godt, n: God}
+    - {t: den, n: den}
+    - {t: Heere, n: Here}
+  - tokens:
+    - {t: Der, n: der}
+    - {t: Hoochster, n: hoogster}
+    - {t: 'Majesteyt,', n: majesteit}
+  - tokens:
+    - {t: Heb, n: heb}
+    - {t: moeten, n: moeten}
+    - {t: 'obedieren,', n: obediëren}
+  - tokens:
+    - {t: Inder, n: in der}
+    - {t: gherechticheyt., n: gerechtigheid}

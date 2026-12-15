@@ -1,0 +1,86 @@
+work: celliers-die-vlakte
+title: 'Die vlakte (1908): Jan F. E. Celliers, the title poem of Die vlakte en andere gedigte, all six stanzas'
+short_title: Die vlakte
+author: Jan F. E. Celliers (1865-1940)
+language: af
+lang_name: Afrikaans of 1908
+kind: poetry
+wikipedia: {title: "Jan F. E. Celliers", match: author}   # no English article on the poem or the volume (weft about --suggest, 2026-11-06)
+prefix: vl
+urn: urn:weft:af:celliers.vlakte.1908
+unit: section                     # the stanzas are sections, as Winternag's and La Marseillaise's couplets are: Afrikaans accentual verse is left unscanned, and a stanza-line unit would ask each line for a metre
+section_noun: stanza
+written:
+  year: 1908
+  display: '1908'
+  label: written in Switzerland, where Celliers lived from 1902 to 1907 after the South African War; first printed in De Volksstem (Pretoria)
+    and in Groot Nederland (Amsterdam, 1907), then as the title poem of Die vlakte en andere gedigte (Pretoria, 1908)
+status: phase-0
+extent: {is: whole, of: "all six stanzas, 96 lines"}
+pilot:
+  sections: ['1', '2', '3', '4', '5', '6']
+edition:
+  id: dbnl1908
+  name: 'Die vlakte en andere gedigte (Pretoria: Volkstem-drukkerij, 1908), pp. 21-24, in the DBNL transcription of the first printing
+    (cell001vlak01_01_0003.php)'
+  format: weft-edition
+  file: edition.yaml
+  license: text public domain (Celliers d. 1940); DBNL transcription used under DBNL's terms for a public-domain text; Weft line division
+    CC BY-SA 4.0
+treebank: null                    # no treebank for Afrikaans verse of 1908; lemma, morphology and gloss by hand, draft
+schemes:
+- standard
+scheme_labels:
+  standard: 'Standard Afrikaans (the handbooks of 1927 and later); the Transvaal speech of 1908 is not separately recoverable'
+sound_confidence: medium
+sources_extra:
+- id: dbnl1908
+  name: 'Die vlakte, in Die vlakte en andere gedigte (1908), pp. 21-24, DBNL transcription (the page the edition is checked against)'
+  file: sources/dbnl1908.php
+  url: https://www.dbnl.org/tekst/cell001vlak01_01/cell001vlak01_01_0003.php
+  sha256: 82a877273bae39fad5d03fdb7b67ed65fd42f162a822c0813094f756b49215df
+  license: text public domain (Celliers d. 1940); DBNL transcription
+  license_url: https://www.dbnl.org/titels/gebruiksvoorwaarden.php?id=cell001vlak01
+- id: gn1907
+  name: 'Die vlakte, door J.C., in Groot Nederland 5 (1907), pp. 79-82: the first printing in a periodical, with the editors'' footnote
+    on Shelley''s The Cloud; DBNL transcription'
+  file: sources/gn1907.php
+  url: https://www.dbnl.org/tekst/_gro002190701_01/_gro002190701_01_0007.php
+  sha256: c76dd9225e658058c609fea677c57ac8df573edeebecb4ef6754cc28de5a204a
+  license: text public domain (Celliers d. 1940); the editors' footnote of 1907 is public domain; DBNL transcription
+  license_url: https://www.dbnl.org/titels/gebruiksvoorwaarden.php?id=_gro002190701
+- id: vd1917
+  name: 'Die Vlakte en ander gedigte, vierde druk (Pretoria: Volkstem-drukkerij, 1917), the author''s revision in the Akademie spelling
+    of 1917, pp. 21-23: Internet Archive OCR (item celliersdievlakte), read against the page scans'
+  file: sources/vd1917.txt
+  url: https://archive.org/download/celliersdievlakte/celliersdievlakte_djvu.txt
+  sha256: 64e037ac4be215d766f86ed0641d83563df1d8fc375492d6e46fdfa30abebcd8
+  license: public domain (published 1917; Celliers d. 1940)
+  license_url: https://archive.org/details/celliersdievlakte
+translations:
+- id: weft-editorial
+  kind: editorial
+  translator: Weft editorial translation, draft
+  year: 2026
+  form: prose, four lines at a time, close to the Afrikaans
+  license: CC BY-SA 4.0
+predicted_gaps:
+- 'the edition is DBNL''s transcription of the 1908 print, not the print itself: DBNL gives no page scan of this volume, so its one
+  evident slip (kolossaai) is corrected on the authority of the 1907 and 1917 printings, and any other slip would pass unseen'
+- 'the stanza break before Als die son falls on the page break of the 1908 print and DBNL marks no blank line there; the division
+  follows the 1917 print, which shows the gap'
+- 'the sound scheme is standard Afrikaans as the handbooks of 1927 and later describe it, applied to a text of 1908 written in a
+  Dutch-leaning spelling; the Transvaal speech of 1908 is not separately recoverable, and the sound is computed from the standard
+  spelling in n, so a form the print spells in the Dutch way (ik, staat, geef, lach) is sounded as the Afrikaans word (ek, staan, gee,
+  lag)'
+- 'the n column is the standard spelling where the same word form exists in standard Afrikaans; a Dutch form the language did not
+  keep (kwam, brag, der, gewend ''giving'', kome, grote, ende, sig, bowe) is left as printed with its letters only normalized, and its
+  sound is read from those letters'
+- 'no treebank: lemma, morphology (Universal Dependencies features) and gloss are hand annotation against the Handwoordeboek van die
+  Afrikaanse Taal and Van Dale for the Dutch forms, status draft'
+- 'no public-domain English translation of the poem was found (searched 2026-11-06); the translation is Weft''s own, literal and
+  draft'
+- 'the 1908 text differs from the one later anthologies print (Ek slaap, wyd, Jong aarde se stoot het my boesem ontbloot): Celliers
+  revised the poem for the fourth edition of 1917 and again later; this page gives the first book printing and the notes record the
+  main changes'
+- "the adverb so is sounded with the open [sɔː]; the dictionaries also give [suə], and the module chooses between them by convention, not evidence"
