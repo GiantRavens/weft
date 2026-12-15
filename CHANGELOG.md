@@ -9,6 +9,28 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The Enchiridion of Epictetus is now complete
+
+The Handbook of Epictetus, a short guide to Stoic practice compiled by his
+student Arrian about AD 125, can now be read whole. The page had held only the
+first of its 53 chapters. It now gives all 53, about 5,000 Greek words, each
+with its sound, its dictionary form and grammar, and a literal English gloss,
+and each passage with the translations of George Long (1877) and Thomas
+Wentworth Higginson (1865).
+
+This is the first work finished under a change of direction: the library has
+mostly offered passages, and the aim now is to complete major works. The
+grammar of each word begins from an automatic analysis, which was then read
+word by word; about one word in ten was corrected. The glosses, corrections
+and notes are drafts until a reader of Greek has reviewed them, and the page
+says so. Seventeen new notes explain terms and passages a reader is likely to
+ask about, and record three places where the printed edition of 1916 and its
+electronic text differ or carry a misprint. The two translations number the
+last chapters differently from the Greek, so they are matched by content.
+
+To read it, open the Enchiridion from the library at
+[weftlibrary.org](https://weftlibrary.org/).
+
 ### Ten works in Dutch, Middle Dutch and Afrikaans
 
 The library now reads Dutch across nine centuries, and Afrikaans for the first
