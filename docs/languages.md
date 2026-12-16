@@ -370,13 +370,16 @@ of its own borrows one from a glyph variant (kZVariant, then kSemanticVariant) a
 
 **Where it is weakest.**
 - Old Chinese is a reconstruction; brackets and parentheses mark uncertain segments (both
-  manifests). Fallbacks to Zhengzhang: 較 in the Daodejing; 佚, 校, 驕 in Sunzi.
+  manifests). Fallbacks to Zhengzhang: 較 in the Daodejing; 58 characters in Sunzi (100 tokens of 6,083).
 - Tang coverage is about 3,800 characters (Li Bai manifest). Characters with no Tang reading show
-  ?: 弗 in the Daodejing; 佐, 佚, 察, 算, 詭, 誘 in Sunzi. Readings borrowed from variants: 為, 眾
-  (and 於 in Sunzi).
+  ?: 弗 in the Daodejing; 19 characters in Sunzi (34 tokens). Readings borrowed from variants: 為, 眾
+  (and 於, 銳 and others in Sunzi).
 - On the Sunzi and Daodejing pages the `tang` scheme is relabelled as the 8th-century reading of a
   much older text.
-- Sunzi: 校 is read jiào, which Unihan does not give (mandarin-reading-unattested).
+- Sunzi: the Old Chinese table lacks the departing-tone readings of 間 (jiàn, spy) and 應 (yìng),
+  and three other readings; the Mandarin row shows the reading chosen and the Old Chinese row the
+  nearest listed form (mandarin-reading-unattested, 46 tokens).
+- Sunzi: about 960 reading choices in chapters 2 to 13 were made by hand and are draft.
 
 **What a specialist could improve.** Entries in `lzh_oc_bs.yaml` (a reading, or a better fallback
 for the four characters outside Baxter-Sagart); Tang readings for the missing characters, which
