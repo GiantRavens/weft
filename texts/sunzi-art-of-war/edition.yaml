@@ -1,19 +1,27 @@
-# Weft edition of Sunzi, chapter 1 (始計第一), as printed on Chinese Wikisource (孫子兵法,
-# revision 7906064, 2026-07-02). The page does not name the edition it transcribes. Each line is
-# checked verbatim against that page with its modern punctuation and its one wiki link stripped
-# (verify_strip); the punctuation is the Wikisource editor's, not the text's, and is not
-# reproduced. Weft divides the chapter into lines at that punctuation, keeping short clauses
-# together and joining two parallel clauses into one line where they form a pair; `caesura`
-# marks where the second clause starts. The whole chapter is here: 340 characters, 41 lines.
+# Weft edition of Sunzi, all thirteen chapters, as printed on Chinese Wikisource (孫子兵法, revision 7906064,
+# 2026-07-02). The page does not name the edition it transcribes. Each line is checked verbatim against that page
+# with its modern punctuation, its one wiki link and its variant-reading templates stripped (verify_strip); the
+# punctuation is the Wikisource editor's, not the text's, and is not reproduced. The appendix the page prints after
+# chapter 13 (答話) is not part of the thirteen chapters and is not built.
 #
-# One token per character. Where a character has more than one reading, the token names the one
-# this passage needs: oc = which Baxter-Sagart reading in pipeline/weft/data/lzh_oc_bs.yaml
-# (1-based), tang = which of Unihan's kTang readings, mandarin = the modern reading. Unmarked
-# tokens take the first listed reading. The choices are editorial and follow the gloss (將 read
-# jiàng "general" throughout, 見 read xiàn "appear", 校 read jiào "compare").
+# Line division. Chapter 1 was divided by hand at the punctuation, keeping short clauses together and joining two
+# parallel clauses into one line where they form a pair; `caesura` marks where the second clause starts. Chapters 2
+# to 13 are divided by rule at the same punctuation: one clause to a line; two neighboring clauses of equal length
+# (three to six characters each) share a line with a caesura; a clause of one or two characters joins the clause it
+# introduces. One line is divided by hand against the rule: in chapter 2, 貴勝 is kept with 其用戰也, whose predicate
+# it is.
+#
+# Variant readings. In two places the page gives a second reading in a template ({{另|擅|為}} in chapter 6,
+# {{另|益多也|益多}} in chapter 9). The first reading, the one the page prints as its text, is followed, and a note
+# on the page gives the other.
+#
+# One token per character. Where a character has more than one reading, the token names the one this passage needs:
+# oc = which Baxter-Sagart reading in pipeline/weft/data/lzh_oc_bs.yaml (1-based), tang = which of Unihan's kTang
+# readings, mandarin = the modern reading. Unmarked tokens take the first listed reading. The choices are editorial
+# and follow the gloss (將 read jiàng "general" where it is the noun, 見 read xiàn "appear", 校 read jiào "compare").
 joiner: ""
 verify_in: sources/wikisource-sunzi.txt
-verify_strip: "\\[\\[[^|\\]]*\\||\\]\\]|[，。；：、？「」！]"
+verify_strip: "\\[\\[[^|\\]]*\\||\\]\\]|\\{\\{另\\||\\|[^{}|]*\\}\\}|[，。；：、？「」！︰﹔《》]"
 sections:
   - id: "1"
     title: "Chapter 1: 始計, laying plans"
@@ -48,7 +56,7 @@ sections:
       - tokens: [{t: 兵}, {t: 者}, {t: 詭}, {t: 道, oc: 2, tang: 2}, {t: 也}]   # 兵者，詭道也
       - tokens: [{t: 故}, {t: 能, oc: 3}, {t: 而}, {t: 示}, {t: 之}, {t: 不}, {t: 能, oc: 3}, {t: 用, caesura: true}, {t: 而}, {t: 示}, {t: 之}, {t: 不}, {t: 用}]   # 故能而示之不能，用而示之不用
       - tokens: [{t: 近}, {t: 而}, {t: 示}, {t: 之}, {t: 遠}, {t: 遠, caesura: true}, {t: 而}, {t: 示}, {t: 之}, {t: 近}]   # 近而示之遠，遠而示之近
-      - tokens: [{t: 利}, {t: 而}, {t: 誘}, {t: 之}, {t: 亂, caesura: true}, {t: 而}, {t: 取}, {t: 之}]   # 利而誘之，亂而取之
+      - tokens: [{t: 利}, {t: 而}, {t: 誘}, {t: 之}, {t: 亂, caesura: true}, {t: 而}, {t: 取, oc: 2}, {t: 之}]   # 利而誘之，亂而取之
       - tokens: [{t: 實}, {t: 而}, {t: 備}, {t: 之}, {t: 強, caesura: true}, {t: 而}, {t: 避}, {t: 之}]   # 實而備之，強而避之
       - tokens: [{t: 怒}, {t: 而}, {t: 撓, oc: 2}, {t: 之}, {t: 卑, caesura: true}, {t: 而}, {t: 驕}, {t: 之}]   # 怒而撓之，卑而驕之
       - tokens: [{t: 佚}, {t: 而}, {t: 勞}, {t: 之}, {t: 親, caesura: true}, {t: 而}, {t: 離, oc: 2}, {t: 之}]   # 佚而勞之，親而離之
@@ -59,3 +67,1026 @@ sections:
       - tokens: [{t: 多}, {t: 算}, {t: 勝, oc: 2}, {t: 少, tang: 2, caesura: true}, {t: 算}, {t: 不}, {t: 勝, oc: 2}]   # 多算勝，少算不勝
       - tokens: [{t: 而}, {t: 況, oc: 2}, {t: 於, oc: 2}, {t: 無}, {t: 算}, {t: 乎}]   # 而況於無算乎
       - tokens: [{t: 吾}, {t: 以}, {t: 此}, {t: 觀}, {t: 之}, {t: 勝, oc: 2, caesura: true}, {t: 負}, {t: 見, oc: 2, mandarin: xiàn}, {t: 矣}]   # 吾以此觀之，勝負見矣
+  - id: "2"
+    title: "Chapter 2: 作戰, waging war"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 凡}, {t: 用}, {t: 兵}, {t: 之}, {t: 法}]   # 凡用兵之法
+      - tokens: [{t: 馳}, {t: 車, tang: 2}, {t: 千}, {t: 駟}, {t: 革, caesura: true}, {t: 車, tang: 2}, {t: 千}, {t: 乘, oc: 2, tang: 2, mandarin: shèng}]   # 馳車千駟革車千乘
+      - tokens: [{t: 帶}, {t: 甲}, {t: 十}, {t: 萬}, {t: 千, caesura: true}, {t: 里}, {t: 饋}, {t: 糧}]   # 帶甲十萬千里饋糧
+      - tokens: [{t: 則}, {t: 內, oc: 2, mandarin: nèi}, {t: 外}, {t: 之}, {t: 費}]   # 則內外之費
+      - tokens: [{t: 賓}, {t: 客}, {t: 之}, {t: 用}, {t: 膠, caesura: true}, {t: 漆}, {t: 之}, {t: 材}]   # 賓客之用膠漆之材
+      - tokens: [{t: 車, tang: 2}, {t: 甲}, {t: 之}, {t: 奉}, {t: 日, caesura: true}, {t: 費}, {t: 千}, {t: 金}]   # 車甲之奉日費千金
+      - tokens: [{t: 然}, {t: 後}, {t: 十}, {t: 萬}, {t: 之}, {t: 師}, {t: 舉}, {t: 矣}]   # 然後十萬之師舉矣
+      - tokens: [{t: 其, oc: 2}, {t: 用}, {t: 戰, oc: 2}, {t: 也}, {t: 貴}, {t: 勝, oc: 2}]   # 其用戰也貴勝
+      - tokens: [{t: 久}, {t: 則}, {t: 鈍}, {t: 兵}, {t: 挫}, {t: 銳}]   # 久則鈍兵挫銳
+      - tokens: [{t: 攻}, {t: 城}, {t: 則}, {t: 力}, {t: 屈}]   # 攻城則力屈
+      - tokens: [{t: 久}, {t: 暴, oc: 2, mandarin: pù}, {t: 師}, {t: 則}, {t: 國}, {t: 用}, {t: 不}, {t: 足, oc: 2, mandarin: zú}]   # 久暴師則國用不足
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 鈍}, {t: 兵}, {t: 挫}, {t: 銳}]   # 夫鈍兵挫銳
+      - tokens: [{t: 屈, oc: 2}, {t: 力}, {t: 殫}, {t: 貨}]   # 屈力殫貨
+      - tokens: [{t: 則}, {t: 諸}, {t: 侯}, {t: 乘}, {t: 其, oc: 2}, {t: 弊}, {t: 而}, {t: 起}]   # 則諸侯乘其弊而起
+      - tokens: [{t: 雖}, {t: 有}, {t: 智}, {t: 者}]   # 雖有智者
+      - tokens: [{t: 不}, {t: 能, oc: 3}, {t: 善}, {t: 其, oc: 2}, {t: 後}, {t: 矣}]   # 不能善其後矣
+      - tokens: [{t: 故}, {t: 兵}, {t: 聞}, {t: 拙}, {t: 速, oc: 2}]   # 故兵聞拙速
+      - tokens: [{t: 未}, {t: 睹}, {t: 巧}, {t: 之}, {t: 久}, {t: 也}]   # 未睹巧之久也
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 兵}, {t: 久}, {t: 而}, {t: 國}, {t: 利}, {t: 者}]   # 夫兵久而國利者
+      - tokens: [{t: 未}, {t: 之}, {t: 有}, {t: 也}]   # 未之有也
+      - tokens: [{t: 故}, {t: 不}, {t: 盡, oc: 2, mandarin: jìn}, {t: 知}, {t: 用}, {t: 兵}, {t: 之}, {t: 害}, {t: 者}]   # 故不盡知用兵之害者
+      - tokens: [{t: 則}, {t: 不}, {t: 能, oc: 3}, {t: 盡, oc: 2, mandarin: jìn}, {t: 知}, {t: 用}, {t: 兵}, {t: 之}, {t: 利}, {t: 也}]   # 則不能盡知用兵之利也
+      - tokens: [{t: 善}, {t: 用}, {t: 兵}, {t: 者}, {t: 役, caesura: true}, {t: 不}, {t: 再}, {t: 籍}]   # 善用兵者役不再籍
+      - tokens: [{t: 糧}, {t: 不}, {t: 三, oc: 2}, {t: 載, oc: 2, tang: 3, mandarin: zài}]   # 糧不三載
+      - tokens: [{t: 取, oc: 2, mandarin: qǔ}, {t: 用}, {t: 於, oc: 2, mandarin: yú}, {t: 國}, {t: 因, caesura: true}, {t: 糧}, {t: 於, oc: 2, mandarin: yú}, {t: 敵}]   # 取用於國因糧於敵
+      - tokens: [{t: 故}, {t: 軍}, {t: 食}, {t: 可}, {t: 足, oc: 2, mandarin: zú}, {t: 也}]   # 故軍食可足也
+      - tokens: [{t: 國}, {t: 之}, {t: 貧}, {t: 於, oc: 2, mandarin: yú}, {t: 師}, {t: 者}, {t: 遠}, {t: 輸}]   # 國之貧於師者遠輸
+      - tokens: [{t: 遠}, {t: 輸}, {t: 則}, {t: 百}, {t: 姓}, {t: 貧}]   # 遠輸則百姓貧
+      - tokens: [{t: 近, oc: 2}, {t: 師}, {t: 者}, {t: 貴}, {t: 賣}]   # 近師者貴賣
+      - tokens: [{t: 貴}, {t: 賣}, {t: 則}, {t: 百}, {t: 姓}, {t: 財}, {t: 竭}]   # 貴賣則百姓財竭
+      - tokens: [{t: 財}, {t: 竭}, {t: 則}, {t: 急}, {t: 於, oc: 2, mandarin: yú}, {t: 丘}, {t: 役}]   # 財竭則急於丘役
+      - tokens: [{t: 力}, {t: 屈}, {t: 財}, {t: 殫}]   # 力屈財殫
+      - tokens: [{t: 中}, {t: 原, oc: 2}, {t: 內, oc: 2, mandarin: nèi}, {t: 虛, oc: 2}, {t: 於, oc: 2, mandarin: yú}, {t: 家}]   # 中原內虛於家
+      - tokens: [{t: 百}, {t: 姓}, {t: 之}, {t: 費}, {t: 十, caesura: true}, {t: 去}, {t: 其, oc: 2}, {t: 七}]   # 百姓之費十去其七
+      - tokens: [{t: 公}, {t: 家}, {t: 之}, {t: 費}, {t: 破, caesura: true}, {t: 車, tang: 2}, {t: 罷, oc: 2, mandarin: pí}, {t: 馬}]   # 公家之費破車罷馬
+      - tokens: [{t: 甲}, {t: 胄}, {t: 矢}, {t: 弩}, {t: 戟, caesura: true}, {t: 楯}, {t: 蔽}, {t: 櫓}]   # 甲胄矢弩戟楯蔽櫓
+      - tokens: [{t: 丘}, {t: 牛}, {t: 大}, {t: 車, tang: 2}, {t: 十, caesura: true}, {t: 去}, {t: 其, oc: 2}, {t: 六}]   # 丘牛大車十去其六
+      - tokens: [{t: 故}, {t: 智}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 務}, {t: 食}, {t: 於, oc: 2, mandarin: yú}, {t: 敵}]   # 故智將務食於敵
+      - tokens: [{t: 食}, {t: 敵}, {t: 一}, {t: 鍾, oc: 2}]   # 食敵一鍾
+      - tokens: [{t: 當}, {t: 吾}, {t: 二}, {t: 十}, {t: 鍾, oc: 2}]   # 當吾二十鍾
+      - tokens: [{t: 萁, oc: 2}, {t: 稈}, {t: 一}, {t: 石}]   # 萁稈一石
+      - tokens: [{t: 當}, {t: 吾}, {t: 二}, {t: 十}, {t: 石}]   # 當吾二十石
+      - tokens: [{t: 故}, {t: 殺}, {t: 敵}, {t: 者}]   # 故殺敵者
+      - tokens: [{t: 怒}, {t: 也}]   # 怒也
+      - tokens: [{t: 取, oc: 2, mandarin: qǔ}, {t: 敵}, {t: 之}, {t: 利}, {t: 者}]   # 取敵之利者
+      - tokens: [{t: 貨}, {t: 也}]   # 貨也
+      - tokens: [{t: 故}, {t: 車, tang: 2}, {t: 戰, oc: 2}]   # 故車戰
+      - tokens: [{t: 得}, {t: 車, tang: 2}, {t: 十}, {t: 乘, oc: 2, tang: 2, mandarin: shèng}, {t: 以}, {t: 上, oc: 3}]   # 得車十乘以上
+      - tokens: [{t: 賞}, {t: 其, oc: 2}, {t: 先}, {t: 得}, {t: 者}, {t: 而, caesura: true}, {t: 更, mandarin: gēng}, {t: 其, oc: 2}, {t: 旌}, {t: 旗}]   # 賞其先得者而更其旌旗
+      - tokens: [{t: 車, tang: 2}, {t: 雜}, {t: 而}, {t: 乘}, {t: 之}, {t: 卒, oc: 2, caesura: true}, {t: 善}, {t: 而}, {t: 養, oc: 2}, {t: 之}]   # 車雜而乘之卒善而養之
+      - tokens: [{t: 是}, {t: 謂}, {t: 勝, oc: 2}, {t: 敵}, {t: 而}, {t: 益}, {t: 強}]   # 是謂勝敵而益強
+      - tokens: [{t: 故}, {t: 兵}, {t: 貴}, {t: 勝, oc: 2}]   # 故兵貴勝
+      - tokens: [{t: 不}, {t: 貴}, {t: 久}]   # 不貴久
+      - tokens: [{t: 故}, {t: 知}, {t: 兵}, {t: 之}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}]   # 故知兵之將
+      - tokens: [{t: 民}, {t: 之}, {t: 司}, {t: 命}]   # 民之司命
+      - tokens: [{t: 國}, {t: 家}, {t: 安}, {t: 危}, {t: 之}, {t: 主}, {t: 也}]   # 國家安危之主也
+  - id: "3"
+    title: "Chapter 3: 謀攻, attack by stratagem"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 凡}, {t: 用}, {t: 兵}, {t: 之}, {t: 法}]   # 凡用兵之法
+      - tokens: [{t: 全}, {t: 國}, {t: 為, mandarin: wéi}, {t: 上, oc: 3}, {t: 破, caesura: true}, {t: 國}, {t: 次, oc: 2}, {t: 之}]   # 全國為上破國次之
+      - tokens: [{t: 全}, {t: 軍}, {t: 為, mandarin: wéi}, {t: 上, oc: 3}, {t: 破, caesura: true}, {t: 軍}, {t: 次, oc: 2}, {t: 之}]   # 全軍為上破軍次之
+      - tokens: [{t: 全}, {t: 旅}, {t: 為, mandarin: wéi}, {t: 上, oc: 3}, {t: 破, caesura: true}, {t: 旅}, {t: 次, oc: 2}, {t: 之}]   # 全旅為上破旅次之
+      - tokens: [{t: 全}, {t: 卒, oc: 2}, {t: 為, mandarin: wéi}, {t: 上, oc: 3}, {t: 破, caesura: true}, {t: 卒, oc: 2}, {t: 次, oc: 2}, {t: 之}]   # 全卒為上破卒次之
+      - tokens: [{t: 全}, {t: 伍}, {t: 為, mandarin: wéi}, {t: 上, oc: 3}, {t: 破, caesura: true}, {t: 伍}, {t: 次, oc: 2}, {t: 之}]   # 全伍為上破伍次之
+      - tokens: [{t: 是}, {t: 故}, {t: 百}, {t: 戰, oc: 2}, {t: 百}, {t: 勝, oc: 2}, {t: 非, caesura: true}, {t: 善}, {t: 之}, {t: 善}, {t: 者}, {t: 也}]   # 是故百戰百勝非善之善者也
+      - tokens: [{t: 不}, {t: 戰, oc: 2}, {t: 而}, {t: 屈, oc: 2}, {t: 人}, {t: 之}, {t: 兵}]   # 不戰而屈人之兵
+      - tokens: [{t: 善}, {t: 之}, {t: 善}, {t: 者}, {t: 也}]   # 善之善者也
+      - tokens: [{t: 故}, {t: 上, oc: 3}, {t: 兵}, {t: 伐}, {t: 謀}]   # 故上兵伐謀
+      - tokens: [{t: 其, oc: 2}, {t: 次, oc: 2}, {t: 伐}, {t: 交}, {t: 其, oc: 2, caesura: true}, {t: 次, oc: 2}, {t: 伐}, {t: 兵}]   # 其次伐交其次伐兵
+      - tokens: [{t: 其, oc: 2}, {t: 下, tang: 2}, {t: 攻}, {t: 城}]   # 其下攻城
+      - tokens: [{t: 攻}, {t: 城}, {t: 之}, {t: 法}, {t: 為, mandarin: wéi, caesura: true}, {t: 不}, {t: 得}, {t: 已}]   # 攻城之法為不得已
+      - tokens: [{t: 修}, {t: 櫓}, {t: 轒}, {t: 轀}]   # 修櫓轒轀
+      - tokens: [{t: 具}, {t: 器}, {t: 械}]   # 具器械
+      - tokens: [{t: 三}, {t: 月}, {t: 而}, {t: 後}, {t: 成}]   # 三月而後成
+      - tokens: [{t: 距}, {t: 闉}, {t: 又}, {t: 三}, {t: 月}, {t: 而}, {t: 後}, {t: 已}]   # 距闉又三月而後已
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 不}, {t: 勝, oc: 1, mandarin: shēng}, {t: 其, oc: 2}, {t: 忿, oc: 2}]   # 將不勝其忿
+      - tokens: [{t: 而}, {t: 蟻}, {t: 附}, {t: 之}]   # 而蟻附之
+      - tokens: [{t: 殺}, {t: 士}, {t: 三}, {t: 分}, {t: 之}, {t: 一}]   # 殺士三分之一
+      - tokens: [{t: 而}, {t: 城}, {t: 不}, {t: 拔}, {t: 者}, {t: 此, caesura: true}, {t: 攻}, {t: 之}, {t: 災}, {t: 也}]   # 而城不拔者此攻之災也
+      - tokens: [{t: 故}, {t: 善}, {t: 用}, {t: 兵}, {t: 者}]   # 故善用兵者
+      - tokens: [{t: 屈, oc: 2}, {t: 人}, {t: 之}, {t: 兵}, {t: 而}, {t: 非}, {t: 戰, oc: 2}, {t: 也}]   # 屈人之兵而非戰也
+      - tokens: [{t: 拔}, {t: 人}, {t: 之}, {t: 城}, {t: 而}, {t: 非}, {t: 攻}, {t: 也}]   # 拔人之城而非攻也
+      - tokens: [{t: 毀}, {t: 人}, {t: 之}, {t: 國}, {t: 而}, {t: 非}, {t: 久}, {t: 也}]   # 毀人之國而非久也
+      - tokens: [{t: 必}, {t: 以}, {t: 全}, {t: 爭}, {t: 於, oc: 2, mandarin: yú}, {t: 天}, {t: 下, tang: 2}]   # 必以全爭於天下
+      - tokens: [{t: 故}, {t: 兵}, {t: 不}, {t: 頓}, {t: 而}, {t: 利}, {t: 可}, {t: 全}]   # 故兵不頓而利可全
+      - tokens: [{t: 此}, {t: 謀}, {t: 攻}, {t: 之}, {t: 法}, {t: 也}]   # 此謀攻之法也
+      - tokens: [{t: 故}, {t: 用}, {t: 兵}, {t: 之}, {t: 法}]   # 故用兵之法
+      - tokens: [{t: 十}, {t: 則}, {t: 圍}, {t: 之}, {t: 五, caesura: true}, {t: 則}, {t: 攻}, {t: 之}]   # 十則圍之五則攻之
+      - tokens: [{t: 倍}, {t: 則}, {t: 分}, {t: 之}]   # 倍則分之
+      - tokens: [{t: 敵}, {t: 則}, {t: 能, oc: 3}, {t: 戰, oc: 2}, {t: 之}, {t: 少, tang: 2, caesura: true}, {t: 則}, {t: 能, oc: 3}, {t: 守}, {t: 之}]   # 敵則能戰之少則能守之
+      - tokens: [{t: 不}, {t: 若, oc: 2}, {t: 則}, {t: 能, oc: 3}, {t: 避}, {t: 之}]   # 不若則能避之
+      - tokens: [{t: 故}, {t: 小}, {t: 敵}, {t: 之}, {t: 堅}, {t: 大, caesura: true}, {t: 敵}, {t: 之}, {t: 擒}, {t: 也}]   # 故小敵之堅大敵之擒也
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 者}]   # 夫將者
+      - tokens: [{t: 國}, {t: 之}, {t: 輔}, {t: 也}]   # 國之輔也
+      - tokens: [{t: 輔}, {t: 周, oc: 2}, {t: 則}, {t: 國}, {t: 必}, {t: 強}, {t: 輔, caesura: true}, {t: 隙}, {t: 則}, {t: 國}, {t: 必}, {t: 弱}]   # 輔周則國必強輔隙則國必弱
+      - tokens: [{t: 故}, {t: 君}, {t: 之}, {t: 所}, {t: 以}, {t: 患}, {t: 於, oc: 2, mandarin: yú}, {t: 軍}, {t: 者}, {t: 三}]   # 故君之所以患於軍者三
+      - tokens: [{t: 不}, {t: 知}, {t: 軍}, {t: 之}, {t: 不}, {t: 可}, {t: 以}, {t: 進}, {t: 而}, {t: 謂}, {t: 之}, {t: 進}]   # 不知軍之不可以進而謂之進
+      - tokens: [{t: 不}, {t: 知}, {t: 軍}, {t: 之}, {t: 不}, {t: 可}, {t: 以}, {t: 退}, {t: 而}, {t: 謂}, {t: 之}, {t: 退}]   # 不知軍之不可以退而謂之退
+      - tokens: [{t: 是}, {t: 為, mandarin: wéi}, {t: 縻}, {t: 軍}]   # 是為縻軍
+      - tokens: [{t: 不}, {t: 知}, {t: 三}, {t: 軍}, {t: 之}, {t: 事}, {t: 而, caesura: true}, {t: 同}, {t: 三}, {t: 軍}, {t: 之}, {t: 政}]   # 不知三軍之事而同三軍之政
+      - tokens: [{t: 則}, {t: 軍}, {t: 士}, {t: 惑}, {t: 矣}]   # 則軍士惑矣
+      - tokens: [{t: 不}, {t: 知}, {t: 三}, {t: 軍}, {t: 之}, {t: 權}, {t: 而, caesura: true}, {t: 同}, {t: 三}, {t: 軍}, {t: 之}, {t: 任}]   # 不知三軍之權而同三軍之任
+      - tokens: [{t: 則}, {t: 軍}, {t: 士}, {t: 疑}, {t: 矣}]   # 則軍士疑矣
+      - tokens: [{t: 三}, {t: 軍}, {t: 既}, {t: 惑}, {t: 且, oc: 2, mandarin: qiě}, {t: 疑}]   # 三軍既惑且疑
+      - tokens: [{t: 則}, {t: 諸}, {t: 侯}, {t: 之}, {t: 難, oc: 2, mandarin: nàn}, {t: 至}, {t: 矣}]   # 則諸侯之難至矣
+      - tokens: [{t: 是}, {t: 謂}, {t: 亂}, {t: 軍}, {t: 引}, {t: 勝, oc: 2}]   # 是謂亂軍引勝
+      - tokens: [{t: 故}, {t: 知}, {t: 勝, oc: 2}, {t: 有}, {t: 五}]   # 故知勝有五
+      - tokens: [{t: 知}, {t: 可}, {t: 以}, {t: 戰, oc: 2}, {t: 與}, {t: 不}, {t: 可}, {t: 以}, {t: 戰, oc: 2}, {t: 者}, {t: 勝, oc: 2}]   # 知可以戰與不可以戰者勝
+      - tokens: [{t: 識}, {t: 衆}, {t: 寡}, {t: 之}, {t: 用}, {t: 者}, {t: 勝, oc: 2}]   # 識衆寡之用者勝
+      - tokens: [{t: 上, oc: 3}, {t: 下, tang: 2}, {t: 同}, {t: 欲}, {t: 者}, {t: 勝, oc: 2}]   # 上下同欲者勝
+      - tokens: [{t: 以}, {t: 虞}, {t: 待}, {t: 不}, {t: 虞}, {t: 者}, {t: 勝, oc: 2}]   # 以虞待不虞者勝
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 能, oc: 3}, {t: 而}, {t: 君}, {t: 不}, {t: 御, oc: 2}, {t: 者}, {t: 勝, oc: 2}]   # 將能而君不御者勝
+      - tokens: [{t: 此}, {t: 五}, {t: 者}]   # 此五者
+      - tokens: [{t: 知}, {t: 勝, oc: 2}, {t: 之}, {t: 道, oc: 2, tang: 2}, {t: 也}]   # 知勝之道也
+      - tokens: [{t: 故}, {t: 曰}]   # 故曰
+      - tokens: [{t: 知}, {t: 彼}, {t: 知}, {t: 己, oc: 2}, {t: 百, caesura: true}, {t: 戰, oc: 2}, {t: 不}, {t: 殆}]   # 知彼知己百戰不殆
+      - tokens: [{t: 不}, {t: 知}, {t: 彼}, {t: 而}, {t: 知}, {t: 己, oc: 2}]   # 不知彼而知己
+      - tokens: [{t: 一}, {t: 勝, oc: 2}, {t: 一}, {t: 負}]   # 一勝一負
+      - tokens: [{t: 不}, {t: 知}, {t: 彼}, {t: 不}, {t: 知}, {t: 己, oc: 2}]   # 不知彼不知己
+      - tokens: [{t: 每}, {t: 戰, oc: 2}, {t: 必}, {t: 殆}]   # 每戰必殆
+  - id: "4"
+    title: "Chapter 4: 軍形, tactical dispositions"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 昔}, {t: 之}, {t: 善}, {t: 戰, oc: 2}, {t: 者}, {t: 先, caesura: true}, {t: 為, mandarin: wéi}, {t: 不}, {t: 可}, {t: 勝, oc: 2, mandarin: shèng}]   # 昔之善戰者先為不可勝
+      - tokens: [{t: 以}, {t: 待}, {t: 敵}, {t: 之}, {t: 可}, {t: 勝, oc: 2, mandarin: shèng}]   # 以待敵之可勝
+      - tokens: [{t: 不}, {t: 可}, {t: 勝, oc: 2, mandarin: shèng}, {t: 在}, {t: 己, oc: 2}]   # 不可勝在己
+      - tokens: [{t: 可}, {t: 勝, oc: 2, mandarin: shèng}, {t: 在}, {t: 敵}]   # 可勝在敵
+      - tokens: [{t: 故}, {t: 善}, {t: 戰, oc: 2}, {t: 者}]   # 故善戰者
+      - tokens: [{t: 能, oc: 3}, {t: 為, mandarin: wéi}, {t: 不}, {t: 可}, {t: 勝, oc: 2, mandarin: shèng}]   # 能為不可勝
+      - tokens: [{t: 不}, {t: 能, oc: 3}, {t: 使}, {t: 敵}, {t: 之}, {t: 必}, {t: 可}, {t: 勝, oc: 2, mandarin: shèng}]   # 不能使敵之必可勝
+      - tokens: [{t: 故}, {t: 曰}]   # 故曰
+      - tokens: [{t: 勝, oc: 2, mandarin: shèng}, {t: 可}, {t: 知}]   # 勝可知
+      - tokens: [{t: 而}, {t: 不}, {t: 可}, {t: 為, mandarin: wéi}]   # 而不可為
+      - tokens: [{t: 不}, {t: 可}, {t: 勝, oc: 2, mandarin: shèng}, {t: 者}]   # 不可勝者
+      - tokens: [{t: 守}, {t: 也}]   # 守也
+      - tokens: [{t: 可}, {t: 勝, oc: 2, mandarin: shèng}, {t: 者}]   # 可勝者
+      - tokens: [{t: 攻}, {t: 也}]   # 攻也
+      - tokens: [{t: 守}, {t: 則}, {t: 不}, {t: 足, oc: 2, mandarin: zú}, {t: 攻, caesura: true}, {t: 則}, {t: 有}, {t: 餘}]   # 守則不足攻則有餘
+      - tokens: [{t: 善}, {t: 守}, {t: 者}]   # 善守者
+      - tokens: [{t: 藏}, {t: 於, oc: 2, mandarin: yú}, {t: 九}, {t: 地, mandarin: dì}, {t: 之}, {t: 下, tang: 2}]   # 藏於九地之下
+      - tokens: [{t: 善}, {t: 攻}, {t: 者}]   # 善攻者
+      - tokens: [{t: 動}, {t: 於, oc: 2, mandarin: yú}, {t: 九}, {t: 天}, {t: 之}, {t: 上, oc: 3}]   # 動於九天之上
+      - tokens: [{t: 故}, {t: 能, oc: 3}, {t: 自}, {t: 保}, {t: 而}, {t: 全}, {t: 勝, oc: 2, mandarin: shèng}, {t: 也}]   # 故能自保而全勝也
+      - tokens: [{t: 見}, {t: 勝, oc: 2, mandarin: shèng}, {t: 不}, {t: 過, oc: 3, tang: 2, mandarin: guò}, {t: 衆}, {t: 人}, {t: 之}, {t: 所}, {t: 知}]   # 見勝不過衆人之所知
+      - tokens: [{t: 非}, {t: 善}, {t: 之}, {t: 善}, {t: 者}, {t: 也}]   # 非善之善者也
+      - tokens: [{t: 戰, oc: 2}, {t: 勝, oc: 2, mandarin: shèng}, {t: 而}, {t: 天}, {t: 下, tang: 2}, {t: 曰}, {t: 善}]   # 戰勝而天下曰善
+      - tokens: [{t: 非}, {t: 善}, {t: 之}, {t: 善}, {t: 者}, {t: 也}]   # 非善之善者也
+      - tokens: [{t: 故}, {t: 舉}, {t: 秋}, {t: 毫}, {t: 不}, {t: 為, mandarin: wéi}, {t: 多}, {t: 力}]   # 故舉秋毫不為多力
+      - tokens: [{t: 見}, {t: 日}, {t: 月}, {t: 不}, {t: 為, mandarin: wéi}, {t: 明}, {t: 目}]   # 見日月不為明目
+      - tokens: [{t: 聞}, {t: 雷}, {t: 霆}, {t: 不}, {t: 為, mandarin: wéi}, {t: 聰}, {t: 耳}]   # 聞雷霆不為聰耳
+      - tokens: [{t: 古}, {t: 之}, {t: 所}, {t: 謂}, {t: 善}, {t: 戰, oc: 2}, {t: 者}]   # 古之所謂善戰者
+      - tokens: [{t: 勝, oc: 2, mandarin: shèng}, {t: 於, oc: 2, mandarin: yú}, {t: 易}, {t: 勝, oc: 2, mandarin: shèng}, {t: 者}, {t: 也}]   # 勝於易勝者也
+      - tokens: [{t: 故}, {t: 善}, {t: 戰, oc: 2}, {t: 者}, {t: 之}, {t: 勝, oc: 2, mandarin: shèng}, {t: 也}]   # 故善戰者之勝也
+      - tokens: [{t: 無}, {t: 智}, {t: 名}, {t: 無, caesura: true}, {t: 勇}, {t: 功}]   # 無智名無勇功
+      - tokens: [{t: 故}, {t: 其, oc: 2}, {t: 戰, oc: 2}, {t: 勝, oc: 2, mandarin: shèng}, {t: 不}, {t: 忒}]   # 故其戰勝不忒
+      - tokens: [{t: 不}, {t: 忒}, {t: 者}]   # 不忒者
+      - tokens: [{t: 其, oc: 2}, {t: 所}, {t: 措}, {t: 必}, {t: 勝, oc: 2, mandarin: shèng}, {t: 勝, oc: 2, mandarin: shèng, caesura: true}, {t: 已}, {t: 敗}, {t: 者}, {t: 也}]   # 其所措必勝勝已敗者也
+      - tokens: [{t: 故}, {t: 善}, {t: 戰, oc: 2}, {t: 者}]   # 故善戰者
+      - tokens: [{t: 立}, {t: 於, oc: 2, mandarin: yú}, {t: 不}, {t: 敗}, {t: 之}, {t: 地, mandarin: dì}]   # 立於不敗之地
+      - tokens: [{t: 而}, {t: 不}, {t: 失}, {t: 敵}, {t: 之}, {t: 敗}, {t: 也}]   # 而不失敵之敗也
+      - tokens: [{t: 是}, {t: 故}, {t: 勝, oc: 2, mandarin: shèng}, {t: 兵}, {t: 先}, {t: 勝, oc: 2, mandarin: shèng}, {t: 而}, {t: 後}, {t: 求}, {t: 戰, oc: 2}]   # 是故勝兵先勝而後求戰
+      - tokens: [{t: 敗}, {t: 兵}, {t: 先}, {t: 戰, oc: 2}, {t: 而}, {t: 後}, {t: 求}, {t: 勝, oc: 2, mandarin: shèng}]   # 敗兵先戰而後求勝
+      - tokens: [{t: 善}, {t: 用}, {t: 兵}, {t: 者}]   # 善用兵者
+      - tokens: [{t: 修}, {t: 道, oc: 2, tang: 2, mandarin: dào}, {t: 而}, {t: 保}, {t: 法}]   # 修道而保法
+      - tokens: [{t: 故}, {t: 能, oc: 3}, {t: 為, mandarin: wéi}, {t: 勝, oc: 2, mandarin: shèng}, {t: 敗}, {t: 之}, {t: 政}]   # 故能為勝敗之政
+      - tokens: [{t: 兵}, {t: 法}]   # 兵法
+      - tokens: [{t: 一}, {t: 曰}, {t: 度}, {t: 二, caesura: true}, {t: 曰}, {t: 量, oc: 2, tang: 2, mandarin: liàng}]   # 一曰度二曰量
+      - tokens: [{t: 三}, {t: 曰}, {t: 數, oc: 2, mandarin: shù}, {t: 四, caesura: true}, {t: 曰}, {t: 稱}]   # 三曰數四曰稱
+      - tokens: [{t: 五}, {t: 曰}, {t: 勝, oc: 2, mandarin: shèng}]   # 五曰勝
+      - tokens: [{t: 地, mandarin: dì}, {t: 生}, {t: 度}, {t: 度, caesura: true}, {t: 生}, {t: 量, oc: 2, tang: 2, mandarin: liàng}]   # 地生度度生量
+      - tokens: [{t: 量, oc: 2, tang: 2, mandarin: liàng}, {t: 生}, {t: 數, oc: 2, mandarin: shù}, {t: 數, oc: 2, mandarin: shù, caesura: true}, {t: 生}, {t: 稱}]   # 量生數數生稱
+      - tokens: [{t: 稱}, {t: 生}, {t: 勝, oc: 2, mandarin: shèng}]   # 稱生勝
+      - tokens: [{t: 故}, {t: 勝, oc: 2, mandarin: shèng}, {t: 兵}, {t: 若}, {t: 以}, {t: 鎰}, {t: 稱}, {t: 銖}]   # 故勝兵若以鎰稱銖
+      - tokens: [{t: 敗}, {t: 兵}, {t: 若}, {t: 以}, {t: 銖}, {t: 稱}, {t: 鎰}]   # 敗兵若以銖稱鎰
+      - tokens: [{t: 勝, oc: 2, mandarin: shèng}, {t: 者}, {t: 之}, {t: 戰, oc: 2}, {t: 民}, {t: 也}]   # 勝者之戰民也
+      - tokens: [{t: 若}, {t: 決}, {t: 積}, {t: 水}, {t: 於, oc: 2, mandarin: yú}, {t: 千}, {t: 仞}, {t: 之}, {t: 溪}, {t: 者}]   # 若決積水於千仞之溪者
+      - tokens: [{t: 形}, {t: 也}]   # 形也
+  - id: "5"
+    title: "Chapter 5: 兵勢, energy"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 凡}, {t: 治}, {t: 衆}, {t: 如, oc: 2}, {t: 治}, {t: 寡}]   # 凡治衆如治寡
+      - tokens: [{t: 分}, {t: 數, oc: 2, mandarin: shù}, {t: 是}, {t: 也}]   # 分數是也
+      - tokens: [{t: 鬥}, {t: 衆}, {t: 如, oc: 2}, {t: 鬥}, {t: 寡}]   # 鬥衆如鬥寡
+      - tokens: [{t: 形}, {t: 名}, {t: 是}, {t: 也}]   # 形名是也
+      - tokens: [{t: 三}, {t: 軍}, {t: 之}, {t: 衆}]   # 三軍之衆
+      - tokens: [{t: 可}, {t: 使}, {t: 必}, {t: 受}, {t: 敵}, {t: 而}, {t: 無}, {t: 敗}, {t: 者}]   # 可使必受敵而無敗者
+      - tokens: [{t: 奇, oc: 2, mandarin: qí}, {t: 正, oc: 2, mandarin: zhèng}, {t: 是}, {t: 也}]   # 奇正是也
+      - tokens: [{t: 兵}, {t: 之}, {t: 所}, {t: 加}]   # 兵之所加
+      - tokens: [{t: 如, oc: 2}, {t: 以}, {t: 碫}, {t: 投}, {t: 卵}, {t: 者}]   # 如以碫投卵者
+      - tokens: [{t: 虛, oc: 2}, {t: 實}, {t: 是}, {t: 也}]   # 虛實是也
+      - tokens: [{t: 凡}, {t: 戰, oc: 2}, {t: 者}, {t: 以, caesura: true}, {t: 正, oc: 2, mandarin: zhèng}, {t: 合, oc: 2, mandarin: hé}]   # 凡戰者以正合
+      - tokens: [{t: 以}, {t: 奇, oc: 2, mandarin: qí}, {t: 勝, oc: 2, mandarin: shèng}]   # 以奇勝
+      - tokens: [{t: 故}, {t: 善}, {t: 出}, {t: 奇, oc: 2, mandarin: qí}, {t: 者}, {t: 無, caesura: true}, {t: 窮, oc: 2}, {t: 如, oc: 2}, {t: 天}, {t: 地, mandarin: dì}]   # 故善出奇者無窮如天地
+      - tokens: [{t: 不}, {t: 竭}, {t: 如, oc: 2}, {t: 江}, {t: 海}]   # 不竭如江海
+      - tokens: [{t: 終}, {t: 而}, {t: 復, tang: 2}, {t: 始}, {t: 日, caesura: true}, {t: 月}, {t: 是}, {t: 也}]   # 終而復始日月是也
+      - tokens: [{t: 死}, {t: 而}, {t: 復, tang: 2}, {t: 生}, {t: 四, caesura: true}, {t: 時}, {t: 是}, {t: 也}]   # 死而復生四時是也
+      - tokens: [{t: 聲}, {t: 不}, {t: 過, oc: 3, tang: 2, mandarin: guò}, {t: 五}, {t: 五, caesura: true}, {t: 聲}, {t: 之}, {t: 變}]   # 聲不過五五聲之變
+      - tokens: [{t: 不}, {t: 可}, {t: 勝, mandarin: shēng}, {t: 聽}, {t: 也}]   # 不可勝聽也
+      - tokens: [{t: 色}, {t: 不}, {t: 過, oc: 3, tang: 2, mandarin: guò}, {t: 五}, {t: 五, caesura: true}, {t: 色}, {t: 之}, {t: 變}]   # 色不過五五色之變
+      - tokens: [{t: 不}, {t: 可}, {t: 勝, mandarin: shēng}, {t: 觀}, {t: 也}]   # 不可勝觀也
+      - tokens: [{t: 味}, {t: 不}, {t: 過, oc: 3, tang: 2, mandarin: guò}, {t: 五}, {t: 五, caesura: true}, {t: 味}, {t: 之}, {t: 變}]   # 味不過五五味之變
+      - tokens: [{t: 不}, {t: 可}, {t: 勝, mandarin: shēng}, {t: 嘗}, {t: 也}]   # 不可勝嘗也
+      - tokens: [{t: 戰, oc: 2}, {t: 勢}, {t: 不}, {t: 過, oc: 3, tang: 2, mandarin: guò}, {t: 奇, oc: 2, mandarin: qí}, {t: 正, oc: 2, mandarin: zhèng}]   # 戰勢不過奇正
+      - tokens: [{t: 奇, oc: 2, mandarin: qí}, {t: 正, oc: 2, mandarin: zhèng}, {t: 之}, {t: 變}]   # 奇正之變
+      - tokens: [{t: 不}, {t: 可}, {t: 勝, mandarin: shēng}, {t: 窮, oc: 2}, {t: 也}]   # 不可勝窮也
+      - tokens: [{t: 奇, oc: 2, mandarin: qí}, {t: 正, oc: 2, mandarin: zhèng}, {t: 相}, {t: 生}]   # 奇正相生
+      - tokens: [{t: 如, oc: 2}, {t: 循}, {t: 環}, {t: 之}, {t: 無}, {t: 端}]   # 如循環之無端
+      - tokens: [{t: 孰}, {t: 能, oc: 3}, {t: 窮, oc: 2}, {t: 之}, {t: 哉, oc: 2}]   # 孰能窮之哉
+      - tokens: [{t: 激}, {t: 水}, {t: 之}, {t: 疾}]   # 激水之疾
+      - tokens: [{t: 至}, {t: 於, oc: 2, mandarin: yú}, {t: 漂, mandarin: piāo}, {t: 石}, {t: 者}]   # 至於漂石者
+      - tokens: [{t: 勢}, {t: 也}]   # 勢也
+      - tokens: [{t: 鷙}, {t: 鳥}, {t: 之}, {t: 疾}]   # 鷙鳥之疾
+      - tokens: [{t: 至}, {t: 於, oc: 2, mandarin: yú}, {t: 毀}, {t: 折, oc: 3, mandarin: zhé}, {t: 者}]   # 至於毀折者
+      - tokens: [{t: 節}, {t: 也}]   # 節也
+      - tokens: [{t: 故}, {t: 善}, {t: 戰, oc: 2}, {t: 者}]   # 故善戰者
+      - tokens: [{t: 其, oc: 2}, {t: 勢}, {t: 險}, {t: 其, oc: 2, caesura: true}, {t: 節}, {t: 短}]   # 其勢險其節短
+      - tokens: [{t: 勢}, {t: 如, oc: 2}, {t: 彍}, {t: 弩}, {t: 節, caesura: true}, {t: 如, oc: 2}, {t: 發}, {t: 機}]   # 勢如彍弩節如發機
+      - tokens: [{t: 紛}, {t: 紛}, {t: 紜}, {t: 紜}]   # 紛紛紜紜
+      - tokens: [{t: 鬥}, {t: 亂}, {t: 而}, {t: 不}, {t: 可}, {t: 亂}, {t: 也}]   # 鬥亂而不可亂也
+      - tokens: [{t: 渾}, {t: 渾}, {t: 沌, oc: 3}, {t: 沌, oc: 3}]   # 渾渾沌沌
+      - tokens: [{t: 形}, {t: 圓}, {t: 而}, {t: 不}, {t: 可}, {t: 敗, oc: 2}, {t: 也}]   # 形圓而不可敗也
+      - tokens: [{t: 亂}, {t: 生}, {t: 於, oc: 2, mandarin: yú}, {t: 治, oc: 2, tang: 2}, {t: 怯, caesura: true}, {t: 生}, {t: 於, oc: 2, mandarin: yú}, {t: 勇}]   # 亂生於治怯生於勇
+      - tokens: [{t: 弱}, {t: 生}, {t: 於, oc: 2, mandarin: yú}, {t: 強}]   # 弱生於強
+      - tokens: [{t: 治, oc: 2, tang: 2}, {t: 亂}, {t: 數, oc: 2, mandarin: shù}, {t: 也}]   # 治亂數也
+      - tokens: [{t: 勇}, {t: 怯}, {t: 勢}, {t: 也}]   # 勇怯勢也
+      - tokens: [{t: 強}, {t: 弱}, {t: 形}, {t: 也}]   # 強弱形也
+      - tokens: [{t: 故}, {t: 善}, {t: 動}, {t: 敵}, {t: 者}]   # 故善動敵者
+      - tokens: [{t: 形}, {t: 之}, {t: 敵}, {t: 必}, {t: 從}, {t: 之}]   # 形之敵必從之
+      - tokens: [{t: 予, oc: 2, mandarin: yǔ}, {t: 之}, {t: 敵}, {t: 必}, {t: 取, oc: 2, mandarin: qǔ}, {t: 之}]   # 予之敵必取之
+      - tokens: [{t: 以}, {t: 利}, {t: 動}, {t: 之}, {t: 以, caesura: true}, {t: 卒, oc: 2}, {t: 待}, {t: 之}]   # 以利動之以卒待之
+      - tokens: [{t: 故}, {t: 善}, {t: 戰, oc: 2}, {t: 者}, {t: 求, caesura: true}, {t: 之}, {t: 於, oc: 2, mandarin: yú}, {t: 勢}]   # 故善戰者求之於勢
+      - tokens: [{t: 不}, {t: 責}, {t: 於, oc: 2, mandarin: yú}, {t: 人}]   # 不責於人
+      - tokens: [{t: 故}, {t: 能, oc: 3}, {t: 擇}, {t: 人}, {t: 而}, {t: 任}, {t: 勢}]   # 故能擇人而任勢
+      - tokens: [{t: 任}, {t: 勢}, {t: 者}]   # 任勢者
+      - tokens: [{t: 其, oc: 2}, {t: 戰, oc: 2}, {t: 人}, {t: 也}, {t: 如, oc: 2, caesura: true}, {t: 轉}, {t: 木}, {t: 石}]   # 其戰人也如轉木石
+      - tokens: [{t: 木}, {t: 石}, {t: 之}, {t: 性}]   # 木石之性
+      - tokens: [{t: 安}, {t: 則}, {t: 靜}, {t: 危, caesura: true}, {t: 則}, {t: 動}]   # 安則靜危則動
+      - tokens: [{t: 方}, {t: 則}, {t: 止}, {t: 圓, caesura: true}, {t: 則}, {t: 行, oc: 2, mandarin: xíng}]   # 方則止圓則行
+      - tokens: [{t: 故}, {t: 善}, {t: 戰, oc: 2}, {t: 人}, {t: 之}, {t: 勢}]   # 故善戰人之勢
+      - tokens: [{t: 如, oc: 2}, {t: 轉}, {t: 圓}, {t: 石}, {t: 於, oc: 2, mandarin: yú}, {t: 千}, {t: 仞}, {t: 之}, {t: 山}, {t: 者}]   # 如轉圓石於千仞之山者
+      - tokens: [{t: 勢}, {t: 也}]   # 勢也
+  - id: "6"
+    title: "Chapter 6: 虛實, weak points and strong"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 凡}, {t: 先}, {t: 處, tang: 2, mandarin: chǔ}, {t: 戰, oc: 2}, {t: 地, mandarin: dì}, {t: 而}, {t: 待}, {t: 敵}, {t: 者}, {t: 佚}]   # 凡先處戰地而待敵者佚
+      - tokens: [{t: 後}, {t: 處, tang: 2, mandarin: chǔ}, {t: 戰, oc: 2}, {t: 地, mandarin: dì}, {t: 而}, {t: 趨}, {t: 戰, oc: 2}, {t: 者}, {t: 勞}]   # 後處戰地而趨戰者勞
+      - tokens: [{t: 故}, {t: 善}, {t: 戰, oc: 2}, {t: 者}]   # 故善戰者
+      - tokens: [{t: 致}, {t: 人}, {t: 而}, {t: 不}, {t: 致}, {t: 於, oc: 2, mandarin: yú}, {t: 人}]   # 致人而不致於人
+      - tokens: [{t: 能, oc: 3}, {t: 使}, {t: 敵}, {t: 自}, {t: 至}, {t: 者}]   # 能使敵自至者
+      - tokens: [{t: 利}, {t: 之}, {t: 也}]   # 利之也
+      - tokens: [{t: 能, oc: 3}, {t: 使}, {t: 敵}, {t: 不}, {t: 得}, {t: 至}, {t: 者}]   # 能使敵不得至者
+      - tokens: [{t: 害, oc: 2}, {t: 之}, {t: 也}]   # 害之也
+      - tokens: [{t: 故}, {t: 敵}, {t: 佚}, {t: 能, oc: 3}, {t: 勞}, {t: 之}]   # 故敵佚能勞之
+      - tokens: [{t: 飽}, {t: 能, oc: 3}, {t: 饑}, {t: 之}, {t: 安, caesura: true}, {t: 能, oc: 3}, {t: 動}, {t: 之}]   # 飽能饑之安能動之
+      - tokens: [{t: 出}, {t: 其, oc: 2}, {t: 所}, {t: 不}, {t: 趨}, {t: 趨, caesura: true}, {t: 其, oc: 2}, {t: 所}, {t: 不}, {t: 意}]   # 出其所不趨趨其所不意
+      - tokens: [{t: 行, oc: 2, mandarin: xíng}, {t: 千}, {t: 里}, {t: 而}, {t: 不}, {t: 勞}, {t: 者}]   # 行千里而不勞者
+      - tokens: [{t: 行, oc: 2, mandarin: xíng}, {t: 於, oc: 2, mandarin: yú}, {t: 無}, {t: 人}, {t: 之}, {t: 地, mandarin: dì}, {t: 也}]   # 行於無人之地也
+      - tokens: [{t: 攻}, {t: 而}, {t: 必}, {t: 取, oc: 2, mandarin: qǔ}, {t: 者}]   # 攻而必取者
+      - tokens: [{t: 攻}, {t: 其, oc: 2}, {t: 所}, {t: 不}, {t: 守}, {t: 也}]   # 攻其所不守也
+      - tokens: [{t: 守}, {t: 而}, {t: 必}, {t: 固}, {t: 者}]   # 守而必固者
+      - tokens: [{t: 守}, {t: 其, oc: 2}, {t: 所}, {t: 不}, {t: 攻}, {t: 也}]   # 守其所不攻也
+      - tokens: [{t: 故}, {t: 善}, {t: 攻}, {t: 者}]   # 故善攻者
+      - tokens: [{t: 敵}, {t: 不}, {t: 知}, {t: 其, oc: 2}, {t: 所}, {t: 守}]   # 敵不知其所守
+      - tokens: [{t: 善}, {t: 守}, {t: 者}]   # 善守者
+      - tokens: [{t: 敵}, {t: 不}, {t: 知}, {t: 其, oc: 2}, {t: 所}, {t: 攻}]   # 敵不知其所攻
+      - tokens: [{t: 微}, {t: 乎}, {t: 微}, {t: 乎}]   # 微乎微乎
+      - tokens: [{t: 至}, {t: 于}, {t: 無}, {t: 形}]   # 至于無形
+      - tokens: [{t: 神}, {t: 乎}, {t: 神}, {t: 乎}]   # 神乎神乎
+      - tokens: [{t: 至}, {t: 于}, {t: 無}, {t: 聲}]   # 至于無聲
+      - tokens: [{t: 故}, {t: 能, oc: 3}, {t: 為, mandarin: wéi}, {t: 敵}, {t: 之}, {t: 司}, {t: 命}]   # 故能為敵之司命
+      - tokens: [{t: 進}, {t: 而}, {t: 不}, {t: 可}, {t: 禦}, {t: 者}]   # 進而不可禦者
+      - tokens: [{t: 沖}, {t: 其, oc: 2}, {t: 虛, oc: 2}, {t: 也}]   # 沖其虛也
+      - tokens: [{t: 退}, {t: 而}, {t: 不}, {t: 可}, {t: 追}, {t: 者}, {t: 速, oc: 2, caesura: true}, {t: 而}, {t: 不}, {t: 可}, {t: 及}, {t: 也}]   # 退而不可追者速而不可及也
+      - tokens: [{t: 故}, {t: 我}, {t: 欲}, {t: 戰, oc: 2}]   # 故我欲戰
+      - tokens: [{t: 敵}, {t: 雖}, {t: 高}, {t: 壘}, {t: 深}, {t: 溝}]   # 敵雖高壘深溝
+      - tokens: [{t: 不}, {t: 得}, {t: 不}, {t: 與}, {t: 我}, {t: 戰, oc: 2}, {t: 者}]   # 不得不與我戰者
+      - tokens: [{t: 攻}, {t: 其, oc: 2}, {t: 所}, {t: 必}, {t: 救}, {t: 也}]   # 攻其所必救也
+      - tokens: [{t: 我}, {t: 不}, {t: 欲}, {t: 戰, oc: 2}]   # 我不欲戰
+      - tokens: [{t: 雖}, {t: 畫, oc: 2, tang: 2}, {t: 地, mandarin: dì}, {t: 而}, {t: 守}, {t: 之}]   # 雖畫地而守之
+      - tokens: [{t: 敵}, {t: 不}, {t: 得}, {t: 與}, {t: 我}, {t: 戰, oc: 2}, {t: 者}]   # 敵不得與我戰者
+      - tokens: [{t: 乖}, {t: 其, oc: 2}, {t: 所}, {t: 之}, {t: 也}]   # 乖其所之也
+      - tokens: [{t: 故}, {t: 形}, {t: 人}, {t: 而}, {t: 我}, {t: 無}, {t: 形}]   # 故形人而我無形
+      - tokens: [{t: 則}, {t: 我}, {t: 專}, {t: 而}, {t: 敵}, {t: 分}]   # 則我專而敵分
+      - tokens: [{t: 我}, {t: 專}, {t: 為, mandarin: wéi}, {t: 一}, {t: 敵, caesura: true}, {t: 分}, {t: 為, mandarin: wéi}, {t: 十}]   # 我專為一敵分為十
+      - tokens: [{t: 是}, {t: 以}, {t: 十}, {t: 攻}, {t: 其, oc: 2}, {t: 一}, {t: 也}]   # 是以十攻其一也
+      - tokens: [{t: 則}, {t: 我}, {t: 衆}, {t: 而}, {t: 敵}, {t: 寡}]   # 則我衆而敵寡
+      - tokens: [{t: 能, oc: 3}, {t: 以}, {t: 衆}, {t: 擊}, {t: 寡}, {t: 者}]   # 能以衆擊寡者
+      - tokens: [{t: 則}, {t: 吾}, {t: 之}, {t: 所}, {t: 與}, {t: 戰, oc: 2}, {t: 者}]   # 則吾之所與戰者
+      - tokens: [{t: 約, oc: 2, mandarin: yuē}, {t: 矣}]   # 約矣
+      - tokens: [{t: 吾}, {t: 所}, {t: 與}, {t: 戰, oc: 2}, {t: 之}, {t: 地, mandarin: dì}, {t: 不}, {t: 可}, {t: 知}]   # 吾所與戰之地不可知
+      - tokens: [{t: 不}, {t: 可}, {t: 知}]   # 不可知
+      - tokens: [{t: 則}, {t: 敵}, {t: 所}, {t: 備}, {t: 者}, {t: 多}]   # 則敵所備者多
+      - tokens: [{t: 敵}, {t: 所}, {t: 備}, {t: 者}, {t: 多}]   # 敵所備者多
+      - tokens: [{t: 則}, {t: 吾}, {t: 之}, {t: 所}, {t: 與}, {t: 戰, oc: 2}, {t: 者}, {t: 寡}, {t: 矣}]   # 則吾之所與戰者寡矣
+      - tokens: [{t: 故}, {t: 備}, {t: 前}, {t: 則}, {t: 後}, {t: 寡}]   # 故備前則後寡
+      - tokens: [{t: 備}, {t: 後}, {t: 則}, {t: 前}, {t: 寡}, {t: 備, caesura: true}, {t: 左}, {t: 則}, {t: 右}, {t: 寡}]   # 備後則前寡備左則右寡
+      - tokens: [{t: 備}, {t: 右}, {t: 則}, {t: 左}, {t: 寡}]   # 備右則左寡
+      - tokens: [{t: 無}, {t: 所}, {t: 不}, {t: 備}]   # 無所不備
+      - tokens: [{t: 則}, {t: 無}, {t: 所}, {t: 不}, {t: 寡}]   # 則無所不寡
+      - tokens: [{t: 寡}, {t: 者}, {t: 備}, {t: 人}, {t: 者}, {t: 也}]   # 寡者備人者也
+      - tokens: [{t: 衆}, {t: 者}, {t: 使}, {t: 人}, {t: 備}, {t: 己, oc: 2}, {t: 者}, {t: 也}]   # 衆者使人備己者也
+      - tokens: [{t: 故}, {t: 知}, {t: 戰, oc: 2}, {t: 之}, {t: 地, mandarin: dì}]   # 故知戰之地
+      - tokens: [{t: 知}, {t: 戰, oc: 2}, {t: 之}, {t: 日}]   # 知戰之日
+      - tokens: [{t: 則}, {t: 可}, {t: 千}, {t: 里}, {t: 而}, {t: 會}, {t: 戰, oc: 2}]   # 則可千里而會戰
+      - tokens: [{t: 不}, {t: 知}, {t: 戰, oc: 2}, {t: 之}, {t: 地, mandarin: dì}, {t: 不, caesura: true}, {t: 知}, {t: 戰, oc: 2}, {t: 之}, {t: 日}]   # 不知戰之地不知戰之日
+      - tokens: [{t: 則}, {t: 左}, {t: 不}, {t: 能, oc: 3}, {t: 救}, {t: 右}]   # 則左不能救右
+      - tokens: [{t: 右}, {t: 不}, {t: 能, oc: 3}, {t: 救}, {t: 左}, {t: 前, caesura: true}, {t: 不}, {t: 能, oc: 3}, {t: 救}, {t: 後}]   # 右不能救左前不能救後
+      - tokens: [{t: 後}, {t: 不}, {t: 能, oc: 3}, {t: 救}, {t: 前}]   # 後不能救前
+      - tokens: [{t: 而}, {t: 況, oc: 2}, {t: 遠}, {t: 者}, {t: 數, oc: 2, mandarin: shù}, {t: 十}, {t: 里}]   # 而況遠者數十里
+      - tokens: [{t: 近}, {t: 者}, {t: 數, oc: 2, mandarin: shù}, {t: 里}, {t: 乎}]   # 近者數里乎
+      - tokens: [{t: 以}, {t: 吾}, {t: 度, oc: 2, tang: 2, mandarin: duó}, {t: 之}]   # 以吾度之
+      - tokens: [{t: 越}, {t: 人}, {t: 之}, {t: 兵}, {t: 雖}, {t: 多}]   # 越人之兵雖多
+      - tokens: [{t: 亦, oc: 2}, {t: 奚}, {t: 益}, {t: 於, oc: 2, mandarin: yú}, {t: 勝, oc: 2, mandarin: shèng}, {t: 敗}, {t: 哉, oc: 2}]   # 亦奚益於勝敗哉
+      - tokens: [{t: 故}, {t: 曰}]   # 故曰
+      - tokens: [{t: 勝, oc: 2, mandarin: shèng}, {t: 可}, {t: 擅}, {t: 也}]   # 勝可擅也
+      - tokens: [{t: 敵}, {t: 雖}, {t: 衆}]   # 敵雖衆
+      - tokens: [{t: 可}, {t: 使}, {t: 無}, {t: 鬥}]   # 可使無鬥
+      - tokens: [{t: 故}, {t: 策}, {t: 之}, {t: 而}, {t: 知}, {t: 得}, {t: 失}, {t: 之}, {t: 計}]   # 故策之而知得失之計
+      - tokens: [{t: 作}, {t: 之}, {t: 而}, {t: 知}, {t: 動}, {t: 靜}, {t: 之}, {t: 理, oc: 2}]   # 作之而知動靜之理
+      - tokens: [{t: 形}, {t: 之}, {t: 而}, {t: 知}, {t: 死}, {t: 生}, {t: 之}, {t: 地, mandarin: dì}]   # 形之而知死生之地
+      - tokens: [{t: 角}, {t: 之}, {t: 而}, {t: 知}, {t: 有}, {t: 餘}, {t: 不}, {t: 足, oc: 2, mandarin: zú}, {t: 之}, {t: 處, oc: 2, mandarin: chù}]   # 角之而知有餘不足之處
+      - tokens: [{t: 故}, {t: 形}, {t: 兵}, {t: 之}, {t: 極}]   # 故形兵之極
+      - tokens: [{t: 至}, {t: 於, oc: 2, mandarin: yú}, {t: 無}, {t: 形}]   # 至於無形
+      - tokens: [{t: 無}, {t: 形}, {t: 則}, {t: 深}, {t: 間, mandarin: jiàn}, {t: 不}, {t: 能, oc: 3}, {t: 窺}]   # 無形則深間不能窺
+      - tokens: [{t: 智}, {t: 者}, {t: 不}, {t: 能, oc: 3}, {t: 謀}]   # 智者不能謀
+      - tokens: [{t: 因}, {t: 形}, {t: 而}, {t: 措}, {t: 勝, oc: 2, mandarin: shèng}, {t: 於, oc: 2, mandarin: yú}, {t: 衆}]   # 因形而措勝於衆
+      - tokens: [{t: 衆}, {t: 不}, {t: 能, oc: 3}, {t: 知}]   # 衆不能知
+      - tokens: [{t: 人}, {t: 皆}, {t: 知}, {t: 我}, {t: 所}, {t: 以}, {t: 勝, oc: 2, mandarin: shèng}, {t: 之}, {t: 形}]   # 人皆知我所以勝之形
+      - tokens: [{t: 而}, {t: 莫}, {t: 知}, {t: 吾}, {t: 所}, {t: 以}, {t: 制}, {t: 勝, oc: 2, mandarin: shèng}, {t: 之}, {t: 形}]   # 而莫知吾所以制勝之形
+      - tokens: [{t: 故}, {t: 其, oc: 2}, {t: 戰, oc: 2}, {t: 勝, oc: 2, mandarin: shèng}, {t: 不}, {t: 復, tang: 2}, {t: 而, caesura: true}, {t: 應, tang: 2, mandarin: yìng}, {t: 形}, {t: 於, oc: 2, mandarin: yú}, {t: 無}, {t: 窮, oc: 2}]   # 故其戰勝不復而應形於無窮
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 兵}, {t: 形}, {t: 象}, {t: 水}]   # 夫兵形象水
+      - tokens: [{t: 水}, {t: 之}, {t: 行, oc: 2, mandarin: xíng}]   # 水之行
+      - tokens: [{t: 避}, {t: 高}, {t: 而}, {t: 趨}, {t: 下, tang: 2}]   # 避高而趨下
+      - tokens: [{t: 兵}, {t: 之}, {t: 勝, oc: 2, mandarin: shèng}]   # 兵之勝
+      - tokens: [{t: 避}, {t: 實}, {t: 而}, {t: 擊}, {t: 虛, oc: 2}]   # 避實而擊虛
+      - tokens: [{t: 水}, {t: 因}, {t: 地, mandarin: dì}, {t: 而}, {t: 制}, {t: 行, oc: 2, mandarin: xíng}, {t: 兵, caesura: true}, {t: 因}, {t: 敵}, {t: 而}, {t: 制}, {t: 勝, oc: 2, mandarin: shèng}]   # 水因地而制行兵因敵而制勝
+      - tokens: [{t: 故}, {t: 兵}, {t: 無}, {t: 成}, {t: 勢}]   # 故兵無成勢
+      - tokens: [{t: 無}, {t: 恒}, {t: 形}]   # 無恒形
+      - tokens: [{t: 能, oc: 3}, {t: 因}, {t: 敵}, {t: 變}, {t: 化}, {t: 而}, {t: 取, oc: 2, mandarin: qǔ}, {t: 勝, oc: 2, mandarin: shèng}, {t: 者}]   # 能因敵變化而取勝者
+      - tokens: [{t: 謂}, {t: 之}, {t: 神}]   # 謂之神
+      - tokens: [{t: 故}, {t: 五}, {t: 行, oc: 2, mandarin: xíng}, {t: 無}, {t: 常}, {t: 勝, oc: 2, mandarin: shèng}]   # 故五行無常勝
+      - tokens: [{t: 四}, {t: 時}, {t: 無}, {t: 常}, {t: 位}]   # 四時無常位
+      - tokens: [{t: 日}, {t: 有}, {t: 短}, {t: 長, mandarin: cháng}, {t: 月, caesura: true}, {t: 有}, {t: 死}, {t: 生}]   # 日有短長月有死生
+  - id: "7"
+    title: "Chapter 7: 軍爭, maneuvering"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 凡}, {t: 用}, {t: 兵}, {t: 之}, {t: 法}, {t: 將, oc: 2, tang: 2, mandarin: jiàng, caesura: true}, {t: 受}, {t: 命}, {t: 於, oc: 2}, {t: 君}]   # 凡用兵之法將受命於君
+      - tokens: [{t: 合, oc: 2}, {t: 軍}, {t: 聚}, {t: 衆}, {t: 交, caesura: true}, {t: 和}, {t: 而}, {t: 舍, oc: 2, mandarin: shè}]   # 合軍聚衆交和而舍
+      - tokens: [{t: 莫}, {t: 難}, {t: 於, oc: 2}, {t: 軍}, {t: 爭}]   # 莫難於軍爭
+      - tokens: [{t: 軍}, {t: 爭}, {t: 之}, {t: 難}, {t: 者}]   # 軍爭之難者
+      - tokens: [{t: 以}, {t: 迂}, {t: 為, mandarin: wéi}, {t: 直}, {t: 以, caesura: true}, {t: 患}, {t: 為, mandarin: wéi}, {t: 利}]   # 以迂為直以患為利
+      - tokens: [{t: 故}, {t: 迂}, {t: 其, oc: 2}, {t: 途}]   # 故迂其途
+      - tokens: [{t: 而}, {t: 誘}, {t: 之}, {t: 以}, {t: 利}]   # 而誘之以利
+      - tokens: [{t: 後, oc: 2, tang: 2}, {t: 人}, {t: 發}, {t: 先, oc: 2, mandarin: xiàn, caesura: true}, {t: 人}, {t: 至}]   # 後人發先人至
+      - tokens: [{t: 此}, {t: 知}, {t: 迂}, {t: 直}, {t: 之}, {t: 計}, {t: 者}, {t: 也}]   # 此知迂直之計者也
+      - tokens: [{t: 故}, {t: 軍}, {t: 爭}, {t: 為, mandarin: wéi}, {t: 利}]   # 故軍爭為利
+      - tokens: [{t: 軍}, {t: 爭}, {t: 為, mandarin: wéi}, {t: 危}]   # 軍爭為危
+      - tokens: [{t: 舉}, {t: 軍}, {t: 而}, {t: 爭}, {t: 利}]   # 舉軍而爭利
+      - tokens: [{t: 則}, {t: 不}, {t: 及}]   # 則不及
+      - tokens: [{t: 委, oc: 2, tang: 2, mandarin: wěi}, {t: 軍}, {t: 而}, {t: 爭}, {t: 利}]   # 委軍而爭利
+      - tokens: [{t: 則}, {t: 輜}, {t: 重, oc: 3, tang: 3}, {t: 捐}]   # 則輜重捐
+      - tokens: [{t: 是}, {t: 故}, {t: 卷}, {t: 甲}, {t: 而}, {t: 趨}]   # 是故卷甲而趨
+      - tokens: [{t: 日}, {t: 夜}, {t: 不}, {t: 處, tang: 2, mandarin: chǔ}, {t: 倍, caesura: true}, {t: 道, oc: 2, tang: 2}, {t: 兼}, {t: 行, oc: 2}]   # 日夜不處倍道兼行
+      - tokens: [{t: 百}, {t: 里}, {t: 而}, {t: 爭}, {t: 利}, {t: 則, caesura: true}, {t: 擒}, {t: 三}, {t: 軍}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}]   # 百里而爭利則擒三軍將
+      - tokens: [{t: 勁}, {t: 者}, {t: 先}, {t: 疲, caesura: true}, {t: 者}, {t: 後}]   # 勁者先疲者後
+      - tokens: [{t: 其, oc: 2}, {t: 法}, {t: 十}, {t: 一}, {t: 而}, {t: 至}]   # 其法十一而至
+      - tokens: [{t: 五}, {t: 十}, {t: 里}, {t: 而}, {t: 爭}, {t: 利}]   # 五十里而爭利
+      - tokens: [{t: 則}, {t: 蹶}, {t: 上, oc: 3}, {t: 軍}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}]   # 則蹶上軍將
+      - tokens: [{t: 其, oc: 2}, {t: 法}, {t: 半}, {t: 至}]   # 其法半至
+      - tokens: [{t: 三}, {t: 十}, {t: 里}, {t: 而}, {t: 爭}, {t: 利}, {t: 則, caesura: true}, {t: 三}, {t: 分}, {t: 之}, {t: 二}, {t: 至}]   # 三十里而爭利則三分之二至
+      - tokens: [{t: 是}, {t: 故}, {t: 軍}, {t: 無}, {t: 輜}, {t: 重, oc: 3, tang: 3}, {t: 則}, {t: 亡}]   # 是故軍無輜重則亡
+      - tokens: [{t: 無}, {t: 糧}, {t: 食}, {t: 則}, {t: 亡}, {t: 無, caesura: true}, {t: 委, oc: 3, tang: 2, mandarin: wěi}, {t: 積}, {t: 則}, {t: 亡}]   # 無糧食則亡無委積則亡
+      - tokens: [{t: 故}, {t: 不}, {t: 知}, {t: 諸}, {t: 侯}, {t: 之}, {t: 謀}, {t: 者}]   # 故不知諸侯之謀者
+      - tokens: [{t: 不}, {t: 能, oc: 3}, {t: 豫}, {t: 交}]   # 不能豫交
+      - tokens: [{t: 不}, {t: 知}, {t: 山}, {t: 林}]   # 不知山林
+      - tokens: [{t: 險}, {t: 阻}, {t: 沮, tang: 3, mandarin: jù}, {t: 澤}, {t: 之}, {t: 形}, {t: 者}]   # 險阻沮澤之形者
+      - tokens: [{t: 不}, {t: 能, oc: 3}, {t: 行, oc: 2}, {t: 軍}]   # 不能行軍
+      - tokens: [{t: 不}, {t: 用}, {t: 鄉}, {t: 導}, {t: 者}, {t: 不, caesura: true}, {t: 能, oc: 3}, {t: 得}, {t: 地, mandarin: dì}, {t: 利}]   # 不用鄉導者不能得地利
+      - tokens: [{t: 故}, {t: 兵}, {t: 以}, {t: 詐}, {t: 立}]   # 故兵以詐立
+      - tokens: [{t: 以}, {t: 利}, {t: 動}]   # 以利動
+      - tokens: [{t: 以}, {t: 分}, {t: 合, oc: 2}, {t: 為, mandarin: wéi}, {t: 變}, {t: 者}, {t: 也}]   # 以分合為變者也
+      - tokens: [{t: 故}, {t: 其, oc: 2}, {t: 疾}, {t: 如, oc: 2}, {t: 風}]   # 故其疾如風
+      - tokens: [{t: 其, oc: 2}, {t: 徐}, {t: 如, oc: 2}, {t: 林}, {t: 侵, caesura: true}, {t: 掠, oc: 2}, {t: 如, oc: 2}, {t: 火}]   # 其徐如林侵掠如火
+      - tokens: [{t: 不}, {t: 動}, {t: 如, oc: 2}, {t: 山}, {t: 難, caesura: true}, {t: 知}, {t: 如, oc: 2}, {t: 陰}]   # 不動如山難知如陰
+      - tokens: [{t: 動}, {t: 如, oc: 2}, {t: 雷}, {t: 震}]   # 動如雷震
+      - tokens: [{t: 掠, oc: 2}, {t: 鄉}, {t: 分}, {t: 衆}, {t: 廓, caesura: true}, {t: 地, mandarin: dì}, {t: 分}, {t: 利}]   # 掠鄉分衆廓地分利
+      - tokens: [{t: 懸}, {t: 權}, {t: 而}, {t: 動}]   # 懸權而動
+      - tokens: [{t: 先}, {t: 知}, {t: 迂}, {t: 直}, {t: 之}, {t: 計}, {t: 者}, {t: 勝, oc: 2}]   # 先知迂直之計者勝
+      - tokens: [{t: 此}, {t: 軍}, {t: 爭}, {t: 之}, {t: 法}, {t: 也}]   # 此軍爭之法也
+      - tokens: [{t: 軍}, {t: 政}, {t: 曰}]   # 軍政曰
+      - tokens: [{t: 言, oc: 3}, {t: 不}, {t: 相}, {t: 聞}, {t: 故, caesura: true}, {t: 為, mandarin: wéi}, {t: 金}, {t: 鼓}]   # 言不相聞故為金鼓
+      - tokens: [{t: 視}, {t: 不}, {t: 相}, {t: 見}, {t: 故, caesura: true}, {t: 為, mandarin: wéi}, {t: 旌}, {t: 旗}]   # 視不相見故為旌旗
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 金}, {t: 鼓}, {t: 旌}, {t: 旗}, {t: 者}]   # 夫金鼓旌旗者
+      - tokens: [{t: 所}, {t: 以}, {t: 一}, {t: 民}, {t: 之}, {t: 耳}, {t: 目}, {t: 也}]   # 所以一民之耳目也
+      - tokens: [{t: 民}, {t: 既}, {t: 專}, {t: 一}]   # 民既專一
+      - tokens: [{t: 則}, {t: 勇}, {t: 者}, {t: 不}, {t: 得}, {t: 獨}, {t: 進}]   # 則勇者不得獨進
+      - tokens: [{t: 怯}, {t: 者}, {t: 不}, {t: 得}, {t: 獨}, {t: 退}, {t: 此, caesura: true}, {t: 用}, {t: 衆}, {t: 之}, {t: 法}, {t: 也}]   # 怯者不得獨退此用衆之法也
+      - tokens: [{t: 故}, {t: 夜}, {t: 戰, oc: 2}, {t: 多}, {t: 金}, {t: 鼓}]   # 故夜戰多金鼓
+      - tokens: [{t: 晝}, {t: 戰, oc: 2}, {t: 多}, {t: 旌}, {t: 旗}]   # 晝戰多旌旗
+      - tokens: [{t: 所}, {t: 以}, {t: 變}, {t: 人}, {t: 之}, {t: 耳}, {t: 目}, {t: 也}]   # 所以變人之耳目也
+      - tokens: [{t: 三}, {t: 軍}, {t: 可}, {t: 奪}, {t: 氣}, {t: 將, oc: 2, tang: 2, mandarin: jiàng, caesura: true}, {t: 軍}, {t: 可}, {t: 奪}, {t: 心}]   # 三軍可奪氣將軍可奪心
+      - tokens: [{t: 是}, {t: 故}, {t: 朝, oc: 2, tang: 2, mandarin: zhāo}, {t: 氣}, {t: 銳}]   # 是故朝氣銳
+      - tokens: [{t: 晝}, {t: 氣}, {t: 惰}, {t: 暮, caesura: true}, {t: 氣}, {t: 歸}]   # 晝氣惰暮氣歸
+      - tokens: [{t: 故}, {t: 善}, {t: 用}, {t: 兵}, {t: 者}]   # 故善用兵者
+      - tokens: [{t: 避}, {t: 其, oc: 2}, {t: 銳}, {t: 氣}, {t: 擊, caesura: true}, {t: 其, oc: 2}, {t: 惰}, {t: 歸}]   # 避其銳氣擊其惰歸
+      - tokens: [{t: 此}, {t: 治}, {t: 氣}, {t: 者}, {t: 也}]   # 此治氣者也
+      - tokens: [{t: 以}, {t: 治, oc: 2, tang: 2, mandarin: zhì}, {t: 待}, {t: 亂}, {t: 以, caesura: true}, {t: 靜}, {t: 待}, {t: 嘩}]   # 以治待亂以靜待嘩
+      - tokens: [{t: 此}, {t: 治}, {t: 心}, {t: 者}, {t: 也}]   # 此治心者也
+      - tokens: [{t: 以}, {t: 近}, {t: 待}, {t: 遠}, {t: 以, caesura: true}, {t: 佚}, {t: 待}, {t: 勞}]   # 以近待遠以佚待勞
+      - tokens: [{t: 以}, {t: 飽}, {t: 待}, {t: 饑}]   # 以飽待饑
+      - tokens: [{t: 此}, {t: 治}, {t: 力}, {t: 者}, {t: 也}]   # 此治力者也
+      - tokens: [{t: 無, oc: 3}, {t: 邀}, {t: 正, oc: 2, mandarin: zhèng}, {t: 正, oc: 2, mandarin: zhèng}, {t: 之}, {t: 旗}, {t: 無, oc: 3, caesura: true}, {t: 擊}, {t: 堂}, {t: 堂}, {t: 之}, {t: 陣}]   # 無邀正正之旗無擊堂堂之陣
+      - tokens: [{t: 此}, {t: 治}, {t: 變}, {t: 者}, {t: 也}]   # 此治變者也
+      - tokens: [{t: 故}, {t: 用}, {t: 兵}, {t: 之}, {t: 法}]   # 故用兵之法
+      - tokens: [{t: 高}, {t: 陵}, {t: 勿}, {t: 向}, {t: 背, caesura: true}, {t: 丘}, {t: 勿}, {t: 逆}]   # 高陵勿向背丘勿逆
+      - tokens: [{t: 佯, oc: 2}, {t: 北}, {t: 勿}, {t: 從}, {t: 銳, caesura: true}, {t: 卒, oc: 2}, {t: 勿}, {t: 攻}]   # 佯北勿從銳卒勿攻
+      - tokens: [{t: 餌}, {t: 兵}, {t: 勿}, {t: 食}, {t: 歸, caesura: true}, {t: 師}, {t: 勿}, {t: 遏}]   # 餌兵勿食歸師勿遏
+      - tokens: [{t: 圍}, {t: 師}, {t: 必}, {t: 闕}, {t: 窮, caesura: true}, {t: 寇}, {t: 勿}, {t: 迫}]   # 圍師必闕窮寇勿迫
+      - tokens: [{t: 此}, {t: 用}, {t: 兵}, {t: 之}, {t: 法}, {t: 也}]   # 此用兵之法也
+  - id: "8"
+    title: "Chapter 8: 九變, variation in tactics"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 凡}, {t: 用}, {t: 兵}, {t: 之}, {t: 法}, {t: 將, oc: 2, tang: 2, mandarin: jiàng, caesura: true}, {t: 受}, {t: 命}, {t: 於, oc: 2}, {t: 君}]   # 凡用兵之法將受命於君
+      - tokens: [{t: 合, oc: 2}, {t: 軍}, {t: 聚}, {t: 眾}]   # 合軍聚眾
+      - tokens: [{t: 圮}, {t: 地, mandarin: dì}, {t: 無, oc: 3}, {t: 舍, oc: 2, mandarin: shè}, {t: 衢, caesura: true}, {t: 地, mandarin: dì}, {t: 合, oc: 2}, {t: 交}]   # 圮地無舍衢地合交
+      - tokens: [{t: 絕}, {t: 地, mandarin: dì}, {t: 無, oc: 3}, {t: 留}, {t: 圍, caesura: true}, {t: 地, mandarin: dì}, {t: 則}, {t: 謀}]   # 絕地無留圍地則謀
+      - tokens: [{t: 死}, {t: 地, mandarin: dì}, {t: 則}, {t: 戰, oc: 2}]   # 死地則戰
+      - tokens: [{t: 途}, {t: 有}, {t: 所}, {t: 不}, {t: 由}, {t: 軍, caesura: true}, {t: 有}, {t: 所}, {t: 不}, {t: 擊}]   # 途有所不由軍有所不擊
+      - tokens: [{t: 城}, {t: 有}, {t: 所}, {t: 不}, {t: 攻}, {t: 地, mandarin: dì, caesura: true}, {t: 有}, {t: 所}, {t: 不}, {t: 爭}]   # 城有所不攻地有所不爭
+      - tokens: [{t: 君}, {t: 命}, {t: 有}, {t: 所}, {t: 不}, {t: 受}]   # 君命有所不受
+      - tokens: [{t: 故}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 通}, {t: 於, oc: 2}, {t: 九}, {t: 變}, {t: 之}, {t: 利}, {t: 者}]   # 故將通於九變之利者
+      - tokens: [{t: 知}, {t: 用}, {t: 兵}, {t: 矣}]   # 知用兵矣
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 不}, {t: 通}, {t: 於, oc: 2}, {t: 九}, {t: 變}, {t: 之}, {t: 利}]   # 將不通於九變之利
+      - tokens: [{t: 雖}, {t: 知}, {t: 地, mandarin: dì}, {t: 形}]   # 雖知地形
+      - tokens: [{t: 不}, {t: 能, oc: 3}, {t: 得}, {t: 地, mandarin: dì}, {t: 之}, {t: 利}, {t: 矣}]   # 不能得地之利矣
+      - tokens: [{t: 治}, {t: 兵}, {t: 不}, {t: 知}, {t: 九}, {t: 變}, {t: 之}, {t: 術}]   # 治兵不知九變之術
+      - tokens: [{t: 雖}, {t: 知}, {t: 地, mandarin: dì}, {t: 利}]   # 雖知地利
+      - tokens: [{t: 不}, {t: 能, oc: 3}, {t: 得}, {t: 人}, {t: 之}, {t: 用}, {t: 矣}]   # 不能得人之用矣
+      - tokens: [{t: 是}, {t: 故}, {t: 智}, {t: 者}, {t: 之}, {t: 慮}]   # 是故智者之慮
+      - tokens: [{t: 必}, {t: 雜}, {t: 於, oc: 2}, {t: 利}, {t: 害}]   # 必雜於利害
+      - tokens: [{t: 雜}, {t: 於, oc: 2}, {t: 利}, {t: 而}, {t: 務}, {t: 可}, {t: 信}, {t: 也}]   # 雜於利而務可信也
+      - tokens: [{t: 雜}, {t: 於, oc: 2}, {t: 害}, {t: 而}, {t: 患}, {t: 可}, {t: 解}, {t: 也}]   # 雜於害而患可解也
+      - tokens: [{t: 是}, {t: 故}, {t: 屈, oc: 2}, {t: 諸}, {t: 侯}, {t: 者}, {t: 以}, {t: 害}]   # 是故屈諸侯者以害
+      - tokens: [{t: 役}, {t: 諸}, {t: 侯}, {t: 者}, {t: 以}, {t: 業}, {t: 趨, caesura: true}, {t: 諸}, {t: 侯}, {t: 者}, {t: 以}, {t: 利}]   # 役諸侯者以業趨諸侯者以利
+      - tokens: [{t: 故}, {t: 用}, {t: 兵}, {t: 之}, {t: 法}, {t: 無, oc: 3, caesura: true}, {t: 恃}, {t: 其, oc: 2}, {t: 不}, {t: 來, oc: 2}]   # 故用兵之法無恃其不來
+      - tokens: [{t: 恃}, {t: 吾}, {t: 有}, {t: 以}, {t: 待}, {t: 之}]   # 恃吾有以待之
+      - tokens: [{t: 無, oc: 3}, {t: 恃}, {t: 其, oc: 2}, {t: 不}, {t: 攻}]   # 無恃其不攻
+      - tokens: [{t: 恃}, {t: 吾}, {t: 有}, {t: 所}, {t: 不}, {t: 可}, {t: 攻}, {t: 也}]   # 恃吾有所不可攻也
+      - tokens: [{t: 故}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 有}, {t: 五}, {t: 危}]   # 故將有五危
+      - tokens: [{t: 必}, {t: 死}, {t: 可}, {t: 殺}, {t: 也}]   # 必死可殺也
+      - tokens: [{t: 必}, {t: 生}, {t: 可}, {t: 虜}, {t: 也}]   # 必生可虜也
+      - tokens: [{t: 忿, oc: 2}, {t: 速, oc: 2}, {t: 可}, {t: 侮}, {t: 也}]   # 忿速可侮也
+      - tokens: [{t: 廉}, {t: 潔}, {t: 可}, {t: 辱}, {t: 也}]   # 廉潔可辱也
+      - tokens: [{t: 愛}, {t: 民}, {t: 可}, {t: 煩}, {t: 也}]   # 愛民可煩也
+      - tokens: [{t: 凡}, {t: 此}, {t: 五}, {t: 者}, {t: 將, oc: 2, tang: 2, mandarin: jiàng, caesura: true}, {t: 之}, {t: 過, oc: 3, tang: 2, mandarin: guò}, {t: 也}]   # 凡此五者將之過也
+      - tokens: [{t: 用}, {t: 兵}, {t: 之}, {t: 災}, {t: 也}]   # 用兵之災也
+      - tokens: [{t: 覆, oc: 2}, {t: 軍}, {t: 殺}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 必, caesura: true}, {t: 以}, {t: 五}, {t: 危}]   # 覆軍殺將必以五危
+      - tokens: [{t: 不}, {t: 可}, {t: 不}, {t: 察}, {t: 也}]   # 不可不察也
+  - id: "9"
+    title: "Chapter 9: 行軍, the army on the march"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 凡}, {t: 處, tang: 2, mandarin: chǔ}, {t: 軍}, {t: 相, oc: 2, tang: 2, mandarin: xiàng}, {t: 敵}]   # 凡處軍相敵
+      - tokens: [{t: 絕}, {t: 山}, {t: 依}, {t: 谷}, {t: 視, caesura: true}, {t: 生}, {t: 處, tang: 2, mandarin: chǔ}, {t: 高}]   # 絕山依谷視生處高
+      - tokens: [{t: 戰, oc: 2}, {t: 隆, oc: 2}, {t: 無, oc: 3}, {t: 登, oc: 2}]   # 戰隆無登
+      - tokens: [{t: 此}, {t: 處, tang: 2, mandarin: chǔ}, {t: 山}, {t: 之}, {t: 軍}, {t: 也}]   # 此處山之軍也
+      - tokens: [{t: 絕}, {t: 水}, {t: 必}, {t: 遠}, {t: 水}, {t: 客, caesura: true}, {t: 絕}, {t: 水}, {t: 而}, {t: 來, oc: 2}]   # 絕水必遠水客絕水而來
+      - tokens: [{t: 勿}, {t: 迎}, {t: 之}, {t: 于}, {t: 水}, {t: 內, oc: 2}, {t: 令, oc: 3, caesura: true}, {t: 半}, {t: 濟, oc: 4}, {t: 而}, {t: 擊}, {t: 之}]   # 勿迎之于水內令半濟而擊之
+      - tokens: [{t: 利}]   # 利
+      - tokens: [{t: 欲}, {t: 戰, oc: 2}, {t: 者}]   # 欲戰者
+      - tokens: [{t: 無, oc: 3}, {t: 附}, {t: 于}, {t: 水}, {t: 而}, {t: 迎}, {t: 客}]   # 無附于水而迎客
+      - tokens: [{t: 視}, {t: 生}, {t: 處, tang: 2, mandarin: chǔ}, {t: 高}, {t: 無, oc: 3, caesura: true}, {t: 迎}, {t: 水}, {t: 流}]   # 視生處高無迎水流
+      - tokens: [{t: 此}, {t: 處, tang: 2, mandarin: chǔ}, {t: 水}, {t: 上, oc: 3}, {t: 之}, {t: 軍}, {t: 也}]   # 此處水上之軍也
+      - tokens: [{t: 絕}, {t: 斥}, {t: 澤}]   # 絕斥澤
+      - tokens: [{t: 惟}, {t: 亟}, {t: 去, oc: 2}, {t: 無, oc: 3}, {t: 留}]   # 惟亟去無留
+      - tokens: [{t: 若}, {t: 交}, {t: 軍}, {t: 於, oc: 2}, {t: 斥}, {t: 澤}, {t: 之}, {t: 中, tang: 2}]   # 若交軍於斥澤之中
+      - tokens: [{t: 必}, {t: 依}, {t: 水}, {t: 草}, {t: 而, caesura: true}, {t: 背}, {t: 衆}, {t: 樹, oc: 2}]   # 必依水草而背衆樹
+      - tokens: [{t: 此}, {t: 處, tang: 2, mandarin: chǔ}, {t: 斥}, {t: 澤}, {t: 之}, {t: 軍}, {t: 也}]   # 此處斥澤之軍也
+      - tokens: [{t: 平, oc: 2}, {t: 陸}, {t: 處, tang: 2, mandarin: chǔ}, {t: 易}, {t: 而, caesura: true}, {t: 右}, {t: 背, oc: 2}, {t: 高}]   # 平陸處易而右背高
+      - tokens: [{t: 前}, {t: 死}, {t: 後}, {t: 生}]   # 前死後生
+      - tokens: [{t: 此}, {t: 處, tang: 2, mandarin: chǔ}, {t: 平, oc: 2}, {t: 陸}, {t: 之}, {t: 軍}, {t: 也}]   # 此處平陸之軍也
+      - tokens: [{t: 凡}, {t: 此}, {t: 四}, {t: 軍}, {t: 之}, {t: 利}]   # 凡此四軍之利
+      - tokens: [{t: 黃}, {t: 帝}, {t: 之}, {t: 所}, {t: 以}, {t: 勝, oc: 2}, {t: 四}, {t: 帝}, {t: 也}]   # 黃帝之所以勝四帝也
+      - tokens: [{t: 凡}, {t: 軍}, {t: 好, oc: 2, mandarin: hào}, {t: 高}, {t: 而}, {t: 惡, oc: 2, tang: 2, mandarin: wù}, {t: 下, tang: 2}]   # 凡軍好高而惡下
+      - tokens: [{t: 貴}, {t: 陽}, {t: 而}, {t: 賤}, {t: 陰}, {t: 養, oc: 2, caesura: true}, {t: 生}, {t: 而}, {t: 處, tang: 2, mandarin: chǔ}, {t: 實}]   # 貴陽而賤陰養生而處實
+      - tokens: [{t: 軍}, {t: 無}, {t: 百}, {t: 疾}, {t: 是, caesura: true}, {t: 謂}, {t: 必}, {t: 勝, oc: 2}]   # 軍無百疾是謂必勝
+      - tokens: [{t: 丘}, {t: 陵}, {t: 堤}, {t: 防}, {t: 必, caesura: true}, {t: 處, tang: 2, mandarin: chǔ}, {t: 其, oc: 2}, {t: 陽}]   # 丘陵堤防必處其陽
+      - tokens: [{t: 而}, {t: 右}, {t: 背}, {t: 之}, {t: 此, caesura: true}, {t: 兵}, {t: 之}, {t: 利}]   # 而右背之此兵之利
+      - tokens: [{t: 地, mandarin: dì}, {t: 之}, {t: 助}, {t: 也}]   # 地之助也
+      - tokens: [{t: 上, oc: 3}, {t: 雨}, {t: 水}, {t: 沫}, {t: 至}]   # 上雨水沫至
+      - tokens: [{t: 欲}, {t: 涉}, {t: 者}]   # 欲涉者
+      - tokens: [{t: 待}, {t: 其, oc: 2}, {t: 定}, {t: 也}]   # 待其定也
+      - tokens: [{t: 凡}, {t: 地, mandarin: dì}, {t: 有}, {t: 絕}, {t: 澗}]   # 凡地有絕澗
+      - tokens: [{t: 遇}, {t: 天}, {t: 井}]   # 遇天井
+      - tokens: [{t: 天}, {t: 牢}, {t: 天}, {t: 羅}]   # 天牢天羅
+      - tokens: [{t: 天}, {t: 陷}, {t: 天}, {t: 隙}]   # 天陷天隙
+      - tokens: [{t: 必}, {t: 亟}, {t: 去, oc: 2}, {t: 之}]   # 必亟去之
+      - tokens: [{t: 勿}, {t: 近, oc: 2}, {t: 也}]   # 勿近也
+      - tokens: [{t: 吾}, {t: 遠}, {t: 之}, {t: 敵, caesura: true}, {t: 近, oc: 2}, {t: 之}]   # 吾遠之敵近之
+      - tokens: [{t: 吾}, {t: 迎}, {t: 之}, {t: 敵, caesura: true}, {t: 背}, {t: 之}]   # 吾迎之敵背之
+      - tokens: [{t: 軍}, {t: 旁}, {t: 有}, {t: 險}, {t: 阻}]   # 軍旁有險阻
+      - tokens: [{t: 潢}, {t: 井}, {t: 葭}, {t: 葦}]   # 潢井葭葦
+      - tokens: [{t: 林}, {t: 木}, {t: 蘙}, {t: 薈}, {t: 者}]   # 林木蘙薈者
+      - tokens: [{t: 必}, {t: 謹}, {t: 覆, oc: 2, tang: 2}, {t: 索, oc: 2}, {t: 之}]   # 必謹覆索之
+      - tokens: [{t: 此}, {t: 伏, oc: 2}, {t: 奸}, {t: 之}, {t: 所}, {t: 處, tang: 2, mandarin: chǔ}, {t: 也}]   # 此伏奸之所處也
+      - tokens: [{t: 敵}, {t: 近}, {t: 而}, {t: 靜}, {t: 者}]   # 敵近而靜者
+      - tokens: [{t: 恃}, {t: 其, oc: 2}, {t: 險}, {t: 也}]   # 恃其險也
+      - tokens: [{t: 遠}, {t: 而}, {t: 挑, oc: 2, mandarin: tiǎo}, {t: 戰, oc: 2}, {t: 者}, {t: 欲, caesura: true}, {t: 人}, {t: 之}, {t: 進}, {t: 也}]   # 遠而挑戰者欲人之進也
+      - tokens: [{t: 其, oc: 2}, {t: 所}, {t: 居}, {t: 易}, {t: 者}]   # 其所居易者
+      - tokens: [{t: 利}, {t: 也}]   # 利也
+      - tokens: [{t: 衆}, {t: 樹, oc: 2}, {t: 動}, {t: 者}]   # 衆樹動者
+      - tokens: [{t: 來, oc: 2}, {t: 也}]   # 來也
+      - tokens: [{t: 衆}, {t: 草}, {t: 多}, {t: 障}, {t: 者}]   # 衆草多障者
+      - tokens: [{t: 疑}, {t: 也}]   # 疑也
+      - tokens: [{t: 鳥}, {t: 起}, {t: 者}]   # 鳥起者
+      - tokens: [{t: 伏, oc: 2}, {t: 也}]   # 伏也
+      - tokens: [{t: 獸}, {t: 駭}, {t: 者}]   # 獸駭者
+      - tokens: [{t: 覆}, {t: 也}]   # 覆也
+      - tokens: [{t: 塵}, {t: 高}, {t: 而}, {t: 銳}, {t: 者}]   # 塵高而銳者
+      - tokens: [{t: 車, tang: 2}, {t: 來, oc: 2}, {t: 也}]   # 車來也
+      - tokens: [{t: 卑}, {t: 而}, {t: 廣}, {t: 者}]   # 卑而廣者
+      - tokens: [{t: 徒}, {t: 來, oc: 2}, {t: 也}]   # 徒來也
+      - tokens: [{t: 散, oc: 2}, {t: 而}, {t: 條, oc: 2}, {t: 達}, {t: 者}]   # 散而條達者
+      - tokens: [{t: 樵}, {t: 采}, {t: 也}]   # 樵采也
+      - tokens: [{t: 少, tang: 2}, {t: 而}, {t: 往}, {t: 來, oc: 2}, {t: 者}]   # 少而往來者
+      - tokens: [{t: 營}, {t: 軍}, {t: 也}]   # 營軍也
+      - tokens: [{t: 辭}, {t: 卑}, {t: 而}, {t: 益}, {t: 備}, {t: 者}]   # 辭卑而益備者
+      - tokens: [{t: 進}, {t: 也}]   # 進也
+      - tokens: [{t: 辭}, {t: 強}, {t: 而}, {t: 進}, {t: 驅}, {t: 者}]   # 辭強而進驅者
+      - tokens: [{t: 退}, {t: 也}]   # 退也
+      - tokens: [{t: 輕}, {t: 車, tang: 2}, {t: 先}, {t: 出}, {t: 居, caesura: true}, {t: 其, oc: 2}, {t: 側}, {t: 者}]   # 輕車先出居其側者
+      - tokens: [{t: 陣}, {t: 也}]   # 陣也
+      - tokens: [{t: 無}, {t: 約, oc: 2}, {t: 而}, {t: 請, oc: 2}, {t: 和}, {t: 者}]   # 無約而請和者
+      - tokens: [{t: 謀}, {t: 也}]   # 謀也
+      - tokens: [{t: 奔}, {t: 走}, {t: 而}, {t: 陳}, {t: 兵}, {t: 者}]   # 奔走而陳兵者
+      - tokens: [{t: 期}, {t: 也}]   # 期也
+      - tokens: [{t: 半}, {t: 進}, {t: 半}, {t: 退}, {t: 者}]   # 半進半退者
+      - tokens: [{t: 誘}, {t: 也}]   # 誘也
+      - tokens: [{t: 杖}, {t: 而}, {t: 立}, {t: 者}]   # 杖而立者
+      - tokens: [{t: 饑}, {t: 也}]   # 饑也
+      - tokens: [{t: 汲}, {t: 而}, {t: 先}, {t: 飲, tang: 2}, {t: 者}]   # 汲而先飲者
+      - tokens: [{t: 渴}, {t: 也}]   # 渴也
+      - tokens: [{t: 見}, {t: 利}, {t: 而}, {t: 不}, {t: 進}, {t: 者}]   # 見利而不進者
+      - tokens: [{t: 勞}, {t: 也}]   # 勞也
+      - tokens: [{t: 鳥}, {t: 集}, {t: 者}]   # 鳥集者
+      - tokens: [{t: 虛, oc: 2}, {t: 也}]   # 虛也
+      - tokens: [{t: 夜}, {t: 呼}, {t: 者}]   # 夜呼者
+      - tokens: [{t: 恐}, {t: 也}]   # 恐也
+      - tokens: [{t: 軍}, {t: 擾}, {t: 者}]   # 軍擾者
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 不}, {t: 重, oc: 2, tang: 2}, {t: 也}]   # 將不重也
+      - tokens: [{t: 旌}, {t: 旗}, {t: 動}, {t: 者}]   # 旌旗動者
+      - tokens: [{t: 亂}, {t: 也}]   # 亂也
+      - tokens: [{t: 吏}, {t: 怒}, {t: 者}]   # 吏怒者
+      - tokens: [{t: 倦}, {t: 也}]   # 倦也
+      - tokens: [{t: 粟}, {t: 馬}, {t: 肉}, {t: 食}, {t: 軍, caesura: true}, {t: 無}, {t: 懸}, {t: 缻}]   # 粟馬肉食軍無懸缻
+      - tokens: [{t: 而}, {t: 不}, {t: 返}, {t: 其, oc: 2}, {t: 舍, oc: 2, mandarin: shè}, {t: 者}]   # 而不返其舍者
+      - tokens: [{t: 窮, oc: 2}, {t: 寇}, {t: 也}]   # 窮寇也
+      - tokens: [{t: 諄}, {t: 諄}, {t: 翕}, {t: 翕}]   # 諄諄翕翕
+      - tokens: [{t: 徐}, {t: 與}, {t: 人}, {t: 言, oc: 3}, {t: 者}]   # 徐與人言者
+      - tokens: [{t: 失}, {t: 衆}, {t: 也}]   # 失衆也
+      - tokens: [{t: 數, oc: 3, mandarin: shuò}, {t: 賞}, {t: 者}]   # 數賞者
+      - tokens: [{t: 窘}, {t: 也}]   # 窘也
+      - tokens: [{t: 數, oc: 3, mandarin: shuò}, {t: 罰, tang: 2}, {t: 者}]   # 數罰者
+      - tokens: [{t: 困}, {t: 也}]   # 困也
+      - tokens: [{t: 先}, {t: 暴}, {t: 而}, {t: 後}, {t: 畏}, {t: 其, oc: 2}, {t: 衆}, {t: 者}]   # 先暴而後畏其衆者
+      - tokens: [{t: 不}, {t: 精}, {t: 之}, {t: 至}, {t: 也}]   # 不精之至也
+      - tokens: [{t: 來, oc: 2}, {t: 委, oc: 2, tang: 2}, {t: 謝}, {t: 者}, {t: 欲, caesura: true}, {t: 休}, {t: 息}, {t: 也}]   # 來委謝者欲休息也
+      - tokens: [{t: 兵}, {t: 怒}, {t: 而}, {t: 相}, {t: 迎}]   # 兵怒而相迎
+      - tokens: [{t: 久}, {t: 而}, {t: 不}, {t: 合, oc: 2}, {t: 又, caesura: true}, {t: 不}, {t: 相}, {t: 去, oc: 2}]   # 久而不合又不相去
+      - tokens: [{t: 必}, {t: 謹}, {t: 察}, {t: 之}]   # 必謹察之
+      - tokens: [{t: 故}, {t: 兵}, {t: 非}, {t: 貴}, {t: 益}, {t: 多}, {t: 也}]   # 故兵非貴益多也
+      - tokens: [{t: 惟}, {t: 無}, {t: 武}, {t: 進}, {t: 足, oc: 2, caesura: true}, {t: 以}, {t: 併, oc: 4}, {t: 力}]   # 惟無武進足以併力
+      - tokens: [{t: 料}, {t: 敵}, {t: 取, oc: 2}, {t: 人}, {t: 而}, {t: 已}]   # 料敵取人而已
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 惟}, {t: 無}, {t: 慮}, {t: 而}, {t: 易}, {t: 敵}, {t: 者}]   # 夫惟無慮而易敵者
+      - tokens: [{t: 必}, {t: 擒}, {t: 於, oc: 2}, {t: 人}]   # 必擒於人
+      - tokens: [{t: 卒, oc: 2}, {t: 未}, {t: 親}, {t: 附}, {t: 而}, {t: 罰, tang: 2}, {t: 之}]   # 卒未親附而罰之
+      - tokens: [{t: 則}, {t: 不}, {t: 服, oc: 3}]   # 則不服
+      - tokens: [{t: 不}, {t: 服, oc: 3}, {t: 則}, {t: 難}, {t: 用}, {t: 也}]   # 不服則難用也
+      - tokens: [{t: 卒, oc: 2}, {t: 已}, {t: 親}, {t: 附}, {t: 而}, {t: 罰, tang: 2}, {t: 不}, {t: 行, oc: 2}]   # 卒已親附而罰不行
+      - tokens: [{t: 則}, {t: 不}, {t: 可}, {t: 用}, {t: 也}]   # 則不可用也
+      - tokens: [{t: 故}, {t: 令, oc: 3}, {t: 之}, {t: 以}, {t: 文}]   # 故令之以文
+      - tokens: [{t: 齊}, {t: 之}, {t: 以}, {t: 武}, {t: 是, caesura: true}, {t: 謂}, {t: 必}, {t: 取, oc: 2}]   # 齊之以武是謂必取
+      - tokens: [{t: 令, oc: 3}, {t: 素}, {t: 行, oc: 2}, {t: 以}, {t: 教, oc: 2, tang: 2}, {t: 其, oc: 2}, {t: 民}]   # 令素行以教其民
+      - tokens: [{t: 則}, {t: 民}, {t: 服, oc: 3}]   # 則民服
+      - tokens: [{t: 令, oc: 3}, {t: 素}, {t: 不}, {t: 行, oc: 2}, {t: 以}, {t: 教, oc: 2, tang: 2}, {t: 其, oc: 2}, {t: 民}]   # 令素不行以教其民
+      - tokens: [{t: 則}, {t: 民}, {t: 不}, {t: 服, oc: 3}]   # 則民不服
+      - tokens: [{t: 令, oc: 3}, {t: 素}, {t: 行, oc: 2}, {t: 者}]   # 令素行者
+      - tokens: [{t: 與}, {t: 衆}, {t: 相}, {t: 得}, {t: 也}]   # 與衆相得也
+  - id: "10"
+    title: "Chapter 10: 地形, terrain"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 凡}, {t: 地, mandarin: dì}, {t: 形}, {t: 有}, {t: 通}, {t: 者}]   # 凡地形有通者
+      - tokens: [{t: 有}, {t: 掛}, {t: 者}, {t: 有, caesura: true}, {t: 支}, {t: 者}]   # 有掛者有支者
+      - tokens: [{t: 有}, {t: 隘}, {t: 者}, {t: 有, caesura: true}, {t: 險}, {t: 者}]   # 有隘者有險者
+      - tokens: [{t: 有}, {t: 遠}, {t: 者}]   # 有遠者
+      - tokens: [{t: 我}, {t: 可}, {t: 以}, {t: 往}, {t: 彼, caesura: true}, {t: 可}, {t: 以}, {t: 來, oc: 2}]   # 我可以往彼可以來
+      - tokens: [{t: 曰}, {t: 通}]   # 曰通
+      - tokens: [{t: 通}, {t: 形}, {t: 者}]   # 通形者
+      - tokens: [{t: 先}, {t: 居}, {t: 高}, {t: 陽}]   # 先居高陽
+      - tokens: [{t: 利}, {t: 糧}, {t: 道, oc: 2, tang: 2}]   # 利糧道
+      - tokens: [{t: 以}, {t: 戰, oc: 2}, {t: 則}, {t: 利}]   # 以戰則利
+      - tokens: [{t: 可}, {t: 以}, {t: 往}, {t: 難, caesura: true}, {t: 以}, {t: 返}]   # 可以往難以返
+      - tokens: [{t: 曰}, {t: 掛}]   # 曰掛
+      - tokens: [{t: 掛}, {t: 形}, {t: 者}, {t: 敵, caesura: true}, {t: 無}, {t: 備}]   # 掛形者敵無備
+      - tokens: [{t: 出}, {t: 而}, {t: 勝, oc: 2}, {t: 之}]   # 出而勝之
+      - tokens: [{t: 敵}, {t: 若}, {t: 有}, {t: 備}, {t: 出, caesura: true}, {t: 而}, {t: 不}, {t: 勝, oc: 2}]   # 敵若有備出而不勝
+      - tokens: [{t: 難}, {t: 以}, {t: 返}]   # 難以返
+      - tokens: [{t: 不}, {t: 利}]   # 不利
+      - tokens: [{t: 我}, {t: 出}, {t: 而}, {t: 不}, {t: 利}, {t: 彼, caesura: true}, {t: 出}, {t: 而}, {t: 不}, {t: 利}]   # 我出而不利彼出而不利
+      - tokens: [{t: 曰}, {t: 支}]   # 曰支
+      - tokens: [{t: 支}, {t: 形}, {t: 者}]   # 支形者
+      - tokens: [{t: 敵}, {t: 雖}, {t: 利}, {t: 我}, {t: 我, caesura: true}, {t: 無, oc: 3}, {t: 出}, {t: 也}]   # 敵雖利我我無出也
+      - tokens: [{t: 引}, {t: 而}, {t: 去, oc: 2}, {t: 之}]   # 引而去之
+      - tokens: [{t: 令, oc: 3}, {t: 敵}, {t: 半}, {t: 出}, {t: 而}, {t: 擊}, {t: 之}]   # 令敵半出而擊之
+      - tokens: [{t: 利}]   # 利
+      - tokens: [{t: 隘}, {t: 形}, {t: 者}]   # 隘形者
+      - tokens: [{t: 我}, {t: 先}, {t: 居}, {t: 之}]   # 我先居之
+      - tokens: [{t: 必}, {t: 盈}, {t: 之}, {t: 以}, {t: 待}, {t: 敵}]   # 必盈之以待敵
+      - tokens: [{t: 若}, {t: 敵}, {t: 先}, {t: 居}, {t: 之}]   # 若敵先居之
+      - tokens: [{t: 盈}, {t: 而}, {t: 勿}, {t: 從}]   # 盈而勿從
+      - tokens: [{t: 不}, {t: 盈}, {t: 而}, {t: 從}, {t: 之}]   # 不盈而從之
+      - tokens: [{t: 險}, {t: 形}, {t: 者}]   # 險形者
+      - tokens: [{t: 我}, {t: 先}, {t: 居}, {t: 之}]   # 我先居之
+      - tokens: [{t: 必}, {t: 居}, {t: 高}, {t: 陽}, {t: 以}, {t: 待}, {t: 敵}]   # 必居高陽以待敵
+      - tokens: [{t: 若}, {t: 敵}, {t: 先}, {t: 居}, {t: 之}]   # 若敵先居之
+      - tokens: [{t: 引}, {t: 而}, {t: 去, oc: 2}, {t: 之}]   # 引而去之
+      - tokens: [{t: 勿}, {t: 從}, {t: 也}]   # 勿從也
+      - tokens: [{t: 遠}, {t: 形}, {t: 者}]   # 遠形者
+      - tokens: [{t: 勢}, {t: 均}, {t: 難}, {t: 以}, {t: 挑, oc: 2, mandarin: tiǎo}, {t: 戰, oc: 2}]   # 勢均難以挑戰
+      - tokens: [{t: 戰, oc: 2}, {t: 而}, {t: 不}, {t: 利}]   # 戰而不利
+      - tokens: [{t: 凡}, {t: 此}, {t: 六}, {t: 者}, {t: 地, mandarin: dì, caesura: true}, {t: 之}, {t: 道, oc: 2, tang: 2}, {t: 也}]   # 凡此六者地之道也
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 之}, {t: 至}, {t: 任}]   # 將之至任
+      - tokens: [{t: 不}, {t: 可}, {t: 不}, {t: 察}, {t: 也}]   # 不可不察也
+      - tokens: [{t: 故}, {t: 兵}, {t: 有}, {t: 走}, {t: 者}]   # 故兵有走者
+      - tokens: [{t: 有}, {t: 弛}, {t: 者}, {t: 有, caesura: true}, {t: 陷}, {t: 者}]   # 有弛者有陷者
+      - tokens: [{t: 有}, {t: 崩}, {t: 者}, {t: 有, caesura: true}, {t: 亂}, {t: 者}]   # 有崩者有亂者
+      - tokens: [{t: 有}, {t: 北}, {t: 者}]   # 有北者
+      - tokens: [{t: 凡}, {t: 此}, {t: 六}, {t: 者}, {t: 非, caesura: true}, {t: 天}, {t: 之}, {t: 災}]   # 凡此六者非天之災
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 之}, {t: 過, oc: 3, tang: 2, mandarin: guò}, {t: 也}]   # 將之過也
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 勢}, {t: 均}]   # 夫勢均
+      - tokens: [{t: 以}, {t: 一}, {t: 擊}, {t: 十}]   # 以一擊十
+      - tokens: [{t: 曰}, {t: 走}]   # 曰走
+      - tokens: [{t: 卒, oc: 2}, {t: 强}, {t: 吏}, {t: 弱}]   # 卒强吏弱
+      - tokens: [{t: 曰}, {t: 弛}]   # 曰弛
+      - tokens: [{t: 吏}, {t: 强}, {t: 卒, oc: 2}, {t: 弱}]   # 吏强卒弱
+      - tokens: [{t: 曰}, {t: 陷}]   # 曰陷
+      - tokens: [{t: 大}, {t: 吏}, {t: 怒}, {t: 而}, {t: 不}, {t: 服, oc: 3}, {t: 遇, caesura: true}, {t: 敵}, {t: 懟}, {t: 而}, {t: 自}, {t: 戰, oc: 2}]   # 大吏怒而不服遇敵懟而自戰
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 不}, {t: 知}, {t: 其, oc: 2}, {t: 能, oc: 3}]   # 將不知其能
+      - tokens: [{t: 曰}, {t: 崩}]   # 曰崩
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 弱}, {t: 不}, {t: 嚴}, {t: 教, oc: 2, tang: 2, mandarin: jiào, caesura: true}, {t: 道, oc: 2, tang: 2}, {t: 不}, {t: 明}]   # 將弱不嚴教道不明
+      - tokens: [{t: 吏}, {t: 卒, oc: 2}, {t: 無}, {t: 常}, {t: 陳, caesura: true}, {t: 兵}, {t: 縱}, {t: 橫}]   # 吏卒無常陳兵縱橫
+      - tokens: [{t: 曰}, {t: 亂}]   # 曰亂
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 不}, {t: 能, oc: 3}, {t: 料}, {t: 敵}]   # 將不能料敵
+      - tokens: [{t: 以}, {t: 少, tang: 2}, {t: 合, oc: 2, mandarin: hé}, {t: 衆}, {t: 以, caesura: true}, {t: 弱}, {t: 擊}, {t: 強}]   # 以少合衆以弱擊強
+      - tokens: [{t: 兵}, {t: 無}, {t: 選}, {t: 鋒}]   # 兵無選鋒
+      - tokens: [{t: 曰}, {t: 北}]   # 曰北
+      - tokens: [{t: 凡}, {t: 此}, {t: 六}, {t: 者}, {t: 敗, caesura: true}, {t: 之}, {t: 道, oc: 2, tang: 2}, {t: 也}]   # 凡此六者敗之道也
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 之}, {t: 至}, {t: 任}]   # 將之至任
+      - tokens: [{t: 不}, {t: 可}, {t: 不}, {t: 察}, {t: 也}]   # 不可不察也
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 地, mandarin: dì}, {t: 形}, {t: 者}, {t: 兵, caesura: true}, {t: 之}, {t: 助}, {t: 也}]   # 夫地形者兵之助也
+      - tokens: [{t: 料}, {t: 敵}, {t: 制}, {t: 勝, oc: 2}]   # 料敵制勝
+      - tokens: [{t: 計}, {t: 險}, {t: 厄}, {t: 遠}, {t: 近}, {t: 上, oc: 3, caesura: true}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 之}, {t: 道, oc: 2, tang: 2}, {t: 也}]   # 計險厄遠近上將之道也
+      - tokens: [{t: 知}, {t: 此}, {t: 而}, {t: 用}, {t: 戰, oc: 2}, {t: 者}, {t: 必}, {t: 勝, oc: 2}]   # 知此而用戰者必勝
+      - tokens: [{t: 不}, {t: 知}, {t: 此}, {t: 而}, {t: 用}, {t: 戰, oc: 2}, {t: 者}, {t: 必}, {t: 敗}]   # 不知此而用戰者必敗
+      - tokens: [{t: 故}, {t: 戰, oc: 2}, {t: 道, oc: 2, tang: 2}, {t: 必}, {t: 勝, oc: 2}]   # 故戰道必勝
+      - tokens: [{t: 主}, {t: 曰}, {t: 無, oc: 3}, {t: 戰, oc: 2}, {t: 必, caesura: true}, {t: 戰, oc: 2}, {t: 可}, {t: 也}]   # 主曰無戰必戰可也
+      - tokens: [{t: 戰, oc: 2}, {t: 道, oc: 2, tang: 2}, {t: 不}, {t: 勝, oc: 2}, {t: 主, caesura: true}, {t: 曰}, {t: 必}, {t: 戰, oc: 2}]   # 戰道不勝主曰必戰
+      - tokens: [{t: 無, oc: 3}, {t: 戰, oc: 2}, {t: 可}, {t: 也}]   # 無戰可也
+      - tokens: [{t: 是}, {t: 故}, {t: 進}, {t: 不}, {t: 求}, {t: 名}]   # 是故進不求名
+      - tokens: [{t: 退}, {t: 不}, {t: 避}, {t: 罪}, {t: 唯, caesura: true}, {t: 民}, {t: 是}, {t: 保}]   # 退不避罪唯民是保
+      - tokens: [{t: 而}, {t: 利}, {t: 合, oc: 2, mandarin: hé}, {t: 於, oc: 2, mandarin: yú}, {t: 主}]   # 而利合於主
+      - tokens: [{t: 國}, {t: 之}, {t: 寶}, {t: 也}]   # 國之寶也
+      - tokens: [{t: 視}, {t: 卒, oc: 2}, {t: 如, oc: 2}, {t: 嬰, oc: 2}, {t: 兒}]   # 視卒如嬰兒
+      - tokens: [{t: 故}, {t: 可}, {t: 以}, {t: 與}, {t: 之}, {t: 赴}, {t: 深}, {t: 溪}]   # 故可以與之赴深溪
+      - tokens: [{t: 視}, {t: 卒, oc: 2}, {t: 如, oc: 2}, {t: 愛}, {t: 子, oc: 2}]   # 視卒如愛子
+      - tokens: [{t: 故}, {t: 可}, {t: 與}, {t: 之}, {t: 俱}, {t: 死}]   # 故可與之俱死
+      - tokens: [{t: 厚}, {t: 而}, {t: 不}, {t: 能, oc: 3}, {t: 使}, {t: 愛, caesura: true}, {t: 而}, {t: 不}, {t: 能, oc: 3}, {t: 令, oc: 3}]   # 厚而不能使愛而不能令
+      - tokens: [{t: 亂}, {t: 而}, {t: 不}, {t: 能, oc: 3}, {t: 治}]   # 亂而不能治
+      - tokens: [{t: 譬}, {t: 若}, {t: 驕}, {t: 子, oc: 2}, {t: 不, caesura: true}, {t: 可}, {t: 用}, {t: 也}]   # 譬若驕子不可用也
+      - tokens: [{t: 知}, {t: 吾}, {t: 卒, oc: 2}, {t: 之}, {t: 可}, {t: 以}, {t: 擊}]   # 知吾卒之可以擊
+      - tokens: [{t: 而}, {t: 不}, {t: 知}, {t: 敵}, {t: 之}, {t: 不}, {t: 可}, {t: 擊}]   # 而不知敵之不可擊
+      - tokens: [{t: 勝, oc: 2}, {t: 之}, {t: 半}, {t: 也}]   # 勝之半也
+      - tokens: [{t: 知}, {t: 敵}, {t: 之}, {t: 可}, {t: 擊}]   # 知敵之可擊
+      - tokens: [{t: 而}, {t: 不}, {t: 知}, {t: 吾}, {t: 卒, oc: 2}, {t: 之}, {t: 不}, {t: 可}, {t: 以}, {t: 擊}]   # 而不知吾卒之不可以擊
+      - tokens: [{t: 勝, oc: 2}, {t: 之}, {t: 半}, {t: 也}]   # 勝之半也
+      - tokens: [{t: 知}, {t: 敵}, {t: 之}, {t: 可}, {t: 擊}]   # 知敵之可擊
+      - tokens: [{t: 知}, {t: 吾}, {t: 卒, oc: 2}, {t: 之}, {t: 可}, {t: 以}, {t: 擊}]   # 知吾卒之可以擊
+      - tokens: [{t: 而}, {t: 不}, {t: 知}, {t: 地, mandarin: dì}, {t: 形}, {t: 之}, {t: 不}, {t: 可}, {t: 以}, {t: 戰, oc: 2}]   # 而不知地形之不可以戰
+      - tokens: [{t: 勝, oc: 2}, {t: 之}, {t: 半}, {t: 也}]   # 勝之半也
+      - tokens: [{t: 故}, {t: 知}, {t: 兵}, {t: 者}, {t: 動, caesura: true}, {t: 而}, {t: 不}, {t: 迷}]   # 故知兵者動而不迷
+      - tokens: [{t: 舉}, {t: 而}, {t: 不}, {t: 窮, oc: 2}]   # 舉而不窮
+      - tokens: [{t: 故}, {t: 曰}]   # 故曰
+      - tokens: [{t: 知}, {t: 彼}, {t: 知}, {t: 己, oc: 2}, {t: 勝, oc: 2, caesura: true}, {t: 乃, oc: 2}, {t: 不}, {t: 殆}]   # 知彼知己勝乃不殆
+      - tokens: [{t: 知}, {t: 天}, {t: 知}, {t: 地, mandarin: dì}, {t: 勝, oc: 2, caesura: true}, {t: 乃, oc: 2}, {t: 可}, {t: 全}]   # 知天知地勝乃可全
+  - id: "11"
+    title: "Chapter 11: 九地, the nine situations"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 凡}, {t: 用}, {t: 兵}, {t: 之}, {t: 法}]   # 凡用兵之法
+      - tokens: [{t: 有}, {t: 散, oc: 2}, {t: 地, mandarin: dì}, {t: 有, caesura: true}, {t: 輕}, {t: 地, mandarin: dì}]   # 有散地有輕地
+      - tokens: [{t: 有}, {t: 爭}, {t: 地, mandarin: dì}, {t: 有, caesura: true}, {t: 交}, {t: 地, mandarin: dì}]   # 有爭地有交地
+      - tokens: [{t: 有}, {t: 衢}, {t: 地, mandarin: dì}, {t: 有, caesura: true}, {t: 重, oc: 2, tang: 2}, {t: 地, mandarin: dì}]   # 有衢地有重地
+      - tokens: [{t: 有}, {t: 圮}, {t: 地, mandarin: dì}, {t: 有, caesura: true}, {t: 圍}, {t: 地, mandarin: dì}]   # 有圮地有圍地
+      - tokens: [{t: 有}, {t: 死}, {t: 地, mandarin: dì}]   # 有死地
+      - tokens: [{t: 諸}, {t: 侯}, {t: 自}, {t: 戰, oc: 2}, {t: 其, oc: 2}, {t: 地, mandarin: dì}, {t: 者}]   # 諸侯自戰其地者
+      - tokens: [{t: 為, mandarin: wéi}, {t: 散, oc: 2}, {t: 地, mandarin: dì}]   # 為散地
+      - tokens: [{t: 入}, {t: 人}, {t: 之}, {t: 地, mandarin: dì}, {t: 而}, {t: 不}, {t: 深}, {t: 者}]   # 入人之地而不深者
+      - tokens: [{t: 為, mandarin: wéi}, {t: 輕}, {t: 地, mandarin: dì}]   # 為輕地
+      - tokens: [{t: 我}, {t: 得}, {t: 則}, {t: 利}]   # 我得則利
+      - tokens: [{t: 彼}, {t: 得}, {t: 亦, oc: 2}, {t: 利}, {t: 者}]   # 彼得亦利者
+      - tokens: [{t: 為, mandarin: wéi}, {t: 爭}, {t: 地, mandarin: dì}]   # 為爭地
+      - tokens: [{t: 我}, {t: 可}, {t: 以}, {t: 往}]   # 我可以往
+      - tokens: [{t: 彼}, {t: 可}, {t: 以}, {t: 來, oc: 2}, {t: 者}]   # 彼可以來者
+      - tokens: [{t: 為, mandarin: wéi}, {t: 交}, {t: 地, mandarin: dì}]   # 為交地
+      - tokens: [{t: 諸}, {t: 侯}, {t: 之}, {t: 地, mandarin: dì}, {t: 三}, {t: 屬, oc: 2, mandarin: zhǔ}]   # 諸侯之地三屬
+      - tokens: [{t: 先}, {t: 至}, {t: 而}, {t: 得}, {t: 天}, {t: 下, tang: 2}, {t: 之}, {t: 衆}, {t: 者}]   # 先至而得天下之衆者
+      - tokens: [{t: 為, mandarin: wéi}, {t: 衢}, {t: 地, mandarin: dì}]   # 為衢地
+      - tokens: [{t: 入}, {t: 人}, {t: 之}, {t: 地, mandarin: dì}, {t: 深}, {t: 背, caesura: true}, {t: 城}, {t: 邑}, {t: 多}, {t: 者}]   # 入人之地深背城邑多者
+      - tokens: [{t: 為, mandarin: wéi}, {t: 重, oc: 2, tang: 2}, {t: 地, mandarin: dì}]   # 為重地
+      - tokens: [{t: 山}, {t: 林}, {t: 險}, {t: 阻}]   # 山林險阻
+      - tokens: [{t: 沮, tang: 3, mandarin: jù}, {t: 澤}, {t: 凡}, {t: 難}, {t: 行, oc: 2}, {t: 之}, {t: 道, oc: 2, tang: 2}, {t: 者}]   # 沮澤凡難行之道者
+      - tokens: [{t: 為, mandarin: wéi}, {t: 圮}, {t: 地, mandarin: dì}]   # 為圮地
+      - tokens: [{t: 所}, {t: 由}, {t: 入}, {t: 者}, {t: 隘}, {t: 所, caesura: true}, {t: 從}, {t: 歸}, {t: 者}, {t: 迂}]   # 所由入者隘所從歸者迂
+      - tokens: [{t: 彼}, {t: 寡}, {t: 可}, {t: 以}, {t: 擊}, {t: 吾}, {t: 之}, {t: 衆}, {t: 者}]   # 彼寡可以擊吾之衆者
+      - tokens: [{t: 為, mandarin: wéi}, {t: 圍}, {t: 地, mandarin: dì}]   # 為圍地
+      - tokens: [{t: 疾}, {t: 戰, oc: 2}, {t: 則}, {t: 存}]   # 疾戰則存
+      - tokens: [{t: 不}, {t: 疾}, {t: 戰, oc: 2}, {t: 則}, {t: 亡}, {t: 者}]   # 不疾戰則亡者
+      - tokens: [{t: 為, mandarin: wéi}, {t: 死}, {t: 地, mandarin: dì}]   # 為死地
+      - tokens: [{t: 是}, {t: 故}, {t: 散, oc: 2}, {t: 地, mandarin: dì}, {t: 則}, {t: 無, oc: 3}, {t: 戰, oc: 2}]   # 是故散地則無戰
+      - tokens: [{t: 輕}, {t: 地, mandarin: dì}, {t: 則}, {t: 無, oc: 3}, {t: 止}, {t: 爭, caesura: true}, {t: 地, mandarin: dì}, {t: 則}, {t: 無, oc: 3}, {t: 攻}]   # 輕地則無止爭地則無攻
+      - tokens: [{t: 交}, {t: 地, mandarin: dì}, {t: 則}, {t: 無, oc: 3}, {t: 絕}, {t: 衢, caesura: true}, {t: 地, mandarin: dì}, {t: 則}, {t: 合, oc: 2}, {t: 交}]   # 交地則無絕衢地則合交
+      - tokens: [{t: 重, oc: 2, tang: 2}, {t: 地, mandarin: dì}, {t: 則}, {t: 掠, oc: 2}, {t: 圮, caesura: true}, {t: 地, mandarin: dì}, {t: 則}, {t: 行, oc: 2}]   # 重地則掠圮地則行
+      - tokens: [{t: 圍}, {t: 地, mandarin: dì}, {t: 則}, {t: 謀}, {t: 死, caesura: true}, {t: 地, mandarin: dì}, {t: 則}, {t: 戰, oc: 2}]   # 圍地則謀死地則戰
+      - tokens: [{t: 所}, {t: 謂}, {t: 古}, {t: 之}, {t: 善}, {t: 用}, {t: 兵}, {t: 者}]   # 所謂古之善用兵者
+      - tokens: [{t: 能, oc: 3}, {t: 使}, {t: 敵}, {t: 人}, {t: 前}, {t: 後}, {t: 不}, {t: 相}, {t: 及}]   # 能使敵人前後不相及
+      - tokens: [{t: 衆}, {t: 寡}, {t: 不}, {t: 相}, {t: 恃}, {t: 貴, caesura: true}, {t: 賤}, {t: 不}, {t: 相}, {t: 救}]   # 衆寡不相恃貴賤不相救
+      - tokens: [{t: 上, oc: 3}, {t: 下, tang: 2}, {t: 不}, {t: 相}, {t: 收}, {t: 卒, oc: 2, caesura: true}, {t: 離, oc: 2}, {t: 而}, {t: 不}, {t: 集}]   # 上下不相收卒離而不集
+      - tokens: [{t: 兵}, {t: 合, oc: 2}, {t: 而}, {t: 不}, {t: 齊}]   # 兵合而不齊
+      - tokens: [{t: 合, oc: 2}, {t: 於, oc: 2}, {t: 利}, {t: 而}, {t: 動}]   # 合於利而動
+      - tokens: [{t: 不}, {t: 合, oc: 2}, {t: 於, oc: 2}, {t: 利}, {t: 而}, {t: 止}]   # 不合於利而止
+      - tokens: [{t: 敢}, {t: 問}]   # 敢問
+      - tokens: [{t: 敵}, {t: 衆}, {t: 整}, {t: 而}, {t: 將, oc: 1, tang: 1, mandarin: jiāng}, {t: 來, oc: 2}]   # 敵衆整而將來
+      - tokens: [{t: 待}, {t: 之}, {t: 若}, {t: 何}]   # 待之若何
+      - tokens: [{t: 曰}]   # 曰
+      - tokens: [{t: 先}, {t: 奪}, {t: 其, oc: 2}, {t: 所}, {t: 愛}]   # 先奪其所愛
+      - tokens: [{t: 則}, {t: 聽, oc: 2, tang: 2}, {t: 矣}]   # 則聽矣
+      - tokens: [{t: 故}, {t: 兵}, {t: 之}, {t: 情}, {t: 主}, {t: 速, oc: 2}]   # 故兵之情主速
+      - tokens: [{t: 乘}, {t: 人}, {t: 之}, {t: 不}, {t: 及}, {t: 由, caesura: true}, {t: 不}, {t: 虞}, {t: 之}, {t: 道, oc: 2, tang: 2}]   # 乘人之不及由不虞之道
+      - tokens: [{t: 攻}, {t: 其, oc: 2}, {t: 所}, {t: 不}, {t: 戒}, {t: 也}]   # 攻其所不戒也
+      - tokens: [{t: 凡}, {t: 為, mandarin: wéi}, {t: 客}, {t: 之}, {t: 道, oc: 2, tang: 2}]   # 凡為客之道
+      - tokens: [{t: 深}, {t: 入}, {t: 則}, {t: 專}, {t: 主, caesura: true}, {t: 人}, {t: 不}, {t: 克}]   # 深入則專主人不克
+      - tokens: [{t: 掠, oc: 2}, {t: 于}, {t: 饒}, {t: 野}, {t: 三, caesura: true}, {t: 軍}, {t: 足, oc: 2}, {t: 食}]   # 掠于饒野三軍足食
+      - tokens: [{t: 謹}, {t: 養, oc: 2}, {t: 而}, {t: 勿}, {t: 勞}]   # 謹養而勿勞
+      - tokens: [{t: 併, oc: 4}, {t: 氣}, {t: 積}, {t: 力}, {t: 運, caesura: true}, {t: 兵}, {t: 計}, {t: 謀}]   # 併氣積力運兵計謀
+      - tokens: [{t: 為, mandarin: wéi}, {t: 不}, {t: 可}, {t: 測}]   # 為不可測
+      - tokens: [{t: 投}, {t: 之}, {t: 無}, {t: 所}, {t: 往}]   # 投之無所往
+      - tokens: [{t: 死}, {t: 且, oc: 2}, {t: 不}, {t: 北}]   # 死且不北
+      - tokens: [{t: 死}, {t: 焉, oc: 1, tang: 1}, {t: 不}, {t: 得}, {t: 士, caesura: true}, {t: 人}, {t: 盡, oc: 2, mandarin: jìn}, {t: 力}]   # 死焉不得士人盡力
+      - tokens: [{t: 兵}, {t: 士}, {t: 甚}, {t: 陷}, {t: 則}, {t: 不}, {t: 懼}]   # 兵士甚陷則不懼
+      - tokens: [{t: 無}, {t: 所}, {t: 往}, {t: 則}, {t: 固}]   # 無所往則固
+      - tokens: [{t: 深}, {t: 入}, {t: 則}, {t: 拘}]   # 深入則拘
+      - tokens: [{t: 不}, {t: 得}, {t: 已}, {t: 則}, {t: 鬥}]   # 不得已則鬥
+      - tokens: [{t: 是}, {t: 故}, {t: 其, oc: 2}, {t: 兵}, {t: 不}, {t: 修}, {t: 而}, {t: 戒}]   # 是故其兵不修而戒
+      - tokens: [{t: 不}, {t: 求}, {t: 而}, {t: 得}, {t: 不, caesura: true}, {t: 約, oc: 2}, {t: 而}, {t: 親}]   # 不求而得不約而親
+      - tokens: [{t: 不}, {t: 令, oc: 3}, {t: 而}, {t: 信}]   # 不令而信
+      - tokens: [{t: 禁}, {t: 祥}, {t: 去}, {t: 疑}]   # 禁祥去疑
+      - tokens: [{t: 至}, {t: 死}, {t: 無}, {t: 所}, {t: 之}]   # 至死無所之
+      - tokens: [{t: 吾}, {t: 士}, {t: 無}, {t: 餘}, {t: 財}]   # 吾士無餘財
+      - tokens: [{t: 非}, {t: 惡, oc: 2, tang: 2, mandarin: wù}, {t: 貨}, {t: 也}]   # 非惡貨也
+      - tokens: [{t: 無}, {t: 餘}, {t: 命}]   # 無餘命
+      - tokens: [{t: 非}, {t: 惡, oc: 2, tang: 2, mandarin: wù}, {t: 壽}, {t: 也}]   # 非惡壽也
+      - tokens: [{t: 令, oc: 3}, {t: 發}, {t: 之}, {t: 日}]   # 令發之日
+      - tokens: [{t: 士}, {t: 卒, oc: 2}, {t: 坐, tang: 2}, {t: 者}, {t: 涕}, {t: 沾}, {t: 襟}]   # 士卒坐者涕沾襟
+      - tokens: [{t: 偃}, {t: 臥}, {t: 者}, {t: 淚}, {t: 交}, {t: 頤}]   # 偃臥者淚交頤
+      - tokens: [{t: 投}, {t: 之}, {t: 無}, {t: 所}, {t: 往}, {t: 者}]   # 投之無所往者
+      - tokens: [{t: 則}, {t: 諸}, {t: 劌}, {t: 之}, {t: 勇}, {t: 也}]   # 則諸劌之勇也
+      - tokens: [{t: 故}, {t: 善}, {t: 用}, {t: 兵}, {t: 者}]   # 故善用兵者
+      - tokens: [{t: 譬}, {t: 如, oc: 2}, {t: 率, oc: 4, tang: 2, mandarin: shuài}, {t: 然}]   # 譬如率然
+      - tokens: [{t: 率, oc: 4, tang: 2, mandarin: shuài}, {t: 然}, {t: 者}]   # 率然者
+      - tokens: [{t: 常}, {t: 山}, {t: 之}, {t: 蛇}, {t: 也}]   # 常山之蛇也
+      - tokens: [{t: 擊}, {t: 其, oc: 2}, {t: 首}, {t: 則}, {t: 尾}, {t: 至}, {t: 擊, caesura: true}, {t: 其, oc: 2}, {t: 尾}, {t: 則}, {t: 首}, {t: 至}]   # 擊其首則尾至擊其尾則首至
+      - tokens: [{t: 擊}, {t: 其, oc: 2}, {t: 中, tang: 2}, {t: 則}, {t: 首}, {t: 尾}, {t: 俱}, {t: 至}]   # 擊其中則首尾俱至
+      - tokens: [{t: 敢}, {t: 問}]   # 敢問
+      - tokens: [{t: 兵}, {t: 可}, {t: 使}, {t: 如, oc: 2}, {t: 率, oc: 4, tang: 2, mandarin: shuài}, {t: 然}, {t: 乎}]   # 兵可使如率然乎
+      - tokens: [{t: 曰}]   # 曰
+      - tokens: [{t: 可}]   # 可
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 吳}, {t: 人}, {t: 與}, {t: 越}, {t: 人}, {t: 相}, {t: 惡, oc: 2, tang: 2, mandarin: wù}, {t: 也}]   # 夫吳人與越人相惡也
+      - tokens: [{t: 當}, {t: 其, oc: 2}, {t: 同}, {t: 舟}, {t: 而}, {t: 濟, oc: 4}]   # 當其同舟而濟
+      - tokens: [{t: 遇}, {t: 風}, {t: 其, oc: 2}, {t: 相}, {t: 救}, {t: 也}]   # 遇風其相救也
+      - tokens: [{t: 如, oc: 2}, {t: 左}, {t: 右}, {t: 手}]   # 如左右手
+      - tokens: [{t: 是}, {t: 故}, {t: 方}, {t: 馬}, {t: 埋}, {t: 輪}]   # 是故方馬埋輪
+      - tokens: [{t: 未}, {t: 足, oc: 2}, {t: 恃}, {t: 也}]   # 未足恃也
+      - tokens: [{t: 齊}, {t: 勇}, {t: 如, oc: 2}, {t: 一}, {t: 政, caesura: true}, {t: 之}, {t: 道, oc: 2, tang: 2}, {t: 也}]   # 齊勇如一政之道也
+      - tokens: [{t: 剛}, {t: 柔}, {t: 皆}, {t: 得}, {t: 地, mandarin: dì, caesura: true}, {t: 之}, {t: 理, oc: 2}, {t: 也}]   # 剛柔皆得地之理也
+      - tokens: [{t: 故}, {t: 善}, {t: 用}, {t: 兵}, {t: 者}]   # 故善用兵者
+      - tokens: [{t: 攜}, {t: 手}, {t: 若}, {t: 使}, {t: 一}, {t: 人}]   # 攜手若使一人
+      - tokens: [{t: 不}, {t: 得}, {t: 已}, {t: 也}]   # 不得已也
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 軍}, {t: 之}, {t: 事}]   # 將軍之事
+      - tokens: [{t: 靜}, {t: 以}, {t: 幽}, {t: 正, oc: 2, caesura: true}, {t: 以}, {t: 治, oc: 2, tang: 2}]   # 靜以幽正以治
+      - tokens: [{t: 能, oc: 3}, {t: 愚}, {t: 士}, {t: 卒, oc: 2}, {t: 之}, {t: 耳}, {t: 目}]   # 能愚士卒之耳目
+      - tokens: [{t: 使}, {t: 之}, {t: 無}, {t: 知}]   # 使之無知
+      - tokens: [{t: 易, oc: 2, tang: 2}, {t: 其, oc: 2}, {t: 事}, {t: 革, oc: 2, caesura: true}, {t: 其, oc: 2}, {t: 謀}]   # 易其事革其謀
+      - tokens: [{t: 使}, {t: 人}, {t: 無}, {t: 識}]   # 使人無識
+      - tokens: [{t: 易, oc: 2, tang: 2}, {t: 其, oc: 2}, {t: 居}, {t: 迂, caesura: true}, {t: 其, oc: 2}, {t: 途}]   # 易其居迂其途
+      - tokens: [{t: 使}, {t: 人}, {t: 不}, {t: 得}, {t: 慮}]   # 使人不得慮
+      - tokens: [{t: 帥}, {t: 與}, {t: 之}, {t: 期}]   # 帥與之期
+      - tokens: [{t: 如, oc: 2}, {t: 登, oc: 2}, {t: 高}, {t: 而}, {t: 去}, {t: 其, oc: 2}, {t: 梯}]   # 如登高而去其梯
+      - tokens: [{t: 帥}, {t: 與}, {t: 之}, {t: 深}, {t: 入}, {t: 諸}, {t: 侯}, {t: 之}, {t: 地, mandarin: dì}]   # 帥與之深入諸侯之地
+      - tokens: [{t: 而}, {t: 發}, {t: 其, oc: 2}, {t: 機}, {t: 焚, caesura: true}, {t: 舟}, {t: 破}, {t: 釜}]   # 而發其機焚舟破釜
+      - tokens: [{t: 若}, {t: 驅}, {t: 群}, {t: 羊}]   # 若驅群羊
+      - tokens: [{t: 驅}, {t: 而}, {t: 往}, {t: 驅, caesura: true}, {t: 而}, {t: 來, oc: 2}]   # 驅而往驅而來
+      - tokens: [{t: 莫}, {t: 知}, {t: 所}, {t: 之}]   # 莫知所之
+      - tokens: [{t: 聚}, {t: 三}, {t: 軍}, {t: 之}, {t: 衆}]   # 聚三軍之衆
+      - tokens: [{t: 投}, {t: 之}, {t: 於, oc: 2}, {t: 險}]   # 投之於險
+      - tokens: [{t: 此}, {t: 謂}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 軍}, {t: 之}, {t: 事}, {t: 也}]   # 此謂將軍之事也
+      - tokens: [{t: 九}, {t: 地, mandarin: dì}, {t: 之}, {t: 變}, {t: 屈, caesura: true}, {t: 伸}, {t: 之}, {t: 利}]   # 九地之變屈伸之利
+      - tokens: [{t: 人}, {t: 情}, {t: 之}, {t: 理, oc: 2}]   # 人情之理
+      - tokens: [{t: 不}, {t: 可}, {t: 不}, {t: 察}, {t: 也}]   # 不可不察也
+      - tokens: [{t: 凡}, {t: 為, mandarin: wéi}, {t: 客}, {t: 之}, {t: 道, oc: 2, tang: 2}]   # 凡為客之道
+      - tokens: [{t: 深}, {t: 則}, {t: 專}, {t: 淺, caesura: true}, {t: 則}, {t: 散, oc: 2}]   # 深則專淺則散
+      - tokens: [{t: 去, oc: 2}, {t: 國}, {t: 越}, {t: 境}, {t: 而}, {t: 師}, {t: 者}]   # 去國越境而師者
+      - tokens: [{t: 絕}, {t: 地, mandarin: dì}, {t: 也}]   # 絕地也
+      - tokens: [{t: 四}, {t: 達}, {t: 者}, {t: 衢, caesura: true}, {t: 地, mandarin: dì}, {t: 也}]   # 四達者衢地也
+      - tokens: [{t: 入}, {t: 深}, {t: 者}, {t: 重, oc: 2, tang: 2, caesura: true}, {t: 地, mandarin: dì}, {t: 也}]   # 入深者重地也
+      - tokens: [{t: 入}, {t: 淺}, {t: 者}, {t: 輕, caesura: true}, {t: 地, mandarin: dì}, {t: 也}]   # 入淺者輕地也
+      - tokens: [{t: 背}, {t: 固}, {t: 前}, {t: 隘}, {t: 者}]   # 背固前隘者
+      - tokens: [{t: 圍}, {t: 地, mandarin: dì}, {t: 也}]   # 圍地也
+      - tokens: [{t: 無}, {t: 所}, {t: 往}, {t: 者}]   # 無所往者
+      - tokens: [{t: 死}, {t: 地, mandarin: dì}, {t: 也}]   # 死地也
+      - tokens: [{t: 是}, {t: 故}, {t: 散, oc: 2}, {t: 地, mandarin: dì}]   # 是故散地
+      - tokens: [{t: 吾}, {t: 將, oc: 1, tang: 1, mandarin: jiāng}, {t: 一}, {t: 其, oc: 2}, {t: 志}]   # 吾將一其志
+      - tokens: [{t: 輕}, {t: 地, mandarin: dì}, {t: 吾}, {t: 將, oc: 1, tang: 1, mandarin: jiāng}, {t: 使}, {t: 之}, {t: 屬, oc: 2, mandarin: zhǔ}]   # 輕地吾將使之屬
+      - tokens: [{t: 爭}, {t: 地, mandarin: dì}, {t: 吾}, {t: 將, oc: 1, tang: 1, mandarin: jiāng}, {t: 趨}, {t: 其, oc: 2}, {t: 後}]   # 爭地吾將趨其後
+      - tokens: [{t: 交}, {t: 地, mandarin: dì}, {t: 吾}, {t: 將, oc: 1, tang: 1, mandarin: jiāng}, {t: 謹}, {t: 其, oc: 2}, {t: 守}]   # 交地吾將謹其守
+      - tokens: [{t: 衢}, {t: 地, mandarin: dì}, {t: 吾}, {t: 將, oc: 1, tang: 1, mandarin: jiāng}, {t: 固}, {t: 其, oc: 2}, {t: 結}]   # 衢地吾將固其結
+      - tokens: [{t: 重, oc: 2, tang: 2}, {t: 地, mandarin: dì}, {t: 吾}, {t: 將, oc: 1, tang: 1, mandarin: jiāng}, {t: 繼}, {t: 其, oc: 2}, {t: 食}]   # 重地吾將繼其食
+      - tokens: [{t: 圮}, {t: 地, mandarin: dì}, {t: 吾}, {t: 將, oc: 1, tang: 1, mandarin: jiāng}, {t: 進}, {t: 其, oc: 2}, {t: 途}]   # 圮地吾將進其途
+      - tokens: [{t: 圍}, {t: 地, mandarin: dì}, {t: 吾}, {t: 將, oc: 1, tang: 1, mandarin: jiāng}, {t: 塞, oc: 3, mandarin: sè}, {t: 其, oc: 2}, {t: 闕}]   # 圍地吾將塞其闕
+      - tokens: [{t: 死}, {t: 地, mandarin: dì}, {t: 吾}, {t: 將, oc: 1, tang: 1, mandarin: jiāng}, {t: 示}, {t: 之}, {t: 以}, {t: 不}, {t: 活}]   # 死地吾將示之以不活
+      - tokens: [{t: 故}, {t: 兵}, {t: 之}, {t: 情}]   # 故兵之情
+      - tokens: [{t: 圍}, {t: 則}, {t: 禦}]   # 圍則禦
+      - tokens: [{t: 不}, {t: 得}, {t: 已}, {t: 則}, {t: 鬥}]   # 不得已則鬥
+      - tokens: [{t: 過, oc: 3, tang: 2}, {t: 則}, {t: 從}]   # 過則從
+      - tokens: [{t: 是}, {t: 故}, {t: 不}, {t: 知}, {t: 諸}, {t: 侯}, {t: 之}, {t: 謀}, {t: 者}]   # 是故不知諸侯之謀者
+      - tokens: [{t: 不}, {t: 能, oc: 3}, {t: 豫}, {t: 交}]   # 不能豫交
+      - tokens: [{t: 不}, {t: 知}, {t: 山}, {t: 林}]   # 不知山林
+      - tokens: [{t: 險}, {t: 阻}, {t: 沮, tang: 3, mandarin: jù}, {t: 澤}, {t: 之}, {t: 形}, {t: 者}]   # 險阻沮澤之形者
+      - tokens: [{t: 不}, {t: 能, oc: 3}, {t: 行, oc: 2}, {t: 軍}]   # 不能行軍
+      - tokens: [{t: 不}, {t: 用}, {t: 鄉}, {t: 導}, {t: 者}, {t: 不, caesura: true}, {t: 能, oc: 3}, {t: 得}, {t: 地, mandarin: dì}, {t: 利}]   # 不用鄉導者不能得地利
+      - tokens: [{t: 四}, {t: 五}, {t: 者}, {t: 不, caesura: true}, {t: 知}, {t: 一}]   # 四五者不知一
+      - tokens: [{t: 非}, {t: 霸}, {t: 王}, {t: 之}, {t: 兵}, {t: 也}]   # 非霸王之兵也
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 霸}, {t: 王}, {t: 之}, {t: 兵}]   # 夫霸王之兵
+      - tokens: [{t: 伐}, {t: 大}, {t: 國}]   # 伐大國
+      - tokens: [{t: 則}, {t: 其, oc: 2}, {t: 衆}, {t: 不}, {t: 得}, {t: 聚}]   # 則其衆不得聚
+      - tokens: [{t: 威}, {t: 加}, {t: 於, oc: 2}, {t: 敵}]   # 威加於敵
+      - tokens: [{t: 則}, {t: 其, oc: 2}, {t: 交}, {t: 不}, {t: 得}, {t: 合, oc: 2}]   # 則其交不得合
+      - tokens: [{t: 是}, {t: 故}, {t: 不}, {t: 爭}, {t: 天}, {t: 下, tang: 2}, {t: 之}, {t: 交}]   # 是故不爭天下之交
+      - tokens: [{t: 不}, {t: 養, oc: 2}, {t: 天}, {t: 下, tang: 2}, {t: 之}, {t: 權}]   # 不養天下之權
+      - tokens: [{t: 信}, {t: 己, oc: 2}, {t: 之}, {t: 私}, {t: 威, caesura: true}, {t: 加}, {t: 於, oc: 2}, {t: 敵}]   # 信己之私威加於敵
+      - tokens: [{t: 則}, {t: 其, oc: 2}, {t: 城}, {t: 可}, {t: 拔}]   # 則其城可拔
+      - tokens: [{t: 其, oc: 2}, {t: 國}, {t: 可}, {t: 隳}]   # 其國可隳
+      - tokens: [{t: 施}, {t: 無}, {t: 法}, {t: 之}, {t: 賞}, {t: 懸, caesura: true}, {t: 無}, {t: 政}, {t: 之}, {t: 令, oc: 3}]   # 施無法之賞懸無政之令
+      - tokens: [{t: 犯}, {t: 三}, {t: 軍}, {t: 之}, {t: 衆}]   # 犯三軍之衆
+      - tokens: [{t: 若}, {t: 使}, {t: 一}, {t: 人}]   # 若使一人
+      - tokens: [{t: 犯}, {t: 之}, {t: 以}, {t: 事}, {t: 勿, caesura: true}, {t: 告}, {t: 以}, {t: 言, oc: 3}]   # 犯之以事勿告以言
+      - tokens: [{t: 犯}, {t: 之}, {t: 以}, {t: 利}, {t: 勿, caesura: true}, {t: 告}, {t: 以}, {t: 害}]   # 犯之以利勿告以害
+      - tokens: [{t: 投}, {t: 之}, {t: 亡}, {t: 地, mandarin: dì}, {t: 然}, {t: 後}, {t: 存}]   # 投之亡地然後存
+      - tokens: [{t: 陷}, {t: 之}, {t: 死}, {t: 地, mandarin: dì}, {t: 然}, {t: 後}, {t: 生}]   # 陷之死地然後生
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 衆}, {t: 陷}, {t: 於, oc: 2}, {t: 害}]   # 夫衆陷於害
+      - tokens: [{t: 然}, {t: 後}, {t: 能, oc: 3}, {t: 為, mandarin: wéi}, {t: 勝, oc: 2}, {t: 敗}]   # 然後能為勝敗
+      - tokens: [{t: 故}, {t: 為, mandarin: wéi}, {t: 兵}, {t: 之}, {t: 事}]   # 故為兵之事
+      - tokens: [{t: 在}, {t: 於, oc: 2}, {t: 佯, oc: 2}, {t: 順}, {t: 敵}, {t: 之}, {t: 意}]   # 在於佯順敵之意
+      - tokens: [{t: 併, oc: 4}, {t: 敵}, {t: 一}, {t: 向}, {t: 千, caesura: true}, {t: 里}, {t: 殺}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}]   # 併敵一向千里殺將
+      - tokens: [{t: 是}, {t: 謂}, {t: 巧}, {t: 能, oc: 3}, {t: 成, oc: 2}, {t: 事}, {t: 者}, {t: 也}]   # 是謂巧能成事者也
+      - tokens: [{t: 是}, {t: 故}, {t: 政}, {t: 舉}, {t: 之}, {t: 日}]   # 是故政舉之日
+      - tokens: [{t: 夷}, {t: 關}, {t: 折, oc: 3}, {t: 符}, {t: 無, oc: 3, caesura: true}, {t: 通}, {t: 其, oc: 2}, {t: 使, oc: 2, tang: 2}]   # 夷關折符無通其使
+      - tokens: [{t: 厲}, {t: 於, oc: 2}, {t: 廊}, {t: 廟}, {t: 之}, {t: 上, oc: 3}]   # 厲於廊廟之上
+      - tokens: [{t: 以}, {t: 誅}, {t: 其, oc: 2}, {t: 事}]   # 以誅其事
+      - tokens: [{t: 敵}, {t: 人}, {t: 開, oc: 2}, {t: 闔}, {t: 必, caesura: true}, {t: 亟}, {t: 入}, {t: 之}]   # 敵人開闔必亟入之
+      - tokens: [{t: 先, oc: 2}, {t: 其, oc: 2}, {t: 所}, {t: 愛}, {t: 微, caesura: true}, {t: 與}, {t: 之}, {t: 期}]   # 先其所愛微與之期
+      - tokens: [{t: 踐}, {t: 墨}, {t: 隨}, {t: 敵}, {t: 以, caesura: true}, {t: 決, oc: 2}, {t: 戰, oc: 2}, {t: 事}]   # 踐墨隨敵以決戰事
+      - tokens: [{t: 是}, {t: 故}, {t: 始}, {t: 如, oc: 2}, {t: 處, tang: 2, mandarin: chǔ}, {t: 女}]   # 是故始如處女
+      - tokens: [{t: 敵}, {t: 人}, {t: 開, oc: 2}, {t: 戶, oc: 2}]   # 敵人開戶
+      - tokens: [{t: 後}, {t: 如, oc: 2}, {t: 脫, oc: 3}, {t: 兔}, {t: 敵, caesura: true}, {t: 不}, {t: 及}, {t: 拒}]   # 後如脫兔敵不及拒
+  - id: "12"
+    title: "Chapter 12: 火攻, the attack by fire"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 凡}, {t: 火}, {t: 攻}, {t: 有}, {t: 五}]   # 凡火攻有五
+      - tokens: [{t: 一}, {t: 曰}, {t: 火}, {t: 人}, {t: 二, caesura: true}, {t: 曰}, {t: 火}, {t: 積}]   # 一曰火人二曰火積
+      - tokens: [{t: 三}, {t: 曰}, {t: 火}, {t: 輜}, {t: 四, caesura: true}, {t: 曰}, {t: 火}, {t: 庫}]   # 三曰火輜四曰火庫
+      - tokens: [{t: 五}, {t: 曰}, {t: 火}, {t: 隊, oc: 2, mandarin: zhuì}]   # 五曰火隊
+      - tokens: [{t: 行, oc: 2, mandarin: xíng}, {t: 火}, {t: 必}, {t: 有}, {t: 因}, {t: 烟, caesura: true}, {t: 火}, {t: 必}, {t: 素}, {t: 具}]   # 行火必有因烟火必素具
+      - tokens: [{t: 發}, {t: 火}, {t: 有}, {t: 時}, {t: 起, caesura: true}, {t: 火}, {t: 有}, {t: 日}]   # 發火有時起火有日
+      - tokens: [{t: 時}, {t: 者}, {t: 天}, {t: 之}, {t: 燥, oc: 2, mandarin: zào}, {t: 也}]   # 時者天之燥也
+      - tokens: [{t: 日}, {t: 者}, {t: 月}, {t: 在}, {t: 箕}]   # 日者月在箕
+      - tokens: [{t: 壁}, {t: 翼}]   # 壁翼
+      - tokens: [{t: 軫}, {t: 也}]   # 軫也
+      - tokens: [{t: 凡}, {t: 此}, {t: 四}, {t: 宿, oc: 2, tang: 2, mandarin: xiù}, {t: 者}, {t: 風, caesura: true}, {t: 起}, {t: 之}, {t: 日}, {t: 也}]   # 凡此四宿者風起之日也
+      - tokens: [{t: 凡}, {t: 火}, {t: 攻}]   # 凡火攻
+      - tokens: [{t: 必}, {t: 因}, {t: 五}, {t: 火}, {t: 之}, {t: 變}, {t: 而}, {t: 應, tang: 2, mandarin: yìng}, {t: 之}]   # 必因五火之變而應之
+      - tokens: [{t: 火}, {t: 發}, {t: 於, oc: 2, mandarin: yú}, {t: 內, oc: 2, mandarin: nèi}]   # 火發於內
+      - tokens: [{t: 則}, {t: 早}, {t: 應, tang: 2, mandarin: yìng}, {t: 之}, {t: 於, oc: 2, mandarin: yú}, {t: 外}]   # 則早應之於外
+      - tokens: [{t: 火}, {t: 發}, {t: 而}, {t: 其, oc: 2}, {t: 兵}, {t: 靜}, {t: 者}]   # 火發而其兵靜者
+      - tokens: [{t: 待}, {t: 而}, {t: 勿}, {t: 攻}, {t: 極, caesura: true}, {t: 其, oc: 2}, {t: 火}, {t: 力}]   # 待而勿攻極其火力
+      - tokens: [{t: 可}, {t: 從}, {t: 而}, {t: 從}, {t: 之}, {t: 不, caesura: true}, {t: 可}, {t: 從}, {t: 則}, {t: 止}]   # 可從而從之不可從則止
+      - tokens: [{t: 火}, {t: 可}, {t: 發}, {t: 於, oc: 2, mandarin: yú}, {t: 外}]   # 火可發於外
+      - tokens: [{t: 無, oc: 3}, {t: 待}, {t: 於, oc: 2, mandarin: yú}, {t: 內, oc: 2, mandarin: nèi}, {t: 以, caesura: true}, {t: 時}, {t: 發}, {t: 之}]   # 無待於內以時發之
+      - tokens: [{t: 火}, {t: 發}, {t: 上, oc: 3}, {t: 風}, {t: 無, oc: 3, caesura: true}, {t: 攻}, {t: 下, tang: 2}, {t: 風}]   # 火發上風無攻下風
+      - tokens: [{t: 晝}, {t: 風}, {t: 久}, {t: 夜, caesura: true}, {t: 風}, {t: 止}]   # 晝風久夜風止
+      - tokens: [{t: 凡}, {t: 軍}, {t: 必}, {t: 知}, {t: 有}, {t: 五}, {t: 火}, {t: 之}, {t: 變}]   # 凡軍必知有五火之變
+      - tokens: [{t: 以}, {t: 數, oc: 2, mandarin: shù}, {t: 守}, {t: 之}]   # 以數守之
+      - tokens: [{t: 故}, {t: 以}, {t: 火}, {t: 佐}, {t: 攻}, {t: 者}, {t: 明}]   # 故以火佐攻者明
+      - tokens: [{t: 以}, {t: 水}, {t: 佐}, {t: 攻}, {t: 者}, {t: 強}]   # 以水佐攻者強
+      - tokens: [{t: 水}, {t: 可}, {t: 以}, {t: 絕}, {t: 不, caesura: true}, {t: 可}, {t: 以}, {t: 奪}]   # 水可以絕不可以奪
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 戰, oc: 2}, {t: 勝, oc: 2, mandarin: shèng}, {t: 攻}, {t: 取, oc: 2, mandarin: qǔ}]   # 夫戰勝攻取
+      - tokens: [{t: 而}, {t: 不}, {t: 修}, {t: 其, oc: 2}, {t: 功}, {t: 者}, {t: 凶}]   # 而不修其功者凶
+      - tokens: [{t: 命}, {t: 曰}, {t: 費}, {t: 留}]   # 命曰費留
+      - tokens: [{t: 故}, {t: 曰}]   # 故曰
+      - tokens: [{t: 明}, {t: 主}, {t: 慮}, {t: 之}, {t: 良, caesura: true}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 修}, {t: 之}]   # 明主慮之良將修之
+      - tokens: [{t: 非}, {t: 利}, {t: 不}, {t: 動}, {t: 非, caesura: true}, {t: 得}, {t: 不}, {t: 用}]   # 非利不動非得不用
+      - tokens: [{t: 非}, {t: 危}, {t: 不}, {t: 戰, oc: 2}]   # 非危不戰
+      - tokens: [{t: 主}, {t: 不}, {t: 可}, {t: 以}, {t: 怒}, {t: 而}, {t: 興, tang: 2, mandarin: xīng}, {t: 師}]   # 主不可以怒而興師
+      - tokens: [{t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 不}, {t: 可}, {t: 以}, {t: 慍}, {t: 而}, {t: 致}, {t: 戰, oc: 2}]   # 將不可以慍而致戰
+      - tokens: [{t: 合, oc: 2, mandarin: hé}, {t: 於, oc: 2, mandarin: yú}, {t: 利}, {t: 而}, {t: 動}]   # 合於利而動
+      - tokens: [{t: 不}, {t: 合, oc: 2, mandarin: hé}, {t: 於, oc: 2, mandarin: yú}, {t: 利}, {t: 而}, {t: 止}]   # 不合於利而止
+      - tokens: [{t: 怒}, {t: 可}, {t: 以}, {t: 復, tang: 2}, {t: 喜}, {t: 慍, caesura: true}, {t: 可}, {t: 以}, {t: 復, tang: 2}, {t: 悅}]   # 怒可以復喜慍可以復悅
+      - tokens: [{t: 亡}, {t: 國}, {t: 不}, {t: 可}, {t: 以}, {t: 復, tang: 2}, {t: 存}]   # 亡國不可以復存
+      - tokens: [{t: 死}, {t: 者}, {t: 不}, {t: 可}, {t: 以}, {t: 復, tang: 2}, {t: 生}]   # 死者不可以復生
+      - tokens: [{t: 故}, {t: 明}, {t: 主}, {t: 慎}, {t: 之}]   # 故明主慎之
+      - tokens: [{t: 良}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 警}, {t: 之}]   # 良將警之
+      - tokens: [{t: 此}, {t: 安}, {t: 國}, {t: 全}, {t: 軍}, {t: 之}, {t: 道, oc: 2, tang: 2, mandarin: dào}, {t: 也}]   # 此安國全軍之道也
+  - id: "13"
+    title: "Chapter 13: 用間, the use of spies"
+    lines:
+      - tokens: [{t: 孫}, {t: 子, oc: 2}, {t: 曰}]   # 孫子曰
+      - tokens: [{t: 凡}, {t: 興, tang: 2, mandarin: xīng}, {t: 師}, {t: 十}, {t: 萬}]   # 凡興師十萬
+      - tokens: [{t: 出}, {t: 征}, {t: 千}, {t: 里}, {t: 百, caesura: true}, {t: 姓}, {t: 之}, {t: 費}]   # 出征千里百姓之費
+      - tokens: [{t: 公, oc: 2}, {t: 家}, {t: 之}, {t: 奉}, {t: 日, caesura: true}, {t: 費}, {t: 千}, {t: 金}]   # 公家之奉日費千金
+      - tokens: [{t: 內, oc: 2, mandarin: nèi}, {t: 外}, {t: 騷}, {t: 動}, {t: 怠, caesura: true}, {t: 于}, {t: 道, oc: 2, tang: 2, mandarin: dào}, {t: 路}]   # 內外騷動怠于道路
+      - tokens: [{t: 不}, {t: 得}, {t: 操}, {t: 事}, {t: 者}]   # 不得操事者
+      - tokens: [{t: 七}, {t: 十}, {t: 萬}, {t: 家}]   # 七十萬家
+      - tokens: [{t: 相}, {t: 守}, {t: 數, oc: 2, mandarin: shù}, {t: 年}]   # 相守數年
+      - tokens: [{t: 以}, {t: 爭}, {t: 一}, {t: 日}, {t: 之}, {t: 勝, oc: 2, mandarin: shèng}, {t: 而, caesura: true}, {t: 愛}, {t: 爵}, {t: 祿}, {t: 百}, {t: 金}]   # 以爭一日之勝而愛爵祿百金
+      - tokens: [{t: 不}, {t: 知}, {t: 敵}, {t: 之}, {t: 情}, {t: 者}]   # 不知敵之情者
+      - tokens: [{t: 不}, {t: 仁}, {t: 之}, {t: 至}, {t: 也}, {t: 非, caesura: true}, {t: 人}, {t: 之}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 也}]   # 不仁之至也非人之將也
+      - tokens: [{t: 非}, {t: 主}, {t: 之}, {t: 佐}, {t: 也}, {t: 非, caesura: true}, {t: 勝, oc: 2, mandarin: shèng}, {t: 之}, {t: 主}, {t: 也}]   # 非主之佐也非勝之主也
+      - tokens: [{t: 故}, {t: 明}, {t: 君}, {t: 賢}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}]   # 故明君賢將
+      - tokens: [{t: 所}, {t: 以}, {t: 動}, {t: 而}, {t: 勝, oc: 2, mandarin: shèng}, {t: 人}, {t: 成, oc: 2, caesura: true}, {t: 功}, {t: 出}, {t: 於, oc: 2, mandarin: yú}, {t: 眾}, {t: 者}]   # 所以動而勝人成功出於眾者
+      - tokens: [{t: 先}, {t: 知}, {t: 也}]   # 先知也
+      - tokens: [{t: 先}, {t: 知}, {t: 者}]   # 先知者
+      - tokens: [{t: 不}, {t: 可}, {t: 取, oc: 2, mandarin: qǔ}, {t: 於, oc: 2, mandarin: yú}, {t: 鬼}, {t: 神}]   # 不可取於鬼神
+      - tokens: [{t: 不}, {t: 可}, {t: 象}, {t: 於, oc: 2, mandarin: yú}, {t: 事}, {t: 不, caesura: true}, {t: 可}, {t: 驗}, {t: 於, oc: 2, mandarin: yú}, {t: 度}]   # 不可象於事不可驗於度
+      - tokens: [{t: 必}, {t: 取, oc: 2, mandarin: qǔ}, {t: 於, oc: 2, mandarin: yú}, {t: 人}]   # 必取於人
+      - tokens: [{t: 知}, {t: 敵}, {t: 之}, {t: 情}, {t: 者}, {t: 也}]   # 知敵之情者也
+      - tokens: [{t: 故}, {t: 用}, {t: 間, mandarin: jiàn}, {t: 有}, {t: 五}]   # 故用間有五
+      - tokens: [{t: 有}, {t: 鄉}, {t: 間, mandarin: jiàn}, {t: 有, caesura: true}, {t: 內, oc: 2, mandarin: nèi}, {t: 間, mandarin: jiàn}]   # 有鄉間有內間
+      - tokens: [{t: 有}, {t: 反, oc: 2}, {t: 間, mandarin: jiàn}, {t: 有, caesura: true}, {t: 死}, {t: 間, mandarin: jiàn}]   # 有反間有死間
+      - tokens: [{t: 有}, {t: 生}, {t: 間, mandarin: jiàn}]   # 有生間
+      - tokens: [{t: 五}, {t: 間, mandarin: jiàn}, {t: 俱}, {t: 起}, {t: 莫, caesura: true}, {t: 知}, {t: 其, oc: 2}, {t: 道, oc: 2, tang: 2, mandarin: dào}]   # 五間俱起莫知其道
+      - tokens: [{t: 是}, {t: 謂}, {t: 神}, {t: 紀}]   # 是謂神紀
+      - tokens: [{t: 人}, {t: 君}, {t: 之}, {t: 寶}, {t: 也}]   # 人君之寶也
+      - tokens: [{t: 鄉}, {t: 間, mandarin: jiàn}, {t: 者}]   # 鄉間者
+      - tokens: [{t: 因}, {t: 其, oc: 2}, {t: 鄉}, {t: 人}, {t: 而}, {t: 用}, {t: 之}]   # 因其鄉人而用之
+      - tokens: [{t: 內, oc: 2, mandarin: nèi}, {t: 間, mandarin: jiàn}, {t: 者}]   # 內間者
+      - tokens: [{t: 因}, {t: 其, oc: 2}, {t: 官}, {t: 人}, {t: 而}, {t: 用}, {t: 之}]   # 因其官人而用之
+      - tokens: [{t: 反, oc: 2}, {t: 間, mandarin: jiàn}, {t: 者}]   # 反間者
+      - tokens: [{t: 因}, {t: 其, oc: 2}, {t: 敵}, {t: 間, mandarin: jiàn}, {t: 而}, {t: 用}, {t: 之}]   # 因其敵間而用之
+      - tokens: [{t: 死}, {t: 間, mandarin: jiàn}, {t: 者}]   # 死間者
+      - tokens: [{t: 為, mandarin: wéi}, {t: 誑}, {t: 事}, {t: 於, oc: 2, mandarin: yú}, {t: 外}, {t: 令, oc: 3, mandarin: lìng, caesura: true}, {t: 吾}, {t: 間, mandarin: jiàn}, {t: 知}, {t: 之}]   # 為誑事於外令吾間知之
+      - tokens: [{t: 而}, {t: 傳}, {t: 於, oc: 2, mandarin: yú}, {t: 敵}, {t: 間, mandarin: jiàn}, {t: 也}]   # 而傳於敵間也
+      - tokens: [{t: 生}, {t: 間, mandarin: jiàn}, {t: 者}, {t: 反, oc: 2, caesura: true}, {t: 報}, {t: 也}]   # 生間者反報也
+      - tokens: [{t: 故}, {t: 三}, {t: 軍}, {t: 之}, {t: 事}]   # 故三軍之事
+      - tokens: [{t: 莫}, {t: 親}, {t: 於, oc: 2, mandarin: yú}, {t: 間, mandarin: jiàn}]   # 莫親於間
+      - tokens: [{t: 賞}, {t: 莫}, {t: 厚}, {t: 於, oc: 2, mandarin: yú}, {t: 間, mandarin: jiàn}, {t: 事, caesura: true}, {t: 莫}, {t: 密}, {t: 於, oc: 2, mandarin: yú}, {t: 間, mandarin: jiàn}]   # 賞莫厚於間事莫密於間
+      - tokens: [{t: 非}, {t: 聖}, {t: 智}, {t: 不}, {t: 能, oc: 3}, {t: 用}, {t: 間, mandarin: jiàn}]   # 非聖智不能用間
+      - tokens: [{t: 非}, {t: 仁}, {t: 義}, {t: 不}, {t: 能, oc: 3}, {t: 使}, {t: 間, mandarin: jiàn}]   # 非仁義不能使間
+      - tokens: [{t: 非}, {t: 微}, {t: 妙}, {t: 不}, {t: 能, oc: 3}, {t: 得}, {t: 間, mandarin: jiàn}, {t: 之}, {t: 實}]   # 非微妙不能得間之實
+      - tokens: [{t: 微}, {t: 哉, oc: 2}]   # 微哉
+      - tokens: [{t: 微}, {t: 哉, oc: 2}]   # 微哉
+      - tokens: [{t: 無}, {t: 所}, {t: 不}, {t: 用}, {t: 間, mandarin: jiàn}, {t: 也}]   # 無所不用間也
+      - tokens: [{t: 間, mandarin: jiàn}, {t: 事}, {t: 未}, {t: 發}, {t: 而}, {t: 先}, {t: 聞}, {t: 者}]   # 間事未發而先聞者
+      - tokens: [{t: 間, mandarin: jiàn}, {t: 與}, {t: 所}, {t: 告}, {t: 者}, {t: 皆}, {t: 死}]   # 間與所告者皆死
+      - tokens: [{t: 凡}, {t: 軍}, {t: 之}, {t: 所}, {t: 欲}, {t: 擊}]   # 凡軍之所欲擊
+      - tokens: [{t: 城}, {t: 之}, {t: 所}, {t: 欲}, {t: 攻}, {t: 人, caesura: true}, {t: 之}, {t: 所}, {t: 欲}, {t: 殺}]   # 城之所欲攻人之所欲殺
+      - tokens: [{t: 必}, {t: 先}, {t: 知}, {t: 其, oc: 2}, {t: 守}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}]   # 必先知其守將
+      - tokens: [{t: 左}, {t: 右}, {t: 謁}, {t: 者}]   # 左右謁者
+      - tokens: [{t: 門}, {t: 者}, {t: 舍, oc: 2, mandarin: shè}, {t: 人}, {t: 之}, {t: 姓}, {t: 名}]   # 門者舍人之姓名
+      - tokens: [{t: 令, oc: 3, mandarin: lìng}, {t: 吾}, {t: 間, mandarin: jiàn}, {t: 必}, {t: 索, oc: 2}, {t: 知}, {t: 之}]   # 令吾間必索知之
+      - tokens: [{t: 必}, {t: 索, oc: 2}, {t: 敵}, {t: 人}, {t: 之}, {t: 間, mandarin: jiàn}, {t: 來, oc: 2}, {t: 間, mandarin: jiàn}, {t: 我}, {t: 者}]   # 必索敵人之間來間我者
+      - tokens: [{t: 因}, {t: 而}, {t: 利}, {t: 之}, {t: 導, caesura: true}, {t: 而}, {t: 舍, oc: 2, mandarin: shè}, {t: 之}]   # 因而利之導而舍之
+      - tokens: [{t: 故}, {t: 反, oc: 2}, {t: 間, mandarin: jiàn}, {t: 可}, {t: 得}, {t: 而}, {t: 用}, {t: 也}]   # 故反間可得而用也
+      - tokens: [{t: 因}, {t: 是}, {t: 而}, {t: 知}, {t: 之}]   # 因是而知之
+      - tokens: [{t: 故}, {t: 鄉}, {t: 間, mandarin: jiàn}]   # 故鄉間
+      - tokens: [{t: 內, oc: 2, mandarin: nèi}, {t: 間, mandarin: jiàn}, {t: 可}, {t: 得}, {t: 而}, {t: 使}, {t: 也}]   # 內間可得而使也
+      - tokens: [{t: 因}, {t: 是}, {t: 而}, {t: 知}, {t: 之}]   # 因是而知之
+      - tokens: [{t: 故}, {t: 死}, {t: 間, mandarin: jiàn}, {t: 為, mandarin: wéi}, {t: 誑}, {t: 事}]   # 故死間為誑事
+      - tokens: [{t: 可}, {t: 使}, {t: 告}, {t: 敵}]   # 可使告敵
+      - tokens: [{t: 因}, {t: 是}, {t: 而}, {t: 知}, {t: 之}]   # 因是而知之
+      - tokens: [{t: 故}, {t: 生}, {t: 間, mandarin: jiàn}, {t: 可}, {t: 使}, {t: 如, oc: 2}, {t: 期}]   # 故生間可使如期
+      - tokens: [{t: 五}, {t: 間, mandarin: jiàn}, {t: 之}, {t: 事}, {t: 主, caesura: true}, {t: 必}, {t: 知}, {t: 之}]   # 五間之事主必知之
+      - tokens: [{t: 知}, {t: 之}, {t: 必}, {t: 在}, {t: 於, oc: 2, mandarin: yú}, {t: 反, oc: 2}, {t: 間, mandarin: jiàn}]   # 知之必在於反間
+      - tokens: [{t: 故}, {t: 反, oc: 2}, {t: 間, mandarin: jiàn}, {t: 不}, {t: 可}, {t: 不}, {t: 厚}, {t: 也}]   # 故反間不可不厚也
+      - tokens: [{t: 昔}, {t: 殷, oc: 4, mandarin: yīn}, {t: 之}, {t: 興, tang: 2, mandarin: xīng}, {t: 也}]   # 昔殷之興也
+      - tokens: [{t: 伊}, {t: 摯}, {t: 在}, {t: 夏}]   # 伊摯在夏
+      - tokens: [{t: 周}, {t: 之}, {t: 興, tang: 2, mandarin: xīng}, {t: 也}, {t: 呂, caesura: true}, {t: 牙}, {t: 在}, {t: 殷, oc: 4, mandarin: yīn}]   # 周之興也呂牙在殷
+      - tokens: [{t: 故}, {t: 明}, {t: 君}, {t: 賢}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}]   # 故明君賢將
+      - tokens: [{t: 能, oc: 3}, {t: 以}, {t: 上, oc: 3}, {t: 智}, {t: 為, mandarin: wéi}, {t: 間, mandarin: jiàn}, {t: 者}]   # 能以上智為間者
+      - tokens: [{t: 必}, {t: 成, oc: 2}, {t: 大}, {t: 功}]   # 必成大功
+      - tokens: [{t: 此}, {t: 兵}, {t: 之}, {t: 要}]   # 此兵之要
+      - tokens: [{t: 三}, {t: 軍}, {t: 之}, {t: 所}, {t: 恃}, {t: 而}, {t: 動}, {t: 也}]   # 三軍之所恃而動也

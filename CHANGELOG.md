@@ -9,6 +9,29 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Sunzi's Art of War is now complete
+
+Sunzi's Art of War, the Chinese treatise on strategy from about the 5th to 4th
+century BC, can now be read whole. The page had held only the first of its 13
+chapters. It now gives all 13, about 6,100 characters, each with its sound in
+Old Chinese, Tang Chinese and Mandarin, its part of speech and a literal
+English gloss, and each passage with the translations of Lionel Giles (1910)
+and E. F. Calthrop (1908).
+
+Three things are worth knowing before relying on it. The glosses and parts of
+speech are by hand, with no reference analysis to start from, and are drafts
+until a reader of Classical Chinese has reviewed them; the page says so. Many
+characters have more than one reading, and the one each passage needs was
+chosen by hand for about 960 of them. The Chinese shown is the text of Chinese
+Wikisource, which is not always the text Giles translated: in about twenty-five
+places the difference shows in his English, and notes mark the main ones. Twenty-six
+new notes report what Giles's commentary says about the terms and passages a
+reader is likely to ask about, such as the pair 奇 and 正 in chapter 5 and the
+nine kinds of ground in chapter 11.
+
+To try it, open Sunzi, The Art of War from the library's front page and go to
+any chapter.
+
 ### The Enchiridion of Epictetus is now complete
 
 The Handbook of Epictetus, a short guide to Stoic practice compiled by his

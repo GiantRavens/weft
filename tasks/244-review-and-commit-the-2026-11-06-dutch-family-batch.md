@@ -1,14 +1,16 @@
 ---
 id: 244
 title: Review and commit the 2026-11-06 Dutch-family batch
-state: TODO
+state: DONE
+resolution: changed
 priority: 2
 tags:
   - release
   - dutch
   - afrikaans
 created_at: 2026-11-07T05:12:33.466312559-06:00
-updated_at: 2026-11-07T05:32:52.263422961-06:00
+updated_at: 2026-12-15T17:12:05.837518611-06:00
+completed_at: 2026-12-15T17:12:05.837488226-06:00
 ---
 
 # Review and commit the 2026-11-06 Dutch-family batch
@@ -28,6 +30,9 @@ Review the diff and commit the weft repo. The one-sentence change to the noteboo
 
 ## Notes
 
+- 2026-12-15T23:12:05Z: 2026-12-15: batch committed as 8df3892 and pushed; Pages run 49668313934 ran the suite on a clean checkout (success) and the ten works are live (wilhelmus.html, multatuli-max-havelaar.html checked). Left untracked on purpose: .claude/ and the library-arrival pins.
+
 ## Log
 
 - 2026-11-07T11:12:33Z: Created task
+- 2026-12-15T23:12:05Z: State changed from TODO to DONE [by agent:claude@futhark]

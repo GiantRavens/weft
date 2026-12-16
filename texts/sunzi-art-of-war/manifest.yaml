@@ -1,5 +1,5 @@
 work: sunzi-art-of-war
-title: Sunzi, The Art of War (孫子兵法), chapter 1
+title: Sunzi, The Art of War (孫子兵法)
 author: Sunzi (孫子), traditionally Sun Wu (孫武), general to King Helü of Wu; the transmitted text
 language: lzh
 kind: philosophy
@@ -10,8 +10,8 @@ unit: section
 section_noun: chapter
 written: {year: -400, display: "5th–4th c. BC", label: "traditionally by Sun Wu, who served King Helü of Wu (reigned 514 to 496 BC); most scholars date the text as transmitted to the Warring States period, 5th to 4th century BC. The oldest manuscript is the bamboo-slip text from the Han tomb at Yinqueshan, closed in the 2nd century BC; Weft prints the transmitted text"}
 status: phase-0
-extent: {is: section, of: "chapter 1 of 13"}
-pilot: {sections: ["1"]}
+extent: {is: whole, of: "all 13 chapters"}
+pilot: {sections: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]}
 edition:
   id: wikisource-sunzi
   name: 孫子兵法, Chinese Wikisource revision 7906064 (2026-07-02), chapter 始計第一; the page does not name the edition it transcribes; Weft line division
@@ -56,7 +56,7 @@ sources_extra:
   - id: oc-baxter-sagart-wiktionary
     name: Baxter-Sagart Old Chinese (2014, v1.1) from English Wiktionary's Module:zh/data/och-pron-BS/<character>, one pinned revision per character; 佚, 校 and 驕 from Module:zh/data/och-pron-ZS (Zhengzhang 2003)
     data: pipeline/weft/data/lzh_oc_bs.yaml   # a committed CC BY-SA extract, not fetched by acquire
-    sha256: 338d9b98c32271f77f1dd747be629b6dd0bc67206bb38750066e8b57040f08ca   # of the data file
+    sha256: 814dbcbf6d676624e2a47a0a5fa0c1bf2a8ac7dace88a6cdc0aa184e0f227ed4   # of the data file
     url: https://en.wiktionary.org/wiki/Module:zh/data/och-pron-BS
     license: CC BY-SA 4.0 (Wiktionary)
     license_url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
@@ -87,11 +87,15 @@ translations:
     sha256: e7c0c40f0eb0113715f009977b1bf249cfac8d67f0b6be1a3498290ddb25ade9
 predicted_gaps:
   - "Old Chinese is a reconstruction (Baxter-Sagart 2014), approximate; brackets and parentheses in the scholarly form mark uncertain segments"
-  - "佚, 校 and 驕 have no Baxter-Sagart reading; they fall back to Zhengzhang Shangfang (failure class oc-from-zhengzhang, 4 tokens)"
-  - "校 is read jiào 'compare'; the Zhengzhang entry carries no pinyin, so the Mandarin choice cannot be checked against it (mandarin-reading-unattested, 2 tokens). Unihan gives only xiào, the 'school' reading"
-  - "佐, 佚, 察, 算, 詭 and 誘 have no Tang reading in Unihan (Stimson's list lacks them) and no variant to borrow one from: the Tang row shows ? (reading-missing)"
-  - "為, 眾 and 於 take their Tang readings from the glyph variants 爲, 衆 and 于 (reading-from-variant)"
-  - "Wikisource prints modern punctuation and links 孫子 to Wikipedia; Weft's lines follow the punctuation but do not reproduce it (the source is checked with punctuation and link markup stripped)"
-  - "no treebank; lemma, part of speech and gloss by hand, draft"
+  - "58 characters have no Baxter-Sagart reading and fall back to Zhengzhang Shangfang (failure class oc-from-zhengzhang, 100 tokens); where a Zhengzhang entry lists several forms and nothing identifies the one this sense needs, the first is shown"
+  - "The Old Chinese table has no departing-tone reading for 間 'spy' (jiàn, 37 tokens) or 應 'respond' (yìng, 3), no reading for 沮 'marsh' (jù, 3) and no pinyin for the Zhengzhang entries of 校 (jiào) and 漂 (piāo): the Mandarin row shows the reading named, the Old Chinese row shows the nearest listed form, and the choice cannot be checked against the table (mandarin-reading-unattested, 46 tokens)"
+  - "19 characters have no Tang reading in Unihan (Stimson's list lacks them) and no variant to borrow one from: the Tang row shows ? (reading-missing, 34 tokens)"
+  - "為, 眾, 於, 銳 and others take their Tang readings from glyph variants (reading-from-variant, 159 tokens)"
+  - "Which of a character's readings applies was chosen by hand for about 960 tokens in chapters 2 to 13; where Unihan lists two Tang readings and nothing tells them apart, the first is shown, and where it lists only one (勝 read shēng, 近 as a transitive verb) the Tang row keeps it although the other rows show the other reading"
+  - "The source prints some characters in more than one form (强 and 強, 衆 and 眾); lemmas follow the printed form, so the forms are indexed separately"
+  - "Wikisource prints modern punctuation, links 孫子 to Wikipedia and gives two variant readings in templates; Weft's lines follow the punctuation but do not reproduce it, and follow the first reading of each template"
+  - "Chapters 2 to 13 are divided into lines by rule at the Wikisource punctuation; a few constructions are split unevenly (in chapter 7 the same if-then pattern is one line in some places and two in others)"
+  - "The Chinese is not always the text Giles translated: about twenty-five differences show in his English and the main ones are noted on the page; smaller ones (a particle, a synonym) are not"
+  - "no treebank; lemma, part of speech and gloss by hand, draft, by nine hands harmonized in curated/zz-harmonize.yaml"
   - "prose: no meter row"
-  - "Calthrop's 1908 version is free and omits several clauses; its spans are wide and the alignment is approximate"
+  - "Calthrop's 1908 version is free and omits several clauses (seven lines of chapter 11 among them); its spans are wide and the alignment is approximate"
