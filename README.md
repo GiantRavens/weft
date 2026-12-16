@@ -113,7 +113,7 @@ One hundred and seven works built across thirty-one languages, oldest first in t
 | Daodejing (Laozi) | complete: all 81 chapters | Old Chinese (Baxter-Sagart), Tang, Mandarin | Legge 1891, Chalmers 1868 |
 | The Gospel of Mark in Sahidic Coptic | 1:1-20 | Sahidic (approximate, 4th-5th c.), Bohairic church reading | Horner 1911 (from the Coptic), King James 1611 |
 | Epictetus, Enchiridion | complete: all 53 chapters | Koine, restored, Erasmian | Long 1877, Higginson 1865 |
-| Marcus Aurelius, Meditations | Books 1 and 2, complete | Koine, restored, Erasmian | Long 1862, Casaubon 1634 |
+| Marcus Aurelius, Meditations | complete: all 12 books | Koine, restored, Erasmian | Long 1862, Casaubon 1634 |
 | Völuspá (Poetic Edda) | complete, stanzas 1-66 | Old Norse, modern Icelandic | Bellows 1923, Thorpe 1866 |
 | Hávamál (Poetic Edda) | all 164 stanzas: the guest's wisdom, Odin's loves, the counsels to Loddfáfnir, the Rúnatal and the eighteen charms | Old Norse, modern Icelandic | Bellows 1923, Thorpe 1866 |
 | Vafþrúðnismál (Poetic Edda) | all 55 stanzas: Odin's contest of knowledge with the giant Vafþrúðnir, from the making of the world from Ymir to the question no one but Odin can answer | Old Norse, modern Icelandic | Bellows 1923, Thorpe 1866 |

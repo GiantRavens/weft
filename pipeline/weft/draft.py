@@ -471,9 +471,12 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         raw = [] if ((ed_fmt in ("conllu", "morphgnt", "oshb") and not verse_line) or token_edition) else text.split()
         # a dash standing alone (a parenthesis, or the dash after a refrain) is punctuation, not a
         # word: it joins the word before it, or the word after it at the start of a line
+        if lang == "grc":
+            # a stop printed with no space after it (φύσιν·μὴ, ἀλόγων;—λογικῶν.—τίνων) still ends a word
+            raw = [x for t in raw for x in re.sub(r"(?<=[^\W\d_][·;,.])(—?)(?=[^\W\d_ʼʽ])", r"\1 ", t).split()]
         merged: list[str] = []
         for k, t in enumerate(raw):
-            if re.fullmatch(r"[-–—]+[,.;:!?]*", t):
+            if re.fullmatch(r"[-–—]+[,.;:!?]*|[·;,.:!?]+", t):
                 if merged:
                     merged[-1] += "\u00a0" + t
                 elif k + 1 < len(raw):

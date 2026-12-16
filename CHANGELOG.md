@@ -9,6 +9,32 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The Meditations of Marcus Aurelius are now complete
+
+The Meditations, the private notes the Roman emperor Marcus Aurelius kept in
+Greek in about AD 170 to 180, can now be read whole. The page had held books 1
+and 2 of the twelve. It now gives all twelve, about 29,000 words in 486
+sections, each word with its sound in three pronunciations, its dictionary
+form, its grammar and a literal English gloss, and each passage with the
+translations of George Long (1862) and Meric Casaubon (1634).
+
+Three things are worth knowing before relying on it. The glosses are by hand
+and are drafts until a reader of Greek has reviewed them; the page says so.
+The dictionary forms and the grammar start from an automatic analysis, which
+was read word by word: about one word in eight in books 3 to 12 was corrected.
+An independent reading of about one word in ten then found nine more tags
+wrong, now corrected, so some errors remain. And neither translator had the
+Greek printed here. Both worked from older editions, and Casaubon numbers his
+sections differently, so his English is matched to the Greek by content.
+Thirty-six new notes report the places where a reader is most likely to
+stumble: where the editor marks the text corrupt, where the translators follow
+another reading, the verses Marcus quotes, and the missing section 12.18,
+which this edition joins to 12.17.
+
+The electronic Greek text has small slips, mostly a wrong breathing or accent.
+The page prints it as fetched and analyses the word that was meant; the page's
+source file lists the cases found.
+
 ### The Daodejing is now complete
 
 The Daodejing, the short Chinese classic attributed to Laozi and compiled in

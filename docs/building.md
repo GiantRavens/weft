@@ -272,6 +272,18 @@ files elsewhere or lacks, add it to `pipeline/weft/data/grc_lemma_ok.yaml` with 
 - GLAUx tags the neuter article and adjective that head an item of a list (Marcus 1.1 to 1.17, τὸ
   καλόηθες) now nominative and now accusative. Choose one reading for the whole list and say so; in
   Meditations book 1 that choice accounts for half of the 260 correction entries.
+- A long work shows what a short passage hides in the match of edition to treebank (Meditations books 3
+  to 12, 25,872 tokens). An editor's sign with no letters (the obelus †) takes no treebank word. A word
+  the treebank has and the edition lacks, or the reverse, is skipped and reported (`treebank-extra`,
+  `form-mismatch: word|(none)`) and the match resumes at the next word both have; without that one
+  missing word shifts every parse after it in the section. A word printed against a stop with no space
+  (φύσιν·μὴ) is split at the stop for Greek.
+- An electronic text can print a wrong breathing or accent that makes another real word (ἣ for ἢ, εἶς
+  for εἷς, οὗν for οὖν). The treebank then parses the word printed, and the sensors pass it. Only a
+  reader finds these: tell each annotator to look for them, parse the word meant, leave the text as
+  fetched and list the cases in the manifest.
+- The lemma sensor reads the parse's own tag when it skips adverbs. A token whose tag was corrected to
+  an adverb in curated/ still fails unless its lemma is set there too.
 - A colon followed by a space inside an unquoted YAML value (an alt text such as "Painted page: a
   woman ...") breaks the whole credits file and with it every build. Quote such values.
 - When several hands gloss one work in parallel, settle the shared conventions first: the potential
