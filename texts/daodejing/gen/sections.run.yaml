@@ -3,12 +3,92 @@ run:
   sections:
   - '1'
   - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '10'
+  - '11'
+  - '12'
+  - '13'
+  - '14'
+  - '15'
+  - '16'
+  - '17'
+  - '18'
+  - '19'
+  - '20'
+  - '21'
+  - '22'
+  - '23'
+  - '24'
+  - '25'
+  - '26'
+  - '27'
+  - '28'
+  - '29'
+  - '30'
+  - '31'
+  - '32'
+  - '33'
+  - '34'
+  - '35'
+  - '36'
+  - '37'
+  - '38'
+  - '39'
+  - '40'
+  - '41'
+  - '42'
+  - '43'
+  - '44'
+  - '45'
+  - '46'
+  - '47'
+  - '48'
+  - '49'
+  - '50'
+  - '51'
+  - '52'
+  - '53'
+  - '54'
+  - '55'
+  - '56'
+  - '57'
+  - '58'
+  - '59'
+  - '60'
+  - '61'
+  - '62'
+  - '63'
+  - '64'
+  - '65'
+  - '66'
+  - '67'
+  - '68'
+  - '69'
+  - '70'
+  - '71'
+  - '72'
+  - '73'
+  - '74'
+  - '75'
+  - '76'
+  - '77'
+  - '78'
+  - '79'
+  - '80'
+  - '81'
 counts:
-  lines: 24
-  tokens: 147
+  lines: 864
+  tokens: 5297
 failures:
-  reading-from-variant: 5
-  oc-from-zhengzhang: 1
+  reading-from-variant: 195
+  oc-from-zhengzhang: 90
+  reading-missing: 35
 samples:
   reading-from-variant:
   - 9 眾->衆
@@ -18,16 +98,44 @@ samples:
   - 13 為->爲
   oc-from-zhengzhang:
   - 2.5 較
+  - 4.3 挫
+  - 4.3 紛
+  - 4.5 湛
+  - 6.4 緜
+  reading-missing:
+  - 3 挫
+  - 2 梲
+  - 4 埏
+  - 13 沌
+  - 13 沌
 failure_rate:
-  reading-from-variant: 0.034
-  oc-from-zhengzhang: 0.007
+  reading-from-variant: 0.037
+  oc-from-zhengzhang: 0.017
+  reading-missing: 0.007
 shift_left: []
 predicted_gaps:
 - Old Chinese is a reconstruction (Baxter-Sagart 2014), approximate; brackets and parentheses in the scholarly form mark uncertain segments
-- 較 has no Baxter-Sagart reading; it falls back to Zhengzhang Shangfang (failure class oc-from-zhengzhang, 1 token)
-- '弗 has no Tang reading in Unihan (Stimson''s list lacks it) and no variant to borrow one from: the Tang row shows ? (reading-missing, 2 tokens)'
-- 為 and 眾 take their Tang readings from the glyph variants 爲 and 衆 (reading-from-variant, 5 tokens)
-- Wikisource prints modern punctuation; Weft's lines follow it but do not reproduce it (the source is checked with the punctuation stripped)
-- no treebank; lemma, part of speech and gloss by hand, draft
+- 56 characters have no Baxter-Sagart reading and fall back to Zhengzhang Shangfang (failure class oc-from-zhengzhang, 90 tokens with 較); where a Zhengzhang entry lists several forms and nothing identifies
+  the one this sense needs, the first is shown
+- 'Mandarin readings are Unihan''s first reading unless one was chosen by hand, and a chosen reading must be one the Old Chinese table gives. Three senses cannot be shown: 氾 ''flood'' shows fán where fàn
+  is meant (its entry is Zhengzhang, with no pinyin), 應 ''respond'' shows yīng for yìng and 間 ''gap'' shows jiān for jiàn (the table lacks them). The final particle 與 shows yǔ, and 厭 ''weary of'' shows
+  a level-tone Old Chinese form. The 55 Zhengzhang characters without pinyin in the table show Unihan''s first Mandarin reading unchecked'
+- '25 characters have no Tang reading in Unihan (Stimson''s list lacks them) and no variant to borrow one from: the Tang row shows ? (reading-missing, 35 tokens)'
+- 為, 眾, 於 and others take their Tang readings from glyph variants (reading-from-variant, 195 tokens)
+- Which of a character's readings applies was chosen by hand for about 780 tokens in chapters 3 to 81; where Unihan lists two Tang readings and nothing tells them apart, the first is shown, and where it
+  lists only one the Tang row keeps it although the other rows show another reading (譽, 喪, 右); 治 as a verb shows the level-tone Old Chinese and Tang forms, for which Mandarin has only zhì
+- Wikisource prints modern punctuation and Wang Bi's commentary between the lines; Weft's lines follow the punctuation but do not reproduce it, and the commentary is not on the page (the source is checked
+  with punctuation and commentary stripped)
+- 'Chapters 3 to 81 are divided into lines by rule at the Wikisource punctuation: two neighboring clauses of equal length share a line. A few divisions are uneven (the repeated clause in chapter 28, 百姓皆謂
+  in chapter 17, the names 孤 寡 不穀 in chapters 39 and 42)'
+- The text is Wang Bi's as Wikisource prints it. It differs in places from the text Legge and Chalmers translated (for example chapter 10, chapter 16 line 9, chapter 17 line 1 in Legge, chapter 55 line
+  5; in chapter 46 both have a sentence this text lacks), and chapter 45 has three half-lines (其用不居, 其用不輟, 其用不差) that neither translates; Wang Bi's own comments sometimes quote a different wording (see
+  notes)
+- no treebank; lemma, part of speech and gloss by hand, draft, by nine hands harmonized in curated/zz-harmonize.yaml; a few phrases are glossed differently where the context differs (不得已 in chapters 29
+  and 30, 無以 in chapters 38 and 39)
 - the meter row records Old Chinese rhymes only where the reconstruction supports them (curated); the Tang tone pattern that draft writes for regulated verse is withdrawn, since this is not regulated verse
+- 'Rhymes the page does not show: a word repeated at the line end is not counted; a rhyme word inside a line is not marked (chapters 12, 40, 45, 47, 54, 58; chapter 10, where lines 2 to 7 end in 乎); characters
+  with only a Zhengzhang form cannot be checked (彰, 雌, 谿, 靜, 爽, 恍, 紛, 垢); and some pairs whose reconstructed finals differ are left out (先 and 存 in chapter 7, 芸 and 根 in 16, 歸 and 遺 in 20, 去 and 甫 in 21,
+  門 in 56, 神 and 人 in 60, 細 and 易 in 63). A marked group can include a final that Baxter and Sagart bracket as uncertain or write with *-A'
 - Wang Bi's 長短相較 breaks a run of *-eŋ rhymes; the Guodian and Mawangdui texts have 形 (see note)
+- Chalmers 1868 is taken from uncorrected OCR; each span was checked against the page images of the scan and the corrections are listed in sense/chalmers1868.yaml

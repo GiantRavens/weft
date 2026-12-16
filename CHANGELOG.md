@@ -9,6 +9,32 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The Daodejing is now complete
+
+The Daodejing, the short Chinese classic attributed to Laozi and compiled in
+about the 4th to 3rd century BC, can now be read whole. The page had held only
+the first two of its 81 chapters. It now gives all 81, about 5,300 characters,
+each with its sound in Old Chinese, Tang Chinese and Mandarin, its part of
+speech and a literal English gloss, and each passage with the translations of
+James Legge (1891) and John Chalmers (1868). Twenty-five rare characters have
+no Tang reading in the source used and show a question mark there.
+
+Much of the book rhymes, and the rhymes are lost in modern readings. Where the
+Old Chinese reconstruction supports a rhyme, the page marks the rhyming lines
+of a chapter with a letter, on more than 200 lines. This is a lower bound: rhymes
+that fall inside a line, or on a character the main reconstruction does not
+cover, are not marked, and the page's source file lists the known cases.
+
+Three things are worth knowing before relying on it. The glosses and parts of
+speech are by hand, with no reference analysis to start from, and are drafts
+until a reader of Classical Chinese has reviewed them; the page says so. The
+reading of about 780 characters that have more than one was chosen by hand.
+The Chinese is the text that comes down with Wang Bi's commentary, as Chinese
+Wikisource prints it, and it is not always the text the two translators had:
+sixteen new notes report what Wang Bi and Legge make of the hard places and
+where they and the Chinese part ways, such as the straw dogs of chapter 5 and
+the three names kings call themselves in chapter 39.
+
 ### Sunzi's Art of War is now complete
 
 Sunzi's Art of War, the Chinese treatise on strategy from about the 5th to 4th

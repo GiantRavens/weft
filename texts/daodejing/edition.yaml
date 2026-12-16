@@ -1,19 +1,23 @@
-# Weft edition of Daodejing chapters 1 and 2 in Wang Bi's text, as printed on Chinese Wikisource
-# (道德經 (王弼本), revision 2354026). Each line is checked verbatim against that page with its
-# modern punctuation stripped (verify_strip); the punctuation is the Wikisource editor's, not
-# Wang Bi's, and is not reproduced. Weft divides the text into lines at that punctuation, joining
-# two parallel clauses into one line where they form a pair; `caesura` marks where the second
-# clause starts.
+# Weft edition of the Daodejing, all 81 chapters, in Wang Bi's text as printed on Chinese Wikisource
+# (道德經 (王弼本), revision 2354026). The page prints Wang Bi's commentary between the passages of the text; only the
+# text is built. Each line is checked verbatim against that page with the commentary, the modern punctuation and one
+# piece of wiki markup stripped (verify_strip; line breaks are stripped too, because the page breaks the text
+# wherever a comment follows); the punctuation is the Wikisource editor's, not Wang Bi's, and is not
+# reproduced. The note that the page prints after chapter 81 is not part of the text and is not built.
 #
-# One token per character. Where a character has more than one reading, the token names the one
-# this passage needs: oc = which Baxter-Sagart reading in pipeline/weft/data/lzh_oc_bs.yaml
-# (1-based), tang = which of Unihan's kTang readings, mandarin = the modern reading. Unmarked
-# tokens take the first listed reading. `rhyme` on a line is an editorial claim that its last
-# word rhymes, in the Old Chinese reconstruction, with the other lines of the chapter carrying the
-# same letter; weft draft checks the claim (rhyme-not-supported).
+# Line division. Chapters 1 and 2 were divided by hand at the punctuation, joining two parallel clauses into one line
+# where they form a pair; `caesura` marks where the second clause starts. Chapters 3 to 81 are divided by rule at the
+# same punctuation: one clause to a line; two neighboring clauses of equal length (three to six characters each) share
+# a line with a caesura; a clause of one or two characters joins the clause it introduces.
+#
+# One token per character. Where a character has more than one reading, the token names the one this passage needs:
+# oc = which Baxter-Sagart reading in pipeline/weft/data/lzh_oc_bs.yaml (1-based), tang = which of Unihan's kTang
+# readings, mandarin = the modern reading. Unmarked tokens take the first listed reading. `rhyme` on a line is an
+# editorial claim that its last word rhymes, in the Old Chinese reconstruction, with the other lines of the chapter
+# carrying the same letter; weft draft checks the claim (rhyme-not-supported).
 joiner: ""
 verify_in: sources/wangbi-wikisource.txt
-verify_strip: "[，。；：、「」]"
+verify_strip: "(?m)^:.*$|-\\{|\\}-|[\\s，。；：、「」？！﹕﹑﹗,]"
 sections:
   - id: "1"
     title: "Chapter 1: the Way that can be told"
@@ -58,3 +62,1295 @@ sections:
         tokens: [{t: 為, mandarin: wéi}, {t: 而}, {t: 不}, {t: 恃}]
       - tokens: [{t: 功}, {t: 成}, {t: 而}, {t: 弗}, {t: 居}]
       - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 弗}, {t: 居}, {t: 是, caesura: true}, {t: 以}, {t: 不}, {t: 去, oc: 2}]
+  - id: "3"
+    title: "Chapter 3: not exalting the worthy"
+    lines:
+      - tokens: [{t: 不}, {t: 尚}, {t: 賢}]   # 不尚賢
+      - tokens: [{t: 使}, {t: 民}, {t: 不}, {t: 爭}]   # 使民不爭
+      - tokens: [{t: 不}, {t: 貴}, {t: 難}, {t: 得}, {t: 之}, {t: 貨}]   # 不貴難得之貨
+      - tokens: [{t: 使}, {t: 民}, {t: 不}, {t: 為, mandarin: wéi}, {t: 盜}]   # 使民不為盜
+      - tokens: [{t: 不}, {t: 見, oc: 3, mandarin: xiàn}, {t: 可}, {t: 欲}]   # 不見可欲
+      - tokens: [{t: 使}, {t: 民}, {t: 心}, {t: 不}, {t: 亂}]   # 使民心不亂
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 之}, {t: 治}]   # 是以聖人之治
+      - tokens: [{t: 虛, oc: 2}, {t: 其}, {t: 心}, {t: 實, caesura: true}, {t: 其}, {t: 腹}]   # 虛其心實其腹
+      - tokens: [{t: 弱}, {t: 其}, {t: 志}, {t: 強, caesura: true}, {t: 其}, {t: 骨}]   # 弱其志強其骨
+      - tokens: [{t: 常}, {t: 使}, {t: 民}, {t: 無}, {t: 知}, {t: 無}, {t: 欲}]   # 常使民無知無欲
+      - tokens: [{t: 使}, {t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 智}, {t: 者}, {t: 不}, {t: 敢}, {t: 為, mandarin: wéi}, {t: 也}]   # 使夫智者不敢為也
+      - tokens: [{t: 為, mandarin: wéi}, {t: 無}, {t: 為, mandarin: wéi}]   # 為無為
+      - tokens: [{t: 則}, {t: 無}, {t: 不}, {t: 治, oc: 2, tang: 2}]   # 則無不治
+  - id: "4"
+    title: "Chapter 4: the Way pours empty"
+    lines:
+      - tokens: [{t: 道, oc: 2, tang: 2}, {t: 沖}, {t: 而}, {t: 用}, {t: 之}, {t: 或}, {t: 不}, {t: 盈}]   # 道沖而用之或不盈
+      - tokens: [{t: 淵}, {t: 兮}, {t: 似}, {t: 萬}, {t: 物}, {t: 之}, {t: 宗}]   # 淵兮似萬物之宗
+      - tokens: [{t: 挫}, {t: 其}, {t: 銳}, {t: 解, caesura: true}, {t: 其}, {t: 紛}]   # 挫其銳解其紛
+      - rhyme: "A"
+        tokens: [{t: 和}, {t: 其}, {t: 光}, {t: 同, caesura: true}, {t: 其}, {t: 塵}]   # 和其光同其塵
+      - rhyme: "A"
+        tokens: [{t: 湛, oc: 2}, {t: 兮}, {t: 似}, {t: 或}, {t: 存}]   # 湛兮似或存
+      - tokens: [{t: 吾}, {t: 不}, {t: 知}, {t: 誰}, {t: 之}, {t: 子, oc: 2}]   # 吾不知誰之子
+      - tokens: [{t: 象}, {t: 帝}, {t: 之}, {t: 先}]   # 象帝之先
+  - id: "5"
+    title: "Chapter 5: heaven and earth are not benevolent"
+    lines:
+      - tokens: [{t: 天}, {t: 地, mandarin: dì}, {t: 不}, {t: 仁}]   # 天地不仁
+      - tokens: [{t: 以}, {t: 萬}, {t: 物}, {t: 為, mandarin: wéi}, {t: 芻}, {t: 狗}]   # 以萬物為芻狗
+      - tokens: [{t: 聖}, {t: 人}, {t: 不}, {t: 仁}]   # 聖人不仁
+      - tokens: [{t: 以}, {t: 百}, {t: 姓}, {t: 為, mandarin: wéi}, {t: 芻}, {t: 狗}]   # 以百姓為芻狗
+      - tokens: [{t: 天}, {t: 地, mandarin: dì}, {t: 之}, {t: 間}]   # 天地之間
+      - tokens: [{t: 其}, {t: 猶}, {t: 橐}, {t: 籥}, {t: 乎}]   # 其猶橐籥乎
+      - tokens: [{t: 虛, oc: 2}, {t: 而}, {t: 不}, {t: 屈}, {t: 動, caesura: true}, {t: 而}, {t: 愈}, {t: 出}]   # 虛而不屈動而愈出
+      - tokens: [{t: 多}, {t: 言}, {t: 數, oc: 3, mandarin: shuò}, {t: 窮, oc: 2}, {t: 不, caesura: true}, {t: 如}, {t: 守}, {t: 中, tang: 2}]   # 多言數窮不如守中
+  - id: "6"
+    title: "Chapter 6: the valley spirit does not die"
+    lines:
+      - tokens: [{t: 谷}, {t: 神}, {t: 不}, {t: 死}, {t: 是, caesura: true}, {t: 謂}, {t: 玄}, {t: 牝}]   # 谷神不死是謂玄牝
+      - rhyme: "A"
+        tokens: [{t: 玄}, {t: 牝}, {t: 之}, {t: 門}]   # 玄牝之門
+      - rhyme: "A"
+        tokens: [{t: 是}, {t: 謂}, {t: 天}, {t: 地, mandarin: dì}, {t: 根}]   # 是謂天地根
+      - rhyme: "A"
+        tokens: [{t: 緜}, {t: 緜}, {t: 若}, {t: 存}, {t: 用, caesura: true}, {t: 之}, {t: 不}, {t: 勤}]   # 緜緜若存用之不勤
+  - id: "7"
+    title: "Chapter 7: heaven is long, earth is lasting"
+    lines:
+      - tokens: [{t: 天}, {t: 長, mandarin: cháng}, {t: 地, mandarin: dì}, {t: 久}]   # 天長地久
+      - tokens: [{t: 天}, {t: 地, mandarin: dì}, {t: 所}, {t: 以}, {t: 能, oc: 3}, {t: 長, mandarin: cháng}, {t: 且, oc: 2}, {t: 久}, {t: 者}]   # 天地所以能長且久者
+      - tokens: [{t: 以}, {t: 其}, {t: 不}, {t: 自}, {t: 生}]   # 以其不自生
+      - tokens: [{t: 故}, {t: 能, oc: 3}, {t: 長, mandarin: cháng}, {t: 生}]   # 故能長生
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 後, oc: 2, tang: 2}, {t: 其}, {t: 身}, {t: 而}, {t: 身}, {t: 先}]   # 是以聖人後其身而身先
+      - tokens: [{t: 外}, {t: 其}, {t: 身}, {t: 而}, {t: 身}, {t: 存}]   # 外其身而身存
+      - tokens: [{t: 非}, {t: 以}, {t: 其}, {t: 無}, {t: 私}, {t: 邪, oc: 4, mandarin: yé}]   # 非以其無私邪
+      - tokens: [{t: 故}, {t: 能, oc: 3}, {t: 成, oc: 2}, {t: 其}, {t: 私}]   # 故能成其私
+  - id: "8"
+    title: "Chapter 8: the highest good is like water"
+    lines:
+      - tokens: [{t: 上, oc: 3}, {t: 善}, {t: 若}, {t: 水}]   # 上善若水
+      - tokens: [{t: 水}, {t: 善}, {t: 利}, {t: 萬}, {t: 物}, {t: 而}, {t: 不}, {t: 爭}]   # 水善利萬物而不爭
+      - tokens: [{t: 處, tang: 2, mandarin: chǔ}, {t: 眾}, {t: 人}, {t: 之}, {t: 所}, {t: 惡, oc: 2, tang: 2, mandarin: wù}]   # 處眾人之所惡
+      - tokens: [{t: 故}, {t: 幾, tang: 2, mandarin: jī}, {t: 於, oc: 2}, {t: 道, oc: 2, tang: 2}]   # 故幾於道
+      - rhyme: "A"
+        tokens: [{t: 居}, {t: 善}, {t: 地, mandarin: dì}, {t: 心, caesura: true}, {t: 善}, {t: 淵}]   # 居善地心善淵
+      - rhyme: "A"
+        tokens: [{t: 與}, {t: 善}, {t: 仁}, {t: 言, caesura: true}, {t: 善}, {t: 信}]   # 與善仁言善信
+      - rhyme: "B"
+        tokens: [{t: 正, oc: 2}, {t: 善}, {t: 治, oc: 2, tang: 2}, {t: 事, caesura: true}, {t: 善}, {t: 能, oc: 3}]   # 正善治事善能
+      - rhyme: "B"
+        tokens: [{t: 動}, {t: 善}, {t: 時}]   # 動善時
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 不}, {t: 爭}]   # 夫唯不爭
+      - rhyme: "B"
+        tokens: [{t: 故}, {t: 無}, {t: 尤}]   # 故無尤
+  - id: "9"
+    title: "Chapter 9: holding it and filling it"
+    lines:
+      - tokens: [{t: 持}, {t: 而}, {t: 盈}, {t: 之}, {t: 不, caesura: true}, {t: 如}, {t: 其}, {t: 已}]   # 持而盈之不如其已
+      - rhyme: "A"
+        tokens: [{t: 揣, mandarin: chuǎi}, {t: 而}, {t: 梲, oc: 2}, {t: 之}, {t: 不, caesura: true}, {t: 可}, {t: 長, mandarin: cháng}, {t: 保}]   # 揣而梲之不可長保
+      - rhyme: "A"
+        tokens: [{t: 金}, {t: 玉}, {t: 滿}, {t: 堂}, {t: 莫, caesura: true}, {t: 之}, {t: 能, oc: 3}, {t: 守}]   # 金玉滿堂莫之能守
+      - rhyme: "A"
+        tokens: [{t: 富}, {t: 貴}, {t: 而}, {t: 驕}, {t: 自, caesura: true}, {t: 遺, oc: 2, mandarin: yí}, {t: 其}, {t: 咎}]   # 富貴而驕自遺其咎
+      - tokens: [{t: 功}, {t: 遂}, {t: 身}, {t: 退}]   # 功遂身退
+      - rhyme: "A"
+        tokens: [{t: 天}, {t: 之}, {t: 道, oc: 2, tang: 2}]   # 天之道
+  - id: "10"
+    title: "Chapter 10: embracing the one"
+    lines:
+      - tokens: [{t: 載, oc: 2, tang: 3}, {t: 營}, {t: 魄}, {t: 抱}, {t: 一}]   # 載營魄抱一
+      - tokens: [{t: 能, oc: 3}, {t: 無}, {t: 離}, {t: 乎}]   # 能無離乎
+      - tokens: [{t: 專}, {t: 氣}, {t: 致}, {t: 柔}, {t: 能, oc: 3, caesura: true}, {t: 嬰}, {t: 兒}, {t: 乎}]   # 專氣致柔能嬰兒乎
+      - tokens: [{t: 滌}, {t: 除}, {t: 玄}, {t: 覽}, {t: 能, oc: 3, caesura: true}, {t: 無}, {t: 疵}, {t: 乎}]   # 滌除玄覽能無疵乎
+      - tokens: [{t: 愛}, {t: 國}, {t: 治}, {t: 民}, {t: 能, oc: 3, caesura: true}, {t: 無}, {t: 知}, {t: 乎}]   # 愛國治民能無知乎
+      - tokens: [{t: 天}, {t: 門}, {t: 開}, {t: 闔}, {t: 能, oc: 3, caesura: true}, {t: 為, mandarin: wéi}, {t: 雌}, {t: 乎}]   # 天門開闔能為雌乎
+      - tokens: [{t: 明}, {t: 白}, {t: 四}, {t: 達}, {t: 能, oc: 3, caesura: true}, {t: 無}, {t: 為, mandarin: wéi}, {t: 乎}]   # 明白四達能無為乎
+      - tokens: [{t: 生}, {t: 之}, {t: 畜, oc: 4, mandarin: xù}, {t: 之}]   # 生之畜之
+      - tokens: [{t: 生}, {t: 而}, {t: 不}, {t: 有}, {t: 為, mandarin: wéi, caesura: true}, {t: 而}, {t: 不}, {t: 恃}]   # 生而不有為而不恃
+      - tokens: [{t: 長, oc: 2, tang: 3}, {t: 而}, {t: 不}, {t: 宰}, {t: 是, caesura: true}, {t: 謂}, {t: 玄}, {t: 德}]   # 長而不宰是謂玄德
+  - id: "11"
+    title: "Chapter 11: thirty spokes share one hub"
+    lines:
+      - tokens: [{t: 三}, {t: 十}, {t: 輻}, {t: 共}, {t: 一}, {t: 轂}]   # 三十輻共一轂
+      - tokens: [{t: 當}, {t: 其}, {t: 無}]   # 當其無
+      - tokens: [{t: 有}, {t: 車, tang: 2}, {t: 之}, {t: 用}]   # 有車之用
+      - tokens: [{t: 埏}, {t: 埴}, {t: 以}, {t: 為, mandarin: wéi}, {t: 器}]   # 埏埴以為器
+      - tokens: [{t: 當}, {t: 其}, {t: 無}]   # 當其無
+      - tokens: [{t: 有}, {t: 器}, {t: 之}, {t: 用}]   # 有器之用
+      - tokens: [{t: 鑿}, {t: 戶}, {t: 牖}, {t: 以}, {t: 為, mandarin: wéi}, {t: 室}]   # 鑿戶牖以為室
+      - tokens: [{t: 當}, {t: 其}, {t: 無}]   # 當其無
+      - tokens: [{t: 有}, {t: 室}, {t: 之}, {t: 用}]   # 有室之用
+      - tokens: [{t: 故}, {t: 有}, {t: 之}, {t: 以}, {t: 為, mandarin: wéi}, {t: 利}]   # 故有之以為利
+      - tokens: [{t: 無}, {t: 之}, {t: 以}, {t: 為, mandarin: wéi}, {t: 用}]   # 無之以為用
+  - id: "12"
+    title: "Chapter 12: the five colors"
+    lines:
+      - tokens: [{t: 五}, {t: 色}, {t: 令, oc: 3}, {t: 人}, {t: 目}, {t: 盲}, {t: 五, caesura: true}, {t: 音}, {t: 令, oc: 3}, {t: 人}, {t: 耳}, {t: 聾}]   # 五色令人目盲五音令人耳聾
+      - tokens: [{t: 五}, {t: 味}, {t: 令, oc: 3}, {t: 人}, {t: 口}, {t: 爽}]   # 五味令人口爽
+      - rhyme: "A"
+        tokens: [{t: 馳}, {t: 騁}, {t: 畋, oc: 2}, {t: 獵}, {t: 令, oc: 3}, {t: 人}, {t: 心}, {t: 發}, {t: 狂}]   # 馳騁畋獵令人心發狂
+      - rhyme: "A"
+        tokens: [{t: 難}, {t: 得}, {t: 之}, {t: 貨}, {t: 令, oc: 3}, {t: 人}, {t: 行, oc: 2}, {t: 妨}]   # 難得之貨令人行妨
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 為, oc: 2}, {t: 腹}, {t: 不}, {t: 為, oc: 2}, {t: 目}]   # 是以聖人為腹不為目
+      - tokens: [{t: 故}, {t: 去}, {t: 彼}, {t: 取, oc: 2}, {t: 此}]   # 故去彼取此
+  - id: "13"
+    title: "Chapter 13: favor and disgrace"
+    lines:
+      - tokens: [{t: 寵}, {t: 辱}, {t: 若}, {t: 驚}]   # 寵辱若驚
+      - tokens: [{t: 貴}, {t: 大}, {t: 患}, {t: 若}, {t: 身}]   # 貴大患若身
+      - tokens: [{t: 何}, {t: 謂}, {t: 寵}, {t: 辱}, {t: 若}, {t: 驚}]   # 何謂寵辱若驚
+      - tokens: [{t: 寵}, {t: 為, mandarin: wéi}, {t: 下, tang: 2}]   # 寵為下
+      - tokens: [{t: 得}, {t: 之}, {t: 若}, {t: 驚}, {t: 失, caesura: true}, {t: 之}, {t: 若}, {t: 驚}]   # 得之若驚失之若驚
+      - tokens: [{t: 是}, {t: 謂}, {t: 寵}, {t: 辱}, {t: 若}, {t: 驚}]   # 是謂寵辱若驚
+      - tokens: [{t: 何}, {t: 謂}, {t: 貴}, {t: 大}, {t: 患}, {t: 若}, {t: 身}]   # 何謂貴大患若身
+      - tokens: [{t: 吾}, {t: 所}, {t: 以}, {t: 有}, {t: 大}, {t: 患}, {t: 者}]   # 吾所以有大患者
+      - tokens: [{t: 為, oc: 2}, {t: 吾}, {t: 有}, {t: 身}, {t: 及, caesura: true}, {t: 吾}, {t: 無}, {t: 身}]   # 為吾有身及吾無身
+      - tokens: [{t: 吾}, {t: 有}, {t: 何}, {t: 患}]   # 吾有何患
+      - tokens: [{t: 故}, {t: 貴}, {t: 以}, {t: 身}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}]   # 故貴以身為天下
+      - tokens: [{t: 若}, {t: 可}, {t: 寄}, {t: 天}, {t: 下, tang: 2}]   # 若可寄天下
+      - tokens: [{t: 愛}, {t: 以}, {t: 身}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}]   # 愛以身為天下
+      - tokens: [{t: 若}, {t: 可}, {t: 託}, {t: 天}, {t: 下, tang: 2}]   # 若可託天下
+  - id: "14"
+    title: "Chapter 14: looked at and not seen"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 視}, {t: 之}, {t: 不}, {t: 見}, {t: 名}, {t: 曰}, {t: 夷}]   # 視之不見名曰夷
+      - rhyme: "A"
+        tokens: [{t: 聽}, {t: 之}, {t: 不}, {t: 聞}, {t: 名}, {t: 曰}, {t: 希}]   # 聽之不聞名曰希
+      - rhyme: "A"
+        tokens: [{t: 搏}, {t: 之}, {t: 不}, {t: 得}, {t: 名}, {t: 曰}, {t: 微}]   # 搏之不得名曰微
+      - tokens: [{t: 此}, {t: 三}, {t: 者}]   # 此三者
+      - rhyme: "B"
+        tokens: [{t: 不}, {t: 可}, {t: 致}, {t: 詰}]   # 不可致詰
+      - rhyme: "B"
+        tokens: [{t: 故}, {t: 混}, {t: 而}, {t: 為, mandarin: wéi}, {t: 一}]   # 故混而為一
+      - rhyme: "C"
+        tokens: [{t: 其}, {t: 上, oc: 3}, {t: 不}, {t: 皦}, {t: 其, caesura: true}, {t: 下, tang: 2}, {t: 不}, {t: 昧}]   # 其上不皦其下不昧
+      - rhyme: "C"
+        tokens: [{t: 繩}, {t: 繩}, {t: 不}, {t: 可}, {t: 名}, {t: 復, oc: 2, caesura: true}, {t: 歸}, {t: 於, oc: 2}, {t: 無}, {t: 物}]   # 繩繩不可名復歸於無物
+      - tokens: [{t: 是}, {t: 謂}, {t: 無}, {t: 狀}, {t: 之}, {t: 狀}]   # 是謂無狀之狀
+      - tokens: [{t: 無}, {t: 物}, {t: 之}, {t: 象}, {t: 是, caesura: true}, {t: 謂}, {t: 惚}, {t: 恍, oc: 2}]   # 無物之象是謂惚恍
+      - tokens: [{t: 迎}, {t: 之}, {t: 不}, {t: 見}, {t: 其}, {t: 首}, {t: 隨, caesura: true}, {t: 之}, {t: 不}, {t: 見}, {t: 其}, {t: 後}]   # 迎之不見其首隨之不見其後
+      - tokens: [{t: 執}, {t: 古}, {t: 之}, {t: 道, oc: 2, tang: 2}]   # 執古之道
+      - rhyme: "D"
+        tokens: [{t: 以}, {t: 御, oc: 2}, {t: 今}, {t: 之}, {t: 有}]   # 以御今之有
+      - rhyme: "D"
+        tokens: [{t: 能, oc: 3}, {t: 知}, {t: 古}, {t: 始}, {t: 是, caesura: true}, {t: 謂}, {t: 道, oc: 2, tang: 2}, {t: 紀}]   # 能知古始是謂道紀
+  - id: "15"
+    title: "Chapter 15: the good officers of old"
+    lines:
+      - tokens: [{t: 古}, {t: 之}, {t: 善}, {t: 為, mandarin: wéi}, {t: 士}, {t: 者}]   # 古之善為士者
+      - tokens: [{t: 微}, {t: 妙}, {t: 玄}, {t: 通}, {t: 深, caesura: true}, {t: 不}, {t: 可}, {t: 識}]   # 微妙玄通深不可識
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 不}, {t: 可}, {t: 識}, {t: 故, caesura: true}, {t: 強, oc: 2, tang: 2, mandarin: qiǎng}, {t: 為, mandarin: wéi}, {t: 之}, {t: 容}]   # 夫唯不可識故強為之容
+      - tokens: [{t: 豫}, {t: 焉, oc: 2, tang: 2}, {t: 若}, {t: 冬}, {t: 涉}, {t: 川}, {t: 猶, caesura: true}, {t: 兮}, {t: 若}, {t: 畏}, {t: 四}, {t: 鄰}]   # 豫焉若冬涉川猶兮若畏四鄰
+      - tokens: [{t: 儼}, {t: 兮}, {t: 其}, {t: 若}, {t: 容}]   # 儼兮其若容
+      - tokens: [{t: 渙}, {t: 兮}, {t: 若}, {t: 冰}, {t: 之}, {t: 將}, {t: 釋}]   # 渙兮若冰之將釋
+      - rhyme: "A"
+        tokens: [{t: 敦, oc: 2}, {t: 兮}, {t: 其}, {t: 若}, {t: 樸}, {t: 曠, caesura: true}, {t: 兮}, {t: 其}, {t: 若}, {t: 谷}]   # 敦兮其若樸曠兮其若谷
+      - rhyme: "A"
+        tokens: [{t: 混}, {t: 兮}, {t: 其}, {t: 若}, {t: 濁}]   # 混兮其若濁
+      - rhyme: "B"
+        tokens: [{t: 孰}, {t: 能, oc: 3}, {t: 濁}, {t: 以}, {t: 靜}, {t: 之}, {t: 徐}, {t: 清}]   # 孰能濁以靜之徐清
+      - rhyme: "B"
+        tokens: [{t: 孰}, {t: 能, oc: 3}, {t: 安}, {t: 以}, {t: 久}, {t: 動}, {t: 之}, {t: 徐}, {t: 生}]   # 孰能安以久動之徐生
+      - rhyme: "B"
+        tokens: [{t: 保}, {t: 此}, {t: 道, oc: 2, tang: 2}, {t: 者}, {t: 不}, {t: 欲}, {t: 盈}]   # 保此道者不欲盈
+      - rhyme: "B"
+        tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 不}, {t: 盈}]   # 夫唯不盈
+      - rhyme: "B"
+        tokens: [{t: 故}, {t: 能, oc: 3}, {t: 蔽}, {t: 不}, {t: 新}, {t: 成}]   # 故能蔽不新成
+  - id: "16"
+    title: "Chapter 16: emptiness brought to the utmost"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 致}, {t: 虛, oc: 2}, {t: 極}, {t: 守, caesura: true}, {t: 靜}, {t: 篤}]   # 致虛極守靜篤
+      - rhyme: "A"
+        tokens: [{t: 萬}, {t: 物}, {t: 並}, {t: 作}, {t: 吾, caesura: true}, {t: 以}, {t: 觀}, {t: 復, oc: 2}]   # 萬物並作吾以觀復
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 物}, {t: 芸}, {t: 芸}]   # 夫物芸芸
+      - tokens: [{t: 各}, {t: 復, oc: 2}, {t: 歸}, {t: 其}, {t: 根}]   # 各復歸其根
+      - tokens: [{t: 歸}, {t: 根}, {t: 曰}, {t: 靜}, {t: 是, caesura: true}, {t: 謂}, {t: 復, oc: 2}, {t: 命}]   # 歸根曰靜是謂復命
+      - tokens: [{t: 復, oc: 2}, {t: 命}, {t: 曰}, {t: 常}, {t: 知, caesura: true}, {t: 常}, {t: 曰}, {t: 明}]   # 復命曰常知常曰明
+      - rhyme: "B"
+        tokens: [{t: 不}, {t: 知}, {t: 常}, {t: 妄, caesura: true}, {t: 作}, {t: 凶}]   # 不知常妄作凶
+      - rhyme: "B"
+        tokens: [{t: 知}, {t: 常}, {t: 容}, {t: 容, caesura: true}, {t: 乃, oc: 2}, {t: 公}]   # 知常容容乃公
+      - tokens: [{t: 公}, {t: 乃, oc: 2}, {t: 全}, {t: 全, caesura: true}, {t: 乃, oc: 2}, {t: 天}]   # 公乃全全乃天
+      - rhyme: "C"
+        tokens: [{t: 天}, {t: 乃, oc: 2}, {t: 道, oc: 2, tang: 2}, {t: 道, oc: 2, tang: 2, caesura: true}, {t: 乃, oc: 2}, {t: 久}]   # 天乃道道乃久
+      - rhyme: "C"
+        tokens: [{t: 沒, mandarin: mò}, {t: 身}, {t: 不}, {t: 殆}]   # 沒身不殆
+  - id: "17"
+    title: "Chapter 17: the very highest"
+    lines:
+      - tokens: [{t: 太}, {t: 上, oc: 3}, {t: 下, tang: 2}, {t: 知}, {t: 有}, {t: 之}]   # 太上下知有之
+      - tokens: [{t: 其}, {t: 次}, {t: 親}, {t: 而}, {t: 譽}, {t: 之}]   # 其次親而譽之
+      - tokens: [{t: 其}, {t: 次}, {t: 畏}, {t: 之}]   # 其次畏之
+      - tokens: [{t: 其}, {t: 次}, {t: 侮}, {t: 之}]   # 其次侮之
+      - tokens: [{t: 信}, {t: 不}, {t: 足, oc: 2}, {t: 焉, oc: 2, tang: 2}, {t: 有, caesura: true}, {t: 不}, {t: 信}, {t: 焉, oc: 2, tang: 2}]   # 信不足焉有不信焉
+      - rhyme: "A"
+        tokens: [{t: 悠}, {t: 兮}, {t: 其}, {t: 貴}, {t: 言}]   # 悠兮其貴言
+      - tokens: [{t: 功}, {t: 成}, {t: 事}, {t: 遂}, {t: 百, caesura: true}, {t: 姓}, {t: 皆}, {t: 謂}]   # 功成事遂百姓皆謂
+      - rhyme: "A"
+        tokens: [{t: 我}, {t: 自}, {t: 然}]   # 我自然
+  - id: "18"
+    title: "Chapter 18: the great Way cast aside"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 大}, {t: 道, oc: 2, tang: 2}, {t: 廢}, {t: 有, caesura: true}, {t: 仁}, {t: 義}]   # 大道廢有仁義
+      - rhyme: "A"
+        tokens: [{t: 智}, {t: 慧}, {t: 出}, {t: 有, caesura: true}, {t: 大}, {t: 偽}]   # 智慧出有大偽
+      - tokens: [{t: 六}, {t: 親}, {t: 不}, {t: 和}]   # 六親不和
+      - tokens: [{t: 有}, {t: 孝}, {t: 慈}]   # 有孝慈
+      - tokens: [{t: 國}, {t: 家}, {t: 昏}, {t: 亂}]   # 國家昏亂
+      - tokens: [{t: 有}, {t: 忠}, {t: 臣}]   # 有忠臣
+  - id: "19"
+    title: "Chapter 19: cut off sagehood, discard cleverness"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 絕}, {t: 聖}, {t: 棄}, {t: 智}, {t: 民, caesura: true}, {t: 利}, {t: 百}, {t: 倍}]   # 絕聖棄智民利百倍
+      - rhyme: "A"
+        tokens: [{t: 絕}, {t: 仁}, {t: 棄}, {t: 義}, {t: 民, caesura: true}, {t: 復, oc: 2}, {t: 孝}, {t: 慈}]   # 絕仁棄義民復孝慈
+      - rhyme: "A"
+        tokens: [{t: 絕}, {t: 巧}, {t: 棄}, {t: 利}, {t: 盜, caesura: true}, {t: 賊}, {t: 無}, {t: 有}]   # 絕巧棄利盜賊無有
+      - rhyme: "B"
+        tokens: [{t: 此}, {t: 三}, {t: 者}, {t: 以}, {t: 為, mandarin: wéi}, {t: 文}, {t: 不}, {t: 足, oc: 2}]   # 此三者以為文不足
+      - rhyme: "B"
+        tokens: [{t: 故}, {t: 令, oc: 3}, {t: 有}, {t: 所}, {t: 屬, tang: 2}]   # 故令有所屬
+      - rhyme: "B"
+        tokens: [{t: 見, oc: 3, mandarin: xiàn}, {t: 素}, {t: 抱}, {t: 樸}, {t: 少, tang: 2, caesura: true}, {t: 私}, {t: 寡}, {t: 欲}]   # 見素抱樸少私寡欲
+  - id: "20"
+    title: "Chapter 20: cut off learning"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 絕}, {t: 學}, {t: 無}, {t: 憂}, {t: 唯, caesura: true}, {t: 之}, {t: 與}, {t: 阿, mandarin: ē}]   # 絕學無憂唯之與阿
+      - rhyme: "A"
+        tokens: [{t: 相}, {t: 去, oc: 2}, {t: 幾, oc: 2}, {t: 何}]   # 相去幾何
+      - rhyme: "A"
+        tokens: [{t: 善}, {t: 之}, {t: 與}, {t: 惡}, {t: 相, caesura: true}, {t: 去, oc: 2}, {t: 若}, {t: 何}]   # 善之與惡相去若何
+      - tokens: [{t: 人}, {t: 之}, {t: 所}, {t: 畏}, {t: 不, caesura: true}, {t: 可}, {t: 不}, {t: 畏}]   # 人之所畏不可不畏
+      - tokens: [{t: 荒}, {t: 兮}, {t: 其}, {t: 未}, {t: 央}, {t: 哉}]   # 荒兮其未央哉
+      - tokens: [{t: 眾}, {t: 人}, {t: 熙}, {t: 熙}, {t: 如, caesura: true}, {t: 享, oc: 2}, {t: 太}, {t: 牢}]   # 眾人熙熙如享太牢
+      - rhyme: "B"
+        tokens: [{t: 如}, {t: 春}, {t: 登, oc: 2}, {t: 臺}]   # 如春登臺
+      - tokens: [{t: 我}, {t: 獨}, {t: 泊, mandarin: bó}, {t: 兮}, {t: 其}, {t: 未}, {t: 兆}]   # 我獨泊兮其未兆
+      - rhyme: "B"
+        tokens: [{t: 如}, {t: 嬰}, {t: 兒}, {t: 之}, {t: 未}, {t: 孩}]   # 如嬰兒之未孩
+      - tokens: [{t: 儽}, {t: 儽}, {t: 兮}, {t: 若}, {t: 無}, {t: 所}, {t: 歸}]   # 儽儽兮若無所歸
+      - tokens: [{t: 眾}, {t: 人}, {t: 皆}, {t: 有}, {t: 餘}, {t: 而, caesura: true}, {t: 我}, {t: 獨}, {t: 若}, {t: 遺, oc: 2}]   # 眾人皆有餘而我獨若遺
+      - tokens: [{t: 我}, {t: 愚}, {t: 人}, {t: 之}, {t: 心}, {t: 也}, {t: 哉}]   # 我愚人之心也哉
+      - tokens: [{t: 沌, oc: 3}, {t: 沌, oc: 3}, {t: 兮}]   # 沌沌兮
+      - tokens: [{t: 俗}, {t: 人}, {t: 昭}, {t: 昭}, {t: 我, caesura: true}, {t: 獨}, {t: 昏}, {t: 昏}]   # 俗人昭昭我獨昏昏
+      - tokens: [{t: 俗}, {t: 人}, {t: 察}, {t: 察}, {t: 我, caesura: true}, {t: 獨}, {t: 悶}, {t: 悶}]   # 俗人察察我獨悶悶
+      - rhyme: "C"
+        tokens: [{t: 澹, tang: 2}, {t: 兮}, {t: 其}, {t: 若}, {t: 海}, {t: 飂, oc: 2, caesura: true}, {t: 兮}, {t: 若}, {t: 無}, {t: 止}]   # 澹兮其若海飂兮若無止
+      - rhyme: "C"
+        tokens: [{t: 眾}, {t: 人}, {t: 皆}, {t: 有}, {t: 以}]   # 眾人皆有以
+      - rhyme: "C"
+        tokens: [{t: 而}, {t: 我}, {t: 獨}, {t: 頑}, {t: 似}, {t: 鄙}]   # 而我獨頑似鄙
+      - tokens: [{t: 我}, {t: 獨}, {t: 異}, {t: 於, oc: 2}, {t: 人}]   # 我獨異於人
+      - rhyme: "C"
+        tokens: [{t: 而}, {t: 貴}, {t: 食, oc: 2, mandarin: sì}, {t: 母}]   # 而貴食母
+  - id: "21"
+    title: "Chapter 21: the bearing of grand virtue"
+    lines:
+      - tokens: [{t: 孔}, {t: 德}, {t: 之}, {t: 容}, {t: 惟, caesura: true}, {t: 道, oc: 2, tang: 2}, {t: 是}, {t: 從}]   # 孔德之容惟道是從
+      - rhyme: "A"
+        tokens: [{t: 道, oc: 2, tang: 2}, {t: 之}, {t: 為, mandarin: wéi}, {t: 物}, {t: 惟, caesura: true}, {t: 恍, oc: 2}, {t: 惟}, {t: 惚}]   # 道之為物惟恍惟惚
+      - tokens: [{t: 惚}, {t: 兮}, {t: 恍, oc: 2}, {t: 兮}, {t: 其, caesura: true}, {t: 中, tang: 2}, {t: 有}, {t: 象}]   # 惚兮恍兮其中有象
+      - rhyme: "A"
+        tokens: [{t: 恍, oc: 2}, {t: 兮}, {t: 惚}, {t: 兮}, {t: 其, caesura: true}, {t: 中, tang: 2}, {t: 有}, {t: 物}]   # 恍兮惚兮其中有物
+      - tokens: [{t: 窈}, {t: 兮}, {t: 冥}, {t: 兮}, {t: 其, caesura: true}, {t: 中, tang: 2}, {t: 有}, {t: 精}]   # 窈兮冥兮其中有精
+      - tokens: [{t: 其}, {t: 精}, {t: 甚}, {t: 真}, {t: 其, caesura: true}, {t: 中, tang: 2}, {t: 有}, {t: 信}]   # 其精甚真其中有信
+      - tokens: [{t: 自}, {t: 今}, {t: 及}, {t: 古}, {t: 其, caesura: true}, {t: 名}, {t: 不}, {t: 去, oc: 2}]   # 自今及古其名不去
+      - tokens: [{t: 以}, {t: 閱}, {t: 眾}, {t: 甫}]   # 以閱眾甫
+      - tokens: [{t: 吾}, {t: 何}, {t: 以}, {t: 知}, {t: 眾}, {t: 甫}, {t: 之}, {t: 狀}, {t: 哉}]   # 吾何以知眾甫之狀哉
+      - tokens: [{t: 以}, {t: 此}]   # 以此
+  - id: "22"
+    title: "Chapter 22: bent, then whole"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 曲}, {t: 則}, {t: 全}, {t: 枉, caesura: true}, {t: 則}, {t: 直}]   # 曲則全枉則直
+      - tokens: [{t: 窪}, {t: 則}, {t: 盈}, {t: 敝, caesura: true}, {t: 則}, {t: 新}]   # 窪則盈敝則新
+      - rhyme: "A"
+        tokens: [{t: 少, tang: 2}, {t: 則}, {t: 得}, {t: 多, caesura: true}, {t: 則}, {t: 惑}]   # 少則得多則惑
+      - rhyme: "A"
+        tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 抱}, {t: 一}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 式}]   # 是以聖人抱一為天下式
+      - tokens: [{t: 不}, {t: 自}, {t: 見, oc: 3, mandarin: xiàn}, {t: 故}, {t: 明}, {t: 不, caesura: true}, {t: 自}, {t: 是}, {t: 故}, {t: 彰}]   # 不自見故明不自是故彰
+      - tokens: [{t: 不}, {t: 自}, {t: 伐}, {t: 故}, {t: 有}, {t: 功}]   # 不自伐故有功
+      - tokens: [{t: 不}, {t: 自}, {t: 矜}, {t: 故}, {t: 長, mandarin: cháng}]   # 不自矜故長
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 不}, {t: 爭}]   # 夫唯不爭
+      - tokens: [{t: 故}, {t: 天}, {t: 下, tang: 2}, {t: 莫}, {t: 能, oc: 3}, {t: 與}, {t: 之}, {t: 爭}]   # 故天下莫能與之爭
+      - tokens: [{t: 古}, {t: 之}, {t: 所}, {t: 謂}, {t: 曲}, {t: 則}, {t: 全}, {t: 者}]   # 古之所謂曲則全者
+      - tokens: [{t: 豈, oc: 2}, {t: 虛, oc: 2}, {t: 言}, {t: 哉}]   # 豈虛言哉
+      - tokens: [{t: 誠}, {t: 全}, {t: 而}, {t: 歸}, {t: 之}]   # 誠全而歸之
+  - id: "23"
+    title: "Chapter 23: sparse words"
+    lines:
+      - tokens: [{t: 希}, {t: 言}, {t: 自}, {t: 然}]   # 希言自然
+      - tokens: [{t: 故}, {t: 飄}, {t: 風}, {t: 不}, {t: 終}, {t: 朝, oc: 2, tang: 2, mandarin: zhāo}]   # 故飄風不終朝
+      - tokens: [{t: 驟}, {t: 雨}, {t: 不}, {t: 終}, {t: 日}]   # 驟雨不終日
+      - tokens: [{t: 孰}, {t: 為, mandarin: wéi}, {t: 此}, {t: 者}]   # 孰為此者
+      - tokens: [{t: 天}, {t: 地, mandarin: dì}]   # 天地
+      - tokens: [{t: 天}, {t: 地, mandarin: dì}, {t: 尚}, {t: 不}, {t: 能, oc: 3}, {t: 久}]   # 天地尚不能久
+      - tokens: [{t: 而}, {t: 況}, {t: 於, oc: 2}, {t: 人}, {t: 乎}]   # 而況於人乎
+      - tokens: [{t: 故}, {t: 從}, {t: 事}, {t: 於, oc: 2}, {t: 道, oc: 2, tang: 2}, {t: 者}]   # 故從事於道者
+      - tokens: [{t: 道, oc: 2, tang: 2}, {t: 者}, {t: 同}, {t: 於, oc: 2}, {t: 道, oc: 2, tang: 2}, {t: 德, caesura: true}, {t: 者}, {t: 同}, {t: 於, oc: 2}, {t: 德}]   # 道者同於道德者同於德
+      - tokens: [{t: 失}, {t: 者}, {t: 同}, {t: 於, oc: 2}, {t: 失}]   # 失者同於失
+      - tokens: [{t: 同}, {t: 於, oc: 2}, {t: 道, oc: 2, tang: 2}, {t: 者}]   # 同於道者
+      - tokens: [{t: 道, oc: 2, tang: 2}, {t: 亦, oc: 2}, {t: 樂}, {t: 得}, {t: 之}]   # 道亦樂得之
+      - tokens: [{t: 同}, {t: 於, oc: 2}, {t: 德}, {t: 者}]   # 同於德者
+      - tokens: [{t: 德}, {t: 亦, oc: 2}, {t: 樂}, {t: 得}, {t: 之}]   # 德亦樂得之
+      - tokens: [{t: 同}, {t: 於, oc: 2}, {t: 失}, {t: 者}]   # 同於失者
+      - tokens: [{t: 失}, {t: 亦, oc: 2}, {t: 樂}, {t: 得}, {t: 之}]   # 失亦樂得之
+      - tokens: [{t: 信}, {t: 不}, {t: 足, oc: 2}, {t: 焉, oc: 2, tang: 2}, {t: 有, caesura: true}, {t: 不}, {t: 信}, {t: 焉, oc: 2, tang: 2}]   # 信不足焉有不信焉
+  - id: "24"
+    title: "Chapter 24: standing on tiptoe"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 企}, {t: 者}, {t: 不}, {t: 立}, {t: 跨, oc: 3, caesura: true}, {t: 者}, {t: 不}, {t: 行, oc: 2}]   # 企者不立跨者不行
+      - tokens: [{t: 自}, {t: 見, oc: 3, mandarin: xiàn}, {t: 者}, {t: 不}, {t: 明}, {t: 自, caesura: true}, {t: 是}, {t: 者}, {t: 不}, {t: 彰}]   # 自見者不明自是者不彰
+      - rhyme: "A"
+        tokens: [{t: 自}, {t: 伐}, {t: 者}, {t: 無}, {t: 功}, {t: 自, caesura: true}, {t: 矜}, {t: 者}, {t: 不}, {t: 長, mandarin: cháng}]   # 自伐者無功自矜者不長
+      - tokens: [{t: 其}, {t: 在}, {t: 道, oc: 2, tang: 2}, {t: 也}]   # 其在道也
+      - rhyme: "A"
+        tokens: [{t: 曰}, {t: 餘}, {t: 食}, {t: 贅}, {t: 行, oc: 3}]   # 曰餘食贅行
+      - tokens: [{t: 物}, {t: 或}, {t: 惡, oc: 2, tang: 2, mandarin: wù}, {t: 之}]   # 物或惡之
+      - tokens: [{t: 故}, {t: 有}, {t: 道, oc: 2, tang: 2}, {t: 者}, {t: 不}, {t: 處, tang: 2, mandarin: chǔ}]   # 故有道者不處
+  - id: "25"
+    title: "Chapter 25: a thing mingled and complete"
+    lines:
+      - tokens: [{t: 有}, {t: 物}, {t: 混}, {t: 成}, {t: 先, caesura: true}, {t: 天}, {t: 地, mandarin: dì}, {t: 生}]   # 有物混成先天地生
+      - tokens: [{t: 寂}, {t: 兮}, {t: 寥}, {t: 兮}]   # 寂兮寥兮
+      - rhyme: "A"
+        tokens: [{t: 獨}, {t: 立}, {t: 而}, {t: 不}, {t: 改}, {t: 周, caesura: true}, {t: 行, oc: 2}, {t: 而}, {t: 不}, {t: 殆}]   # 獨立而不改周行而不殆
+      - rhyme: "A"
+        tokens: [{t: 可}, {t: 以}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 母}]   # 可以為天下母
+      - tokens: [{t: 吾}, {t: 不}, {t: 知}, {t: 其}, {t: 名}]   # 吾不知其名
+      - tokens: [{t: 字}, {t: 之}, {t: 曰}, {t: 道, oc: 2, tang: 2}]   # 字之曰道
+      - tokens: [{t: 強, oc: 2, tang: 2, mandarin: qiǎng}, {t: 為, mandarin: wéi}, {t: 之}, {t: 名}, {t: 曰}, {t: 大}]   # 強為之名曰大
+      - rhyme: "B"
+        tokens: [{t: 大}, {t: 曰}, {t: 逝}, {t: 逝, caesura: true}, {t: 曰}, {t: 遠}]   # 大曰逝逝曰遠
+      - rhyme: "B"
+        tokens: [{t: 遠}, {t: 曰}, {t: 反, oc: 2}]   # 遠曰反
+      - tokens: [{t: 故}, {t: 道, oc: 2, tang: 2}, {t: 大}]   # 故道大
+      - tokens: [{t: 天}, {t: 大}, {t: 地, mandarin: dì}, {t: 大}]   # 天大地大
+      - tokens: [{t: 王}, {t: 亦, oc: 2}, {t: 大}]   # 王亦大
+      - tokens: [{t: 域}, {t: 中, tang: 2}, {t: 有}, {t: 四}, {t: 大}]   # 域中有四大
+      - tokens: [{t: 而}, {t: 王}, {t: 居}, {t: 其}, {t: 一}, {t: 焉, oc: 2, tang: 2}]   # 而王居其一焉
+      - tokens: [{t: 人}, {t: 法}, {t: 地, mandarin: dì}, {t: 地, mandarin: dì, caesura: true}, {t: 法}, {t: 天}]   # 人法地地法天
+      - tokens: [{t: 天}, {t: 法}, {t: 道, oc: 2, tang: 2}]   # 天法道
+      - tokens: [{t: 道, oc: 2, tang: 2}, {t: 法}, {t: 自}, {t: 然}]   # 道法自然
+  - id: "26"
+    title: "Chapter 26: the heavy and the light"
+    lines:
+      - tokens: [{t: 重, oc: 2, tang: 2}, {t: 為, mandarin: wéi}, {t: 輕}, {t: 根}, {t: 靜, caesura: true}, {t: 為, mandarin: wéi}, {t: 躁}, {t: 君}]   # 重為輕根靜為躁君
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 終}, {t: 日}, {t: 行, oc: 2}, {t: 不}, {t: 離}, {t: 輜}, {t: 重, oc: 3, tang: 3}]   # 是以聖人終日行不離輜重
+      - tokens: [{t: 雖}, {t: 有}, {t: 榮}, {t: 觀, oc: 3, tang: 2, mandarin: guàn}, {t: 燕, tang: 2, caesura: true}, {t: 處, tang: 2, mandarin: chǔ}, {t: 超}, {t: 然}]   # 雖有榮觀燕處超然
+      - tokens: [{t: 奈}, {t: 何}, {t: 萬}, {t: 乘, oc: 2, tang: 2, mandarin: shèng}, {t: 之}, {t: 主}, {t: 而, caesura: true}, {t: 以}, {t: 身}, {t: 輕}, {t: 天}, {t: 下, tang: 2}]   # 奈何萬乘之主而以身輕天下
+      - tokens: [{t: 輕}, {t: 則}, {t: 失}, {t: 本}, {t: 躁, caesura: true}, {t: 則}, {t: 失}, {t: 君}]   # 輕則失本躁則失君
+  - id: "27"
+    title: "Chapter 27: good at travelling"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 善}, {t: 行, oc: 2}, {t: 無}, {t: 轍}, {t: 迹}, {t: 善, caesura: true}, {t: 言}, {t: 無}, {t: 瑕}, {t: 讁}]   # 善行無轍迹善言無瑕讁
+      - rhyme: "A"
+        tokens: [{t: 善}, {t: 數, tang: 2, mandarin: shǔ}, {t: 不}, {t: 用}, {t: 籌}, {t: 策}]   # 善數不用籌策
+      - tokens: [{t: 善}, {t: 閉}, {t: 無}, {t: 關}, {t: 楗}, {t: 而}, {t: 不}, {t: 可}, {t: 開, oc: 2}]   # 善閉無關楗而不可開
+      - tokens: [{t: 善}, {t: 結}, {t: 無}, {t: 繩}, {t: 約, oc: 2}, {t: 而}, {t: 不}, {t: 可}, {t: 解}]   # 善結無繩約而不可解
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 常}, {t: 善}, {t: 救}, {t: 人}]   # 是以聖人常善救人
+      - tokens: [{t: 故}, {t: 無}, {t: 棄}, {t: 人}]   # 故無棄人
+      - tokens: [{t: 常}, {t: 善}, {t: 救}, {t: 物}, {t: 故, caesura: true}, {t: 無}, {t: 棄}, {t: 物}]   # 常善救物故無棄物
+      - tokens: [{t: 是}, {t: 謂}, {t: 襲}, {t: 明}]   # 是謂襲明
+      - tokens: [{t: 故}, {t: 善}, {t: 人}, {t: 者}]   # 故善人者
+      - rhyme: "B"
+        tokens: [{t: 不}, {t: 善}, {t: 人}, {t: 之}, {t: 師}]   # 不善人之師
+      - rhyme: "B"
+        tokens: [{t: 不}, {t: 善}, {t: 人}, {t: 者}, {t: 善, caesura: true}, {t: 人}, {t: 之}, {t: 資}]   # 不善人者善人之資
+      - rhyme: "B"
+        tokens: [{t: 不}, {t: 貴}, {t: 其}, {t: 師}, {t: 不, caesura: true}, {t: 愛}, {t: 其}, {t: 資}]   # 不貴其師不愛其資
+      - tokens: [{t: 雖}, {t: 智}, {t: 大}, {t: 迷}, {t: 是, caesura: true}, {t: 謂}, {t: 要}, {t: 妙}]   # 雖智大迷是謂要妙
+  - id: "28"
+    title: "Chapter 28: knowing the male"
+    lines:
+      - tokens: [{t: 知}, {t: 其}, {t: 雄}, {t: 守, caesura: true}, {t: 其}, {t: 雌}]   # 知其雄守其雌
+      - tokens: [{t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 谿}]   # 為天下谿
+      - tokens: [{t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 谿}, {t: 常, caesura: true}, {t: 德}, {t: 不}, {t: 離}]   # 為天下谿常德不離
+      - tokens: [{t: 復, oc: 2}, {t: 歸}, {t: 於, oc: 2}, {t: 嬰}, {t: 兒}]   # 復歸於嬰兒
+      - rhyme: "A"
+        tokens: [{t: 知}, {t: 其}, {t: 白}, {t: 守, caesura: true}, {t: 其}, {t: 黑}]   # 知其白守其黑
+      - rhyme: "A"
+        tokens: [{t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 式}]   # 為天下式
+      - rhyme: "A"
+        tokens: [{t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 式}, {t: 常, caesura: true}, {t: 德}, {t: 不}, {t: 忒}]   # 為天下式常德不忒
+      - rhyme: "A"
+        tokens: [{t: 復, oc: 2}, {t: 歸}, {t: 於, oc: 2}, {t: 無}, {t: 極}]   # 復歸於無極
+      - rhyme: "B"
+        tokens: [{t: 知}, {t: 其}, {t: 榮}, {t: 守, caesura: true}, {t: 其}, {t: 辱}]   # 知其榮守其辱
+      - rhyme: "B"
+        tokens: [{t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 谷}, {t: 常, caesura: true}, {t: 德}, {t: 乃, oc: 2}, {t: 足, oc: 2}]   # 為天下谷常德乃足
+      - rhyme: "B"
+        tokens: [{t: 復, oc: 2}, {t: 歸}, {t: 於, oc: 2}, {t: 樸}]   # 復歸於樸
+      - tokens: [{t: 樸}, {t: 散, oc: 2}, {t: 則}, {t: 為, mandarin: wéi}, {t: 器}]   # 樸散則為器
+      - tokens: [{t: 聖}, {t: 人}, {t: 用}, {t: 之}, {t: 則, caesura: true}, {t: 為, mandarin: wéi}, {t: 官}, {t: 長, oc: 2, tang: 3}]   # 聖人用之則為官長
+      - tokens: [{t: 故}, {t: 大}, {t: 制}, {t: 不}, {t: 割}]   # 故大制不割
+  - id: "29"
+    title: "Chapter 29: taking all under heaven"
+    lines:
+      - tokens: [{t: 將}, {t: 欲}, {t: 取, oc: 2}, {t: 天}, {t: 下, tang: 2}, {t: 而}, {t: 為, mandarin: wéi}, {t: 之}]   # 將欲取天下而為之
+      - tokens: [{t: 吾}, {t: 見}, {t: 其}, {t: 不}, {t: 得}, {t: 已}]   # 吾見其不得已
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 神}, {t: 器}, {t: 不, caesura: true}, {t: 可}, {t: 為, mandarin: wéi}, {t: 也}]   # 天下神器不可為也
+      - tokens: [{t: 為, mandarin: wéi}, {t: 者}, {t: 敗, oc: 2}, {t: 之}, {t: 執, caesura: true}, {t: 者}, {t: 失}, {t: 之}]   # 為者敗之執者失之
+      - rhyme: "A"
+        tokens: [{t: 故}, {t: 物}, {t: 或}, {t: 行, oc: 2}, {t: 或}, {t: 隨}]   # 故物或行或隨
+      - tokens: [{t: 或}, {t: 歔}, {t: 或}, {t: 吹}]   # 或歔或吹
+      - rhyme: "A"
+        tokens: [{t: 或}, {t: 強}, {t: 或}, {t: 羸}, {t: 或, caesura: true}, {t: 挫}, {t: 或}, {t: 隳}]   # 或強或羸或挫或隳
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 去}, {t: 甚}]   # 是以聖人去甚
+      - tokens: [{t: 去}, {t: 奢}, {t: 去}, {t: 泰}]   # 去奢去泰
+  - id: "30"
+    title: "Chapter 30: assisting a ruler with the Way"
+    lines:
+      - tokens: [{t: 以}, {t: 道, oc: 2, tang: 2}, {t: 佐}, {t: 人}, {t: 主}, {t: 者}, {t: 不, caesura: true}, {t: 以}, {t: 兵}, {t: 強}, {t: 天}, {t: 下, tang: 2}]   # 以道佐人主者不以兵強天下
+      - tokens: [{t: 其}, {t: 事}, {t: 好, oc: 2, mandarin: hào}, {t: 還, mandarin: huán}]   # 其事好還
+      - tokens: [{t: 師}, {t: 之}, {t: 所}, {t: 處, tang: 2, mandarin: chǔ}, {t: 荊, caesura: true}, {t: 棘}, {t: 生}, {t: 焉, oc: 2, tang: 2}]   # 師之所處荊棘生焉
+      - tokens: [{t: 大}, {t: 軍}, {t: 之}, {t: 後}, {t: 必, caesura: true}, {t: 有}, {t: 凶}, {t: 年}]   # 大軍之後必有凶年
+      - tokens: [{t: 善}, {t: 有}, {t: 果}, {t: 而}, {t: 已}, {t: 不, caesura: true}, {t: 敢}, {t: 以}, {t: 取, oc: 2}, {t: 強}]   # 善有果而已不敢以取強
+      - tokens: [{t: 果}, {t: 而}, {t: 勿}, {t: 矜}, {t: 果, caesura: true}, {t: 而}, {t: 勿}, {t: 伐}]   # 果而勿矜果而勿伐
+      - tokens: [{t: 果}, {t: 而}, {t: 勿}, {t: 驕}]   # 果而勿驕
+      - tokens: [{t: 果}, {t: 而}, {t: 不}, {t: 得}, {t: 已}]   # 果而不得已
+      - tokens: [{t: 果}, {t: 而}, {t: 勿}, {t: 強}]   # 果而勿強
+      - tokens: [{t: 物}, {t: 壯}, {t: 則}, {t: 老}, {t: 是, caesura: true}, {t: 謂}, {t: 不}, {t: 道, oc: 2, tang: 2}]   # 物壯則老是謂不道
+      - tokens: [{t: 不}, {t: 道, oc: 2, tang: 2}, {t: 早}, {t: 已}]   # 不道早已
+  - id: "31"
+    title: "Chapter 31: fine weapons"
+    lines:
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 佳}, {t: 兵}, {t: 者}, {t: 不, caesura: true}, {t: 祥}, {t: 之}, {t: 器}]   # 夫佳兵者不祥之器
+      - tokens: [{t: 物}, {t: 或}, {t: 惡, oc: 2, tang: 2, mandarin: wù}, {t: 之}]   # 物或惡之
+      - tokens: [{t: 故}, {t: 有}, {t: 道, oc: 2, tang: 2}, {t: 者}, {t: 不}, {t: 處, tang: 2, mandarin: chǔ}]   # 故有道者不處
+      - tokens: [{t: 君}, {t: 子, oc: 2}, {t: 居}, {t: 則}, {t: 貴}, {t: 左}]   # 君子居則貴左
+      - tokens: [{t: 用}, {t: 兵}, {t: 則}, {t: 貴}, {t: 右}]   # 用兵則貴右
+      - tokens: [{t: 兵}, {t: 者}, {t: 不}, {t: 祥}, {t: 之}, {t: 器}]   # 兵者不祥之器
+      - tokens: [{t: 非}, {t: 君}, {t: 子, oc: 2}, {t: 之}, {t: 器}]   # 非君子之器
+      - tokens: [{t: 不}, {t: 得}, {t: 已}, {t: 而}, {t: 用}, {t: 之}]   # 不得已而用之
+      - tokens: [{t: 恬}, {t: 淡, tang: 2}, {t: 為, mandarin: wéi}, {t: 上, oc: 3}]   # 恬淡為上
+      - tokens: [{t: 勝, oc: 2}, {t: 而}, {t: 不}, {t: 美}, {t: 而, caesura: true}, {t: 美}, {t: 之}, {t: 者}]   # 勝而不美而美之者
+      - tokens: [{t: 是}, {t: 樂}, {t: 殺}, {t: 人}]   # 是樂殺人
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 樂}, {t: 殺}, {t: 人}, {t: 者}]   # 夫樂殺人者
+      - tokens: [{t: 則}, {t: 不}, {t: 可}, {t: 以}, {t: 得}, {t: 志}, {t: 於, oc: 2}, {t: 天}, {t: 下, tang: 2}, {t: 矣}]   # 則不可以得志於天下矣
+      - tokens: [{t: 吉}, {t: 事}, {t: 尚}, {t: 左}, {t: 凶, caesura: true}, {t: 事}, {t: 尚}, {t: 右}]   # 吉事尚左凶事尚右
+      - tokens: [{t: 偏}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 軍}, {t: 居}, {t: 左}, {t: 上, oc: 3, caesura: true}, {t: 將, oc: 2, tang: 2, mandarin: jiàng}, {t: 軍}, {t: 居}, {t: 右}]   # 偏將軍居左上將軍居右
+      - tokens: [{t: 言}, {t: 以}, {t: 喪, mandarin: sāng}, {t: 禮}, {t: 處, tang: 2, mandarin: chǔ}, {t: 之}]   # 言以喪禮處之
+      - tokens: [{t: 殺}, {t: 人}, {t: 之}, {t: 眾}]   # 殺人之眾
+      - tokens: [{t: 以}, {t: 哀}, {t: 悲}, {t: 泣}, {t: 之}]   # 以哀悲泣之
+      - tokens: [{t: 戰}, {t: 勝, oc: 2}, {t: 以}, {t: 喪, mandarin: sāng}, {t: 禮}, {t: 處, tang: 2, mandarin: chǔ}, {t: 之}]   # 戰勝以喪禮處之
+  - id: "32"
+    title: "Chapter 32: the Way without a name"
+    lines:
+      - tokens: [{t: 道, oc: 2, tang: 2}, {t: 常}, {t: 無}, {t: 名}]   # 道常無名
+      - tokens: [{t: 樸}, {t: 雖}, {t: 小}]   # 樸雖小
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 莫}, {t: 能, oc: 3}, {t: 臣}, {t: 也}]   # 天下莫能臣也
+      - tokens: [{t: 侯}, {t: 王}, {t: 若}, {t: 能, oc: 3}, {t: 守}, {t: 之}]   # 侯王若能守之
+      - rhyme: "A"
+        tokens: [{t: 萬}, {t: 物}, {t: 將}, {t: 自}, {t: 賓}]   # 萬物將自賓
+      - tokens: [{t: 天}, {t: 地, mandarin: dì}, {t: 相}, {t: 合, oc: 2}, {t: 以, caesura: true}, {t: 降}, {t: 甘}, {t: 露}]   # 天地相合以降甘露
+      - rhyme: "A"
+        tokens: [{t: 民}, {t: 莫}, {t: 之}, {t: 令, oc: 3}, {t: 而}, {t: 自}, {t: 均}]   # 民莫之令而自均
+      - rhyme: "B"
+        tokens: [{t: 始}, {t: 制}, {t: 有}, {t: 名}, {t: 名, caesura: true}, {t: 亦, oc: 2}, {t: 既}, {t: 有}]   # 始制有名名亦既有
+      - rhyme: "B"
+        tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 亦, oc: 2}, {t: 將}, {t: 知}, {t: 止}]   # 夫亦將知止
+      - rhyme: "B"
+        tokens: [{t: 知}, {t: 止}, {t: 所}, {t: 以}, {t: 不}, {t: 殆}]   # 知止所以不殆
+      - tokens: [{t: 譬}, {t: 道, oc: 2, tang: 2}, {t: 之}, {t: 在}, {t: 天}, {t: 下, tang: 2}]   # 譬道之在天下
+      - rhyme: "B"
+        tokens: [{t: 猶}, {t: 川}, {t: 谷}, {t: 之}, {t: 於, oc: 2}, {t: 江}, {t: 海}]   # 猶川谷之於江海
+  - id: "33"
+    title: "Chapter 33: knowing others, knowing oneself"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 知}, {t: 人}, {t: 者}, {t: 智}, {t: 自, caesura: true}, {t: 知}, {t: 者}, {t: 明}]   # 知人者智自知者明
+      - rhyme: "B"
+        tokens: [{t: 勝, oc: 2}, {t: 人}, {t: 者}, {t: 有}, {t: 力}]   # 勝人者有力
+      - rhyme: "A"
+        tokens: [{t: 自}, {t: 勝, oc: 2}, {t: 者}, {t: 強}]   # 自勝者強
+      - rhyme: "B"
+        tokens: [{t: 知}, {t: 足, oc: 2}, {t: 者}, {t: 富}]   # 知足者富
+      - rhyme: "C"
+        tokens: [{t: 強, oc: 2, tang: 2, mandarin: qiǎng}, {t: 行, oc: 2}, {t: 者}, {t: 有}, {t: 志}]   # 強行者有志
+      - rhyme: "C"
+        tokens: [{t: 不}, {t: 失}, {t: 其}, {t: 所}, {t: 者}, {t: 久}]   # 不失其所者久
+      - tokens: [{t: 死}, {t: 而}, {t: 不}, {t: 亡}, {t: 者}, {t: 壽, oc: 2}]   # 死而不亡者壽
+  - id: "34"
+    title: "Chapter 34: the great Way floods"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 大}, {t: 道, oc: 2, tang: 2}, {t: 氾}, {t: 兮}, {t: 其, caesura: true}, {t: 可}, {t: 左}, {t: 右, oc: 2}]   # 大道氾兮其可左右
+      - rhyme: "A"
+        tokens: [{t: 萬}, {t: 物}, {t: 恃}, {t: 之}, {t: 而}, {t: 生}, {t: 而}, {t: 不}, {t: 辭}]   # 萬物恃之而生而不辭
+      - rhyme: "A"
+        tokens: [{t: 功}, {t: 成}, {t: 不}, {t: 名}, {t: 有}]   # 功成不名有
+      - tokens: [{t: 衣, oc: 2, tang: 2, mandarin: yì}, {t: 養, oc: 2}, {t: 萬}, {t: 物}, {t: 而}, {t: 不}, {t: 為, mandarin: wéi}, {t: 主}]   # 衣養萬物而不為主
+      - tokens: [{t: 常}, {t: 無}, {t: 欲}]   # 常無欲
+      - tokens: [{t: 可}, {t: 名}, {t: 於, oc: 2}, {t: 小}]   # 可名於小
+      - tokens: [{t: 萬}, {t: 物}, {t: 歸}, {t: 焉, oc: 2, tang: 2}, {t: 而}, {t: 不}, {t: 為, mandarin: wéi}, {t: 主}]   # 萬物歸焉而不為主
+      - tokens: [{t: 可}, {t: 名}, {t: 為, mandarin: wéi}, {t: 大}]   # 可名為大
+      - tokens: [{t: 以}, {t: 其}, {t: 終}, {t: 不}, {t: 自}, {t: 為, mandarin: wéi}, {t: 大}]   # 以其終不自為大
+      - tokens: [{t: 故}, {t: 能, oc: 3}, {t: 成, oc: 2}, {t: 其}, {t: 大}]   # 故能成其大
+  - id: "35"
+    title: "Chapter 35: holding the great image"
+    lines:
+      - tokens: [{t: 執}, {t: 大}, {t: 象}, {t: 天, caesura: true}, {t: 下, tang: 2}, {t: 往}]   # 執大象天下往
+      - rhyme: "A"
+        tokens: [{t: 往}, {t: 而}, {t: 不}, {t: 害}]   # 往而不害
+      - rhyme: "A"
+        tokens: [{t: 安}, {t: 平, oc: 2}, {t: 太}]   # 安平太
+      - tokens: [{t: 樂, oc: 4, tang: 2, mandarin: yuè}, {t: 與}, {t: 餌}, {t: 過, oc: 3, tang: 2, caesura: true}, {t: 客}, {t: 止}]   # 樂與餌過客止
+      - tokens: [{t: 道, oc: 2, tang: 2}, {t: 之}, {t: 出}, {t: 口}]   # 道之出口
+      - tokens: [{t: 淡, tang: 2}, {t: 乎}, {t: 其}, {t: 無}, {t: 味}, {t: 視, caesura: true}, {t: 之}, {t: 不}, {t: 足, oc: 2}, {t: 見}]   # 淡乎其無味視之不足見
+      - tokens: [{t: 聽}, {t: 之}, {t: 不}, {t: 足, oc: 2}, {t: 聞}, {t: 用, caesura: true}, {t: 之}, {t: 不}, {t: 足, oc: 2}, {t: 既}]   # 聽之不足聞用之不足既
+  - id: "36"
+    title: "Chapter 36: the soft and weak overcome"
+    lines:
+      - tokens: [{t: 將}, {t: 欲}, {t: 歙, mandarin: xī}, {t: 之}, {t: 必, caesura: true}, {t: 固}, {t: 張}, {t: 之}]   # 將欲歙之必固張之
+      - tokens: [{t: 將}, {t: 欲}, {t: 弱}, {t: 之}, {t: 必, caesura: true}, {t: 固}, {t: 強}, {t: 之}]   # 將欲弱之必固強之
+      - tokens: [{t: 將}, {t: 欲}, {t: 廢}, {t: 之}, {t: 必, caesura: true}, {t: 固}, {t: 興, tang: 2, mandarin: xīng}, {t: 之}]   # 將欲廢之必固興之
+      - tokens: [{t: 將}, {t: 欲}, {t: 奪}, {t: 之}, {t: 必, caesura: true}, {t: 固}, {t: 與}, {t: 之}]   # 將欲奪之必固與之
+      - rhyme: "A"
+        tokens: [{t: 是}, {t: 謂}, {t: 微}, {t: 明}]   # 是謂微明
+      - rhyme: "A"
+        tokens: [{t: 柔}, {t: 弱}, {t: 勝, oc: 2}, {t: 剛}, {t: 強}]   # 柔弱勝剛強
+      - rhyme: "B"
+        tokens: [{t: 魚}, {t: 不}, {t: 可}, {t: 脫, oc: 2}, {t: 於, oc: 2}, {t: 淵}]   # 魚不可脫於淵
+      - rhyme: "B"
+        tokens: [{t: 國}, {t: 之}, {t: 利}, {t: 器}, {t: 不}, {t: 可}, {t: 以}, {t: 示}, {t: 人}]   # 國之利器不可以示人
+  - id: "37"
+    title: "Chapter 37: the Way constantly without acting"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 道, oc: 2, tang: 2}, {t: 常}, {t: 無}, {t: 為, mandarin: wéi}, {t: 而}, {t: 無}, {t: 不}, {t: 為, mandarin: wéi}]   # 道常無為而無不為
+      - tokens: [{t: 侯}, {t: 王}, {t: 若}, {t: 能, oc: 3}, {t: 守}, {t: 之}]   # 侯王若能守之
+      - rhyme: "A"
+        tokens: [{t: 萬}, {t: 物}, {t: 將}, {t: 自}, {t: 化}]   # 萬物將自化
+      - tokens: [{t: 化}, {t: 而}, {t: 欲}, {t: 作}]   # 化而欲作
+      - rhyme: "B"
+        tokens: [{t: 吾}, {t: 將}, {t: 鎮}, {t: 之}, {t: 以}, {t: 無}, {t: 名}, {t: 之}, {t: 樸}]   # 吾將鎮之以無名之樸
+      - rhyme: "B"
+        tokens: [{t: 無}, {t: 名}, {t: 之}, {t: 樸}]   # 無名之樸
+      - rhyme: "B"
+        tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 亦, oc: 2}, {t: 將}, {t: 無}, {t: 欲}]   # 夫亦將無欲
+      - tokens: [{t: 不}, {t: 欲}, {t: 以}, {t: 靜}]   # 不欲以靜
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 將}, {t: 自}, {t: 定}]   # 天下將自定
+  - id: "38"
+    title: "Chapter 38: upper virtue and lower virtue"
+    lines:
+      - tokens: [{t: 上, oc: 3}, {t: 德}, {t: 不}, {t: 德}, {t: 是, caesura: true}, {t: 以}, {t: 有}, {t: 德}]   # 上德不德是以有德
+      - tokens: [{t: 下, tang: 2}, {t: 德}, {t: 不}, {t: 失}, {t: 德}]   # 下德不失德
+      - tokens: [{t: 是}, {t: 以}, {t: 無}, {t: 德}]   # 是以無德
+      - tokens: [{t: 上, oc: 3}, {t: 德}, {t: 無}, {t: 為, mandarin: wéi}, {t: 而}, {t: 無}, {t: 以}, {t: 為, mandarin: wéi}]   # 上德無為而無以為
+      - tokens: [{t: 下, tang: 2}, {t: 德}, {t: 為, mandarin: wéi}, {t: 之}, {t: 而}, {t: 有}, {t: 以}, {t: 為, mandarin: wéi}]   # 下德為之而有以為
+      - tokens: [{t: 上, oc: 3}, {t: 仁}, {t: 為, mandarin: wéi}, {t: 之}, {t: 而}, {t: 無}, {t: 以}, {t: 為, mandarin: wéi}]   # 上仁為之而無以為
+      - tokens: [{t: 上, oc: 3}, {t: 義}, {t: 為, mandarin: wéi}, {t: 之}, {t: 而}, {t: 有}, {t: 以}, {t: 為, mandarin: wéi}]   # 上義為之而有以為
+      - tokens: [{t: 上, oc: 3}, {t: 禮}, {t: 為, mandarin: wéi}, {t: 之}, {t: 而}, {t: 莫}, {t: 之}, {t: 應, tang: 2}]   # 上禮為之而莫之應
+      - tokens: [{t: 則}, {t: 攘, oc: 3}, {t: 臂}, {t: 而}, {t: 扔}, {t: 之}]   # 則攘臂而扔之
+      - tokens: [{t: 故}, {t: 失}, {t: 道, oc: 2, tang: 2}, {t: 而}, {t: 後}, {t: 德}]   # 故失道而後德
+      - tokens: [{t: 失}, {t: 德}, {t: 而}, {t: 後}, {t: 仁}, {t: 失, caesura: true}, {t: 仁}, {t: 而}, {t: 後}, {t: 義}]   # 失德而後仁失仁而後義
+      - tokens: [{t: 失}, {t: 義}, {t: 而}, {t: 後}, {t: 禮}]   # 失義而後禮
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 禮}, {t: 者}]   # 夫禮者
+      - tokens: [{t: 忠}, {t: 信}, {t: 之}, {t: 薄, mandarin: bó}, {t: 而, caesura: true}, {t: 亂}, {t: 之}, {t: 首}]   # 忠信之薄而亂之首
+      - tokens: [{t: 前}, {t: 識}, {t: 者}, {t: 道, oc: 2, tang: 2, caesura: true}, {t: 之}, {t: 華, mandarin: huā}]   # 前識者道之華
+      - tokens: [{t: 而}, {t: 愚}, {t: 之}, {t: 始}]   # 而愚之始
+      - tokens: [{t: 是}, {t: 以}, {t: 大}, {t: 丈}, {t: 夫}, {t: 處, tang: 2, mandarin: chǔ}, {t: 其}, {t: 厚, tang: 2}]   # 是以大丈夫處其厚
+      - tokens: [{t: 不}, {t: 居}, {t: 其}, {t: 薄, mandarin: bó}]   # 不居其薄
+      - tokens: [{t: 處, tang: 2, mandarin: chǔ}, {t: 其}, {t: 實}]   # 處其實
+      - tokens: [{t: 不}, {t: 居}, {t: 其}, {t: 華, mandarin: huā}]   # 不居其華
+      - tokens: [{t: 故}, {t: 去}, {t: 彼}, {t: 取, oc: 2}, {t: 此}]   # 故去彼取此
+  - id: "39"
+    title: "Chapter 39: getting the one"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 昔}, {t: 之}, {t: 得}, {t: 一}, {t: 者}, {t: 天, caesura: true}, {t: 得}, {t: 一}, {t: 以}, {t: 清}]   # 昔之得一者天得一以清
+      - rhyme: "A"
+        tokens: [{t: 地, mandarin: dì}, {t: 得}, {t: 一}, {t: 以}, {t: 寧}, {t: 神, caesura: true}, {t: 得}, {t: 一}, {t: 以}, {t: 靈}]   # 地得一以寧神得一以靈
+      - rhyme: "A"
+        tokens: [{t: 谷}, {t: 得}, {t: 一}, {t: 以}, {t: 盈}]   # 谷得一以盈
+      - rhyme: "A"
+        tokens: [{t: 萬}, {t: 物}, {t: 得}, {t: 一}, {t: 以}, {t: 生}]   # 萬物得一以生
+      - rhyme: "A"
+        tokens: [{t: 侯}, {t: 王}, {t: 得}, {t: 一}, {t: 以}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 貞}]   # 侯王得一以為天下貞
+      - tokens: [{t: 其}, {t: 致}, {t: 之}]   # 其致之
+      - rhyme: "B"
+        tokens: [{t: 天}, {t: 無}, {t: 以}, {t: 清}, {t: 將}, {t: 恐}, {t: 裂}]   # 天無以清將恐裂
+      - rhyme: "B"
+        tokens: [{t: 地, mandarin: dì}, {t: 無}, {t: 以}, {t: 寧}, {t: 將}, {t: 恐}, {t: 發}]   # 地無以寧將恐發
+      - rhyme: "B"
+        tokens: [{t: 神}, {t: 無}, {t: 以}, {t: 靈}, {t: 將}, {t: 恐}, {t: 歇}]   # 神無以靈將恐歇
+      - rhyme: "B"
+        tokens: [{t: 谷}, {t: 無}, {t: 以}, {t: 盈}, {t: 將}, {t: 恐}, {t: 竭}]   # 谷無以盈將恐竭
+      - tokens: [{t: 萬}, {t: 物}, {t: 無}, {t: 以}, {t: 生}, {t: 將}, {t: 恐}, {t: 滅}]   # 萬物無以生將恐滅
+      - rhyme: "B"
+        tokens: [{t: 侯}, {t: 王}, {t: 無}, {t: 以}, {t: 貴}, {t: 高}, {t: 將}, {t: 恐}, {t: 蹶}]   # 侯王無以貴高將恐蹶
+      - tokens: [{t: 故}, {t: 貴}, {t: 以}, {t: 賤}, {t: 為, mandarin: wéi}, {t: 本}]   # 故貴以賤為本
+      - tokens: [{t: 高}, {t: 以}, {t: 下, tang: 2}, {t: 為, mandarin: wéi}, {t: 基}]   # 高以下為基
+      - tokens: [{t: 是}, {t: 以}, {t: 侯}, {t: 王}, {t: 自}, {t: 稱}, {t: 孤}]   # 是以侯王自稱孤
+      - tokens: [{t: 寡}, {t: 不}, {t: 穀}]   # 寡不穀
+      - tokens: [{t: 此}, {t: 非}, {t: 以}, {t: 賤}, {t: 為, mandarin: wéi}, {t: 本}, {t: 邪, oc: 4, mandarin: yé}]   # 此非以賤為本邪
+      - tokens: [{t: 非}, {t: 乎}]   # 非乎
+      - tokens: [{t: 故}, {t: 致}, {t: 數, tang: 2, mandarin: shǔ}, {t: 輿}, {t: 無}, {t: 輿}, {t: 不, caesura: true}, {t: 欲}, {t: 琭}, {t: 琭}, {t: 如}, {t: 玉}]   # 故致數輿無輿不欲琭琭如玉
+      - tokens: [{t: 珞}, {t: 珞}, {t: 如}, {t: 石}]   # 珞珞如石
+  - id: "40"
+    title: "Chapter 40: returning is the Way's movement"
+    lines:
+      - tokens: [{t: 反, oc: 2}, {t: 者}, {t: 道, oc: 2, tang: 2}, {t: 之}, {t: 動}, {t: 弱, caesura: true}, {t: 者}, {t: 道, oc: 2, tang: 2}, {t: 之}, {t: 用}]   # 反者道之動弱者道之用
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 萬}, {t: 物}, {t: 生}, {t: 於, oc: 2}, {t: 有}]   # 天下萬物生於有
+      - tokens: [{t: 有}, {t: 生}, {t: 於, oc: 2}, {t: 無}]   # 有生於無
+  - id: "41"
+    title: "Chapter 41: hearing the Way"
+    lines:
+      - tokens: [{t: 上, oc: 3}, {t: 士}, {t: 聞}, {t: 道, oc: 2, tang: 2}, {t: 勤, caesura: true}, {t: 而}, {t: 行, oc: 2}, {t: 之}]   # 上士聞道勤而行之
+      - tokens: [{t: 中, tang: 2}, {t: 士}, {t: 聞}, {t: 道, oc: 2, tang: 2}, {t: 若, caesura: true}, {t: 存}, {t: 若}, {t: 亡}]   # 中士聞道若存若亡
+      - tokens: [{t: 下, tang: 2}, {t: 士}, {t: 聞}, {t: 道, oc: 2, tang: 2}]   # 下士聞道
+      - tokens: [{t: 大}, {t: 笑}, {t: 之}]   # 大笑之
+      - tokens: [{t: 不}, {t: 笑}, {t: 不}, {t: 足, oc: 2}, {t: 以}, {t: 為, mandarin: wéi}, {t: 道, oc: 2, tang: 2}]   # 不笑不足以為道
+      - tokens: [{t: 故}, {t: 建}, {t: 言}, {t: 有}, {t: 之}]   # 故建言有之
+      - tokens: [{t: 明}, {t: 道, oc: 2, tang: 2}, {t: 若}, {t: 昧}, {t: 進, caesura: true}, {t: 道, oc: 2, tang: 2}, {t: 若}, {t: 退}]   # 明道若昧進道若退
+      - rhyme: "A"
+        tokens: [{t: 夷}, {t: 道, oc: 2, tang: 2}, {t: 若}, {t: 纇}, {t: 上, oc: 3, caesura: true}, {t: 德}, {t: 若}, {t: 谷}]   # 夷道若纇上德若谷
+      - rhyme: "A"
+        tokens: [{t: 大}, {t: 白}, {t: 若}, {t: 辱}]   # 大白若辱
+      - rhyme: "A"
+        tokens: [{t: 廣}, {t: 德}, {t: 若}, {t: 不}, {t: 足, oc: 2}]   # 廣德若不足
+      - tokens: [{t: 建}, {t: 德}, {t: 若}, {t: 偷}, {t: 質, oc: 2, caesura: true}, {t: 真}, {t: 若}, {t: 渝}]   # 建德若偷質真若渝
+      - rhyme: "B"
+        tokens: [{t: 大}, {t: 方}, {t: 無}, {t: 隅}, {t: 大, caesura: true}, {t: 器}, {t: 晚}, {t: 成}]   # 大方無隅大器晚成
+      - rhyme: "B"
+        tokens: [{t: 大}, {t: 音}, {t: 希}, {t: 聲}, {t: 大, caesura: true}, {t: 象}, {t: 無}, {t: 形}]   # 大音希聲大象無形
+      - rhyme: "B"
+        tokens: [{t: 道, oc: 2, tang: 2}, {t: 隱}, {t: 無}, {t: 名}]   # 道隱無名
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 道, oc: 2, tang: 2}]   # 夫唯道
+      - rhyme: "B"
+        tokens: [{t: 善}, {t: 貸}, {t: 且, oc: 2}, {t: 成, oc: 2}]   # 善貸且成
+  - id: "42"
+    title: "Chapter 42: the Way gives birth to one"
+    lines:
+      - tokens: [{t: 道, oc: 2, tang: 2}, {t: 生}, {t: 一}, {t: 一, caesura: true}, {t: 生}, {t: 二}]   # 道生一一生二
+      - tokens: [{t: 二}, {t: 生}, {t: 三}]   # 二生三
+      - tokens: [{t: 三}, {t: 生}, {t: 萬}, {t: 物}]   # 三生萬物
+      - tokens: [{t: 萬}, {t: 物}, {t: 負}, {t: 陰}, {t: 而}, {t: 抱}, {t: 陽}]   # 萬物負陰而抱陽
+      - tokens: [{t: 沖}, {t: 氣}, {t: 以}, {t: 為, mandarin: wéi}, {t: 和}]   # 沖氣以為和
+      - tokens: [{t: 人}, {t: 之}, {t: 所}, {t: 惡, oc: 2, tang: 2, mandarin: wù}]   # 人之所惡
+      - tokens: [{t: 唯}, {t: 孤}, {t: 寡}]   # 唯孤寡
+      - tokens: [{t: 不}, {t: 穀}, {t: 而}, {t: 王}, {t: 公}, {t: 以}, {t: 為, mandarin: wéi}, {t: 稱}]   # 不穀而王公以為稱
+      - tokens: [{t: 故}, {t: 物}, {t: 或}, {t: 損}, {t: 之}, {t: 而}, {t: 益}]   # 故物或損之而益
+      - tokens: [{t: 或}, {t: 益}, {t: 之}, {t: 而}, {t: 損}]   # 或益之而損
+      - tokens: [{t: 人}, {t: 之}, {t: 所}, {t: 教, mandarin: jiāo}, {t: 我, caesura: true}, {t: 亦, oc: 2}, {t: 教, mandarin: jiāo}, {t: 之}]   # 人之所教我亦教之
+      - tokens: [{t: 強}, {t: 梁}, {t: 者}, {t: 不}, {t: 得}, {t: 其}, {t: 死}]   # 強梁者不得其死
+      - tokens: [{t: 吾}, {t: 將}, {t: 以}, {t: 為, mandarin: wéi}, {t: 教, oc: 2, tang: 2}, {t: 父, oc: 2}]   # 吾將以為教父
+  - id: "43"
+    title: "Chapter 43: the softest under heaven"
+    lines:
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 之}, {t: 至}, {t: 柔}]   # 天下之至柔
+      - tokens: [{t: 馳}, {t: 騁}, {t: 天}, {t: 下, tang: 2}, {t: 之}, {t: 至}, {t: 堅}]   # 馳騁天下之至堅
+      - tokens: [{t: 無}, {t: 有}, {t: 入}, {t: 無}, {t: 間}]   # 無有入無間
+      - tokens: [{t: 吾}, {t: 是}, {t: 以}, {t: 知}, {t: 無}, {t: 為, mandarin: wéi}, {t: 之}, {t: 有}, {t: 益}]   # 吾是以知無為之有益
+      - tokens: [{t: 不}, {t: 言}, {t: 之}, {t: 教, oc: 2, tang: 2}, {t: 無, caesura: true}, {t: 為, mandarin: wéi}, {t: 之}, {t: 益}]   # 不言之教無為之益
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 希}, {t: 及}, {t: 之}]   # 天下希及之
+  - id: "44"
+    title: "Chapter 44: name or self"
+    lines:
+      - tokens: [{t: 名}, {t: 與}, {t: 身}, {t: 孰}, {t: 親}]   # 名與身孰親
+      - tokens: [{t: 身}, {t: 與}, {t: 貨}, {t: 孰}, {t: 多}]   # 身與貨孰多
+      - rhyme: "A"
+        tokens: [{t: 得}, {t: 與}, {t: 亡}, {t: 孰}, {t: 病}]   # 得與亡孰病
+      - tokens: [{t: 是}, {t: 故}, {t: 甚}, {t: 愛}, {t: 必}, {t: 大}, {t: 費}]   # 是故甚愛必大費
+      - rhyme: "A"
+        tokens: [{t: 多}, {t: 藏}, {t: 必}, {t: 厚, tang: 2}, {t: 亡}]   # 多藏必厚亡
+      - rhyme: "B"
+        tokens: [{t: 知}, {t: 足, oc: 2}, {t: 不}, {t: 辱}, {t: 知, caesura: true}, {t: 止}, {t: 不}, {t: 殆}]   # 知足不辱知止不殆
+      - rhyme: "B"
+        tokens: [{t: 可}, {t: 以}, {t: 長, mandarin: cháng}, {t: 久}]   # 可以長久
+  - id: "45"
+    title: "Chapter 45: great completion seems lacking"
+    lines:
+      - tokens: [{t: 大}, {t: 成}, {t: 若}, {t: 缺}, {t: 其, caesura: true}, {t: 用}, {t: 不}, {t: 弊}]   # 大成若缺其用不弊
+      - tokens: [{t: 大}, {t: 盈}, {t: 若}, {t: 沖}, {t: 其, caesura: true}, {t: 用}, {t: 不}, {t: 窮, oc: 2}]   # 大盈若沖其用不窮
+      - tokens: [{t: 大}, {t: 直}, {t: 若}, {t: 屈}, {t: 其, caesura: true}, {t: 用}, {t: 不}, {t: 居}]   # 大直若屈其用不居
+      - tokens: [{t: 大}, {t: 巧}, {t: 若}, {t: 拙}, {t: 其, caesura: true}, {t: 用}, {t: 不}, {t: 輟}]   # 大巧若拙其用不輟
+      - tokens: [{t: 大}, {t: 辯}, {t: 若}, {t: 訥}, {t: 其, caesura: true}, {t: 用}, {t: 不}, {t: 差, mandarin: chā}]   # 大辯若訥其用不差
+      - tokens: [{t: 躁}, {t: 勝, oc: 2}, {t: 寒}, {t: 靜, caesura: true}, {t: 勝, oc: 2}, {t: 熱}]   # 躁勝寒靜勝熱
+      - tokens: [{t: 清}, {t: 靜}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 正, oc: 2}]   # 清靜為天下正
+  - id: "46"
+    title: "Chapter 46: knowing what is enough"
+    lines:
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 有}, {t: 道, oc: 2, tang: 2}]   # 天下有道
+      - tokens: [{t: 卻}, {t: 走}, {t: 馬}, {t: 以}, {t: 糞}]   # 卻走馬以糞
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 無}, {t: 道, oc: 2, tang: 2}]   # 天下無道
+      - tokens: [{t: 戎}, {t: 馬}, {t: 生}, {t: 於, oc: 2}, {t: 郊}]   # 戎馬生於郊
+      - tokens: [{t: 禍}, {t: 莫}, {t: 大}, {t: 於, oc: 2}, {t: 不}, {t: 知}, {t: 足, oc: 2}]   # 禍莫大於不知足
+      - tokens: [{t: 咎}, {t: 莫}, {t: 大}, {t: 於, oc: 2}, {t: 欲}, {t: 得}]   # 咎莫大於欲得
+      - tokens: [{t: 故}, {t: 知}, {t: 足, oc: 2}, {t: 之}, {t: 足, oc: 2}]   # 故知足之足
+      - tokens: [{t: 常}, {t: 足, oc: 2}, {t: 矣}]   # 常足矣
+  - id: "47"
+    title: "Chapter 47: without going out the door"
+    lines:
+      - tokens: [{t: 不}, {t: 出}, {t: 戶}, {t: 知, caesura: true}, {t: 天}, {t: 下, tang: 2}]   # 不出戶知天下
+      - tokens: [{t: 不}, {t: 闚}, {t: 牖}, {t: 見, caesura: true}, {t: 天}, {t: 道, oc: 2, tang: 2}]   # 不闚牖見天道
+      - tokens: [{t: 其}, {t: 出}, {t: 彌}, {t: 遠}, {t: 其, caesura: true}, {t: 知}, {t: 彌}, {t: 少, tang: 2}]   # 其出彌遠其知彌少
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 不}, {t: 行, oc: 2}, {t: 而}, {t: 知}]   # 是以聖人不行而知
+      - tokens: [{t: 不}, {t: 見}, {t: 而}, {t: 名}, {t: 不, caesura: true}, {t: 為, mandarin: wéi}, {t: 而}, {t: 成, oc: 2}]   # 不見而名不為而成
+  - id: "48"
+    title: "Chapter 48: pursuing learning, pursuing the Way"
+    lines:
+      - tokens: [{t: 為, mandarin: wéi}, {t: 學}, {t: 日}, {t: 益}, {t: 為, mandarin: wéi, caesura: true}, {t: 道, oc: 2, tang: 2}, {t: 日}, {t: 損}]   # 為學日益為道日損
+      - tokens: [{t: 損}, {t: 之}, {t: 又}, {t: 損}]   # 損之又損
+      - tokens: [{t: 以}, {t: 至}, {t: 於, oc: 2}, {t: 無}, {t: 為, mandarin: wéi}]   # 以至於無為
+      - tokens: [{t: 無}, {t: 為, mandarin: wéi}, {t: 而}, {t: 無}, {t: 不}, {t: 為, mandarin: wéi}]   # 無為而無不為
+      - tokens: [{t: 取, oc: 2}, {t: 天}, {t: 下, tang: 2}, {t: 常}, {t: 以}, {t: 無}, {t: 事}]   # 取天下常以無事
+      - tokens: [{t: 及}, {t: 其}, {t: 有}, {t: 事}]   # 及其有事
+      - tokens: [{t: 不}, {t: 足, oc: 2}, {t: 以}, {t: 取, oc: 2}, {t: 天}, {t: 下, tang: 2}]   # 不足以取天下
+  - id: "49"
+    title: "Chapter 49: the sage has no constant heart"
+    lines:
+      - tokens: [{t: 聖}, {t: 人}, {t: 無}, {t: 常}, {t: 心}]   # 聖人無常心
+      - tokens: [{t: 以}, {t: 百}, {t: 姓}, {t: 心}, {t: 為, mandarin: wéi}, {t: 心}]   # 以百姓心為心
+      - tokens: [{t: 善}, {t: 者}, {t: 吾}, {t: 善}, {t: 之}]   # 善者吾善之
+      - tokens: [{t: 不}, {t: 善}, {t: 者}]   # 不善者
+      - tokens: [{t: 吾}, {t: 亦, oc: 2}, {t: 善}, {t: 之}]   # 吾亦善之
+      - tokens: [{t: 德}, {t: 善}]   # 德善
+      - tokens: [{t: 信}, {t: 者}, {t: 吾}, {t: 信}, {t: 之}]   # 信者吾信之
+      - tokens: [{t: 不}, {t: 信}, {t: 者}]   # 不信者
+      - tokens: [{t: 吾}, {t: 亦, oc: 2}, {t: 信}, {t: 之}]   # 吾亦信之
+      - tokens: [{t: 德}, {t: 信}]   # 德信
+      - tokens: [{t: 聖}, {t: 人}, {t: 在}, {t: 天}, {t: 下, tang: 2}, {t: 歙, mandarin: xī}, {t: 歙, mandarin: xī}]   # 聖人在天下歙歙
+      - tokens: [{t: 為, oc: 2}, {t: 天}, {t: 下, tang: 2}, {t: 渾}, {t: 其}, {t: 心}]   # 為天下渾其心
+      - tokens: [{t: 百}, {t: 姓}, {t: 皆}, {t: 注}, {t: 其}, {t: 耳}, {t: 目}]   # 百姓皆注其耳目
+      - tokens: [{t: 聖}, {t: 人}, {t: 皆}, {t: 孩}, {t: 之}]   # 聖人皆孩之
+  - id: "50"
+    title: "Chapter 50: out into life, in to death"
+    lines:
+      - tokens: [{t: 出}, {t: 生}, {t: 入}, {t: 死}]   # 出生入死
+      - tokens: [{t: 生}, {t: 之}, {t: 徒}, {t: 十, caesura: true}, {t: 有}, {t: 三}]   # 生之徒十有三
+      - tokens: [{t: 死}, {t: 之}, {t: 徒}, {t: 十, caesura: true}, {t: 有}, {t: 三}]   # 死之徒十有三
+      - tokens: [{t: 人}, {t: 之}, {t: 生}]   # 人之生
+      - tokens: [{t: 動}, {t: 之}, {t: 死}, {t: 地, mandarin: dì}, {t: 亦, oc: 2, caesura: true}, {t: 十}, {t: 有}, {t: 三}]   # 動之死地亦十有三
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 何}, {t: 故}]   # 夫何故
+      - tokens: [{t: 以}, {t: 其}, {t: 生}, {t: 生}, {t: 之}, {t: 厚, tang: 2}]   # 以其生生之厚
+      - tokens: [{t: 蓋}, {t: 聞}, {t: 善}, {t: 攝}, {t: 生}, {t: 者}, {t: 陸, caesura: true}, {t: 行, oc: 2}, {t: 不}, {t: 遇}, {t: 兕}, {t: 虎}]   # 蓋聞善攝生者陸行不遇兕虎
+      - tokens: [{t: 入}, {t: 軍}, {t: 不}, {t: 被, oc: 3, mandarin: pī}, {t: 甲}, {t: 兵}]   # 入軍不被甲兵
+      - tokens: [{t: 兕}, {t: 無}, {t: 所}, {t: 投}, {t: 其}, {t: 角}, {t: 虎, caesura: true}, {t: 無}, {t: 所}, {t: 措}, {t: 其}, {t: 爪}]   # 兕無所投其角虎無所措其爪
+      - tokens: [{t: 兵}, {t: 無}, {t: 所}, {t: 容}, {t: 其}, {t: 刃}]   # 兵無所容其刃
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 何}, {t: 故}]   # 夫何故
+      - tokens: [{t: 以}, {t: 其}, {t: 無}, {t: 死}, {t: 地, mandarin: dì}]   # 以其無死地
+  - id: "51"
+    title: "Chapter 51: the Way gives them birth"
+    lines:
+      - tokens: [{t: 道, oc: 2, tang: 2}, {t: 生}, {t: 之}, {t: 德, caesura: true}, {t: 畜, oc: 4, mandarin: xù}, {t: 之}]   # 道生之德畜之
+      - tokens: [{t: 物}, {t: 形}, {t: 之}, {t: 勢, caesura: true}, {t: 成, oc: 2}, {t: 之}]   # 物形之勢成之
+      - tokens: [{t: 是}, {t: 以}, {t: 萬}, {t: 物}, {t: 莫}, {t: 不}, {t: 尊}, {t: 道, oc: 2, tang: 2}, {t: 而}, {t: 貴}, {t: 德}]   # 是以萬物莫不尊道而貴德
+      - tokens: [{t: 道, oc: 2, tang: 2}, {t: 之}, {t: 尊}, {t: 德, caesura: true}, {t: 之}, {t: 貴}]   # 道之尊德之貴
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 莫}, {t: 之}, {t: 命}, {t: 而}, {t: 常}, {t: 自}, {t: 然}]   # 夫莫之命而常自然
+      - tokens: [{t: 故}, {t: 道, oc: 2, tang: 2}, {t: 生}, {t: 之}]   # 故道生之
+      - tokens: [{t: 德}, {t: 畜, oc: 4, mandarin: xù}, {t: 之}]   # 德畜之
+      - tokens: [{t: 長, oc: 2, tang: 3}, {t: 之}, {t: 育}, {t: 之}, {t: 亭, caesura: true}, {t: 之}, {t: 毒}, {t: 之}]   # 長之育之亭之毒之
+      - tokens: [{t: 蓋}, {t: 之}, {t: 覆}, {t: 之}]   # 蓋之覆之
+      - rhyme: "A"
+        tokens: [{t: 生}, {t: 而}, {t: 不}, {t: 有}, {t: 為, mandarin: wéi, caesura: true}, {t: 而}, {t: 不}, {t: 恃}]   # 生而不有為而不恃
+      - rhyme: "A"
+        tokens: [{t: 長, oc: 2, tang: 3}, {t: 而}, {t: 不}, {t: 宰}]   # 長而不宰
+      - tokens: [{t: 是}, {t: 謂}, {t: 玄}, {t: 德}]   # 是謂玄德
+  - id: "52"
+    title: "Chapter 52: the mother of all under heaven"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 天}, {t: 下, tang: 2}, {t: 有}, {t: 始}]   # 天下有始
+      - rhyme: "A"
+        tokens: [{t: 以}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 母}]   # 以為天下母
+      - rhyme: "A"
+        tokens: [{t: 既}, {t: 得}, {t: 其}, {t: 母}, {t: 以, caesura: true}, {t: 知}, {t: 其}, {t: 子, oc: 2}]   # 既得其母以知其子
+      - rhyme: "A"
+        tokens: [{t: 既}, {t: 知}, {t: 其}, {t: 子, oc: 2}, {t: 復, oc: 2, caesura: true}, {t: 守}, {t: 其}, {t: 母}]   # 既知其子復守其母
+      - rhyme: "A"
+        tokens: [{t: 沒, mandarin: mò}, {t: 身}, {t: 不}, {t: 殆}]   # 沒身不殆
+      - rhyme: "B"
+        tokens: [{t: 塞, oc: 3, mandarin: sè}, {t: 其}, {t: 兌}, {t: 閉, caesura: true}, {t: 其}, {t: 門}]   # 塞其兌閉其門
+      - rhyme: "B"
+        tokens: [{t: 終}, {t: 身}, {t: 不}, {t: 勤}]   # 終身不勤
+      - tokens: [{t: 開, oc: 2}, {t: 其}, {t: 兌}, {t: 濟, oc: 4, caesura: true}, {t: 其}, {t: 事}]   # 開其兌濟其事
+      - tokens: [{t: 終}, {t: 身}, {t: 不}, {t: 救}]   # 終身不救
+      - rhyme: "C"
+        tokens: [{t: 見}, {t: 小}, {t: 曰}, {t: 明}, {t: 守, caesura: true}, {t: 柔}, {t: 曰}, {t: 強}]   # 見小曰明守柔曰強
+      - rhyme: "C"
+        tokens: [{t: 用}, {t: 其}, {t: 光}]   # 用其光
+      - rhyme: "C"
+        tokens: [{t: 復, oc: 2}, {t: 歸}, {t: 其}, {t: 明}, {t: 無, caesura: true}, {t: 遺, oc: 2}, {t: 身}, {t: 殃}]   # 復歸其明無遺身殃
+      - rhyme: "C"
+        tokens: [{t: 是}, {t: 為, mandarin: wéi}, {t: 習}, {t: 常}]   # 是為習常
+  - id: "53"
+    title: "Chapter 53: walking on the great Way"
+    lines:
+      - tokens: [{t: 使}, {t: 我}, {t: 介}, {t: 然}, {t: 有}, {t: 知}]   # 使我介然有知
+      - tokens: [{t: 行, oc: 2}, {t: 於, oc: 2}, {t: 大}, {t: 道, oc: 2, tang: 2}, {t: 唯, caesura: true}, {t: 施}, {t: 是}, {t: 畏}]   # 行於大道唯施是畏
+      - tokens: [{t: 大}, {t: 道, oc: 2, tang: 2}, {t: 甚}, {t: 夷}, {t: 而, caesura: true}, {t: 民}, {t: 好, oc: 2, mandarin: hào}, {t: 徑}]   # 大道甚夷而民好徑
+      - rhyme: "A"
+        tokens: [{t: 朝}, {t: 甚}, {t: 除}, {t: 田, caesura: true}, {t: 甚}, {t: 蕪}]   # 朝甚除田甚蕪
+      - rhyme: "A"
+        tokens: [{t: 倉, oc: 2}, {t: 甚}, {t: 虛, oc: 2}]   # 倉甚虛
+      - tokens: [{t: 服}, {t: 文}, {t: 綵}, {t: 帶, caesura: true}, {t: 利}, {t: 劍}]   # 服文綵帶利劍
+      - tokens: [{t: 厭, oc: 2}, {t: 飲, tang: 2}, {t: 食}]   # 厭飲食
+      - rhyme: "A"
+        tokens: [{t: 財}, {t: 貨}, {t: 有}, {t: 餘}]   # 財貨有餘
+      - rhyme: "A"
+        tokens: [{t: 是}, {t: 為, mandarin: wéi}, {t: 盜}, {t: 夸}]   # 是為盜夸
+      - tokens: [{t: 非}, {t: 道, oc: 2, tang: 2}, {t: 也}, {t: 哉}]   # 非道也哉
+  - id: "54"
+    title: "Chapter 54: what is well planted"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 善}, {t: 建}, {t: 者}, {t: 不}, {t: 拔}, {t: 善, caesura: true}, {t: 抱}, {t: 者}, {t: 不}, {t: 脫, oc: 3}]   # 善建者不拔善抱者不脫
+      - rhyme: "A"
+        tokens: [{t: 子, oc: 2}, {t: 孫}, {t: 以}, {t: 祭}, {t: 祀}, {t: 不}, {t: 輟}]   # 子孫以祭祀不輟
+      - tokens: [{t: 修}, {t: 之}, {t: 於, oc: 2}, {t: 身}, {t: 其, caesura: true}, {t: 德}, {t: 乃, oc: 2}, {t: 真}]   # 修之於身其德乃真
+      - tokens: [{t: 修}, {t: 之}, {t: 於, oc: 2}, {t: 家}, {t: 其, caesura: true}, {t: 德}, {t: 乃, oc: 2}, {t: 餘}]   # 修之於家其德乃餘
+      - tokens: [{t: 修}, {t: 之}, {t: 於, oc: 2}, {t: 鄉}, {t: 其, caesura: true}, {t: 德}, {t: 乃, oc: 2}, {t: 長, mandarin: cháng}]   # 修之於鄉其德乃長
+      - tokens: [{t: 修}, {t: 之}, {t: 於, oc: 2}, {t: 國}, {t: 其, caesura: true}, {t: 德}, {t: 乃, oc: 2}, {t: 豐}]   # 修之於國其德乃豐
+      - tokens: [{t: 修}, {t: 之}, {t: 於, oc: 2}, {t: 天}, {t: 下, tang: 2}]   # 修之於天下
+      - tokens: [{t: 其}, {t: 德}, {t: 乃, oc: 2}, {t: 普}]   # 其德乃普
+      - tokens: [{t: 故}, {t: 以}, {t: 身}, {t: 觀}, {t: 身}]   # 故以身觀身
+      - tokens: [{t: 以}, {t: 家}, {t: 觀}, {t: 家}, {t: 以, caesura: true}, {t: 鄉}, {t: 觀}, {t: 鄉}]   # 以家觀家以鄉觀鄉
+      - tokens: [{t: 以}, {t: 國}, {t: 觀}, {t: 國}]   # 以國觀國
+      - tokens: [{t: 以}, {t: 天}, {t: 下, tang: 2}, {t: 觀}, {t: 天}, {t: 下, tang: 2}]   # 以天下觀天下
+      - tokens: [{t: 吾}, {t: 何}, {t: 以}, {t: 知}, {t: 天}, {t: 下, tang: 2}, {t: 然}, {t: 哉}]   # 吾何以知天下然哉
+      - tokens: [{t: 以}, {t: 此}]   # 以此
+  - id: "55"
+    title: "Chapter 55: holding virtue in its thickness"
+    lines:
+      - tokens: [{t: 含}, {t: 德}, {t: 之}, {t: 厚, tang: 2}, {t: 比, caesura: true}, {t: 於, oc: 2}, {t: 赤}, {t: 子, oc: 2}]   # 含德之厚比於赤子
+      - rhyme: "A"
+        tokens: [{t: 蜂}, {t: 蠆}, {t: 虺, oc: 2}, {t: 蛇}, {t: 不}, {t: 螫}]   # 蜂蠆虺蛇不螫
+      - rhyme: "A"
+        tokens: [{t: 猛}, {t: 獸}, {t: 不}, {t: 據}, {t: 攫, caesura: true}, {t: 鳥}, {t: 不}, {t: 搏}]   # 猛獸不據攫鳥不搏
+      - tokens: [{t: 骨}, {t: 弱}, {t: 筋}, {t: 柔}, {t: 而}, {t: 握}, {t: 固}]   # 骨弱筋柔而握固
+      - rhyme: "A"
+        tokens: [{t: 未}, {t: 知}, {t: 牝}, {t: 牡}, {t: 之}, {t: 合, oc: 2}, {t: 而}, {t: 全}, {t: 作}]   # 未知牝牡之合而全作
+      - tokens: [{t: 精}, {t: 之}, {t: 至}, {t: 也}]   # 精之至也
+      - tokens: [{t: 終}, {t: 日}, {t: 號, mandarin: háo}, {t: 而}, {t: 不}, {t: 嗄}]   # 終日號而不嗄
+      - tokens: [{t: 和}, {t: 之}, {t: 至}, {t: 也}]   # 和之至也
+      - rhyme: "B"
+        tokens: [{t: 知}, {t: 和}, {t: 曰}, {t: 常}, {t: 知, caesura: true}, {t: 常}, {t: 曰}, {t: 明}]   # 知和曰常知常曰明
+      - rhyme: "B"
+        tokens: [{t: 益}, {t: 生}, {t: 曰}, {t: 祥}]   # 益生曰祥
+      - rhyme: "B"
+        tokens: [{t: 心}, {t: 使}, {t: 氣}, {t: 曰}, {t: 強}]   # 心使氣曰強
+      - tokens: [{t: 物}, {t: 壯}, {t: 則}, {t: 老}, {t: 謂, caesura: true}, {t: 之}, {t: 不}, {t: 道, oc: 2, tang: 2}]   # 物壯則老謂之不道
+      - tokens: [{t: 不}, {t: 道, oc: 2, tang: 2}, {t: 早}, {t: 已}]   # 不道早已
+  - id: "56"
+    title: "Chapter 56: one who knows does not speak"
+    lines:
+      - tokens: [{t: 知}, {t: 者}, {t: 不}, {t: 言}, {t: 言, caesura: true}, {t: 者}, {t: 不}, {t: 知}]   # 知者不言言者不知
+      - tokens: [{t: 塞, oc: 3, mandarin: sè}, {t: 其}, {t: 兌}, {t: 閉, caesura: true}, {t: 其}, {t: 門}]   # 塞其兌閉其門
+      - rhyme: "A"
+        tokens: [{t: 挫}, {t: 其}, {t: 銳}, {t: 解, caesura: true}, {t: 其}, {t: 分}]   # 挫其銳解其分
+      - rhyme: "A"
+        tokens: [{t: 和}, {t: 其}, {t: 光}, {t: 同, caesura: true}, {t: 其}, {t: 塵}]   # 和其光同其塵
+      - tokens: [{t: 是}, {t: 謂}, {t: 玄}, {t: 同}]   # 是謂玄同
+      - tokens: [{t: 故}, {t: 不}, {t: 可}, {t: 得}, {t: 而}, {t: 親}]   # 故不可得而親
+      - tokens: [{t: 不}, {t: 可}, {t: 得}, {t: 而}, {t: 疏}]   # 不可得而疏
+      - tokens: [{t: 不}, {t: 可}, {t: 得}, {t: 而}, {t: 利}, {t: 不, caesura: true}, {t: 可}, {t: 得}, {t: 而}, {t: 害}]   # 不可得而利不可得而害
+      - tokens: [{t: 不}, {t: 可}, {t: 得}, {t: 而}, {t: 貴}, {t: 不, caesura: true}, {t: 可}, {t: 得}, {t: 而}, {t: 賤}]   # 不可得而貴不可得而賤
+      - tokens: [{t: 故}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 貴}]   # 故為天下貴
+  - id: "57"
+    title: "Chapter 57: governing by the correct"
+    lines:
+      - tokens: [{t: 以}, {t: 正, oc: 2}, {t: 治}, {t: 國}, {t: 以, caesura: true}, {t: 奇, oc: 2}, {t: 用}, {t: 兵}]   # 以正治國以奇用兵
+      - tokens: [{t: 以}, {t: 無}, {t: 事}, {t: 取, oc: 2}, {t: 天}, {t: 下, tang: 2}]   # 以無事取天下
+      - tokens: [{t: 吾}, {t: 何}, {t: 以}, {t: 知}, {t: 其}, {t: 然}, {t: 哉}]   # 吾何以知其然哉
+      - tokens: [{t: 以}, {t: 此}]   # 以此
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 多}, {t: 忌}, {t: 諱}]   # 天下多忌諱
+      - tokens: [{t: 而}, {t: 民}, {t: 彌}, {t: 貧}]   # 而民彌貧
+      - tokens: [{t: 民}, {t: 多}, {t: 利}, {t: 器}, {t: 國, caesura: true}, {t: 家}, {t: 滋}, {t: 昬}]   # 民多利器國家滋昬
+      - rhyme: "A"
+        tokens: [{t: 人}, {t: 多}, {t: 伎}, {t: 巧}, {t: 奇, oc: 2, caesura: true}, {t: 物}, {t: 滋}, {t: 起}]   # 人多伎巧奇物滋起
+      - rhyme: "A"
+        tokens: [{t: 法}, {t: 令, oc: 3}, {t: 滋}, {t: 彰}, {t: 盜, caesura: true}, {t: 賊}, {t: 多}, {t: 有}]   # 法令滋彰盜賊多有
+      - tokens: [{t: 故}, {t: 聖}, {t: 人}, {t: 云}]   # 故聖人云
+      - tokens: [{t: 我}, {t: 無}, {t: 為, mandarin: wéi}, {t: 而}, {t: 民}, {t: 自}, {t: 化}]   # 我無為而民自化
+      - tokens: [{t: 我}, {t: 好, oc: 2, mandarin: hào}, {t: 靜}, {t: 而}, {t: 民}, {t: 自}, {t: 正, oc: 2}]   # 我好靜而民自正
+      - tokens: [{t: 我}, {t: 無}, {t: 事}, {t: 而}, {t: 民}, {t: 自}, {t: 富}]   # 我無事而民自富
+      - tokens: [{t: 我}, {t: 無}, {t: 欲}, {t: 而}, {t: 民}, {t: 自}, {t: 樸}]   # 我無欲而民自樸
+  - id: "58"
+    title: "Chapter 58: a muffled government"
+    lines:
+      - tokens: [{t: 其}, {t: 政}, {t: 悶}, {t: 悶}, {t: 其, caesura: true}, {t: 民}, {t: 淳}, {t: 淳}]   # 其政悶悶其民淳淳
+      - tokens: [{t: 其}, {t: 政}, {t: 察}, {t: 察}, {t: 其, caesura: true}, {t: 民}, {t: 缺}, {t: 缺}]   # 其政察察其民缺缺
+      - rhyme: "A"
+        tokens: [{t: 禍}, {t: 兮}, {t: 福}, {t: 之}, {t: 所}, {t: 倚}, {t: 福, caesura: true}, {t: 兮}, {t: 禍}, {t: 之}, {t: 所}, {t: 伏, oc: 2}]   # 禍兮福之所倚福兮禍之所伏
+      - rhyme: "A"
+        tokens: [{t: 孰}, {t: 知}, {t: 其}, {t: 極}]   # 孰知其極
+      - tokens: [{t: 其}, {t: 無}, {t: 正, oc: 2}]   # 其無正
+      - tokens: [{t: 正, oc: 2}, {t: 復, tang: 2}, {t: 為, mandarin: wéi}, {t: 奇, oc: 2}, {t: 善, caesura: true}, {t: 復, tang: 2}, {t: 為, mandarin: wéi}, {t: 妖}]   # 正復為奇善復為妖
+      - tokens: [{t: 人}, {t: 之}, {t: 迷}]   # 人之迷
+      - tokens: [{t: 其}, {t: 日}, {t: 固}, {t: 久}]   # 其日固久
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 方}, {t: 而}, {t: 不}, {t: 割}]   # 是以聖人方而不割
+      - tokens: [{t: 廉, oc: 2}, {t: 而}, {t: 不}, {t: 劌}, {t: 直, caesura: true}, {t: 而}, {t: 不}, {t: 肆}]   # 廉而不劌直而不肆
+      - tokens: [{t: 光}, {t: 而}, {t: 不}, {t: 燿}]   # 光而不燿
+  - id: "59"
+    title: "Chapter 59: governing people and serving heaven"
+    lines:
+      - tokens: [{t: 治}, {t: 人}, {t: 事}, {t: 天}]   # 治人事天
+      - rhyme: "A"
+        tokens: [{t: 莫}, {t: 若}, {t: 嗇}]   # 莫若嗇
+      - rhyme: "A"
+        tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 嗇}]   # 夫唯嗇
+      - rhyme: "A"
+        tokens: [{t: 是}, {t: 謂}, {t: 早}, {t: 服}]   # 是謂早服
+      - rhyme: "A"
+        tokens: [{t: 早}, {t: 服}, {t: 謂}, {t: 之}, {t: 重, mandarin: chóng}, {t: 積}, {t: 德}]   # 早服謂之重積德
+      - rhyme: "A"
+        tokens: [{t: 重, mandarin: chóng}, {t: 積}, {t: 德}, {t: 則}, {t: 無}, {t: 不}, {t: 克}]   # 重積德則無不克
+      - rhyme: "A"
+        tokens: [{t: 無}, {t: 不}, {t: 克}, {t: 則}, {t: 莫}, {t: 知}, {t: 其}, {t: 極}]   # 無不克則莫知其極
+      - rhyme: "A"
+        tokens: [{t: 莫}, {t: 知}, {t: 其}, {t: 極}, {t: 可, caesura: true}, {t: 以}, {t: 有}, {t: 國}]   # 莫知其極可以有國
+      - tokens: [{t: 有}, {t: 國}, {t: 之}, {t: 母}, {t: 可, caesura: true}, {t: 以}, {t: 長, mandarin: cháng}, {t: 久}]   # 有國之母可以長久
+      - tokens: [{t: 是}, {t: 謂}, {t: 深}, {t: 根}, {t: 固}, {t: 柢, oc: 2}, {t: 長, mandarin: cháng, caesura: true}, {t: 生}, {t: 久}, {t: 視}, {t: 之}, {t: 道, oc: 2, tang: 2}]   # 是謂深根固柢長生久視之道
+  - id: "60"
+    title: "Chapter 60: like cooking small fish"
+    lines:
+      - tokens: [{t: 治}, {t: 大}, {t: 國}]   # 治大國
+      - tokens: [{t: 若}, {t: 烹}, {t: 小}, {t: 鮮}]   # 若烹小鮮
+      - tokens: [{t: 以}, {t: 道, oc: 2, tang: 2}, {t: 莅}, {t: 天}, {t: 下, tang: 2}]   # 以道莅天下
+      - tokens: [{t: 其}, {t: 鬼}, {t: 不}, {t: 神}]   # 其鬼不神
+      - tokens: [{t: 非}, {t: 其}, {t: 鬼}, {t: 不}, {t: 神}, {t: 其, caesura: true}, {t: 神}, {t: 不}, {t: 傷}, {t: 人}]   # 非其鬼不神其神不傷人
+      - tokens: [{t: 非}, {t: 其}, {t: 神}, {t: 不}, {t: 傷}, {t: 人}, {t: 聖, caesura: true}, {t: 人}, {t: 亦, oc: 2}, {t: 不}, {t: 傷}, {t: 人}]   # 非其神不傷人聖人亦不傷人
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 兩, tang: 2}, {t: 不}, {t: 相}, {t: 傷}, {t: 故, caesura: true}, {t: 德}, {t: 交}, {t: 歸}, {t: 焉, oc: 2, tang: 2}]   # 夫兩不相傷故德交歸焉
+  - id: "61"
+    title: "Chapter 61: a great state is a low stream"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 大}, {t: 國}, {t: 者}, {t: 下, tang: 2}, {t: 流}]   # 大國者下流
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 之}, {t: 交}]   # 天下之交
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 之}, {t: 牝}]   # 天下之牝
+      - rhyme: "A"
+        tokens: [{t: 牝}, {t: 常}, {t: 以}, {t: 靜}, {t: 勝, oc: 2}, {t: 牡}]   # 牝常以靜勝牡
+      - tokens: [{t: 以}, {t: 靜}, {t: 為, mandarin: wéi}, {t: 下, tang: 2}]   # 以靜為下
+      - tokens: [{t: 故}, {t: 大}, {t: 國}, {t: 以}, {t: 下, oc: 2}, {t: 小}, {t: 國}]   # 故大國以下小國
+      - tokens: [{t: 則}, {t: 取, oc: 2}, {t: 小}, {t: 國}]   # 則取小國
+      - tokens: [{t: 小}, {t: 國}, {t: 以}, {t: 下, oc: 2}, {t: 大}, {t: 國}]   # 小國以下大國
+      - tokens: [{t: 則}, {t: 取, oc: 2}, {t: 大}, {t: 國}]   # 則取大國
+      - tokens: [{t: 故}, {t: 或}, {t: 下, oc: 2}, {t: 以}, {t: 取, oc: 2}]   # 故或下以取
+      - tokens: [{t: 或}, {t: 下, oc: 2}, {t: 而}, {t: 取, oc: 2}]   # 或下而取
+      - tokens: [{t: 大}, {t: 國}, {t: 不}, {t: 過, oc: 3, tang: 2}, {t: 欲}, {t: 兼}, {t: 畜, oc: 4, mandarin: xù}, {t: 人}]   # 大國不過欲兼畜人
+      - tokens: [{t: 小}, {t: 國}, {t: 不}, {t: 過, oc: 3, tang: 2}, {t: 欲}, {t: 入}, {t: 事}, {t: 人}]   # 小國不過欲入事人
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 兩, tang: 2}, {t: 者}, {t: 各}, {t: 得}, {t: 其}, {t: 所}, {t: 欲}]   # 夫兩者各得其所欲
+      - tokens: [{t: 大}, {t: 者}, {t: 宜}, {t: 為, mandarin: wéi}, {t: 下, tang: 2}]   # 大者宜為下
+  - id: "62"
+    title: "Chapter 62: the inner corner of all things"
+    lines:
+      - tokens: [{t: 道, oc: 2, tang: 2}, {t: 者}, {t: 萬}, {t: 物}, {t: 之}, {t: 奧}]   # 道者萬物之奧
+      - rhyme: "A"
+        tokens: [{t: 善}, {t: 人}, {t: 之}, {t: 寶}]   # 善人之寶
+      - rhyme: "A"
+        tokens: [{t: 不}, {t: 善}, {t: 人}, {t: 之}, {t: 所}, {t: 保}]   # 不善人之所保
+      - rhyme: "B"
+        tokens: [{t: 美}, {t: 言}, {t: 可}, {t: 以}, {t: 市}]   # 美言可以市
+      - tokens: [{t: 尊}, {t: 行, oc: 3}, {t: 可}, {t: 以}, {t: 加}, {t: 人}]   # 尊行可以加人
+      - rhyme: "B"
+        tokens: [{t: 人}, {t: 之}, {t: 不}, {t: 善}, {t: 何, caesura: true}, {t: 棄}, {t: 之}, {t: 有}]   # 人之不善何棄之有
+      - tokens: [{t: 故}, {t: 立}, {t: 天}, {t: 子, oc: 2}]   # 故立天子
+      - tokens: [{t: 置}, {t: 三}, {t: 公}]   # 置三公
+      - tokens: [{t: 雖}, {t: 有}, {t: 拱}, {t: 璧}, {t: 以}, {t: 先, oc: 2, mandarin: xiàn}, {t: 駟}, {t: 馬}]   # 雖有拱璧以先駟馬
+      - tokens: [{t: 不}, {t: 如}, {t: 坐, tang: 2}, {t: 進}, {t: 此}, {t: 道, oc: 2, tang: 2}]   # 不如坐進此道
+      - tokens: [{t: 古}, {t: 之}, {t: 所}, {t: 以}, {t: 貴}, {t: 此}, {t: 道, oc: 2, tang: 2}, {t: 者}, {t: 何}]   # 古之所以貴此道者何
+      - tokens: [{t: 不}, {t: 曰}, {t: 以}, {t: 求}, {t: 得}, {t: 有, caesura: true}, {t: 罪}, {t: 以}, {t: 免}, {t: 邪, oc: 4, mandarin: yé}]   # 不曰以求得有罪以免邪
+      - tokens: [{t: 故}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 貴}]   # 故為天下貴
+  - id: "63"
+    title: "Chapter 63: acting without acting"
+    lines:
+      - tokens: [{t: 為, mandarin: wéi}, {t: 無}, {t: 為, mandarin: wéi}, {t: 事, caesura: true}, {t: 無}, {t: 事}]   # 為無為事無事
+      - tokens: [{t: 味}, {t: 無}, {t: 味}]   # 味無味
+      - tokens: [{t: 大}, {t: 小}, {t: 多}, {t: 少, tang: 2}, {t: 報, caesura: true}, {t: 怨}, {t: 以}, {t: 德}]   # 大小多少報怨以德
+      - tokens: [{t: 圖}, {t: 難}, {t: 於, oc: 2}, {t: 其}, {t: 易}, {t: 為, mandarin: wéi, caesura: true}, {t: 大}, {t: 於, oc: 2}, {t: 其}, {t: 細}]   # 圖難於其易為大於其細
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 難}, {t: 事}, {t: 必}, {t: 作}, {t: 於, oc: 2}, {t: 易}]   # 天下難事必作於易
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 大}, {t: 事}, {t: 必}, {t: 作}, {t: 於, oc: 2}, {t: 細}]   # 天下大事必作於細
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 終}, {t: 不}, {t: 為, mandarin: wéi}, {t: 大}]   # 是以聖人終不為大
+      - tokens: [{t: 故}, {t: 能, oc: 3}, {t: 成, oc: 2}, {t: 其}, {t: 大}]   # 故能成其大
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 輕}, {t: 諾}, {t: 必}, {t: 寡}, {t: 信}]   # 夫輕諾必寡信
+      - tokens: [{t: 多}, {t: 易}, {t: 必}, {t: 多}, {t: 難}]   # 多易必多難
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 猶}, {t: 難}, {t: 之}]   # 是以聖人猶難之
+      - tokens: [{t: 故}, {t: 終}, {t: 無}, {t: 難}, {t: 矣}]   # 故終無難矣
+  - id: "64"
+    title: "Chapter 64: what is settled is easily held"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 其}, {t: 安}, {t: 易}, {t: 持}]   # 其安易持
+      - rhyme: "A"
+        tokens: [{t: 其}, {t: 未}, {t: 兆}, {t: 易}, {t: 謀}]   # 其未兆易謀
+      - tokens: [{t: 其}, {t: 脆}, {t: 易}, {t: 泮}, {t: 其, caesura: true}, {t: 微}, {t: 易}, {t: 散, oc: 2}]   # 其脆易泮其微易散
+      - tokens: [{t: 為, mandarin: wéi}, {t: 之}, {t: 於, oc: 2}, {t: 未}, {t: 有}, {t: 治, caesura: true}, {t: 之}, {t: 於, oc: 2}, {t: 未}, {t: 亂}]   # 為之於未有治之於未亂
+      - tokens: [{t: 合, oc: 2}, {t: 抱}, {t: 之}, {t: 木}, {t: 生, caesura: true}, {t: 於, oc: 2}, {t: 毫}, {t: 末}]   # 合抱之木生於毫末
+      - rhyme: "B"
+        tokens: [{t: 九}, {t: 層, oc: 2}, {t: 之}, {t: 臺}, {t: 起, caesura: true}, {t: 於, oc: 2}, {t: 累, oc: 2, tang: 2, mandarin: lěi}, {t: 土}]   # 九層之臺起於累土
+      - rhyme: "B"
+        tokens: [{t: 千}, {t: 里}, {t: 之}, {t: 行, oc: 2}, {t: 始, caesura: true}, {t: 於, oc: 2}, {t: 足, oc: 3}, {t: 下, tang: 2}]   # 千里之行始於足下
+      - tokens: [{t: 為, mandarin: wéi}, {t: 者}, {t: 敗, oc: 2}, {t: 之}, {t: 執, caesura: true}, {t: 者}, {t: 失}, {t: 之}]   # 為者敗之執者失之
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 無}, {t: 為, mandarin: wéi}, {t: 故}, {t: 無}, {t: 敗}]   # 是以聖人無為故無敗
+      - tokens: [{t: 無}, {t: 執}, {t: 故}, {t: 無}, {t: 失}]   # 無執故無失
+      - tokens: [{t: 民}, {t: 之}, {t: 從}, {t: 事}]   # 民之從事
+      - tokens: [{t: 常}, {t: 於, oc: 2}, {t: 幾, tang: 2, mandarin: jī}, {t: 成}, {t: 而}, {t: 敗, oc: 2}, {t: 之}]   # 常於幾成而敗之
+      - tokens: [{t: 慎}, {t: 終}, {t: 如}, {t: 始}, {t: 則, caesura: true}, {t: 無}, {t: 敗}, {t: 事}]   # 慎終如始則無敗事
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 欲}, {t: 不}, {t: 欲}]   # 是以聖人欲不欲
+      - rhyme: "C"
+        tokens: [{t: 不}, {t: 貴}, {t: 難}, {t: 得}, {t: 之}, {t: 貨}]   # 不貴難得之貨
+      - tokens: [{t: 學}, {t: 不}, {t: 學}]   # 學不學
+      - rhyme: "C"
+        tokens: [{t: 復, oc: 2}, {t: 眾}, {t: 人}, {t: 之}, {t: 所}, {t: 過, oc: 3, tang: 2}]   # 復眾人之所過
+      - tokens: [{t: 以}, {t: 輔}, {t: 萬}, {t: 物}, {t: 之}, {t: 自}, {t: 然}]   # 以輔萬物之自然
+      - rhyme: "C"
+        tokens: [{t: 而}, {t: 不}, {t: 敢}, {t: 為, mandarin: wéi}]   # 而不敢為
+  - id: "65"
+    title: "Chapter 65: the ancients good at the Way"
+    lines:
+      - tokens: [{t: 古}, {t: 之}, {t: 善}, {t: 為, mandarin: wéi}, {t: 道, oc: 2, tang: 2}, {t: 者}]   # 古之善為道者
+      - tokens: [{t: 非}, {t: 以}, {t: 明}, {t: 民}, {t: 將, caesura: true}, {t: 以}, {t: 愚}, {t: 之}]   # 非以明民將以愚之
+      - tokens: [{t: 民}, {t: 之}, {t: 難}, {t: 治}, {t: 以, caesura: true}, {t: 其}, {t: 智}, {t: 多}]   # 民之難治以其智多
+      - rhyme: "A"
+        tokens: [{t: 故}, {t: 以}, {t: 智}, {t: 治}, {t: 國}]   # 故以智治國
+      - rhyme: "A"
+        tokens: [{t: 國}, {t: 之}, {t: 賊}]   # 國之賊
+      - rhyme: "A"
+        tokens: [{t: 不}, {t: 以}, {t: 智}, {t: 治}, {t: 國}]   # 不以智治國
+      - rhyme: "A"
+        tokens: [{t: 國}, {t: 之}, {t: 福}]   # 國之福
+      - rhyme: "A"
+        tokens: [{t: 知}, {t: 此}, {t: 兩, tang: 2}, {t: 者}, {t: 亦, oc: 2}, {t: 稽}, {t: 式}]   # 知此兩者亦稽式
+      - rhyme: "A"
+        tokens: [{t: 常}, {t: 知}, {t: 稽}, {t: 式}, {t: 是, caesura: true}, {t: 謂}, {t: 玄}, {t: 德}]   # 常知稽式是謂玄德
+      - tokens: [{t: 玄}, {t: 德}, {t: 深}, {t: 矣}]   # 玄德深矣
+      - tokens: [{t: 遠}, {t: 矣}, {t: 與}, {t: 物}, {t: 反, oc: 2}, {t: 矣}]   # 遠矣與物反矣
+      - tokens: [{t: 然}, {t: 後}, {t: 乃, oc: 2}, {t: 至}, {t: 大}, {t: 順}]   # 然後乃至大順
+  - id: "66"
+    title: "Chapter 66: rivers and seas"
+    lines:
+      - tokens: [{t: 江}, {t: 海}, {t: 所}, {t: 以}, {t: 能, oc: 3}, {t: 為, mandarin: wéi}, {t: 百}, {t: 谷}, {t: 王}, {t: 者}]   # 江海所以能為百谷王者
+      - tokens: [{t: 以}, {t: 其}, {t: 善}, {t: 下, oc: 2}, {t: 之}]   # 以其善下之
+      - tokens: [{t: 故}, {t: 能, oc: 3}, {t: 為, mandarin: wéi}, {t: 百}, {t: 谷}, {t: 王}]   # 故能為百谷王
+      - tokens: [{t: 是}, {t: 以}, {t: 欲}, {t: 上, tang: 3}, {t: 民}, {t: 必, caesura: true}, {t: 以}, {t: 言}, {t: 下, oc: 2}, {t: 之}]   # 是以欲上民必以言下之
+      - tokens: [{t: 欲}, {t: 先, oc: 2, mandarin: xiàn}, {t: 民}]   # 欲先民
+      - tokens: [{t: 必}, {t: 以}, {t: 身}, {t: 後, oc: 2, tang: 2}, {t: 之}]   # 必以身後之
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 處, tang: 2, mandarin: chǔ}, {t: 上, oc: 3}, {t: 而}, {t: 民}, {t: 不}, {t: 重, oc: 2, tang: 2}]   # 是以聖人處上而民不重
+      - tokens: [{t: 處, tang: 2, mandarin: chǔ}, {t: 前}, {t: 而}, {t: 民}, {t: 不}, {t: 害}]   # 處前而民不害
+      - tokens: [{t: 是}, {t: 以}, {t: 天}, {t: 下, tang: 2}, {t: 樂}, {t: 推}, {t: 而}, {t: 不}, {t: 厭, oc: 2}]   # 是以天下樂推而不厭
+      - tokens: [{t: 以}, {t: 其}, {t: 不}, {t: 爭}]   # 以其不爭
+      - tokens: [{t: 故}, {t: 天}, {t: 下, tang: 2}, {t: 莫}, {t: 能, oc: 3}, {t: 與}, {t: 之}, {t: 爭}]   # 故天下莫能與之爭
+  - id: "67"
+    title: "Chapter 67: the three treasures"
+    lines:
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 皆}, {t: 謂}, {t: 我}, {t: 道, oc: 2, tang: 2}, {t: 大}]   # 天下皆謂我道大
+      - tokens: [{t: 似}, {t: 不}, {t: 肖, oc: 2}]   # 似不肖
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 大}]   # 夫唯大
+      - tokens: [{t: 故}, {t: 似}, {t: 不}, {t: 肖, oc: 2}]   # 故似不肖
+      - tokens: [{t: 若}, {t: 肖, oc: 2}, {t: 久}, {t: 矣}, {t: 其}, {t: 細}, {t: 也}, {t: 夫, oc: 3, tang: 2, mandarin: fú}]   # 若肖久矣其細也夫
+      - tokens: [{t: 我}, {t: 有}, {t: 三}, {t: 寶}, {t: 持, caesura: true}, {t: 而}, {t: 保}, {t: 之}]   # 我有三寶持而保之
+      - tokens: [{t: 一}, {t: 曰}, {t: 慈}, {t: 二, caesura: true}, {t: 曰}, {t: 儉}]   # 一曰慈二曰儉
+      - tokens: [{t: 三}, {t: 曰}, {t: 不}, {t: 敢}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 先}]   # 三曰不敢為天下先
+      - rhyme: "A"
+        tokens: [{t: 慈}, {t: 故}, {t: 能, oc: 3}, {t: 勇}, {t: 儉, caesura: true}, {t: 故}, {t: 能, oc: 3}, {t: 廣}]   # 慈故能勇儉故能廣
+      - tokens: [{t: 不}, {t: 敢}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 先}]   # 不敢為天下先
+      - rhyme: "A"
+        tokens: [{t: 故}, {t: 能, oc: 3}, {t: 成}, {t: 器}, {t: 長, oc: 2, tang: 3}]   # 故能成器長
+      - tokens: [{t: 今}, {t: 舍}, {t: 慈}, {t: 且, oc: 2}, {t: 勇}]   # 今舍慈且勇
+      - tokens: [{t: 舍}, {t: 儉}, {t: 且, oc: 2}, {t: 廣}, {t: 舍, caesura: true}, {t: 後}, {t: 且, oc: 2}, {t: 先}]   # 舍儉且廣舍後且先
+      - tokens: [{t: 死}, {t: 矣}]   # 死矣
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 慈}, {t: 以}, {t: 戰}, {t: 則}, {t: 勝, oc: 2}]   # 夫慈以戰則勝
+      - tokens: [{t: 以}, {t: 守}, {t: 則}, {t: 固}]   # 以守則固
+      - tokens: [{t: 天}, {t: 將}, {t: 救}, {t: 之}, {t: 以, caesura: true}, {t: 慈}, {t: 衛}, {t: 之}]   # 天將救之以慈衛之
+  - id: "68"
+    title: "Chapter 68: a good officer is not martial"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 善}, {t: 為, mandarin: wéi}, {t: 士}, {t: 者}, {t: 不}, {t: 武}]   # 善為士者不武
+      - rhyme: "A"
+        tokens: [{t: 善}, {t: 戰}, {t: 者}, {t: 不}, {t: 怒}]   # 善戰者不怒
+      - rhyme: "A"
+        tokens: [{t: 善}, {t: 勝, oc: 2}, {t: 敵}, {t: 者}, {t: 不}, {t: 與}]   # 善勝敵者不與
+      - rhyme: "A"
+        tokens: [{t: 善}, {t: 用}, {t: 人}, {t: 者}, {t: 為, mandarin: wéi}, {t: 之}, {t: 下, tang: 2}]   # 善用人者為之下
+      - rhyme: "B"
+        tokens: [{t: 是}, {t: 謂}, {t: 不}, {t: 爭}, {t: 之}, {t: 德}, {t: 是, caesura: true}, {t: 謂}, {t: 用}, {t: 人}, {t: 之}, {t: 力}]   # 是謂不爭之德是謂用人之力
+      - rhyme: "B"
+        tokens: [{t: 是}, {t: 謂}, {t: 配}, {t: 天}, {t: 古}, {t: 之}, {t: 極}]   # 是謂配天古之極
+  - id: "69"
+    title: "Chapter 69: a saying on using troops"
+    lines:
+      - tokens: [{t: 用}, {t: 兵}, {t: 有}, {t: 言}]   # 用兵有言
+      - rhyme: "A"
+        tokens: [{t: 吾}, {t: 不}, {t: 敢}, {t: 為, mandarin: wéi}, {t: 主}, {t: 而}, {t: 為, mandarin: wéi}, {t: 客}]   # 吾不敢為主而為客
+      - rhyme: "A"
+        tokens: [{t: 不}, {t: 敢}, {t: 進}, {t: 寸}, {t: 而}, {t: 退}, {t: 尺}]   # 不敢進寸而退尺
+      - rhyme: "B"
+        tokens: [{t: 是}, {t: 謂}, {t: 行, oc: 2}, {t: 無}, {t: 行, tang: 2, mandarin: háng}]   # 是謂行無行
+      - tokens: [{t: 攘, oc: 3}, {t: 無}, {t: 臂}, {t: 扔, caesura: true}, {t: 無}, {t: 敵}]   # 攘無臂扔無敵
+      - rhyme: "B"
+        tokens: [{t: 執}, {t: 無}, {t: 兵}]   # 執無兵
+      - tokens: [{t: 禍}, {t: 莫}, {t: 大}, {t: 於, oc: 2}, {t: 輕}, {t: 敵}, {t: 輕, caesura: true}, {t: 敵}, {t: 幾, tang: 2, mandarin: jī}, {t: 喪, oc: 2}, {t: 吾}, {t: 寶}]   # 禍莫大於輕敵輕敵幾喪吾寶
+      - tokens: [{t: 故}, {t: 抗}, {t: 兵}, {t: 相}, {t: 加}]   # 故抗兵相加
+      - tokens: [{t: 哀}, {t: 者}, {t: 勝, oc: 2}, {t: 矣}]   # 哀者勝矣
+  - id: "70"
+    title: "Chapter 70: my words are easy to know"
+    lines:
+      - tokens: [{t: 吾}, {t: 言}, {t: 甚}, {t: 易}, {t: 知}]   # 吾言甚易知
+      - tokens: [{t: 甚}, {t: 易}, {t: 行, oc: 2}]   # 甚易行
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 莫}, {t: 能, oc: 3}, {t: 知}]   # 天下莫能知
+      - tokens: [{t: 莫}, {t: 能, oc: 3}, {t: 行, oc: 2}]   # 莫能行
+      - tokens: [{t: 言}, {t: 有}, {t: 宗}, {t: 事, caesura: true}, {t: 有}, {t: 君}]   # 言有宗事有君
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 無}, {t: 知}]   # 夫唯無知
+      - tokens: [{t: 是}, {t: 以}, {t: 不}, {t: 我}, {t: 知}]   # 是以不我知
+      - tokens: [{t: 知}, {t: 我}, {t: 者}, {t: 希}, {t: 則, caesura: true}, {t: 我}, {t: 者}, {t: 貴}]   # 知我者希則我者貴
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 被, oc: 3, mandarin: pī}, {t: 褐}, {t: 懷}, {t: 玉}]   # 是以聖人被褐懷玉
+  - id: "71"
+    title: "Chapter 71: knowing and not knowing"
+    lines:
+      - tokens: [{t: 知}, {t: 不}, {t: 知}, {t: 上, oc: 3}, {t: 不, caesura: true}, {t: 知}, {t: 知}, {t: 病}]   # 知不知上不知知病
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 病}, {t: 病}, {t: 是, caesura: true}, {t: 以}, {t: 不}, {t: 病}]   # 夫唯病病是以不病
+      - tokens: [{t: 聖}, {t: 人}, {t: 不}, {t: 病}, {t: 以, caesura: true}, {t: 其}, {t: 病}, {t: 病}]   # 聖人不病以其病病
+      - tokens: [{t: 是}, {t: 以}, {t: 不}, {t: 病}]   # 是以不病
+  - id: "72"
+    title: "Chapter 72: when the people do not fear"
+    lines:
+      - tokens: [{t: 民}, {t: 不}, {t: 畏}, {t: 威}, {t: 則, caesura: true}, {t: 大}, {t: 威}, {t: 至}]   # 民不畏威則大威至
+      - tokens: [{t: 無, oc: 3}, {t: 狎}, {t: 其}, {t: 所}, {t: 居}, {t: 無, oc: 3, caesura: true}, {t: 厭, oc: 2}, {t: 其}, {t: 所}, {t: 生}]   # 無狎其所居無厭其所生
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 不}, {t: 厭, oc: 2}, {t: 是, caesura: true}, {t: 以}, {t: 不}, {t: 厭, oc: 2}]   # 夫唯不厭是以不厭
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 自}, {t: 知}, {t: 不}, {t: 自}, {t: 見, oc: 3, mandarin: xiàn}]   # 是以聖人自知不自見
+      - tokens: [{t: 自}, {t: 愛}, {t: 不}, {t: 自}, {t: 貴}]   # 自愛不自貴
+      - tokens: [{t: 故}, {t: 去}, {t: 彼}, {t: 取, oc: 2}, {t: 此}]   # 故去彼取此
+  - id: "73"
+    title: "Chapter 73: brave in daring"
+    lines:
+      - rhyme: "A"
+        tokens: [{t: 勇}, {t: 於, oc: 2}, {t: 敢}, {t: 則}, {t: 殺}]   # 勇於敢則殺
+      - rhyme: "A"
+        tokens: [{t: 勇}, {t: 於, oc: 2}, {t: 不}, {t: 敢}, {t: 則}, {t: 活}]   # 勇於不敢則活
+      - tokens: [{t: 此}, {t: 兩, tang: 2}, {t: 者}]   # 此兩者
+      - rhyme: "A"
+        tokens: [{t: 或}, {t: 利}, {t: 或}, {t: 害}]   # 或利或害
+      - tokens: [{t: 天}, {t: 之}, {t: 所}, {t: 惡, oc: 2, tang: 2, mandarin: wù}, {t: 孰, caesura: true}, {t: 知}, {t: 其}, {t: 故}]   # 天之所惡孰知其故
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 猶}, {t: 難}, {t: 之}]   # 是以聖人猶難之
+      - tokens: [{t: 天}, {t: 之}, {t: 道, oc: 2, tang: 2}]   # 天之道
+      - tokens: [{t: 不}, {t: 爭}, {t: 而}, {t: 善}, {t: 勝, oc: 2}, {t: 不, caesura: true}, {t: 言}, {t: 而}, {t: 善}, {t: 應, tang: 2}]   # 不爭而善勝不言而善應
+      - tokens: [{t: 不}, {t: 召, oc: 2}, {t: 而}, {t: 自}, {t: 來, oc: 2}, {t: 繟, caesura: true}, {t: 然}, {t: 而}, {t: 善}, {t: 謀}]   # 不召而自來繟然而善謀
+      - tokens: [{t: 天}, {t: 網}, {t: 恢}, {t: 恢}, {t: 疏, caesura: true}, {t: 而}, {t: 不}, {t: 失}]   # 天網恢恢疏而不失
+  - id: "74"
+    title: "Chapter 74: the people do not fear death"
+    lines:
+      - tokens: [{t: 民}, {t: 不}, {t: 畏}, {t: 死}]   # 民不畏死
+      - tokens: [{t: 奈}, {t: 何}, {t: 以}, {t: 死}, {t: 懼}, {t: 之}]   # 奈何以死懼之
+      - tokens: [{t: 若}, {t: 使}, {t: 民}, {t: 常}, {t: 畏}, {t: 死}]   # 若使民常畏死
+      - tokens: [{t: 而}, {t: 為, mandarin: wéi}, {t: 奇, oc: 2}, {t: 者}]   # 而為奇者
+      - tokens: [{t: 吾}, {t: 得}, {t: 執}, {t: 而}, {t: 殺}, {t: 之}]   # 吾得執而殺之
+      - tokens: [{t: 孰}, {t: 敢}]   # 孰敢
+      - tokens: [{t: 常}, {t: 有}, {t: 司}, {t: 殺}, {t: 者}, {t: 殺}, {t: 夫, oc: 2, tang: 2, mandarin: fú, caesura: true}, {t: 代}, {t: 司}, {t: 殺}, {t: 者}, {t: 殺}]   # 常有司殺者殺夫代司殺者殺
+      - tokens: [{t: 是}, {t: 謂}, {t: 代}, {t: 大}, {t: 匠}, {t: 斲}]   # 是謂代大匠斲
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 代}, {t: 大}, {t: 匠}, {t: 斲}, {t: 者}]   # 夫代大匠斲者
+      - tokens: [{t: 希}, {t: 有}, {t: 不}, {t: 傷}, {t: 其}, {t: 手}, {t: 矣}]   # 希有不傷其手矣
+  - id: "75"
+    title: "Chapter 75: the people starve"
+    lines:
+      - tokens: [{t: 民}, {t: 之}, {t: 饑}]   # 民之饑
+      - rhyme: "A"
+        tokens: [{t: 以}, {t: 其}, {t: 上, oc: 3}, {t: 食}, {t: 稅}, {t: 之}, {t: 多}]   # 以其上食稅之多
+      - tokens: [{t: 是}, {t: 以}, {t: 饑}]   # 是以饑
+      - tokens: [{t: 民}, {t: 之}, {t: 難}, {t: 治}]   # 民之難治
+      - rhyme: "A"
+        tokens: [{t: 以}, {t: 其}, {t: 上, oc: 3}, {t: 之}, {t: 有}, {t: 為, mandarin: wéi}]   # 以其上之有為
+      - tokens: [{t: 是}, {t: 以}, {t: 難}, {t: 治}]   # 是以難治
+      - tokens: [{t: 民}, {t: 之}, {t: 輕}, {t: 死}]   # 民之輕死
+      - tokens: [{t: 以}, {t: 其}, {t: 上, oc: 3}, {t: 求}, {t: 生}, {t: 之}, {t: 厚, tang: 2}]   # 以其上求生之厚
+      - tokens: [{t: 是}, {t: 以}, {t: 輕}, {t: 死}]   # 是以輕死
+      - tokens: [{t: 夫, oc: 2, tang: 2, mandarin: fú}, {t: 唯}, {t: 無}, {t: 以}, {t: 生}, {t: 為, mandarin: wéi}, {t: 者}]   # 夫唯無以生為者
+      - tokens: [{t: 是}, {t: 賢}, {t: 於, oc: 2}, {t: 貴}, {t: 生}]   # 是賢於貴生
+  - id: "76"
+    title: "Chapter 76: soft and weak in life"
+    lines:
+      - tokens: [{t: 人}, {t: 之}, {t: 生}, {t: 也}, {t: 柔}, {t: 弱}]   # 人之生也柔弱
+      - tokens: [{t: 其}, {t: 死}, {t: 也}, {t: 堅}, {t: 強}]   # 其死也堅強
+      - tokens: [{t: 萬}, {t: 物}, {t: 草}, {t: 木}, {t: 之}, {t: 生}, {t: 也}, {t: 柔}, {t: 脆}]   # 萬物草木之生也柔脆
+      - tokens: [{t: 其}, {t: 死}, {t: 也}, {t: 枯}, {t: 槁}]   # 其死也枯槁
+      - tokens: [{t: 故}, {t: 堅}, {t: 強}, {t: 者}, {t: 死}, {t: 之}, {t: 徒}]   # 故堅強者死之徒
+      - tokens: [{t: 柔}, {t: 弱}, {t: 者}, {t: 生}, {t: 之}, {t: 徒}]   # 柔弱者生之徒
+      - tokens: [{t: 是}, {t: 以}, {t: 兵}, {t: 強}, {t: 則}, {t: 不}, {t: 勝, oc: 2}]   # 是以兵強則不勝
+      - rhyme: "A"
+        tokens: [{t: 木}, {t: 強}, {t: 則}, {t: 兵}]   # 木強則兵
+      - rhyme: "A"
+        tokens: [{t: 強}, {t: 大}, {t: 處, tang: 2, mandarin: chǔ}, {t: 下, tang: 2}, {t: 柔, caesura: true}, {t: 弱}, {t: 處, tang: 2, mandarin: chǔ}, {t: 上, oc: 3}]   # 強大處下柔弱處上
+  - id: "77"
+    title: "Chapter 77: drawing the bow"
+    lines:
+      - tokens: [{t: 天}, {t: 之}, {t: 道, oc: 2, tang: 2}]   # 天之道
+      - tokens: [{t: 其}, {t: 猶}, {t: 張}, {t: 弓}, {t: 與, tang: 2}]   # 其猶張弓與
+      - tokens: [{t: 高}, {t: 者}, {t: 抑}, {t: 之}, {t: 下, tang: 2, caesura: true}, {t: 者}, {t: 舉}, {t: 之}]   # 高者抑之下者舉之
+      - tokens: [{t: 有}, {t: 餘}, {t: 者}, {t: 損}, {t: 之}, {t: 不, caesura: true}, {t: 足, oc: 2}, {t: 者}, {t: 補}, {t: 之}]   # 有餘者損之不足者補之
+      - tokens: [{t: 天}, {t: 之}, {t: 道, oc: 2, tang: 2}]   # 天之道
+      - tokens: [{t: 損}, {t: 有}, {t: 餘}, {t: 而}, {t: 補}, {t: 不}, {t: 足, oc: 2}]   # 損有餘而補不足
+      - tokens: [{t: 人}, {t: 之}, {t: 道, oc: 2, tang: 2}, {t: 則}, {t: 不}, {t: 然}]   # 人之道則不然
+      - rhyme: "A"
+        tokens: [{t: 損}, {t: 不}, {t: 足, oc: 2}, {t: 以}, {t: 奉}, {t: 有}, {t: 餘}]   # 損不足以奉有餘
+      - rhyme: "A"
+        tokens: [{t: 孰}, {t: 能, oc: 3}, {t: 有}, {t: 餘}, {t: 以}, {t: 奉}, {t: 天}, {t: 下, tang: 2}]   # 孰能有餘以奉天下
+      - rhyme: "A"
+        tokens: [{t: 唯}, {t: 有}, {t: 道, oc: 2, tang: 2}, {t: 者}]   # 唯有道者
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 為, mandarin: wéi}, {t: 而}, {t: 不}, {t: 恃}]   # 是以聖人為而不恃
+      - tokens: [{t: 功}, {t: 成}, {t: 而}, {t: 不}, {t: 處, tang: 2, mandarin: chǔ}, {t: 其, caesura: true}, {t: 不}, {t: 欲}, {t: 見, oc: 3, mandarin: xiàn}, {t: 賢}]   # 功成而不處其不欲見賢
+  - id: "78"
+    title: "Chapter 78: nothing softer than water"
+    lines:
+      - tokens: [{t: 天}, {t: 下, tang: 2}, {t: 莫}, {t: 柔}, {t: 弱}, {t: 於, oc: 2}, {t: 水}]   # 天下莫柔弱於水
+      - tokens: [{t: 而}, {t: 攻}, {t: 堅}, {t: 強}, {t: 者}]   # 而攻堅強者
+      - tokens: [{t: 莫}, {t: 之}, {t: 能, oc: 3}, {t: 勝, oc: 2}]   # 莫之能勝
+      - tokens: [{t: 其}, {t: 無}, {t: 以}, {t: 易, oc: 2, tang: 2}, {t: 之}]   # 其無以易之
+      - rhyme: "A"
+        tokens: [{t: 弱}, {t: 之}, {t: 勝, oc: 2}, {t: 強}, {t: 柔, caesura: true}, {t: 之}, {t: 勝, oc: 2}, {t: 剛}]   # 弱之勝強柔之勝剛
+      - rhyme: "A"
+        tokens: [{t: 天}, {t: 下, tang: 2}, {t: 莫}, {t: 不}, {t: 知}, {t: 莫}, {t: 能, oc: 3}, {t: 行, oc: 2}]   # 天下莫不知莫能行
+      - tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 云}]   # 是以聖人云
+      - tokens: [{t: 受}, {t: 國}, {t: 之}, {t: 垢}]   # 受國之垢
+      - tokens: [{t: 是}, {t: 謂}, {t: 社}, {t: 稷}, {t: 主}]   # 是謂社稷主
+      - rhyme: "A"
+        tokens: [{t: 受}, {t: 國}, {t: 不}, {t: 祥}]   # 受國不祥
+      - rhyme: "A"
+        tokens: [{t: 是}, {t: 為, mandarin: wéi}, {t: 天}, {t: 下, tang: 2}, {t: 王}]   # 是為天下王
+      - tokens: [{t: 正, oc: 2}, {t: 言}, {t: 若}, {t: 反, oc: 2}]   # 正言若反
+  - id: "79"
+    title: "Chapter 79: settling a great resentment"
+    lines:
+      - tokens: [{t: 和}, {t: 大}, {t: 怨}]   # 和大怨
+      - tokens: [{t: 必}, {t: 有}, {t: 餘}, {t: 怨}]   # 必有餘怨
+      - tokens: [{t: 安}, {t: 可}, {t: 以}, {t: 為, mandarin: wéi}, {t: 善}]   # 安可以為善
+      - rhyme: "A"
+        tokens: [{t: 是}, {t: 以}, {t: 聖}, {t: 人}, {t: 執}, {t: 左}, {t: 契}]   # 是以聖人執左契
+      - tokens: [{t: 而}, {t: 不}, {t: 責}, {t: 於, oc: 2}, {t: 人}]   # 而不責於人
+      - rhyme: "A"
+        tokens: [{t: 有}, {t: 德}, {t: 司}, {t: 契}, {t: 無, caesura: true}, {t: 德}, {t: 司}, {t: 徹, oc: 2}]   # 有德司契無德司徹
+      - tokens: [{t: 天}, {t: 道, oc: 2, tang: 2}, {t: 無}, {t: 親}, {t: 常, caesura: true}, {t: 與}, {t: 善}, {t: 人}]   # 天道無親常與善人
+  - id: "80"
+    title: "Chapter 80: a small state, few people"
+    lines:
+      - tokens: [{t: 小}, {t: 國}, {t: 寡}, {t: 民}]   # 小國寡民
+      - tokens: [{t: 使}, {t: 有}, {t: 什, mandarin: shí}, {t: 伯}, {t: 之}, {t: 器}, {t: 而}, {t: 不}, {t: 用}]   # 使有什伯之器而不用
+      - tokens: [{t: 使}, {t: 民}, {t: 重, oc: 2, tang: 2}, {t: 死}, {t: 而}, {t: 不}, {t: 遠}, {t: 徙}]   # 使民重死而不遠徙
+      - tokens: [{t: 雖}, {t: 有}, {t: 舟}, {t: 輿}, {t: 無, caesura: true}, {t: 所}, {t: 乘}, {t: 之}]   # 雖有舟輿無所乘之
+      - tokens: [{t: 雖}, {t: 有}, {t: 甲}, {t: 兵}, {t: 無, caesura: true}, {t: 所}, {t: 陳}, {t: 之}]   # 雖有甲兵無所陳之
+      - tokens: [{t: 使}, {t: 人}, {t: 復, oc: 2}, {t: 結}, {t: 繩}, {t: 而}, {t: 用}, {t: 之}]   # 使人復結繩而用之
+      - tokens: [{t: 甘}, {t: 其}, {t: 食}, {t: 美, caesura: true}, {t: 其}, {t: 服}]   # 甘其食美其服
+      - tokens: [{t: 安}, {t: 其}, {t: 居}, {t: 樂, caesura: true}, {t: 其}, {t: 俗}]   # 安其居樂其俗
+      - tokens: [{t: 鄰}, {t: 國}, {t: 相}, {t: 望}]   # 鄰國相望
+      - tokens: [{t: 雞}, {t: 犬}, {t: 之}, {t: 聲}, {t: 相}, {t: 聞}]   # 雞犬之聲相聞
+      - tokens: [{t: 民}, {t: 至}, {t: 老}, {t: 死}, {t: 不, caesura: true}, {t: 相}, {t: 往}, {t: 來, oc: 2}]   # 民至老死不相往來
+  - id: "81"
+    title: "Chapter 81: trustworthy words are not beautiful"
+    lines:
+      - tokens: [{t: 信}, {t: 言}, {t: 不}, {t: 美}, {t: 美, caesura: true}, {t: 言}, {t: 不}, {t: 信}]   # 信言不美美言不信
+      - tokens: [{t: 善}, {t: 者}, {t: 不}, {t: 辯}, {t: 辯, caesura: true}, {t: 者}, {t: 不}, {t: 善}]   # 善者不辯辯者不善
+      - tokens: [{t: 知}, {t: 者}, {t: 不}, {t: 博}, {t: 博, caesura: true}, {t: 者}, {t: 不}, {t: 知}]   # 知者不博博者不知
+      - tokens: [{t: 聖}, {t: 人}, {t: 不}, {t: 積}]   # 聖人不積
+      - tokens: [{t: 既}, {t: 以}, {t: 為, oc: 2}, {t: 人}, {t: 己}, {t: 愈}, {t: 有}]   # 既以為人己愈有
+      - tokens: [{t: 既}, {t: 以}, {t: 與}, {t: 人}, {t: 己}, {t: 愈}, {t: 多}]   # 既以與人己愈多
+      - tokens: [{t: 天}, {t: 之}, {t: 道, oc: 2, tang: 2}]   # 天之道
+      - tokens: [{t: 利}, {t: 而}, {t: 不}, {t: 害, oc: 2}]   # 利而不害
+      - tokens: [{t: 聖}, {t: 人}, {t: 之}, {t: 道, oc: 2, tang: 2}, {t: 為, mandarin: wéi, caesura: true}, {t: 而}, {t: 不}, {t: 爭}]   # 聖人之道為而不爭
