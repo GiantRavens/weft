@@ -110,7 +110,7 @@ One hundred and seven works built across thirty-one languages, oldest first in t
 | Res Gestae Divi Augusti | complete: the heading and all 35 chapters | classical (Rome under Augustus), ecclesiastical | Fairley 1898, Shipley 1924 |
 | Yijing (I Ching), the Zhouyi | all 64 hexagrams: names, judgments and line statements; a three-coin casting panel | Old Chinese (Baxter-Sagart), Tang, Mandarin | Legge 1882; Wilhelm and Baynes 1950 cited |
 | Sunzi, The Art of War | complete: all 13 chapters | Old Chinese (Baxter-Sagart), Tang, Mandarin | Giles 1910, Calthrop 1908 |
-| Daodejing (Laozi) | chapters 1-2 | Old Chinese (Baxter-Sagart), Tang, Mandarin | Legge 1891, Chalmers 1868 |
+| Daodejing (Laozi) | complete: all 81 chapters | Old Chinese (Baxter-Sagart), Tang, Mandarin | Legge 1891, Chalmers 1868 |
 | The Gospel of Mark in Sahidic Coptic | 1:1-20 | Sahidic (approximate, 4th-5th c.), Bohairic church reading | Horner 1911 (from the Coptic), King James 1611 |
 | Epictetus, Enchiridion | complete: all 53 chapters | Koine, restored, Erasmian | Long 1877, Higginson 1865 |
 | Marcus Aurelius, Meditations | Books 1 and 2, complete | Koine, restored, Erasmian | Long 1862, Casaubon 1634 |
