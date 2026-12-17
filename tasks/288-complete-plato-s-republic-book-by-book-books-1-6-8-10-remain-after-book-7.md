@@ -11,7 +11,7 @@ tags:
   - plato
   - depth
 created_at: 2026-12-16T20:41:40.513052152-06:00
-updated_at: 2026-12-16T20:41:47.293345047-06:00
+updated_at: 2026-12-17T02:02:06.689910158-06:00
 started_at: 2026-12-16T20:41:47.293173603-06:00
 ---
 
@@ -27,9 +27,13 @@ Per book: extend edition.yaml (one sentence a line, Burnet adds and dels in the 
 
 ## Acceptance
 
-- [ ] Book 7 live on weftlibrary.org with check ok and both reviews resolved
+- [x] Book 7 live on weftlibrary.org with check ok and both reviews resolved
 - [ ] Each of books 1-6 and 8-10 live, with weft check ok, the lemma sensor at 0 and two skeptic reviews resolved
 - [ ] manifest pages: lists every published book and each book page is under 2 MB
+
+## Notes
+
+- 2026-12-17T08:02:06Z: book 7 live 2026-12-17 (e96aea5); next: another book, then add manifest pages:
 
 ## Log
 
