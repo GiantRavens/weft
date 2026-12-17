@@ -35,3 +35,17 @@ def test_an_edition_word_the_treebank_lacks_takes_none_and_the_next_still_matche
 def test_quotation_marks_printed_against_a_word_do_not_hide_it():
     pairs, fails, _ = treebank.reconcile_stream(["ʽθεῶν", "δεῖται.ʼ"], _stream("θεῶν", "δεῖται"), 0)
     assert _forms(pairs) == ["θεῶν", "δεῖται"] and fails == []
+
+
+def test_a_crasis_whose_second_word_opens_with_a_diphthong_is_rejoined():
+    pairs, fails, cursor = treebank.reconcile_stream(["ἐγᾦμαι", "καὶ"], _stream("ἐγώ-", "οἶμαι", "καὶ"), 0)
+    assert _forms(pairs) == ["ἐγώ-", "καὶ"] and fails == [] and cursor == 3
+    assert pairs[0]["enclitic"]["lemma"] == "οἶμαι"
+
+
+def test_a_stop_or_a_dash_printed_between_two_greek_words_still_splits_them():
+    from weft.draft import split_greek_words
+    assert split_greek_words(["φύσιν·μὴ"]) == ["φύσιν·", "μὴ"]
+    assert split_greek_words(["ἀλόγων;—λογικῶν"]) == ["ἀλόγων;", "—", "λογικῶν"]
+    assert split_greek_words(["σώματος—τῷ", "ὄντι"]) == ["σώματος", "—", "τῷ", "ὄντι"]
+    assert split_greek_words(["εἶναι—", "—ταῦτα", "—"]) == ["εἶναι", "—", "—", "ταῦτα", "—"]

@@ -619,7 +619,9 @@
       const k = byLine[lo] ?? here.at(-1)?.[1] ?? n - 1;
       if (k === cur) return;
       cur = k;
-      pos.textContent = `${noun} ${items[k].label} of ${n}`;
+      // a label that is not the item's place (Stephanus 514, Meditations 5.3) gets its place beside it
+      const lab = items[k].label;
+      pos.textContent = lab === String(k + 1) ? `${noun} ${lab} of ${n}` : `${noun} ${lab} · ${k + 1} of ${n}`;
       cells.forEach((c, i) => c.classList.toggle("current", i === k));
     }
     const toggle = () => {

@@ -231,9 +231,11 @@ def _letters(s: str) -> str:
 
 def _crasis(tok: str, first: str, second: str) -> bool:
     """A printed crasis (κἀκεῖνα) against GLAUx's split (κ- + ἐκεῖνα): the first part's consonants begin
-    the word, and the second part's letters after its first vowel end it."""
+    the word, and the second part's letters after its first vowel end it; where that vowel opens a diphthong the
+    whole diphthong merges (ἐγᾦμαι = ἐγώ- + οἶμαι)."""
     t, a, b = _letters(tok), _letters(first), _letters(second)
-    return bool(a) and t.startswith(a) and len(b) > 2 and t.endswith(b[1:]) and len(t) <= len(a) + len(b) + 1   # τοὐναντίον = τ- + ἐναντίον
+    tail = t.endswith(b[1:]) or (len(b) > 3 and b[1] in "ιυ" and t.endswith(b[2:]))
+    return bool(a) and t.startswith(a) and len(b) > 2 and tail and len(t) <= len(a) + len(b) + 1   # τοὐναντίον = τ- + ἐναντίον
 
 
 _EDGE = "ʽʼ·’‘“”᾿῾\u00a0 ;,.:!?—"

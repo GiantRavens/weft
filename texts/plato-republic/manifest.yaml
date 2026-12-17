@@ -3,7 +3,7 @@ title: Republic
 author: Plato
 language: grc
 kind: philosophy
-wikipedia: {title: "Allegory of the cave", match: work}
+wikipedia: {title: "Republic (Plato)", match: work}
 prefix: rep
 urn: urn:cts:greekLit:tlg0059.tlg030
 unit: section
@@ -13,15 +13,40 @@ written:
   display: "about 375 BC"
   label: written by Plato at Athens about 375 BC, a dialogue in which Socrates narrates a conversation held at the Piraeus
 status: phase-0
-extent: {is: section, of: "the whole image of the cave, 514a1 to 517a7, up to where Socrates begins to interpret it; the Republic has 10 books"}
+extent: {is: section, of: "book 7 of 10, 514a to 541b: the cave, its interpretation and the education of the rulers"}
 pilot:
   sections:
   - '514'
   - '515'
   - '516'
+  - '517'
+  - '518'
+  - '519'
+  - '520'
+  - '521'
+  - '522'
+  - '523'
+  - '524'
+  - '525'
+  - '526'
+  - '527'
+  - '528'
+  - '529'
+  - '530'
+  - '531'
+  - '532'
+  - '533'
+  - '534'
+  - '535'
+  - '536'
+  - '537'
+  - '538'
+  - '539'
+  - '540'
+  - '541'
 edition:
   id: perseus-grc2
-  name: Perseus perseus-grc2 (Burnet 1902), passage in a Weft edition file
+  name: Perseus perseus-grc2 (Burnet 1902), book 7 in a Weft edition file
   format: weft-edition
   file: edition.yaml
   license: CC BY-SA 4.0
@@ -34,7 +59,31 @@ treebank:
   - '515'
   - '516'
   - '517'
-  sentences: [29032, 29076]          # GLAUx's subdocs follow Perseus's page divisions; the passage is these sentences
+  - '518'
+  - '519'
+  - '520'
+  - '521'
+  - '522'
+  - '523'
+  - '524'
+  - '525'
+  - '526'
+  - '527'
+  - '528'
+  - '529'
+  - '530'
+  - '531'
+  - '532'
+  - '533'
+  - '534'
+  - '535'
+  - '536'
+  - '537'
+  - '538'
+  - '539'
+  - '540'
+  - '541'
+  sentences: [29032, 29603]          # GLAUx's subdocs follow Perseus's page divisions; book 7 is these sentences
   file: sources/glaux-0059-030.xml
   url: https://raw.githubusercontent.com/perseids-publications/glaux-trees/12606b3426f1e5245413f3a8e1c5e0b22348a13c/public/xml/0059-030.xml
   sha256: 4f46dc917913b1bc9ba48de0cc27f0c10eb1f528582677130706f5e8a6704792
@@ -73,6 +122,11 @@ translations:
   sha256: b7b4791f46ca6c918cabe3790e5d2f404a489c67974becd110e86c8cdeb8bf2c
 sound_confidence: medium
 predicted_gaps:
-- lemma and morphology are an automatic parse (GLAUx), not hand-checked; every token was read, and 66 of 876 were corrected in curated/ (lemma, gender, case, tense, part of speech)
+- lemma and morphology are an automatic parse (GLAUx), not hand-checked by a scholar; every token was read, and 854 of 8,585 were corrected in curated/ (68 of 876 in the cave, 786 of 7,709 in 517a-541b), most often a case, a gender, or an adverbial neuter tagged as an adjective; all corrections are drafts
+- ἦν δʼ ἐγώ and ἦ δʼ ὅς ('said I', 'said he') are filed under ἠμί, not εἰμί as the treebank has them
+- a crasis (ταὐτόν, τοὐναντίον, ἐγᾦμαι) is one word in the edition and two in the treebank; its lemma is written with both words, for example "ἐγώ + οἴομαι"
+- the indeclinable numerals (δύο, πέντε, τριάκοντα) have an empty tag in the treebank; their number and case are filled from the context in curated/
+- Burnet's added words are printed unmarked and his deletion at 519b is not printed, as the edition header lists
+- the Perseus text prints a stray full stop at 521e, φθίσεως. ἐπιστατεῖ; it is kept as fetched, and the parse is not affected
 - long a/i/u not marked in the spelling; the quantity table covers only the words it lists
-- Davies and Vaughan are read from OCR of a later reprint and checked against the scan where the OCR is unclear
+- Davies and Vaughan are read from OCR of a later reprint, and every misreading found was corrected against the page images; the corrections are listed in the header of sense/davies-vaughan1852.yaml
