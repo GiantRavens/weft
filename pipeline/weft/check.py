@@ -141,6 +141,19 @@ def run(repo: Path, work: str) -> dict:
         partial = any(t["id"] == s["tr"] and t.get("partial") for t in data["translations"])
         if gaps and not partial:            # a translation declared partial may skip lines
             bad("sense-gap", f"{s['tr']} {gaps[:3]}")
+    # a work divided into pages (pin 282): the pages cover the sections once, in order, and no translation
+    # span runs from one page onto the next, since each page shows only the spans that begin on it
+    from .build import pages_of
+    pages, pfails = pages_of(manifest, data["lines"])
+    for f in pfails:
+        bad("pages", f)
+    if pages:
+        page_of = {l["id"]: k for k, p in enumerate(pages) for l in data["lines"] if str(l.get("stanza")) in set(p["sections"])}
+        for s in data["sense"]:
+            for sp in s["spans"]:
+                a, b = sp["lines"]
+                if a in page_of and b in page_of and page_of[a] != page_of[b]:
+                    bad("sense-crosses-page", f"{s['tr']} {a}-{b}")
     return {"work": work, "lines": len(line_ids), "tokens": ntok,
             "about": (manifest.get("wikipedia") or {}).get("match", "unnamed"),
             "translations": len(data["sense"]), "notes": len(data["notes"]),

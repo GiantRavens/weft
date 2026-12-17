@@ -269,6 +269,18 @@ body.rtl .w.caesura { border-left: 0; border-right: 1px dotted var(--rule); }
 }
 @media print { .worknav, .home { display: none !important; } }
 
+/* ---------- the pages of a long work (pin 282): one bar above the text and one below */
+.pagebar { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font: 500 0.8rem/1.2 var(--sans); }
+.pagebar.top { padding-top: 18px; }
+.pagebar .pg-list { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; }
+.pagebar .pg, .pagebar .pg-step { padding: 5px 9px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.pagebar a:hover { border-color: var(--accent); color: var(--accent); }
+.pagebar .pg.cur { background: var(--accent); border-color: var(--accent); color: #fff; }
+.navgrid a.away { opacity: 0.6; }
+:root[data-theme="dark"] .pagebar .pg.cur { color: #1a120c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pagebar .pg.cur { color: #1a120c; } }
+@media print { .pagebar { display: none !important; } }
+
 /* ---------- script row (runes above the transliteration) */
 .scr { font-family: "Alcarin Tengwar", "Noto Sans Runic", "Noto Sans Cuneiform", "Noto Sans Egyptian Hieroglyphs", "Segoe UI Historic", sans-serif; font-size: calc(var(--src-size) * 1.05); line-height: 1.1; letter-spacing: 0.04em; color: var(--ink-soft); white-space: nowrap; }
 .word .scr-big { font-family: "Alcarin Tengwar", "Noto Sans Runic", "Noto Sans Cuneiform", "Noto Sans Egyptian Hieroglyphs", "Segoe UI Historic", sans-serif; font-size: 1.6rem; }

@@ -322,6 +322,80 @@ def render(data: dict, site_dir: Path) -> str:
                .replace("/*{{JS}}*/", js))
 
 
+def page_file(work: str, k: int) -> str:
+    """The file of a work's k-th page (pin 282): the first keeps the work's own address, so every link made
+    before the work was divided still opens it; the others are numbered from 2."""
+    return f"{work}.html" if k == 0 else f"{work}-{k + 1}.html"
+
+
+def pages_of(m: dict, lines: list[dict]) -> tuple[list[dict], list[str]]:
+    """A long work's pages, from the manifest's `pages:` list ({label, first, last}, section ids as the
+    edition gives them), each a run of whole sections in the order of the text. Returns the pages (label,
+    file, sections) and the problems found; a work with no `pages:` is one page."""
+    secs: list[str] = []
+    for l in lines:
+        s = str(l.get("stanza"))
+        if not secs or secs[-1] != s:
+            secs.append(s)
+    out, fails, at = [], [], 0
+    for k, p in enumerate(m.get("pages") or []):
+        a, b = str(p.get("first")), str(p.get("last"))
+        if a not in secs or b not in secs or secs.index(a) > secs.index(b):
+            fails.append(f"{p.get('label')}: {a} to {b} is not a run of sections")
+            continue
+        i, j = secs.index(a), secs.index(b)
+        if i != at:
+            fails.append(f"{p.get('label')}: begins at {a}, but the page before ends at {secs[at - 1] if at else '(start)'}")
+        out.append({"label": str(p.get("label") or a), "file": page_file(m["work"], k), "sections": secs[i: j + 1]})
+        at = j + 1
+    if out and at != len(secs):
+        fails.append(f"sections from {secs[at]} are on no page")
+    return out, fails
+
+
+def page_slice(data: dict, pages: list[dict], k: int) -> dict:
+    """The part of a work's data that page k shows: its lines, the translation spans and notes on them, and
+    the list of every page and section, so the navigator spans the whole work and a link to a line on
+    another page goes there."""
+    on = set(pages[k]["sections"])
+    lines = [l for l in data["lines"] if str(l.get("stanza")) in on]
+    ids = {l["id"] for l in lines} | {t["id"] for l in lines for t in l["tokens"]}
+    first = {}
+    for l in data["lines"]:
+        first.setdefault(str(l.get("stanza")), l)
+    out = dict(data, lines=lines,
+               sense=[dict(s, spans=[sp for sp in s["spans"] if sp["lines"][0] in ids]) for s in data["sense"]],
+               notes=[n for n in data["notes"] if n.get("attach") in ids])
+    out["page"] = {"index": k,
+                   "pages": [{"label": p["label"], "href": p["file"]} for p in pages],
+                   "sections": [[s, i, first[s].get("stanza_title") or ""] for i, p in enumerate(pages) for s in p["sections"]]}
+    return out
+
+
+def compact_provenance(data: dict) -> None:
+    """Each curated field records who set it, when, and its status; a work of 29,000 words repeats a few
+    dozen such records some 50,000 times (4 MB of the Meditations page). The page carries each record once
+    (data["prov"]) and the fields point to it; weft.js puts the records back before it draws."""
+    table: dict[tuple, int] = {}
+    prov: list[dict] = []
+    def pack(c: dict) -> dict:
+        out = {}
+        for f, rec in c.items():
+            key = (rec.get("by"), rec.get("date"), rec.get("status"))
+            if key not in table:
+                table[key] = len(prov)
+                prov.append(rec)
+            out[f] = table[key]
+        return out
+    for l in data["lines"]:
+        if l.get("curated"):
+            l["curated"] = pack(l["curated"])
+        for t in l["tokens"]:
+            if t.get("curated"):
+                t["curated"] = pack(t["curated"])
+    data["prov"] = prov
+
+
 def run(repo: Path, work: str, private: bool = False) -> Path:
     from .paths import is_private_work, resolve_for_build
     work_dir, private_dir = resolve_for_build(repo, work, private)
@@ -339,14 +413,21 @@ def run(repo: Path, work: str, private: bool = False) -> Path:
         "prev": {"href": f"{order[i-1]}.html", "title": titles[order[i-1]]} if i > 0 else None,
         "next": {"href": f"{order[i+1]}.html", "title": titles[order[i+1]]} if i + 1 < len(order) else None,
     }
-    data["_art"] = load_art(repo)
-    data["_illustration"] = load_illustration(repo, work, private=private)
-    html = render(data, repo / "site")
     out_dir = (repo / "private" / "build") if private else (repo / "site" / "build")
     copy_fonts(repo / "site", out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    pages, fails = pages_of(load_manifest(work_dir), data["lines"])
+    if fails:
+        raise SystemExit(f"{work}: pages: " + "; ".join(fails))
+    art, ill = load_art(repo), load_illustration(repo, work, private=private)
+    for k in range(len(pages) or 1):
+        part = json.loads(json.dumps(page_slice(data, pages, k) if pages else data, ensure_ascii=False))   # a copy: packing must not touch data
+        compact_provenance(part)
+        part["_curated_missing"] = data.get("_curated_missing")
+        part["_art"], part["_illustration"] = art, ill
+        f = out_dir / (pages[k]["file"] if pages else f"{work}.html")
+        f.write_text(render(part, repo / "site"))
     out = out_dir / f"{work}.html"
-    out.write_text(html)
     if data["work"].get("stewardship") and not data["work"].get("private_work"):
         from . import record
         record.write(data, out_dir, load_art(repo))

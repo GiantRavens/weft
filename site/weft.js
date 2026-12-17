@@ -3,6 +3,17 @@
 (function () {
   "use strict";
   const D = window.WEFT;
+  // the build stores each curated record once (D.prov) and the fields point to it; put the records back
+  if (D.prov) for (const l of D.lines) for (const x of [l, ...l.tokens])
+    if (x.curated) for (const f in x.curated) if (typeof x.curated[f] === "number") x.curated[f] = D.prov[x.curated[f]];
+  // a long work is divided into pages (D.page): the section a line or word id belongs to, and that page
+  const PG = D.page ? new Map(D.page.sections.map(([s, p]) => [String(s), p])) : null;
+  const pageOfId = (id) => {
+    if (!PG) return null;
+    const bits = String(id).replace(/^sec-/, "x.").split(".");
+    for (let k = bits.length; k > 1; k--) { const s = bits.slice(1, k).join("."); if (PG.has(s)) return PG.get(s); }
+    return null;
+  };
   const $ = (s, el = document) => el.querySelector(s);
   // a link or image address that came in with the data: http(s) only (images may also be inline data:)
   const safeUrl = (u, img = false) => (typeof u === "string" && (/^https?:\/\//i.test(u) || (img && /^data:image\//i.test(u)))) ? u : null;
@@ -108,7 +119,7 @@
                    const cs = [...new Set(D.lines.map((l) => l.stanza))].filter((c) => /^\d+$/.test(c)).map(Number);
                    return `${D.work.author} · chapter${cs.length === 1 ? "" : "s"} ${ranges(cs)}`; })()
         : (() => { // count numbered sections only: prose links (p0, p22) and headings are not stanzas
-                   const all = [...new Set(D.lines.map((l) => l.stanza))], num = all.filter((c) => /^\d+$/.test(c));
+                   const all = D.page ? D.page.sections.map((x) => String(x[0])) : [...new Set(D.lines.map((l) => l.stanza))], num = all.filter((c) => /^\d+$/.test(c));
                    const n = num.length || all.length, noun = D.work.section_noun || "section";
                    return `${D.work.author} · ${n} ${n === 1 ? noun : plural(noun)}`; })())
     : STANZAS
@@ -133,6 +144,20 @@
       h("a", { href: "about.html", text: "About Weft" }), "."),
     h("div", { text: `Built with Weft ${D.build.weft}${D.build.private ? " · private build, includes your own or licensed material; do not publish" : ""}.` }),
   );
+
+  /* ---------- the pages of a long work: a bar of them above the text and below it, this page marked */
+  if (D.page) {
+    const P = D.page.pages, k = D.page.index;
+    const bar = (where) => h("nav", { class: "pagebar " + where, "aria-label": "Pages of this work" },
+      k > 0 ? h("a", { class: "pg-step", href: P[k - 1].href, text: `← ${P[k - 1].label}` }) : null,
+      h("span", { class: "pg-list" }, P.map((p, i) => i === k
+        ? h("span", { class: "pg cur", "aria-current": "page", text: p.label })
+        : h("a", { class: "pg", href: p.href, text: p.label }))),
+      k + 1 < P.length ? h("a", { class: "pg-step", href: P[k + 1].href, text: `${P[k + 1].label} →` }) : null);
+    const main = $("#text");
+    main.before(bar("top"));
+    main.after(bar("bottom"));
+  }
 
   /* ---------- the collection: previous and next work in date order, and the library */
   (function worknav() {
@@ -558,7 +583,14 @@
     const secIds = STANZAS ? [...new Set(D.lines.map((l) => l.stanza))] : [];
     const total = D.lines.length;
     let items, noun;
-    if (secIds.length >= 12) {
+    if (STANZAS && D.page) {         // every section of the work; those on other pages link there
+      noun = D.work.unit === "section" ? cap(D.work.section_noun || "section") : "Stanza";
+      const first = {};
+      D.lines.forEach((l, i) => { if (!(l.stanza in first)) first[l.stanza] = i; });
+      items = D.page.sections.map(([s, p, title]) => p === D.page.index
+        ? { id: `sec-${s}`, href: `#sec-${s}`, label: String(s), title: title || `${noun} ${s}`, at: first[s] }
+        : { id: `sec-${s}`, href: `${D.page.pages[p].href}#sec-${s}`, label: String(s), title: title || `${noun} ${s}` });
+    } else if (secIds.length >= 12) {
       noun = D.work.unit === "inscription" ? "Inscription" : D.work.unit === "section" ? cap(D.work.section_noun || "section") : "Stanza";
       const first = {};
       D.lines.forEach((l, i) => { if (!(l.stanza in first)) first[l.stanza] = i; });
@@ -569,10 +601,11 @@
     } else return;
     const n = items.length;
     const byLine = new Array(total);                       // line index -> item index
-    items.forEach((it, k) => { const end = k + 1 < n ? items[k + 1].at : total; for (let i = it.at; i < end; i++) byLine[i] = k; });
+    const here = items.map((it, k) => [it, k]).filter(([it]) => it.at !== undefined);
+    here.forEach(([it, k], j) => { const end = j + 1 < here.length ? here[j + 1][0].at : total; for (let i = it.at; i < end; i++) byLine[i] = k; });
     const many = `${n} ${n === 1 ? noun.toLowerCase() : plural(noun.toLowerCase())}`;
     $("#nav-title").textContent = many;
-    const cells = items.map((it) => h("a", { href: `#${it.id}`, title: it.title, text: it.label, onclick: () => closePanel(panel) }));
+    const cells = items.map((it) => h("a", { href: it.href || `#${it.id}`, class: it.at === undefined ? "away" : null, title: it.title, text: it.label, onclick: () => closePanel(panel) }));
     grid.replaceChildren(...cells);
     pos.classList.add("on");
     const headH = () => $(".masthead").offsetHeight;
@@ -583,7 +616,7 @@
       const top = headH() + 8;
       let lo = 0, hi = sets.length - 1;                     // first line whose bottom is below the masthead
       while (lo < hi) { const mid = (lo + hi) >> 1; if (sets[mid].getBoundingClientRect().bottom > top) hi = mid; else lo = mid + 1; }
-      const k = byLine[lo] ?? n - 1;
+      const k = byLine[lo] ?? here.at(-1)?.[1] ?? n - 1;
       if (k === cur) return;
       cur = k;
       pos.textContent = `${noun} ${items[k].label} of ${n}`;
@@ -607,7 +640,11 @@
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
     if (!id) return;
     const el = document.getElementById(id) || document.querySelector(`.w[data-id="${CSS.escape(id)}"]`);
-    if (!el) return;
+    if (!el) {                       // a link made before the work was divided: the line is on another page
+      const p = pageOfId(id);
+      if (p != null && p !== D.page.index) location.replace(D.page.pages[p].href + location.hash);
+      return;
+    }
     document.querySelectorAll(".hit").forEach((x) => x.classList.remove("hit"));
     let line = el.closest(".lineset");
     if (!line && el.classList.contains("stanza-head")) {   // a section link: scroll to the heading, light the first line under it

@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 from . import __version__, about
-from .build import INDEX_FAMILY, KINDS, LANG_NAMES, assemble, display_date, library_order, short_title
+from .build import INDEX_FAMILY, KINDS, LANG_NAMES, assemble, display_date, library_order, pages_of, short_title
 
 
 def work_record(m: dict, data: dict, work_dir: Path) -> dict:
@@ -36,6 +36,8 @@ def work_record(m: dict, data: dict, work_dir: Path) -> dict:
         "S": [[s["spans"][i]["lines"][0], s["spans"][i]["lines"][1], tr["translator"], tr.get("year"), s["spans"][i]["text"]]
               for s in data["sense"] for tr in [next(t for t in data["translations"] if t["id"] == s["tr"])] for i in range(len(s["spans"]))],
         "N": [[n.get("attach", ""), str(n.get("text", ""))] for n in data["notes"]],
+        # a work divided into pages (pin 282): the page file of each section, so a hit links straight to it
+        **({"pg": {s: p["file"] for p in pages for s in p["sections"]}} if (pages := pages_of(m, data["lines"])[0]) else {}),
     }
 
 

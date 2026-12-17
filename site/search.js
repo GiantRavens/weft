@@ -138,7 +138,14 @@
     frag.append(s.slice(last));
     return frag;
   }
-  const href = (w, id) => `${w.w}.html` + (id ? `#${encodeURIComponent(id)}` : "");
+  // a work divided into pages carries each section's page (w.pg); the section is the longest leading part of the id after its prefix
+  const pageFile = (w, id) => {
+    if (!w.pg || !id) return `${w.w}.html`;
+    const bits = String(id).split(".");
+    for (let k = bits.length; k > 1; k--) { const f = w.pg[bits.slice(1, k).join(".")]; if (f) return f; }
+    return `${w.w}.html`;
+  };
+  const href = (w, id) => pageFile(w, id) + (id ? `#${encodeURIComponent(id)}` : "");
 
   function render(idx, q) {
     const out = $("#results");
