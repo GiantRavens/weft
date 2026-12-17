@@ -69,6 +69,20 @@ translations:
   url: https://www.gutenberg.org/cache/epub/2680/pg2680.txt
   sha256: 6977474f82a39dd88a4af31a59504821658174d33c177732c54357e4d680b96c
 sound_confidence: medium
+# one page per book (pin 282): the whole work on one page was 18 MB
+pages:
+- {label: "Book 1", first: '1.1', last: '1.17'}
+- {label: "Book 2", first: '2.1', last: '2.17'}
+- {label: "Book 3", first: '3.1', last: '3.16'}
+- {label: "Book 4", first: '4.1', last: '4.51'}
+- {label: "Book 5", first: '5.1', last: '5.36'}
+- {label: "Book 6", first: '6.1', last: '6.59'}
+- {label: "Book 7", first: '7.1', last: '7.75'}
+- {label: "Book 8", first: '8.1', last: '8.61'}
+- {label: "Book 9", first: '9.1', last: '9.42'}
+- {label: "Book 10", first: '10.1', last: '10.38'}
+- {label: "Book 11", first: '11.1', last: '11.39'}
+- {label: "Book 12", first: '12.1', last: '12.36'}
 predicted_gaps:
 - lemma and morphology are an automatic parse (GLAUx), read token by token and corrected in curated/; book 2 needed 142 corrections in 1409 tokens of 2.2-2.17; book 1 has 260 entries in 1847 tokens, of which 129 only set the article and adjective heading an item of the list (τὸ καλόηθες) to accusative, a form identical with the nominative, which GLAUx tags now one way and now the other; the other 131 correct lemmas, gender, case, tense and part of speech
 - 'form-mismatch and no-treebank-word, 1 each, in books 1 and 2: 1.16.29, where Leopold prints φελώνῃ and the GLAUx text reads τελώνῃ; lemma and morph are supplied in curated/. The words printed inside ʽ ʼ marks in 1.17.23 and in the Pindar quotation of 2.13 were unmatched until the loader learned to set the marks aside (2026-12-16); their curated lemma and morph remain'

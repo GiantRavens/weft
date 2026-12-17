@@ -9,6 +9,16 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Long works open one book at a time
+
+A work of many books now has one page per book, with a bar of the books
+above and below the text. The Meditations were the first to need it: the
+whole work on one page came to 18 MB, too much for a phone, and each book is
+now between 1.0 and 1.7 MB. The section list in the header still covers the
+whole work and jumps across pages, and a link made earlier to any line, such
+as one from search or a citation, opens the page that now holds it. The
+Republic will be published the same way, book by book.
+
 ### The Meditations of Marcus Aurelius are now complete
 
 The Meditations, the private notes the Roman emperor Marcus Aurelius kept in

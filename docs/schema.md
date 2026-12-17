@@ -218,6 +218,27 @@ of a work lands, its extent changes with it; the field is a reading of the curre
 `weft check` refuses a manifest without a valid extent. Gloss coverage is not part of it: every
 built line is glossed, so the only variable is how much of the work is built.
 
+## A long work on several pages: pages
+
+A work of many books is built as one page per book, or per group of sections, when the manifest lists
+them (pin 282). Each entry is a label and the first and last section of a run, section ids as the
+edition gives them; the runs must cover every section once and in order.
+
+```yaml
+pages:
+- {label: "Book 1", first: '1.1', last: '1.17'}
+- {label: "Book 2", first: '2.1', last: '2.17'}
+```
+
+The first page keeps the work's address (`marcus-meditations.html`); the others are numbered from 2
+(`marcus-meditations-2.html`). Every page carries the list of pages and of all the work's sections, so
+the bar of pages above and below the text, the section navigator and the byline speak for the whole
+work. A link to a line or a word on another page (`marcus-meditations.html#med.5.3.1`, made before the
+work was divided) goes on to the page that holds it, and the search index records each section's page,
+so a hit links there directly. A page shows the translation spans that begin on it and the notes
+attached to it; `weft check` reports a span that runs from one page onto the next (`sense-crosses-page`)
+and a list that skips, repeats or reorders sections (`pages`). Line and token ids do not change.
+
 ## Translations still in copyright: kind: reference
 
 A translation that is still in copyright can be cited without being reproduced. In the manifest,
