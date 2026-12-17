@@ -268,7 +268,9 @@ files elsewhere or lacks, add it to `pipeline/weft/data/grc_lemma_ok.yaml` with 
   Name the passage's first and last GLAUx sentence ids in the manifest, `treebank.sentences: [first,
   last]`, so the loader takes only those sentences.
 - GLAUx splits crasis into two words (κ- + ἐκεῖνα for κἀκεῖνα, τ- + ἄλλα for τἆλλα). The loader rejoins
-  them and gives the token the first part's parse; correct it in curated/ to the content word.
+  them and gives the token the first part's parse; correct it in curated/ to the content word. When the
+  second word opens with a diphthong, the whole diphthong merges into the crasis vowel (ἐγᾦμαι for ἐγὼ
+  οἶμαι, its ι kept only as a subscript), and the loader allows for that.
 - GLAUx tags the neuter article and adjective that head an item of a list (Marcus 1.1 to 1.17, τὸ
   καλόηθες) now nominative and now accusative. Choose one reading for the whole list and say so; in
   Meditations book 1 that choice accounts for half of the 260 correction entries.
@@ -277,7 +279,12 @@ files elsewhere or lacks, add it to `pipeline/weft/data/grc_lemma_ok.yaml` with 
   the treebank has and the edition lacks, or the reverse, is skipped and reported (`treebank-extra`,
   `form-mismatch: word|(none)`) and the match resumes at the next word both have; without that one
   missing word shifts every parse after it in the section. A word printed against a stop with no space
-  (φύσιν·μὴ) is split at the stop for Greek.
+  (φύσιν·μὴ) is split at the stop for Greek, and a word printed against a dash (σώματος—τῷ, Republic
+  518d) at the dash. Without that split the treebank's next word is taken as an enclitic of the joined
+  token, and the word after the dash has no parse of its own.
+- Several annotators working on one book choose differently for the same particle (μέν "on-one-hand" or
+  "on-the-one-hand") and the same unsure lemma. Compare their glosses per lemma when they finish and
+  settle the differences in a last overlay, `curated/zz-harmonize.yaml`.
 - An electronic text can print a wrong breathing or accent that makes another real word (ἣ for ἢ, εἶς
   for εἷς, οὗν for οὖν). The treebank then parses the word printed, and the sensors pass it. Only a
   reader finds these: tell each annotator to look for them, parse the word meant, leave the text as

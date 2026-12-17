@@ -97,7 +97,7 @@ One hundred and seven works built across thirty-one languages, oldest first in t
 | Aristotle, Metaphysics | the whole of A.1, 980a21-982a3 | restored, Erasmian | Taylor 1801, M'Mahon 1857 |
 | Aristotle, Nicomachean Ethics | the whole of 1.1-2, 1094a1-b11 | restored, Erasmian | Chase 1847, Peters 1881 |
 | Aristotle, Politics | the whole of 1.2, 1252a24-1253a39, the 'political animal' chapter | restored, Erasmian | Jowett 1885, Ellis 1776 |
-| Plato, Republic | 514a-517a, the whole image of the cave | restored, Erasmian | Jowett 1888, Davies and Vaughan 1852 |
+| Plato, Republic | book 7, 514a-541b: the cave and the education of the rulers | restored, Erasmian | Jowett 1888, Davies and Vaughan 1852 |
 | Genesis (Bereshit) | 1:1-2:3, the creation account | Tiberian, modern Israeli | JPS 1917, Geneva 1599, King James 1611 |
 | The Shema (Deuteronomy 6:4-9) | the first paragraph, 'Hear, O Israel' | Tiberian, modern Israeli | JPS 1917, Geneva 1599, King James 1611 |
 | Daniel 5: Belshazzar's feast | the whole chapter (Hebrew numbering, 30 verses), in Biblical Aramaic | Tiberian, modern reading | JPS 1917, Geneva 1599, King James 1611 |

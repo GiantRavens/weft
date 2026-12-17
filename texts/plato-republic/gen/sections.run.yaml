@@ -4,22 +4,66 @@ run:
   - '514'
   - '515'
   - '516'
+  - '517'
+  - '518'
+  - '519'
+  - '520'
+  - '521'
+  - '522'
+  - '523'
+  - '524'
+  - '525'
+  - '526'
+  - '527'
+  - '528'
+  - '529'
+  - '530'
+  - '531'
+  - '532'
+  - '533'
+  - '534'
+  - '535'
+  - '536'
+  - '537'
+  - '538'
+  - '539'
+  - '540'
+  - '541'
 counts:
-  lines: 47
-  tokens: 876
-failures: {}
+  lines: 503
+  tokens: 8585
+failures:
+  treebank-extra: 1
+  morph-empty-declinable: 12
 quantity_sources:
-  unmarked: 344
-  none-needed: 510
-  lexicon: 22
+  unmarked: 3205
+  none-needed: 5178
+  lexicon: 192
+  table: 10
 phrase_links:
-  enclitic: 28
-  proclitic: 51
-  elision: 26
-samples: {}
-failure_rate: {}
+  enclitic: 337
+  proclitic: 495
+  elision: 270
+samples:
+  treebank-extra:
+  - 519.3 περὶ
+  morph-empty-declinable:
+  - 522.11 δύο (a--------)
+  - 524.4 δύο (a--------)
+  - 524.6 δύο (a--------)
+  - 524.8 δύο (a--------)
+  - 524.8 δύο (a--------)
+failure_rate:
+  treebank-extra: 0.0
+  morph-empty-declinable: 0.001
 shift_left: []
 predicted_gaps:
-- lemma and morphology are an automatic parse (GLAUx), not hand-checked; every token was read, and 66 of 876 were corrected in curated/ (lemma, gender, case, tense, part of speech)
+- lemma and morphology are an automatic parse (GLAUx), not hand-checked by a scholar; every token was read, and 854 of 8,585 were corrected in curated/ (68 of 876 in the cave, 786 of 7,709 in 517a-541b),
+  most often a case, a gender, or an adverbial neuter tagged as an adjective; all corrections are drafts
+- ἦν δʼ ἐγώ and ἦ δʼ ὅς ('said I', 'said he') are filed under ἠμί, not εἰμί as the treebank has them
+- a crasis (ταὐτόν, τοὐναντίον, ἐγᾦμαι) is one word in the edition and two in the treebank; its lemma is written with both words, for example "ἐγώ + οἴομαι"
+- the indeclinable numerals (δύο, πέντε, τριάκοντα) have an empty tag in the treebank; their number and case are filled from the context in curated/
+- Burnet's added words are printed unmarked and his deletion at 519b is not printed, as the edition header lists
+- the Perseus text prints a stray full stop at 521e, φθίσεως. ἐπιστατεῖ; it is kept as fetched, and the parse is not affected
 - long a/i/u not marked in the spelling; the quantity table covers only the words it lists
-- Davies and Vaughan are read from OCR of a later reprint and checked against the scan where the OCR is unclear
+- Davies and Vaughan are read from OCR of a later reprint, and every misreading found was corrected against the page images; the corrections are listed in the header of sense/davies-vaughan1852.yaml

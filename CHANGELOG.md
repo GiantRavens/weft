@@ -9,6 +9,37 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Plato's Republic: all of book 7
+
+The Republic page now gives the whole of book 7, from the image of the cave
+at 514a to the end of the book at 541b. It had held only the cave. The rest of
+the book is where Socrates explains the image and sets out the education of
+the rulers: number, geometry, astronomy and harmony, then dialectic, and the
+schedule that brings the best of them to the good itself at fifty. That is
+about 8,600 words in 28 passages, each word with its sound in two
+pronunciations, its dictionary form, its grammar and a literal English gloss,
+and each passage with the translations of Benjamin Jowett (1888) and of John
+Llewelyn Davies and David James Vaughan (1852). Eighteen new notes cover the
+places a reader is most likely to need help, such as the shell game at 521c,
+the play on νόμος as law and strain, and the four names of the divided line.
+
+As with the other Greek works, the glosses and corrections are drafts until a
+reader of Greek has reviewed them. The grammar starts from an automatic
+analysis that was read word by word; about one word in ten from 517 on was
+corrected, and an independent reading found a few more, now fixed. The
+Davies and Vaughan text exists only as a scan of a later reprint read by OCR;
+156 misreadings were corrected against the page images, and each is listed
+in the file. The other books will follow one at a time.
+
+A small fix came with it: in Greek, a word printed against a dash with no
+space between them (σώματος—τῷ) was read as one word, so the second word had
+no grammar of its own. The two are now split, and the dash shows as
+punctuation. This also tidies 31 words in the Meditations.
+
+The place shown in the header now gives the passage's position when its name
+is not a count: "Passage 514 · 1 of 28" for the Republic, where passages are
+named by Stephanus page, and "Section 5.3 · 104 of 486" in the Meditations.
+
 ### Long works open one book at a time
 
 A work of many books now has one page per book, with a bar of the books
