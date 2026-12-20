@@ -47,6 +47,13 @@ def check_about(wd: Path, manifest: dict, bad) -> None:
 
 def run(repo: Path, work: str) -> dict:
     from .paths import work_dir
+    import yaml as _yaml
+    try:
+        _yaml.safe_load((work_dir(repo, work) / "manifest.yaml").read_text())
+    except _yaml.YAMLError as e:                 # pin 234: name the class, not a traceback
+        mark = getattr(e, "problem_mark", None)
+        return {"work": work, "ok": False, "problems": {"manifest-unparseable": 1}, "warnings": {},
+                "samples": {"manifest-unparseable": [f"line {mark.line + 1 if mark else '?'}: {getattr(e, 'problem', e)}"]}}
     data = assemble(work_dir(repo, work))
     import yaml
     from .build import EXTENTS, KINDS

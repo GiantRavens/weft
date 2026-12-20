@@ -292,6 +292,21 @@ def image(repo: Path, work: str, commons_file: str, caption: str | None = None, 
 
 
 # ---------------------------------------------------------------- scaffold
+HAND_METRE = {"non"}    # metre written by hand in the overlay specs (staves), not computed by a module
+
+
+def _unit_fields(lang: str, mod, unit: str) -> dict:
+    """unit: stanza-line makes weft check demand a metre on every line (line-no-metre), so it is only
+    for a language with a metre source: a module line_metre, or hand-written metre (HAND_METRE). Any
+    other stanza work is unit: section with section_noun: stanza, as the Wilhelmus, Winternag and
+    Die Vlakte builders each set by hand (pin 232)."""
+    if unit != "stanza":
+        return {"unit": unit, "section_noun": "section"}
+    if hasattr(mod, "line_metre") or lang in HAND_METRE:
+        return {"unit": "stanza-line"}
+    return {"unit": "section", "section_noun": "stanza"}
+
+
 def scaffold(repo: Path, work: str, lang: str, title: str | None = None, author: str | None = None, prefix: str | None = None, unit: str = "section",
              fmt: str = "weft-edition") -> list[Path]:
     from .draft import PHON
@@ -310,7 +325,7 @@ def scaffold(repo: Path, work: str, lang: str, title: str | None = None, author:
         "lang_name": f"TODO: {getattr(mod, '__name__', lang).split('.')[-1]} of <year>",
         "kind": "TODO: epic-and-myth | scripture | philosophy | poetry | law | correspondence | science",
         "wikipedia": {"title": "TODO: the article on this text (weft about <work> --suggest)", "match": "TODO: work | author | parent | none"}, "prefix": prefix, "urn": f"urn:weft:{lang}:TODO.{work}",
-        "unit": "stanza-line" if unit == "stanza" else unit, **({"section_noun": "section"} if unit != "stanza" else {}),
+        **_unit_fields(lang, mod, unit),
         "written": {"year": 0, "display": "TODO", "label": "TODO: when, where, by whom; the library sorts by year"},
         "status": "phase-0",
         "extent": {"is": "TODO: whole | section | excerpt", "of": "TODO: the denominator in words (all 66 stanzas; canto 1 of 34; lines 1 to 10 of book 1)"},

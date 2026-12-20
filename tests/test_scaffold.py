@@ -211,3 +211,25 @@ def test_resolve_wikisource_multilingual_host_offline():
     raw, name, rev, _ = scaffold.resolve_wikisource("https://wikisource.org/w/index.php?title=Page:X.djvu/1&oldid=848297")
     assert raw == "https://wikisource.org/w/index.php?oldid=848297&action=raw" and rev == 848297
     assert scaffold.resolve_wikisource("https://fr.wikisource.org/w/index.php?oldid=5")[0] == "https://fr.wikisource.org/w/index.php?oldid=5&action=raw"
+
+
+def test_scaffold_stanza_without_a_metre_source_is_a_section_of_stanzas(tmp_path):
+    """pin 232: Dutch has no line_metre, so a stanza work is unit: section, section_noun: stanza."""
+    files = scaffold.scaffold(tmp_path, "dutch-work", "nl", title="T", author="A", unit="stanza")
+    m = yaml.safe_load(files[0].read_text())
+    assert m["unit"] == "section" and m["section_noun"] == "stanza"
+    m2 = yaml.safe_load(scaffold.scaffold(tmp_path, "it-work", "it", unit="stanza")[0].read_text())
+    assert m2["unit"] == "stanza-line" and "section_noun" not in m2     # Italian computes metre
+
+
+def test_one_broken_manifest_leaves_the_rest_of_the_library(tmp_path, capsys):
+    """pin 234: an unparseable manifest is named with its line and left out; the others order."""
+    from weft.build import library_order
+    for w, y in (("good-a", 900), ("good-b", 100)):
+        (tmp_path / "texts" / w).mkdir(parents=True)
+        (tmp_path / "texts" / w / "manifest.yaml").write_text(f"work: {w}\nwritten:\n  year: {y}\n")
+    (tmp_path / "texts" / "broken").mkdir()
+    (tmp_path / "texts" / "broken" / "manifest.yaml").write_text("work: broken\ntitle: a: b: c\n")
+    assert [m["work"] for m in library_order(tmp_path)] == ["good-b", "good-a"]
+    err = capsys.readouterr().err
+    assert "broken: manifest-unparseable: line 2" in err

@@ -249,14 +249,37 @@ def frontispiece(ill: dict | None) -> str:
             + '</span></figcaption></figure>')
 
 
+def _library_manifest(mp: Path) -> dict | None:
+    """A work's manifest, or None (reported on stderr with the work and line) when it does not parse
+    or has no work: key. One unquoted colon in one manifest once stopped weft build for every work
+    (pin 234); weft check reports the same work as manifest-unparseable."""
+    import sys
+    try:
+        m = yaml.safe_load(mp.read_text())
+    except yaml.YAMLError as e:
+        mark = getattr(e, "problem_mark", None)
+        where = f" line {mark.line + 1}" if mark else ""
+        print(f"weft: {mp.parent.name}: manifest-unparseable:{where} {getattr(e, 'problem', e)}; "
+              f"left out of this build", file=sys.stderr)
+        return None
+    if not isinstance(m, dict) or not m.get("work"):
+        print(f"weft: {mp.parent.name}: manifest-unparseable: no work: key; left out of this build", file=sys.stderr)
+        return None
+    return m
+
+
 def library_order(repo: Path, private: bool = False) -> list[dict]:
     """Every work's manifest, oldest composition first: the library's reading order.
     The public library is texts/ only; a private build adds the private works (marked _private)."""
     from .paths import private_works
-    ms = [yaml.safe_load(mp.read_text()) for mp in (repo / "texts").glob("*/manifest.yaml")]
+    paths = [(mp, False) for mp in sorted((repo / "texts").glob("*/manifest.yaml"))]
     if private:
-        for w in private_works(repo):
-            ms.append(dict(yaml.safe_load((repo / "private" / w / "manifest.yaml").read_text()), _private=True))
+        paths += [(repo / "private" / w / "manifest.yaml", True) for w in private_works(repo)]
+    ms = []
+    for mp, priv in paths:
+        m = _library_manifest(mp)
+        if m is not None:
+            ms.append(dict(m, _private=True) if priv else m)
     ms.sort(key=lambda m: ((m.get("written") or {}).get("year", 10**6), m["work"]))
     return ms
 
