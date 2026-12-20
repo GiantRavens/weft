@@ -1,34 +1,78 @@
 run:
   weft: 0.1.0
   book: 1
-  lines: 1-10
+  lines: 1-444
 counts:
-  lines: 10
-  tokens: 74
+  lines: 444
+  tokens: 3175
 failures:
-  morph-empty-declinable: 4
+  morph-empty-declinable: 65
+  form-mismatch: 31
+  count-mismatch: 8
+  no-treebank-word: 58
+  tb-line-borrow: 10
+  metre-no-fit: 2
 metre_licences:
-  metre-lengthening-final-consonant: 1
+  metre-lengthening-final-consonant: 16
+  metre-dichronon-long: 156
+  metre-synizesis-assumed: 2
+  metre-lengthening-before-liquid: 1
+  metre-position-ignored: 1
+  metre-lengthening: 1
 quantity_sources:
-  unmarked: 33
-  none-needed: 35
-  table: 6
+  unmarked: 1502
+  none-needed: 1622
+  table: 14
+  lexicon: 37
 phrase_links:
-  enclitic: 4
-  correption: 4
-  elision: 5
-  proclitic: 2
+  enclitic: 198
+  correption: 162
+  elision: 268
+  proclitic: 123
 samples:
   morph-empty-declinable:
   - 1.4 ὅ (l--------)
   - 1.9 ὁ (l--------)
   - 1.9 τοῖσιν (l--------)
   - 1.10 τῶν (l--------)
+  - 1.13 τὸν (l--------)
+  form-mismatch:
+  - 1.78 γάρ|γὰρ
+  - 1.97 ἀμβρόσια|ἠδ̓
+  - 1.97 χρύσεια|ἐπ̓
+  - 1.97 τά|ἀπείρονα
+  - 1.97 μιν|γαῖαν
+  count-mismatch:
+  - 1.95 8vs15
+  - 1.96 7vs8
+  - 1.98 7vs6
+  - 1.100 7vs0
+  - 1.267 9vs0
+  no-treebank-word:
+  - 1.95 ἠδʼ
+  - 1.95 ἵνα
+  - 1.95 μιν
+  - 1.95 κλέος
+  - 1.95 ἐσθλὸν
+  tb-line-borrow:
+  - 1.97 1 word(s) from line 98
+  - 1.99 7 word(s) from line 100
+  - 1.259 6 word(s) from line 260
+  - 1.260 8 word(s) from line 261
+  - 1.261 6 word(s) from line 262
+  metre-no-fit:
+  - 1.226 εἰλαπίνη ἠὲ γάμος; ἐπεὶ οὐκ ἔρανος τάδε γʼ ἐστίν·
+  - 1.298 ἢ οὐκ ἀίεις οἷον κλέος ἔλλαβε δῖος Ὀρέστης
 failure_rate:
-  morph-empty-declinable: 0.054
+  morph-empty-declinable: 0.02
+  form-mismatch: 0.01
+  count-mismatch: 0.003
+  no-treebank-word: 0.018
+  tb-line-borrow: 0.003
+  metre-no-fit: 0.001
 shift_left: []
 predicted_gaps:
-- a/i/u vowel length not marked; the quantity table covers the pilot lines the scanner reads
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads
 - treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
 - Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
 - both translations are prose; spans cover 1-4 lines each

@@ -541,6 +541,30 @@ def _feet_patterns():
         yield feet
 
 
+def hexameter_fits(opts: list[dict], start: float = 0.0, foot_cost=None):
+    """The search shared by the Greek and Latin scanners. ``opts`` gives each syllable of the line its
+    weights, {"L": (cost, reason), "S": (cost, reason)}. Yields (cost, metre, [(syllable index, reason)])
+    for every scheme of five dactyls or spondees plus a final —× that the syllables fit; the last syllable
+    is anceps. ``foot_cost`` may add a cost for the feet chosen (a language's preference)."""
+    for feet in _feet_patterns():
+        tmpl = [w for f in feet for w in ("LSS" if f == "D" else "LL")] + ["L", "X"]
+        if len(tmpl) != len(opts):
+            continue
+        cost, used = start, []
+        for k, (t, o) in enumerate(zip(tmpl, opts)):
+            if t == "X":
+                continue
+            if t not in o:
+                break
+            c, why = o[t]
+            cost += c
+            used.append((k, why))
+        else:
+            if foot_cost:
+                cost += foot_cost(feet)
+            yield cost, "|".join({"D": "—◡◡", "S": "——"}[f] for f in feet) + "|—×", used
+
+
 def scan_hexameter(words: list[str], quantities: dict | None = None, synizesis: set[str] | None = None,
                    digamma_stems: tuple[str, ...] = DIGAMMA_STEMS, detail: bool = False):
     """Scan one dactylic hexameter. ``words`` are the line's surfaces as printed (elision marks
@@ -562,26 +586,15 @@ def scan_hexameter(words: list[str], quantities: dict | None = None, synizesis: 
             seen.add(n["wi"])
         opts = [_options(n, words, k == len(nuclei) - 1, digamma) for k, n in enumerate(nuclei)]
         base = COST["synizesis-assumed"] * len(use)
-        for feet in _feet_patterns():
-            tmpl = [w for f in feet for w in ("LSS" if f == "D" else "LL")] + ["L", "X"]
-            if len(tmpl) != len(opts):
-                continue
-            cost, flags = base, [("metre-synizesis-assumed", words[wi]) for wi, _ in sorted(use)]
+        for cost, metre, used in hexameter_fits(opts, base):
+            flags = [("metre-synizesis-assumed", words[wi]) for wi, _ in sorted(use)]
             corr = []
-            for k, (t, o) in enumerate(zip(tmpl, opts)):
-                if t == "X":
-                    continue
-                if t not in o:
-                    break
-                c, why = o[t]
-                cost += c
+            for k, why in used:
                 if why in FLAGGED:
                     flags.append((f"metre-{why}", f"{words[nuclei[k]['wi']]} (syllable {k + 1})"))
                 elif why == "correption":
                     corr.append(nuclei[k]["wi"])
-            else:
-                metre = "|".join({"D": "—◡◡", "S": "——"}[f] for f in feet) + "|—×"
-                best.append((round(cost, 3), metre, flags, corr))
+            best.append((round(cost, 3), metre, flags, corr))
     if not best:
         return (None, [("metre-no-fit", " ".join(words))]) + (([],) if detail else ())
     best.sort(key=lambda b: b[0])

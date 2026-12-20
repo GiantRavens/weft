@@ -1,5 +1,5 @@
 work: snorri-gylfaginning
-title: "Gylfaginning (The Deluding of Gylfi): the making of the world from Ymir, and the death of Baldr"
+title: "Gylfaginning (The Deluding of Gylfi)"
 author: "Snorri Sturluson (1179–1241), Prose Edda"
 language: non
 kind: epic-and-myth
@@ -8,10 +8,10 @@ prefix: gyl                          # gyl.<chapter>.<line>[.<token>]; chapters 
 urn: urn:weft:non:snorri.gylfaginning   # no CTS URN exists for the Prose Edda; Weft-local identifier
 unit: section
 section_noun: chapter
-pilot: {sections: ["5", "6", "7", "8", "49"]}
+pilot: {sections: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54"]}
 written: {year: 1220, display: "c. 1220", label: "written by Snorri Sturluson about 1220 as part of a handbook for poets; the main manuscripts date from the first half of the 1300s"}
 status: phase-0
-extent: {is: section, of: "chapters 5 to 8 and 49 of Gylfaginning's 54"}
+extent: {is: whole, of: "all 54 chapters of Gylfaginning, the first part of the Prose Edda after its prologue"}
 edition:
   id: jonsson-heimskringla
   name: "Guðni Jónsson's normalized text of Edda Snorra Sturlusonar, via heimskringla.no and the CLTK Old Norse corpus (commit 2fb9652), as Weft's line division"
@@ -87,11 +87,466 @@ sources_extra:
     sha256: e0f438f3407a0ebfa97e5171dad60f5795cf4dee11c1c7505da370987e5b6fee
     license: "public domain in the US (published 1916); Wikisource CC BY-SA 4.0"
     license_url: "https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)"
+  - id: brodeur1916-p45
+    name: Brodeur, The Prose Edda (1916), scan page 45 (printed p. 13), English Wikisource revision 15933531
+    file: sources/brodeur1916-p45.txt
+    url: https://en.wikisource.org/w/index.php?oldid=15933531&action=raw
+    sha256: 598c5e32b18973e8224d5fb6b0a7b0d3bd0fd3f02d745b2c96ad681583c03044
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p46
+    name: Brodeur, The Prose Edda (1916), scan page 46 (printed p. 14), English Wikisource revision 13242286
+    file: sources/brodeur1916-p46.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242286&action=raw
+    sha256: 2ff49c382ad76b599f9a7414441e1ba3d3543e161807dd51bb3a082adb0b7360
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p47
+    name: Brodeur, The Prose Edda (1916), scan page 47 (printed p. 15), English Wikisource revision 13242257
+    file: sources/brodeur1916-p47.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242257&action=raw
+    sha256: eb4f438d5fef1066e6b80a0866816da59745105b47dbae10c63415bdd4577ce4
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p48
+    name: Brodeur, The Prose Edda (1916), scan page 48 (printed p. 16), English Wikisource revision 13242264
+    file: sources/brodeur1916-p48.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242264&action=raw
+    sha256: 993ea370ecd123c657d14634b38fda4070d2ca3ff76dd7156d2421c4139a608d
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p54
+    name: Brodeur, The Prose Edda (1916), scan page 54 (printed p. 22), English Wikisource revision 13242253
+    file: sources/brodeur1916-p54.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242253&action=raw
+    sha256: f9e816b2ae32e384325a4f3b218476a93f687cf0a03e21d65c4c422da388af67
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p55
+    name: Brodeur, The Prose Edda (1916), scan page 55 (printed p. 23), English Wikisource revision 13241433
+    file: sources/brodeur1916-p55.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241433&action=raw
+    sha256: 0dcc1bd9eea44e4dea83a1ef86002d576437dd9912384513c01c58591caf6e1e
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p56
+    name: Brodeur, The Prose Edda (1916), scan page 56 (printed p. 24), English Wikisource revision 13241437
+    file: sources/brodeur1916-p56.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241437&action=raw
+    sha256: 5568aa99caf2054d2b4ef52df72cc5409c3a743cc6d3bc71107e0d66604fd176
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p57
+    name: Brodeur, The Prose Edda (1916), scan page 57 (printed p. 25), English Wikisource revision 13241440
+    file: sources/brodeur1916-p57.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241440&action=raw
+    sha256: d5e91c15cd5454dbad7d081c67f6438ab4f0d290f16dc5f1f22e8862bb72cd48
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p58
+    name: Brodeur, The Prose Edda (1916), scan page 58 (printed p. 26), English Wikisource revision 13314570
+    file: sources/brodeur1916-p58.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13314570&action=raw
+    sha256: 8ab74e6080dd125e0984b60e430abc55c0c8579a2cf8d64fd97afc2097550692
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p59
+    name: Brodeur, The Prose Edda (1916), scan page 59 (printed p. 27), English Wikisource revision 13314586
+    file: sources/brodeur1916-p59.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13314586&action=raw
+    sha256: e3e8b0acbe0c08642ba803d0510622ebdf16d40ecf9f41f934168c81182277e5
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p60
+    name: Brodeur, The Prose Edda (1916), scan page 60 (printed p. 28), English Wikisource revision 13241449
+    file: sources/brodeur1916-p60.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241449&action=raw
+    sha256: c3c3e84605bc8cb7d541aac201c4c50944b23fc87da85f4871313bbdd6603c62
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p61
+    name: Brodeur, The Prose Edda (1916), scan page 61 (printed p. 29), English Wikisource revision 13241459
+    file: sources/brodeur1916-p61.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241459&action=raw
+    sha256: 6bbb91930261c018c8516c0f51b28b11e30281e602dedd93b427d027597b2dc2
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p62
+    name: Brodeur, The Prose Edda (1916), scan page 62 (printed p. 30), English Wikisource revision 13241469
+    file: sources/brodeur1916-p62.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241469&action=raw
+    sha256: cfccbf4fa4c400f3907b6059c8cd7eecfed6415ac57848e48ed2e72a0caef5bd
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p63
+    name: Brodeur, The Prose Edda (1916), scan page 63 (printed p. 31), English Wikisource revision 13314607
+    file: sources/brodeur1916-p63.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13314607&action=raw
+    sha256: e418b8dbc766d404c48a3cd6b69b6e4df2ba8805555d4aec7640cf216f3dd67c
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p64
+    name: Brodeur, The Prose Edda (1916), scan page 64 (printed p. 32), English Wikisource revision 13241482
+    file: sources/brodeur1916-p64.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241482&action=raw
+    sha256: 41b3da71b7603e1e426f53af49aadb459971d635849bbaffa36dbf3bd133f97e
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p65
+    name: Brodeur, The Prose Edda (1916), scan page 65 (printed p. 33), English Wikisource revision 13250701
+    file: sources/brodeur1916-p65.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13250701&action=raw
+    sha256: 62478c87a30c8201437aa197513bbe3d40915a3ec3988d98744353d488cd8e3d
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p66
+    name: Brodeur, The Prose Edda (1916), scan page 66 (printed p. 34), English Wikisource revision 13245280
+    file: sources/brodeur1916-p66.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13245280&action=raw
+    sha256: 15262eac25e1b099f20e07e529a6c2733ed27132a4761f1b36fc004d34ce1310
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p67
+    name: Brodeur, The Prose Edda (1916), scan page 67 (printed p. 35), English Wikisource revision 13241502
+    file: sources/brodeur1916-p67.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241502&action=raw
+    sha256: c299a0da415f2e4c389de12aa3950265aa578f2a16b506269f04ac9a30df4990
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p68
+    name: Brodeur, The Prose Edda (1916), scan page 68 (printed p. 36), English Wikisource revision 13241505
+    file: sources/brodeur1916-p68.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241505&action=raw
+    sha256: 7f361c3d1d5f4b08814ba26d2cd879f027f98aebda7879c0bf3d86804f63e954
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p69
+    name: Brodeur, The Prose Edda (1916), scan page 69 (printed p. 37), English Wikisource revision 13241513
+    file: sources/brodeur1916-p69.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241513&action=raw
+    sha256: 95e4e610d24033023c159700919db24b40d0d90f193d1a3fb2edfd360492ef11
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p70
+    name: Brodeur, The Prose Edda (1916), scan page 70 (printed p. 38), English Wikisource revision 13241517
+    file: sources/brodeur1916-p70.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241517&action=raw
+    sha256: 0999f0498d48de79dcd676c154fa0875121050f5abd7d016b2ef0e8328a8ce89
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p71
+    name: Brodeur, The Prose Edda (1916), scan page 71 (printed p. 39), English Wikisource revision 13241519
+    file: sources/brodeur1916-p71.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241519&action=raw
+    sha256: 42b187d9dde67192d2eb78a05902104488e989152059b41c28c898ef923a2573
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p72
+    name: Brodeur, The Prose Edda (1916), scan page 72 (printed p. 40), English Wikisource revision 13241524
+    file: sources/brodeur1916-p72.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241524&action=raw
+    sha256: d03e65ddbdf1616822f31ea4c04c426c3bcc8acdcd8b2df26a7d0d84a332dd06
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p73
+    name: Brodeur, The Prose Edda (1916), scan page 73 (printed p. 41), English Wikisource revision 13241530
+    file: sources/brodeur1916-p73.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241530&action=raw
+    sha256: 3d2c077313aab7a78404c4208d51bef28bf6ecbb448486db2a32a032f79e99b2
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p74
+    name: Brodeur, The Prose Edda (1916), scan page 74 (printed p. 42), English Wikisource revision 13241545
+    file: sources/brodeur1916-p74.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241545&action=raw
+    sha256: eb87d25708605890eabd88c5fef90a2439d6d7f62e85ae3d5582be50fd2b7f69
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p75
+    name: Brodeur, The Prose Edda (1916), scan page 75 (printed p. 43), English Wikisource revision 13241592
+    file: sources/brodeur1916-p75.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241592&action=raw
+    sha256: c288963170fb57c777b54c13ce1022eaed186435469c4ce7e8b256fb63fb8937
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p76
+    name: Brodeur, The Prose Edda (1916), scan page 76 (printed p. 44), English Wikisource revision 13241611
+    file: sources/brodeur1916-p76.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241611&action=raw
+    sha256: d91dd1e5934991a998eb09d1c1d528031ddb6ce2d73df911e51127fe492afac3
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p77
+    name: Brodeur, The Prose Edda (1916), scan page 77 (printed p. 45), English Wikisource revision 13241613
+    file: sources/brodeur1916-p77.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241613&action=raw
+    sha256: e73af9b4353f844281996b59556e7aa76ceb7eef96d956f1e5122e92f1ae9813
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p78
+    name: Brodeur, The Prose Edda (1916), scan page 78 (printed p. 46), English Wikisource revision 13241623
+    file: sources/brodeur1916-p78.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241623&action=raw
+    sha256: f0e61ae7ddfc274d7cea59f3f8ab2da5fe00dc6de595daa29071dce656340263
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p79
+    name: Brodeur, The Prose Edda (1916), scan page 79 (printed p. 47), English Wikisource revision 13241627
+    file: sources/brodeur1916-p79.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241627&action=raw
+    sha256: 7f427d5752bb538976822107aa476b00d4d7564069a5e8e4643d21d84c56b390
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p80
+    name: Brodeur, The Prose Edda (1916), scan page 80 (printed p. 48), English Wikisource revision 13245095
+    file: sources/brodeur1916-p80.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13245095&action=raw
+    sha256: a0ea5adc98cef9a411aa57c7c30ff48b4e13ba448503df4335a2d5631d0d4659
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p81
+    name: Brodeur, The Prose Edda (1916), scan page 81 (printed p. 49), English Wikisource revision 13241633
+    file: sources/brodeur1916-p81.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241633&action=raw
+    sha256: 10998d277ba27280b6a275fd65a231e70e560fa24c91e3632b0d7982f7b50db0
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p82
+    name: Brodeur, The Prose Edda (1916), scan page 82 (printed p. 50), English Wikisource revision 13286211
+    file: sources/brodeur1916-p82.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13286211&action=raw
+    sha256: 993867fb9937cd78d3ed4524ea2df11be20701f6043048cdc8daa1b5628e03f7
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p83
+    name: Brodeur, The Prose Edda (1916), scan page 83 (printed p. 51), English Wikisource revision 13286209
+    file: sources/brodeur1916-p83.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13286209&action=raw
+    sha256: 26244437994015b10d1a570e3c1c5735c4f5c03c2789b92243e158ec5bf3c060
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p84
+    name: Brodeur, The Prose Edda (1916), scan page 84 (printed p. 52), English Wikisource revision 13241648
+    file: sources/brodeur1916-p84.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241648&action=raw
+    sha256: 7085e4201244fbe728a3e178e39e40b57f36177fe2baee78af43bd96c806caf0
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p85
+    name: Brodeur, The Prose Edda (1916), scan page 85 (printed p. 53), English Wikisource revision 13241990
+    file: sources/brodeur1916-p85.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13241990&action=raw
+    sha256: 84f8b79fa88c42632dfa1feb78856f7e0c54daa08ed10dedbb26b129450feefc
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p86
+    name: Brodeur, The Prose Edda (1916), scan page 86 (printed p. 54), English Wikisource revision 13242011
+    file: sources/brodeur1916-p86.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242011&action=raw
+    sha256: b618ab9d373ca290b4e927c0d8db6de2b1e2a6199328ad45bcf200c23f6eb8fe
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p87
+    name: Brodeur, The Prose Edda (1916), scan page 87 (printed p. 55), English Wikisource revision 13314608
+    file: sources/brodeur1916-p87.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13314608&action=raw
+    sha256: d08dc01de5fe2f52e6d4319f6c38fd0ce08836684a3b1ea350eee19c63a22fce
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p88
+    name: Brodeur, The Prose Edda (1916), scan page 88 (printed p. 56), English Wikisource revision 13242026
+    file: sources/brodeur1916-p88.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242026&action=raw
+    sha256: 4f456af91bc1eafe73e8c635b0ab504d8f62b9c81ad97cf273f5313dc57339a9
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p89
+    name: Brodeur, The Prose Edda (1916), scan page 89 (printed p. 57), English Wikisource revision 13242031
+    file: sources/brodeur1916-p89.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242031&action=raw
+    sha256: 9518c3bfd4b4b8bb847e536b533578201c27697a16949acda5aa8577f8d07ea0
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p90
+    name: Brodeur, The Prose Edda (1916), scan page 90 (printed p. 58), English Wikisource revision 13242039
+    file: sources/brodeur1916-p90.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242039&action=raw
+    sha256: c34a2b25c1f99f58587b680d0d7c240e5d24a61300e0f3fb1a48b9a25e10261a
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p91
+    name: Brodeur, The Prose Edda (1916), scan page 91 (printed p. 59), English Wikisource revision 13242059
+    file: sources/brodeur1916-p91.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242059&action=raw
+    sha256: b0e33518d85f479303d3669363f267e76c57270de7953cc7990386f945d051f8
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p92
+    name: Brodeur, The Prose Edda (1916), scan page 92 (printed p. 60), English Wikisource revision 13242061
+    file: sources/brodeur1916-p92.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242061&action=raw
+    sha256: 797fe109c82047543df8e848a74f5a06139c871ae51a90db1c15cd24e36c680e
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p93
+    name: Brodeur, The Prose Edda (1916), scan page 93 (printed p. 61), English Wikisource revision 13242062
+    file: sources/brodeur1916-p93.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242062&action=raw
+    sha256: 5952b3728d19d978131353293a8f8179e126b9d6144d67a89ebfb8c9541e5740
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p94
+    name: Brodeur, The Prose Edda (1916), scan page 94 (printed p. 62), English Wikisource revision 13242066
+    file: sources/brodeur1916-p94.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242066&action=raw
+    sha256: 8bf525f936a76bcd9191435803758e681bc9434314d870ea76f035a6977596b4
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p95
+    name: Brodeur, The Prose Edda (1916), scan page 95 (printed p. 63), English Wikisource revision 13242072
+    file: sources/brodeur1916-p95.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242072&action=raw
+    sha256: 6e8e9f5df93083dfdd5c1641ea71eb2b5857ea6279664445a16348e6764947d0
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p96
+    name: Brodeur, The Prose Edda (1916), scan page 96 (printed p. 64), English Wikisource revision 13242078
+    file: sources/brodeur1916-p96.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242078&action=raw
+    sha256: a23c1be92f3e4e1166f225d0bec9e9d4ccccd93ac91e5d29378ec3180352b44c
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p97
+    name: Brodeur, The Prose Edda (1916), scan page 97 (printed p. 65), English Wikisource revision 13242080
+    file: sources/brodeur1916-p97.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242080&action=raw
+    sha256: ac9f735083c6fd1040c3697969812958e4e01238911825a6ebf968f8da36dc83
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p98
+    name: Brodeur, The Prose Edda (1916), scan page 98 (printed p. 66), English Wikisource revision 13242083
+    file: sources/brodeur1916-p98.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242083&action=raw
+    sha256: 8886e9e101a3db1751c7b339ece40a3431e14b1839e4cdb58446f86195c4a558
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p99
+    name: Brodeur, The Prose Edda (1916), scan page 99 (printed p. 67), English Wikisource revision 13242085
+    file: sources/brodeur1916-p99.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242085&action=raw
+    sha256: 976f94a354dae69f4e7f58dc4e11dfbc7626cfc1b85135d03347b433f39b6cd1
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p100
+    name: Brodeur, The Prose Edda (1916), scan page 100 (printed p. 68), English Wikisource revision 13242089
+    file: sources/brodeur1916-p100.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242089&action=raw
+    sha256: a77599e3263053e91609d87fff43469e1323a05224ff0054acc9521e483637bc
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p101
+    name: Brodeur, The Prose Edda (1916), scan page 101 (printed p. 69), English Wikisource revision 13242091
+    file: sources/brodeur1916-p101.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242091&action=raw
+    sha256: 25318ec0802c5c95645e33053a47c584adbfe37e70c3fd6fab07f403964a0e57
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p105
+    name: Brodeur, The Prose Edda (1916), scan page 105 (printed p. 73), English Wikisource revision 13242162
+    file: sources/brodeur1916-p105.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242162&action=raw
+    sha256: ad6f106ae39c6ab45050f796ab07f70afe2f6c88de83ab8e83a19b6d69c3e79b
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p106
+    name: Brodeur, The Prose Edda (1916), scan page 106 (printed p. 74), English Wikisource revision 13242168
+    file: sources/brodeur1916-p106.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242168&action=raw
+    sha256: e107765a3f7abf7ed6cf97c3580bd4c3e23e3b188d639aaf8d3dbfc60dbd5189
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p107
+    name: Brodeur, The Prose Edda (1916), scan page 107 (printed p. 75), English Wikisource revision 13242181
+    file: sources/brodeur1916-p107.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242181&action=raw
+    sha256: 6e0f1362eed9be056b25a6615eed2b1f01bbec322289fc2488b256095eb0cb28
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p108
+    name: Brodeur, The Prose Edda (1916), scan page 108 (printed p. 76), English Wikisource revision 13242189
+    file: sources/brodeur1916-p108.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242189&action=raw
+    sha256: e134da615303ec83fafa0978a636959194227937e7742066edbffc541a5cd93e
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p109
+    name: Brodeur, The Prose Edda (1916), scan page 109 (printed p. 77), English Wikisource revision 13242197
+    file: sources/brodeur1916-p109.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242197&action=raw
+    sha256: b2d1afe7d6a691879a1b7a0afbd4c8262dc2e1a2e8284965af8bd37284784cb5
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p110
+    name: Brodeur, The Prose Edda (1916), scan page 110 (printed p. 78), English Wikisource revision 13242556
+    file: sources/brodeur1916-p110.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242556&action=raw
+    sha256: 7d235d07f68dacf8d0f08b44237193a2cebdbcff184feef2cb3960db083395aa
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p111
+    name: Brodeur, The Prose Edda (1916), scan page 111 (printed p. 79), English Wikisource revision 13242206
+    file: sources/brodeur1916-p111.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242206&action=raw
+    sha256: 52f2a1b4a65e5bc073ea7066125de0b1449ced1f1cb031f4d47689875bf9fd5b
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p112
+    name: Brodeur, The Prose Edda (1916), scan page 112 (printed p. 80), English Wikisource revision 13242208
+    file: sources/brodeur1916-p112.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242208&action=raw
+    sha256: 0e39abd5ed0c23b18d50316edeabb53239f4c23462ca1a9ea1ffdd76e79e4a8f
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p113
+    name: Brodeur, The Prose Edda (1916), scan page 113 (printed p. 81), English Wikisource revision 13242211
+    file: sources/brodeur1916-p113.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242211&action=raw
+    sha256: 9ce4bb922e5950345d0551789d55446a00bfb2bbf38773c479df729fb225782d
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p114
+    name: Brodeur, The Prose Edda (1916), scan page 114 (printed p. 82), English Wikisource revision 13242215
+    file: sources/brodeur1916-p114.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242215&action=raw
+    sha256: 1e51d1e9319cd7d3b96214ec71986985f75bdfa8a09759ba82ea96d3edae95e3
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p115
+    name: Brodeur, The Prose Edda (1916), scan page 115 (printed p. 83), English Wikisource revision 13242221
+    file: sources/brodeur1916-p115.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242221&action=raw
+    sha256: 3eb52a5dd0aaa6bb28b21705a6dd1a6d24b36962c7d98a70012169bb5abd4db7
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p116
+    name: Brodeur, The Prose Edda (1916), scan page 116 (printed p. 84), English Wikisource revision 13242223
+    file: sources/brodeur1916-p116.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242223&action=raw
+    sha256: be3959ac868b61e6b42c386508dbbd35a33807f26ec728101b83f71cc44ef4f4
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
+  - id: brodeur1916-p117
+    name: Brodeur, The Prose Edda (1916), scan page 117 (printed p. 85), English Wikisource revision 13242224
+    file: sources/brodeur1916-p117.txt
+    url: https://en.wikisource.org/w/index.php?oldid=13242224&action=raw
+    sha256: 39daf2a4d331e534e5ea153d2ac0fa26814c340b1ae8ead9e4fc232273fa8441
+    license: public domain in the US (published 1916); Wikisource CC BY-SA 4.0
+    license_url: https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)
 translations:
   - id: brodeur1916
     translator: Arthur Gilchrist Brodeur
     year: 1916
-    form: "prose, The Prose Edda (American-Scandinavian Foundation, 1916), as proofread on English Wikisource; the pages are pinned above as brodeur1916-p49 to -p104"
+    form: "prose, The Prose Edda (American-Scandinavian Foundation, 1916), as proofread on English Wikisource; the pages are pinned above as brodeur1916-p45 to -p117 (scan page 44 is blank; 45 opens Gylfaginning, 117 closes it)"
     license: "public domain in the US (published 1916); Wikisource transcription CC BY-SA 4.0"
     license_url: "https://en.wikisource.org/wiki/The_Prose_Edda_(Brodeur_1916)"
   - id: anderson1880
@@ -103,10 +558,18 @@ translations:
     file: sources/anderson1880.txt
     url: https://www.gutenberg.org/cache/epub/18947/pg18947.txt
     sha256: 2a0cec457e5dc1fe669f76fbf278e1921b8d7dedc8cb92bfd2bca8b5b57f108f
+# one page per group of chapters (pin 282): the whole text on one page was 7.5 MB
+pages:
+- {label: "1-12 Gylfi; the making of the world", first: '1', last: '12'}
+- {label: "13-20 The ash Yggdrasill; Odin", first: '13', last: '20'}
+- {label: "21-34 The gods; Loki's children", first: '21', last: '34'}
+- {label: "35-43 The goddesses; Valhöll; Sleipnir", first: '35', last: '43'}
+- {label: "44-48 Thor's journey to Útgarða-Loki", first: '44', last: '48'}
+- {label: "49-54 Baldr; Ragnarök", first: '49', last: '54'}
 predicted_gaps:
   - "no treebank: IcePaHC, the treebank used for Grettis saga, has no Snorra Edda text; every lemma and parse is hand-annotated (Zoëga as reference) and stays draft until reviewed"
   - "the edition's straight quotation marks are set aside (verify_strip) because the tokenizer does not separate them; speech is marked by the colon after the verb of saying"
-  - "a selection, not the whole text: the verse quotations and some sentences between the chosen lines are left out, so each chapter's lines are excerpts, and each translation span is the matching excerpt"
+  - "the edition prints stanza numbers in the quoted verse; they are not text and are left out of the lines"
   - "the edition's ö covers both old ǫ and ø; read as ǫ by default, which is right for every ö in these lines"
   - "Snorri wrote about 1220, when ǫ and ø were merging and long vowels may have begun to change; the old-norse reading is the standard reconstruction for about 1200 and is approximate"
   - "Brodeur and Anderson translated from earlier editions (Anderson names Egilsson's, Thorleif Jónsson's and Wilken's), which differ from this text in places: in chapter 5 Brodeur has Jafnhárr answer where this text has Hárr"

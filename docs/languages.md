@@ -274,7 +274,8 @@ dactyls or spondees plus a final foot, with a cost for each rule it leans on (ep
 cum liquida, metrical lengthening, an unlisted long α ι υ, synizesis, neglected digamma), and
 reports each costed choice as a failure class. `test_hexameter_scanner_matches_hand_scansion` in
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
-62 lines (Odyssey 1.1-10 and Iliad 1.1-52). Not modeled: digamma beyond a short list of stems,
+62 lines (Odyssey 1.1-10 and Iliad 1.1-52), plus the Odyssey's hand scansions of 1.226 and 1.298, which
+are marked `scanner: no-fit` (synecphonesis and synizesis it does not model). Not modeled: digamma beyond a short list of stems,
 lengthening before initial liquids except as a costed option, and synizesis beyond word-final -εω.
 
 **Where it is weakest.**
@@ -370,21 +371,13 @@ of its own borrows one from a glyph variant (kZVariant, then kSemanticVariant) a
 
 **Where it is weakest.**
 - Old Chinese is a reconstruction; brackets and parentheses mark uncertain segments (both
-  manifests). Fallbacks to Zhengzhang: 56 characters in the Daodejing (90 tokens of 5,297); 58 characters in
-  Sunzi (100 tokens of 6,083).
+  manifests). Fallbacks to Zhengzhang: 較 in the Daodejing; 佚, 校, 驕 in Sunzi.
 - Tang coverage is about 3,800 characters (Li Bai manifest). Characters with no Tang reading show
-  ?: 25 characters in the Daodejing (35 tokens); 19 characters in Sunzi (34 tokens). Readings borrowed from variants: 為, 眾
-  (and 於, 銳 and others in Sunzi).
+  ?: 弗 in the Daodejing; 佐, 佚, 察, 算, 詭, 誘 in Sunzi. Readings borrowed from variants: 為, 眾
+  (and 於 in Sunzi).
 - On the Sunzi and Daodejing pages the `tang` scheme is relabelled as the 8th-century reading of a
   much older text.
-- Sunzi: the Old Chinese table lacks the departing-tone readings of 間 (jiàn, spy) and 應 (yìng),
-  and three other readings; the Mandarin row shows the reading chosen and the Old Chinese row the
-  nearest listed form (mandarin-reading-unattested, 46 tokens).
-- Sunzi: about 960 reading choices in chapters 2 to 13 were made by hand and are draft.
-- Daodejing: about 780 reading choices in chapters 3 to 81 were made by hand and are draft. The
-  page cannot show fàn for 氾, yìng for 應 or jiàn for 間. Rhymes are marked only where the Baxter-Sagart rimes of
-  the line-final words agree, so a rhyme on a character with only a Zhengzhang form, or inside a
-  line, is not shown (the manifest lists the cases).
+- Sunzi: 校 is read jiào, which Unihan does not give (mandarin-reading-unattested).
 
 **What a specialist could improve.** Entries in `lzh_oc_bs.yaml` (a reading, or a better fallback
 for the four characters outside Baxter-Sagart); Tang readings for the missing characters, which
@@ -397,6 +390,17 @@ every word needs its vowel length from a quantity table: `pipeline/weft/data/lat
 plus per-work tables for the Bayeux Tapestry, Inter caetera, the Ninety-five Theses, the Res
 Gestae and the Saer de Quincy charters. Entries follow Lewis and Short headword quantities plus inflectional endings, confirmed
 against the hexameter for Ovid. A word missing from the table is reported as `quantity-unknown`.
+
+**The Latin hexameter scanner.** `latin.scan_hexameter` (version 0.1) uses the same search over five
+dactyls or spondees as the Greek scanner (`greek.hexameter_fits`). Vowel lengths come from diphthongs, the
+work's quantity tables, the long marks on the lemma's Lewis and Short headword, and ending rules read from the
+token's morphology; a vowel before another vowel is short. Line rules: elision of a final vowel or vowel + m
+before a vowel or h, prodelision with est, position across word boundaries, muta cum liquida optional inside a
+word. It fits all 779 lines of Metamorphoses 1, and `test_latin_hexameter_scanner_matches_hand_scansion`
+requires it to equal the 11 hand scansions in Ovid's curated/. In a 25-line hand check before the book 1
+quantity table existed, 24 were right; the miss (1.193, Ovid's lengthened -que) is now scanned correctly
+through the table and kept as a hand scansion. Not modeled: lengthening in the arsis as a rule, and Greek
+names absent from Lewis and Short (32 tokens in book 1 stay `quantity-unknown`).
 `weft quantities <work>` drafts entries for a new work's unlisted forms: each form's lemma is looked up
 in Lewis and Short (fetched by `weft lexica`), and the vowels its headword marks long are carried onto
 the form's stem. The proposals go to `gen/quantities-proposed.yaml` for review and reach no page until

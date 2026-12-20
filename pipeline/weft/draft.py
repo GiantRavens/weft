@@ -30,24 +30,6 @@ LEAD = re.compile(r"^([(\[“«‹\"]+|[-–—]+\u00a0)")
 TRAIL = re.compile(r"((?:[,.·;:!?)\]”»›\"\u0387\u037e]|\u00a0[-–—]+)+)$")
 
 
-def split_greek_words(raw: list[str]) -> list[str]:
-    """Split the words a Greek edition prints against each other. A stop printed with no space after it
-    (φύσιν·μὴ, ἀλόγων;—λογικῶν.—τίνων) still ends a word, and so does a dash printed between two words
-    with no space (σώματος—τῷ, Republic 518d). A dash printed against a word (εἶναι—, —ταῦτα) is set
-    apart as a word of its own, so the drafter joins it to the word before as punctuation, as it does a
-    free-standing dash; the stop stays on its word."""
-    raw = [x for t in raw for x in re.sub(r"(?<=[^\W\d_][·;,.])(—?)(?=[^\W\d_ʼʽ])", r"\1 ", t).split()]
-    raw = [x for t in raw for x in re.sub(r"(?<=[^\W\d_])([—–])(?=[^\W\d_])", r"\1 ", t).split()]
-    out = []
-    for t in raw:
-        m = re.fullmatch(r"([—–]*)(.*?)([—–]*)", t)
-        if not m.group(2):
-            out.append(t)
-            continue
-        out += [x for x in m.groups() if x]
-    return out
-
-
 def load_manifest(work_dir: Path) -> dict:
     return yaml.safe_load((work_dir / "manifest.yaml").read_text())
 
@@ -185,6 +167,28 @@ def mathml_tree(tex: str) -> dict:
     return rec
 
 
+def _curated_token_fields(work_dir: Path, fields: tuple[str, ...]) -> tuple[dict[str, dict], list[str]]:
+    """Token id -> the given fields as the curated overlays set them, in file order, later winning (as
+    `weft build` merges them), and the names of any overlay files that do not parse. Read only; draft
+    never writes curated/."""
+    out: dict[str, dict] = {}
+    bad: list[str] = []
+    cdir = work_dir / "curated"
+    for f in sorted(cdir.glob("*.yaml")) if cdir.is_dir() else []:
+        if f.name == "about.yaml":
+            continue
+        try:
+            sets = yaml.safe_load(f.read_text(encoding="utf-8")) or []
+        except yaml.YAMLError:
+            bad.append(f.name)
+            continue
+        for cs in sets if isinstance(sets, list) else []:
+            for k, v in (cs.get("set") or {}).items() if isinstance(cs, dict) else []:
+                if isinstance(v, dict) and any(x in v for x in fields):
+                    out.setdefault(k, {}).update({x: v[x] for x in fields if x in v})
+    return out, bad
+
+
 def equation_record(eq: dict, phon, schemes: list[str], quantities) -> dict:
     """The page record of a displayed equation: its TeX, the MathML tree, the spoken words (say) with
     their sound in each scheme, and the English reading (gloss)."""
@@ -274,6 +278,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     qsrc: Counter[str] = Counter()          # Greek: where each token's vowel length came from (pin 17)
     phrase_links: Counter[str] = Counter()  # Greek: the links the connected-speech row made (pin 18)
     samples: dict[str, list[str]] = {}
+    lat_overlay = None                      # Latin hexameter: lemma and morph from curated/, read once
 
     def fail(cls: str, sample: str):
         failures[cls] += 1
@@ -489,11 +494,9 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         raw = [] if ((ed_fmt in ("conllu", "morphgnt", "oshb") and not verse_line) or token_edition) else text.split()
         # a dash standing alone (a parenthesis, or the dash after a refrain) is punctuation, not a
         # word: it joins the word before it, or the word after it at the start of a line
-        if lang == "grc":
-            raw = split_greek_words(raw)
         merged: list[str] = []
         for k, t in enumerate(raw):
-            if re.fullmatch(r"[-–—]+[,.;:!?]*|[·;,.:!?]+", t):
+            if re.fullmatch(r"[-–—]+[,.;:!?]*", t):
                 if merged:
                     merged[-1] += "\u00a0" + t
                 elif k + 1 < len(raw):
@@ -570,7 +573,13 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                               "ref": ", ".join(t["ref"] for t in grp)})
             if j != len(tb_toks):
                 fl.append(f"tb-token-count: line {n}: {len(tb_toks) - j} treebank tokens left over")
-        elif tb_fmt in ("ldt-stream", "glaux"):
+        elif tb_fmt == "ldt-stream" and not treebank.stream_covers(stream, book, n):
+            pairs, fl = [None] * len(surfaces), [f"no-treebank-line:{book}.{n}"]
+        elif tb_fmt == "ldt-stream":
+            cursor, moved = treebank.resync_line(surfaces, stream, cursor)
+            pairs, fl, cursor = treebank.reconcile_stream(surfaces, stream, cursor)
+            fl = ([moved] if moved else []) + fl
+        elif tb_fmt == "glaux":
             pairs, fl, cursor = treebank.reconcile_stream(surfaces, stream, cursor)
         elif tb_fmt == "conllu-citation":
             pairs, fl = [], []
@@ -769,6 +778,26 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 fail("phrase-words-differ-from-tokens", f"{book}.{n} {len(text.split())} words, {len(toks)} tokens")
         else:
             correption = set()
+        if lang == "lat" and m.get("metre") == "hexameter" and toks:
+            # Latin dactylic hexameter: the scan reads each token's lemma and morphology, from the treebank
+            # or, where the overlay sets them, from curated/; the licenses it used are telemetry, as for Greek
+            if lat_overlay is None:
+                lat_overlay, unread = _curated_token_fields(work_dir, ("lemma", "morph", "enclitic"))
+                for f in unread:
+                    fail("curated-unparseable", f)
+            words = text.split()
+            ltoks = [{**t, **lat_overlay.get(t["id"], {})} for t in toks] if len(words) == len(toks) else []
+            if toks and not ltoks:
+                fail("phrase-words-differ-from-tokens", f"{book}.{n} {len(words)} words, {len(toks)} tokens")
+            lx, lflags = latin.scan_hexameter(words, quantities, [t.get("lemma") for t in ltoks],
+                                              [t.get("morph") for t in ltoks], [t.get("enclitic") for t in ltoks])
+            if lx:
+                line_rec["metre"] = lx
+            for cls, sample in lflags:
+                if cls in ("metre-no-fit", "metre-ambiguous"):
+                    fail(cls, f"{book}.{n} {sample}")
+                else:
+                    metre_flags[cls] += 1
         if lang == "grc" and toks:
             # the line spoken whole (pin 18): elision and clitics linked, correption from the scan
             line_rec["phrase"], links = greek.connected(toks, m["schemes"], correption)
@@ -854,6 +883,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         gen["layers"].update(phon.LAYERS)
     if lang == "grc" and m.get("metre") == "hexameter":
         gen["layers"]["metre"] = {"src": f"weft.greek hexameter scanner {greek.SCANNER_VERSION}"}
+    if lang == "lat" and m.get("metre") == "hexameter":
+        gen["layers"]["metre"] = {"src": f"weft.latin hexameter scanner {latin.SCANNER_VERSION}"}
     if lang == "grc":
         gen["layers"]["phrase"] = {"src": f"weft.greek connected speech {greek.CONNECTED_VERSION}"}
     stem = ("inscriptions" if "inscriptions" in (yaml.safe_load((work_dir / m["edition"]["file"]).read_text()) or {}) else "sections") if ed_fmt == "weft-edition" else "lines" if book is None and ed_fmt != "stanza-text" else {"stanza-text": "stanzas", "verse-text": "lines"}.get(ed_fmt) or (

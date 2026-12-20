@@ -1230,3 +1230,511 @@ def lexicon_long_positions(form: str, lemma: str) -> set[int] | None:
             if blk.a + i < stem_end and head[blk.a + i].isupper() and raw[j:j + 1] not in ("v", "j"):   # never a consonantal v or j
                 out.add(j)
     return out
+
+
+# ---------------------------------------------------------------- hexameter scanner
+# Scans one Latin dactylic hexameter from its printed words and returns the Weft meter string
+# ("—◡◡|——|...|—×"), in the shape of weft.greek.scan_hexameter, whose search over the 32 schemes of
+# feet it shares (greek.hexameter_fits). Each syllable gets the weights it can bear and a cost for each.
+#
+# Where a vowel's length comes from, in order: a diphthong (ae, au, oe; eu only in the words the module
+# lists); the work's quantity table, whose unmarked vowels are short; the long vowels of the lemma's Lewis
+# and Short headword, carried onto the stem; rules for endings, read from the token's morphology where the
+# treebank or the overlay gives it (ablative -ā, dative and ablative plural -īs, the thematic vowel of the
+# first, second and fourth conjugations, perfect -ēre, genitive plural -ārum and -ōrum); a vowel before
+# another vowel in the same word is short. A vowel that none of these settles is open: either length, at
+# a small cost when long, and the template decides.
+#
+# Line rules: a final vowel, diphthong or vowel + m is elided before a word that begins with a vowel or
+# h (prodelision before est and es, whose e is lost instead); hiatus is allowed at a cost. Two consonants
+# make position across word boundaries (x and z count as two, h as none, qu and gu before a vowel as
+# one); a stop or f followed by l or r inside a word may make position or not, and does not after a final
+# short vowel; i between vowels (cuius, maior)
+# is a consonant written once and sounded twice. The fifth foot is a dactyl unless the line cannot be one
+# otherwise (a small cost on the spondee). Each costed choice the winner used beyond the small ones is
+# reported as a failure class, so a reviewer sees where the scan leaned on a rule.
+# Not modeled: synizesis outside the short list below, iambic shortening, lengthening in arsis as a
+# license of its own (it is the costed "lengthening" choices), and vowel lengths in Greek names that the
+# table and Lewis and Short do not give.
+
+SCANNER_VERSION = "0.1"
+SCAN_COST = {
+    "assumed-long": 0.3,             # a vowel no source settles, scanned long
+    "mcl-long": 0.3,                 # stop + liquid inside a word making position
+    "assumed-long-final": 0.4,       # the same for a final syllable
+    "spondaic-fifth": 1.0,           # a spondee in the fifth foot
+    "final-o-short": 1.0,            # a final -ō scanned short (Ovid's nescio, puto)
+    "ending-short": 1.5,             # an ending the rules read long (-ēs, -ī, -ā ablative), scanned short
+    "ending-long": 1.5,              # an ending the rules read short (-us, -is, -e, -a), scanned long
+    "mcl-long-across": 1.5,          # a final short vowel lengthened by stop + liquid opening the next word
+    "synizesis": 2.0,                # two vowels of a word read as one syllable (alveō)
+    "i-vocalic": 1.5,                # i between vowels read as a vowel (Greek names: Naias, Peneia)
+    "long-before-vowel": 2.0,        # a vowel before a vowel in the same word, scanned long
+    "lexicon-long-short": 2.0,       # a Lewis and Short long vowel scanned short
+    "lengthening-final-consonant": 2.0,   # a short syllable closed by a final consonant, before a vowel, scanned long
+    "lengthening": 3.0,              # a vowel the table gives short, scanned long
+    "shortening": 3.0,               # a diphthong or a vowel the table gives long, scanned short
+    "hiatus": 3.0,                   # no elision where the next word begins with a vowel
+    "position-ignored": 4.0,         # two consonants not making position
+}
+SCAN_QUIET = {None, "assumed-long", "assumed-long-final", "mcl-long", "spondaic-fifth"}
+# genitives in -ius whose i Latin poets scan either way (illīus, illius)
+_IUS_LEMMAS = {"ille", "ipse", "iste", "unus", "nullus", "solus", "totus", "alius", "alter", "uter", "neuter",
+               "ullus", "uterque"}
+_AMBI_I = {"mihi", "tibi", "sibi", "ibi", "ubi", "nisi", "quasi", "uti", "alicubi"}
+_SHORT_O = {"ego", "modo", "duo", "cito", "quomodo", "dummodo", "postmodo", "tantummodo", "nescio", "immo"}
+_HOC = {"hoc", "hic", "hac", "huc", "sic", "non", "illic", "istic", "illuc", "istuc", "adhuc"}   # long, or hocc
+# words read with synizesis as a matter of course: de-in-de is two syllables, de-est one
+_SYNIZESIS = {"ei", "hei", "deinde", "dein", "proinde", "deinceps", "dehinc", "deest", "deerat", "deerit", "deesse", "deero",
+              "deerant", "deesset", "cui", "huic"}
+# words in -que that are not a host plus the enclitic
+_QUE_WORDS = {"atque", "neque", "quoque", "usque", "undique", "denique", "itaque", "utique", "ubique", "absque",
+              "plerumque", "quandoque", "uterque", "utraque", "utrumque", "utrique", "quisque", "quaeque",
+              "quodque", "quidque", "quemque", "quamque", "cuique", "quique", "quoque", "quaque", "quosque",
+              "quasque", "quibusque", "quorumque", "quarumque", "cuiusque", "unusquisque", "quicumque",
+              "quaecumque", "quodcumque", "quocumque", "quacumque", "quamque", "uterque", "utercumque", "namque"}
+# third-conjugation verbs in -io (capiō, capere), told from the fourth (audiō, audīre) by their stems
+_IO3 = re.compile(r"((fac|fic|iac|iic|ic|cap|cip|cup|rap|rip|sap|sip|par|quat|cut|spic|lic|fug|mor|pat|pet|grad|gred)i(o|or)|orior)$")
+
+
+def _lexicon_form(key: str, lemma: str | None) -> str:
+    """The form with the long vowels of its lemma's Lewis and Short headword marked."""
+    if not lemma:
+        return key
+    pos = lexicon_long_positions(key, lemma)
+    if not pos:
+        return key
+    # Lewis and Short marks a vowel before a stop and l or r as common (lā̆crima); the mark carries
+    # over as long, so it is dropped and the verse decides
+    pos = {p for p in pos if not (key[p + 1:p + 2] in "pbtdcgkf" and key[p + 1:p + 2] and key[p + 2:p + 3] in ("l", "r")
+                                  and key[p + 2:p + 3])}
+    if not pos:
+        return key
+    from . import lexica
+    if lexica.bare_lat(re.sub(r"\d+$", "", lemma)) in _LS_NOT_HIATUS:
+        pos = {p for p in pos if key[p - 1:p + 1] not in ("ae", "oe")}
+    from .quantities import macronize
+    return macronize(key, pos)
+
+
+# Lewis and Short marks the e of Phoebē's oe, which is a diphthong all the same
+_LS_NOT_HIATUS = {"phoebe"}
+
+
+def _lexicon_hiatus(key: str, lemma: str | None) -> list[int]:
+    """(offset, first vowel long) for each ae or oe pair in the form that the lemma's Lewis and Short
+    headword marks as two vowels."""
+    from . import lexica
+    marks = lexica.ls_long_marks() if lemma else None
+    if not marks:
+        return []
+    lb = lexica.bare_lat(re.sub(r"\d+$", "", lemma))
+    head = marks.get(lb)
+    if not head or lb in _LS_NOT_HIATUS:
+        return []
+    fb = lexica.bare_lat(key)
+    out = []
+    for i in range(len(head) - 1):
+        pair = head[i:i + 2]
+        if pair.lower() in ("ae", "oe") and pair != pair.lower() and fb[:i + 2] == head[:i + 2].lower():
+            out.append((i, pair[0].isupper()))
+    return out
+
+
+def _morph(m: str | None) -> dict:
+    m = (m or "").ljust(9, "-")
+    return {"pos": m[0], "person": m[1], "number": m[2], "tense": m[3], "mood": m[4], "voice": m[5],
+            "gender": m[6], "case": m[7], "degree": m[8], "known": m[0] not in "-"}
+
+
+def _x_offsets(form: str, segs: list[Seg]) -> list[int]:
+    bare = "".join(c for c in ud.normalize("NFD", form.lower()) if not ud.combining(c))
+    out, p, k = [], 0, 0
+    while k < len(segs):
+        s = segs[k]
+        if s.text == "k" and bare[p:p + 1] == "x":
+            out += [p, p]; p += 1; k += 2
+            continue
+        out.append(p)
+        p += len(s.text)
+        k += 1
+    return out
+
+
+def _final_options(v: Seg, tail: str, host: str, nvow: int, lemma: str, mo: dict, greek: bool = False) -> dict:
+    """Options for the last vowel of a word (or of the host before -que), from the ending's letters and
+    the token's morphology. ``tail`` is the consonants after the vowel."""
+    C = SCAN_COST
+    long_ = lambda why="ending-short", c=None: {"L": (0, None), "S": (C[why] if c is None else c, why)}
+    short = lambda why="ending-long", c=None: {"S": (0, None), "L": (C[why] if c is None else c, why)}
+    open_ = {"S": (0, None), "L": (C["assumed-long-final"], "assumed-long-final")}
+    x, pos, case, num = v.text, mo["pos"], mo["case"], mo["number"]
+    declinable = pos in "napmv" and case != "-"
+    if not tail:
+        if host in ("que", "ve"):
+            return short("lengthening")                          # an enclitic printed apart (“quid” que)
+        if nvow == 1:
+            return long_()                                       # mē, dē, quī, sī, nē
+        if x == "a":
+            if declinable and case == "b" or (pos == "v" and mo["mood"] == "m"):
+                return long_()                                   # ablative -ā, imperative amā
+            return short() if declinable else open_              # nominative and neuter plural -a; adverbs vary
+        if x == "e":
+            if pos == "v" and mo["mood"] == "m" and lemma.endswith(("eo", "eor")):
+                return long_()                                   # monē
+            if case == "b" and (lemma.endswith("ies") or lemma in ("res", "spes", "fides")):
+                return long_()                                   # fifth declension diē, rē
+            return open_ if pos in "d-" or greek else short()   # Greek -ē (Daphnē)
+        if x == "i":
+            return {"S": (0, None), "L": (0.2, None)} if host in _AMBI_I else long_()
+        if x == "o":
+            # the dative and ablative -ō never shortens; a verb's -ō now and then does in Ovid (nescio)
+            return long_("ending-short", 2.5) if declinable else long_("final-o-short")
+        if x == "u":
+            return long_()
+        return open_
+    if tail == "s":
+        if x == "a" and host.endswith(("idas", "adas")) and declinable and num == "p":
+            return short()                                       # Greek accusative plural -ăs (Naiadas)
+        if x == "a":
+            return long_()
+        if x == "e" and host.endswith(("ides", "ades")) and declinable and num == "p" and case in "nv":
+            return short()                                       # Greek nominative plural -ĕs (Naiades)
+        if x == "e":
+            if host == "es" or (pos == "v" and lemma.endswith("sum")):
+                return short()                                   # es, potes, ades
+            if pos == "n" and num == "s" and case in "nv":
+                return open_                                     # mīles, quiēs
+            return long_()
+        if x == "o":
+            if greek or (case in "nv" and num == "s" and pos == "n"):
+                return short() if greek else open_               # Greek -ŏs (Claros, Phorōnidos); Latin -ōs or -ŏs
+            return long_()
+        if x == "i":
+            if declinable and num == "p" and case in "db":
+                return long_()                                   # dative and ablative plural -īs
+            if nvow == 1 or not declinable or (num == "p" and case == "a"):
+                return open_                                     # verbs (audīs, capis), accusative -īs or -ēs
+            return short()                                       # genitive and nominative -is
+        if x == "u":
+            if declinable and ((num == "s" and case == "g") or (num == "p" and case in "nav")):
+                return long_()                                   # fourth declension -ūs
+            return open_ if nvow == 1 or not declinable else short()
+        return open_
+    if len(tail) == 1 or tail in ("qu", "ch", "ph", "th"):
+        if host in _HOC:
+            return {"L": (0, None), "S": (0.5, None)}
+        if greek and x == "o" and tail == "n":
+            return open_                                         # Greek -ōn (Phaethōn), -on (Ilion)
+        if nvow == 1:
+            return open_
+        return short("lengthening-final-consonant")             # -at, -it, -or, -er before a vowel
+    return {"L": (0, None), "S": (0, None)}                      # closed by two consonants: position decides
+
+
+def _medial_rule(k: int, segs: list[Seg], offs: list[int], host: str, lemma: str, mo: dict) -> str | None:
+    """'long' or 'short' for a medial vowel the rules settle, else None."""
+    v, off = segs[k], offs[k]
+    rest = host[off + len(v.text):]
+    nxt = segs[k + 1] if k + 1 < len(segs) else None
+    nxt2 = segs[k + 2] if k + 2 < len(segs) else None
+    pos = mo["pos"]
+    lem = re.sub(r"\d+$", "", lemma or "").lower().replace("j", "i")
+    if pos == "v" and lem:
+        # thematic vowel: amā-re, monē-bat, audī-tus; not before a final t, nt, m, r or l
+        th = stem = None
+        if lem.endswith(("eo", "eor")):
+            th, stem = "e", lem[: -2 if lem.endswith("eo") else -3]
+        elif lem.endswith(("io", "ior")):
+            if not _IO3.search(lem):
+                th, stem = "i", lem[: -2 if lem.endswith("io") else -3]
+        elif lem.endswith(("o", "or")) and lem not in ("do", "circumdo", "sum", "possum", "eo", "fero", "volo", "nolo", "malo"):
+            th, stem = "a", lem[: -1 if lem.endswith("o") else -2]
+        if th and stem and len(stem) >= 2 and off == len(stem) and v.text == th and host.startswith(stem) \
+                and (th == "a" or mo["tense"] not in "rlt") \
+                and rest not in ("t", "nt", "m", "r", "l", "") and not (nxt and nxt.vowel):
+            return "long"
+        if mo["tense"] == "r" and mo["number"] == "p" and mo["person"] == "3" and v.text == "e" \
+                and (rest in ("re", "runt")) and off == len(host) - 1 - len(rest):
+            return "long"                                        # perfect -ēre, -ērunt
+        if mo["tense"] in "if" and nxt and nxt.text == "b" and nxt2 and nxt2.vowel and v.text in "ae" \
+                and lem not in ("do", "circumdo") \
+                and rest[1:2] in ("a", "o", "i", "u"):
+            return "long"                                        # imperfect and future -ābat, -ēbō
+    if pos in "napmv" and mo["case"] == "g" and mo["number"] == "p" and rest in ("rum",) and v.text in "ao" \
+            and not (pos == "n" and mo["gender"] == "n" and lem.endswith("us")):
+        return "long"                                            # -ārum, -ōrum; not nemorum, temporum
+    if host.endswith(("ibus", "ubus")) and off == len(host) - 4 and lem not in ("res", "dies"):
+        return "short"
+    if mo["degree"] == "c" and v.text == "o" and host[off - 2:off] == "ri" and rest[:1] == "r" and rest[1:2] in tuple("aeiou"):
+        return "long"                                            # comparative -iōris
+    if pos == "n" and lem:
+        if lem.endswith("or") and mo["gender"] == "m" and off == len(lem) - 2 and host.startswith(lem) and len(host) > len(lem):
+            return "long"                                        # terror, terrōris
+        if lem.endswith("o") and off == len(lem) - 1 and host.startswith(lem + "n"):
+            return "long"                                        # leō, leōnis
+        if lem.endswith(("as", "us")) and off == len(lem) - 2 and host.startswith(lem[:-1] + "t"):
+            return "long"                                        # aetās, aetātis; virtūs, virtūtis
+    return None
+
+
+def _scan_word(raw: str, quantities: dict | None, lemma: str | None, morph: str | None, enclitic,
+               i_vocalic: bool = False, merges: frozenset = frozenset()) -> dict:
+    """One word's segments (h removed, i between vowels doubled) and, for each vowel, its options in
+    an open syllable: {"L": (cost, reason), "S": (cost, reason)}. ``merges`` names vowel pairs (by the
+    first one's segment index) to read as one syllable; the pairs that may be are returned as
+    ``merge_sites``, with their cost and reason."""
+    C = SCAN_COST
+    w = "".join(c for c in raw if c not in PUNCT)
+    key = ud.normalize("NFC", w.lower())
+    lem = re.sub(r"\d+$", "", lemma or "").lower()
+    mo = _morph(morph)
+    # ne printed as a word is the conjunction nē; the table's ne is the enclitic
+    in_table = bool(quantities) and key in quantities and key != "ne"
+    if in_table:
+        form = ud.normalize("NFC", quantities[key]).replace("+", "")
+    else:
+        form = _lexicon_form(key, lemma)
+    segs = _segments(form)
+    offs = _x_offsets(form, segs)
+    if not in_table:
+        # a pair Lewis and Short marks as two vowels (āēr, poēta, Danaē) stays two in every form of the
+        # lemma, though the marks themselves carry only onto the stem
+        hiatus = _lexicon_hiatus(key, lemma)
+        two = re.match(r"(c)oer|(c)oem|(ph)aeth", key)               # co-erceō, Pha-ethōn
+        if two and not hiatus:
+            hiatus = [(len(next(g for g in two.groups() if g)), False)]
+        for p, first_long in hiatus:
+            for k, s in enumerate(segs):
+                if offs[k] == p and s.vowel and len(s.text) == 2:
+                    segs[k:k + 1] = [Seg(s.text[0], True, first_long), Seg(s.text[1], True)]
+                    offs[k:k + 1] = [p, p + 1]
+                    break
+    bare = "".join(c for c in ud.normalize("NFD", form.lower()) if not ud.combining(c))
+    plain = bare
+    if plain in _SYNIZESIS:
+        for k in range(len(segs) - 1):
+            a, b = segs[k], segs[k + 1]
+            if a.vowel and (b.vowel or (b.text == "h" and k + 2 < len(segs) and segs[k + 2].vowel)):
+                j = k + 1 if b.vowel else k + 2
+                segs[k] = Seg(a.text + segs[j].text, True, True)
+                del segs[k + 1:j + 1], offs[k + 1:j + 1]
+                break
+    if re.search(r"suad|suav|suesc|suet", plain):
+        for k in range(1, len(segs) - 1):
+            if segs[k].text == "u" and segs[k - 1].text == "s" and segs[k + 1].vowel:
+                segs[k - 1:k + 1] = [Seg("sv", False)]           # suādeō: sw, one consonant
+                offs[k:k + 1] = []
+                break
+    initial_h = bool(segs) and segs[0].text == "h"
+    keep = [k for k, s in enumerate(segs) if s.text != "h"]
+    segs, offs = [segs[k] for k in keep], [offs[k] for k in keep]
+    has_iv = False
+    for k in range(1, len(segs) - 1):
+        s = segs[k]
+        if s.text == "j" and segs[k - 1].vowel and segs[k + 1].vowel:
+            segs[k] = Seg("jj", False)                           # a table's cujus, as cuius
+        if s.vowel and s.text == "i" and not s.long and segs[k - 1].vowel and segs[k + 1].vowel:
+            has_iv = True
+            if not i_vocalic:
+                segs[k] = Seg("jj", False)                       # cuius, maior: i sounded twice
+    # i after a prefix, before u or a or the e of iacio, is a consonant: con-iugis, ad-iuvo, ob-iectus
+    pre = re.match(r"(con|ad|in|ob|sub|ab|dis|per|trans|circum)i(u|a|ec)", plain)
+    if pre:
+        for k, s in enumerate(segs):
+            if offs[k] == len(pre.group(1)) and s.vowel and s.text == "i" and not s.long:
+                segs[k] = Seg("j", False)
+                break
+    vi = [k for k, s in enumerate(segs) if s.vowel]
+    # the host before an enclitic -que (-ne, -ve when the token says so)
+    enc = (enclitic or {}).get("form", "") if isinstance(enclitic, dict) else ("-que" if enclitic else "")
+    if not enc and key.endswith("que") and key not in _QUE_WORDS and not lem.endswith("que") and len(vi) >= 2:
+        enc = "-que"
+    enc_k = vi[-1] if enc and len(vi) >= 2 and bare.endswith(enc.lstrip("-")) else None
+    host_vi = vi[:-1] if enc_k is not None else vi
+    host_end = offs[enc_k - 1] if enc_k is not None else len(bare)
+    host = bare[:host_end] if enc_k is not None else bare
+    # a name (its lemma capitalized) is mostly Greek here: long vowels before vowels (Lȳcāōn), -ŏs, -ē
+    name = bool(lemma) and lemma[:1].isupper()
+    opts = {}
+    for n, k in enumerate(vi):
+        v = segs[k]
+        nxt = segs[k + 1] if k + 1 < len(segs) else None
+        if k == host_vi[-1] and host in _AMBI_I:
+            opts[k] = {"S": (0, None), "L": (0.2, None)}         # mihi, tibi, ubi: either
+            continue
+        if k == host_vi[-1] and host in _SHORT_O:
+            opts[k] = {"S": (0, None), "L": (1.0, "ending-long")}   # modo, ego
+            continue
+        if k == enc_k:
+            opts[k] = {"S": (0, None), "L": (C["lengthening"], "lengthening")}
+            continue
+        if v.long and len(v.text) == 2 and v.text != "ui":
+            # a diphthong; prae before a vowel (praeeunt) shortens more readily
+            opts[k] = {"L": (0, None), "S": (1.5 if nxt and nxt.vowel else C["shortening"], "shortening")}
+            continue
+        if v.long:
+            final = k == host_vi[-1]
+            if final and v.text == "o" and not (nxt and nxt.vowel) and len(host_vi) > 1:
+                opts[k] = _final_options(v, "", host, len(host_vi), lem, mo, name)
+            elif in_table or len(v.text) == 2:
+                opts[k] = {"L": (0, None), "S": (C["shortening"], "shortening")}
+            else:
+                opts[k] = {"L": (0, None), "S": (C["lexicon-long-short"], "lexicon-long-short")}
+            continue
+        if in_table:
+            # the table is keyed by form, not by case: nova is short as a neuter plural, long as an ablative
+            ruled = _final_options(v, "".join(s.text for s in segs[k + 1:(enc_k - 1 if enc_k is not None else len(segs))]),
+                                   host, len(host_vi), lem, mo, name) if k == host_vi[-1] and mo["known"] else {}
+            lc = 1.0 if ruled.get("L", (1,))[0] == 0 else C["lengthening"]
+            opts[k] = {"S": (0, None), "L": (lc, "lengthening")}
+            continue
+        if nxt and nxt.vowel:
+            if v.text == "i" and host.endswith("ius") and offs[k] == len(host) - 3 and lem in _IUS_LEMMAS:
+                opts[k] = {"S": (0, None), "L": (0.2, None)}
+            elif lem == "fio" and v.text == "i" and not bare[offs[k] + 1:].startswith("er"):
+                opts[k] = {"L": (0, None), "S": (C["ending-short"], "ending-short")}
+            else:
+                opts[k] = {"S": (0, None), "L": (1.0 if name else C["long-before-vowel"], "long-before-vowel")}
+            continue
+        if k == host_vi[-1]:
+            tail = "".join(s.text for s in segs[k + 1:(enc_k - 1 if enc_k is not None else len(segs))])
+            opts[k] = _final_options(v, tail, host, len(host_vi), lem, mo, name)
+            continue
+        r = _medial_rule(k, segs, offs, host, lem, mo)
+        if r == "long":
+            opts[k] = {"L": (0, None), "S": (C["ending-short"], "ending-short")}
+        elif r == "short":
+            opts[k] = {"S": (0, None), "L": (C["ending-long"], "ending-long")}
+        else:
+            opts[k] = {"S": (0, None), "L": (C["assumed-long"], "assumed-long")}
+    # vowel pairs that may be read as one syllable: eu in Greek names (Deucalion, Enipeus) and, at a
+    # higher cost, in Latin words; e before a final vowel (alveō, synizesis)
+    sites = []
+    for n in range(len(vi) - 1):
+        k = vi[n]
+        if vi[n + 1] != k + 1 or k == enc_k or vi[n + 1] == enc_k or segs[k].text != "e" or segs[k].long:
+            continue
+        if segs[k + 1].text == "u":
+            sites.append((k, 0.5 if name else C["synizesis"], "eu-diphthong"))
+        elif vi[n + 1] == vi[-1] and segs[k + 1].text in "aoi":
+            sites.append((k, C["synizesis"], "synizesis"))
+    for k in sorted(merges, reverse=True):
+        a, b = segs[k], segs[k + 1]
+        segs[k:k + 2] = [Seg(a.text + b.text, True, True)]
+        o = {"L": (0, None), "S": (C["shortening"], "shortening")} if b.text == "u" else opts.get(k + 1)
+        opts = {(j if j < k else j - 1): v for j, v in opts.items() if j not in (k, k + 1)}
+        opts[k] = o
+    first = segs[0] if segs else None
+    last = segs[-1] if segs else None
+    elide = 0
+    if last and last.vowel:
+        elide = 1
+    elif last and last.text == "m" and len(segs) > 1 and segs[-2].vowel:
+        elide = 2
+    return {"segs": segs, "opts": opts, "vowel_initial": bool(first and first.vowel), "initial_h": initial_h,
+            "elide": elide, "est": key in ("est", "es"), "has_iv": has_iv, "key": key, "merge_sites": sites,
+            "name": name}
+
+
+def scan_hexameter(words: list[str], quantities: dict | None = None, lemmas: list | None = None,
+                   morphs: list | None = None, enclitics: list | None = None, detail: bool = False):
+    """Scan one Latin dactylic hexameter. ``words`` are the line's surfaces as printed (punctuation
+    tolerated); ``quantities`` is the work's merged quantity table; ``lemmas``, ``morphs`` and ``enclitics``,
+    when given, are the tokens' lemma, 9-character morphology tag and enclitic record, one per word. Returns
+    (metre string or None, [(failure class, sample)]); with ``detail``, a third item: the indices of the
+    words whose final syllable the winning scan elides."""
+    from .greek import hexameter_fits
+    C = SCAN_COST
+    n = len(words)
+    pick = lambda xs, i: xs[i] if xs and i < len(xs) else None
+    cache = {}
+
+    def word(i, ivoc, merges=frozenset()):
+        if (i, ivoc, merges) not in cache:
+            cache[(i, ivoc, merges)] = _scan_word(words[i], quantities, pick(lemmas, i), pick(morphs, i),
+                                                  pick(enclitics, i), ivoc, merges)
+        return cache[(i, ivoc, merges)]
+
+    base = [word(i, False) for i in range(n)]
+    sites = [("join", i) for i in range(n - 1) if base[i]["elide"] and base[i + 1]["vowel_initial"]]
+    sites += [("ivoc", i) for i in range(n) if base[i]["has_iv"]]
+    sites += [("merge", i, k, c, why) for i in range(n) for k, c, why in base[i]["merge_sites"]]
+    best = []
+    for mask in range(1 << len(sites)):
+        on = {sites[k] for k in range(len(sites)) if mask >> k & 1}     # hiatus at a join; i read as a vowel
+        ws = [word(i, ("ivoc", i) in on, frozenset(st[2] for st in on if st[0] == "merge" and st[1] == i))
+              for i in range(n)]
+        cost0, flags0, elided = 0.0, [], []
+        trim = [[0, len(w["segs"])] for w in ws]
+        for st in sites:
+            kind, i = st[0], st[1]
+            if kind == "merge":
+                if st in on:
+                    cost0 += st[3]
+                    flags0.append((f"metre-{st[4]}", words[i]))
+                continue
+            if kind != "join":
+                if (kind, i) in on:
+                    # names (Naias, Pēnēia) are mostly Greek, where the i is a vowel
+                    cost0 += C["i-vocalic"] / 2 if base[i]["name"] else C["i-vocalic"]
+                    flags0.append(("metre-i-vocalic", words[i]))
+                continue
+            if (kind, i) in on:
+                cost0 += C["hiatus"]
+                flags0.append(("metre-hiatus", f"{words[i]} {words[i + 1]}"))
+            elif ws[i + 1]["est"]:
+                trim[i + 1][0] = 1                               # prodelision: mare est -> marest
+            else:
+                trim[i][1] -= ws[i]["elide"]
+                elided.append(i)
+        units = []
+        for i, w in enumerate(ws):
+            for k in range(trim[i][0], trim[i][1]):
+                s = w["segs"][k]
+                units.append(("V", i, s, w["opts"].get(k)) if s.vowel else ("C", i, s, None))
+        nuclei = []
+        for k, u in enumerate(units):
+            if u[0] != "V":
+                continue
+            cons, j = [], k + 1
+            while j < len(units) and units[j][0] == "C":
+                cons.append((units[j][1], units[j][2].text))
+                j += 1
+            nuclei.append((u, cons))
+        opts = []
+        for k, ((_, wi, seg, o), cons) in enumerate(nuclei):
+            if k == len(nuclei) - 1:
+                opts.append({"L": (0, None), "S": (0, None)})
+                continue
+            nunits = sum(2 if c in ("z", "jj") else 1 for _, c in cons)
+            if nunits >= 2:
+                # tl and dl do not begin a Latin syllable, but do in Greek names (Atlantiades)
+                mcl = len(cons) == 2 and cons[0][1] in STOPS | {"f"} and cons[1][1] in LIQUIDS and cons[0][0] == cons[1][0] \
+                    and (cons[0][1] + cons[1][1] not in ("tl", "dl") or base[wi]["name"])
+                if mcl and "S" in o:
+                    across = cons[0][0] != wi
+                    why = "mcl-long-across" if across else "mcl-long"
+                    lc = o["S"][0] + C[why]
+                    L = o["L"] if "L" in o and o["L"][0] <= lc else (lc, why)
+                    opts.append({"S": o["S"], "L": L})
+                else:
+                    opts.append({"L": (0, None), "S": (C["position-ignored"], "position-ignored")})
+                continue
+            opts.append(o)
+        for cost, metre, used in hexameter_fits(opts, cost0, lambda f: C["spondaic-fifth"] if f[4] == "S" else 0):
+            flags = list(flags0)
+            for k, why in used:
+                if why not in SCAN_QUIET:
+                    flags.append((f"metre-{why}", f"{words[nuclei[k][0][1]]} (syllable {k + 1})"))
+            if metre.split("|")[4] == "——":
+                flags.append(("metre-spondaic-fifth", " ".join(words)))
+            best.append((round(cost, 3), metre, flags, elided))
+    if not best:
+        return (None, [("metre-no-fit", " ".join(words))]) + (([],) if detail else ())
+    best.sort(key=lambda b: b[0])
+    cost, metre, flags, elided = best[0]
+    ties = [b for b in best[1:] if b[0] == cost and b[1] != metre]
+    if ties:
+        flags = flags + [("metre-ambiguous", f"{metre} or {ties[0][1]}")]
+    return (metre, flags, elided) if detail else (metre, flags)

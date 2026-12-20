@@ -50,7 +50,7 @@ def test_draft_is_deterministic_and_matches_committed_gen():
         report = draft.run(WORK)
         after = (WORK / "gen/book01.yaml").read_text()
         assert before == after, "draft output changed: review the diff, then commit the new gen"
-        assert report["counts"] == {"lines": 10, "tokens": 74}
+        assert report["counts"] == {"lines": 444, "tokens": 3175}   # the whole of book 1
         assert report["shift_left"] == []
 
 
@@ -65,7 +65,8 @@ def test_connected_speech():
     assert ph["od.1.3"]["ipa"].startswith("pol.lɔ̂ːn d‿an.tʰrɔ́ː.pɔːn")      # δʼ ἀνθρώπων: elision
     assert "d‿hó ɡ‿en‿pón.tɔːi" in ph["od.1.4"]["ipa"]                    # two elisions, then ἐν leans forward
     assert "kàj hɛː.mîːn" in ph["od.1.10"]["ipa"]                         # καὶ ἡμῖν: diphthong to glide
-    assert sum(r["respell"].count("˘") for r in ph.values()) == 4
+    proem = {f"od.1.{n}" for n in range(1, 11)}    # the golden passage; the rest of book 1 has its own correptions
+    assert sum(r["respell"].count("˘") for k, r in ph.items() if k in proem) == 4
     # the later scheme ties the same words but keeps the long vowels: correption is the verse's, scheme one only
     er = g["lines"][0]["phrase"]["erasmian"]["respell"]
     assert er.startswith("AN-dra‿moy EN-ne-pe") and "˘" not in er
@@ -111,8 +112,13 @@ def test_ovid_draft_and_check():
         before = (work / "gen/book01.yaml").read_text()
         report = draft.run(work)
         assert (work / "gen/book01.yaml").read_text() == before
-        assert report["counts"] == {"lines": 9, "tokens": 62}
-        assert report["failures"] == {}
+        assert report["counts"] == {"lines": 779, "tokens": 5093}   # the whole of book 1
+        # the treebank annotates selections of book 1 (manifest predicted_gaps): its gaps and the stream
+        # alignment are reported as telemetry, and curated/ fills them; any other class is a regression
+        known = {"no-treebank-line", "no-treebank-word", "treebank-extra", "morph-empty-declinable",
+                 "stream-resync", "form-mismatch", "quantity-unknown", "metre-ambiguous"}
+        assert set(report["failures"]) <= known, report["failures"]
+        assert report["failures"].get("metre-ambiguous", 0) <= 1
     r = check.run(REPO, "ovid-metamorphoses")
     assert r["ok"], r["problems"]
 
@@ -488,6 +494,56 @@ def test_hexameter_scanner_matches_hand_scansion():
         assert hand, work
         wrong = {k: (made.get(k), v) for k, v in hand.items() if made.get(k) != v}
         assert not wrong, (work, wrong)
+
+
+def test_latin_hexameter_scanner_matches_hand_scansion():
+    """The Latin scanner agrees with every hand scansion in Ovid's curated/ (Metamorphoses 1.1-9, with
+    the elisions primaqu(e) ab, mar(e) et, congestaqu(e) eodem), reading lemma and morphology as draft does."""
+    wd = REPO / "texts" / "ovid-metamorphoses"
+    gen = yaml.safe_load((wd / "gen" / "book01.yaml").read_text())
+    overlay, _ = draft._curated_token_fields(wd, ("lemma", "morph", "enclitic"))
+    qspec = yaml.safe_load((wd / "manifest.yaml").read_text()).get("quantities") or []
+    wq = {}                                  # the work's tables merged in order, as draft merges them
+    for qp in [qspec] if isinstance(qspec, str) else qspec:
+        wq.update(yaml.safe_load((REPO / qp).read_text()) or {})
+    hand = {}
+    for f in sorted((wd / "curated").glob("*.yaml")):
+        for cs in yaml.safe_load(f.read_text()) or []:
+            for k, v in (cs.get("set") or {}).items():
+                # a hand scansion marked scanner: (wrong, ambiguous, no-fit) records a line the scanner misses
+                if isinstance(v, dict) and "metre" in v and "scanner" not in v:
+                    hand[k] = v["metre"]
+    assert len(hand) >= 9
+    made = {}
+    for line in gen["lines"]:
+        if line["id"] in hand:
+            toks = [{**t, **overlay.get(t["id"], {})} for t in line["tokens"]]
+            made[line["id"]], _ = latin.scan_hexameter(line["text"].split(), wq, [t.get("lemma") for t in toks],
+                                                      [t.get("morph") for t in toks], [t.get("enclitic") for t in toks])
+    wrong = {k: (made.get(k), v) for k, v in hand.items() if made.get(k) != v}
+    assert not wrong, wrong
+
+
+def test_latin_hexameter_elision_and_muta_cum_liquida():
+    """Elision of a final vowel, of -que and of vowel + m, across h; prodelision with est; and a stop + liquid
+    that makes position in one place and not in another, in the same line. Lengths from a small table."""
+    Q = {"conticuere": "conticuēre", "omnes": "omnēs", "intentique": "intentī+que", "ora": "ōra",
+         "tenebant": "tenēbant", "monstrum": "mōnstrum", "horrendum": "horrendum", "informe": "īnfōrme",
+         "ingens": "ingēns", "cui": "cui", "lumen": "lūmen", "ademptum": "ademptum", "et": "et", "primo": "prīmō",
+         "similis": "similis", "volucri": "volucrī", "mox": "mox", "vera": "vēra", "volucris": "volucris"}
+    # Aeneid 2.1: conticu(ere) omnes, intentiqu(e) ora
+    assert latin.scan_hexameter("conticuere omnes intentique ora tenebant".split(), Q, detail=True) == \
+        ("—◡◡|——|——|——|—◡◡|—×", [], [0, 2])
+    # Aeneid 3.658: monstr(um) horrend(um) inform(e) ingens; cui one syllable
+    assert latin.scan_hexameter("monstrum horrendum informe ingens cui lumen ademptum".split(), Q, detail=True) == \
+        ("——|——|——|——|—◡◡|—×", [], [0, 1, 2])
+    # Metamorphoses 13.607: vŏlŭcrī, then vŏlūcris, the cr making position only where the verse needs it
+    assert latin.scan_hexameter("et primo similis volucri, mox vera volucris".split(), Q) == ("——|—◡◡|—◡◡|——|—◡◡|—×", [])
+    # Metamorphoses 1.60, prodelision: tanta est is tantast, its last syllable closed by st; nothing elided
+    Q2 = {"quin": "quīn", "lanient": "lanient", "mundum": "mundum", "tanta": "tanta", "est": "est",
+          "discordia": "discordia", "fratrum": "frātrum"}
+    assert latin.scan_hexameter("quin lanient mundum: tanta est discordia fratrum.".split(), Q2, detail=True) == \
+        ("—◡◡|——|——|——|—◡◡|—×", [], [])
 
 
 def test_glaux_works_keep_treebank_lemmas():

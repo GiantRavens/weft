@@ -1,73 +1,2763 @@
-# Verbatim from Brodeur, The Prose Edda (1916), English Wikisource pages 49-53 and 102-104 (sources/brodeur1916-p*.txt),
-# with the wiki markup set aside: running heads, chapter numerals in bold, italics, footnote references.
-# The translator's footnote to 'ship' ("Literally, mill-bench or mortar.") is recorded in the notes.
-# No corrections.
+# Brodeur, The Prose Edda (1916), Gylfaginning, verbatim from the English Wikisource scan pages 45-117 (printed
+# pp. 13-85), sources/brodeur1916-p45.txt to -p117.txt, each pinned by revision in the manifest. Realigned over
+# all 54 chapters on 2026-12-20; the spans of the old pilot (chapters 5-8, 49) skipped words between them and
+# are replaced.
+#
+# Rule: a span is a sentence of Brodeur's, or a clause of one, that maps onto whole Weft lines by content, in
+# order, covering gyl.1.1 to gyl.54.6 with no gap or overlap. A sentence is cut at a clause boundary (comma,
+# semicolon, colon, dash) only where that boundary falls on a Weft line boundary in meaning; otherwise the lines
+# are merged. Verse keeps his line breaks: he prints most Eddic verse as long lines of two half-lines (the gap
+# between them is kept as two spaces), so one of his lines usually covers two of Weft's short lines.
+#
+# Removed: wiki markup only. Page heads and quality tags (noinclude), 55 footnotes with their marks (<ref>), the
+# heading "Here begins the beguiling of Gylfi", the 54 chapter numerals in bold, italics and bold quote marks,
+# {{nop}}, {{sic}}, {{Smallrefs}}, <poem> and <section> tags, &nbsp; and &mdash; (written as the characters).
+# At the end, his bracketed note "Here Wilken closes his edition; Jonsson admits the following:" and the passage
+# after "the old Asa-Thor" ("All reject what follows: He is Oku-Thor ... his greatest foes.]") are left out:
+# this edition ends at "ok er sá Ása-Þórr inn gamli". The footnote to 'ship' (7.8) is recorded in the notes.
+#
+# Not corrected: "the soils of a certain giant" (1.4, sons), "Janhárr" (2.20), "who, sat" (2.20), "It is sad
+# that" (17.26, said), "Vili" for Váli (50.22), and the stray opening single quotes at 15.2 and 49.65.
+#
+# Where Brodeur departs from this text: Jafnhárr answers at 5.26 (Hárr here); 3.8 has Gimlé without Vingólf;
+# 8.22 ("Svá var áðr en þetta væri") is printed as a verse line; 15.41 names only the Hill-Giants (the
+# hrímþursar are missing); 20.16 reads "God of Gods" where the edition has Haptaguð; 34.44 leaves out "þótti nú
+# vera tvau vandræði"; 41.3 has "when they are not fighting" for drekka; 45.45 (the hammer sinks to the shaft)
+# is missing and merged into 45.44; 47.4 leaves out "þá snúast þeir til ferðar".
+#
+# Merged for want of a clean cut or for his order: 4.11-12, 7.6-7, 23.17-18, 27.17-18, 34.11-12, 37.14-15,
+# 39.9-10, 42.3-4, 45.8-9, 48.8-9, 51.118-121 (verse order), 53.25-27 (verse order). Cuts are not made inside
+# a word, so a dash printed without spaces keeps its two lines together: 37.16-18 and 51.29-30.
 translation: brodeur1916
-aligned_by: hand, phase 0; clause spans against Weft's lines; where Weft's selection skips a sentence, the matching words are left out between spans
+aligned_by: hand, phase 0; clause spans against Weft lines over the whole text, 2026-12-20
 spans:
-- lines: [gyl.5.1, gyl.5.3]
-  text: "and when the breath of heat met the rime, so that it melted and dripped, life was quickened from the yeast-drops, by the power of that which sent the heat, and became a man's form. And that man is named Ymir, but the Rime-Giants call him Aurgelimir;"
-- lines: [gyl.5.4, gyl.5.6]
-  text: "And Jafnhárr answered: \"By no means do we acknowledge him God; he was evil and all his kindred: we call them Rime-Giants."
-- lines: [gyl.5.7, gyl.5.9]
-  text: "Now it is said that when he slept, a sweat came upon him, and there grew under his left hand a man and a woman, and one of his feet begat a son with the other; and thus the races are come;"
+- lines: [gyl.1.1, gyl.1.1]
+  text: "King Gylfi ruled the land that men now call Sweden."
+- lines: [gyl.1.2, gyl.1.2]
+  text: "It is told of him that he gave to a wandering woman, in return for her merry-making, a plow-land in his realm, as much as four oxen might turn up in a day and a night."
+- lines: [gyl.1.3, gyl.1.3]
+  text: "But this woman was of the kin of the Æsir; she was named Gefjun."
+- lines: [gyl.1.4, gyl.1.4]
+  text: "She took from the north, out of Jötunheim, four oxen which were the soils of a certain giant and, herself, and set them before the plow."
+- lines: [gyl.1.5, gyl.1.5]
+  text: "And the plow cut so wide and so deep that it loosened up the land; and the oxen drew the land out into the sea and to the westward, and stopped in a certain sound."
+- lines: [gyl.1.6, gyl.1.6]
+  text: "There Gefjun set the land, and gave it a name, calling it Selund."
+- lines: [gyl.1.7, gyl.1.7]
+  text: "And from that time on, the spot whence the land had been torn up is water:"
+- lines: [gyl.1.8, gyl.1.8]
+  text: "it is now called the Lögr in Sweden; and bays lie in that lake even as the headlands in Selund."
+- lines: [gyl.1.9, gyl.1.9]
+  text: "Thus says Bragi, the ancient skald:"
+- lines: [gyl.1.10, gyl.1.11]
+  text: "Gefjun drew from Gylfi  gladly the wave-trove's freehold,"
+- lines: [gyl.1.12, gyl.1.13]
+  text: "Till from the running beasts  sweat reeked, to Denmark's increase;"
+- lines: [gyl.1.14, gyl.1.15]
+  text: "The oxen bore, moreover,  eight eyes, gleaming browlights,"
+- lines: [gyl.1.16, gyl.1.17]
+  text: "O'er the field's wide booty,  and four heads in their plowing."
+- lines: [gyl.2.1, gyl.2.1]
+  text: "King Gylfi was a wise man and skilled in magic;"
+- lines: [gyl.2.2, gyl.2.2]
+  text: "he was much troubled that the Æsir-people were so cunning that all things went according to their will."
+- lines: [gyl.2.3, gyl.2.3]
+  text: "He pondered whether this might proceed from their own nature, or whether the divine powers which they worshipped might ordain such things."
+- lines: [gyl.2.4, gyl.2.4]
+  text: "He set out on his way to Ásgard, going secretly, and clad himself in the likeness of an old man, with which he dissembled."
+- lines: [gyl.2.5, gyl.2.5]
+  text: "But the Æsir were wiser in this matter, having second sight; and they saw his journeying before ever he came, and prepared against him deceptions of the eye."
+- lines: [gyl.2.6, gyl.2.6]
+  text: "When he came into the town, he saw there a hall so high that he could not easily make out the top of it:"
+- lines: [gyl.2.7, gyl.2.7]
+  text: "its thatching was laid with golden shields after the fashion of a shingled roof."
+- lines: [gyl.2.8, gyl.2.8]
+  text: "So also says Thjódólfr of Hvin, that Valhall was thatched with shields:"
+- lines: [gyl.2.9, gyl.2.10]
+  text: "On their backs they let beam,  sore battered with stones,"
+- lines: [gyl.2.11, gyl.2.12]
+  text: "Odin's hall-shingles,  the shrewd sea-farers."
+- lines: [gyl.2.13, gyl.2.13]
+  text: "In the hall-doorway Gylfi saw a man juggling with anlaces, having seven in the air at one time."
+- lines: [gyl.2.14, gyl.2.14]
+  text: "This man asked of him his name."
+- lines: [gyl.2.15, gyl.2.15]
+  text: "He called himself Gangleri, and said he had come by the paths of the serpent, and prayed for lodging for the night, asking: \"Who owns the hall?\""
+- lines: [gyl.2.16, gyl.2.16]
+  text: "The other replied that it was their king; \"and I will attend thee to see him;"
+- lines: [gyl.2.17, gyl.2.17]
+  text: "then shalt thou thyself ask him concerning his name;\" and the man wheeled about before him into the hall, and he went after, and straightway the door closed itself on his heels."
+- lines: [gyl.2.18, gyl.2.18]
+  text: "There he saw a great room and much people, some with games, some drinking; and some had weapons and were fighting."
+- lines: [gyl.2.19, gyl.2.19]
+  text: "Then he looked about him, and thought unbelievable many things which he saw;"
+- lines: [gyl.2.20, gyl.2.20]
+  text: "and he said:"
+- lines: [gyl.2.21, gyl.2.21]
+  text: "All the gateways"
+- lines: [gyl.2.22, gyl.2.22]
+  text: "ere one goes out"
+- lines: [gyl.2.23, gyl.2.23]
+  text: "Should one scan:"
+- lines: [gyl.2.24, gyl.2.24]
+  text: "For 't is uncertain"
+- lines: [gyl.2.25, gyl.2.25]
+  text: "where sit the unfriendly"
+- lines: [gyl.2.26, gyl.2.26]
+  text: "On the bench before thee."
+- lines: [gyl.2.27, gyl.2.27]
+  text: "He saw three high-seats, each above the other, and three men sat thereon,-one on each."
+- lines: [gyl.2.28, gyl.2.28]
+  text: "And he asked what might be the name of those lords."
+- lines: [gyl.2.29, gyl.2.29]
+  text: "He who had conducted him in answered that the one who, sat on the nethermost high-seat was a king, \"and his name is Hárr; but the next is named Janhárr; and he who is uppermost is called Thridi.\""
+- lines: [gyl.2.30, gyl.2.30]
+  text: "Then Hárr asked the newcomer whether his errand were more than for the meat and drink which were always at his command, as for every one there in the Hall of the High One."
+- lines: [gyl.2.31, gyl.2.31]
+  text: "He answered that he first desired to learn whether there were any wise man there within."
+- lines: [gyl.2.32, gyl.2.32]
+  text: "Hárr said, that he should not escape whole from thence unless he were wiser."
+- lines: [gyl.2.33, gyl.2.34]
+  text: "And stand thou forth  who speirest;"
+- lines: [gyl.2.35, gyl.2.35]
+  text: "Who answers,  he shall sit."
+- lines: [gyl.3.1, gyl.3.1]
+  text: "Gangleri began his questioning thus: \"Who is foremost, or oldest, of all the gods?\""
+- lines: [gyl.3.2, gyl.3.2]
+  text: "Hárr answered: \"He is called in our speech Allfather, but in the Elder Ásgard he had twelve names:"
+- lines: [gyl.3.3, gyl.3.3]
+  text: "one is Allfather; the second is Lord, or Lord of Hosts; the third is Nikarr, or Spear-Lord; the fourth is Nikudr, or Striker; the fifth is Knower of Many Things; the sixth, Fulfiller of Wishes; the seventh, Far-Speaking One; the eighth, The Shaker, or He that Putteth the Armies to Flight; the ninth, The Burner; the tenth, The Destroyer; the eleventh, The Protector; the twelfth, Gelding.\""
+- lines: [gyl.3.4, gyl.3.4]
+  text: "Then asked Gangleri: \"Where is this god, or what power hath he, or what hath he wrought that is a glorious deed?\""
+- lines: [gyl.3.5, gyl.3.5]
+  text: "Hárr made answer: \"He lives throughout all ages and governs all his realm, and directs all things, great and small.\""
+- lines: [gyl.3.6, gyl.3.6]
+  text: "Then said Jafnhárr: \"He fashioned heaven and earth and air, and all things which are in them.\""
+- lines: [gyl.3.7, gyl.3.7]
+  text: "Then spake Thridi: \"The greatest of all is this: that he made man, and gave him the spirit, which shall live and never perish, though the flesh-frame rot to mould, or burn to ashes;"
+- lines: [gyl.3.8, gyl.3.8]
+  text: "and all men shall live, such as are just in action, and be with himself in the place called Gimlé. But evil men go to Hel and thence down to the Misty Hel;"
+- lines: [gyl.3.9, gyl.3.9]
+  text: "and that is down in the ninth world.\""
+- lines: [gyl.3.10, gyl.3.10]
+  text: "Then said Gangleri: \"What did he before heaven and earth were made?\""
+- lines: [gyl.3.11, gyl.3.11]
+  text: "And Hárr answered: \"He was then with the Rime-Giants.\""
+- lines: [gyl.4.1, gyl.4.1]
+  text: "Gangleri said: \"What was the beginning, or how began it, or what was before it?\""
+- lines: [gyl.4.2, gyl.4.2]
+  text: "Hárr answered: \"As is told in Völuspá:"
+- lines: [gyl.4.3, gyl.4.4]
+  text: "Erst was the age  when nothing was:"
+- lines: [gyl.4.5, gyl.4.6]
+  text: "Nor sand nor sea,  nor chilling stream-waves;"
+- lines: [gyl.4.7, gyl.4.8]
+  text: "Earth was not found,  nor Ether-Heaven,—"
+- lines: [gyl.4.9, gyl.4.10]
+  text: "A Yawning Gap,  but grass was none.\""
+- lines: [gyl.4.11, gyl.4.12]
+  text: "Then said Jafnhárr: \"It was many ages before the earth was shaped that the Mist-World was made; and midmost within it lies the well that is called Hvergelmir, from which spring the rivers called Svöl, Gunnthrá, Fjörm, Fimbulthul, Slídr and Hríd, Sylgr and Ylgr, Víd, Leiptr;"
+- lines: [gyl.4.13, gyl.4.13]
+  text: "Gjöll is hard by Hel-gates.\""
+- lines: [gyl.4.14, gyl.4.14]
+  text: "And Thridi said: \"Yet first was the world in the southern region, which was named Múspell;"
+- lines: [gyl.4.15, gyl.4.15]
+  text: "it is light and hot;"
+- lines: [gyl.4.16, gyl.4.16]
+  text: "that region is glowing and burning,"
+- lines: [gyl.4.17, gyl.4.17]
+  text: "and impassable to such as are outlanders and have not their holdings there."
+- lines: [gyl.4.18, gyl.4.18]
+  text: "He who sits there at the land's-end, to defend the land, is called Surtr;"
+- lines: [gyl.4.19, gyl.4.19]
+  text: "he brandishes a flaming sword, and at the end of the world he shall go forth and harry, and overcome all the gods, and burn all the world with fire;"
+- lines: [gyl.4.20, gyl.4.20]
+  text: "thus is said in Völuspá:"
+- lines: [gyl.4.21, gyl.4.22]
+  text: "Surtr fares from the south  with switch-eating flame,—"
+- lines: [gyl.4.23, gyl.4.24]
+  text: "On his sword shimmers  the sun of the War-Gods;"
+- lines: [gyl.4.25, gyl.4.26]
+  text: "The rock-crags crash;  the fiends are reeling;"
+- lines: [gyl.4.27, gyl.4.28]
+  text: "Heroes tread Hel-way;  Heaven is cloven.\""
+- lines: [gyl.5.1, gyl.5.1]
+  text: "Gangleri asked: \"How were things wrought, ere the races were and the tribes of men increased?\""
+- lines: [gyl.5.2, gyl.5.2]
+  text: "Then said Hárr: \"The streams called Ice-waves, those which were so long come from the fountain-heads that the yeasty venom upon them had hardened like the slag that runs out of the fire,—these then became ice;"
+- lines: [gyl.5.3, gyl.5.3]
+  text: "and when the ice halted and ceased to run, then it froze over above. But the drizzling rain that rose from the venom congealed to rime, and the rime increased, frost over frost, each over the other, even into Ginnungagap, the Yawning Void.\""
+- lines: [gyl.5.4, gyl.5.4]
+  text: "Then spake Jafnhárr: \"Ginnungagap, which faced toward the northern quarter, became filled with heaviness, and masses of ice and rime, and from within, drizzling rain and gusts; but the southern part of the Yawning Void was lighted by those sparks and glowing masses which flew out of Múspellheim.\""
+- lines: [gyl.5.5, gyl.5.5]
+  text: "And Thridi said: \"Just as cold arose out of Niflheim, and all terrible things, so also all that looked toward Múspellheim became hot and glowing; but Ginnungagap was as mild as windless air,"
+- lines: [gyl.5.6, gyl.5.6]
+  text: "and when the breath of heat met the rime, so that it melted and dripped,"
+- lines: [gyl.5.7, gyl.5.7]
+  text: "life was quickened from the yeast-drops, by the power of that which sent the heat, and became a man's form."
+- lines: [gyl.5.8, gyl.5.8]
+  text: "And that man is named Ymir, but the Rime-Giants call him Aurgelimir;"
+- lines: [gyl.5.9, gyl.5.9]
+  text: "and thence are come the races of the Rime-Giants, as it says in Völuspá the Less:"
+- lines: [gyl.5.10, gyl.5.13]
+  text: |-
+    All the witches  spring from Witolf,
+    All the warlocks  are of Willharm,
+- lines: [gyl.5.14, gyl.5.17]
+  text: |-
+    And the spell-singers  spring from Swarthead;
+    All the ogres  of Ymir come.
+- lines: [gyl.5.18, gyl.5.18]
+  text: "But concerning this says Vafthrúdnir the giant:"
+- lines: [gyl.5.19, gyl.5.21]
+  text: |-
+    Out of the Ice-waves  issued venom-drops,
+    Waxing until  a giant was;
+- lines: [gyl.5.22, gyl.5.24]
+  text: |-
+    Thence are our kindred  come all together,—
+    So it is  they are savage forever."
+- lines: [gyl.5.25, gyl.5.25]
+  text: "Then said Gangleri: \"How did the races grow thence, or after what fashion was it brought to pass that more men came into being? Or do ye hold him God, of whom ye but now spake?\""
+- lines: [gyl.5.26, gyl.5.26]
+  text: "And Jafnhárr answered: \"By no means do we acknowledge him God;"
+- lines: [gyl.5.27, gyl.5.27]
+  text: "he was evil and all his kindred:"
+- lines: [gyl.5.28, gyl.5.28]
+  text: "we call them Rime-Giants."
+- lines: [gyl.5.29, gyl.5.29]
+  text: "Now it is said that when he slept, a sweat came upon him,"
+- lines: [gyl.5.30, gyl.5.30]
+  text: "and there grew under his left hand a man and a woman,"
+- lines: [gyl.5.31, gyl.5.31]
+  text: "and one of his feet begat a son with the other; and thus the races are come;"
+- lines: [gyl.5.32, gyl.5.32]
+  text: "these are the Rime-Giants."
+- lines: [gyl.5.33, gyl.5.33]
+  text: "The old Rime-Giant, him we call Ymir.\""
 - lines: [gyl.6.1, gyl.6.1]
   text: "Then said Gangleri: \"Where dwelt Ymir, or wherein did he find sustenance?\""
-- lines: [gyl.6.2, gyl.6.3]
-  text: "Hárr answered: \"Straightway after the rime dripped, there sprang from it the cow called Audumla; four streams of milk ran from her udders, and she nourished Ymir.\""
-- lines: [gyl.6.4, gyl.6.6]
-  text: "She licked the ice-blocks, which were salty; and the first day that she licked the blocks, there came forth from the blocks in the evening a man's hair; the second day, a man's head; the third day the whole man was there."
+- lines: [gyl.6.2, gyl.6.2]
+  text: "Hárr answered: \"Straightway after the rime dripped, there sprang from it the cow called Audumla;"
+- lines: [gyl.6.3, gyl.6.3]
+  text: "four streams of milk ran from her udders, and she nourished Ymir.\""
+- lines: [gyl.6.4, gyl.6.4]
+  text: "Then asked Gangleri: \"Wherewithal was the cow nourished?\""
+- lines: [gyl.6.5, gyl.6.5]
+  text: "And Hárr made answer:"
+- lines: [gyl.6.6, gyl.6.6]
+  text: "\"She licked the ice-blocks, which were salty;"
 - lines: [gyl.6.7, gyl.6.7]
+  text: "and the first day that she licked the blocks, there came forth from the blocks in the evening a man's hair;"
+- lines: [gyl.6.8, gyl.6.8]
+  text: "the second day, a man's head; the third day the whole man was there."
+- lines: [gyl.6.9, gyl.6.9]
   text: "He is named Búri:"
-- lines: [gyl.6.8, gyl.6.10]
-  text: "He begat a son called Borr, who wedded the woman named Bestla, daughter of Bölthorn the giant; and they had three sons: one was Odin, the second Vili, the third Vé."
-- lines: [gyl.7.1, gyl.7.5]
-  text: "The sons of Borr slew Ymir the giant; lo, where he fell there gushed forth so much blood out of his wounds that with it they drowned all the race of the Rime-Giants, save that one, whom giants call Bergelmir, escaped with his household;"
-- lines: [gyl.7.6, gyl.7.6]
+- lines: [gyl.6.10, gyl.6.10]
+  text: "he was fair of feature, great and mighty."
+- lines: [gyl.6.11, gyl.6.11]
+  text: "He begat a son called Borr,"
+- lines: [gyl.6.12, gyl.6.12]
+  text: "who wedded the woman named Bestla, daughter of Bölthorn the giant; and they had three sons:"
+- lines: [gyl.6.13, gyl.6.13]
+  text: "one was Odin, the second Vili, the third Vé."
+- lines: [gyl.6.14, gyl.6.14]
+  text: "And this is my belief, that he, Odin, with his brothers, must be ruler of heaven and earth;"
+- lines: [gyl.6.15, gyl.6.15]
+  text: "we hold that he must be so called;"
+- lines: [gyl.6.16, gyl.6.16]
+  text: "so is that man called whom we know to be mightiest and most worthy of honor, and ye do well to let him be so called.\""
+- lines: [gyl.7.1, gyl.7.1]
+  text: "Then said Gangleri: \"What covenant was between them, or which was the stronger?\""
+- lines: [gyl.7.2, gyl.7.2]
+  text: "And Hárr answered:"
+- lines: [gyl.7.3, gyl.7.3]
+  text: "\"The sons of Borr slew Ymir the giant;"
+- lines: [gyl.7.4, gyl.7.5]
+  text: "lo, where he fell there gushed forth so much blood out of his wounds that with it they drowned all the race of the Rime-Giants,"
+- lines: [gyl.7.6, gyl.7.7]
+  text: "save that one, whom giants call Bergelmir, escaped with his household;"
+- lines: [gyl.7.8, gyl.7.8]
   text: "he went upon his ship, and his wife with him, and they were safe there."
-- lines: [gyl.8.1, gyl.8.2]
-  text: "They took Ymir and bore him into the middle of the Yawning Void, and made of him the earth: of his blood the sea and the waters;"
-- lines: [gyl.8.3, gyl.8.4]
-  text: "the land was made of his flesh, and the crags of his bones; gravel and stones they fashioned from his teeth and his grinders and from those bones that were broken.\""
-- lines: [gyl.8.5, gyl.8.6]
-  text: "Then said Thridi: \"They took his skull also, and made of it the heaven, and set it up over the earth with four corners; and under each corner they set a dwarf:"
+- lines: [gyl.7.9, gyl.7.9]
+  text: "And from them are come the races of the Rime-Giants, as is said here:"
+- lines: [gyl.7.10, gyl.7.10]
+  text: "Untold ages"
+- lines: [gyl.7.11, gyl.7.11]
+  text: "ere earth was shapen,"
+- lines: [gyl.7.12, gyl.7.12]
+  text: "Then was Bergelmir born;"
+- lines: [gyl.7.13, gyl.7.13]
+  text: "That first I recall,"
+- lines: [gyl.7.14, gyl.7.14]
+  text: "how the famous wise giant"
+- lines: [gyl.7.15, gyl.7.15]
+  text: "On the deck of the ship was laid down.\""
+- lines: [gyl.8.1, gyl.8.1]
+  text: "Then said Gangleri: \"What was done then by Borr's sons, if thou believe that they be gods?\""
+- lines: [gyl.8.2, gyl.8.2]
+  text: "Hárr replied: \"In this matter there is no little to be said."
+- lines: [gyl.8.3, gyl.8.3]
+  text: "They took Ymir and bore him into the middle of the Yawning Void, and made of him the earth:"
+- lines: [gyl.8.4, gyl.8.4]
+  text: "of his blood the sea and the waters;"
+- lines: [gyl.8.5, gyl.8.5]
+  text: "the land was made of his flesh, and the crags of his bones;"
+- lines: [gyl.8.6, gyl.8.6]
+  text: "gravel and stones they fashioned from his teeth and his grinders and from those bones that were broken.\""
 - lines: [gyl.8.7, gyl.8.7]
-  text: "the names of these are East, West, North, and South."
+  text: "And Jafnhárr said: \"Of the blood, which ran and welled forth freely out of his wounds, they made the sea,"
 - lines: [gyl.8.8, gyl.8.8]
-  text: "and for their citadel they raised up the brows of Ymir the giant, and called that place Midgard."
+  text: "when they had formed and made firm the earth together, and laid the sea in a ring round about her; and it may well seem a hard thing to most men to cross over it.\""
 - lines: [gyl.8.9, gyl.8.9]
+  text: "Then said Thridi: \"They took his skull also, and made of it the heaven,"
+- lines: [gyl.8.10, gyl.8.10]
+  text: "and set it up over the earth with four corners; and under each corner they set a dwarf:"
+- lines: [gyl.8.11, gyl.8.11]
+  text: "the names of these are East, West, North, and South."
+- lines: [gyl.8.12, gyl.8.12]
+  text: "Then they took the glowing embers and sparks that burst forth and had been cast out of Múspellheim, and set them in the midst of the Yawning Void, in the heaven, both above and below, to illumine heaven and earth."
+- lines: [gyl.8.13, gyl.8.13]
+  text: "They assigned places to all fires: to some in heaven, some wandered free under the heavens; nevertheless, to these also they gave a place, and shaped them courses."
+- lines: [gyl.8.14, gyl.8.14]
+  text: "It is said in old songs, that from these the days were reckoned, and the tale of years told,"
+- lines: [gyl.8.15, gyl.8.15]
+  text: "as is said in Völuspá:"
+- lines: [gyl.8.16, gyl.8.17]
+  text: "The sun knew not  where she had housing;"
+- lines: [gyl.8.18, gyl.8.19]
+  text: "The moon knew not  what Might he had;"
+- lines: [gyl.8.20, gyl.8.21]
+  text: "The stars knew not  where stood their places."
+- lines: [gyl.8.22, gyl.8.22]
+  text: "Thus was it ere  the earth was fashioned.\""
+- lines: [gyl.8.23, gyl.8.23]
+  text: "Then said Gangleri: \"These are great tidings which I now hear;"
+- lines: [gyl.8.24, gyl.8.24]
+  text: "that is a wondrous great piece of craftsmanship, and cunningly made."
+- lines: [gyl.8.25, gyl.8.25]
+  text: "How was the earth contrived?\""
+- lines: [gyl.8.26, gyl.8.26]
+  text: "And Hárr answered: \"She is ring-shaped without, and round about her without lieth the deep sea; and along the strand of that sea they gave lands to the races of giants for habitation."
+- lines: [gyl.8.27, gyl.8.27]
+  text: "But on the inner earth they made a citadel round about the world against the hostility of the giants,"
+- lines: [gyl.8.28, gyl.8.28]
+  text: "and for their citadel they raised up the brows of Ymir the giant, and called that place Midgard."
+- lines: [gyl.8.29, gyl.8.29]
   text: "They took also his brain and cast it in the air, and made from it the clouds,"
+- lines: [gyl.8.30, gyl.8.30]
+  text: "as is here said:"
+- lines: [gyl.8.31, gyl.8.31]
+  text: "Of Ymir's flesh"
+- lines: [gyl.8.32, gyl.8.32]
+  text: "the earth was fashioned,"
+- lines: [gyl.8.33, gyl.8.33]
+  text: "And of his sweat the sea;"
+- lines: [gyl.8.34, gyl.8.34]
+  text: "Crags of his bones,"
+- lines: [gyl.8.35, gyl.8.35]
+  text: "trees of his hair,"
+- lines: [gyl.8.36, gyl.8.36]
+  text: "And of his skull the sky."
+- lines: [gyl.8.37, gyl.8.37]
+  text: "Then of his brows"
+- lines: [gyl.8.38, gyl.8.38]
+  text: "the blithe gods made"
+- lines: [gyl.8.39, gyl.8.39]
+  text: "Midgard for sons of men;"
+- lines: [gyl.8.40, gyl.8.40]
+  text: "And of his brain"
+- lines: [gyl.8.41, gyl.8.41]
+  text: "the bitter-mooded"
+- lines: [gyl.8.42, gyl.8.42]
+  text: "Clouds were all created.\""
+- lines: [gyl.9.1, gyl.9.1]
+  text: "Then said Gangleri: \"Much indeed they had accomplished then, methinks, when earth and heaven were made, and the sun and the constellations of heaven were fixed, and division was made of days; now whence come the men that people the world?\""
+- lines: [gyl.9.2, gyl.9.2]
+  text: "And Hárr answered: \"When the sons of Borr were walking along the sea-strand, they found two trees, and took up the trees and shaped men of them:"
+- lines: [gyl.9.3, gyl.9.3]
+  text: "the first gave them spirit and life; the second, wit and feeling; the third, form, speech, hearing, and sight. They gave them clothing and names:"
+- lines: [gyl.9.4, gyl.9.4]
+  text: "the male was called Askr, and the female Embla, and of them was mankind begotten, which received a dwelling-place under Midgard."
+- lines: [gyl.9.5, gyl.9.5]
+  text: "Next they made for themselves in the middle of the world a city which is called Ásgard;"
+- lines: [gyl.9.6, gyl.9.6]
+  text: "men call it Troy."
+- lines: [gyl.9.7, gyl.9.7]
+  text: "There dwelt the gods and their kindred; and many tidings and tales of it have come to pass both on earth and aloft."
+- lines: [gyl.9.8, gyl.9.8]
+  text: "There is one abode called Hlidskjálf, and when Allfather sat in the high-seat there, he looked out over the whole world and saw every man's acts, and knew all things which he saw."
+- lines: [gyl.9.9, gyl.9.9]
+  text: "His wife was called Frigg daughter of Fjörgvinn; and of their blood is come that kindred which we call the races of the Æsir, that have peopled the Elder Ásgard, and those kingdoms which pertain to it; and that is a divine race."
+- lines: [gyl.9.10, gyl.9.10]
+  text: "For this reason must he be called Allfather: because he is father of all the gods and of men, and of all that was fulfilled of him and of his might."
+- lines: [gyl.9.11, gyl.9.11]
+  text: "The Earth was his daughter and his wife;"
+- lines: [gyl.9.12, gyl.9.12]
+  text: "on her he begot the first son, which is Ása-Thor:"
+- lines: [gyl.9.13, gyl.9.13]
+  text: "strength and prowess attend him,"
+- lines: [gyl.9.14, gyl.9.14]
+  text: "wherewith he overcometh all living things."
+- lines: [gyl.10.1, gyl.10.1]
+  text: "\"Nörfi or Narfi is the name of a giant that dwelt in Jötunheim:"
+- lines: [gyl.10.2, gyl.10.2]
+  text: "he had a daughter called Night;"
+- lines: [gyl.10.3, gyl.10.3]
+  text: "she was swarthy and dark, as befitted her race."
+- lines: [gyl.10.4, gyl.10.4]
+  text: "She was given to the man named Naglfari;"
+- lines: [gyl.10.5, gyl.10.5]
+  text: "their son was Audr."
+- lines: [gyl.10.6, gyl.10.6]
+  text: "Afterward she was wedded to him that was called Annarr;"
+- lines: [gyl.10.7, gyl.10.7]
+  text: "Jörd was their daughter."
+- lines: [gyl.10.8, gyl.10.8]
+  text: "Last of all Dayspring had her, and he was of the race of the Æsir;"
+- lines: [gyl.10.9, gyl.10.9]
+  text: "their son was Day:"
+- lines: [gyl.10.10, gyl.10.10]
+  text: "he was radiant and fair after his father."
+- lines: [gyl.10.11, gyl.10.11]
+  text: "Then Allfather took Night, and Day her son, and gave to them two horses and two chariots, and sent them up into the heavens, to ride round about the earth every two half-days."
+- lines: [gyl.10.12, gyl.10.12]
+  text: "Night rides before with the horse named Frosty-Mane, and on each morning he bedews the earth with the foam from his bit."
+- lines: [gyl.10.13, gyl.10.13]
+  text: "The horse that Day has is called Sheen-Mane, and he illumines all the air and the earth from his mane.\""
+- lines: [gyl.11.1, gyl.11.1]
+  text: "Then said Gangleri: \"How does he govern the course of the sun or of the moon?\""
+- lines: [gyl.11.2, gyl.11.2]
+  text: "Hárr answered: \"A certain man was named Mundilfari, who had two children;"
+- lines: [gyl.11.3, gyl.11.3]
+  text: "they were so fair and comely that he called his son Moon, and his daughter Sun, and wedded her to the man called Glenr."
+- lines: [gyl.11.4, gyl.11.4]
+  text: "But the gods were incensed at that insolence, and took the brother and sister, and set them up in the heavens; they caused Sun to drive those horses that drew the chariot of the sun, which the gods had fashioned, for the world's illumination, from that glowing stuff which flew out of Múspellheim."
+- lines: [gyl.11.5, gyl.11.5]
+  text: "Those horses are called thus: Early-Wake and All-Strong; and under the shoulders of the horses the gods set two wind-bags to cool them, but in some records that is called 'iron-coolness.'"
+- lines: [gyl.11.6, gyl.11.6]
+  text: "Moon steers the course of the moon, and determines its waxing and waning."
+- lines: [gyl.11.7, gyl.11.7]
+  text: "He took from the earth two children, called Bil and Hjúki, they that went from the well called Byrgir, bearing on their shoulders the cask called Sægr, and the pole Simul."
+- lines: [gyl.11.8, gyl.11.8]
+  text: "Their father is named Vidfinnr."
+- lines: [gyl.11.9, gyl.11.9]
+  text: "These children follow Moon, as may be seen from the earth.\""
+- lines: [gyl.12.1, gyl.12.1]
+  text: "Then said Gangleri: \"The sun fares swiftly, and almost as if she were afraid: she could not hasten her course any the more if she feared her destruction.\""
+- lines: [gyl.12.2, gyl.12.2]
+  text: "Then Hárr made answer: \"It is no marvel that she hastens furiously:"
+- lines: [gyl.12.3, gyl.12.3]
+  text: "close cometh he that seeks her, and she has no escape save to run away.\""
+- lines: [gyl.12.4, gyl.12.4]
+  text: "Then said Gangleri: \"Who is he that causes her this disquiet?\""
+- lines: [gyl.12.5, gyl.12.5]
+  text: "Hárr replied: \"It is two wolves; and he that runs after her is called Skoll;"
+- lines: [gyl.12.6, gyl.12.6]
+  text: "she fears him, and he shall take her."
+- lines: [gyl.12.7, gyl.12.7]
+  text: "But he that leaps before her is called Hati Hródvitnisson. He is eager to seize the moon; and so it must be.\""
+- lines: [gyl.12.8, gyl.12.8]
+  text: "Then said Gangleri: \"What is the race of the wolves?\""
+- lines: [gyl.12.9, gyl.12.9]
+  text: "Hárr answered: \"A witch dwells to the east of Midgard, in the forest called Ironwood:"
+- lines: [gyl.12.10, gyl.12.10]
+  text: "in that wood dwell the troll-women, who are known as Ironwood-Women."
+- lines: [gyl.12.11, gyl.12.11]
+  text: "The old witch bears many giants for sons, and all in the shape of wolves; and from this source are these wolves sprung."
+- lines: [gyl.12.12, gyl.12.12]
+  text: "The saying runs thus: from this race shall come one that shall be mightiest of all, he that is named Moon-Hound;"
+- lines: [gyl.12.13, gyl.12.13]
+  text: "he shall be filled with the flesh of all those men that die, and he shall swallow the moon, and sprinkle with blood the heavens and all the lair;"
+- lines: [gyl.12.14, gyl.12.14]
+  text: "thereof shall the sun lose her shining, and the winds in that day shall be unquiet and roar on every side."
+- lines: [gyl.12.15, gyl.12.15]
+  text: "So it says in Völuspá:"
+- lines: [gyl.12.16, gyl.12.16]
+  text: "Eastward dwells the Old One"
+- lines: [gyl.12.17, gyl.12.17]
+  text: "in Ironwood,"
+- lines: [gyl.12.18, gyl.12.18]
+  text: "And there gives birth"
+- lines: [gyl.12.19, gyl.12.19]
+  text: "to Fenrir's brethren;"
+- lines: [gyl.12.20, gyl.12.20]
+  text: "There shall spring of them all"
+- lines: [gyl.12.21, gyl.12.21]
+  text: "a certain one,"
+- lines: [gyl.12.22, gyl.12.22]
+  text: "The moon's taker"
+- lines: [gyl.12.23, gyl.12.23]
+  text: "in troll's likeness."
+- lines: [gyl.12.24, gyl.12.24]
+  text: "He is filled with flesh"
+- lines: [gyl.12.25, gyl.12.25]
+  text: "of fey men."
+- lines: [gyl.12.26, gyl.12.26]
+  text: "Reddens the gods' seats"
+- lines: [gyl.12.27, gyl.12.27]
+  text: "with ruddy blood-gouts;"
+- lines: [gyl.12.28, gyl.12.28]
+  text: "Swart becomes sunshine"
+- lines: [gyl.12.29, gyl.12.29]
+  text: "in summers after,"
+- lines: [gyl.12.30, gyl.12.30]
+  text: "The weather all shifty."
+- lines: [gyl.12.31, gyl.12.31]
+  text: "Wit ye yet, or what?\""
+- lines: [gyl.13.1, gyl.13.1]
+  text: "Then said Gangleri: \"What is the way to heaven from earth?\""
+- lines: [gyl.13.2, gyl.13.2]
+  text: "Then Hárr answered, and laughed aloud: \"Now, that is not wisely asked;"
+- lines: [gyl.13.3, gyl.13.3]
+  text: "has it not been told thee, that the gods made a bridge from earth, to heaven, called Bifröst?"
+- lines: [gyl.13.4, gyl.13.4]
+  text: "Thou must have seen it;"
+- lines: [gyl.13.5, gyl.13.5]
+  text: "it may be that ye call it 'rainbow.'"
+- lines: [gyl.13.6, gyl.13.6]
+  text: "It is of three colors, and very strong, and made with cunning and with more magic art than other works of craftsmanship."
+- lines: [gyl.13.7, gyl.13.7]
+  text: "But strong as it is, yet must it be broken, when the sons of Múspell shall go forth harrying and ride it, and swim their horses over great rivers;"
+- lines: [gyl.13.8, gyl.13.8]
+  text: "thus they shall proceed.\""
+- lines: [gyl.13.9, gyl.13.9]
+  text: "Then said Gangleri: \"To my thinking the gods did not build the bridge honestly, seeing that it could be broken, and they able to make it as they would.\""
+- lines: [gyl.13.10, gyl.13.10]
+  text: "Then Hárr replied: \"The gods are not deserving of reproof because of this work of skill:"
+- lines: [gyl.13.11, gyl.13.11]
+  text: "a good bridge is Bifröst, but nothing in this world is of such nature that it may be relied on when the sons of Múspell go a-harrying.\""
+- lines: [gyl.14.1, gyl.14.1]
+  text: "Then said Gangleri: \"What did Allfather then do when Ásgard was made?\""
+- lines: [gyl.14.2, gyl.14.2]
+  text: "Hárr answered: \"In the beginning he established rulers, and bade them ordain fates with him, and give counsel concerning the planning of the town;"
+- lines: [gyl.14.3, gyl.14.3]
+  text: "that was in the place which is called Ida-field, in the midst of the town."
+- lines: [gyl.14.4, gyl.14.4]
+  text: "It was their first work to make that court in which their twelve seats stand, and another, the high-seat which Allfather himself has."
+- lines: [gyl.14.5, gyl.14.5]
+  text: "That house is the best-made of any on earth, and the greatest;"
+- lines: [gyl.14.6, gyl.14.6]
+  text: "without and within, it is all like one piece of gold;"
+- lines: [gyl.14.7, gyl.14.7]
+  text: "men call it Gladsheim."
+- lines: [gyl.14.8, gyl.14.8]
+  text: "They made also a second hall:"
+- lines: [gyl.14.9, gyl.14.9]
+  text: "that was a shrine which the goddesses had, and it was a very fair house;"
+- lines: [gyl.14.10, gyl.14.10]
+  text: "men call it Vingólf."
+- lines: [gyl.14.11, gyl.14.11]
+  text: "Next they fashioned a house, wherein they placed a forge, and made besides a hammer, tongs, and anvil, and by means of these, all other tools."
+- lines: [gyl.14.12, gyl.14.12]
+  text: "After this they smithied metal and stone and wood, and wrought so abundantly that metal which is called gold, that they had all their household ware and all dishes of gold; and that time is called the Age of Gold, before it was spoiled by the coming of the Women,"
+- lines: [gyl.14.13, gyl.14.13]
+  text: "even those who came out of Jötunheim."
+- lines: [gyl.14.14, gyl.14.14]
+  text: "Next after this, the gods enthroned themselves in their seats and held judgment, and called to mind whence the dwarves had quickened in the mould and underneath in the earth, even as do maggots in flesh."
+- lines: [gyl.14.15, gyl.14.15]
+  text: "The dwarves had first received shape and life in the flesh of Ymir, and were then maggots; but by decree of the gods had become conscious with the intelligence of men, and had human shape. And nevertheless they dwell in the earth and in stones."
+- lines: [gyl.14.16, gyl.14.16]
+  text: "Módsognir was the first, and Durinn the second;"
+- lines: [gyl.14.17, gyl.14.17]
+  text: "so it says in Völuspá."
+- lines: [gyl.14.18, gyl.14.19]
+  text: "Then strode all the mighty  to the seats of judgment,"
+- lines: [gyl.14.20, gyl.14.21]
+  text: "The gods most holy,  and together held counsel,"
+- lines: [gyl.14.22, gyl.14.23]
+  text: "Who should of dwarves  shape the peoples"
+- lines: [gyl.14.24, gyl.14.25]
+  text: "From the bloody surge  and the Blue One's bones."
+- lines: [gyl.14.26, gyl.14.27]
+  text: "They made many  in man's likeness,"
+- lines: [gyl.14.28, gyl.14.29]
+  text: "Dwarves in the earth,  as Durinn said."
+- lines: [gyl.14.30, gyl.14.30]
+  text: "And these, says the Sibyl, are their names:"
+- lines: [gyl.14.31, gyl.14.32]
+  text: "Nýi and Nidi, Nordri and Sudri,"
+- lines: [gyl.14.33, gyl.14.34]
+  text: "Austri, Vestri, Althjófr, Dvalinn;"
+- lines: [gyl.14.35, gyl.14.36]
+  text: "Nár, Náinn, Nípingr, Dáinn,"
+- lines: [gyl.14.37, gyl.14.38]
+  text: "Bifurr, Báfurr, Bömburr, Nóri,"
+- lines: [gyl.14.39, gyl.14.40]
+  text: "Óri, Ónarr, Óinn, Mjödvitnir,"
+- lines: [gyl.14.41, gyl.14.42]
+  text: "Viggr and Gandálfr, Vindálfr, Thorinn,"
+- lines: [gyl.14.43, gyl.14.44]
+  text: "Fíli, Kíli, Fundinn, Váli;"
+- lines: [gyl.14.45, gyl.14.46]
+  text: "Thrór, Thróinn, Thekkr, Litr and Vitr,"
+- lines: [gyl.14.47, gyl.14.48]
+  text: "Nýr, Nýrádr, Rekkr, Rádsvidr."
+- lines: [gyl.14.49, gyl.14.49]
+  text: "And these also are dwarves and dwell in stones, but the first in mould:"
+- lines: [gyl.14.50, gyl.14.50]
+  text: "Draupnir, Dólgthvari,"
+- lines: [gyl.14.51, gyl.14.52]
+  text: "Hörr, Hugstari,  Hledjólfr, Glóinn;"
+- lines: [gyl.14.53, gyl.14.54]
+  text: "Dóri, Óri,  Dúfr, Andvari,"
+- lines: [gyl.14.55, gyl.14.56]
+  text: "Heptifíli,  Hárr, Svíarr."
+- lines: [gyl.14.57, gyl.14.57]
+  text: "And these proceed from Svarinshaugr to Aurvangar on Jöruplain, and thence is Lovarr come;"
+- lines: [gyl.14.58, gyl.14.58]
+  text: "these are their names:"
+- lines: [gyl.14.59, gyl.14.60]
+  text: "Skirfir, Virfir  Skáfidr, Ái,"
+- lines: [gyl.14.61, gyl.14.62]
+  text: "Álfr, Yngvi,  Eikinskjaldi,"
+- lines: [gyl.14.63, gyl.14.64]
+  text: "Falr, Frosti,  Fidr, Ginnarr.\""
+- lines: [gyl.15.1, gyl.15.1]
+  text: "Then said Gangleri: \"Where is the chief abode or holy place of the gods?\""
+- lines: [gyl.15.2, gyl.15.2]
+  text: "Hárr answered: 'That is at the Ash of Yggdrasill;"
+- lines: [gyl.15.3, gyl.15.3]
+  text: "there the gods must give judgment everyday.\""
+- lines: [gyl.15.4, gyl.15.4]
+  text: "Then Gangleri asked: \"What is to be said concerning that place?\""
+- lines: [gyl.15.5, gyl.15.5]
+  text: "Then said Jafnhárr: \"The Ash is greatest of all trees and best:"
+- lines: [gyl.15.6, gyl.15.6]
+  text: "its limbs spread out over all the world and stand above heaven."
+- lines: [gyl.15.7, gyl.15.7]
+  text: "Three roots of the tree uphold it and stand exceeding broad:"
+- lines: [gyl.15.8, gyl.15.8]
+  text: "one is among the Æsir; another among the Rime-Giants, in that place where aforetime was the Yawning Void;"
+- lines: [gyl.15.9, gyl.15.9]
+  text: "the third stands over Niflheim, and under that root is Hvergelmir, and Nídhöggr gnaws the root from below."
+- lines: [gyl.15.10, gyl.15.10]
+  text: "But under that root which turns toward the Rime-Giants is Mímir's Well, wherein wisdom and understanding are stored; and he is called Mímir, who keeps the well."
+- lines: [gyl.15.11, gyl.15.11]
+  text: "He is full of ancient lore, since he drinks of the well from the Gjallar-Horn."
+- lines: [gyl.15.12, gyl.15.12]
+  text: "Thither came Allfather and craved one drink of the well; but he got it not until he had laid his eye in pledge."
+- lines: [gyl.15.13, gyl.15.13]
+  text: "So says Völuspá:"
+- lines: [gyl.15.14, gyl.15.15]
+  text: "All know I, Odin,  where the eye thou hiddest,"
+- lines: [gyl.15.16, gyl.15.17]
+  text: "In the wide-renowned  well of Mímir;"
+- lines: [gyl.15.18, gyl.15.19]
+  text: "Mímir drinks mead  every morning"
+- lines: [gyl.15.20, gyl.15.21]
+  text: "From Valfather's wage.  Wit ye yet, or what?"
+- lines: [gyl.15.22, gyl.15.22]
+  text: "The third root of the Ash stands in heaven; and under that root is the well which is very holy, that is called the Well of Urdr;"
+- lines: [gyl.15.23, gyl.15.23]
+  text: "there the gods hold their tribunal."
+- lines: [gyl.15.24, gyl.15.24]
+  text: "Each day the Æsir ride thither up over Bifröst,"
+- lines: [gyl.15.25, gyl.15.25]
+  text: "which is also called the Æsir's Bridge."
+- lines: [gyl.15.26, gyl.15.26]
+  text: "These are the names of the Æsir's steeds: Sleipnir is best, which Odin has;"
+- lines: [gyl.15.27, gyl.15.27]
+  text: "he has eight feet."
+- lines: [gyl.15.28, gyl.15.28]
+  text: "The second is Gladr, the third Gyllir, the fourth Glenr, the fifth Skeidbrimir, the sixth Silfrintoppr, the seventh Sinir, the eighth Gísl, the ninth Falhófnir, the tenth Gulltoppr, the eleventh Léttfeti."
+- lines: [gyl.15.29, gyl.15.29]
+  text: "Baldr's horse was burnt with him; and Thor walks to the judgment, and wades those rivers which are called thus:"
+- lines: [gyl.15.30, gyl.15.30]
+  text: "Körmt and Örmt"
+- lines: [gyl.15.31, gyl.15.31]
+  text: "and the Kerlaugs twain,"
+- lines: [gyl.15.32, gyl.15.32]
+  text: "Them shall Thor wade"
+- lines: [gyl.15.33, gyl.15.33]
+  text: "Every day"
+- lines: [gyl.15.34, gyl.15.34]
+  text: "when he goes to doom"
+- lines: [gyl.15.35, gyl.15.35]
+  text: "At Ash Yggdrasill;"
+- lines: [gyl.15.36, gyl.15.36]
+  text: "For the Æsir's Bridge"
+- lines: [gyl.15.37, gyl.15.37]
+  text: "burns all with flame,"
+- lines: [gyl.15.38, gyl.15.38]
+  text: "And the holy waters howl.\""
+- lines: [gyl.15.39, gyl.15.39]
+  text: "Then said Gangleri: \"Does fire burn over Bifröst?\""
+- lines: [gyl.15.40, gyl.15.40]
+  text: "Hárr replied: \"That which thou seest to be red in the bow is burning fire;"
+- lines: [gyl.15.41, gyl.15.41]
+  text: "the Hill-Giants might go up to heaven, if passage on Bifröst were open to all those who would cross."
+- lines: [gyl.15.42, gyl.15.42]
+  text: "There are many fair places in heaven, and over everything there a godlike watch is kept."
+- lines: [gyl.15.43, gyl.15.43]
+  text: "A hall stands there, fair, under the ash by the well, and out of that hall come three maids, who are called thus: Urdr, Verdandi, Skuld;"
+- lines: [gyl.15.44, gyl.15.44]
+  text: "these maids determine the period of men's lives:"
+- lines: [gyl.15.45, gyl.15.45]
+  text: "we call them Norns;"
+- lines: [gyl.15.46, gyl.15.46]
+  text: "but there are many norns: those who come to each child that is born, to appoint his life; these are of the race of the gods, but the second are of the Elf-people, and the third are of the kindred of the dwarves, as it is said here:"
+- lines: [gyl.15.47, gyl.15.47]
+  text: "Most sundered in birth"
+- lines: [gyl.15.48, gyl.15.48]
+  text: "I say the Norns are;"
+- lines: [gyl.15.49, gyl.15.49]
+  text: "They claim no common kin:"
+- lines: [gyl.15.50, gyl.15.50]
+  text: "Some are of Æsir-kin,"
+- lines: [gyl.15.51, gyl.15.51]
+  text: "some are of Elf-kind,"
+- lines: [gyl.15.52, gyl.15.52]
+  text: "Some are Dvalinn's daughters.\""
+- lines: [gyl.15.53, gyl.15.53]
+  text: "Then said Gangleri: \"If the Norns determine the weirds of men, then they apportion exceeding unevenly, seeing that some have a pleasant and luxurious life, but others have little worldly goods or fame; some have long life, others short.\""
+- lines: [gyl.15.54, gyl.15.54]
+  text: "Hárr said: \"Good norns and of honorable race appoint good life; but those men that suffer evil fortunes are governed by evil norns.\""
+- lines: [gyl.16.1, gyl.16.1]
+  text: "Then said Gangleri: \"What more mighty wonders are to be told of the Ash?\""
+- lines: [gyl.16.2, gyl.16.2]
+  text: "Hárr replied: \"Much is to be told of it."
+- lines: [gyl.16.3, gyl.16.3]
+  text: "An eagle sits in the limbs of the Ash, and he has understanding of many a thing; and between his eyes sits the hawk that is called Vedrfölnir."
+- lines: [gyl.16.4, gyl.16.4]
+  text: "The squirrel called Ratatöskr runs up and down the length of the Ash, bearing envious words between the eagle and Nídhöggr; and four harts run in the limbs of the Ash and bite the leaves."
+- lines: [gyl.16.5, gyl.16.5]
+  text: "They are called thus: Dáinn, Dvalinn, Duneyrr, Durathrór."
+- lines: [gyl.16.6, gyl.16.6]
+  text: "Moreover, so many serpents are in Hvergelmir with Nídhöggr, that no tongue can tell them,"
+- lines: [gyl.16.7, gyl.16.7]
+  text: "as is here said:"
+- lines: [gyl.16.8, gyl.16.8]
+  text: "Ash Yggdrasill"
+- lines: [gyl.16.9, gyl.16.9]
+  text: "suffers anguish,"
+- lines: [gyl.16.10, gyl.16.10]
+  text: "More than men know of:"
+- lines: [gyl.16.11, gyl.16.11]
+  text: "The stag bites above;"
+- lines: [gyl.16.12, gyl.16.12]
+  text: "on the side it rotteth,"
+- lines: [gyl.16.13, gyl.16.13]
+  text: "And Nídhöggr gnaws from below."
+- lines: [gyl.16.14, gyl.16.14]
+  text: "And it is further said:"
+- lines: [gyl.16.15, gyl.16.15]
+  text: "More serpents lie"
+- lines: [gyl.16.16, gyl.16.16]
+  text: "under Yggdrasill's stock"
+- lines: [gyl.16.17, gyl.16.17]
+  text: "Than every unwise ape can think:"
+- lines: [gyl.16.18, gyl.16.18]
+  text: "Góinn and Móinn"
+- lines: [gyl.16.19, gyl.16.19]
+  text: "(they're Grafvitnir's sons),"
+- lines: [gyl.16.20, gyl.16.20]
+  text: "Grábakr and Grafvölludr;"
+- lines: [gyl.16.21, gyl.16.21]
+  text: "Ófnir and Sváfnir"
+- lines: [gyl.16.22, gyl.16.22]
+  text: "I think shall aye"
+- lines: [gyl.16.23, gyl.16.23]
+  text: "Tear the trunk's twigs."
+- lines: [gyl.16.24, gyl.16.24]
+  text: "It is further said that these Norns who dwell by the Well of Urdr take water of the well every day, and with it that clay which lies about the well, and sprinkle it over the Ash, to the end that its limbs shall not wither nor rot;"
+- lines: [gyl.16.25, gyl.16.25]
+  text: "for that water is so holy that all things which come there into the well become as white as the film which lies within the egg-shell,—as is here said:"
+- lines: [gyl.16.26, gyl.16.26]
+  text: "I know an Ash standing"
+- lines: [gyl.16.27, gyl.16.27]
+  text: "called Yggdrasill,"
+- lines: [gyl.16.28, gyl.16.28]
+  text: "A high tree sprinkled"
+- lines: [gyl.16.29, gyl.16.29]
+  text: "with snow-white clay;"
+- lines: [gyl.16.30, gyl.16.30]
+  text: "Thence come the dews"
+- lines: [gyl.16.31, gyl.16.31]
+  text: "in the dale that fall—"
+- lines: [gyl.16.32, gyl.16.32]
+  text: "It stands ever green"
+- lines: [gyl.16.33, gyl.16.33]
+  text: "above Urdr's Well."
+- lines: [gyl.16.34, gyl.16.34]
+  text: "That dew which falls from it onto the earth is called by men honey-dew, and thereon are bees nourished."
+- lines: [gyl.16.35, gyl.16.35]
+  text: "Two fowls are fed in Urdr's Well:"
+- lines: [gyl.16.36, gyl.16.36]
+  text: "they are called Swans, and from those fowls has come the race of birds which is so called.\""
+- lines: [gyl.17.1, gyl.17.1]
+  text: "Then said Gangleri: \"Thou knowest many tidings to tell of the heaven."
+- lines: [gyl.17.2, gyl.17.2]
+  text: "What chief abodes are there more than at Urdr's Well?\""
+- lines: [gyl.17.3, gyl.17.3]
+  text: "Hárr said: \"Many places are there, and glorious."
+- lines: [gyl.17.4, gyl.17.4]
+  text: "That which is called Álfheimr is one,"
+- lines: [gyl.17.5, gyl.17.5]
+  text: "where dwell the peoples called Light-Elves; but the Dark-Elves dwell down in the earth, and they are unlike in appearance, but by far more unlike in nature."
+- lines: [gyl.17.6, gyl.17.6]
+  text: "The Light-Elves are fairer to look upon than the sun, but the Dark-Elves are blacker than pitch."
+- lines: [gyl.17.7, gyl.17.7]
+  text: "Then there is also in that place the abode called Breidablik, and there is not in heaven a fairer dwelling."
+- lines: [gyl.17.8, gyl.17.8]
+  text: "There, too, is the one called Glitnir, whose walls, and all its posts and pillars, are of red gold, but its roof of silver."
+- lines: [gyl.17.9, gyl.17.9]
+  text: "There is also the abode called Himinbjörg;"
+- lines: [gyl.17.10, gyl.17.10]
+  text: "it stands at heaven's end by the bridge-head, in the place where Bifröst joins heaven."
+- lines: [gyl.17.11, gyl.17.11]
+  text: "Another great abode is there, which is named Valaskjálf;"
+- lines: [gyl.17.12, gyl.17.12]
+  text: "Odin possesses that dwelling;"
+- lines: [gyl.17.13, gyl.17.13]
+  text: "the gods made it and thatched it with sheer silver, and in this hall is the Hlidskjálf, the high-seat so called. Whenever Allfather sits in that seat, he surveys all lands."
+- lines: [gyl.17.14, gyl.17.14]
+  text: "At the southern end of heaven is that hall which is fairest of all, and brighter than the sun; it is called Gimlé."
+- lines: [gyl.17.15, gyl.17.15]
+  text: "It shall stand when both heaven and earth have departed; and good men and of righteous conversation shall dwell therein:"
+- lines: [gyl.17.16, gyl.17.16]
+  text: "so it is said in Völuspá:"
+- lines: [gyl.17.17, gyl.17.18]
+  text: "A hall I know standing  than the sun fairer,"
+- lines: [gyl.17.19, gyl.17.20]
+  text: "Thatched with gold  in Gimlé bright;"
+- lines: [gyl.17.21, gyl.17.22]
+  text: "There shall dwell  the doers of righteousness"
+- lines: [gyl.17.23, gyl.17.24]
+  text: "And ever and ever  enjoy delight.\""
+- lines: [gyl.17.25, gyl.17.25]
+  text: "Then said Gangleri: \"What shall guard this place, when the flame of Surtr shall consume heaven and earth?\""
+- lines: [gyl.17.26, gyl.17.26]
+  text: "Hárr answered: \"It is sad that another heaven is to the southward and upward of this one, and it is called Andlangr; but the third heaven is yet above that, and it is called Vídbláinn, and in that heaven we think this abode is."
+- lines: [gyl.17.27, gyl.17.27]
+  text: "But we believe that none but Light-Elves inhabit these mansions now.\""
+- lines: [gyl.18.1, gyl.18.1]
+  text: "Then said Gangleri: \"Whence comes the wind?"
+- lines: [gyl.18.2, gyl.18.2]
+  text: "It is strong, so that it stirs great seas, and it swells fire;"
+- lines: [gyl.18.3, gyl.18.3]
+  text: "but, strong as it is, none may see it, for it is wonderfully shapen.\""
+- lines: [gyl.18.4, gyl.18.4]
+  text: "Then said Hárr: \"That I am well able to tell thee."
+- lines: [gyl.18.5, gyl.18.5]
+  text: "At the northward end of heaven sits the giant called Hræsvelgr:"
+- lines: [gyl.18.6, gyl.18.6]
+  text: "he has the plumes of an eagle, and when he stretches his wings for flight, then the wind rises from under his wings,"
+- lines: [gyl.18.7, gyl.18.7]
+  text: "as is here said:"
+- lines: [gyl.18.8, gyl.18.8]
+  text: "Hræsvelgr hight he"
+- lines: [gyl.18.9, gyl.18.9]
+  text: "who sits at heaven's ending,"
+- lines: [gyl.18.10, gyl.18.10]
+  text: "Giant in eagle's coat;"
+- lines: [gyl.18.11, gyl.18.11]
+  text: "From his wings, they say,"
+- lines: [gyl.18.12, gyl.18.12]
+  text: "the wind cometh"
+- lines: [gyl.18.13, gyl.18.13]
+  text: "All men-folk over.\""
+- lines: [gyl.19.1, gyl.19.1]
+  text: "Then said Gangleri: \"Why is there so much difference, that summer should be hot, but winter cold?\""
+- lines: [gyl.19.2, gyl.19.2]
+  text: "Hárr answered: \"A wise man would not ask thus, seeing that all are able to tell this;"
+- lines: [gyl.19.3, gyl.19.3]
+  text: "but if thou alone art become so slight of understanding as not to have heard it, then I will yet permit that thou shouldst rather ask foolishly once, than that thou shouldst be kept longer in ignorance of a thing which it is proper to know."
+- lines: [gyl.19.4, gyl.19.4]
+  text: "He is called Svásudr who is father of Summer; and he is of pleasant nature, so that from his name whatsoever is pleasant is called 'sweet.'"
+- lines: [gyl.19.5, gyl.19.5]
+  text: "But the father of Winter is variously called Vindljóni or Vindsvalr;"
+- lines: [gyl.19.6, gyl.19.6]
+  text: "he is the son of Vásadr; and these were kinsmen grim and chilly-breasted, and Winter has their temper.\""
+- lines: [gyl.20.1, gyl.20.1]
+  text: "Then said Gangleri: \"Who are the Æsir, they in whom it behoves men to believe?\""
+- lines: [gyl.20.2, gyl.20.2]
+  text: "Hárr answered: \"The divine Æsir are twelve.\""
+- lines: [gyl.20.3, gyl.20.3]
+  text: "Then said Jafnhárr: \"Not less holy are the Ásynjur, the goddesses, and they are of no less authority.\""
+- lines: [gyl.20.4, gyl.20.4]
+  text: "Then said Thridi: \"Odin is highest and eldest of the Æsir:"
+- lines: [gyl.20.5, gyl.20.5]
+  text: "he rules all things, and mighty as are the other gods, they all serve him as children obey a father. Frigg is his wife,"
+- lines: [gyl.20.6, gyl.20.6]
+  text: "and she knows all the fates of men, though she speaks no prophecy,—as is said here, when Odin himself spake with him of the Æsir whom men call Loki:"
+- lines: [gyl.20.7, gyl.20.7]
+  text: "Thou art mad now,"
+- lines: [gyl.20.8, gyl.20.8]
+  text: "Loki, and reft of mind,—"
+- lines: [gyl.20.9, gyl.20.9]
+  text: "Why, Loki, leav'st thou not off?"
+- lines: [gyl.20.10, gyl.20.10]
+  text: "Frigg, methinks,"
+- lines: [gyl.20.11, gyl.20.11]
+  text: "is wise in all fates,"
+- lines: [gyl.20.12, gyl.20.12]
+  text: "Though herself say them not!"
+- lines: [gyl.20.13, gyl.20.13]
+  text: "Odin is called Allfather because he is father of all the gods."
+- lines: [gyl.20.14, gyl.20.14]
+  text: "He is also called Father of the Slain, because all those that fall in battle are the sons of his adoption;"
+- lines: [gyl.20.15, gyl.20.15]
+  text: "for them he appoints Valhall and Vingólf, and they are then called Champions."
+- lines: [gyl.20.16, gyl.20.16]
+  text: "He is also called God of the Hanged, God of Gods, God of Cargoes; and he has also been named in many more ways, after he had come to King Geirrödr:"
+- lines: [gyl.20.17, gyl.20.18]
+  text: "We were called Grímr  and Gangleri,"
+- lines: [gyl.20.19, gyl.20.19]
+  text: "Herjann, Hjálmberi;"
+- lines: [gyl.20.20, gyl.20.21]
+  text: "Thekkr, Thridi,  Thudr, Udr,"
+- lines: [gyl.20.22, gyl.20.22]
+  text: "Helblindi, Hárr."
+- lines: [gyl.20.23, gyl.20.24]
+  text: "Sadr, Svipall,  Sann-getall,"
+- lines: [gyl.20.25, gyl.20.25]
+  text: "Herteitr, Hnikarr;"
+- lines: [gyl.20.26, gyl.20.27]
+  text: "Bileygr, Báleygr,  Bölverkr, Fjölnir,"
+- lines: [gyl.20.28, gyl.20.28]
+  text: "Grímnir, Glapsvidr, Fjölsvidr."
+- lines: [gyl.20.29, gyl.20.30]
+  text: "Sídhöttr, Sidskeggr,  Sigfödr, Hnikudr,"
+- lines: [gyl.20.31, gyl.20.31]
+  text: "Alfödr, Atrídr, Farmatýr;"
+- lines: [gyl.20.32, gyl.20.33]
+  text: "Óski, Ómi,  Jafnhárr, Biflindi,"
+- lines: [gyl.20.34, gyl.20.34]
+  text: "Göndlir, Hárbardr."
+- lines: [gyl.20.35, gyl.20.36]
+  text: "Svidurr, Svidrir,  Jálkr, Kjalarr, Vidurr,"
+- lines: [gyl.20.37, gyl.20.37]
+  text: "Thrór, Yggr, Thundr;"
+- lines: [gyl.20.38, gyl.20.39]
+  text: "Vakr, Skilfingr,  Váfudr, Hroptatýr,"
+- lines: [gyl.20.40, gyl.20.40]
+  text: "Gautr, Veratýr.\""
+- lines: [gyl.20.41, gyl.20.41]
+  text: "Then said Gangleri: \"Exceeding many names have ye given him; and, by my faith, it must indeed be a goodly wit that knows all the lore and the examples of what chances have brought about each of these names.\""
+- lines: [gyl.20.42, gyl.20.42]
+  text: "Then Hárr made answer: \"It is truly a vast sum of knowledge to gather together and set forth fittingly. But it is briefest to tell thee that most of his names have been given him by reason of this chance: there being so many branches of tongues in the world,"
+- lines: [gyl.20.43, gyl.20.43]
+  text: "all peoples believed that it was needful for them to turn his name into their own tongue, by which they might the better invoke him and entreat him on their own behalf. But some occasions for these names arose in his wanderings;"
+- lines: [gyl.20.44, gyl.20.44]
+  text: "and that matter is recorded in tales. Nor canst thou ever be called a wise man if thou shalt not be able to tell of those great events.\""
+- lines: [gyl.21.1, gyl.21.1]
+  text: "Then said Gangleri: \"What are the names of the other Æsir, or what is their office, or what deeds of renown have they done?\""
+- lines: [gyl.21.2, gyl.21.2]
+  text: "Hárr answered: \"Thor is the foremost of them, he that is called Thor of the Æsir, or Öku-Thor;"
+- lines: [gyl.21.3, gyl.21.3]
+  text: "he is strongest of all the gods and men."
+- lines: [gyl.21.4, gyl.21.4]
+  text: "He has his realm in the place called Thrúdvangar, and his hall is called Bilskirnir;"
+- lines: [gyl.21.5, gyl.21.5]
+  text: "in that hall are five hundred rooms and forty."
+- lines: [gyl.21.6, gyl.21.6]
+  text: "That is the greatest house that men know of;"
+- lines: [gyl.21.7, gyl.21.7]
+  text: "it is thus said in Grímnismál:"
+- lines: [gyl.21.8, gyl.21.8]
+  text: "Five hundred floors"
+- lines: [gyl.21.9, gyl.21.9]
+  text: "and more than forty,"
+- lines: [gyl.21.10, gyl.21.10]
+  text: "So reckon I Bilskirnir with bending ways;"
+- lines: [gyl.21.11, gyl.21.11]
+  text: "Of those houses"
+- lines: [gyl.21.12, gyl.21.12]
+  text: "that I know of hall-roofed,"
+- lines: [gyl.21.13, gyl.21.13]
+  text: "My son's I know the most."
+- lines: [gyl.21.14, gyl.21.14]
+  text: "Thor has two he-goats, that are called Tooth-Gnasher and Tooth-Gritter, and a chariot wherein he drives, and the he-goats draw the chariot;"
+- lines: [gyl.21.15, gyl.21.15]
+  text: "therefore is he called Öku-Thor."
+- lines: [gyl.21.16, gyl.21.16]
+  text: "He has also three things of great price:"
+- lines: [gyl.21.17, gyl.21.17]
+  text: "one is the hammer Mjöllnir, which the Rime-Giants and the Hill-Giants know, when it is raised on high; and that is no wonder,"
+- lines: [gyl.21.18, gyl.21.18]
+  text: "it has bruised many a skull among their fathers or their kinsmen."
+- lines: [gyl.21.19, gyl.21.19]
+  text: "He has a second costly thing, best of all: the girdle of might; and when he clasps it about him, then the godlike strength within him is increased by half."
+- lines: [gyl.21.20, gyl.21.20]
+  text: "Yet a third thing he has, in which there is much virtue:"
+- lines: [gyl.21.21, gyl.21.21]
+  text: "his iron gloves;"
+- lines: [gyl.21.22, gyl.21.22]
+  text: "he cannot do without them when he uses his hammer-shaft."
+- lines: [gyl.21.23, gyl.21.23]
+  text: "But no one is so wise that he can tell all his mighty works; yet I can tell thee so much tidings of him that the hours would be spent before all that I know were told.\""
+- lines: [gyl.22.1, gyl.22.1]
+  text: "Then said Gangleri: \"I would ask tidings of more Æsir.\""
+- lines: [gyl.22.2, gyl.22.2]
+  text: "Hárr replied: \"The second son of Odin is Baldr, and good things are to be said of him."
+- lines: [gyl.22.3, gyl.22.3]
+  text: "He is best, and all praise him;"
+- lines: [gyl.22.4, gyl.22.4]
+  text: "he is so fair of feature, and so bright, that light shines from him. A certain herb is so white that it is likened to Baldr's brow;"
+- lines: [gyl.22.5, gyl.22.5]
+  text: "of all grasses it is whitest, and by it thou mayest judge his fairness, both in hair and in body."
+- lines: [gyl.22.6, gyl.22.6]
+  text: "He is the wisest of the Æsir, and the fairest-spoken and most gracious; and that quality attends him, that none may gainsay his judgments."
+- lines: [gyl.22.7, gyl.22.7]
+  text: "He dwells in the place called Breidablik,"
+- lines: [gyl.22.8, gyl.22.8]
+  text: "which is in heaven;"
+- lines: [gyl.22.9, gyl.22.9]
+  text: "in that place may nothing unclean be, even as is said here:"
+- lines: [gyl.22.10, gyl.22.10]
+  text: "Breidablik 't is called,"
+- lines: [gyl.22.11, gyl.22.11]
+  text: "where Baldr has"
+- lines: [gyl.22.12, gyl.22.12]
+  text: "A hall made for himself:"
+- lines: [gyl.22.13, gyl.22.13]
+  text: "In that land"
+- lines: [gyl.22.14, gyl.22.14]
+  text: "where I know lie"
+- lines: [gyl.22.15, gyl.22.15]
+  text: "Fewest baneful runes."
+- lines: [gyl.23.1, gyl.23.1]
+  text: "\"The third among the Æsir is he that is called Njördr:"
+- lines: [gyl.23.2, gyl.23.2]
+  text: "he dwells in heaven, in the abode called Nóatún."
+- lines: [gyl.23.3, gyl.23.3]
+  text: "He rules the course of the wind, and stills sea and fire;"
+- lines: [gyl.23.4, gyl.23.4]
+  text: "on him shall men call for voyages and for hunting."
+- lines: [gyl.23.5, gyl.23.5]
+  text: "He is so prosperous and abounding in wealth, that he may give them great plenty of lands or of gear;"
+- lines: [gyl.23.6, gyl.23.6]
+  text: "and him shall men invoke for such things."
+- lines: [gyl.23.7, gyl.23.7]
+  text: "Njördr is not of the race of the Æsir:"
+- lines: [gyl.23.8, gyl.23.8]
+  text: "he was reared in the land of the Vanir, but the Vanir delivered him as hostage to the gods, and took for hostage in exchange him that men call Hœnir;"
+- lines: [gyl.23.9, gyl.23.9]
+  text: "he became an atonement between the gods and the Vanir."
+- lines: [gyl.23.10, gyl.23.10]
+  text: "Njördr has to wife the woman called Skadi, daughter of Thjazi the giant."
+- lines: [gyl.23.11, gyl.23.11]
+  text: "Skadi would fain dwell in the abode which her father had had, which is on certain mountains, in the place called Thrymheimr; but Njördr would be near the sea."
+- lines: [gyl.23.12, gyl.23.12]
+  text: "They made a compact on these terms: they should be nine nights in Thrymheimr, but the second nine at Nóatún."
+- lines: [gyl.23.13, gyl.23.13]
+  text: "But when Njördr came down from the mountain back to Nóatún, he sang this lay:"
+- lines: [gyl.23.14, gyl.23.14]
+  text: "Loath were the hills to me,"
+- lines: [gyl.23.15, gyl.23.15]
+  text: "I was not long in them,"
+- lines: [gyl.23.16, gyl.23.16]
+  text: "Nights only nine;"
+- lines: [gyl.23.17, gyl.23.18]
+  text: |-
+    To me the wailing of
+    wolves seemed ill,
+- lines: [gyl.23.19, gyl.23.19]
+  text: "After the song of swans."
+- lines: [gyl.23.20, gyl.23.20]
+  text: "Then Skadi sang this:"
+- lines: [gyl.23.21, gyl.23.21]
+  text: "Sleep could I never"
+- lines: [gyl.23.22, gyl.23.22]
+  text: "on the sea-beds,"
+- lines: [gyl.23.23, gyl.23.23]
+  text: "For the wailing of waterfowl;"
+- lines: [gyl.23.24, gyl.23.24]
+  text: "He wakens me,"
+- lines: [gyl.23.25, gyl.23.25]
+  text: "who comes from the deep—"
+- lines: [gyl.23.26, gyl.23.26]
+  text: "The sea-mew every morn."
+- lines: [gyl.23.27, gyl.23.27]
+  text: "Then Skadi went up onto the mountain, and dwelt in Thrymheimr. And she goes for the more part on snowshoes and with a bow and arrow, and shoots beasts;"
+- lines: [gyl.23.28, gyl.23.28]
+  text: "she is called Snowshoe-Goddess or Lady of the Snowshoes."
+- lines: [gyl.23.29, gyl.23.29]
+  text: "So it is said:"
+- lines: [gyl.23.30, gyl.23.30]
+  text: "Thrymheimr 't is called,"
+- lines: [gyl.23.31, gyl.23.31]
+  text: "where Thjazi dwelt,"
+- lines: [gyl.23.32, gyl.23.32]
+  text: "He the hideous giant;"
+- lines: [gyl.23.33, gyl.23.33]
+  text: "But now Skadi abides,"
+- lines: [gyl.23.34, gyl.23.34]
+  text: "pure bride of the gods,"
+- lines: [gyl.23.35, gyl.23.35]
+  text: "In her father's ancient freehold."
+- lines: [gyl.24.1, gyl.24.1]
+  text: "\"Njördr in Nóatún begot afterward two children:"
+- lines: [gyl.24.2, gyl.24.2]
+  text: "the son was called Freyr, and the daughter Freyja;"
+- lines: [gyl.24.3, gyl.24.3]
+  text: "they were fair of face and mighty."
+- lines: [gyl.24.4, gyl.24.4]
+  text: "Freyr is the most renowned of the Æsir;"
+- lines: [gyl.24.5, gyl.24.5]
+  text: "he rules over the rain and the shining of the sun, and therewithal the fruit of the earth; and it is good to call on him for fruitful seasons and peace."
+- lines: [gyl.24.6, gyl.24.6]
+  text: "He governs also the prosperity of men."
+- lines: [gyl.24.7, gyl.24.7]
+  text: "But Freyja is the most renowned of the goddesses;"
+- lines: [gyl.24.8, gyl.24.8]
+  text: "she has in heaven the dwelling called Fólkvangr,"
+- lines: [gyl.24.9, gyl.24.9]
+  text: "and wheresoever she rides to the strife, she has one-half of the kill, and Odin half, as is here said:"
+- lines: [gyl.24.10, gyl.24.10]
+  text: "Fólkvangr 't is called,"
+- lines: [gyl.24.11, gyl.24.11]
+  text: "where Freyja rules"
+- lines: [gyl.24.12, gyl.24.12]
+  text: "Degrees of seats in the hall;"
+- lines: [gyl.24.13, gyl.24.13]
+  text: "Half the kill"
+- lines: [gyl.24.14, gyl.24.14]
+  text: "she keepeth each day,"
+- lines: [gyl.24.15, gyl.24.15]
+  text: "And half Odin hath."
+- lines: [gyl.24.16, gyl.24.16]
+  text: "Her hall Sessrúmnir is great and fair."
+- lines: [gyl.24.17, gyl.24.17]
+  text: "When she goes forth, she drives her cats and sits in a chariot;"
+- lines: [gyl.24.18, gyl.24.18]
+  text: "she is most conformable to man's prayers, and from her name comes the name of honor, Frú, by which noblewomen are called."
+- lines: [gyl.24.19, gyl.24.19]
+  text: "Songs of love are well-pleasing to her;"
+- lines: [gyl.24.20, gyl.24.20]
+  text: "it is good to call on her for furtherance in love.\""
+- lines: [gyl.25.1, gyl.25.1]
+  text: "Then said Gangleri: \"Great in power do these Æsir seem to me; nor is it a marvel, that much authority attends you who are said to possess understanding of the gods, and know which one men should call on for what boon soever."
+- lines: [gyl.25.2, gyl.25.2]
+  text: "Or are the gods yet more?\""
+- lines: [gyl.25.3, gyl.25.3]
+  text: "Hárr said: \"Yet remains that one of the Æsir who is called Týr:"
+- lines: [gyl.25.4, gyl.25.4]
+  text: "he is most daring, and best in stoutness of heart, and he has much authority over victory in battle;"
+- lines: [gyl.25.5, gyl.25.5]
+  text: "it is good for men of valor to invoke him."
+- lines: [gyl.25.6, gyl.25.6]
+  text: "It is a proverb, that he is Týr-valiant, who surpasses other men and does not waver."
+- lines: [gyl.25.7, gyl.25.7]
+  text: "He is wise, so that it is also said, that he that is wisest is Týr-prudent."
+- lines: [gyl.25.8, gyl.25.8]
+  text: "This is one token of his daring: when the Æsir enticed Fenris-Wolf to take upon him the fetter Gleipnir, the wolf did not believe them, that they would loose him,"
+- lines: [gyl.25.9, gyl.25.9]
+  text: "until they laid Týr's hand into his mouth as a pledge. But when the Æsir would not loose him, then he bit off the hand at the place now called 'the wolf's joint;' and Týr is one-handed, and is not called a reconciler of men."
+- lines: [gyl.26.1, gyl.26.1]
+  text: "\"One is called Bragi:"
+- lines: [gyl.26.2, gyl.26.2]
+  text: "he is renowned for wisdom, and most of all for fluency of speech and skill with words."
+- lines: [gyl.26.3, gyl.26.3]
+  text: "He knows most of skaldship, and after him skaldship is called bragr, and from his name that one is called bragr-man or -woman, who possesses eloquence surpassing others, of women or of men."
+- lines: [gyl.26.4, gyl.26.4]
+  text: "His wife is Idunn:"
+- lines: [gyl.26.5, gyl.26.5]
+  text: "she guards in her chest of ash those apples which the gods must taste whensoever they grow old; and then they all become young, and so it shall be even unto the Weird of the Gods.\""
+- lines: [gyl.26.6, gyl.26.6]
+  text: "Then said Gangleri: \"A very great thing, methinks, the gods entrust to the watchfulness and good faith of Idunn.\""
+- lines: [gyl.26.7, gyl.26.7]
+  text: "Then said Hárr, laughing loudly: \"'T was near being desperate once;"
+- lines: [gyl.26.8, gyl.26.8]
+  text: "I may be able to tell thee of it, but now thou shalt first hear more of the names of the Æsir."
+- lines: [gyl.27.1, gyl.27.1]
+  text: "\"Heimdallr is the name of one:"
+- lines: [gyl.27.2, gyl.27.2]
+  text: "he is called the White God."
+- lines: [gyl.27.3, gyl.27.3]
+  text: "He is great and holy;"
+- lines: [gyl.27.4, gyl.27.4]
+  text: "nine maids, all sisters, bore him for a son."
+- lines: [gyl.27.5, gyl.27.5]
+  text: "He is also called Hallinskídi and Gullintanni;"
+- lines: [gyl.27.6, gyl.27.6]
+  text: "his teeth were of gold,"
+- lines: [gyl.27.7, gyl.27.7]
+  text: "and his horse is called Gold-top."
+- lines: [gyl.27.8, gyl.27.8]
+  text: "He dwells in the place called Himinbjörg, hard by Bifröst:"
+- lines: [gyl.27.9, gyl.27.9]
+  text: "he is the warder of the gods, and sits there by heaven's end to guard the bridge from the Hill-Giants."
+- lines: [gyl.27.10, gyl.27.10]
+  text: "He needs less sleep than a bird;"
+- lines: [gyl.27.11, gyl.27.11]
+  text: "he sees equally well night and day a hundred leagues from him,"
+- lines: [gyl.27.12, gyl.27.12]
+  text: "and hears how grass grows on the earth or wool on sheep, and everything that has a louder sound."
+- lines: [gyl.27.13, gyl.27.13]
+  text: "He has that trumpet which is called Gjallar-Horn, and its blast is heard throughout all worlds."
+- lines: [gyl.27.14, gyl.27.14]
+  text: "Heimdallr's sword is called Head."
+- lines: [gyl.27.15, gyl.27.15]
+  text: "It is said further:"
+- lines: [gyl.27.16, gyl.27.16]
+  text: "Himinbjörg 't is called,"
+- lines: [gyl.27.17, gyl.27.18]
+  text: |-
+    where Heimdallr, they say,
+    Aye has his housing;
+- lines: [gyl.27.19, gyl.27.19]
+  text: "There the gods' sentinel"
+- lines: [gyl.27.20, gyl.27.20]
+  text: "drinks in his snug hall"
+- lines: [gyl.27.21, gyl.27.21]
+  text: "Gladly good mead."
+- lines: [gyl.27.22, gyl.27.22]
+  text: "And furthermore, he himself says in Heimdalar-galdr:"
+- lines: [gyl.27.23, gyl.27.23]
+  text: |-
+    I am of nine
+    mothers the offspring,
+- lines: [gyl.27.24, gyl.27.24]
+  text: |-
+    Of sisters nine
+    am I the son.
+- lines: [gyl.28.1, gyl.28.1]
+  text: "\"One of the Æsir is named Hödr:"
+- lines: [gyl.28.2, gyl.28.2]
+  text: "he is blind."
+- lines: [gyl.28.3, gyl.28.3]
+  text: "He is of sufficient strength, but the gods would desire that no occasion should rise of naming this god, for the work of his hands shall long be held in memory among gods and men."
+- lines: [gyl.29.1, gyl.29.1]
+  text: "\"Vídarr is the name of one, the silent god."
+- lines: [gyl.29.2, gyl.29.2]
+  text: "He has a thick shoe."
+- lines: [gyl.29.3, gyl.29.3]
+  text: "He is nearly as strong as Thor;"
+- lines: [gyl.29.4, gyl.29.4]
+  text: "in him the gods have great trust in all struggles."
+- lines: [gyl.30.1, gyl.30.1]
+  text: "\"One is called Áli or Váli, son of Odin and Rindr:"
+- lines: [gyl.30.2, gyl.30.2]
+  text: "he is daring in fights, and a most fortunate marksman."
+- lines: [gyl.31.1, gyl.31.1]
+  text: "\"One is called Ullr, son of Sif, step-son of Thor;"
+- lines: [gyl.31.2, gyl.31.2]
+  text: "he is so excellent a bowman, and so swift on snowshoes, that none may contend with him."
+- lines: [gyl.31.3, gyl.31.3]
+  text: "He is also fair of aspect and has the accomplishments of a warrior;"
+- lines: [gyl.31.4, gyl.31.4]
+  text: "it is well to call on him in single-combats."
+- lines: [gyl.32.1, gyl.32.1]
+  text: "\"Forseti is the name of the son of Baldr and Nanna daughter of Nep:"
+- lines: [gyl.32.2, gyl.32.2]
+  text: "he has that hall in heaven which is called Glitnir."
+- lines: [gyl.32.3, gyl.32.3]
+  text: "All that come to him with such quarrels as arise out of law-suits, all these return thence reconciled."
+- lines: [gyl.32.4, gyl.32.4]
+  text: "That is the best seat of judgment among gods and men;"
+- lines: [gyl.32.5, gyl.32.5]
+  text: "thus it is said here:"
+- lines: [gyl.32.6, gyl.32.6]
+  text: "A hall is called Glitnir,"
+- lines: [gyl.32.7, gyl.32.7]
+  text: "with gold 't is pillared,"
+- lines: [gyl.32.8, gyl.32.8]
+  text: "And with silver thatched the same;"
+- lines: [gyl.32.9, gyl.32.9]
+  text: "There Forseti bides"
+- lines: [gyl.32.10, gyl.32.10]
+  text: "the full day through,"
+- lines: [gyl.32.11, gyl.32.11]
+  text: "And puts to sleep all suits."
+- lines: [gyl.33.1, gyl.33.1]
+  text: "\"Also numbered among the Æsir is he whom some call the mischief-monger of the Æsir, and the first father of falsehoods, and blemish of all gods and men:"
+- lines: [gyl.33.2, gyl.33.2]
+  text: "he is named Loki or Loptr, son of Fárbauti the giant;"
+- lines: [gyl.33.3, gyl.33.3]
+  text: "his mother was Laufey or Nál;"
+- lines: [gyl.33.4, gyl.33.4]
+  text: "his brothers are Býleistr and Helblindi."
+- lines: [gyl.33.5, gyl.33.5]
+  text: "Loki is beautiful and comely to look upon, evil in spirit, very fickle in habit."
+- lines: [gyl.33.6, gyl.33.6]
+  text: "He surpassed other men in that wisdom which is called 'sleight,' and had artifices for all occasions;"
+- lines: [gyl.33.7, gyl.33.7]
+  text: "he would ever bring the Æsir into great hardships, and then get them out with crafty counsel."
+- lines: [gyl.33.8, gyl.33.8]
+  text: "His wife was called Sigyn, their son Nari or Narfi."
+- lines: [gyl.34.1, gyl.34.1]
+  text: "Yet more children had Loki."
+- lines: [gyl.34.2, gyl.34.2]
+  text: "Angrboda was the name of a certain giantess in Jötunheim,"
+- lines: [gyl.34.3, gyl.34.3]
+  text: "with whom Loki gat three children:"
+- lines: [gyl.34.4, gyl.34.4]
+  text: "one was Fenris-Wolf, the second Jörmungandr—that is the Midgard Serpent,—the third is Hel."
+- lines: [gyl.34.5, gyl.34.5]
+  text: "But when the gods learned that this kindred was nourished in Jötunheim, and when the gods perceived by prophecy that from this kindred great misfortune should befall them;"
+- lines: [gyl.34.6, gyl.34.6]
+  text: "and since it seemed to all that there was great prospect of ill—(first from the mother's blood, and yet worse from the father's)—then Allfather sent gods thither to take the children and bring them to him."
+- lines: [gyl.34.7, gyl.34.7]
+  text: "When they came to him, straightway he cast the serpent into the deep sea, where he lies about all the land; and this serpent grew so greatly that he lies in the midst of the ocean encompassing all the land, and bites upon his own tail."
+- lines: [gyl.34.8, gyl.34.8]
+  text: "Hel he cast into Niflheim, and gave to her power over nine worlds, to apportion all abodes among those that were sent to her: that is, men dead of sickness or of old age."
+- lines: [gyl.34.9, gyl.34.9]
+  text: "She has great possessions there; her walls are exceeding high and her gates great."
+- lines: [gyl.34.10, gyl.34.10]
+  text: "Her hall is called Sleet-Cold; her dish, Hunger; Famine is her knife; Idler, her thrall; Sloven, her maidservant; Pit of Stumbling, her threshold, by which one enters; Disease, her bed; Gleaming Bale, her bed-hangings."
+- lines: [gyl.34.11, gyl.34.12]
+  text: "She is half blue-black and half flesh-color (by which she is easily recognized), and very lowering and fierce."
+- lines: [gyl.34.13, gyl.34.13]
+  text: "The Wolf the Æsir brought up at home, and Týr alone dared go to him to give him meat."
+- lines: [gyl.34.14, gyl.34.14]
+  text: "But when the gods saw how much he grew every day, and when all prophecies declared that he was fated to be their destruction, then the Æsir seized upon this way of escape: they made a very strong fetter,"
+- lines: [gyl.34.15, gyl.34.15]
+  text: "which they called Lædingr, and brought it before the Wolf, bidding him try his strength against the fetter. The Wolf thought that no overwhelming odds, and let them do with him as they would."
+- lines: [gyl.34.16, gyl.34.16]
+  text: "The first time the Wolf lashed out against it, the fetter broke;"
+- lines: [gyl.34.17, gyl.34.17]
+  text: "so he was loosed out of Lædingr."
+- lines: [gyl.34.18, gyl.34.18]
+  text: "After this, the Æsir made a second fetter, stronger by half, which they called Drómi, and bade the Wolf try that fetter, saying he would become very famous for strength, if such huge workmanship should not suffice to hold him."
+- lines: [gyl.34.19, gyl.34.19]
+  text: "But the Wolf thought that this fetter was very strong; he considered also that strength had increased in him since the time he broke Lædingr: it came into his mind,"
+- lines: [gyl.34.20, gyl.34.20]
+  text: "that he must expose himself to danger, if he would become famous. So he let the fetter be laid upon him."
+- lines: [gyl.34.21, gyl.34.21]
+  text: "Now when the Æsir declared themselves ready, the Wolf shook himself, dashed the fetter against the earth and struggled fiercely with it, spurned against it, and broke the fetter, so that the fragments flew far."
+- lines: [gyl.34.22, gyl.34.22]
+  text: "So he dashed himself out of Drómi."
+- lines: [gyl.34.23, gyl.34.23]
+  text: "Since then it passes as a proverb, 'to loose out of Lædingr,' or 'to dash out of Drómi,' when anything is exceeding hard."
+- lines: [gyl.34.24, gyl.34.24]
+  text: "\"After that the Æsir feared that they should never be able to get the Wolf bound."
+- lines: [gyl.34.25, gyl.34.25]
+  text: "Then Allfather sent him who is called Skírnir, Freyr's messenger, down into the region of the Black Elves, to certain dwarves, and caused to be made the fetter named Gleipnir."
+- lines: [gyl.34.26, gyl.34.26]
+  text: "It was made of six things: the noise a cat makes in foot-fall, the beard of a woman, the roots of a rock, the sinews of a bear, the breath of a fish, and the spittle of a bird."
+- lines: [gyl.34.27, gyl.34.27]
+  text: "And though thou understand not these matters already, yet now thou mayest speedily find certain proof herein, that no lie is told thee:"
+- lines: [gyl.34.28, gyl.34.28]
+  text: "thou must have seen that a woman has no beard, and no sound comes from the leap of a cat, and there are no roots under a rock;"
+- lines: [gyl.34.29, gyl.34.29]
+  text: "and by my troth, all that I have told thee is equally true, though there be some things which thou canst not put to the test.\""
+- lines: [gyl.34.30, gyl.34.30]
+  text: "Then said Gangleri: \"This certainly I can perceive to be true:"
+- lines: [gyl.34.31, gyl.34.31]
+  text: "these things which thou hast taken for proof, I can see;"
+- lines: [gyl.34.32, gyl.34.32]
+  text: "but how was the fetter fashioned?\""
+- lines: [gyl.34.33, gyl.34.33]
+  text: "Hárr answered: \"That I am well able to tell thee."
+- lines: [gyl.34.34, gyl.34.34]
+  text: "The fetter was soft and smooth as a silken ribbon, but as sure and strong as thou shalt now hear."
+- lines: [gyl.34.35, gyl.34.35]
+  text: "Then, when the fetter was brought to the Æsir, they thanked the messenger well for his errand."
+- lines: [gyl.34.36, gyl.34.36]
+  text: "Then the Æsir went out upon the lake called Ámsvartnir, to the island called Lyngvi, and summoning the Wolf with them,"
+- lines: [gyl.34.37, gyl.34.37]
+  text: "they showed him the silken ribbon and bade him burst it, saying that it was somewhat stouter than appeared from its thickness. And each passed it to the others, and tested it with the strength of their hands and it did not snap; yet they said the Wolf could break it."
+- lines: [gyl.34.38, gyl.34.38]
+  text: "Then the Wolf answered: 'Touching this matter of the ribbon, it seems to me that I shall get no glory of it, though I snap asunder so slender a band;"
+- lines: [gyl.34.39, gyl.34.39]
+  text: "but if it be made with cunning and wiles, then, though it seem little, that band shall never come upon my feet.'"
+- lines: [gyl.34.40, gyl.34.40]
+  text: "Then the Æsir answered that he could easily snap apart a slight silken band, he who had before broken great fetters of iron,—'but if thou shalt not be able to burst this band, then thou wilt not be able to frighten the gods;"
+- lines: [gyl.34.41, gyl.34.41]
+  text: "and then we shall unloose thee.'"
+- lines: [gyl.34.42, gyl.34.42]
+  text: "The Wolf said: 'If ye bind me so that I shall not get free again, then ye will act in such a way that it will be late ere I receive help from you;"
+- lines: [gyl.34.43, gyl.34.43]
+  text: "I am unwilling that this band should be laid upon me. Yet rather than that ye should impugn my courage, let some one of you lay his hand in my mouth, for a pledge that this is done in good faith.'"
+- lines: [gyl.34.44, gyl.34.44]
+  text: "Each of the Æsir looked at his neighbor, and none was willing to part with his hand, until Týr stretched out his right hand and laid it in the Wolf's mouth."
+- lines: [gyl.34.45, gyl.34.45]
+  text: "But when the Wolf lashed out, the fetter became hardened; and the more he struggled against it, the tighter the band was."
+- lines: [gyl.34.46, gyl.34.46]
+  text: "Then all laughed except Týr:"
+- lines: [gyl.34.47, gyl.34.47]
+  text: "he lost his hand."
+- lines: [gyl.34.48, gyl.34.48]
+  text: "\"When the Æsir saw that the Wolf was fully bound, they took the chain that was fast to the fetter, and which is called Gelgja, and passed it through a great rock—it is called Gjöll—and fixed the rock deep down into the earth."
+- lines: [gyl.34.49, gyl.34.49]
+  text: "Then they took a great stone and drove it yet deeper into the earth—it was called Thviti—and used the stone for a fastening-pin."
+- lines: [gyl.34.50, gyl.34.50]
+  text: "The Wolf gaped terribly, and thrashed about and strove to bite them;"
+- lines: [gyl.34.51, gyl.34.51]
+  text: "they thrust into his mouth a certain sword:"
+- lines: [gyl.34.52, gyl.34.52]
+  text: "the guards caught in his lower jaw, and the point in the upper;"
+- lines: [gyl.34.53, gyl.34.53]
+  text: "that is his gag."
+- lines: [gyl.34.54, gyl.34.54]
+  text: "He howls hideously, and slaver runs out of his mouth:"
+- lines: [gyl.34.55, gyl.34.55]
+  text: "that is the river called Ván;"
+- lines: [gyl.34.56, gyl.34.56]
+  text: "there he lies till the Weird of the Gods.\""
+- lines: [gyl.34.57, gyl.34.57]
+  text: "Then said Gangleri: 'Marvellous ill children did Loki beget, but all these brethren are of great might."
+- lines: [gyl.34.58, gyl.34.58]
+  text: "Yet why did not the Æsir kill the Wolf, seeing they had expectation of evil from him?\""
+- lines: [gyl.34.59, gyl.34.59]
+  text: "Hárr answered: \"So greatly did the gods esteem their holy place and sanctuary, that they would not stain it with the Wolf's blood; though (so say the prophecies) he shall be the slayer of Odin.\""
+- lines: [gyl.35.1, gyl.35.1]
+  text: "Then said Gangleri: \"Which are the Ásynjur?"
+- lines: [gyl.35.2, gyl.35.2]
+  text: "Hárr said: \"Frigg is the foremost:"
+- lines: [gyl.35.3, gyl.35.3]
+  text: "she has that estate which is called Fensalir, and it is most glorious."
+- lines: [gyl.35.4, gyl.35.4]
+  text: "The second is Sága:"
+- lines: [gyl.35.5, gyl.35.5]
+  text: "she dwells at Søkkvabekkr, and that is a great abode."
+- lines: [gyl.35.6, gyl.35.6]
+  text: "The third is Fir:"
+- lines: [gyl.35.7, gyl.35.7]
+  text: "she is the best physician."
+- lines: [gyl.35.8, gyl.35.8]
+  text: "The fourth is Gefjun:"
+- lines: [gyl.35.9, gyl.35.9]
+  text: "she is a virgin, and they that die maidens attend her."
+- lines: [gyl.35.10, gyl.35.10]
+  text: "The fifth is Fulla:"
+- lines: [gyl.35.11, gyl.35.11]
+  text: "she also is a maid, and goes with loose tresses and a golden band about her head;"
+- lines: [gyl.35.12, gyl.35.12]
+  text: "she bears the ashen coffer of Frigg, and has charge over her footgear, and knows her secret counsel."
+- lines: [gyl.35.13, gyl.35.13]
+  text: "Freyja is most gently born (together with Frigg):"
+- lines: [gyl.35.14, gyl.35.14]
+  text: "she is wedded to the man named Ódr."
+- lines: [gyl.35.15, gyl.35.15]
+  text: "Their daughter is Hnoss:"
+- lines: [gyl.35.16, gyl.35.16]
+  text: "she is so fair, that those things which are fair and precious are called hnossir."
+- lines: [gyl.35.17, gyl.35.17]
+  text: "Ódr went away on long journeys, and Freyja weeps for him, and her tears are red gold."
+- lines: [gyl.35.18, gyl.35.18]
+  text: "Freyja has many names, and this is the cause thereof: that she gave herself sundry names, when she went out among unknown peoples seeking Ódr:"
+- lines: [gyl.35.19, gyl.35.19]
+  text: "she is called Mardöll and Hörn, Gefn, Sýr."
+- lines: [gyl.35.20, gyl.35.20]
+  text: "Freyja had the necklace Brísinga-men."
+- lines: [gyl.35.21, gyl.35.21]
+  text: "She is also called Lady of the Vanir."
+- lines: [gyl.35.22, gyl.35.22]
+  text: "The seventh is Sjöfn: she is most diligent in turning the thoughts of men to love, both of women and of men; and from her name love-longing is called sjafni."
+- lines: [gyl.35.23, gyl.35.23]
+  text: "The eighth is Lofn: she is so gracious and kindly to those that call upon her, that she wins Allfather's or Frigg's permission for the coming together of mankind in marriage, of women and of men, though it were forbidden before, or seem flatly denied;"
+- lines: [gyl.35.24, gyl.35.24]
+  text: "from her name such permission is called 'leave,' and thus also she is much 'loved' of men."
+- lines: [gyl.35.25, gyl.35.25]
+  text: "The ninth is Vár: she harkens to the oaths and compacts made between men and women;"
+- lines: [gyl.35.26, gyl.35.26]
+  text: "wherefore such covenants are called 'vows.'"
+- lines: [gyl.35.27, gyl.35.27]
+  text: "She also takes vengeance on those who perjure themselves."
+- lines: [gyl.35.28, gyl.35.28]
+  text: "The tenth is Vör: she is wise and of searching spirit, so that none can conceal anything from her;"
+- lines: [gyl.35.29, gyl.35.29]
+  text: "it is a saying, that a woman becomes 'ware' of that of which she is informed."
+- lines: [gyl.35.30, gyl.35.30]
+  text: "The eleventh is Syn: she keeps the door in the hall, and locks it before those who should not go in; she is also set at trials as a defence against such suits as she wishes to refute:"
+- lines: [gyl.35.31, gyl.35.31]
+  text: "thence is the expression, that syn is set forward, when a man denies."
+- lines: [gyl.35.32, gyl.35.32]
+  text: "The twelfth is Hlín: she is established as keeper over those men whom Frigg desires to preserve from any danger;"
+- lines: [gyl.35.33, gyl.35.33]
+  text: "thence comes the saying, that he who escapes 'leans.'"
+- lines: [gyl.35.34, gyl.35.34]
+  text: "Snotra is thirteenth: she is prudent and of gentle bearing;"
+- lines: [gyl.35.35, gyl.35.35]
+  text: "from her name a woman or a man who is moderate is called snotr."
+- lines: [gyl.35.36, gyl.35.36]
+  text: "The fourteenth is Gná: her Frigg sends into divers lands on her errands;"
+- lines: [gyl.35.37, gyl.35.37]
+  text: "she has that horse which runs over sky and sea and is called Hoof-Tosser."
+- lines: [gyl.35.38, gyl.35.38]
+  text: "Once when she was riding, certain of the Vanir saw her course in the air;"
+- lines: [gyl.35.39, gyl.35.39]
+  text: "then one spake:"
+- lines: [gyl.35.40, gyl.35.40]
+  text: "What flieth there?"
+- lines: [gyl.35.41, gyl.35.41]
+  text: "What fareth there,"
+- lines: [gyl.35.42, gyl.35.42]
+  text: "Or glideth in the air?"
+- lines: [gyl.35.43, gyl.35.43]
+  text: "She made answer:"
+- lines: [gyl.35.44, gyl.35.44]
+  text: "I fly not,"
+- lines: [gyl.35.45, gyl.35.45]
+  text: "though I fare"
+- lines: [gyl.35.46, gyl.35.46]
+  text: "And in the air glide"
+- lines: [gyl.35.47, gyl.35.47]
+  text: "On Hoof-Tosser,"
+- lines: [gyl.35.48, gyl.35.48]
+  text: "him that Hamskerpir"
+- lines: [gyl.35.49, gyl.35.49]
+  text: "Gat with Gardrofa."
+- lines: [gyl.35.50, gyl.35.50]
+  text: "From Gná's name that which soars high is said to gnæfa."
+- lines: [gyl.35.51, gyl.35.51]
+  text: "Sól and Bil are reckoned among the Ásynjur, but their nature has been told before."
+- lines: [gyl.36.1, gyl.36.1]
+  text: "\"There are also those others whose office it is to serve in Valhall, to bear drink and mind the table-service and ale-flagons;"
+- lines: [gyl.36.2, gyl.36.2]
+  text: "thus are they named in Grímnismál:"
+- lines: [gyl.36.3, gyl.36.4]
+  text: "Hrist and Mist  I would have bear the horn to me,"
+- lines: [gyl.36.5, gyl.36.5]
+  text: "Skeggjöld and Skögull;"
+- lines: [gyl.36.6, gyl.36.7]
+  text: "Hildr and Thrúdr,  Hlökk and Herfjötur,"
+- lines: [gyl.36.8, gyl.36.8]
+  text: "Göll and Geirahöd,"
+- lines: [gyl.36.9, gyl.36.10]
+  text: "Randgrídr and Rádgrídr  and Reginleif—"
+- lines: [gyl.36.11, gyl.36.11]
+  text: "These bear the Einherjar ale."
+- lines: [gyl.36.12, gyl.36.12]
+  text: "These are called Valkyrs:"
+- lines: [gyl.36.13, gyl.36.13]
+  text: "them Odin sends to every battle;"
+- lines: [gyl.36.14, gyl.36.14]
+  text: "they determine men's feyness and award victory."
+- lines: [gyl.36.15, gyl.36.15]
+  text: "Gudr and Róta and the youngest Norn, she who is called Skuld, ride ever to take the slain and decide fights."
+- lines: [gyl.36.16, gyl.36.16]
+  text: "Jörd, the mother of Thor, and Rindr, Váli's mother, are reckoned among the Ásynjur."
+- lines: [gyl.37.1, gyl.37.1]
+  text: "\"A certain man was called Gýmir, and his wife Aurboda:"
+- lines: [gyl.37.2, gyl.37.2]
+  text: "she was of the stock of the Hill-Giants;"
+- lines: [gyl.37.3, gyl.37.3]
+  text: "their daughter was Gerdr, who was fairest of all women."
+- lines: [gyl.37.4, gyl.37.4]
+  text: "It chanced one day that Freyr had gone to Hlidskjálf, and gazed over all the world;"
+- lines: [gyl.37.5, gyl.37.5]
+  text: "but when he looked over into the northern region, he saw on an estate a house great and fair. And toward this house went a woman;"
+- lines: [gyl.37.6, gyl.37.6]
+  text: "when she raised her hands and opened the door before her, brightness gleamed from her hands, both over sky and sea, and all the worlds were illumined of her."
+- lines: [gyl.37.7, gyl.37.7]
+  text: "Thus his overweening pride, in having presumed to sit in that holy seat, was avenged upon him, that he went away full of sorrow."
+- lines: [gyl.37.8, gyl.37.8]
+  text: "When he had come home, he spake not,"
+- lines: [gyl.37.9, gyl.37.9]
+  text: "he slept not, he drank not;"
+- lines: [gyl.37.10, gyl.37.10]
+  text: "no man dared speak to him."
+- lines: [gyl.37.11, gyl.37.11]
+  text: "Then Njördr summoned to him Skírnir, Freyr's foot-page, and bade him go to Freyr and beg speech of him and ask for whose sake he was so bitter that he would not speak with men."
+- lines: [gyl.37.12, gyl.37.12]
+  text: "But Skírnir said he would go, albeit unwillingly; and said that evil answers were to be expected of Freyr."
+- lines: [gyl.37.13, gyl.37.13]
+  text: "\"But when he came to Freyr, straightway he asked why Freyr was so downcast, and spake not with men."
+- lines: [gyl.37.14, gyl.37.15]
+  text: "Then Freyr answered and said that he had seen a fair woman; and for her sake he was so full of grief that he would not live long if he were not to obtain her. 'And now thou shalt go and woo her on my behalf and have her hither, whether her father will or no. I will reward thee well for it.'"
+- lines: [gyl.37.16, gyl.37.18]
+  text: "Then Skírnir answered thus: he would go on his errand, but Freyr should give him his own sword—which is so good that it fights of itself;—and Freyr did not refuse, but gave him the sword."
+- lines: [gyl.37.19, gyl.37.19]
+  text: "Then Skírnir went forth and wooed the woman for him, and received her promise; and nine nights later she was to come to the place called Barrey, and then go to the bridal with Freyr."
+- lines: [gyl.37.20, gyl.37.20]
+  text: "But when Skírnir told Freyr his answer, then he sang this lay:"
+- lines: [gyl.37.21, gyl.37.21]
+  text: "Long is one night,"
+- lines: [gyl.37.22, gyl.37.22]
+  text: "long is the second;"
+- lines: [gyl.37.23, gyl.37.23]
+  text: "How can I wait through three?"
+- lines: [gyl.37.24, gyl.37.24]
+  text: "Often a month"
+- lines: [gyl.37.25, gyl.37.25]
+  text: "to me seemed less"
+- lines: [gyl.37.26, gyl.37.26]
+  text: "Than this one night of waiting."
+- lines: [gyl.37.27, gyl.37.27]
+  text: "This was to blame for Freyr's being so weaponless, when he fought with Beli, and slew him with the horn of a hart.\""
+- lines: [gyl.37.28, gyl.37.28]
+  text: "Then said Gangleri: \"'T is much to be wondered at, that such a great chief as Freyr is would give away his sword, not having another equally good."
+- lines: [gyl.37.29, gyl.37.29]
+  text: "It was a great privation to him, when he fought with him called Beli;"
+- lines: [gyl.37.30, gyl.37.30]
+  text: "by my faith, he must have rued that gift.\""
+- lines: [gyl.37.31, gyl.37.31]
+  text: "Then answered Hárr: \"There was small matter in that, when he and Beli met;"
+- lines: [gyl.37.32, gyl.37.32]
+  text: "Freyr could have killed him with his hand."
+- lines: [gyl.37.33, gyl.37.33]
+  text: "It shall come to pass that Freyr will think a worse thing has come upon him, when he misses his sword on that day that the Sons of Múspell go a-harrying.\""
+- lines: [gyl.38.1, gyl.38.1]
+  text: "Then said Gangleri: \"Thou sayest that all those men who have fallen in battle from the beginning of the world are now come to Odin in Valhall."
+- lines: [gyl.38.2, gyl.38.2]
+  text: "What has he to give them for food?"
+- lines: [gyl.38.3, gyl.38.3]
+  text: "I should think that a very great host must be there.\""
+- lines: [gyl.38.4, gyl.38.4]
+  text: "Then Hárr answered: \"That which thou sayest is true: a very mighty multitude is there,"
+- lines: [gyl.38.5, gyl.38.5]
+  text: "but many more shall be, notwithstanding which it will seem all too small, in the time when the Wolf shall come."
+- lines: [gyl.38.6, gyl.38.6]
+  text: "But never is so vast a multitude in Valhall that the flesh of that boar shall fail, which is called Sæhrímnir;"
+- lines: [gyl.38.7, gyl.38.7]
+  text: "he is boiled every day and is whole at evening."
+- lines: [gyl.38.8, gyl.38.8]
+  text: "But this question which thou askest now: I think it likelier that few may be so wise as to be able to report truthfully concerning it."
+- lines: [gyl.38.9, gyl.38.9]
+  text: "His name who roasts is Andhrímnir, and the kettle is Eldhrímnir;"
+- lines: [gyl.38.10, gyl.38.10]
+  text: "so it is said here:"
+- lines: [gyl.38.11, gyl.38.11]
+  text: "Andhrímnir"
+- lines: [gyl.38.12, gyl.38.12]
+  text: "has in Eldhrímnir"
+- lines: [gyl.38.13, gyl.38.13]
+  text: "Sæhrímnir sodden,"
+- lines: [gyl.38.14, gyl.38.14]
+  text: "Best of hams;"
+- lines: [gyl.38.15, gyl.38.15]
+  text: "yet how few know"
+- lines: [gyl.38.16, gyl.38.16]
+  text: "With what food the champions are fed.\""
+- lines: [gyl.38.17, gyl.38.17]
+  text: "Then said Gangleri: \"Has Odin the same fare as the champions?\""
+- lines: [gyl.38.18, gyl.38.18]
+  text: "Hárr answered: \"That food which stands on his board he gives to two wolves which he has, called Geri and Freki;"
+- lines: [gyl.38.19, gyl.38.19]
+  text: "but no food does he need; wine is both food and drink to him;"
+- lines: [gyl.38.20, gyl.38.20]
+  text: "so it says here:"
+- lines: [gyl.38.21, gyl.38.21]
+  text: "Geri and Freki"
+- lines: [gyl.38.22, gyl.38.22]
+  text: "the war-mighty glutteth,"
+- lines: [gyl.38.23, gyl.38.23]
+  text: "The glorious God of Hosts;"
+- lines: [gyl.38.24, gyl.38.24]
+  text: "But on wine alone"
+- lines: [gyl.38.25, gyl.38.25]
+  text: "the weapon-glorious"
+- lines: [gyl.38.26, gyl.38.26]
+  text: "Odin aye liveth."
+- lines: [gyl.38.27, gyl.38.27]
+  text: "The ravens sit on his shoulders and say into his ear all the tidings which they see or hear;"
+- lines: [gyl.38.28, gyl.38.28]
+  text: "they are called thus: Huginn and Muninn."
+- lines: [gyl.38.29, gyl.38.29]
+  text: "He sends them at day-break to fly about all the world, and they come back at undern-meal;"
+- lines: [gyl.38.30, gyl.38.30]
+  text: "thus he is acquainted with many tidings."
+- lines: [gyl.38.31, gyl.38.31]
+  text: "Therefore men call him Raven-God, as is said:"
+- lines: [gyl.38.32, gyl.38.32]
+  text: "Huginn and Muninn"
+- lines: [gyl.38.33, gyl.38.33]
+  text: "hover each day"
+- lines: [gyl.38.34, gyl.38.34]
+  text: "The wide earth over;"
+- lines: [gyl.38.35, gyl.38.35]
+  text: "I fear for Huginn"
+- lines: [gyl.38.36, gyl.38.36]
+  text: "lest he fare not back,—"
+- lines: [gyl.38.37, gyl.38.37]
+  text: "Yet watch I more for Muninn.\""
+- lines: [gyl.39.1, gyl.39.1]
+  text: "Then said Gangleri: \"What have the champions to drink, that may suffice them as abundantly as the food? Or is water drunk there?\""
+- lines: [gyl.39.2, gyl.39.2]
+  text: "Then said Hárr: \"Now thou askest strangely; as if Allfather would invite to him kings or earls or other men of might and would give them water to drink!"
+- lines: [gyl.39.3, gyl.39.3]
+  text: "I know, by my faith! that many a man comes to Valhall who would think he had bought his drink of water dearly, if there were not better cheer to be had there, he who before had suffered wounds and burning pain unto death."
+- lines: [gyl.39.4, gyl.39.4]
+  text: "I can tell thee a different tale of this."
+- lines: [gyl.39.5, gyl.39.5]
+  text: "The she-goat, she who is called Heidrún, stands up in Valhall and bites the needles from the limb of that tree which is very famous, and is called Lærádr; and from her udders mead runs so copiously, that she fills a tun every day."
+- lines: [gyl.39.6, gyl.39.6]
+  text: "That tun is so great that all the champions become quite drunk from it.\""
+- lines: [gyl.39.7, gyl.39.7]
+  text: "Then said Gangleri: \"That is a wondrous proper goat for them;"
+- lines: [gyl.39.8, gyl.39.8]
+  text: "it must be an exceeding good tree from which she eats.\""
+- lines: [gyl.39.9, gyl.39.10]
+  text: "Then spake Hárr: \"Even more worthy of note is the hart Eikthyrni, which stands in Valhall and bites from the limbs of the tree; and from his horns distils such abundant exudation that it comes down into Hvergelmir, and from thence fall those rivers called thus: Síd, Víd, Søkin, Eikin, Svöl, Gunnthrá, Fjörm, Fimbulthul, Gípul, Göpul, Gömul, Geirvimul."
+- lines: [gyl.39.11, gyl.39.11]
+  text: "Those fall about the abodes of the Æsir;"
+- lines: [gyl.39.12, gyl.39.12]
+  text: "these also are recorded: Thyn, Vín, Thöll, Höll, Grád, Gunnthráin, Nyt, Nöt, Nönn, Hrönn, Vína, Vegsvinn, Thjódnuma.\""
+- lines: [gyl.40.1, gyl.40.1]
+  text: "Then said Gangleri: \"These are marvellous tidings which thou now tellest."
+- lines: [gyl.40.2, gyl.40.2]
+  text: "A wondrous great house Valhall must be;"
+- lines: [gyl.40.3, gyl.40.3]
+  text: "it must often be exceeding crowded before the doors.\""
+- lines: [gyl.40.4, gyl.40.4]
+  text: "Then Hárr answered: \"Why dost thou not ask how many doors there are in the hall, or how great?"
+- lines: [gyl.40.5, gyl.40.5]
+  text: "If thou hearest that told, then thou wilt say that it is strange indeed if whosoever will may not go out and in;"
+- lines: [gyl.40.6, gyl.40.6]
+  text: "but it may be said truly that it is no more crowded to find place therein than to enter into it;"
+- lines: [gyl.40.7, gyl.40.7]
+  text: "here thou mayest read in Grímnismál:"
+- lines: [gyl.40.8, gyl.40.8]
+  text: "Five hundred doors"
+- lines: [gyl.40.9, gyl.40.9]
+  text: "and forty more"
+- lines: [gyl.40.10, gyl.40.10]
+  text: "So I deem stand in Valhall;"
+- lines: [gyl.40.11, gyl.40.11]
+  text: "Eight hundred champions"
+- lines: [gyl.40.12, gyl.40.12]
+  text: "go out at each door"
+- lines: [gyl.40.13, gyl.40.13]
+  text: "When they fare to fight with the Wolf.\""
+- lines: [gyl.41.1, gyl.41.1]
+  text: "Then said Gangleri: \"A very mighty multitude of men is in Valhall,"
+- lines: [gyl.41.2, gyl.41.2]
+  text: "so that, by my faith, Odin is a very great chieftain, since he commands so large an army."
+- lines: [gyl.41.3, gyl.41.3]
+  text: "Now what is the sport of the champions, when they are not fighting?\""
+- lines: [gyl.41.4, gyl.41.4]
+  text: "Hárr replied: \"Every day, as soon as they are clothed, they straightway put on their armor and go out into the court and fight, and fell each other."
+- lines: [gyl.41.5, gyl.41.5]
+  text: "That is their sport;"
+- lines: [gyl.41.6, gyl.41.6]
+  text: "and when the time draws near to undern-meal, they ride home to Valhall and sit down to drink, even as is said here:"
+- lines: [gyl.41.7, gyl.41.7]
+  text: "All the Einherjar"
+- lines: [gyl.41.8, gyl.41.8]
+  text: "in Odin's court"
+- lines: [gyl.41.9, gyl.41.9]
+  text: "Deal out blows every day;"
+- lines: [gyl.41.10, gyl.41.10]
+  text: "The slain they choose"
+- lines: [gyl.41.11, gyl.41.11]
+  text: "and ride from the strife,—"
+- lines: [gyl.41.12, gyl.41.12]
+  text: "Sit later in love together."
+- lines: [gyl.41.13, gyl.41.13]
+  text: "But what thou hast said is true:"
+- lines: [gyl.41.14, gyl.41.14]
+  text: "Odin is of great might."
+- lines: [gyl.41.15, gyl.41.15]
+  text: "Many examples are found in proof of this,"
+- lines: [gyl.41.16, gyl.41.16]
+  text: "as is here said in the words of the Æsir themselves:"
+- lines: [gyl.41.17, gyl.41.17]
+  text: "Ash Yggdrasill's trunk"
+- lines: [gyl.41.18, gyl.41.18]
+  text: "of trees is foremost,"
+- lines: [gyl.41.19, gyl.41.19]
+  text: "And Skídbladnir of ships;"
+- lines: [gyl.41.20, gyl.41.20]
+  text: "Odin of Æsir,"
+- lines: [gyl.41.21, gyl.41.21]
+  text: "of all steeds Sleipnir,"
+- lines: [gyl.41.22, gyl.41.22]
+  text: "Bifröst of bridges,"
+- lines: [gyl.41.23, gyl.41.23]
+  text: "and Bragi of skalds;"
+- lines: [gyl.41.24, gyl.41.24]
+  text: "Hábrók of hawks,"
+- lines: [gyl.41.25, gyl.41.25]
+  text: "and of hounds Garmr.\""
+- lines: [gyl.42.1, gyl.42.1]
+  text: "Then said Gangleri: \"Who owns that horse Sleipnir, or what is to be said of him?\""
+- lines: [gyl.42.2, gyl.42.2]
+  text: "Hárr answered: \"Thou hast no knowledge of Sleipnir's points, and thou knowest not the circumstances of his begetting; but it will seem to thee worth the telling."
+- lines: [gyl.42.3, gyl.42.4]
+  text: "It was early in the first days of the gods' dwelling here, when the gods had established the Midgard and made Valhall; there came at that time a certain wright and offered to build them a citadel in three seasons, so good that it should be staunch and proof against the Hill-Giants and the Rime-Giants, though they should come in over Midgard. But he demanded as wages that he should have possession of Freyja, and would fain have had the sun and the moon."
+- lines: [gyl.42.5, gyl.42.5]
+  text: "Then the Æsir held parley and took counsel together; and a bargain was made with the wright, that he should have that which he demanded,"
+- lines: [gyl.42.6, gyl.42.6]
+  text: "if he should succeed in completing the citadel in one winter. On the first day of summer, if any part of the citadel were left unfinished, he should lose his reward;"
+- lines: [gyl.42.7, gyl.42.7]
+  text: "and he was to receive help from no man in the work."
+- lines: [gyl.42.8, gyl.42.8]
+  text: "When they told him these conditions, he asked that they would give him leave to have the help of his stallion, which was called Svadilfari; and Loki advised it, so that the wright's petition was granted."
+- lines: [gyl.42.9, gyl.42.9]
+  text: "He set to work the first day of winter to make the citadel, and by night he hauled stones with the stallion's aid;"
+- lines: [gyl.42.10, gyl.42.10]
+  text: "and it seemed very marvellous to the Æsir what great rocks that horse drew, for the horse did more rough work by half than did the wright."
+- lines: [gyl.42.11, gyl.42.11]
+  text: "But there were strong witnesses to their bargain, and many oaths, since it seemed unsafe to the giant to be among the Æsir without truce, if Thor should come home. But Thor had then gone away into the eastern region to fight trolls."
+- lines: [gyl.42.12, gyl.42.12]
+  text: "\"Now when the winter drew nigh unto its end, the building of the citadel was far advanced; and it was so high and strong that it could not be taken."
+- lines: [gyl.42.13, gyl.42.13]
+  text: "When it lacked three days of summer, the work had almost reached the gate of the stronghold."
+- lines: [gyl.42.14, gyl.42.14]
+  text: "Then the gods sat down in their judgment seats, and sought means of evasion, and asked one another who had advised giving Freyja into Jötunheim, or so destroying the air and the heaven as to take thence the sun and the moon and give them to the giants."
+- lines: [gyl.42.15, gyl.42.15]
+  text: "The gods agreed that he must have counselled this who is wont to give evil advice, Loki Laufeyarson, and they declared him deserving of an ill death, if he could not hit upon a way of losing the wright his wages; and they threatened Loki with violence."
+- lines: [gyl.42.16, gyl.42.16]
+  text: "But when he became frightened, then he swore oaths, that he would so contrive that the wright should lose his wages, cost him what it might."
+- lines: [gyl.42.17, gyl.42.17]
+  text: "\"That same evening, when the wright drove out after stone with the stallion Svadilfari, a mare bounded forth from a certain wood and whinnied to him."
+- lines: [gyl.42.18, gyl.42.18]
+  text: "The stallion, perceiving what manner of horse this was, straightway became frantic, and snapped the traces asunder, and leaped over to the mare, and she away to the wood, and the wright after, striving to seize the stallion."
+- lines: [gyl.42.19, gyl.42.19]
+  text: "These horses ran all night, and the wright stopped there that night; and afterward, at day, the work was not done as it had been before."
+- lines: [gyl.42.20, gyl.42.20]
+  text: "When the wright saw that the work could not be brought to an end, he fell into giant's fury."
+- lines: [gyl.42.21, gyl.42.21]
+  text: "Now that the Æsir saw surely that the hill-giant was come thither, they did not regard their oaths reverently, but called on Thor, who came as quickly. And straightway the hammer Mjöllnir was raised aloft;"
+- lines: [gyl.42.22, gyl.42.22]
+  text: "he paid the wright's wage, and not with the sun and the moon. Nay, he even denied him dwelling in Jötunheim, and struck but the one first blow, so that his skull was burst into small crumbs, and sent him down below under Niflhel."
+- lines: [gyl.42.23, gyl.42.23]
+  text: "But Loki had such dealings with Svadilfari, that somewhat later he gave birth to a foal,"
+- lines: [gyl.42.24, gyl.42.24]
+  text: "which was gray and had eight feet; and this horse is the best among gods and men."
+- lines: [gyl.42.25, gyl.42.25]
+  text: "So is said in Völuspá:"
+- lines: [gyl.42.26, gyl.42.27]
+  text: "Then all the Powers strode  to the seats of judgment,"
+- lines: [gyl.42.28, gyl.42.29]
+  text: "The most holy gods  council held together:"
+- lines: [gyl.42.30, gyl.42.31]
+  text: "Who had the air all  with evil envenomed,"
+- lines: [gyl.42.32, gyl.42.33]
+  text: "Or to the Ettin-race  Ódr's maid given."
+- lines: [gyl.42.34, gyl.42.35]
+  text: "Broken were oaths then,  bond and swearing,"
+- lines: [gyl.42.36, gyl.42.37]
+  text: "Pledges all sacred  which passed between them;"
+- lines: [gyl.42.38, gyl.42.39]
+  text: "Thor alone smote there,  swollen with anger:"
+- lines: [gyl.42.40, gyl.42.41]
+  text: "He seldom sits still  when such he hears of.\""
+- lines: [gyl.43.1, gyl.43.1]
+  text: "Then said Gangleri: \"What is to be said of Skídbladnir, that which is best of ships? Is there no ship equally great?\""
+- lines: [gyl.43.2, gyl.43.2]
+  text: "Hárr replied: \"Skídbladnir is best of ships and made with most skill of craftsmanship; but Naglfar is the largest ship;"
+- lines: [gyl.43.3, gyl.43.3]
+  text: "Múspell has it."
+- lines: [gyl.43.4, gyl.43.4]
+  text: "Certain dwarves, sons of Ívaldi, made Skídbladnir and gave the ship to Freyr."
+- lines: [gyl.43.5, gyl.43.5]
+  text: "It is so great that all the Æsir may man it, with their weapons and armaments, and it has a favoring wind as soon as the sail is hoisted, whithersoever it is bound;"
+- lines: [gyl.43.6, gyl.43.6]
+  text: "but when there is no occasion for going to sea in it, it is made of so many things and with so much cunning that then it may be folded together like a napkin and kept in one's pouch.\""
+- lines: [gyl.44.1, gyl.44.1]
+  text: "Then spake Gangleri: \"'A good ship is Skídbladnir, but very great magic must have been used upon it before it got to be so fashioned."
+- lines: [gyl.44.2, gyl.44.2]
+  text: "Has Thor never experienced such a thing, that he has found in his path somewhat so mighty or so powerful that it has overmatched him through strength of magic?\""
+- lines: [gyl.44.3, gyl.44.3]
+  text: "Then said Hárr: \"Few men, I ween, are able to tell of this; yet many a thing has seemed to him hard to overcome."
+- lines: [gyl.44.4, gyl.44.4]
+  text: "Though there may have been something so powerful or strong that Thor might not have succeeded in winning the victory,"
+- lines: [gyl.44.5, gyl.44.5]
+  text: "yet it is not necessary to speak of it; because there are many examples to prove, and because all are bound to believe, that Thor is mightiest.\""
+- lines: [gyl.44.6, gyl.44.6]
+  text: "Then said Gangleri: \"It seems to me that I must have asked you touching this matter what no one is able to tell of."
+- lines: [gyl.44.7, gyl.44.7]
+  text: "Then spake Jafnhárr: \"We have heard say concerning some matters which seem to us incredible,"
+- lines: [gyl.44.8, gyl.44.8]
+  text: "but here sits one near at hand who will know how to tell true tidings of this. Therefore thou must believe that he will not lie for the first time now, who never lied before.\""
+- lines: [gyl.44.9, gyl.44.9]
+  text: "Gangleri said: \"Here will I stand and listen, if any answer is forthcoming to this word; but otherwise I pronounce you overcome, if ye cannot tell that which I ask you.\""
+- lines: [gyl.44.10, gyl.44.10]
+  text: "Then spake Thridi: \"Now it is evident that he is resolved to know this matter, though it seem not to us a pleasant thing to tell."
+- lines: [gyl.44.11, gyl.44.11]
+  text: "This is the beginning of this tale: Öku-Thor drove forth with his he-goats and chariot, and with him that Ás called Loki;"
+- lines: [gyl.44.12, gyl.44.12]
+  text: "they came at evening to a husbandman's, and there received a night's lodging."
+- lines: [gyl.44.13, gyl.44.13]
+  text: "About evening, Thor took his he-goats and slaughtered them both;"
+- lines: [gyl.44.14, gyl.44.14]
+  text: "after that they were flayed and borne to the caldron."
+- lines: [gyl.44.15, gyl.44.15]
+  text: "When the cooking was done, then Thor and his companion sat down to supper."
+- lines: [gyl.44.16, gyl.44.16]
+  text: "Thor invited to meat with him the husbandman and his wife, and their children:"
+- lines: [gyl.44.17, gyl.44.17]
+  text: "the husbandman's son was called Thjálfi, and the daughter Röskva."
+- lines: [gyl.44.18, gyl.44.18]
+  text: "Then Thor laid the goat-hides farther away from the fire, and said that the husbandman and his servants should cast the bones on the goat-hides."
+- lines: [gyl.44.19, gyl.44.19]
+  text: "Thjálfi, the husbandman's son, was holding a thigh-bone of the goat, and split it with his knife and broke it for the marrow."
+- lines: [gyl.44.20, gyl.44.20]
+  text: "\"Thor tarried there overnight;"
+- lines: [gyl.44.21, gyl.44.21]
+  text: "and in the interval before day he rose up and clothed himself, took the hammer Mjöllnir, swung it up, and hallowed the goat-hides;"
+- lines: [gyl.44.22, gyl.44.22]
+  text: "straightway the he-goats rose up, and then one of them was lame in a hind leg."
+- lines: [gyl.44.23, gyl.44.23]
+  text: "Thor discovered this, and declared that the husbandman or his household could not have dealt wisely with the bones of the goat:"
+- lines: [gyl.44.24, gyl.44.24]
+  text: "he knew that the thighbone was broken."
+- lines: [gyl.44.25, gyl.44.25]
+  text: "There is no need to make a long story of it;"
+- lines: [gyl.44.26, gyl.44.26]
+  text: "all may know how frightened the husbandman must have been when he saw how Thor let his brows sink down before his eyes; but when he looked at the eyes, then it seemed to him that he must fall down before their glances alone."
+- lines: [gyl.44.27, gyl.44.27]
+  text: "Thor clenched his hands on the hammer-shaft so that the knuckles whitened;"
+- lines: [gyl.44.28, gyl.44.28]
+  text: "and the husbandman and all his household did what was to be expected: they cried out lustily, prayed for peace, offered in recompense all that they had."
+- lines: [gyl.44.29, gyl.44.29]
+  text: "But when he saw their terror, then the fury departed from him, and he became appeased, and took of them in atonement their children, Thjálfi and Röskva, who then became his bond-servants; and they follow him ever since."
+- lines: [gyl.45.1, gyl.45.1]
+  text: "\"Thereupon he left his goats behind, and began his journey eastward toward Jötunheim and clear to the sea; and then he went out over the sea, that deep one;"
+- lines: [gyl.45.2, gyl.45.2]
+  text: "but when he came to land, he went up, and Loki and Thjálfi and Röskva with him."
+- lines: [gyl.45.3, gyl.45.3]
+  text: "Then, when they had walked a little while, there stood before them a great forest;"
+- lines: [gyl.45.4, gyl.45.4]
+  text: "they walked all that day till dark."
+- lines: [gyl.45.5, gyl.45.5]
+  text: "Thjálfi was swiftest-footed of all men;"
+- lines: [gyl.45.6, gyl.45.6]
+  text: "he bore Thor's bag, but there was nothing good for food."
+- lines: [gyl.45.7, gyl.45.7]
+  text: "As soon as it had become dark, they sought themselves shelter for the night, and found before them a certain hall, very great:"
+- lines: [gyl.45.8, gyl.45.9]
+  text: "there was a door in the end, of equal width with the hall, wherein they took up quarters for the night."
+- lines: [gyl.45.10, gyl.45.10]
+  text: "But about midnight there came a great earthquake:"
+- lines: [gyl.45.11, gyl.45.11]
+  text: "the earth rocked under them exceedingly, and the house trembled."
+- lines: [gyl.45.12, gyl.45.12]
+  text: "Then Thor rose up and called to his companions, and they explored farther, and found in the middle of the hall a side-chamber on the right hand, and they went in thither."
+- lines: [gyl.45.13, gyl.45.13]
+  text: "Thor sat down in the doorway, but the others were farther in from him, and they were afraid; but Thor gripped his hammer-shaft and thought to defend himself."
+- lines: [gyl.45.14, gyl.45.14]
+  text: "Then they heard a great humming sound, and a crashing."
+- lines: [gyl.45.15, gyl.45.15]
+  text: "\"But when it drew near dawn, then Thor went out and saw a man lying a little way from him in the wood; and that man was not small;"
+- lines: [gyl.45.16, gyl.45.16]
+  text: "he slept and snored mightily."
+- lines: [gyl.45.17, gyl.45.17]
+  text: "Then Thor thought he could perceive what kind of noise it was which they had heard during the night."
+- lines: [gyl.45.18, gyl.45.18]
+  text: "He girded himself with his belt of strength, and his divine power waxed;"
+- lines: [gyl.45.19, gyl.45.19]
+  text: "and on the instant the man awoke and rose up swiftly; and then, it is said, the first time Thor's heart failed him, to strike him with the hammer. He asked him his name,"
+- lines: [gyl.45.20, gyl.45.20]
+  text: "and the man called himself Skrýmir,—'but I have no need,' he said, 'to ask thee for thy name;"
+- lines: [gyl.45.21, gyl.45.21]
+  text: "I know that thou art Ása-Thor."
+- lines: [gyl.45.22, gyl.45.22]
+  text: "But what? Hast thou dragged. away my glove?'"
+- lines: [gyl.45.23, gyl.45.23]
+  text: "Then Skrýmir stretched out his hand and took up the glove;"
+- lines: [gyl.45.24, gyl.45.24]
+  text: "and at once Thor saw that it was that which he had taken for a hall during the night; and as for the side-chamber, it was the thumb of the glove."
+- lines: [gyl.45.25, gyl.45.25]
+  text: "Skrýmir asked whether Thor would have his company, and Thor assented to this."
+- lines: [gyl.45.26, gyl.45.26]
+  text: "Then Skrýmir took and unloosened his provision-wallet and made ready to eat his morning meal, and Thor and his fellows in another place."
+- lines: [gyl.45.27, gyl.45.27]
+  text: "Skrýmir then proposed to them to lay their supply of food together, and Thor assented."
+- lines: [gyl.45.28, gyl.45.28]
+  text: "Then Skrýmir bound all the food in one bag and laid it on his own back;"
+- lines: [gyl.45.29, gyl.45.29]
+  text: "he went before during the day, and stepped with very great strides; but late in the evening Skrýmir found them night-quarters under a certain great oak."
+- lines: [gyl.45.30, gyl.45.30]
+  text: "Then Skrýmir said to Thor that he would lay him down to sleep,—'and do ye take the provision-bag and make ready for your supper.'"
+- lines: [gyl.45.31, gyl.45.31]
+  text: "\"Thereupon Skrýmir slept and snored hard, and Thor took the provision-bag and set about to unloose it; but such things must be told as will seem incredible: he got no knot loosened and no thong-end stirred, so as to be looser than before."
+- lines: [gyl.45.32, gyl.45.32]
+  text: "When he saw that this work might not avail, then he became angered, gripped the hammer Mjöllnir in both hands, and strode with great strides to that place where Skrýmir lay,"
+- lines: [gyl.45.33, gyl.45.33]
+  text: "and smote him in the head. Skrýmir awoke, and asked whether a leaf had fallen upon his head; or whether they had eaten and were ready for bed?"
+- lines: [gyl.45.34, gyl.45.34]
+  text: "Thor replied that they were just then about to go to sleep;"
+- lines: [gyl.45.35, gyl.45.35]
+  text: "then they went under another oak."
+- lines: [gyl.45.36, gyl.45.36]
+  text: "It must be told thee, that there was then no fearless sleeping."
+- lines: [gyl.45.37, gyl.45.37]
+  text: "At midnight Thor heard how Skrýmir snored and slept fast, so that it thundered in the woods;"
+- lines: [gyl.45.38, gyl.45.38]
+  text: "then he stood up and went to him, shook his hammer eagerly and hard, and smote down upon the middle of his crown:"
+- lines: [gyl.45.39, gyl.45.39]
+  text: "he saw that the face of the hammer sank deep into his head."
+- lines: [gyl.45.40, gyl.45.40]
+  text: "And at that moment Skrýmir awoke arid said: 'What is it now?"
+- lines: [gyl.45.41, gyl.45.41]
+  text: "Did some acorn fall on my head? Or what is the news with thee, Thor?'"
+- lines: [gyl.45.42, gyl.45.42]
+  text: "But Thor went back speedily, and replied that he was then but new-wakened; said that it was then midnight, and there was yet time to sleep."
+- lines: [gyl.45.43, gyl.45.43]
+  text: "\"Thor meditated that if he could get to strike him a third blow, never should the giant see himself again; he lay now and watched whether Skrýmir were sleeping soundly yet."
+- lines: [gyl.45.44, gyl.45.45]
+  text: "A little before day, when he perceived that Skrýmir must have fallen asleep, he stood up at once and rushed over to him, brandished his hammer with all his strength, and smote upon that one of his temples which was turned up."
+- lines: [gyl.45.46, gyl.45.46]
+  text: "But Skrýmir sat up and stroked his cheek, and said: 'Some birds must be sitting in the tree above me;"
+- lines: [gyl.45.47, gyl.45.47]
+  text: "I imagined, when I awoke, that some dirt from the twigs fell upon my head."
+- lines: [gyl.45.48, gyl.45.48]
+  text: "Art thou awake, Thor?"
+- lines: [gyl.45.49, gyl.45.49]
+  text: "It will be time to arise and clothe us; but now ye have no long journey forward to the castle called Útgardr."
+- lines: [gyl.45.50, gyl.45.50]
+  text: "I have heard how ye have whispered among yourselves that I am no little man in stature; but ye shall see taller men, if ye come into Útgardr."
+- lines: [gyl.45.51, gyl.45.51]
+  text: "Now I will give you wholesome advice:"
+- lines: [gyl.45.52, gyl.45.52]
+  text: "do not conduct yourselves boastfully,"
+- lines: [gyl.45.53, gyl.45.53]
+  text: "for the henchmen of Útgarda-Loki will not well endure big words from such swaddling-babes."
+- lines: [gyl.45.54, gyl.45.54]
+  text: "But if not so, then turn back, and I think it were better for you to do that;"
+- lines: [gyl.45.55, gyl.45.55]
+  text: "but if ye will go forward, then turn to the east. As for me, I hold my way north to these hills, which ye may how see.'"
+- lines: [gyl.45.56, gyl.45.56]
+  text: "Skrýmir took the provision-bag and cast it on his back, and turned from them across the forest; and it is not recorded that the Æsir bade him god-speed."
+- lines: [gyl.46.1, gyl.46.1]
+  text: "\"Thor turned forward on his way, and his fellows, and went onward till mid-day."
+- lines: [gyl.46.2, gyl.46.2]
+  text: "Then they saw a castle standing in a certain plain, and set their necks down on their backs before they could see up over it. They went to the cattle; and there was a grating in front of the castle-gate, and it was closed."
+- lines: [gyl.46.3, gyl.46.3]
+  text: "Thor went up to the grating, and did not succeed in opening it; but when they struggled to make their way in, they crept between the bars and came in that way. They saw a great hall and went thither;"
+- lines: [gyl.46.4, gyl.46.4]
+  text: "the door was open;"
+- lines: [gyl.46.5, gyl.46.5]
+  text: "then they went in, and saw there many men on two benches, and most of them were big enough."
+- lines: [gyl.46.6, gyl.46.6]
+  text: "Thereupon they came before the king Útgarda-Loki and saluted him; but he looked at them in his own good time, and smiled scornfully over his teeth, and said: 'It is late to ask tidings of a long journey; or is it otherwise than I think: that this toddler is Öku-Thor?"
+- lines: [gyl.46.7, gyl.46.7]
+  text: "Yet thou mayest be greater than thou appearest to me. What manner of accomplishments are those, which thou and thy fellows think to be ready for?"
+- lines: [gyl.46.8, gyl.46.8]
+  text: "No one shall be here with us who knows not some kind of craft or cunning surpassing most men.'"
+- lines: [gyl.46.9, gyl.46.9]
+  text: "\"Then spoke the one who came last, 'Who was called Loki: 'I know such a trick, which I am ready to try: that there is no one within here who shall eat his food more quickly than I.'"
+- lines: [gyl.46.10, gyl.46.10]
+  text: "Then Útgarda-Loki answered: 'That is a feat, if thou accomplish it; and this feat shall accordingly be put to the proof.'"
+- lines: [gyl.46.11, gyl.46.11]
+  text: "He called to the farther end of the bench, that he who was called Logi should come forth on the floor and try his prowess against Loki."
+- lines: [gyl.46.12, gyl.46.12]
+  text: "Then a trough was taken and borne in upon the hall-floor and filled with flesh;"
+- lines: [gyl.46.13, gyl.46.13]
+  text: "Loki sat down at the one end and Logi at the other, and each ate as fast as he could, and they met in the middle of the trough."
+- lines: [gyl.46.14, gyl.46.14]
+  text: "By that time Loki had eaten all the meat from the bones, but Logi likewise had eaten all the meat, and the bones with it, and the trough too; and now it seemed to all as if Loki had lost the game."
+- lines: [gyl.46.15, gyl.46.15]
+  text: "\"Then Útgarda-Loki asked what yonder young man could play at; and Thjálfi answered that he would undertake to run a race with whomsoever Útgarda-Loki would bring up."
+- lines: [gyl.46.16, gyl.46.16]
+  text: "Then Útgarda-Loki said that that was a good accomplishment, and that there was great likelihood that he must be well endowed with fleetness if he were to perform that feat; yet he would speedily see to it that the matter should be tested."
+- lines: [gyl.46.17, gyl.46.17]
+  text: "Then Útgarda-Loki arose and went out; and there was a good course to run on over the level plain."
+- lines: [gyl.46.18, gyl.46.18]
+  text: "Then Útgarda-Loki called to him a certain lad, who was named Hugi, and bade him run a match against Thjálfi."
+- lines: [gyl.46.19, gyl.46.19]
+  text: "Then they held the first heat; and Hugi was so much ahead that he turned back to meet Thjálfi at the end of the course."
+- lines: [gyl.46.20, gyl.46.20]
+  text: "Then said Útgarda-Loki: 'Thou wilt need to lay thyself forward more, Thjálfi, if thou art to win the game; but it is none the less true that never have any men come hither who seemed to me fleeter of foot than this.'"
+- lines: [gyl.46.21, gyl.46.21]
+  text: "Then they began another heat; and when Hugi had reached the course's end, and was turning back, there was still a long bolt-shot to Thjálfi."
+- lines: [gyl.46.22, gyl.46.22]
+  text: "Then spake Útgarda-Loki: 'Thjálfi appears to me to run this course well, but I do not believe of him now that he will win the game. But it will be made manifest presently, when they run the third heat.'"
+- lines: [gyl.46.23, gyl.46.23]
+  text: "Then they began the heat; but when Hugi had come to the end of the course and turned back, Thjálfi had not yet reached mid-course."
+- lines: [gyl.46.24, gyl.46.24]
+  text: "Then all said that that game had been proven."
+- lines: [gyl.46.25, gyl.46.25]
+  text: "\"Next, Útgarda-Loki asked Thor what feats there were which he might desire to show before them: such great tales as men have made of his mighty works."
+- lines: [gyl.46.26, gyl.46.26]
+  text: "Then Thor answered that he would most willingly undertake to contend with any in drinking."
+- lines: [gyl.46.27, gyl.46.27]
+  text: "Útgarda-Loki said that might well be; he went into the hall and called his serving-boy, and bade him bring the sconce-horn which the henchmen were wont to drink off."
+- lines: [gyl.46.28, gyl.46.28]
+  text: "Straightway the serving-lad came forward with the horn and put it into Thor's hand."
+- lines: [gyl.46.29, gyl.46.29]
+  text: "Then said Útgarda-Loki: 'It is held that this horn is well drained if it is drunk off in one drink, but some drink it off in two; but no one is so poor a man at drinking that it fails to drain off in three.'"
+- lines: [gyl.46.30, gyl.46.30]
+  text: "Thor looked upon the horn, and it did not seem big to him; and yet it was somewhat long. Still he was very thirsty; he took and drank, and swallowed enormously, and thought that he should not need to bend oftener to the horn."
+- lines: [gyl.46.31, gyl.46.31]
+  text: "But when his breath failed, and he raised his head from the horn and looked to see how it had gone with the drinking, it seemed to him that there was very little space by which the drink was lower now in the horn than before."
+- lines: [gyl.46.32, gyl.46.32]
+  text: "Then said Útgarda-Loki: 'It is well drunk, and not too much;"
+- lines: [gyl.46.33, gyl.46.33]
+  text: "I should not have believed, if it had been told me, that Ása-Thor could not drink a greater draught. But I know that thou wilt wish to drink it off in another draught.'"
+- lines: [gyl.46.34, gyl.46.34]
+  text: "Thor answered nothing; he set the horn to his mouth, thinking now that he should drink a greater drink, and struggled with the draught until his breath gave out; and yet he saw that the tip of the horn would not come up so much as he liked."
+- lines: [gyl.46.35, gyl.46.35]
+  text: "When he took the horn from his mouth and looked into it, it seemed to him then as if it had decreased less than the former time;"
+- lines: [gyl.46.36, gyl.46.36]
+  text: "but now there was a clearly apparent lowering in the horn."
+- lines: [gyl.46.37, gyl.46.37]
+  text: "Then said Útgarda-Loki: 'How now, Thor? Thou wilt not shrink from one more drink than may he well for thee?"
+- lines: [gyl.46.38, gyl.46.38]
+  text: "If thou now drink the third draught from the horn, it seems to me as if this must he esteemed the greatest;"
+- lines: [gyl.46.39, gyl.46.39]
+  text: "but thou canst not be called so great a man here among us as the Æsir call thee, if thou give not a better account of thyself in the other games than it seems to me may come of this.'"
+- lines: [gyl.46.40, gyl.46.40]
+  text: "Then Thor became angry, set the horn to his mouth, and drank with all his might, and struggled with the drink as much as he could;"
+- lines: [gyl.46.41, gyl.46.41]
+  text: "and when he looked into the horn, at least some space had been made. Then he gave up the horn and would drink no more."
+- lines: [gyl.46.42, gyl.46.42]
+  text: "\"Then said Útgarda-Loki: Now it is evident that thy prowess is not so great as we thought it to be; but wilt thou try thy hand at more games?"
+- lines: [gyl.46.43, gyl.46.43]
+  text: "It may readily be seen that thou gettest no advantage hereof.'"
+- lines: [gyl.46.44, gyl.46.44]
+  text: "Thor answered: 'I will make trial of yet other games; but it would have seemed wonderful to me, when I was at home with the Æsir, if such drinks had been called so little."
+- lines: [gyl.46.45, gyl.46.45]
+  text: "But what game will ye now offer me?'"
+- lines: [gyl.46.46, gyl.46.46]
+  text: "Then said Útgarda-Loki: 'Young lads here are wont to do this (which is thought of small consequence): lift my cat up from the earth;"
+- lines: [gyl.46.47, gyl.46.47]
+  text: "but I should not have been able to speak of such a thing to Ása-Thor if I had not seen that thou hast far less in thee than I had thought.'"
+- lines: [gyl.46.48, gyl.46.48]
+  text: "Thereupon there leaped forth on the hall-floor a gray cat, and a very big one; and Thor went to it and took it with his hand down under the middle of the belly and lifted up. But the cat bent into an arch just as Thor stretched up his hands;"
+- lines: [gyl.46.49, gyl.46.49]
+  text: "and when Thor reached up as high as he could at the very utmost, then the cat lifted up one foot, and Thor got this game no further advanced."
+- lines: [gyl.46.50, gyl.46.50]
+  text: "Then said Útgarda-Loki: 'This game went even as I had foreseen;"
+- lines: [gyl.46.51, gyl.46.51]
+  text: "the cat is very great, whereas Thor is low and little beside the huge men who are here with us.'"
+- lines: [gyl.46.52, gyl.46.52]
+  text: "\"Then said Thor: 'Little as ye call me, let any one come up now and wrestle with me;"
+- lines: [gyl.46.53, gyl.46.53]
+  text: "now I am angry.'"
+- lines: [gyl.46.54, gyl.46.54]
+  text: "Then Útgarda-Loki answered, looking about him on the benches, and spake: 'I see no such man here within, who would not hold it a disgrace to wrestle with thee;'"
+- lines: [gyl.46.55, gyl.46.55]
+  text: "and yet he said: 'Let us see first; let the old woman my nurse be called hither, Elli, and let Thor wrestle with her if he will."
+- lines: [gyl.46.56, gyl.46.56]
+  text: "She has thrown such men as have seemed to me no less strong than Thor.'"
+- lines: [gyl.46.57, gyl.46.57]
+  text: "Straightway there came into the hall an old woman, stricken in years."
+- lines: [gyl.46.58, gyl.46.58]
+  text: "Then Útgarda-Loki said that she should grapple with Ása-Thor."
+- lines: [gyl.46.59, gyl.46.59]
+  text: "There is no need to make a long matter of it:"
+- lines: [gyl.46.60, gyl.46.60]
+  text: "that struggle went in such wise that the harder Thor strove in gripping, the faster she stood;"
+- lines: [gyl.46.61, gyl.46.61]
+  text: "then the old woman essayed a hold, and then Thor became totty on his feet, and their tuggings were very hard. Yet it was not long before Thor fell to his knee, on one foot."
+- lines: [gyl.46.62, gyl.46.62]
+  text: "Then Útgarda-Loki went up and bade them cease the wrestling, saying that Thor should not need to challenge more men of his body-guard to wrestling."
+- lines: [gyl.46.63, gyl.46.63]
+  text: "By then it had passed toward night;"
+- lines: [gyl.46.64, gyl.46.64]
+  text: "Útgarda-Loki showed Thor and his companions to a seat, and they tarried there the night long in good cheer."
+- lines: [gyl.47.1, gyl.47.1]
+  text: "\"But at morning, as soon as it dawned, Thor and his companions arose, clothed themselves, and were ready to go away."
+- lines: [gyl.47.2, gyl.47.2]
+  text: "Then came there Útgarda-Loki and caused a table to be set for them;"
+- lines: [gyl.47.3, gyl.47.3]
+  text: "there was no lack of good cheer, meat and drink."
+- lines: [gyl.47.4, gyl.47.4]
+  text: "So soon as they had eaten,"
+- lines: [gyl.47.5, gyl.47.5]
+  text: "he went out from the castle with them; and at parting Útgarda-Loki spoke to Thor and asked how he thought his journey had ended, or whether he had met any man mightier than himself."
+- lines: [gyl.47.6, gyl.47.6]
+  text: "Thor answered that he could not say that he had not got much shame in their dealings together. 'But yet I know that ye will call me a man of little might, and I am ill-content with that.'"
+- lines: [gyl.47.7, gyl.47.7]
+  text: "Then said Útgardi-Loki: 'Now I will tell thee the truth, now that thou art come out of the castle; and if I live and am able to prevail, then thou shalt never again come into it."
+- lines: [gyl.47.8, gyl.47.8]
+  text: "And this I know, by my troth! that thou shouldst never have come into it, If I had known before that thou haddest so much strength in thee, and that thou shouldst so nearly have had us in great peril."
+- lines: [gyl.47.9, gyl.47.9]
+  text: "But I made ready against thee eye-illusions; and I came upon you the first time in the wood, and when thou wouldst have unloosed the provision-bag, I had bound it with iron, and thou didst not find where to undo it."
+- lines: [gyl.47.10, gyl.47.10]
+  text: "But next thou didst smite me three blows with the hammer; and the first was least, and was yet so great that it would have sufficed to slay me, if it had come upon me."
+- lines: [gyl.47.11, gyl.47.11]
+  text: "Where thou sawest near my hall a saddle-backed mountain, cut at the top into threesquare dales, and one the deepest, those were the marks of thy hammer."
+- lines: [gyl.47.12, gyl.47.12]
+  text: "I brought the saddle-back before the blow, but thou didst not see that."
+- lines: [gyl.47.13, gyl.47.13]
+  text: "So it was also with the games, in which ye did contend against my henchmen: that was the first, which Loki did;"
+- lines: [gyl.47.14, gyl.47.14]
+  text: "he was very hungry and ate zealously, but he who was called Logi was \"wild-fire,\" and he burned the trough no less swiftly than the meat."
+- lines: [gyl.47.15, gyl.47.15]
+  text: "But when Thjálfi ran the race with him called Hugi, that was my \"thought,\" and it was not to be expected of Thjálfi that he should match swiftness with it."
+- lines: [gyl.47.16, gyl.47.16]
+  text: "\"Moreover, when thou didst drink from the horn, and it seemed to thee to go slowly, then, by my faith, that was a wonder which I should not have believed possible:"
+- lines: [gyl.47.17, gyl.47.17]
+  text: "the other end of the horn was out in the sea, but thou didst not perceive it. But now, when thou comest to the sea, thou shalt be able to mark what a diminishing thou hast drunk in the sea:"
+- lines: [gyl.47.18, gyl.47.18]
+  text: "this is henceforth called \"ebb-tides.\"'"
+- lines: [gyl.47.19, gyl.47.19]
+  text: "\"And again he said: 'It seemed to me not less noteworthy when thou didst lift up the cat; and to tell thee truly, then all were afraid who saw how thou didst lift one foot clear of the earth."
+- lines: [gyl.47.20, gyl.47.20]
+  text: "That cat was not as it appeared to thee:"
+- lines: [gyl.47.21, gyl.47.21]
+  text: "it was the Midgard Serpent, which lies about all the land, and scarcely does its length suffice to encompass the earth with head and tail. So high didst thou stretch up thine arms that it was then but a little way more to heaven."
+- lines: [gyl.47.22, gyl.47.22]
+  text: "It was also a great marvel concerning the wrestling-match, when thou didst withstand so long, and didst not fall more than on one knee, wrestling with Elli;"
+- lines: [gyl.47.23, gyl.47.23]
+  text: "since none such has ever been and none shall be, if he become so old as to abide \"Old Age,\" that she shall not cause him to fall."
+- lines: [gyl.47.24, gyl.47.24]
+  text: "And now it is truth to tell that we must part; and it will be better on both sides that ye never come again to seek me."
+- lines: [gyl.47.25, gyl.47.25]
+  text: "Another time I will defend my castle with similar wiles or with others, so that ye shall get no power over me.'"
+- lines: [gyl.47.26, gyl.47.26]
+  text: "\"When Thor had heard these sayings, he clutched his hammer and brandished it aloft; but when he was about to launch it forward, then he saw Útgarda-Loki nowhere."
+- lines: [gyl.47.27, gyl.47.27]
+  text: "Then he turned back to the castle, purposing to crush it to pieces;"
+- lines: [gyl.47.28, gyl.47.28]
+  text: "and he saw there a wide and fair plain, but no castle."
+- lines: [gyl.47.29, gyl.47.29]
+  text: "So he turned back and went his way, till he was come back again to Thrúdvangar."
+- lines: [gyl.47.30, gyl.47.30]
+  text: "But it is a true tale that then he resolved to seek if he might bring about a meeting between himself and the Midgard Serpent, which after ward came to pass."
+- lines: [gyl.47.31, gyl.47.31]
+  text: "Now I think no one knows how to tell thee more truly concerning this journey of Thor's.\""
+- lines: [gyl.48.1, gyl.48.1]
+  text: "Then said Gangleri: \"Very mighty is Útgarda-Loki, and he deals much in wiles and in magic; and his might may be seen in that he had such henchmen as have great prowess. Now did Thor ever take vengeance for this?\""
+- lines: [gyl.48.2, gyl.48.2]
+  text: "Hárr answered: \"It is not unknown, though one be not a scholar, that Thor took redress for this journey of which the tale has but now been told; and he did not tarry at home long before he made ready for his journey so hastily that he had with him no chariot and no he-goats and no retinue."
+- lines: [gyl.48.3, gyl.48.3]
+  text: "He went out over Midgard in the guise of a young lad, and came one evening at twilight to a certain giant's,"
+- lines: [gyl.48.4, gyl.48.4]
+  text: "who was called Hymir."
+- lines: [gyl.48.5, gyl.48.5]
+  text: "Thor abode as guest there overnight;"
+- lines: [gyl.48.6, gyl.48.6]
+  text: "but at dawn Hymir arose and clothed himself and made ready to row to sea a-fishing. Then Thor sprang up and was speedily ready, and asked Hymir to let him row to sea with him."
+- lines: [gyl.48.7, gyl.48.7]
+  text: "But Hymir said that Thor would be of little help to him, being so small and a youth, 'And thou wilt freeze, if I stay so long and so far out as I am wont.'"
+- lines: [gyl.48.8, gyl.48.9]
+  text: "But Thor said that he would be able to row far out from land, for the reason that it was not certain whether he would be the first to ask to row back. Thor became so enraged at the giant that he was forthwith ready to let his hammer crash against him; but he forced himself to forbear, since he purposed to try his strength in another quarter."
+- lines: [gyl.48.10, gyl.48.10]
+  text: "He asked Hymir what they should have for bait, but Hymir bade him get bait for himself."
+- lines: [gyl.48.11, gyl.48.11]
+  text: "Then Thor turned away thither where he, saw a certain herd of oxen, which Hymir owned;"
+- lines: [gyl.48.12, gyl.48.12]
+  text: "he took the largest ox, called Himinbrjotr, and cut off its head and went therewith to the sea."
+- lines: [gyl.48.13, gyl.48.13]
+  text: "By that time Hymir had shoved out the boat."
+- lines: [gyl.48.14, gyl.48.14]
+  text: "\"Thor went aboard the skiff and sat down in the stern-seat, took two oars and rowed; and it seemed to Hymir that swift progress came of his rowing."
+- lines: [gyl.48.15, gyl.48.15]
+  text: "Hymir rowed forward in the bow, and the rowing proceeded rapidly;"
+- lines: [gyl.48.16, gyl.48.16]
+  text: "then Hymir said that they had arrived at those fishing-banks where he was wont to anchor and angle for flat-fish. But Thor said that he desired to row much further, and they took a sharp pull;"
+- lines: [gyl.48.17, gyl.48.17]
+  text: "then Hymir said that they had come so far that it was perilous to abide out farther because of the Midgard Serpent. Thor replied that they would row a while yet, and so he did; but Hymir was then sore afraid."
+- lines: [gyl.48.18, gyl.48.18]
+  text: "Now as soon as Thor had laid by the oars, he made ready a very strong fishing-line, and the hook was no less large and strong."
+- lines: [gyl.48.19, gyl.48.19]
+  text: "Then Thor put the ox-head on the hook and cast it overboard, and the hook went to the bottom; and it is telling thee the truth to say that then Thor beguiled the Midgard Serpent no less than Útgarda-Loki had mocked Thor, at the time when he lifted up the Serpent in his hand."
+- lines: [gyl.48.20, gyl.48.20]
+  text: "\"The Midgard Serpent snapped at the ox-head, and the hook caught in its jaw;"
+- lines: [gyl.48.21, gyl.48.21]
+  text: "but when the Serpent was aware of this, it dashed away so fiercely that both Thor's fists crashed against the gunwale."
+- lines: [gyl.48.22, gyl.48.22]
+  text: "Then Thor was angered, and took upon him his divine strength, braced his feet so strongly that he plunged through the ship with both feet, and dashed his feet against the bottom; then he drew the Serpent up to the gunwale."
+- lines: [gyl.48.23, gyl.48.23]
+  text: "And it may be said that no one has seen very fearful sights who might not see that: bow Thor flashed fiery glances at the Serpent, and the Serpent in turn stared up toward him from below and blew venom."
+- lines: [gyl.48.24, gyl.48.24]
+  text: "Then, it is said, the giant Hymir grew pale, became yellow, and was sore afraid, when he saw the Serpent, and how the sea rushed out and in through the boat."
+- lines: [gyl.48.25, gyl.48.25]
+  text: "In the very moment when Thor clutched his hammer and raised it on high, then the giant fumbled for his fish-knife and hacked off Thor's line at the gunwale, and the Serpent sank down into the sea."
+- lines: [gyl.48.26, gyl.48.26]
+  text: "Thor hurled his hammer after it; and men say that he struck off its head against the bottom; but I think it were true to tell thee that the Midgard Serpent yet lives and lies in the encompassing sea."
+- lines: [gyl.48.27, gyl.48.27]
+  text: "But Thor swung his fist and brought it against Hymir's ear, so that he plunged overboard, and Thor saw the soles of his feet. And Thor waded to land.\""
 - lines: [gyl.49.1, gyl.49.1]
+  text: "Then spake Gangleri: \"Have any more matters of note befallen among the Æsir?"
+- lines: [gyl.49.2, gyl.49.2]
+  text: "A very great deed of valor did Thor achieve on that journey.\""
+- lines: [gyl.49.3, gyl.49.3]
+  text: "Hárr made answer: \"Now shall be told of those tidings which seemed of more consequence to the Æsir."
+- lines: [gyl.49.4, gyl.49.4]
   text: "The beginning of the story is this, that Baldr the Good dreamed great and perilous dreams touching his life."
-- lines: [gyl.49.2, gyl.49.3]
-  text: "When he told these dreams to the Æsir, then they took counsel together: and this was their decision: to ask safety for Baldr from all kinds of dangers."
-- lines: [gyl.49.4, gyl.49.5]
-  text: "And Frigg took oaths to this purport, that fire and water should spare Baldr, likewise iron and metal of all kinds, stones, earth, trees, sicknesses, beasts, birds, venom, serpents."
-- lines: [gyl.49.6, gyl.49.8]
-  text: "And when that was done and made known, then it was a diversion of Baldr's and the Æsir, that he should stand up in the Thing, and all the others should some shoot at him, some hew at him, some beat him with stones; but whatsoever was done hurt him not at all, and that seemed to them all a very worshipful thing."
+- lines: [gyl.49.5, gyl.49.5]
+  text: "When he told these dreams to the Æsir, then they took counsel together:"
+- lines: [gyl.49.6, gyl.49.6]
+  text: "and this was their decision: to ask safety for Baldr from all kinds of dangers."
+- lines: [gyl.49.7, gyl.49.7]
+  text: "And Frigg took oaths to this purport, that fire and water should spare Baldr, likewise iron and metal of all kinds,"
+- lines: [gyl.49.8, gyl.49.8]
+  text: "stones, earth, trees, sicknesses, beasts, birds, venom, serpents."
 - lines: [gyl.49.9, gyl.49.9]
-  text: "But when Loki Laufeyarson saw this, it pleased him ill that Baldr took no hurt."
+  text: "And when that was done and made known, then it was a diversion of Baldr's and the Æsir, that he should stand up in the Thing,"
 - lines: [gyl.49.10, gyl.49.10]
-  text: "He went to Fensalir to Frigg, and made himself into the likeness of a woman."
-- lines: [gyl.49.11, gyl.49.12]
-  text: "Then said Frigg: 'Neither weapons nor trees may hurt Baldr: I have taken oaths of them all.'"
+  text: "and all the others should some shoot at him, some hew at him, some beat him with stones;"
+- lines: [gyl.49.11, gyl.49.11]
+  text: "but whatsoever was done hurt him not at all, and that seemed to them all a very worshipful thing."
+- lines: [gyl.49.12, gyl.49.12]
+  text: "\"But when Loki Laufeyarson saw this, it pleased him ill that Baldr took no hurt."
 - lines: [gyl.49.13, gyl.49.13]
-  text: "Then the woman asked: 'Have all things taken oaths to spare Baldr?'"
-- lines: [gyl.49.14, gyl.49.16]
-  text: "and Frigg answered: 'There grows a tree-sprout alone westward of Valhall: it is called Mistletoe; I thought it too young to ask the oath of.'"
+  text: "He went to Fensalir to Frigg, and made himself into the likeness of a woman."
+- lines: [gyl.49.14, gyl.49.14]
+  text: "Then Frigg asked if that woman knew what the Æsir did at the Thing."
+- lines: [gyl.49.15, gyl.49.15]
+  text: "She said that all were shooting at Baldr, and moreover, that he took no hurt."
+- lines: [gyl.49.16, gyl.49.16]
+  text: "Then said Frigg: 'Neither weapons nor trees may hurt Baldr:"
 - lines: [gyl.49.17, gyl.49.17]
-  text: "Then straightway the woman turned away; but Loki took Mistletoe and pulled it up and went to the Thing."
+  text: "I have taken oaths of them all.'"
 - lines: [gyl.49.18, gyl.49.18]
-  text: "Hödr stood outside the ring of men, because he was blind."
+  text: "Then the woman asked: 'Have all things taken oaths to spare Baldr?'"
 - lines: [gyl.49.19, gyl.49.19]
-  text: "Then spake Loki to him: 'Why dost thou not shoot at Baldr?'"
+  text: "and Frigg answered: 'There grows a tree-sprout alone westward of Valhall:"
 - lines: [gyl.49.20, gyl.49.20]
-  text: "He answered: 'Because I see not where Baldr is; and for this also, that I am weaponless.'"
+  text: "it is called Mistletoe;"
 - lines: [gyl.49.21, gyl.49.21]
-  text: "Then said Loki: 'Do thou also after the manner of other men, and show Baldr honor as the other men do."
-- lines: [gyl.49.22, gyl.49.23]
-  text: "I will direct thee where he stands; shoot at him with this wand.'"
+  text: "I thought it too young to ask the oath of.'"
+- lines: [gyl.49.22, gyl.49.22]
+  text: "Then straightway the woman turned away; but Loki took Mistletoe and pulled it up and went to the Thing."
+- lines: [gyl.49.23, gyl.49.23]
+  text: "\"Hödr stood outside the ring of men, because he was blind."
 - lines: [gyl.49.24, gyl.49.24]
+  text: "Then spake Loki to him: 'Why dost thou not shoot at Baldr?'"
+- lines: [gyl.49.25, gyl.49.25]
+  text: "He answered: 'Because I see not where Baldr is; and for this also, that I am weaponless.'"
+- lines: [gyl.49.26, gyl.49.26]
+  text: "Then said Loki: 'Do thou also after the manner of other men, and show Baldr honor as the other men do."
+- lines: [gyl.49.27, gyl.49.27]
+  text: "I will direct thee where he stands;"
+- lines: [gyl.49.28, gyl.49.28]
+  text: "shoot at him with this wand.'"
+- lines: [gyl.49.29, gyl.49.29]
   text: "Hödr took Mistletoe and shot at Baldr, being guided by Loki:"
-- lines: [gyl.49.25, gyl.49.26]
-  text: "the shaft flew through Baldr, and he fell dead to the earth; and that was the greatest mischance that has ever befallen among gods and men."
+- lines: [gyl.49.30, gyl.49.30]
+  text: "the shaft flew through Baldr, and he fell dead to the earth;"
+- lines: [gyl.49.31, gyl.49.31]
+  text: "and that was the greatest mischance that has ever befallen among gods and men."
+- lines: [gyl.49.32, gyl.49.32]
+  text: "\"Then, when Baldr was fallen, words failed all the Æsir, and their hands likewise to lay hold of him; each looked at the other, and all were of one mind as to him who had wrought the work, but none might take vengeance,"
+- lines: [gyl.49.33, gyl.49.33]
+  text: "so great a sanctuary was in that place."
+- lines: [gyl.49.34, gyl.49.34]
+  text: "But when the Æsir tried to speak, then it befell first that weeping broke out, so that none might speak to the others with words concerning his grief."
+- lines: [gyl.49.35, gyl.49.35]
+  text: "But Odin bore that misfortune by so much the worst, as he had most perception of how great harm and loss for the Æsir were in the death of Baldr."
+- lines: [gyl.49.36, gyl.49.36]
+  text: "\"Now when the gods had come to themselves, Frigg spake, and asked who there might be among the Æsir who would fain have for his own all her love and favor: let him ride the road to Hel,"
+- lines: [gyl.49.37, gyl.49.37]
+  text: "and seek if he may find Baldr, and offer Hel a ransom if she will let Baldr come home to Ásgard."
+- lines: [gyl.49.38, gyl.49.38]
+  text: "And he is named Hermódr the Bold, Odin's son, who undertook that embassy."
+- lines: [gyl.49.39, gyl.49.39]
+  text: "Then Sleipnir was taken, Odin's steed, and led forward; and Hermódr mounted on that horse and galloped off."
+- lines: [gyl.49.40, gyl.49.40]
+  text: "\"The Æsir took the body of Baldr and brought it to the sea."
+- lines: [gyl.49.41, gyl.49.41]
+  text: "Hringhorni is the name of Baldr's ship:"
+- lines: [gyl.49.42, gyl.49.42]
+  text: "it was greatest of all ships;"
+- lines: [gyl.49.43, gyl.49.43]
+  text: "the gods would have launched it and made Baldr's pyre thereon, but the ship stirred not forward."
+- lines: [gyl.49.44, gyl.49.44]
+  text: "Then word was sent to Jötunheim after that giantess who is called Hyrrokkin."
+- lines: [gyl.49.45, gyl.49.45]
+  text: "When she had come, riding a wolf and having a viper for bridle, then she leaped off the steed; and Odin called to four berserks to tend the steed; but they were not able to hold it until they had felled it."
+- lines: [gyl.49.46, gyl.49.46]
+  text: "Then Hyrrokkin went to the prow of the boat and thrust it out at the first push, so that fire burst from the rollers, and all lands trembled."
+- lines: [gyl.49.47, gyl.49.47]
+  text: "Thor became angry and clutched his hammer, and would straightway have broken her head, had not the gods prayed for peace for her."
+- lines: [gyl.49.48, gyl.49.48]
+  text: "\"Then was the body of Baldr borne out on shipboard; and when his wife, Nanna the daughter of Nep, saw that, straightway her heart burst with grief, and she died;"
+- lines: [gyl.49.49, gyl.49.49]
+  text: "she was borne to the pyre, and fire was kindled."
+- lines: [gyl.49.50, gyl.49.50]
+  text: "Then Thor stood by and hallowed the pyre with Mjöllnir;"
+- lines: [gyl.49.51, gyl.49.51]
+  text: "and before his feet ran a certain dwarf which was named Litr; Thor kicked at him with his foot and thrust him into the fire, and he burned."
+- lines: [gyl.49.52, gyl.49.52]
+  text: "People of many races visited this burning: First is to be told of Odin, how Frigg and the Valkyrs went with him, and his ravens;"
+- lines: [gyl.49.53, gyl.49.53]
+  text: "but Freyr drove in his chariot with the boar called Gold-Mane, or Fearful-Tusk, and Heimdallr rode the horse called Gold-Top, and Freyja drove her cats."
+- lines: [gyl.49.54, gyl.49.54]
+  text: "Thither came also much people of the Rime-Giants and the Hill-Giants."
+- lines: [gyl.49.55, gyl.49.55]
+  text: "Odin laid on the pyre that gold ring which is called Draupnir;"
+- lines: [gyl.49.56, gyl.49.56]
+  text: "this quality attended it, that every ninth night there dropped from it eight gold rings of equal weight."
+- lines: [gyl.49.57, gyl.49.57]
+  text: "Baldr's horse was led to the bale-fire with all his trappings."
+- lines: [gyl.49.58, gyl.49.58]
+  text: "\"Now this is to be told concerning Hermódr, that he rode nine nights through dark dales and deep, so that he saw not before he was come to the river Gjöll and rode onto the Gjöll-Bridge;"
+- lines: [gyl.49.59, gyl.49.59]
+  text: "which bridge is thatched with glittering gold."
+- lines: [gyl.49.60, gyl.49.60]
+  text: "Módgudr is the maiden called who guards the bridge;"
+- lines: [gyl.49.61, gyl.49.61]
+  text: "she asked him his name and race, saying that the day before there had ridden over the bridge five companies of dead men; but the bridge thunders no less under thee alone, and thou hast not the color of dead men."
+- lines: [gyl.49.62, gyl.49.62]
+  text: "Why ridest thou hither on Hel-way?'"
+- lines: [gyl.49.63, gyl.49.63]
+  text: "He answered: 'I am appointed to ride to Hel to seek out Baldr. Hast thou perchance seen Baldr on Hel-way?'"
+- lines: [gyl.49.64, gyl.49.64]
+  text: "She said that Baldr had ridden there over Gjöll's Bridge,—'but down and north lieth Hel-way.'"
+- lines: [gyl.49.65, gyl.49.65]
+  text: "'Then Hermódr rode on till he came to Hel-gate;"
+- lines: [gyl.49.66, gyl.49.66]
+  text: "he dismounted from his steed and made his girths fast, mounted and pricked him with his spurs; and the steed leaped so hard over the gate that he came nowise near to it."
+- lines: [gyl.49.67, gyl.49.67]
+  text: "Then Hermódr rode home to the hall and dismounted from his steed, went into the hall, and saw sitting there in the high-seat Baldr, his brother; and Hermódr tarried there overnight."
+- lines: [gyl.49.68, gyl.49.68]
+  text: "At morn Hermódr prayed Hel that Baldr might ride home with him, and told her how great weeping was among the Æsir."
+- lines: [gyl.49.69, gyl.49.69]
+  text: "But Hel said that in this wise it should be put to the test, whether Baldr were so all-beloved as had been said:"
+- lines: [gyl.49.70, gyl.49.70]
+  text: "'If all things in the world, quick and dead, weep for him, then he shall go back to the Æsir; but he shall remain with Hel if any gainsay it or will not weep.'"
+- lines: [gyl.49.71, gyl.49.71]
+  text: "Then Hermódr arose; but Baldr led him out of the hall, and took the ring Draupnir and sent it to Odin for a remembrance. And Nanna sent Frigg a linen smock, and yet more gifts,"
+- lines: [gyl.49.72, gyl.49.72]
+  text: "and to Fulla a golden finger-ring."
+- lines: [gyl.49.73, gyl.49.73]
+  text: "\"Then Hermódr rode his way back, and came into Ásgard, and told all those tidings which he had seen and heard."
+- lines: [gyl.49.74, gyl.49.74]
+  text: "Thereupon the Æsir sent over all the world messengers to pray that Baldr be wept out of Hel;"
+- lines: [gyl.49.75, gyl.49.75]
+  text: "and all men did this, and quick things, and the earth, and stones, and trees, and all metals,—even as thou must have seen that these things weep when they come out of frost and into the heat."
+- lines: [gyl.49.76, gyl.49.76]
+  text: "Then, when the messengers went home, having well wrought their errand, they found, in a certain cave, where a giantess sat:"
+- lines: [gyl.49.77, gyl.49.77]
+  text: "she called herself Thökk."
+- lines: [gyl.49.78, gyl.49.78]
+  text: "They prayed her to weep Baldr out of Hel;"
+- lines: [gyl.49.79, gyl.49.79]
+  text: "she answered:"
+- lines: [gyl.49.80, gyl.49.80]
+  text: "Thökk will weep"
+- lines: [gyl.49.81, gyl.49.81]
+  text: "waterless tears"
+- lines: [gyl.49.82, gyl.49.82]
+  text: "For Baldr's bale-fare;"
+- lines: [gyl.49.83, gyl.49.83]
+  text: "Living or dead,"
+- lines: [gyl.49.84, gyl.49.84]
+  text: "I loved not the churl's son;"
+- lines: [gyl.49.85, gyl.49.85]
+  text: "Let Hel hold to that she hath!"
+- lines: [gyl.49.86, gyl.49.86]
+  text: "And men deem that she who was there was Loki Laufeyarson, who hath wrought most ill among the Æsir.\""
+- lines: [gyl.50.1, gyl.50.1]
+  text: "Then said Gangleri: \"Exceeding much Loki had brought to pass, when he had first been cause that Baldr was slain, and then that he was not redeemed out of Hel."
+- lines: [gyl.50.2, gyl.50.2]
+  text: "Was any vengeance taken on him for this?\""
+- lines: [gyl.50.3, gyl.50.3]
+  text: "Hárr answered: \"This thing was repaid him in such wise that he shall remember it long."
+- lines: [gyl.50.4, gyl.50.4]
+  text: "When the gods had become as wroth with him as was to be looked for, he ran off and hid himself in a certain mountain; there he made a house with four doors,"
+- lines: [gyl.50.5, gyl.50.5]
+  text: "so that he could see out of the house in all directions. Often throughout the day he turned himself into the likeness of a salmon and hid himself in the place called Fránangr-Falls;"
+- lines: [gyl.50.6, gyl.50.6]
+  text: "then he would ponder what manner of wile the gods would devise to take him in the water-fall."
+- lines: [gyl.50.7, gyl.50.7]
+  text: "But when he sat in the house, he took twine of linen and knitted meshes as a net is made since; but a fire burned before him."
+- lines: [gyl.50.8, gyl.50.8]
+  text: "Then he saw that the Æsir were close upon him; and Odin had seen from Hlidskjálf where he was."
+- lines: [gyl.50.9, gyl.50.9]
+  text: "He leaped up at once and out into the river, but cast the net into the fire."
+- lines: [gyl.50.10, gyl.50.10]
+  text: "\"When the Æsir had come to the house, he went in first who was wisest of all, who is called Kvasir; and when he saw in the fire the white ash where the net had burned, then he perceived that that thing must be a device for catching fish, and told it to the Æsir."
+- lines: [gyl.50.11, gyl.50.11]
+  text: "Straightway they took hold, and made themselves a net after the pattern of the one which they perceived, by the burnt-out ashes, that Loki had made."
+- lines: [gyl.50.12, gyl.50.12]
+  text: "When the net was ready, then the Æsir went to the river and cast the net into the fall;"
+- lines: [gyl.50.13, gyl.50.13]
+  text: "Thor held one end of the net, and all of the Æsir held the other, and they drew the net. But Loki darted ahead and lay down between two stones;"
+- lines: [gyl.50.14, gyl.50.14]
+  text: "they drew the net over him, and perceived that something living was in front of it. A second time they went up to the fall and cast out the net, having bound it to something so heavy that nothing should be able to pass under it."
+- lines: [gyl.50.15, gyl.50.15]
+  text: "Then Loki swam ahead of the net;"
+- lines: [gyl.50.16, gyl.50.16]
+  text: "but when he saw that it was but a short distance to the sea, then he jumped up over the net-rope and ran into the fall."
+- lines: [gyl.50.17, gyl.50.17]
+  text: "Now the Æsir saw where he went, and went up again to the fall and divided the company into two parts, but Thor waded along in mid-stream; and so they went out toward the sea."
+- lines: [gyl.50.18, gyl.50.18]
+  text: "Now Loki saw a choice of two courses: it was a mortal peril to dash out into the sea; but this was the second—to leap over the net again. And so he did: be leaped as swiftly as he could over the net-cord."
+- lines: [gyl.50.19, gyl.50.19]
+  text: "Thor clutched at him and got hold of him, and he slipped in Thor's hand, so that the hand stopped at the tail; and for this reason the salmon has a tapering back."
+- lines: [gyl.50.20, gyl.50.20]
+  text: "\"Now Loki was taken truceless, and was brought with them into a certain cave."
+- lines: [gyl.50.21, gyl.50.21]
+  text: "Thereupon they took three flat stones, and set them on edge and drilled a hole in each stone."
+- lines: [gyl.50.22, gyl.50.22]
+  text: "Then were taken Loki's sons, Vili and Nari or Narfi;"
+- lines: [gyl.50.23, gyl.50.23]
+  text: "the Æsir changed Váli into the form of a wolf, and he tore asunder Narfi his brother."
+- lines: [gyl.50.24, gyl.50.24]
+  text: "And the Æsir took his entrails and bound Loki with them over the three stones:"
+- lines: [gyl.50.25, gyl.50.25]
+  text: "one stands under his shoulders, the second under his loins, the third under his boughs; and those bonds were turned to iron."
+- lines: [gyl.50.26, gyl.50.26]
+  text: "Then Skadi took a venomous serpent and fastened it up over him, so that the venom should drip from the serpent into his face. But Sigyn, his wife, stands near him and holds a basin under the venom-drops;"
+- lines: [gyl.50.27, gyl.50.27]
+  text: "and when the basin is full, she goes and pours out the venom, but in the meantime the venom drips into his face."
+- lines: [gyl.50.28, gyl.50.28]
+  text: "Then he writhes against it with such force that all the earth trembles:"
+- lines: [gyl.50.29, gyl.50.29]
+  text: "ye call that 'earthquakes.'"
+- lines: [gyl.50.30, gyl.50.30]
+  text: "There he lies in bonds till the Weird of the Gods.\""
+- lines: [gyl.51.1, gyl.51.1]
+  text: "Then said Gangleri: \"What tidings are to be told concerning the Weird of the Gods?"
+- lines: [gyl.51.2, gyl.51.2]
+  text: "Never before have I heard aught said of this.\""
+- lines: [gyl.51.3, gyl.51.3]
+  text: "Hárr answered: \"Great tidings are to be told of it, and much. The first is this, that there shall come that winter which is called the Awful Winter:"
+- lines: [gyl.51.4, gyl.51.4]
+  text: "in that time snow shall drive from all quarters;"
+- lines: [gyl.51.5, gyl.51.5]
+  text: "frosts shall be great then, and winds sharp;"
+- lines: [gyl.51.6, gyl.51.6]
+  text: "there shall be no virtue in the sun."
+- lines: [gyl.51.7, gyl.51.7]
+  text: "Those winters shall proceed three in succession, and no summer between; but first shall come three other winters, such that over all the world there shall be mighty battles."
+- lines: [gyl.51.8, gyl.51.8]
+  text: "In that time brothers shall slay each other for greed's sake, and none shall spare father or son in manslaughter and in incest;"
+- lines: [gyl.51.9, gyl.51.9]
+  text: "so it says in Völuspá:"
+- lines: [gyl.51.10, gyl.51.11]
+  text: "Brothers shall strive  and slaughter each other;"
+- lines: [gyl.51.12, gyl.51.13]
+  text: "Own sisters' children  shall sin together;"
+- lines: [gyl.51.14, gyl.51.15]
+  text: "Ill days among men,  many a whoredom:"
+- lines: [gyl.51.16, gyl.51.17]
+  text: "An axe-age, a sword-age,  shields shall be cloven;"
+- lines: [gyl.51.18, gyl.51.19]
+  text: "A wind-age, a wolf-age,  ere the world totters."
+- lines: [gyl.51.20, gyl.51.20]
+  text: "Then shall happen what seems great tidings: the Wolf shall swallow the sun; and this shall seem to men a great harm."
+- lines: [gyl.51.21, gyl.51.21]
+  text: "Then the other wolf shall seize the moon, and he also shall work great ruin;"
+- lines: [gyl.51.22, gyl.51.22]
+  text: "the stars shall vanish from the heavens."
+- lines: [gyl.51.23, gyl.51.23]
+  text: "Then shall come to pass these tidings also: all the earth shall tremble so, and the crags, that trees shall be torn up from the earth, and the crags fall to ruin; and all fetters and bonds shall be broken and rent."
+- lines: [gyl.51.24, gyl.51.24]
+  text: "Then shall Fenris-Wolf get loose;"
+- lines: [gyl.51.25, gyl.51.25]
+  text: "then the sea shall gush forth upon the land, because the Midgard Serpent stirs in giant wrath and advances up onto the land."
+- lines: [gyl.51.26, gyl.51.26]
+  text: "Then that too shall happen, that Naglfar shall be loosened, the ship which is so named."
+- lines: [gyl.51.27, gyl.51.27]
+  text: "(It is made of dead men's nails; wherefore a warning is desirable, that if a man die with unshorn nails, that man adds much material to the ship Naglfar, which gods and men were fain to have finished late.)"
+- lines: [gyl.51.28, gyl.51.28]
+  text: "Yet in this sea-flood Naglfar shall float."
+- lines: [gyl.51.29, gyl.51.30]
+  text: "Hrymr is the name of the giant who steers Naglfar. Fenris-Wolf shall advance with gaping mouth, and his lower jaw shall be against the earth, but the upper against heaven,—he would gape yet more if there were room for it;"
+- lines: [gyl.51.31, gyl.51.31]
+  text: "fires blaze from his eyes and nostrils."
+- lines: [gyl.51.32, gyl.51.32]
+  text: "The Midgard Serpent shall blow venom so that he shall sprinkle all the air and water; and he is very terrible, and shall be on one side of the Wolf."
+- lines: [gyl.51.33, gyl.51.33]
+  text: "In this din shall the heaven be cloven, and the Sons of Múspell ride thence:"
+- lines: [gyl.51.34, gyl.51.34]
+  text: "Surtr shall ride first, and both before him and after him burning fire;"
+- lines: [gyl.51.35, gyl.51.35]
+  text: "his sword is exceeding good:"
+- lines: [gyl.51.36, gyl.51.36]
+  text: "from it radiance shines brighter than from the sun;"
+- lines: [gyl.51.37, gyl.51.37]
+  text: "when they ride over Bifröst, then the bridge shall break, as has been told before."
+- lines: [gyl.51.38, gyl.51.38]
+  text: "The Sons of Múspell shall go forth to that field which is called Vígrídr,"
+- lines: [gyl.51.39, gyl.51.39]
+  text: "thither shall come Fenris-Wolf also and the Midgard Serpent;"
+- lines: [gyl.51.40, gyl.51.40]
+  text: "then Loki and Hrymr shall come there also, and with him all the Rime-Giants. All the champions of Hel follow Loki;"
+- lines: [gyl.51.41, gyl.51.41]
+  text: "and the Sons of Múspell shall have a company by themselves, and it shall be very bright."
+- lines: [gyl.51.42, gyl.51.42]
+  text: "The field Vígrídr is a hundred leagues wide each way."
+- lines: [gyl.51.43, gyl.51.43]
+  text: "\"When these tidings come to pass, then shall Heimdallr rise up and blow mightily in the Gjallar-Horn, and awaken all the gods; and they shall hold council together."
+- lines: [gyl.51.44, gyl.51.44]
+  text: "Then Odin shall ride to Mímir's Well and take counsel of Mímir for himself and his host."
+- lines: [gyl.51.45, gyl.51.45]
+  text: "Then the Ash of Yggdrasill shall tremble, and nothing then shall be without fear in heaven or in earth."
+- lines: [gyl.51.46, gyl.51.46]
+  text: "Then shall the Æsir put on their war-weeds, and all the Champions, and advance to the field:"
+- lines: [gyl.51.47, gyl.51.47]
+  text: "Odin rides first with the gold helmet and a fair birnie, and his spear, which is called Gungnir."
+- lines: [gyl.51.48, gyl.51.48]
+  text: "He shall go forth against Fenris-Wolf, and Thor stands forward on his other side, and can be of no avail to him, because he shall have his hands full to fight against the Midgard Serpent."
+- lines: [gyl.51.49, gyl.51.49]
+  text: "Freyr shall contend with Surtr, and a hard encounter shall there be between them before Freyr falls:"
+- lines: [gyl.51.50, gyl.51.50]
+  text: "it is to be his death that he lacks that good sword of his, which he gave to Skírnir."
+- lines: [gyl.51.51, gyl.51.51]
+  text: "Then shall the dog Garmr be loosed, which is bound before Gnipa's Cave:"
+- lines: [gyl.51.52, gyl.51.52]
+  text: "he is the greatest monster;"
+- lines: [gyl.51.53, gyl.51.53]
+  text: "he shall do battle with Týr, and each become the other's slayer."
+- lines: [gyl.51.54, gyl.51.54]
+  text: "Thor shall put to death the Midgard Serpent, and shall stride away nine paces from that spot;"
+- lines: [gyl.51.55, gyl.51.55]
+  text: "then shall he fall dead to the earth, because of the venom which the Snake has blown at him."
+- lines: [gyl.51.56, gyl.51.56]
+  text: "The Wolf shall swallow Odin;"
+- lines: [gyl.51.57, gyl.51.57]
+  text: "that shall be his ending"
+- lines: [gyl.51.58, gyl.51.58]
+  text: "But straight thereafter shall Vídarr stride forth and set one foot upon the lower jaw of the Wolf:"
+- lines: [gyl.51.59, gyl.51.59]
+  text: "on that foot he has the shoe, materials for which have been gathering throughout all time."
+- lines: [gyl.51.60, gyl.51.60]
+  text: "(They are the scraps of leather which men cut out of their shoes at toe or heel;"
+- lines: [gyl.51.61, gyl.51.61]
+  text: "therefore he who desires in his heart to come to the Æsir's help should cast those scraps away.)"
+- lines: [gyl.51.62, gyl.51.62]
+  text: "With one hand he shall seize the Wolf's upper jaw and tear his gullet asunder; and that is the death of the Wolf."
+- lines: [gyl.51.63, gyl.51.63]
+  text: "Loki shall have battle with Heimdallr, and each be the slayer of the other."
+- lines: [gyl.51.64, gyl.51.64]
+  text: "Then straightway shall Surtr cast fire over the earth and burn all the world;"
+- lines: [gyl.51.65, gyl.51.65]
+  text: "so is said in Völuspá:"
+- lines: [gyl.51.66, gyl.51.67]
+  text: "High blows Heimdallr,  the horn is aloft;"
+- lines: [gyl.51.68, gyl.51.69]
+  text: "Odin communes  with Mimir's head;"
+- lines: [gyl.51.70, gyl.51.71]
+  text: "Trembles Yggdrasill's  towering Ash;"
+- lines: [gyl.51.72, gyl.51.73]
+  text: "The old tree wails  when the Ettin is loosed."
+- lines: [gyl.51.74, gyl.51.75]
+  text: "What of the Æsir?  What of the Elf-folk?"
+- lines: [gyl.51.76, gyl.51.77]
+  text: "All Jötunheim echoes,  the Æsir are at council;"
+- lines: [gyl.51.78, gyl.51.79]
+  text: "The dwarves are groaning  before their stone doors,"
+- lines: [gyl.51.80, gyl.51.81]
+  text: "Wise in rock-walls;  wit ye yet, or what?"
+- lines: [gyl.51.82, gyl.51.83]
+  text: "Hrymr sails from the east,  the sea floods onward;"
+- lines: [gyl.51.84, gyl.51.85]
+  text: "The monstrous Beast  twists in mighty wrath;"
+- lines: [gyl.51.86, gyl.51.87]
+  text: "The Snake beats the waves,  the Eagle is screaming;"
+- lines: [gyl.51.88, gyl.51.89]
+  text: "The gold-neb tears corpses,  Naglfar is loosed."
+- lines: [gyl.51.90, gyl.51.91]
+  text: "From the east sails the keel;  come now Múspell's folk"
+- lines: [gyl.51.92, gyl.51.93]
+  text: "Over the sea-waves,  and Loki steereth;"
+- lines: [gyl.51.94, gyl.51.95]
+  text: "There are the warlocks  all with the Wolf,—"
+- lines: [gyl.51.96, gyl.51.97]
+  text: "With them is the brother  of Býleistr faring."
+- lines: [gyl.51.98, gyl.51.99]
+  text: "Surtr fares from southward  with switch-eating flame;"
+- lines: [gyl.51.100, gyl.51.101]
+  text: "On his sword shimmers  the sun of the war-gods;"
+- lines: [gyl.51.102, gyl.51.103]
+  text: "The rocks are falling,  and fiends are reeling,"
+- lines: [gyl.51.104, gyl.51.105]
+  text: "Heroes tread Hel-way,  heaven is cloven."
+- lines: [gyl.51.106, gyl.51.107]
+  text: "Then to the Goddess  a second grief cometh,"
+- lines: [gyl.51.108, gyl.51.109]
+  text: "When Odin fares  to fight with the Wolf,"
+- lines: [gyl.51.110, gyl.51.111]
+  text: "And Beli's slayer,  the bright god, with Surtr;"
+- lines: [gyl.51.112, gyl.51.113]
+  text: "There must fall  Frigg's beloved."
+- lines: [gyl.51.114, gyl.51.115]
+  text: "Odin's son goeth  to strife with the Wolf,—"
+- lines: [gyl.51.116, gyl.51.117]
+  text: "Vídarr, speeding  to meet the slaughter-beast;"
+- lines: [gyl.51.118, gyl.51.121]
+  text: |-
+    The sword in his hand  to the heart he thrusteth
+    Of the fiend's offspring; avenged is his Father.
+- lines: [gyl.51.122, gyl.51.123]
+  text: "Now goeth Hlödyn's  glorious son"
+- lines: [gyl.51.124, gyl.51.125]
+  text: "Not in flight from the Serpent,  of fear unheeding;"
+- lines: [gyl.51.126, gyl.51.127]
+  text: "All the earth's offspring  must empty the homesteads,"
+- lines: [gyl.51.128, gyl.51.129]
+  text: "When furiously smiteth  Midgard's defender."
+- lines: [gyl.51.130, gyl.51.131]
+  text: "The sun shall be darkened,  earth sinks in the sea,—"
+- lines: [gyl.51.132, gyl.51.133]
+  text: "Glide from the heaven  the glittering stars;"
+- lines: [gyl.51.134, gyl.51.135]
+  text: "Smoke-reek rages  and reddening fire:"
+- lines: [gyl.51.136, gyl.51.137]
+  text: "The high heat licks  against heaven itself."
+- lines: [gyl.51.138, gyl.51.138]
+  text: "And here it says yet so:"
+- lines: [gyl.51.139, gyl.51.140]
+  text: "Vígrídr hight the field  where in fight shall meet"
+- lines: [gyl.51.141, gyl.51.141]
+  text: "Surtr and the cherished gods;"
+- lines: [gyl.51.142, gyl.51.143]
+  text: "An hundred leagues  it has on each side:"
+- lines: [gyl.51.144, gyl.51.144]
+  text: "Unto them that field is fated.\""
+- lines: [gyl.52.1, gyl.52.1]
+  text: "Then said Gangleri: \"What shall come to pass afterward, when all the world is burned, and dead are all the gods and all the champions and all mankind?"
+- lines: [gyl.52.2, gyl.52.2]
+  text: "Have ye not said before, that every man shall live in some world throughout all ages?\""
+- lines: [gyl.52.3, gyl.52.3]
+  text: "Then Thridi answered: \"In that time the good abodes shall be many, and many the ill;"
+- lines: [gyl.52.4, gyl.52.4]
+  text: "then it shall be best to be in Gimlé in Heaven. Moreover, there is plenteous abundance of good drink, for them that esteem that a pleasure, in the hall which is called Brimir:"
+- lines: [gyl.52.5, gyl.52.5]
+  text: "it stands in Ókólnir."
+- lines: [gyl.52.6, gyl.52.6]
+  text: "That too is a good hall which stands in Nida Fells, made of red gold;"
+- lines: [gyl.52.7, gyl.52.7]
+  text: "its name is Sindri."
+- lines: [gyl.52.8, gyl.52.8]
+  text: "In these halls shall dwell good men and pure in heart."
+- lines: [gyl.52.9, gyl.52.9]
+  text: "\"On Nástrand is a great hall and evil, and its doors face to the north:"
+- lines: [gyl.52.10, gyl.52.10]
+  text: "it is all woven of serpent-backs like a wattle-house; and all the snake-heads turn into the house and blow venom, so that along the hall run rivers of venom; and they who have broken oaths, and murderers, wade those rivers, even as it says here:"
+- lines: [gyl.52.11, gyl.52.12]
+  text: "I know a hall standing  far from the sun,"
+- lines: [gyl.52.13, gyl.52.14]
+  text: "In Nástrand: the doors;  to northward are turned;"
+- lines: [gyl.52.15, gyl.52.16]
+  text: "Venom-drops fill  down from the roof-holes;"
+- lines: [gyl.52.17, gyl.52.18]
+  text: "That hall is bordered  with backs of serpents."
+- lines: [gyl.52.19, gyl.52.20]
+  text: "There are doomed to wade  the weltering streams"
+- lines: [gyl.52.21, gyl.52.22]
+  text: "Men that are mansworn,  and they that murderers are."
+- lines: [gyl.52.23, gyl.52.23]
+  text: "But it is worst in Hvergelmir:"
+- lines: [gyl.52.24, gyl.52.25]
+  text: "There the cursed snake  tears dead men's corpses.\""
+- lines: [gyl.53.1, gyl.53.1]
+  text: "Then spake Gangleri: \"Shall any of the gods live then, or shall there be then any earth or heaven?\""
+- lines: [gyl.53.2, gyl.53.2]
+  text: "Hárr answered: \"In that time the earth shall emerge out of the sea, and shall then be green and fair;"
+- lines: [gyl.53.3, gyl.53.3]
+  text: "then shall the fruits of it be brought forth unsown."
+- lines: [gyl.53.4, gyl.53.4]
+  text: "Vídarr and Váli shall be living, inasmuch as neither sea nor the fire of Surtr shall have harmed them; and they shall dwell at Ida-Plain, where Ásgard was before. And then the sons of Thor, Módi and Magni, shall come there, and they shall have Mjöllnir there."
+- lines: [gyl.53.5, gyl.53.5]
+  text: "After that Baldr shall come thither, and Hödr, from Hel; then all shall sit down together and hold speech with one another, and call to mind their secret wisdom, and speak of those happenings which have been before: of the Midgard Serpent and of Fenris-Wolf."
+- lines: [gyl.53.6, gyl.53.6]
+  text: "Then they shall find in the grass those golden chess-pieces which the Æsir had had;"
+- lines: [gyl.53.7, gyl.53.7]
+  text: "thus is it said:"
+- lines: [gyl.53.8, gyl.53.9]
+  text: "In the deities' shrines  shall dwell Vídarr and Váli,"
+- lines: [gyl.53.10, gyl.53.10]
+  text: "When the Fire of Surtr is slackened;"
+- lines: [gyl.53.11, gyl.53.12]
+  text: "Módi and Magni  shall have Mjöllnir"
+- lines: [gyl.53.13, gyl.53.13]
+  text: "At the ceasing of Thor's strife."
+- lines: [gyl.53.14, gyl.53.14]
+  text: "In the place called Hoddmímir's Holt there shall lie hidden during the Fire of Surtr two of mankind, who are called thus: Líf and Lífthrasir, and for food they shall have the morning-dews. From these folk shall come so numerous an offspring that all the world shall be peopled, even as is said here:"
+- lines: [gyl.53.15, gyl.53.16]
+  text: "Líf and Lífthrasir,  these shall lurk hidden"
+- lines: [gyl.53.17, gyl.53.17]
+  text: "In the Holt of Hoddmímir;"
+- lines: [gyl.53.18, gyl.53.19]
+  text: "The morning dews  their meat shall be;"
+- lines: [gyl.53.20, gyl.53.20]
+  text: "Thence are gendered the generations."
+- lines: [gyl.53.21, gyl.53.21]
+  text: "And it may seem wonderful to thee, that the sun shall have borne a daughter not less fair than herself; and the daughter shall then tread in the steps of her mother, as is said here:"
+- lines: [gyl.53.22, gyl.53.23]
+  text: "The Elfin-beam  shall bear a daughter,"
+- lines: [gyl.53.24, gyl.53.24]
+  text: "Ere Fenris drags her forth;"
+- lines: [gyl.53.25, gyl.53.27]
+  text: |-
+    That maid shall go,  when the great gods die,
+    To ride her mother's road.
+- lines: [gyl.53.28, gyl.53.28]
+  text: "But now, if thou art able to ask yet further, then indeed I know not whence answer shall come to thee, for I never heard any man tell forth at greater length the course of the world; and now avail thyself of that which thou hast heard.\""
+- lines: [gyl.54.1, gyl.54.1]
+  text: "Thereupon Gangleri heard great noises on every side of him;"
+- lines: [gyl.54.2, gyl.54.2]
+  text: "and then, when he had looked about him more, lo, he stood out of doors on a level plain, and saw no hall there and no castle."
+- lines: [gyl.54.3, gyl.54.3]
+  text: "Then he went his way forth and came home into his kingdom, and told those tidings which he had seen and heard; and after him each man told these tales to the other."
+- lines: [gyl.54.4, gyl.54.4]
+  text: "But the Æsir sat them down to speak together, and took counsel and recalled all these tales which had been told to him. And they gave these same names that were named before to those men and places that were there,"
+- lines: [gyl.54.5, gyl.54.5]
+  text: "to the end that when long ages should have passed away, men should not doubt thereof, that those Æsir that were but now spoken of, and these to whom the same names were then given, were all one."
+- lines: [gyl.54.6, gyl.54.6]
+  text: "There Thor was so named, and he is the old Ása-Thor."

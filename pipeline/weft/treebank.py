@@ -209,11 +209,37 @@ def load_stream(tb_path: Path, book: int, first: int, last: int) -> list[dict]:
                     continue
                 words.append({"sentence": el.get("id"), "word": w.get("id"), "form": w.get("form"),
                               "lemma": w.get("lemma"), "postag": w.get("postag"),
-                              "relation": w.get("relation"), "head": w.get("head")})
+                              "relation": w.get("relation"), "head": w.get("head"), "span": r})
         elif started:
             break
         el.clear()
     return words
+
+
+def stream_covers(stream: list[dict], book: int, line: int) -> bool:
+    """Whether any treebank sentence in the stream cites this line. The LDT annotates selections
+    (Metamorphoses 1.1-9, then 1.163-287 and 1.291-778), so a line in a gap must take no words, or the
+    next selection's words are paired with the lines before it."""
+    return any(w["span"][0] <= (book, line) <= w["span"][1] for w in stream if w.get("span"))
+
+
+def resync_line(tokens: list[str], stream: list[dict], cursor: int, window: int = 60) -> tuple[int, str | None]:
+    """Re-anchor the stream at the start of a line. Where the two texts differ by more than the few words
+    reconcile_stream skips (Perseus lat2 prints a doublet line at Met. 1.546 that the LDT's text lacks), the
+    cursor is left in the wrong place for every line after. If the line's first two words do not stand at
+    the cursor, look for them as consecutive treebank words within `window` words ahead, then behind, and
+    move there. Returns the cursor and a failure note, or None when nothing moved."""
+    words = [_norm(comparable(t)).strip(_EDGE) for t in tokens if _letters(t)]
+    if len(words) < 2 or cursor >= len(stream):
+        return cursor, None
+    at = lambda c: 0 <= c and c + 1 < len(stream) and _norm(stream[c]["form"]) == words[0] \
+        and _norm(stream[c + 1]["form"]) == words[1]
+    if at(cursor) or _norm(stream[cursor]["form"]) == words[0]:
+        return cursor, None
+    for d in list(range(1, window + 1)) + [-d for d in range(1, window + 1)]:
+        if at(cursor + d):
+            return cursor + d, f"stream-resync:{d:+d} words at {words[0]} {words[1]}"
+    return cursor, None
 
 
 def _bare(lemma: str) -> str:
@@ -231,14 +257,9 @@ def _letters(s: str) -> str:
 
 def _crasis(tok: str, first: str, second: str) -> bool:
     """A printed crasis (κἀκεῖνα) against GLAUx's split (κ- + ἐκεῖνα): the first part's consonants begin
-    the word, and the second part's letters after its first vowel end it; where that vowel opens a diphthong the
-    whole diphthong merges (ἐγᾦμαι = ἐγώ- + οἶμαι)."""
+    the word, and the second part's letters after its first vowel end it."""
     t, a, b = _letters(tok), _letters(first), _letters(second)
-    tail = t.endswith(b[1:]) or (len(b) > 3 and b[1] in "ιυ" and t.endswith(b[2:]))
-    return bool(a) and t.startswith(a) and len(b) > 2 and tail and len(t) <= len(a) + len(b) + 1   # τοὐναντίον = τ- + ἐναντίον
-
-
-_EDGE = "ʽʼ·’‘“”᾿῾\u00a0 ;,.:!?—"
+    return bool(a) and t.startswith(a) and len(b) > 2 and t.endswith(b[1:]) and len(t) <= len(a) + len(b)
 
 
 def reconcile_stream(tokens: list[str], stream: list[dict], cursor: int) -> tuple[list[dict | None], list[str], int]:
@@ -249,34 +270,10 @@ def reconcile_stream(tokens: list[str], stream: list[dict], cursor: int) -> tupl
     recorded beside it."""
     pairs: list[dict | None] = []
     fails: list[str] = []
-    for i, tok in enumerate(tokens):
+    for tok in tokens:
         t = _norm(comparable(tok))
         w0 = stream[cursor] if cursor < len(stream) else None
         w1 = stream[cursor + 1] if cursor + 1 < len(stream) else None
-        if w0 and _norm(w0["form"]) != t and _norm(w0["form"]) == t.strip(_EDGE):
-            t = t.strip(_EDGE)        # quotation marks, or a stop, printed against the word: the word is the treebank's
-        if not _letters(tok) and not (w0 and _norm(w0["form"]) == t):
-            # an editorial sign printed as a word (the obelus †): the treebank has no word for it, and it
-            # must not take one, or every word after it is paired one place off
-            fails.append(f"form-mismatch:{tok}|(sign)")
-            pairs.append(None)
-            continue
-        if w0 and _norm(w0["form"]) != t:
-            # resynchronise after a difference between the two texts: the treebank has up to three words the
-            # edition lacks (skip them), or the edition has a word the treebank lacks (take none)
-            k = next((k for k in (1, 2, 3) if cursor + k < len(stream) and _norm(stream[cursor + k]["form"]) == t), 0)
-            nxt = _norm(comparable(tokens[i + 1])) if i + 1 < len(tokens) else None
-            joined = w1 and (_norm(w0["form"]) + _norm(w1["form"]) == t or _norm(w1["form"]) + _norm(w0["form"]) == t
-                             or ((w0["form"] or "").endswith("-") and _crasis(t, w0["form"], w1["form"])))
-            if not joined and k and nxt != _norm(w0["form"]):
-                fails.append(f"treebank-extra:{' '.join(stream[cursor + j]['form'] for j in range(k))}")
-                cursor += k
-                w0 = stream[cursor]
-                w1 = stream[cursor + 1] if cursor + 1 < len(stream) else None
-            elif not joined and not k and nxt is not None and nxt == _norm(w0["form"]):
-                fails.append(f"form-mismatch:{tok}|(none)")
-                pairs.append(None)
-                continue
         if w0 and _norm(w0["form"]) == t:
             pairs.append(dict(w0, lemma=_bare(w0["lemma"]), ref=f"{w0['sentence']}/{w0['word']}"))
             cursor += 1

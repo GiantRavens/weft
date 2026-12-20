@@ -1,14 +1,80 @@
 run:
   weft: 0.1.0
   book: 1
-  lines: 1-9
+  lines: 1-779
 counts:
-  lines: 9
-  tokens: 62
-failures: {}
-samples: {}
-failure_rate: {}
-shift_left: []
+  lines: 779
+  tokens: 5093
+failures:
+  no-treebank-line: 162
+  no-treebank-word: 1047
+  quantity-unknown: 32
+  treebank-extra: 19
+  morph-empty-declinable: 15
+  stream-resync: 34
+  form-mismatch: 18
+metre_licences:
+  metre-spondaic-fifth: 6
+  metre-lengthening: 31
+  metre-eu-diphthong: 5
+  metre-long-before-vowel: 3
+  metre-ending-long: 2
+  metre-hiatus: 1
+  metre-synizesis: 1
+  metre-i-vocalic: 4
+samples:
+  no-treebank-line:
+  - 1.10 1.10
+  - 1.11 1.11
+  - 1.12 1.12
+  - 1.13 1.13
+  - 1.14 1.14
+  no-treebank-word:
+  - 1.10 nullus
+  - 1.10 adhuc
+  - 1.10 mundo
+  - 1.10 praebebat
+  - 1.10 lumina
+  quantity-unknown:
+  - 1.12 aere
+  - 1.23 aere
+  - 1.31 coercuit
+  - 1.61 Nabataeaque
+  - 1.64 Scythiam
+  treebank-extra:
+  - 1.180 ,
+  - 1.307 que Quaesitis
+  - 1.327 ,
+  - 1.464 [0] [1] [2]
+  - 1.498 [1] [0]
+  morph-empty-declinable:
+  - 1.183 centum (m--------)
+  - 1.325 tot (m--------)
+  - 1.325 milibus (m--------)
+  - 1.326 tot (m--------)
+  - 1.326 milibus (m--------)
+  stream-resync:
+  - 1.194 +1 words at quos quoniam
+  - 1.214 +1 words at longa mora
+  - 1.222 +1 words at mox ait
+  - 1.237 +1 words at fit lupus
+  - 1.240 +1 words at occidit una
+  form-mismatch:
+  - 1.307 Quaesitisque|[0]
+  - 1.546 tellus|mutando
+  - 1.546 aut|perde
+  - 1.546 hisce|figuram
+  - 1.546 vel|Vix
+failure_rate:
+  no-treebank-line: 0.032
+  no-treebank-word: 0.206
+  quantity-unknown: 0.006
+  treebank-extra: 0.004
+  morph-empty-declinable: 0.003
+  stream-resync: 0.007
+  form-mismatch: 0.004
+shift_left:
+- no-treebank-word
 predicted_gaps:
 - Latin never marks vowel length; stress needs it; every word must be in the quantity table
 - treebank has no per-word line cites; stream alignment against the edition
@@ -16,3 +82,5 @@ predicted_gaps:
 - treebank lemmas carry homograph numbers (animus1); stripped for display
 - verse elision (mare et) is not modeled in per-word sound
 - treebank is on perseus-lat1, edition is lat2; expect form differences
+- the treebank annotates selections of book 1 (1.1-9, 1.163-287, 1.291-534, 1.539-778) and lacks the lat2 doublet line 1.546; the other lines take lemma and morphology by hand against Lewis and Short in
+  curated/, marked draft (draft.py flags them no-treebank-line)

@@ -1,0 +1,738 @@
+# Odyssey 1.11-95: hand gloss and treebank corrections. Wins over gen/ on conflict.
+- by: Claude Opus 5.5 (Weft), for review by Skip and a scholar
+  date: 2026-12-20
+  why: "hand gloss of 1.11-95, same conventions as the proem and Iliad book 1"
+  status: draft
+  set:
+    od.1.11.1: {gloss: "then"}   # ἔνθʼ
+    od.1.11.2: {gloss: "others"}   # ἄλλοι
+    od.1.11.3: {gloss: "on-the-one-hand"}   # μὲν
+    od.1.11.4: {gloss: "all"}   # πάντες
+    od.1.11.5: {gloss: "as-many-as"}   # ὅσοι
+    od.1.11.6: {gloss: "they-escaped"}   # φύγον
+    od.1.11.7: {gloss: "sheer"}   # αἰπὺν
+    od.1.11.8: {gloss: "destruction"}   # ὄλεθρον
+
+    od.1.12.1: {gloss: "at-home"}   # οἴκοι
+    od.1.12.2: {gloss: "they-were"}   # ἔσαν
+    od.1.12.3: {gloss: "war"}   # πόλεμόν
+    od.1.12.4: {gloss: "both"}   # τε
+    od.1.12.5: {gloss: "having-escaped"}   # πεφευγότες
+    od.1.12.6: {gloss: "and"}   # ἠδὲ
+    od.1.12.7: {gloss: "sea"}   # θάλασσαν
+
+    od.1.13.1: {gloss: "him"}   # τὸν
+    od.1.13.2: {gloss: "but"}   # δʼ
+    od.1.13.3: {gloss: "alone"}   # οἶον
+    od.1.13.4: {gloss: "for-homecoming"}   # νόστου
+    od.1.13.5: {gloss: "longing-for"}   # κεχρημένον: perfect participle of χράω, "in want of, longing for"
+    od.1.13.6: {gloss: "and"}   # ἠδὲ
+    od.1.13.7: {gloss: "for-wife"}   # γυναικὸς
+
+    od.1.14.1: {gloss: "nymph"}   # νύμφη
+    od.1.14.2: {gloss: "queenly"}   # πότνιʼ
+    od.1.14.3: {gloss: "was-holding-back"}   # ἔρυκε
+    od.1.14.4: {gloss: "Calypso"}   # Καλυψὼ
+    od.1.14.5: {gloss: "bright"}   # δῖα
+    od.1.14.6: {gloss: "of-goddesses"}   # θεάων
+
+    od.1.15.1: {gloss: "in"}   # ἐν
+    od.1.15.2: {gloss: "caves"}   # σπέσσι
+    od.1.15.3: {gloss: "hollow"}   # γλαφυροῖσι
+    od.1.15.4: {gloss: "desiring"}   # λιλαιομένη
+    od.1.15.5: {gloss: "husband"}   # πόσιν: πόσις "husband" (reuse.tsv "for-drink" is the other πόσις)
+    od.1.15.6: {gloss: "to-be"}   # εἶναι
+
+    od.1.16.1: {gloss: "but"}   # ἀλλʼ
+    od.1.16.2: {gloss: "when"}   # ὅτε
+    od.1.16.3: {gloss: "indeed"}   # δὴ
+    od.1.16.4: {gloss: "year"}   # ἔτος
+    od.1.16.5: {gloss: "came"}   # ἦλθε
+    od.1.16.6: {gloss: "revolving"}   # περιπλομένων
+    od.1.16.7: {gloss: "of-years"}   # ἐνιαυτῶν
+
+    od.1.17.1: {gloss: "in-which"}   # τῷ
+    od.1.17.2: {gloss: "for-him"}   # οἱ
+    od.1.17.3: {gloss: "spun"}   # ἐπεκλώσαντο
+    od.1.17.4: {gloss: "gods"}   # θεοὶ
+    od.1.17.5: {gloss: "homeward"}   # οἶκόνδε
+    od.1.17.6: {gloss: "to-go-home"}   # νέεσθαι
+
+    od.1.18.1: {gloss: "to"}   # εἰς
+    od.1.18.2: {gloss: "Ithaca"}   # Ἰθάκην
+    od.1.18.3: {gloss: "not-even"}   # οὐδʼ
+    od.1.18.4: {gloss: "there"}   # ἔνθα
+    od.1.18.5: {gloss: "having-escaped"}   # πεφυγμένος
+    od.1.18.6: {gloss: "he-was"}   # ἦεν
+    od.1.18.7: {gloss: "of-trials"}   # ἀέθλων
+
+    od.1.19.1: {gloss: "even"}   # καὶ
+    od.1.19.2: {gloss: "among"}   # μετὰ
+    od.1.19.3: {gloss: "his-own"}   # οἷσι
+    od.1.19.4: {gloss: "dear-ones"}   # φίλοισι
+    od.1.19.5: {gloss: "gods"}   # θεοὶ
+    od.1.19.6: {gloss: "and"}   # δʼ
+    od.1.19.7: {gloss: "pitied"}   # ἐλέαιρον
+    od.1.19.8: {gloss: "all"}   # ἅπαντες
+
+    od.1.20.1: {gloss: "apart-from"}   # νόσφι
+    od.1.20.2: {gloss: "Poseidon"}   # Ποσειδάωνος
+    od.1.20.3: {gloss: "he"}   # ὁ
+    od.1.20.4: {gloss: "but"}   # δʼ
+    od.1.20.5: {gloss: "unceasingly"}   # ἀσπερχὲς
+    od.1.20.6: {gloss: "raged"}   # μενέαινεν
+
+    od.1.21.1: {gloss: "at-godlike"}   # ἀντιθέῳ
+    od.1.21.2: {gloss: "Odysseus"}   # Ὀδυσῆι
+    od.1.21.3: {gloss: "before"}   # πάρος
+    od.1.21.4: {gloss: "his-own"}   # ἣν
+    od.1.21.5: {gloss: "land"}   # γαῖαν
+    od.1.21.6: {gloss: "to-reach"}   # ἱκέσθαι
+
+    od.1.22.1: {gloss: "but"}   # ἀλλʼ
+    od.1.22.2: {gloss: "he"}   # ὁ
+    od.1.22.3: {gloss: "on-the-one-hand"}   # μὲν
+    od.1.22.4: {gloss: "Ethiopians"}   # Αἰθίοπας
+    od.1.22.5: {gloss: "went-among"}   # μετεκίαθε
+    od.1.22.6: {gloss: "far-off"}   # τηλόθʼ
+    od.1.22.7: {gloss: "being"}   # ἐόντας
+
+    od.1.23.1: {gloss: "Ethiopians"}   # Αἰθίοπας
+    od.1.23.2: {gloss: "who"}   # τοὶ
+    od.1.23.3: {gloss: "in-two"}   # διχθὰ
+    od.1.23.4: {gloss: "are-divided"}   # δεδαίαται
+    od.1.23.5: {gloss: "farthest"}   # ἔσχατοι
+    od.1.23.6: {gloss: "of-men"}   # ἀνδρῶν
+
+    od.1.24.1: {gloss: "some"}   # οἱ
+    od.1.24.2: {gloss: "on-the-one-hand"}   # μὲν
+    od.1.24.3: {gloss: "setting"}   # δυσομένου
+    od.1.24.4: {gloss: "of-Hyperion"}   # Ὑπερίονος
+    od.1.24.5: {gloss: "others"}   # οἱ
+    od.1.24.6: {gloss: "and"}   # δʼ
+    od.1.24.7: {gloss: "rising"}   # ἀνιόντος
+
+    od.1.25.1: {gloss: "receiving"}   # ἀντιόων: sense "receiving, partaking of" (reuse.tsv "sharing" at Il. 1.31)
+    od.1.25.2: {gloss: "of-bulls"}   # ταύρων
+    od.1.25.3: {gloss: "both"}   # τε
+    od.1.25.4: {gloss: "and"}   # καὶ
+    od.1.25.5: {gloss: "of-rams"}   # ἀρνειῶν
+    od.1.25.6: {gloss: "of-hecatomb"}   # ἑκατόμβης
+
+    od.1.26.1: {gloss: "there"}   # ἔνθʼ
+    od.1.26.2: {gloss: "he"}   # ὅ
+    od.1.26.3: {gloss: "indeed"}   # γʼ
+    od.1.26.4: {gloss: "was-delighted"}   # ἐτέρπετο
+    od.1.26.5: {gloss: "in-feast"}   # δαιτὶ
+    od.1.26.6: {gloss: "sitting-by"}   # παρήμενος
+    od.1.26.7: {gloss: "the"}   # οἱ
+    od.1.26.8: {gloss: "but"}   # δὲ
+    od.1.26.9: {gloss: "indeed"}   # δὴ
+    od.1.26.10: {gloss: "others"}   # ἄλλοι
+
+    od.1.27.1: {gloss: "of-Zeus"}   # Ζηνὸς
+    od.1.27.2: {gloss: "in"}   # ἐνὶ
+    od.1.27.3: {gloss: "halls"}   # μεγάροισιν
+    od.1.27.4: {gloss: "of-Olympian"}   # Ὀλυμπίου
+    od.1.27.5: {gloss: "gathered"}   # ἁθρόοι
+    od.1.27.6: {gloss: "they-were"}   # ἦσαν
+
+    od.1.28.1: {gloss: "among-them"}   # τοῖσι
+    od.1.28.2: {gloss: "and"}   # δὲ
+    od.1.28.3: {gloss: "of-words"}   # μύθων
+    od.1.28.4: {gloss: "began"}   # ἦρχε
+    od.1.28.5: {gloss: "father"}   # πατὴρ
+    od.1.28.6: {gloss: "of-men"}   # ἀνδρῶν
+    od.1.28.7: {gloss: "and"}   # τε
+    od.1.28.8: {gloss: "of-gods"}   # θεῶν
+    od.1.28.9: {gloss: "and"}   # τε
+
+    od.1.29.1: {gloss: "he-remembered"}   # μνήσατο
+    od.1.29.2: {gloss: "for"}   # γὰρ
+    od.1.29.3: {gloss: "in"}   # κατὰ
+    od.1.29.4: {gloss: "heart"}   # θυμὸν
+    od.1.29.5: {gloss: "of-blameless"}   # ἀμύμονος
+    od.1.29.6: {gloss: "of-Aegisthus"}   # Αἰγίσθοιο
+
+    od.1.30.1: {gloss: "whom"}   # τόν
+    od.1.30.2: {gloss: "then"}   # ῥʼ
+    od.1.30.3: {gloss: "son-of-Agamemnon"}   # Ἀγαμεμνονίδης
+    od.1.30.4: {gloss: "far-famed"}   # τηλεκλυτὸς
+    od.1.30.5: {gloss: "killed"}   # ἔκτανʼ
+    od.1.30.6: {gloss: "Orestes"}   # Ὀρέστης
+
+    od.1.31.1: {gloss: "of-him"}   # τοῦ
+    od.1.31.2: {gloss: "he"}   # ὅ
+    od.1.31.3: {gloss: "indeed"}   # γʼ
+    od.1.31.4: {gloss: "having-remembered"}   # ἐπιμνησθεὶς
+    od.1.31.5: {gloss: "words"}   # ἔπεʼ
+    od.1.31.6: {gloss: "to-immortals"}   # ἀθανάτοισι
+    od.1.31.7: {gloss: "spoke-among"}   # μετηύδα
+
+    od.1.32.1: {gloss: "O"}   # ὢ
+    od.1.32.2: {gloss: "alas"}   # πόποι
+    od.1.32.3: {gloss: "how"}   # οἷον: exclamatory, "how!" (reuse.tsv "such-as")
+    od.1.32.4: {gloss: "indeed"}   # δή
+    od.1.32.5: {gloss: "now"}   # νυ
+    od.1.32.6: {gloss: "gods"}   # θεοὺς
+    od.1.32.7: {gloss: "mortals"}   # βροτοὶ
+    od.1.32.8: {gloss: "blame"}   # αἰτιόωνται
+
+    od.1.33.1: {gloss: "from"}   # ἐξ
+    od.1.33.2: {gloss: "us"}   # ἡμέων
+    od.1.33.3: {gloss: "for"}   # γάρ
+    od.1.33.4: {gloss: "they-say"}   # φασι
+    od.1.33.5: {gloss: "evils"}   # κάκʼ
+    od.1.33.6: {gloss: "to-be"}   # ἔμμεναι
+    od.1.33.7: {gloss: "they"}   # οἱ
+    od.1.33.8: {gloss: "but"}   # δὲ
+    od.1.33.9: {gloss: "also"}   # καὶ
+    od.1.33.10: {gloss: "themselves"}   # αὐτοὶ
+
+    od.1.34.1: {gloss: "by-their-own"}   # σφῇσιν
+    od.1.34.2: {gloss: "by-reckless-follies"}   # ἀτασθαλίῃσιν
+    od.1.34.3: {gloss: "beyond"}   # ὑπὲρ
+    od.1.34.4: {gloss: "fate"}   # μόρον
+    od.1.34.5: {gloss: "pains"}   # ἄλγεʼ
+    od.1.34.6: {gloss: "they-have"}   # ἔχουσιν
+
+    od.1.35.1: {gloss: "as"}   # ὡς
+    od.1.35.2: {gloss: "even"}   # καὶ
+    od.1.35.3: {gloss: "now"}   # νῦν
+    od.1.35.4: {gloss: "Aegisthus"}   # Αἴγισθος
+    od.1.35.5: {gloss: "beyond"}   # ὑπὲρ
+    od.1.35.6: {gloss: "fate"}   # μόρον
+    od.1.35.7: {gloss: "of-Atreus'-son"}   # Ἀτρεΐδαο
+
+    od.1.36.1: {gloss: "married"}   # γῆμʼ
+    od.1.36.2: {gloss: "wife"}   # ἄλοχον
+    od.1.36.3: {gloss: "wedded"}   # μνηστήν
+    od.1.36.4: {gloss: "him"}   # τὸν
+    od.1.36.5: {gloss: "and"}   # δʼ
+    od.1.36.6: {gloss: "killed"}   # ἔκτανε
+    od.1.36.7: {gloss: "having-returned"}   # νοστήσαντα
+
+    od.1.37.1: {gloss: "knowing"}   # εἰδὼς
+    od.1.37.2: {gloss: "sheer"}   # αἰπὺν
+    od.1.37.3: {gloss: "destruction"}   # ὄλεθρον
+    od.1.37.4: {gloss: "since"}   # ἐπεὶ
+    od.1.37.5: {gloss: "before"}   # πρό
+    od.1.37.6: {gloss: "to-him"}   # οἱ
+    od.1.37.7: {gloss: "we-told"}   # εἴπομεν
+    od.1.37.8: {gloss: "we"}   # ἡμεῖς
+
+    od.1.38.1: {gloss: "Hermes"}   # Ἑρμείαν
+    od.1.38.2: {gloss: "having-sent"}   # πέμψαντες
+    od.1.38.3: {gloss: "keen-sighted"}   # ἐύσκοπον
+    od.1.38.4: {gloss: "Argus-slayer"}   # ἀργεϊφόντην
+
+    od.1.39.1: {gloss: "neither"}   # μήτʼ
+    od.1.39.2: {gloss: "him"}   # αὐτὸν
+    od.1.39.3: {gloss: "to-kill"}   # κτείνειν
+    od.1.39.4: {gloss: "nor"}   # μήτε
+    od.1.39.5: {gloss: "to-woo"}   # μνάασθαι
+    od.1.39.6: {gloss: "wife"}   # ἄκοιτιν
+
+    od.1.40.1: {gloss: "from"}   # ἐκ
+    od.1.40.2: {gloss: "for"}   # γὰρ
+    od.1.40.3: {gloss: "Orestes"}   # Ὀρέσταο
+    od.1.40.4: {gloss: "vengeance"}   # τίσις
+    od.1.40.5: {gloss: "will-be"}   # ἔσσεται
+    od.1.40.6: {gloss: "of-Atreus'-son"}   # Ἀτρεΐδαο
+
+    od.1.41.1: {gloss: "whenever"}   # ὁππότʼ
+    od.1.41.2: {gloss: "would"}   # ἂν
+    od.1.41.3: {gloss: "he-comes-of-age"}   # ἡβήσῃ
+    od.1.41.4: {gloss: "both"}   # τε
+    od.1.41.5: {gloss: "and"}   # καὶ
+    od.1.41.6: {gloss: "his-own"}   # ἧς
+    od.1.41.7: {gloss: "he-longs-for"}   # ἱμείρεται
+    od.1.41.8: {gloss: "land"}   # αἴης
+
+    od.1.42.1: {gloss: "thus"}   # ὣς
+    od.1.42.2: {gloss: "spoke"}   # ἔφαθʼ
+    od.1.42.3: {gloss: "Hermes"}   # Ἑρμείας
+    od.1.42.4: {gloss: "but"}   # ἀλλʼ
+    od.1.42.5: {gloss: "not"}   # οὐ
+    od.1.42.6: {gloss: "mind"}   # φρένας
+    od.1.42.7: {gloss: "of-Aegisthus"}   # Αἰγίσθοιο
+
+    od.1.43.1: {gloss: "persuaded"}   # πεῖθʼ
+    od.1.43.2: {gloss: "good-things"}   # ἀγαθὰ
+    od.1.43.3: {gloss: "intending"}   # φρονέων
+    od.1.43.4: {gloss: "now"}   # νῦν
+    od.1.43.5: {gloss: "but"}   # δʼ
+    od.1.43.6: {gloss: "all-together"}   # ἁθρόα
+    od.1.43.7: {gloss: "all"}   # πάντʼ
+    od.1.43.8: {gloss: "he-paid-for"}   # ἀπέτισεν
+
+    od.1.44.1: {gloss: "him"}   # τὸν
+    od.1.44.2: {gloss: "and"}   # δʼ
+    od.1.44.3: {gloss: "answered"}   # ἠμείβετʼ
+    od.1.44.4: {gloss: "then"}   # ἔπειτα
+    od.1.44.5: {gloss: "goddess"}   # θεά
+    od.1.44.6: {gloss: "grey-eyed"}   # γλαυκῶπις: brief formula gloss; reuse.tsv has "gleaming-eyed" from the Iliad
+    od.1.44.7: {gloss: "Athena"}   # Ἀθήνη
+
+    od.1.45.1: {gloss: "O"}   # ὦ
+    od.1.45.2: {gloss: "father"}   # πάτερ
+    od.1.45.3: {gloss: "our"}   # ἡμέτερε
+    od.1.45.4: {gloss: "son-of-Cronus"}   # Κρονίδη
+    od.1.45.5: {gloss: "highest"}   # ὕπατε
+    od.1.45.6: {gloss: "of-rulers"}   # κρειόντων
+
+    od.1.46.1: {gloss: "and"}   # καὶ
+    od.1.46.2: {gloss: "fully"}   # λίην: καὶ λίην, "yes, fully" (reuse.tsv "too-much")
+    od.1.46.3: {gloss: "that-man"}   # κεῖνός
+    od.1.46.4: {gloss: "indeed"}   # γε
+    od.1.46.5: {gloss: "in-fitting"}   # ἐοικότι
+    od.1.46.6: {gloss: "lies"}   # κεῖται
+    od.1.46.7: {gloss: "destruction"}   # ὀλέθρῳ
+
+    od.1.47.1: {gloss: "so"}   # ὡς
+    od.1.47.2: {gloss: "may-perish"}   # ἀπόλοιτο
+    od.1.47.3: {gloss: "also"}   # καὶ
+    od.1.47.4: {gloss: "another"}   # ἄλλος
+    od.1.47.5: {gloss: "whoever"}   # ὅτις
+    od.1.47.6: {gloss: "such-things"}   # τοιαῦτά
+    od.1.47.7: {gloss: "indeed"}   # γε
+    od.1.47.8: {gloss: "should-do"}   # ῥέζοι
+
+    od.1.48.1: {gloss: "but"}   # ἀλλά
+    od.1.48.2: {gloss: "for-me"}   # μοι
+    od.1.48.3: {gloss: "over"}   # ἀμφʼ
+    od.1.48.4: {gloss: "Odysseus"}   # Ὀδυσῆι
+    od.1.48.5: {gloss: "wise"}   # δαΐφρονι
+    od.1.48.6: {gloss: "is-torn"}   # δαίεται
+    od.1.48.7: {gloss: "heart"}   # ἦτορ
+
+    od.1.49.1: {gloss: "ill-fated"}   # δυσμόρῳ
+    od.1.49.2: {gloss: "who"}   # ὃς
+    od.1.49.3: {gloss: "indeed"}   # δὴ
+    od.1.49.4: {gloss: "long"}   # δηθὰ
+    od.1.49.5: {gloss: "friends"}   # φίλων
+    od.1.49.6: {gloss: "far-from"}   # ἄπο
+    od.1.49.7: {gloss: "sufferings"}   # πήματα
+    od.1.49.8: {gloss: "suffers"}   # πάσχει
+
+    od.1.50.1: {gloss: "island"}   # νήσῳ
+    od.1.50.2: {gloss: "on"}   # ἐν
+    od.1.50.3: {gloss: "sea-girt"}   # ἀμφιρύτῃ
+    od.1.50.4: {gloss: "where"}   # ὅθι
+    od.1.50.5: {gloss: "indeed"}   # τʼ: epic τε after a relative, no connective force
+    od.1.50.6: {gloss: "navel"}   # ὀμφαλός
+    od.1.50.7: {gloss: "is"}   # ἐστι
+    od.1.50.8: {gloss: "of-sea"}   # θαλάσσης
+
+    od.1.51.1: {gloss: "island"}   # νῆσος
+    od.1.51.2: {gloss: "wooded"}   # δενδρήεσσα
+    od.1.51.3: {gloss: "goddess"}   # θεὰ
+    od.1.51.4: {gloss: "and"}   # δʼ
+    od.1.51.5: {gloss: "in"}   # ἐν
+    od.1.51.6: {gloss: "house"}   # δώματα
+    od.1.51.7: {gloss: "dwells"}   # ναίει
+
+    od.1.52.1: {gloss: "of-Atlas"}   # Ἄτλαντος
+    od.1.52.2: {gloss: "daughter"}   # θυγάτηρ
+    od.1.52.3: {gloss: "of-baleful-mind"}   # ὀλοόφρονος
+    od.1.52.4: {gloss: "who"}   # ὅς
+    od.1.52.5: {gloss: "indeed"}   # τε: epic τε after a relative, no connective force
+    od.1.52.6: {gloss: "of-sea"}   # θαλάσσης
+
+    od.1.53.1: {gloss: "of-all"}   # πάσης
+    od.1.53.2: {gloss: "depths"}   # βένθεα
+    od.1.53.3: {gloss: "knows"}   # οἶδεν
+    od.1.53.4: {gloss: "holds"}   # ἔχει
+    od.1.53.5: {gloss: "and"}   # δέ
+    od.1.53.6: {gloss: "indeed"}   # τε: epic τε of a general truth, no connective force
+    od.1.53.7: {gloss: "pillars"}   # κίονας
+    od.1.53.8: {gloss: "himself"}   # αὐτὸς
+
+    od.1.54.1: {gloss: "tall"}   # μακράς: of pillars, "tall" (reuse.tsv "high", "long")
+    od.1.54.2: {gloss: "which"}   # αἳ
+    od.1.54.3: {gloss: "earth"}   # γαῖάν
+    od.1.54.4: {gloss: "both"}   # τε
+    od.1.54.5: {gloss: "and"}   # καὶ
+    od.1.54.6: {gloss: "heaven"}   # οὐρανὸν
+    od.1.54.7: {gloss: "apart"}   # ἀμφὶς
+    od.1.54.8: {gloss: "hold"}   # ἔχουσιν
+
+    od.1.55.1: {gloss: "his"}   # τοῦ
+    od.1.55.2: {gloss: "daughter"}   # θυγάτηρ
+    od.1.55.3: {gloss: "wretched"}   # δύστηνον
+    od.1.55.4: {gloss: "lamenting"}   # ὀδυρόμενον
+    od.1.55.5: {gloss: "holds-back"}   # κατερύκει
+
+    od.1.56.1: {gloss: "always"}   # αἰεὶ
+    od.1.56.2: {gloss: "and"}   # δὲ
+    od.1.56.3: {gloss: "with-soft"}   # μαλακοῖσι
+    od.1.56.4: {gloss: "and"}   # καὶ
+    od.1.56.5: {gloss: "with-wheedling"}   # αἱμυλίοισι
+    od.1.56.6: {gloss: "with-words"}   # λόγοισιν
+
+    od.1.57.1: {gloss: "she-charms"}   # θέλγει
+    od.1.57.2: {gloss: "so-that"}   # ὅπως
+    od.1.57.3: {gloss: "of-Ithaca"}   # Ἰθάκης
+    od.1.57.4: {gloss: "he-may-forget"}   # ἐπιλήσεται
+    od.1.57.5: {gloss: "but"}   # αὐτὰρ
+    od.1.57.6: {gloss: "Odysseus"}   # Ὀδυσσεύς
+
+    od.1.58.1: {gloss: "longing"}   # ἱέμενος
+    od.1.58.2: {gloss: "even"}   # καὶ
+    od.1.58.3: {gloss: "smoke"}   # καπνὸν
+    od.1.58.4: {gloss: "leaping-up"}   # ἀποθρῴσκοντα
+    od.1.58.5: {gloss: "to-see"}   # νοῆσαι
+
+    od.1.59.1: {gloss: "of-his-own"}   # ἧς
+    od.1.59.2: {gloss: "of-land"}   # γαίης
+    od.1.59.3: {gloss: "to-die"}   # θανέειν
+    od.1.59.4: {gloss: "he-longs"}   # ἱμείρεται
+    od.1.59.5: {gloss: "nor"}   # οὐδέ
+    od.1.59.6: {gloss: "now"}   # νυ
+    od.1.59.7: {gloss: "to-you"}   # σοί
+    od.1.59.8: {gloss: "even"}   # περ
+
+    od.1.60.1: {gloss: "is-moved"}   # ἐντρέπεται
+    od.1.60.2: {gloss: "dear"}   # φίλον
+    od.1.60.3: {gloss: "heart"}   # ἦτορ
+    od.1.60.4: {gloss: "O-Olympian"}   # Ὀλύμπιε
+    od.1.60.5: {gloss: "not"}   # οὔ
+    od.1.60.6: {gloss: "now"}   # νύ
+    od.1.60.7: {gloss: "to-you"}   # τʼ
+    od.1.60.8: {gloss: "Odysseus"}   # Ὀδυσσεὺς
+
+    od.1.61.1: {gloss: "of-Argives"}   # Ἀργείων
+    od.1.61.2: {gloss: "beside"}   # παρὰ
+    od.1.61.3: {gloss: "ships"}   # νηυσὶ
+    od.1.61.4: {gloss: "gratified"}   # χαρίζετο
+    od.1.61.5: {gloss: "offerings"}   # ἱερὰ
+    od.1.61.6: {gloss: "performing"}   # ῥέζων
+
+    od.1.62.1: {gloss: "Troy"}   # Τροίῃ
+    od.1.62.2: {gloss: "in"}   # ἐν
+    od.1.62.3: {gloss: "wide"}   # εὐρείῃ
+    od.1.62.4: {gloss: "why"}   # τί
+    od.1.62.5: {gloss: "now"}   # νύ
+    od.1.62.6: {gloss: "at-him"}   # οἱ
+    od.1.62.7: {gloss: "so-much"}   # τόσον
+    od.1.62.8: {gloss: "you-were-angry"}   # ὠδύσαο
+    od.1.62.9: {gloss: "O-Zeus"}   # Ζεῦ
+
+    od.1.63.1: {gloss: "her"}   # τὴν
+    od.1.63.2: {gloss: "and"}   # δʼ
+    od.1.63.3: {gloss: "answering"}   # ἀπαμειβόμενος
+    od.1.63.4: {gloss: "addressed"}   # προσέφη
+    od.1.63.5: {gloss: "cloud-gatherer"}   # νεφεληγερέτα
+    od.1.63.6: {gloss: "Zeus"}   # Ζεύς
+
+    od.1.64.1: {gloss: "O-child"}   # τέκνον
+    od.1.64.2: {gloss: "my"}   # ἐμόν
+    od.1.64.3: {gloss: "what-sort"}   # ποῖόν
+    od.1.64.4: {gloss: "you"}   # σε
+    od.1.64.5: {gloss: "word"}   # ἔπος
+    od.1.64.6: {gloss: "escaped"}   # φύγεν
+    od.1.64.7: {gloss: "bulwark"}   # ἕρκος
+    od.1.64.8: {gloss: "of-teeth"}   # ὀδόντων
+
+    od.1.65.1: {gloss: "how"}   # πῶς
+    od.1.65.2: {gloss: "would"}   # ἂν
+    od.1.65.3: {gloss: "then"}   # ἔπειτʼ
+    od.1.65.4: {gloss: "of-Odysseus"}   # Ὀδυσῆος
+    od.1.65.5: {gloss: "I"}   # ἐγὼ
+    od.1.65.6: {gloss: "of-godlike"}   # θείοιο
+    od.1.65.7: {gloss: "I-forget"}   # λαθοίμην
+
+    od.1.66.1: {gloss: "who"}   # ὃς
+    od.1.66.2: {gloss: "beyond"}   # περὶ
+    od.1.66.3: {gloss: "on-the-one-hand"}   # μὲν
+    od.1.66.4: {gloss: "in-mind"}   # νόον
+    od.1.66.5: {gloss: "is"}   # ἐστὶ
+    od.1.66.6: {gloss: "mortals"}   # βροτῶν
+    od.1.66.7: {gloss: "above-all"}   # περὶ: adverbial περί, "above all, exceedingly"
+    od.1.66.8: {gloss: "but"}   # δʼ
+    od.1.66.9: {gloss: "offerings"}   # ἱρὰ
+    od.1.66.10: {gloss: "to-gods"}   # θεοῖσιν
+
+    od.1.67.1: {gloss: "to-immortal"}   # ἀθανάτοισιν
+    od.1.67.2: {gloss: "gave"}   # ἔδωκε
+    od.1.67.3: {gloss: "who"}   # τοὶ
+    od.1.67.4: {gloss: "heaven"}   # οὐρανὸν
+    od.1.67.5: {gloss: "wide"}   # εὐρὺν
+    od.1.67.6: {gloss: "hold"}   # ἔχουσιν
+
+    od.1.68.1: {gloss: "but"}   # ἀλλὰ
+    od.1.68.2: {gloss: "Poseidon"}   # Ποσειδάων
+    od.1.68.3: {gloss: "earth-holding"}   # γαιήοχος
+    od.1.68.4: {gloss: "stubbornly"}   # ἀσκελὲς
+    od.1.68.5: {gloss: "always"}   # αἰεὶ
+
+    od.1.69.1: {gloss: "over-the-Cyclops"}   # Κύκλωπος
+    od.1.69.2: {gloss: "is-angered"}   # κεχόλωται
+    od.1.69.3: {gloss: "whom"}   # ὃν
+    od.1.69.4: {gloss: "of-eye"}   # ὀφθαλμοῦ
+    od.1.69.5: {gloss: "he-blinded"}   # ἀλάωσεν
+
+    od.1.70.1: {gloss: "godlike"}   # ἀντίθεον
+    od.1.70.2: {gloss: "Polyphemus"}   # Πολύφημον
+    od.1.70.3: {gloss: "whose"}   # ὅου
+    od.1.70.4: {gloss: "might"}   # κράτος
+    od.1.70.5: {gloss: "is"}   # ἐστὶ
+    od.1.70.6: {gloss: "greatest"}   # μέγιστον
+
+    od.1.71.1: {gloss: "among-all"}   # πᾶσιν
+    od.1.71.2: {gloss: "Cyclopes"}   # Κυκλώπεσσι
+    od.1.71.3: {gloss: "Thoosa"}   # Θόωσα
+    od.1.71.4: {gloss: "and"}   # δέ
+    od.1.71.5: {gloss: "him"}   # μιν
+    od.1.71.6: {gloss: "bore"}   # τέκε
+    od.1.71.7: {gloss: "nymph"}   # νύμφη
+
+    od.1.72.1: {gloss: "of-Phorcys"}   # Φόρκυνος
+    od.1.72.2: {gloss: "daughter"}   # θυγάτηρ
+    od.1.72.3: {gloss: "of-sea"}   # ἁλὸς
+    od.1.72.4: {gloss: "of-barren"}   # ἀτρυγέτοιο
+    od.1.72.5: {gloss: "of-ruler"}   # μέδοντος
+
+    od.1.73.1: {gloss: "in"}   # ἐν
+    od.1.73.2: {gloss: "caves"}   # σπέσσι
+    od.1.73.3: {gloss: "hollow"}   # γλαφυροῖσι
+    od.1.73.4: {gloss: "with-Poseidon"}   # Ποσειδάωνι
+    od.1.73.5: {gloss: "having-lain"}   # μιγεῖσα
+
+    od.1.74.1: {gloss: "from"}   # ἐκ
+    od.1.74.2: {gloss: "that"}   # τοῦ
+    od.1.74.3: {gloss: "indeed"}   # δὴ
+    od.1.74.4: {gloss: "Odysseus"}   # Ὀδυσῆα
+    od.1.74.5: {gloss: "Poseidon"}   # Ποσειδάων
+    od.1.74.6: {gloss: "earth-shaker"}   # ἐνοσίχθων
+
+    od.1.75.1: {gloss: "not"}   # οὔ
+    od.1.75.2: {gloss: "at-all"}   # τι
+    od.1.75.3: {gloss: "kills"}   # κατακτείνει
+    od.1.75.4: {gloss: "drives-astray"}   # πλάζει
+    od.1.75.5: {gloss: "but"}   # δʼ
+    od.1.75.6: {gloss: "from"}   # ἀπὸ
+    od.1.75.7: {gloss: "native"}   # πατρίδος
+    od.1.75.8: {gloss: "land"}   # αἴης
+
+    od.1.76.1: {gloss: "but"}   # ἀλλʼ
+    od.1.76.2: {gloss: "come"}   # ἄγεθʼ
+    od.1.76.3: {gloss: "we"}   # ἡμεῖς
+    od.1.76.4: {gloss: "these-here"}   # οἵδε
+    od.1.76.5: {gloss: "let-us-consider"}   # περιφραζώμεθα
+    od.1.76.6: {gloss: "all"}   # πάντες
+
+    od.1.77.1: {gloss: "homecoming"}   # νόστον
+    od.1.77.2: {gloss: "how"}   # ὅπως
+    od.1.77.3: {gloss: "he-may-come"}   # ἔλθῃσι
+    od.1.77.4: {gloss: "Poseidon"}   # Ποσειδάων
+    od.1.77.5: {gloss: "and"}   # δὲ
+    od.1.77.6: {gloss: "will-let-go"}   # μεθήσει
+
+    od.1.78.1: {gloss: "his-own"}   # ὃν
+    od.1.78.2: {gloss: "anger"}   # χόλον
+    od.1.78.3: {gloss: "not"}   # οὐ
+    od.1.78.4: {gloss: "indeed"}   # μὲν
+    od.1.78.5: {gloss: "for"}   # γάρ
+    od.1.78.6: {gloss: "at-all"}   # τι
+    od.1.78.7: {gloss: "will-be-able"}   # δυνήσεται
+    od.1.78.8: {gloss: "against"}   # ἀντία
+    od.1.78.9: {gloss: "all"}   # πάντων
+
+    od.1.79.1: {gloss: "immortal"}   # ἀθανάτων
+    od.1.79.2: {gloss: "against-the-will"}   # ἀέκητι
+    od.1.79.3: {gloss: "gods"}   # θεῶν
+    od.1.79.4: {gloss: "to-contend"}   # ἐριδαινέμεν
+    od.1.79.5: {gloss: "alone"}   # οἶος
+
+    od.1.80.1: {gloss: "him"}   # τὸν
+    od.1.80.2: {gloss: "and"}   # δʼ
+    od.1.80.3: {gloss: "answered"}   # ἠμείβετʼ
+    od.1.80.4: {gloss: "then"}   # ἔπειτα
+    od.1.80.5: {gloss: "goddess"}   # θεά
+    od.1.80.6: {gloss: "grey-eyed"}   # γλαυκῶπις: brief formula gloss; reuse.tsv has "gleaming-eyed" from the Iliad
+    od.1.80.7: {gloss: "Athena"}   # Ἀθήνη
+
+    od.1.81.1: {gloss: "O"}   # ὦ
+    od.1.81.2: {gloss: "father"}   # πάτερ
+    od.1.81.3: {gloss: "our"}   # ἡμέτερε
+    od.1.81.4: {gloss: "son-of-Cronus"}   # Κρονίδη
+    od.1.81.5: {gloss: "highest"}   # ὕπατε
+    od.1.81.6: {gloss: "of-rulers"}   # κρειόντων
+
+    od.1.82.1: {gloss: "if"}   # εἰ
+    od.1.82.2: {gloss: "on-the-one-hand"}   # μὲν
+    od.1.82.3: {gloss: "indeed"}   # δὴ
+    od.1.82.4: {gloss: "now"}   # νῦν
+    od.1.82.5: {gloss: "this"}   # τοῦτο
+    od.1.82.6: {gloss: "dear"}   # φίλον
+    od.1.82.7: {gloss: "to-blessed"}   # μακάρεσσι
+    od.1.82.8: {gloss: "to-gods"}   # θεοῖσιν
+
+    od.1.83.1: {gloss: "to-return"}   # νοστῆσαι
+    od.1.83.2: {gloss: "Odysseus"}   # Ὀδυσῆα
+    od.1.83.3: {gloss: "wise"}   # πολύφρονα
+    od.1.83.4: {gloss: "to-his-own"}   # ὅνδε
+    od.1.83.5: {gloss: "to-house"}   # δόμονδε
+
+    od.1.84.1: {gloss: "Hermes"}   # Ἑρμείαν
+    od.1.84.2: {gloss: "on-the-one-hand"}   # μὲν
+    od.1.84.3: {gloss: "then"}   # ἔπειτα
+    od.1.84.4: {gloss: "guide"}   # διάκτορον
+    od.1.84.5: {gloss: "Argus-slayer"}   # ἀργεϊφόντην
+
+    od.1.85.1: {gloss: "island"}   # νῆσον
+    od.1.85.2: {gloss: "to"}   # ἐς
+    od.1.85.3: {gloss: "Ogygia"}   # Ὠγυγίην
+    od.1.85.4: {gloss: "let-us-urge"}   # ὀτρύνομεν
+    od.1.85.5: {gloss: "so-that"}   # ὄφρα
+    od.1.85.6: {gloss: "most-quickly"}   # τάχιστα
+
+    od.1.86.1: {gloss: "to-nymph"}   # νύμφῃ
+    od.1.86.2: {gloss: "fair-tressed"}   # ἐυπλοκάμῳ
+    od.1.86.3: {gloss: "he-may-tell"}   # εἴπῃ
+    od.1.86.4: {gloss: "unfailing"}   # νημερτέα
+    od.1.86.5: {gloss: "plan"}   # βουλήν
+
+    od.1.87.1: {gloss: "homecoming"}   # νόστον
+    od.1.87.2: {gloss: "of-Odysseus"}   # Ὀδυσσῆος
+    od.1.87.3: {gloss: "of-steadfast-heart"}   # ταλασίφρονος
+    od.1.87.4: {gloss: "so-that"}   # ὥς
+    od.1.87.5: {gloss: "would"}   # κε
+    od.1.87.6: {gloss: "he-may-go-home"}   # νέηται
+
+    od.1.88.1: {gloss: "but"}   # αὐτὰρ
+    od.1.88.2: {gloss: "I"}   # ἐγὼν
+    od.1.88.3: {gloss: "to-Ithaca"}   # Ἰθάκηνδʼ
+    od.1.88.4: {gloss: "will-go-into"}   # ἐσελεύσομαι
+    od.1.88.5: {gloss: "so-that"}   # ὄφρα
+    od.1.88.6: {gloss: "his"}   # οἱ
+    od.1.88.7: {gloss: "son"}   # υἱὸν
+
+    od.1.89.1: {gloss: "more"}   # μᾶλλον
+    od.1.89.2: {gloss: "I-may-rouse"}   # ἐποτρύνω
+    od.1.89.3: {gloss: "and"}   # καί
+    od.1.89.4: {gloss: "in-him"}   # οἱ
+    od.1.89.5: {gloss: "might"}   # μένος
+    od.1.89.6: {gloss: "in"}   # ἐν
+    od.1.89.7: {gloss: "heart"}   # φρεσὶ
+    od.1.89.8: {gloss: "I-may-put"}   # θείω
+
+    od.1.90.1: {gloss: "to"}   # εἰς
+    od.1.90.2: {gloss: "assembly"}   # ἀγορὴν
+    od.1.90.3: {gloss: "having-called"}   # καλέσαντα
+    od.1.90.4: {gloss: "on-head"}   # κάρη
+    od.1.90.5: {gloss: "long-haired"}   # κομόωντας
+    od.1.90.6: {gloss: "Achaeans"}   # Ἀχαιοὺς
+
+    od.1.91.1: {gloss: "to-all"}   # πᾶσι
+    od.1.91.2: {gloss: "suitors"}   # μνηστήρεσσιν
+    od.1.91.3: {gloss: "to-speak-out"}   # ἀπειπέμεν: sense "speak out to, warn off" (reuse.tsv "refuse")
+    od.1.91.4: {gloss: "who"}   # οἵ
+    od.1.91.5: {gloss: "indeed"}   # τέ: epic τε after a relative, no connective force
+    od.1.91.6: {gloss: "his"}   # οἱ
+    od.1.91.7: {gloss: "always"}   # αἰεὶ
+
+    od.1.92.1: {gloss: "sheep"}   # μῆλʼ
+    od.1.92.2: {gloss: "thronging"}   # ἁδινὰ
+    od.1.92.3: {gloss: "they-slaughter"}   # σφάζουσι
+    od.1.92.4: {gloss: "and"}   # καὶ
+    od.1.92.5: {gloss: "shambling"}   # εἰλίποδας
+    od.1.92.6: {gloss: "crooked-horned"}   # ἕλικας
+    od.1.92.7: {gloss: "cattle"}   # βοῦς
+
+    od.1.93.1: {gloss: "I-will-send"}   # πέμψω
+    od.1.93.2: {gloss: "and"}   # δʼ
+    od.1.93.3: {gloss: "to"}   # ἐς
+    od.1.93.4: {gloss: "Sparta"}   # Σπάρτην
+    od.1.93.5: {gloss: "both"}   # τε
+    od.1.93.6: {gloss: "and"}   # καὶ
+    od.1.93.7: {gloss: "to"}   # ἐς
+    od.1.93.8: {gloss: "Pylos"}   # Πύλον
+    od.1.93.9: {gloss: "sandy"}   # ἠμαθόεντα
+
+    od.1.94.1: {gloss: "homecoming"}   # νόστον
+    od.1.94.2: {gloss: "to-learn-of"}   # πευσόμενον
+    od.1.94.3: {gloss: "father"}   # πατρὸς
+    od.1.94.4: {gloss: "dear"}   # φίλου
+    od.1.94.5: {gloss: "if"}   # ἤν
+    od.1.94.6: {gloss: "somewhere"}   # που
+    od.1.94.7: {gloss: "he-may-hear"}   # ἀκούσῃ
+
+    od.1.95.1: {gloss: "and"}   # ἠδʼ
+    od.1.95.2: {gloss: "so-that"}   # ἵνα
+    od.1.95.3: {gloss: "him"}   # μιν
+    od.1.95.4: {gloss: "fame"}   # κλέος
+    od.1.95.5: {gloss: "good"}   # ἐσθλὸν
+    od.1.95.6: {gloss: "among"}   # ἐν
+    od.1.95.7: {gloss: "men"}   # ἀνθρώποισιν
+    od.1.95.8: {gloss: "may-hold"}   # ἔχῃσιν
+
+- by: Claude Opus 5.5 (Weft), for review by Skip and a scholar
+  date: 2026-12-20
+  why: "treebank tags corrected in 1.11-95: 63 of 579 tokens (empty voice, mood, gender or degree slots filled 18; wrong lemma 17 (Ποσειδεών, the month, for Ποσειδῶν 5, interrogative τί for enclitic τι 2, article and pronoun confused 2, κάκη for κακός, θέω for τίθημι, εἰς for ἐν in tmesis, αἱμύλος for αἱμύλιος, the city Ἀθῆναι for Ἀθήνη, πού for που, ἐνοσίχθων capitalized, τί for the headword τίς); tense, mood or person slips 5; part of speech 5; gender or case 4; one-word negatives tagged as particles 4; tokens with no lemma 2; line 1.95 set by hand from the realigned AGDT parse 8)"
+  status: draft
+  set:
+    od.1.14.2: {morph: a-s---fn-}   # πότνιʼ: adjective "queenly" with νύμφη, as πότνια in βοῶπις πότνια Ἥρη (Il. 1.551 review); was n-s---fn-
+    od.1.15.4: {morph: v-sppefn-}   # λιλαιομένη: voice slot empty; deponent, medio-passive (e) as elsewhere in the treebank; was v-spp-fn-
+    od.1.16.6: {morph: v-papmmg-}   # περιπλομένων: syncopated aorist participle of περιπέλομαι (zero-grade πλ-, as ἔπλετο; LSJ "aor. part."); present would be περιπελομένων; voice was empty; was v-ppp-mg-
+    od.1.17.2: {lemma: ἕ, morph: p-s---md-}   # οἱ: enclitic dative pronoun "for him" (the gods spun it for him), not the plural article; was ὁ l--------
+    od.1.17.3: {morph: v3paim---}   # ἐπεκλώσαντο: aorist indicative middle; mood and voice slots empty; was v3pai----
+    od.1.18.3: {morph: d--------}   # οὐδʼ: one-word negative οὐδέ, tagged as the Iliad tags it (adverb); was g--------
+    od.1.20.2: {lemma: Ποσειδῶν}   # Ποσειδάωνος: treebank lemma Ποσειδεών is the month name; the god is Ποσειδῶν (epic Ποσειδάων)
+    od.1.21.6: {morph: v--anm---}   # ἱκέσθαι: aorist infinitive middle; voice slot empty; was v--an----
+    od.1.24.3: {morph: v-sfpmmg-}   # δυσομένου: voice slot empty; middle; tense left future as the treebank has it (see report: often read as the mixed aorist); was v-sfp-mg-
+    od.1.26.2: {lemma: ὁ, morph: p-s---mn-}   # ὅ: ὅ γʼ is the article used as pronoun "he" (Poseidon), tagged as the treebank tags ὅ elsewhere in Homer; was ὅς p-s---nn-
+    od.1.26.6: {lemma: πάρημαι, morph: v-sppemn-}   # παρήμενος: no treebank lemma; present participle of πάρημαι "sit beside", parsed as printed
+    od.1.28.4: {morph: v3siia---}   # ἦρχε: imperfect, not perfect; was v3sria---
+    od.1.29.1: {morph: v3saim---}   # μνήσατο: aorist indicative middle; mood and voice slots empty; was v3sai----
+    od.1.29.5: {morph: a-s---mg-}   # ἀμύμονος: gender slot empty; agrees with Αἰγίσθοιο; was a-s----g-
+    od.1.33.5: {lemma: κακός, morph: a-p---na-}   # κάκʼ: elided κακά "evils", neuter plural of κακός, subject of ἔμμεναι; treebank had the noun κάκη "cowardice"; was κάκη n-p---fn-
+    od.1.39.1: {morph: d--------}   # μήτʼ: one-word negative μήτε, tagged as the Iliad tags οὔτε (adverb); was g--------
+    od.1.39.4: {morph: d--------}   # μήτε: one-word negative, as at 1.39.1; was g--------
+    od.1.40.5: {morph: v3sfim---}   # ἔσσεται: future middle; voice slot empty, as the Iliad review set ἔσσεται; was v3sfi----
+    od.1.41.1: {morph: c--------}   # ὁππότʼ: temporal conjunction with ἄν and subjunctive, tagged c as ὁππότε in Iliad 1; was d--------
+    od.1.41.7: {morph: v3sasm---}   # ἱμείρεται: short-vowel aorist subjunctive middle, coordinate with ἡβήσῃ after ὁππότʼ ἄν; voice slot empty; was v3sas----
+    od.1.47.2: {morph: v3saom---}   # ἀπόλοιτο: aorist optative middle (wish); voice slot empty; was v3sao----
+    od.1.47.3: {lemma: καί, morph: d--------}   # καὶ: no treebank lemma; adverbial "also", parsed as printed
+    od.1.48.5: {morph: a-s---md-}   # δαΐφρονι: gender slot empty; agrees with Ὀδυσῆι; was a-s----d-
+    od.1.51.5: {lemma: ἐν}   # ἐν: preverb of ἐνναίει in tmesis (ἐν δώματα ναίει); treebank lemma εἰς
+    od.1.56.5: {lemma: αἱμύλιος}   # αἱμυλίοισι: the form belongs to αἱμύλιος, not αἱμύλος (both LSJ headwords)
+    od.1.58.1: {morph: v-sppemn-}   # ἱέμενος: present participle middle-passive of ἵημι "longing"; voice slot empty; was v-spp-mn-
+    od.1.59.5: {morph: d--------}   # οὐδέ: one-word negative, tagged as the Iliad tags it (adverb); was g--------
+    od.1.60.7: {morph: p-s----d-}   # τʼ: elided τοι = σοι, dative with χαρίζετο "did he not gratify you"; was p-s----a-
+    od.1.62.4: {lemma: τίς}   # τί: interrogative "why", adverbial accusative of τίς; τί is not a headword
+    od.1.62.8: {morph: v2saim---}   # ὠδύσαο: aorist indicative middle; voice slot empty; was v2sai----
+    od.1.65.7: {morph: v1saom---}   # λαθοίμην: aorist optative (stem λαθ-), not present; voice middle; was v1spoe---
+    od.1.68.2: {lemma: Ποσειδῶν}   # Ποσειδάων: as at 1.20.2; treebank lemma Ποσειδεών is the month
+    od.1.70.6: {morph: a-s---nns}   # μέγιστον: superlative; degree slot was empty
+    od.1.72.3: {morph: n-s---fg-}   # ἁλὸς: ἅλς "sea" is feminine; was n-s---mg-
+    od.1.72.4: {morph: a-s---fg-}   # ἀτρυγέτοιο: two-ending adjective agreeing with feminine ἁλὸς; was a-s---mg-
+    od.1.73.4: {lemma: Ποσειδῶν}   # Ποσειδάωνι: as at 1.20.2
+    od.1.74.5: {lemma: Ποσειδῶν}   # Ποσειδάων: as at 1.20.2
+    od.1.74.6: {lemma: ἐνοσίχθων}   # ἐνοσίχθων: epithet "earth-shaker"; treebank lemma wrongly capitalized
+    od.1.75.2: {lemma: τις, morph: p-s---na-}   # τι: enclitic indefinite in οὔ τι "not at all", tagged as τι in Iliad 1; was τί d--------
+    od.1.77.4: {lemma: Ποσειδῶν}   # Ποσειδάων: as at 1.20.2
+    od.1.78.6: {lemma: τις, morph: p-s---na-}   # τι: enclitic indefinite, as at 1.75.2; was τί d--------
+    od.1.78.7: {morph: v3sfim---}   # δυνήσεται: future middle, as δυνήσομαι in Iliad 1.588; voice slot empty; was v3sfi----
+    od.1.80.7: {lemma: Ἀθήνη}   # Ἀθήνη: treebank lemma Ἀθῆναι is the city; the goddess, as at 1.44.7
+    od.1.85.6: {morph: a-p---nas}   # τάχιστα: superlative of ταχύς, adverbial; degree slot was empty
+    od.1.86.2: {morph: a-s---fd-}   # ἐυπλοκάμῳ: two-ending adjective agreeing with νύμφῃ; was a-s---md-
+    od.1.86.3: {morph: v3sasa---}   # εἴπῃ: third singular aorist subjunctive active, subject Hermes (ὄφρα ... εἴπῃ); was v2sase---
+    od.1.87.3: {morph: a-s---mg-}   # ταλασίφρονος: adjective agreeing with Ὀδυσσῆος; was n-s---fg-
+    od.1.88.4: {morph: v1sfim---}   # ἐσελεύσομαι: future middle; voice slot empty; was v1sfi----
+    od.1.89.2: {morph: v1spsa---}   # ἐποτρύνω: subjunctive after ὄφρα, coordinate with θείω; was v1spia---
+    od.1.89.7: {morph: n-p---fd-}   # φρεσὶ: gender empty; φρήν is feminine (as Iliad 1.55); was n-p----d-
+    od.1.89.8: {lemma: τίθημι, morph: v1sasa---}   # θείω: epic aorist subjunctive of τίθημι "I may put (might in his heart)", not θέω "run"; was θέω v1spsa---
+    od.1.92.5: {morph: a-p---ma-}   # εἰλίποδας: adjective "shambling" with βοῦς; was n-p---ma-
+    od.1.92.6: {morph: a-p---ma-}   # ἕλικας: adjective "crooked-horned" with βοῦς; was n-p---ma-
+    od.1.94.2: {morph: v-sfpmma-}   # πευσόμενον: future participle middle; voice slot empty; was v-sfp-ma-
+    od.1.94.6: {lemma: που}   # που: enclitic indefinite "somewhere", not interrogative πού (as Iliad 1.178)
+    od.1.95.1: {lemma: ἠδέ, morph: c--------}   # ἠδʼ: no parse in gen (AGDT cites this line as 1.95 of its own count, off by one); from agdt-recite.txt
+    od.1.95.2: {lemma: ἵνα, morph: c--------}   # ἵνα: from agdt-recite.txt
+    od.1.95.3: {lemma: μιν, morph: p-s---ma-}   # μιν: Telemachus; from agdt-recite.txt
+    od.1.95.4: {lemma: κλέος, morph: n-s---nn-}   # κλέος: subject of ἔχῃσιν; from agdt-recite.txt
+    od.1.95.5: {lemma: ἐσθλός, morph: a-s---nn-}   # ἐσθλὸν: from agdt-recite.txt
+    od.1.95.6: {lemma: ἐν, morph: r--------}   # ἐν: from agdt-recite.txt
+    od.1.95.7: {lemma: ἄνθρωπος, morph: n-p---md-}   # ἀνθρώποισιν: from agdt-recite.txt
+    od.1.95.8: {lemma: ἔχω, morph: v3spsa---}   # ἔχῃσιν: present subjunctive after ἵνα; from agdt-recite.txt
