@@ -452,14 +452,18 @@ def expand_code(code: str) -> str:
 
 
 EDGE_PUNCT = ",.;:!?\"“”«»‘’()[]-–—"
-METRE_ROLE = {"a": "long line, a-verse · stave {s}", "b": "long line, b-verse · stave {s}", "f": "full line · staves {s}",
+METRE_ROLE = {"l": "long line, two half-lines · stave {s}", "a": "long line, a-verse · stave {s}", "b": "long line, b-verse · stave {s}", "f": "full line · staves {s}",
               "list": "line of a name list{s}"}      # list lines (þulur) often rhyme or pair names without a stave
 
 
 def parse_line_spec(spec: str) -> tuple[str | None, list[dict], str | None]:
-    """'a g :: *Surf|gloss|lemma|code ;; ... | note' -> (metre string or None, tokens, note or None).
-    On a verse line the note joins the metre string; on a prose line the caller keeps it as a comment."""
+    """'a g :: *Surf|gloss|lemma|code ;; ... | note || comment' -> (metre string or None, tokens, note or None).
+    On a verse line the ` | note` joins the metre string and is shown with it (an irregular line); on a prose
+    line the caller keeps it as a comment. A ` || comment` is always kept as a comment for the reviewer."""
     metre = None
+    comment = None
+    if " || " in spec:                      # a reviewer's comment: kept in the overlay as a comment, never shown
+        spec, comment = spec.split(" || ", 1)
     body = spec
     if " :: " in spec:
         head, body = spec.split(" :: ", 1)
@@ -473,6 +477,8 @@ def parse_line_spec(spec: str) -> tuple[str | None, list[dict], str | None]:
         body, note = body.rsplit(" | ", 1)
     if metre and note:
         metre, note = f"{metre} · {note}", None
+    if comment:
+        note = f"{note}; {comment}" if note else comment
     toks = []
     for item in body.split(" ;; "):
         parts = item.split("|")

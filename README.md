@@ -127,7 +127,7 @@ One hundred and seven works built across thirty-one languages, oldest first in t
 | The Kylver stone (G 88) | the earliest complete futhark, about 400 | Proto-Norse | Weft editorial reading |
 | The golden horn of Gallehus (DR 12) | the maker's inscription, about 400 | Proto-Norse | Stephens 1884; Weft editorial reading |
 | The Rök runestone (Ög 136) | the opening, about 800 | Old East Norse | Stephens 1884; Weft editorial reading |
-| Beowulf | 1-11 | late West Saxon | Gummere 1910, Morris and Wyatt 1895 |
+| Beowulf | the whole poem, 3,184 lines in Harrison and Sharp's numbering, with their 43 section titles; lemma and morphology hand-annotated (draft) | late West Saxon | Gummere 1910, Morris and Wyatt 1895 |
 | Cædmon's Hymn | complete, in two copies: the Northumbrian of the Moore Bede (about 737) and the West Saxon of Tanner 10 (10th century) | Old English, each copy in its own dialect | Brooke 1898 (Northumbrian copy), Weft editorial (draft) |
 | Pangur Bán | complete, eight quatrains: the scholar and his cat (Reichenau Primer, 9th century) | Old Irish (reconstructed, approximate) | Flower 1912, Meyer 1911, Stokes and Strachan 1903 |
 | Y Gododdin | 4 stanzas: I, VIII and X, and the Arthur stanza | Middle Welsh of the manuscript (approximate) | Evans 1868 |

@@ -27,7 +27,7 @@ PHON = {"grc": greek, "lat": latin, "non": norse, "ang": oldenglish, "hbo": hebr
         "af": afrikaans}
 NORMALIZE = {"heyne-to-macron": oldenglish.heyne_to_macron}
 LEAD = re.compile(r"^([(\[“«‹\"]+|[-–—]+\u00a0)")
-TRAIL = re.compile(r"((?:[,.·;:!?)\]”»›\"\u0387\u037e]|\u00a0[-–—]+)+)$")
+TRAIL = re.compile(r"((?:[,.·;:!?)\]”»›\"\u0387\u037e]|\u00a0[-–—]+|(?<=[,.;:!?])[-–—]{2,}|\u00a0\(\?\))+)$")   # "eorðan.--": the edition's dash after a stop
 
 
 def split_greek_words(raw: list[str]) -> list[str]:
@@ -140,21 +140,68 @@ def stanza_speakers(path: Path) -> dict[int, str]:
     return out
 
 
-def verse_lines(path: Path, start_after: str, first: int, last: int) -> dict[int, str]:
+def heading_case(t: str) -> str:
+    """An edition's heading in capitals, in title case: "BEÓWULF'S FUNERAL PYRE." -> "Beówulf's Funeral Pyre.",
+    "THE WATER-DRAKE.--BEÓWULF PREPARES" -> "The Water-Drake.--Beówulf Prepares". Short words stay lower case
+    unless they open the heading or a sentence in it."""
+    small = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with"}
+    out, start = [], True
+    for w in re.split(r"(\s+|--)", t.lower()):
+        if not w or w.isspace() or w == "--":
+            out.append(w)
+            start = start or w == "--"
+            continue
+        if start or w.strip(".,:;") not in small:
+            w = "-".join(x[:1].upper() + x[1:] for x in w.split("-"))
+        out.append(w)
+        start = w.endswith((".", ":"))
+    return "".join(out)
+
+
+def verse_lines(path: Path, start_after: str, first: int, last: int, end_before: str | None = None,
+                headings: bool = False) -> tuple[dict[int, str], dict[int, tuple[str, str]], list[str]]:
     """A plain-text poem after a heading, one verse per line, margin line numbers optional.
-    Lines are counted from the heading; wide gaps (the caesura) are kept."""
+    Lines are counted from the heading; wide gaps (the caesura) are kept. With ``headings``, a line in
+    capitals (an editor's section heading such as "II. THE HALL HEROT.", which may run onto a second line)
+    is not a verse: it opens a section, and every verse after it carries that section's number and title.
+    Reading stops at ``end_before``. Returns the verses, each verse's (section, title), and the places where
+    a printed margin number disagrees with the count (an edition's misprint, or a verse the count missed)."""
     lines = path.read_text(encoding="utf-8").splitlines()
     i = next(k for k, l in enumerate(lines) if l.strip() == start_after)
+    caps = lambda t: t == t.upper() and re.search(r"[A-Z]{3}", t) and not re.match(r"\d", t)
     out: dict[int, str] = {}
+    sect: dict[int, tuple[str, str]] = {}
+    problems: list[str] = []
+    cur, title, prev_head = ("", ""), "", False
+    if headings and caps(start_after):
+        num, _, rest = start_after.partition(". ")
+        cur = (num, rest.strip())
+        prev_head = True
     n = 0
     for raw in lines[i + 1:]:
-        if not raw.strip():
+        t = raw.strip()
+        if not t:
             continue
+        if end_before and t == end_before:
+            break
+        if headings and caps(t):
+            num, _, rest = t.partition(". ")
+            if re.fullmatch(r"[IVXLC]+", num):
+                cur, prev_head = (num, rest.strip()), True
+            elif prev_head:                       # the heading runs onto a second line
+                cur = (cur[0], f"{cur[1]} {t}".strip())
+            continue
+        prev_head = False
         n += 1
+        m = re.match(r"^\s*(\d+)\s+", raw)
+        if m and int(m.group(1)) != n:
+            problems.append(f"margin-number-mismatch:{n} printed {m.group(1)}")
         out[n] = re.sub(r"^\s*\d+\s+", "", raw.rstrip()).strip()
+        sect[n] = cur
         if n >= last:
             break
-    return {k: v for k, v in out.items() if first <= k <= last}
+    keep = lambda d: {k: v for k, v in d.items() if first <= k <= last}
+    return keep(out), keep(sect), problems
 
 
 def mathml_tree(tex: str) -> dict:
@@ -446,7 +493,11 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         if m["edition"].get("verses"):
             units, verse_ids, verse_say = insert_verses(units, work_dir, m["edition"]["verses"], book, fail, first, last)
     elif ed_fmt == "verse-text":
-        ed = verse_lines(work_dir / m["edition"]["file"], m["edition"]["start_after"], first, last)
+        ed, ed_sect, ed_probs = verse_lines(work_dir / m["edition"]["file"], m["edition"]["start_after"], first,
+                                            last, m["edition"].get("end_before"), m["edition"].get("headings", False))
+        for pr in ed_probs:
+            cls, _, sample = pr.partition(":")
+            fail(cls, sample)
         units = [(None, n, ed[n]) for n in range(first, last + 1) if n in ed]
     else:
         ed = edition_lines(work_dir / m["edition"]["file"], book, first, last)
@@ -515,8 +566,11 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         if lang == "grc":
             raw = split_greek_words(raw)
         merged: list[str] = []
+        cz_merged = None                    # the caesura, counted in tokens after the merge below
         for k, t in enumerate(raw):
-            if re.fullmatch(r"[-–—]+[,.;:!?]*|[·;,.:!?]+", t):
+            if caesura_at is not None and cz_merged is None and k >= caesura_at and lang != "grc":
+                cz_merged = len(merged) if k == caesura_at or not merged else cz_merged
+            if re.fullmatch(r"[-–—]+[,.;:!?]*|[·;,.:!?]+|\(\?\)[,.;:!?]*", t):   # (?) is an editor's query on the word before
                 if merged:
                     merged[-1] += "\u00a0" + t
                 elif k + 1 < len(raw):
@@ -524,6 +578,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 continue
             merged.append(t)
         raw = merged
+        if cz_merged is not None:
+            caesura_at = cz_merged
         surfaces, puncts, leads = [], [], []
         equation = None
         if token_edition:
@@ -547,11 +603,17 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             surfaces, puncts, conllu_pairs, leads = treebank.conllu_tokens(sents[n]["rows"], sents[n]["sent_id"])
         for t in raw:
             ml = LEAD.search(t)
-            leads.append(ml.group(1) if ml else None)
+            lead = ml.group(1) if ml else ""
             t = LEAD.sub("", t)
+            if lang == "ang" and len(t) > 1 and t[0] == "'":   # a quotation inside a speech; Wēn' (elision) keeps its mark
+                lead, t = lead + "'", t[1:]
+            leads.append(lead or None)
+            mq = re.search(r"[,.;:!?]+'[\"”]?$", t) if lang == "ang" else None
+            if mq:                                  # the close of an inner quotation goes with the punctuation
+                puncts.append(mq.group(0)); surfaces.append(t[:mq.start()]); continue
             mt = TRAIL.search(t)
             puncts.append(mt.group(1) if mt else None)
-            surfaces.append(TRAIL.sub("", t))
+            surfaces.append(TRAIL.sub("", t).rstrip("\u00a0") or t)   # the space a merged stop left behind
         if verse_line:
             # a verse the treebank leaves out: lemma, morphology and gloss are hand-annotated in curated/
             pairs, fl = [None] * len(surfaces), []
@@ -730,6 +792,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 r = phon.phonemize(say, scheme, quantities, **extra, **hint, **tokctx,
                                    **({"silluq": True} if w and w.get("silluq") else {}))
                 snd[scheme] = {"ipa": r["ipa"], "respell": r["respell"]}
+                if re.fullmatch(r"[.\u00a0 …]+", s):        # a printed gap (dots for lost letters): nothing to say
+                    snd[scheme] = {"ipa": "…", "respell": "…"}
                 if k_s == 0:
                     first_syllables = r.get("syllables", 0)
             if lang == "ja":
@@ -763,6 +827,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             **({"stanza": book} if ed_fmt == "stanza-text" else {}),
             **({"stanza_title": f"Stanza {book} · {speakers[book]}"} if ed_fmt == "stanza-text" and speakers.get(book) else {}),
             **({"stanza": book, "stanza_title": groups[book]["title"]} if ed_fmt == "weft-edition" else {}),
+            **({"stanza": ed_sect[n][0], "stanza_title": f"{ed_sect[n][0]}. {heading_case(ed_sect[n][1])}"}
+               if ed_fmt == "verse-text" and ed_sect.get(n, ("", ""))[0] else {}),
             # a section may carry an image of its own (a tapestry scene, a manuscript page), shown above it
             # section-level fields carried on the section's first line: an image, and for the Yijing
             # the hexagram (six digits, bottom line first, 1 = unbroken) and its trigrams

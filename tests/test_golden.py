@@ -226,7 +226,16 @@ def test_beowulf_draft_and_check():
         before = (work / "gen/lines.yaml").read_text()
         report = draft.run(work)
         assert (work / "gen/lines.yaml").read_text() == before
-        assert report["counts"] == {"lines": 11, "tokens": 54}
+        assert report["counts"] == {"lines": 3184, "tokens": 17394}   # the whole poem, in the edition's numbering
+        # the one known failure: the margin misprints 2475 as 2175 (manifest predicted_gaps)
+        assert report["failures"] == {"margin-number-mismatch": 1}
+        g = yaml.safe_load((work / "gen/lines.yaml").read_text())
+        L = {l["id"]: l for l in g["lines"]}
+        # the edition's dashes and inner quotation marks are punctuation, not part of a word
+        assert [t["surface"] for t in L["beo.266"]["tokens"]][-1] == "eorðan"
+        assert L["beo.2048"]["tokens"][0]["surface"] == "Meaht" and L["beo.338"]["tokens"][0]["surface"] == "Wēn'"
+        # the caesura is counted after punctuation merges: wunden opens the b-verse of the damaged 3152
+        assert [t["surface"] for t in L["beo.3152"]["tokens"] if t.get("caesura")] == ["wunden"]
     r = check.run(REPO, "beowulf")
     assert r["ok"], r["problems"]
 
@@ -1301,3 +1310,20 @@ def test_latin_quantities_draft_from_lewis_and_short(tmp_path):
     assert r["proposed"] > 300 and agree / placed >= 0.85, (agree, placed)
     assert "aedem" not in prop or "̄" not in ud.normalize("NFD", prop["aedem"])
     assert not any("[" in k or "]" in k for k in prop)
+
+
+def test_verse_text_headings_and_margin_numbers():
+    """Beowulf (Harrison and Sharp 1894): the editors' section headings in capitals are not verses, a heading that
+    runs onto a second line is still one heading, reading stops before the appendix, and the one margin number the
+    edition misprints (2175 for 2475) is reported rather than trusted."""
+    path = REPO / "texts" / "beowulf" / "sources" / "harrison-sharp1894.txt"
+    if not path.exists():           # sources are fetched by each user; CI has none
+        return
+    ed, sect, probs = draft.verse_lines(path, "I. THE PASSING OF SCYLD.", 1, 9999, "APPENDIX", True)
+    assert len(ed) == 3184 and max(ed) == 3184
+    assert probs == ["margin-number-mismatch:2475 printed 2175"]
+    assert sect[1][0] == "I" and sect[53][0] == "II" and sect[3184][0] == "XLIII"
+    assert len({s[0] for s in sect.values()}) == 43
+    assert sect[2146][1].endswith("BEÓWULF REIGNS.")              # the heading's second line joins it
+    assert draft.heading_case("THE DISCOURSE IS ENDED.--BEÓWULF PREPARES TO LEAVE.") == \
+        "The Discourse Is Ended.--Beówulf Prepares to Leave."

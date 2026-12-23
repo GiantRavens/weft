@@ -624,7 +624,7 @@ Dictionary*), then from the hand-annotated lemma, whose macrons carry over along
 
 **Where it is weakest.** Palatal c and g are inferred from spelling; an edition that dots them
 would remove the guess (manifest). Forms that diverge from their lemma before the last macron are
-reported `quantity-uncertain`. Compound stress relies on the editor's hyphens, and a hyphen also
+reported `quantity-uncertain`; across the whole of Beowulf (17,394 words) the draft reports none. Compound stress relies on the editor's hyphens, and a hyphen also
 makes the second element begin as a word does (middan-geard has the y sound). The Northumbrian of
 Cædmon's Hymn is sounded by West Saxon rules: its words and endings are its own, its sound values
 are the later standard's.

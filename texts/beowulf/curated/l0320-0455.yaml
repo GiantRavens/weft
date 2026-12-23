@@ -1,0 +1,960 @@
+# Human overlay, written in the compact spec and expanded by weft overlay.
+- by: "Claude Opus 5.5 (Weft), for review by Skip and a scholar"
+  date: "2026-12-20"
+  why: "lines 320-455 (fitts VI-VII), by hand against Clark Hall and Harrison and Sharp's glossary; no treebank. Departures from the convention table: wiþ glossed toward in 389 and with where the sense is company (365, 426, 439); þæt glossed until in 358 and 404, as the glossary reads; headwords from memory of Clark Hall where no copy was at hand (reccan, mandryhten, wanhygd, geāscian)"
+  status: "draft"
+  set:
+    beo.320: {metre: "long line, two half-lines · stave st"}
+    beo.320.1: {lemma: "strǣt", morph: "NOUN|Case=Nom|Gender=Fem|Number=Sing", gloss: "street", stave: true}   # Strǣt
+    beo.320.2: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "was"}   # wæs
+    beo.320.3: {lemma: "stānfāh", morph: "ADJ|Case=Nom|Gender=Fem|Number=Sing", gloss: "stone-patterned", stave: true}   # stān-fāh
+    beo.320.4: {lemma: "stīg", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "path", stave: true}   # stīg
+    beo.320.5: {lemma: "wīsian", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "guided"}   # wīsode
+    beo.321: {metre: "long line, two half-lines · stave g"}
+    beo.321.1: {lemma: "guma", morph: "NOUN|Case=Dat|Gender=Masc|Number=Plur", gloss: "the-men", stave: true}   # gumum
+    beo.321.2: {lemma: "ætgædere", morph: "ADV", gloss: "together"}   # ætgædere
+    beo.321.3: {lemma: "gūþbyrne", morph: "NOUN|Case=Nom|Gender=Fem|Number=Sing", gloss: "war-byrnie", stave: true}   # Gūð-byrne
+    beo.321.4: {lemma: "scīnan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "shone"}   # scān
+    # beo.322: hond-locen: linked by hand, of the rings of the mail-shirt
+    beo.322: {metre: "long line, two half-lines · stave h"}
+    beo.322.1: {lemma: "heard", morph: "ADJ|Case=Nom|Gender=Fem|Number=Sing", gloss: "hard", stave: true}   # heard
+    beo.322.2: {lemma: "handlocen", morph: "ADJ|Case=Nom|Gender=Fem|Number=Sing", gloss: "hand-locked", stave: true}   # hond-locen
+    beo.322.3: {lemma: "hringīren", morph: "NOUN|Case=Nom|Gender=Neut|Number=Sing", gloss: "ring-iron", stave: true}   # hring-īren
+    beo.322.4: {lemma: "scīr", morph: "ADJ|Case=Nom|Gender=Neut|Number=Sing", gloss: "bright"}   # scīr
+    beo.323: {metre: "long line, two half-lines · stave s"}
+    beo.323.1: {lemma: "singan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "sang", stave: true}   # song
+    beo.323.2: {lemma: "in", morph: "ADP", gloss: "in"}   # in
+    beo.323.3: {lemma: "searu", morph: "NOUN|Case=Dat|Gender=Neut|Number=Plur", gloss: "armor", stave: true}   # searwum
+    beo.323.4: {lemma: "þā", morph: "SCONJ", gloss: "when"}   # þā
+    beo.323.5: {lemma: "hē", morph: "PRON|Case=Nom|Number=Plur|Person=3", gloss: "they"}   # hie
+    beo.323.6: {lemma: "tō", morph: "ADP", gloss: "to"}   # tō
+    beo.323.7: {lemma: "sele", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "hall", stave: true}   # sele
+    beo.323.8: {lemma: "furþum", morph: "ADV", gloss: "first"}   # furðum
+    beo.324: {metre: "long line, two half-lines · stave g"}
+    beo.324.1: {lemma: "in", morph: "ADP", gloss: "in"}   # in
+    beo.324.2: {lemma: "hē", morph: "PRON|Case=Gen|Number=Plur|Person=3|Poss=Yes", gloss: "their"}   # hyra
+    beo.324.3: {lemma: "gryregeatwe", morph: "NOUN|Case=Dat|Gender=Fem|Number=Plur", gloss: "terror-gear", stave: true}   # gryre-geatwum
+    beo.324.4: {lemma: "gangan", morph: "VERB|VerbForm=Inf", gloss: "going", stave: true}   # gangan
+    beo.324.5: {lemma: "cuman", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "came"}   # cwōmon
+    beo.325: {metre: "long line, two half-lines · stave s"}
+    beo.325.1: {lemma: "settan", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "set"}   # Setton
+    beo.325.2: {lemma: "sǣmēþe", morph: "ADJ|Case=Nom|Gender=Masc|Number=Plur", gloss: "sea-weary", stave: true}   # sǣ-mēðe
+    beo.325.3: {lemma: "sīd", morph: "ADJ|Case=Acc|Gender=Masc|Number=Plur", gloss: "broad", stave: true}   # sīde
+    beo.325.4: {lemma: "scield", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "shields"}   # scyldas
+    beo.326: {metre: "long line, two half-lines · stave r"}
+    beo.326.1: {lemma: "rand", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "shields", stave: true}   # rondas
+    beo.326.2: {lemma: "regnheard", morph: "ADJ|Case=Acc|Gender=Masc|Number=Plur", gloss: "mighty-hard", stave: true}   # regn-hearde
+    beo.326.3: {lemma: "wiþ", morph: "ADP", gloss: "against"}   # wið
+    beo.326.4: {lemma: "se", morph: "DET|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem", gloss: "the"}   # þæs
+    beo.326.5: {lemma: "reced", morph: "NOUN|Case=Gen|Gender=Neut|Number=Sing", gloss: "hall's", stave: true}   # recedes
+    beo.326.6: {lemma: "weall", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "wall"}   # weal
+    beo.327: {metre: "long line, two half-lines · stave b"}
+    beo.327.1: {lemma: "būgan", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "turned", stave: true}   # bugon
+    beo.327.2: {lemma: "þā", morph: "ADV", gloss: "then"}   # þā
+    beo.327.3: {lemma: "tō", morph: "ADP", gloss: "to"}   # tō
+    beo.327.4: {lemma: "benc", morph: "NOUN|Case=Dat|Gender=Fem|Number=Sing", gloss: "bench", stave: true}   # bence
+    beo.327.5: {lemma: "byrne", morph: "NOUN|Case=Nom|Gender=Fem|Number=Plur", gloss: "byrnies", stave: true}   # byrnan
+    beo.327.6: {lemma: "hringan", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "rang"}   # hringdon
+    # beo.328: gūð-searo: nominative, in apposition to byrnan; the glossary's entry reads acc.
+    beo.328: {metre: "long line, two half-lines · stave g"}
+    beo.328.1: {lemma: "gūþsearu", morph: "NOUN|Case=Nom|Gender=Neut|Number=Plur", gloss: "war-gear", stave: true}   # gūð-searo
+    beo.328.2: {lemma: "guma", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-men", stave: true}   # gumena
+    beo.328.3: {lemma: "gār", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "spears", stave: true}   # gāras
+    beo.328.4: {lemma: "standan", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "stood"}   # stōdon
+    beo.329: {metre: "long line, two half-lines · stave s"}
+    beo.329.1: {lemma: "sǣmann", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-seamen", stave: true}   # sǣ-manna
+    beo.329.2: {lemma: "searu", morph: "NOUN|Case=Nom|Gender=Neut|Number=Plur", gloss: "gear", stave: true}   # searo
+    beo.329.3: {lemma: "samod", morph: "ADV", gloss: "all", stave: true}   # samod
+    beo.329.4: {lemma: "ætgædere", morph: "ADV", gloss: "together"}   # ætgædere
+    # beo.330: æsc-holt: the ash spear-shafts, gray with iron above
+    beo.330: {metre: "long line, two half-lines · stave vowel"}
+    beo.330.1: {lemma: "æscholt", morph: "NOUN|Case=Nom|Gender=Neut|Number=Plur", gloss: "ash-wood", stave: true}   # æsc-holt
+    beo.330.2: {lemma: "ufan", morph: "ADV", gloss: "above", stave: true}   # ufan
+    beo.330.3: {lemma: "grǣg", morph: "ADJ|Case=Nom|Gender=Neut|Number=Plur", gloss: "gray"}   # grǣg
+    beo.330.4: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "was"}   # wæs
+    beo.330.5: {lemma: "se", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem", gloss: "the"}   # se
+    beo.330.6: {lemma: "īrenþrēat", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "iron-troop", stave: true}   # īren-þrēat
+    beo.331: {metre: "long line, two half-lines · stave w"}
+    beo.331.1: {lemma: "wǣpen", morph: "NOUN|Case=Dat|Gender=Neut|Number=Plur", gloss: "with-weapons", stave: true}   # wǣpnum
+    beo.331.2: {lemma: "geweorþian", morph: "VERB|Case=Nom|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "adorned", stave: true}   # gewurðad
+    beo.331.3: {lemma: "þā", morph: "ADV", gloss: "then"}   # Þā
+    beo.331.4: {lemma: "þǣr", morph: "ADV", gloss: "there"}   # þǣr
+    beo.331.5: {lemma: "wlanc", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "proud", stave: true}   # wlonc
+    beo.331.6: {lemma: "hæleþ", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "hero"}   # hæleð
+    # beo.332: æðelum is the editors' reading; the manuscript has hæleþum
+    beo.332: {metre: "long line, two half-lines · stave vowel"}
+    beo.332.1: {lemma: "ōretmecg", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "battle-men", stave: true}   # oret-mecgas
+    beo.332.2: {lemma: "æfter", morph: "ADP", gloss: "after"}   # æfter
+    beo.332.3: {lemma: "æþelu", morph: "NOUN|Case=Dat|Gender=Neut|Number=Plur", gloss: "lineage", stave: true}   # æðelum
+    beo.332.4: {lemma: "frignan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "asked"}   # frægn
+    beo.333: {metre: "long line, two half-lines · stave f"}
+    beo.333.1: {lemma: "hwanon", morph: "ADV", gloss: "whence"}   # Hwanon
+    beo.333.2: {lemma: "ferian", morph: "VERB|Mood=Ind|Number=Plur|Person=2|Tense=Pres", gloss: "bear", stave: true}   # ferigeað
+    beo.333.3: {lemma: "gē", morph: "PRON|Case=Nom|Number=Plur|Person=2", gloss: "ye"}   # ge
+    beo.333.4: {lemma: "fǣted", morph: "ADJ|Case=Acc|Gender=Masc|Number=Plur", gloss: "plated", stave: true}   # fætte
+    beo.333.5: {lemma: "scield", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "shields"}   # scyldas
+    beo.334: {metre: "long line, two half-lines · stave g"}
+    beo.334.1: {lemma: "grǣg", morph: "ADJ|Case=Acc|Gender=Fem|Number=Plur", gloss: "gray", stave: true}   # grǣge
+    beo.334.2: {lemma: "serce", morph: "NOUN|Case=Acc|Gender=Fem|Number=Plur", gloss: "shirts"}   # syrcan
+    beo.334.3: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.334.4: {lemma: "grīmhelm", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "mask-helms", stave: true}   # grīm-helmas
+    beo.335: {metre: "long line, two half-lines · stave h"}
+    beo.335.1: {lemma: "heresceaft", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-army-shafts", stave: true}   # here-sceafta
+    beo.335.2: {lemma: "hēap", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "heap", stave: true}   # hēap
+    beo.335.3: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # Ic
+    beo.335.4: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "am"}   # eom
+    beo.335.5: {lemma: "Hrōþgār", morph: "PROPN|Case=Gen|Gender=Masc|Number=Sing", gloss: "Hrothgar's", stave: true}   # Hrōðgāres
+    beo.336: {metre: "long line, two half-lines · stave vowel"}
+    beo.336.1: {lemma: "ār", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "messenger", stave: true}   # ār
+    beo.336.2: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.336.3: {lemma: "ambiht", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "officer", stave: true}   # ombiht
+    beo.336.4: {lemma: "ne", morph: "ADV", gloss: "not"}   # Ne
+    beo.336.5: {lemma: "sēon", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past", gloss: "saw"}   # seah
+    beo.336.6: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.336.7: {lemma: "elþēodig", morph: "ADJ|Case=Acc|Gender=Masc|Number=Plur", gloss: "foreign", stave: true}   # el-þēodige
+    beo.337: {metre: "long line, two half-lines · stave m"}
+    beo.337.1: {lemma: "þus", morph: "ADV", gloss: "thus"}   # þus
+    beo.337.2: {lemma: "manig", morph: "ADJ|Case=Acc|Gender=Masc|Number=Plur", gloss: "many", stave: true}   # manige
+    beo.337.3: {lemma: "mann", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "men", stave: true}   # men
+    beo.337.4: {lemma: "mōdiglīc", morph: "ADJ|Case=Acc|Degree=Cmp|Gender=Masc|Number=Plur", gloss: "bolder", stave: true}   # mōdiglīcran
+    beo.338: {metre: "long line, two half-lines · stave w"}
+    beo.338.1: {lemma: "wēnan", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "ween", stave: true}   # Wēn'
+    beo.338.2: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.338.3: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.338.4: {lemma: "gē", morph: "PRON|Case=Nom|Number=Plur|Person=2", gloss: "ye"}   # ge
+    beo.338.5: {lemma: "for", morph: "ADP", gloss: "for"}   # for
+    beo.338.6: {lemma: "wlenco", morph: "NOUN|Case=Dat|Gender=Fem|Number=Sing", gloss: "pride", stave: true}   # wlenco
+    beo.338.7: {lemma: "nealles", morph: "ADV", gloss: "not-at-all"}   # nalles
+    beo.338.8: {lemma: "for", morph: "ADP", gloss: "for"}   # for
+    beo.338.9: {lemma: "wræcsīþ", morph: "NOUN|Case=Dat|Gender=Masc|Number=Plur", gloss: "exile-journeys", stave: true}   # wræc-sīðum
+    beo.339: {metre: "long line, two half-lines · stave h"}
+    beo.339.1: {lemma: "ac", morph: "CCONJ", gloss: "but"}   # ac
+    beo.339.2: {lemma: "for", morph: "ADP", gloss: "for"}   # for
+    beo.339.3: {lemma: "hygeþrymm", morph: "NOUN|Case=Dat|Gender=Masc|Number=Plur", gloss: "mind-majesty", stave: true}   # hige-þrymmum
+    beo.339.4: {lemma: "Hrōþgār", morph: "PROPN|Case=Acc|Gender=Masc|Number=Sing", gloss: "Hrothgar", stave: true}   # Hrōðgār
+    beo.339.5: {lemma: "sēcan", morph: "VERB|Mood=Ind|Number=Plur|Person=2|Tense=Past", gloss: "sought"}   # sōhton
+    beo.340: {metre: "long line, two half-lines · stave vowel"}
+    beo.340.1: {lemma: "hē", morph: "PRON|Case=Dat|Gender=Masc|Number=Sing|Person=3", gloss: "him"}   # Him
+    beo.340.2: {lemma: "þā", morph: "ADV", gloss: "then"}   # þā
+    beo.340.3: {lemma: "ellenrōf", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "strength-famed", stave: true}   # ellen-rōf
+    beo.340.4: {lemma: "andswarian", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "answered", stave: true}   # andswarode
+    beo.341: {metre: "long line, two half-lines · stave w"}
+    beo.341.1: {lemma: "wlanc", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "proud", stave: true}   # wlanc
+    beo.341.2: {lemma: "Wederas", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Weders", stave: true}   # Wedera
+    beo.341.3: {lemma: "lēod", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "prince"}   # lēod
+    beo.341.4: {lemma: "word", morph: "NOUN|Case=Acc|Gender=Neut|Number=Sing", gloss: "word", stave: true}   # word
+    beo.341.5: {lemma: "æfter", morph: "ADV", gloss: "thereupon"}   # æfter
+    beo.341.6: {lemma: "sprecan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "spoke"}   # spræc
+    beo.342: {metre: "long line, two half-lines · stave h"}
+    beo.342.1: {lemma: "heard", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "hardy", stave: true}   # heard
+    beo.342.2: {lemma: "under", morph: "ADP", gloss: "under"}   # under
+    beo.342.3: {lemma: "helm", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "helmet", stave: true}   # helme
+    beo.342.4: {lemma: "wē", morph: "PRON|Case=Nom|Number=Plur|Person=1", gloss: "we"}   # Wē
+    beo.342.5: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Plur|Person=1|Tense=Pres", gloss: "are"}   # synt
+    beo.342.6: {lemma: "Hygelāc", morph: "PROPN|Case=Gen|Gender=Masc|Number=Sing", gloss: "Hygelac's", stave: true}   # Higelāces
+    beo.343: {metre: "long line, two half-lines · stave b"}
+    beo.343.1: {lemma: "bēodgenēat", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "table-companions", stave: true}   # bēod-genēatas
+    beo.343.2: {lemma: "Bēowulf", morph: "PROPN|Case=Nom|Gender=Masc|Number=Sing", gloss: "Beowulf", stave: true}   # Bēowulf
+    beo.343.3: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "is"}   # is
+    beo.343.4: {lemma: "mīn", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs", gloss: "my"}   # mīn
+    beo.343.5: {lemma: "nama", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "name"}   # nama
+    beo.344: {metre: "long line, two half-lines · stave s"}
+    beo.344.1: {lemma: "willan", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "will"}   # Wille
+    beo.344.2: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.344.3: {lemma: "āsecgan", morph: "VERB|VerbForm=Inf", gloss: "tell-out", stave: true}   # āsecgan
+    beo.344.4: {lemma: "sunu", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "to-the-son", stave: true}   # suna
+    beo.344.5: {lemma: "Healfdene", morph: "PROPN|Case=Gen|Gender=Masc|Number=Sing", gloss: "Healfdene's"}   # Healfdenes
+    # beo.345: the b-verse stave falls on the possessive mīn
+    beo.345: {metre: "long line, two half-lines · stave m"}
+    beo.345.1: {lemma: "mǣre", morph: "ADJ|Case=Dat|Gender=Masc|Number=Sing", gloss: "to-famous", stave: true}   # mǣrum
+    beo.345.2: {lemma: "þēoden", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "prince"}   # þēodne
+    beo.345.3: {lemma: "mīn", morph: "DET|Case=Acc|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs", gloss: "my", stave: true}   # mīn
+    beo.345.4: {lemma: "ǣrende", morph: "NOUN|Case=Acc|Gender=Neut|Number=Sing", gloss: "errand"}   # ǣrende
+    beo.346: {metre: "long line, two half-lines · stave vowel"}
+    beo.346.1: {lemma: "ealdor", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "lord", stave: true}   # aldre
+    beo.346.2: {lemma: "þīn", morph: "DET|Case=Dat|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs", gloss: "thy"}   # þīnum
+    beo.346.3: {lemma: "gif", morph: "SCONJ", gloss: "if"}   # gif
+    beo.346.4: {lemma: "hē", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|Person=3", gloss: "he"}   # hē
+    beo.346.5: {lemma: "wē", morph: "PRON|Case=Dat|Number=Plur|Person=1", gloss: "us"}   # ūs
+    beo.346.6: {lemma: "geunnan", morph: "VERB|VerbForm=Inf", gloss: "grant", stave: true}   # geunnan
+    beo.346.7: {lemma: "willan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "will"}   # wile
+    beo.347: {metre: "long line, two half-lines · stave g"}
+    beo.347.1: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.347.2: {lemma: "wē", morph: "PRON|Case=Nom|Number=Plur|Person=1", gloss: "we"}   # wē
+    beo.347.3: {lemma: "hē", morph: "PRON|Case=Acc|Gender=Masc|Number=Sing|Person=3", gloss: "him"}   # hine
+    beo.347.4: {lemma: "swā", morph: "ADV", gloss: "so"}   # swā
+    beo.347.5: {lemma: "gōd", morph: "ADJ|Case=Acc|Gender=Masc|Number=Sing", gloss: "good", stave: true}   # gōdne
+    beo.347.6: {lemma: "grētan", morph: "VERB|VerbForm=Inf", gloss: "greet", stave: true}   # grētan
+    beo.347.7: {lemma: "mōtan", morph: "AUX|Mood=Ind|Number=Plur|Person=1|Tense=Pres", gloss: "may"}   # mōton
+    # beo.348: Wendlas: a people, perhaps the Vandals or the men of Vendel; name glossed by the brief's rule
+    beo.348: {metre: "long line, two half-lines · stave w"}
+    beo.348.1: {lemma: "Wulfgār", morph: "PROPN|Case=Nom|Gender=Masc|Number=Sing", gloss: "Wulfgar", stave: true}   # Wulfgār
+    beo.348.2: {lemma: "maþelian", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "spoke"}   # maðelode
+    beo.348.3: {lemma: "se", morph: "PRON|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem", gloss: "that"}   # þæt
+    beo.348.4: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "was"}   # wæs
+    beo.348.5: {lemma: "Wendlas", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Wendlas", stave: true}   # Wendla
+    beo.348.6: {lemma: "lēod", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "prince"}   # lēod
+    # beo.349: manegum: plural by sense; the glossary index reads dat. sg.
+    beo.349: {metre: "long line, two half-lines · stave m"}
+    beo.349.1: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "was"}   # wæs
+    beo.349.2: {lemma: "hē", morph: "PRON|Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes", gloss: "his"}   # his
+    beo.349.3: {lemma: "mōdsefa", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "mind-heart", stave: true}   # mōd-sefa
+    beo.349.4: {lemma: "manig", morph: "ADJ|Case=Dat|Gender=Masc|Number=Plur", gloss: "to-many", stave: true}   # manegum
+    beo.349.5: {lemma: "gecȳþan", morph: "VERB|Case=Nom|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "made-known"}   # gecȳðed
+    beo.350: {metre: "long line, two half-lines · stave w"}
+    beo.350.1: {lemma: "wīg", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "valor", stave: true}   # wīg
+    beo.350.2: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.350.3: {lemma: "wīsdōm", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "wisdom", stave: true}   # wīs-dōm
+    beo.350.4: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.350.5: {lemma: "se", morph: "PRON|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem", gloss: "of-this"}   # þæs
+    beo.350.6: {lemma: "wine", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "friend", stave: true}   # wine
+    beo.350.7: {lemma: "Dene", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Danes"}   # Deniga
+    beo.351: {metre: "long line, two half-lines · stave f"}
+    beo.351.1: {lemma: "frēa", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "lord", stave: true}   # frēan
+    beo.351.2: {lemma: "Scyldingas", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Scyldings"}   # Scildinga
+    beo.351.3: {lemma: "frignan", morph: "VERB|VerbForm=Inf", gloss: "ask", stave: true}   # frinan
+    beo.351.4: {lemma: "willan", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "will"}   # wille
+    beo.352: {metre: "long line, two half-lines · stave b"}
+    beo.352.1: {lemma: "bēag", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-rings", stave: true}   # bēaga
+    beo.352.2: {lemma: "brytta", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "giver", stave: true}   # bryttan
+    beo.352.3: {lemma: "swā", morph: "SCONJ", gloss: "as"}   # swā
+    beo.352.4: {lemma: "þū", morph: "PRON|Case=Nom|Number=Sing|Person=2", gloss: "thou"}   # þu
+    beo.352.5: {lemma: "bēna", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "suppliant", stave: true}   # bēna
+    beo.352.6: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Sing|Person=2|Tense=Pres", gloss: "art"}   # eart
+    # beo.353: the b-verse stave falls on the possessive þīnne
+    beo.353: {metre: "long line, two half-lines · stave þ"}
+    beo.353.1: {lemma: "þēoden", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "prince", stave: true}   # þēoden
+    beo.353.2: {lemma: "mǣre", morph: "ADJ|Case=Acc|Gender=Masc|Number=Sing", gloss: "famous"}   # mǣrne
+    beo.353.3: {lemma: "ymb", morph: "ADP", gloss: "about"}   # ymb
+    beo.353.4: {lemma: "þīn", morph: "DET|Case=Acc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs", gloss: "thy", stave: true}   # þīnne
+    beo.353.5: {lemma: "sīþ", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "journey"}   # sīð
+    beo.354: {metre: "long line, two half-lines · stave vowel"}
+    beo.354.1: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.354.2: {lemma: "þū", morph: "PRON|Case=Dat|Number=Sing|Person=2", gloss: "to-thee"}   # þe
+    beo.354.3: {lemma: "se", morph: "DET|Case=Acc|Gender=Fem|Number=Sing|PronType=Dem", gloss: "the"}   # þā
+    beo.354.4: {lemma: "andswaru", morph: "NOUN|Case=Acc|Gender=Fem|Number=Sing", gloss: "answer", stave: true}   # andsware
+    beo.354.5: {lemma: "ǣdre", morph: "ADV", gloss: "quickly", stave: true}   # ædre
+    beo.354.6: {lemma: "gecȳþan", morph: "VERB|VerbForm=Inf", gloss: "make-known"}   # gecȳðan
+    beo.355: {metre: "long line, two half-lines · stave g"}
+    beo.355.1: {lemma: "þe", morph: "PRON|PronType=Rel", gloss: "which"}   # þe
+    beo.355.2: {lemma: "ic", morph: "PRON|Case=Dat|Number=Sing|Person=1", gloss: "to-me"}   # me
+    beo.355.3: {lemma: "se", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem", gloss: "the"}   # se
+    beo.355.4: {lemma: "gōd", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "good-one", stave: true}   # gōda
+    beo.355.5: {lemma: "āgiefan", morph: "VERB|VerbForm=Inf", gloss: "give", stave: true}   # āgifan
+    beo.355.6: {lemma: "þencan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "intends"}   # þenceð
+    beo.356: {metre: "long line, two half-lines · stave h"}
+    beo.356.1: {lemma: "hweorfan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "turned", stave: true}   # Hwearf
+    beo.356.2: {lemma: "þā", morph: "ADV", gloss: "then"}   # þā
+    beo.356.3: {lemma: "hrædlīce", morph: "ADV", gloss: "quickly", stave: true}   # hrædlīce
+    beo.356.4: {lemma: "þǣr", morph: "SCONJ", gloss: "where"}   # þǣr
+    beo.356.5: {lemma: "Hrōþgār", morph: "PROPN|Case=Nom|Gender=Masc|Number=Sing", gloss: "Hrothgar", stave: true}   # Hrōðgār
+    beo.356.6: {lemma: "sittan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "sat"}   # sæt
+    # beo.357: gedriht accusative after mid, as the glossary has it; unhār: un- here read as intensive (very gray), the glossary's sense
+    beo.357: {metre: "long line, two half-lines · stave vowel"}
+    beo.357.1: {lemma: "eald", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "old", stave: true}   # eald
+    beo.357.2: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.357.3: {lemma: "unhār", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "very-hoary", stave: true}   # unhār
+    beo.357.4: {lemma: "mid", morph: "ADP", gloss: "with"}   # mid
+    beo.357.5: {lemma: "hē", morph: "PRON|Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes", gloss: "his"}   # his
+    beo.357.6: {lemma: "eorl", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-earls", stave: true}   # eorla
+    beo.357.7: {lemma: "gedryht", morph: "NOUN|Case=Acc|Gender=Fem|Number=Sing", gloss: "troop"}   # gedriht
+    # beo.358: þæt glossed until, the sense of the result clause
+    beo.358: {metre: "long line, two half-lines · stave vowel"}
+    beo.358.1: {lemma: "gān", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "went"}   # eode
+    beo.358.2: {lemma: "ellenrōf", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "strength-famed", stave: true}   # ellen-rōf
+    beo.358.3: {lemma: "þæt", morph: "SCONJ", gloss: "until"}   # þæt
+    beo.358.4: {lemma: "hē", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|Person=3", gloss: "he"}   # hē
+    beo.358.5: {lemma: "for", morph: "ADP", gloss: "before"}   # for
+    beo.358.6: {lemma: "eaxl", morph: "NOUN|Case=Dat|Gender=Fem|Number=Plur", gloss: "shoulders", stave: true}   # eaxlum
+    beo.358.7: {lemma: "gestandan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "stood"}   # gestōd
+    beo.359: {metre: "long line, two half-lines · stave d"}
+    beo.359.1: {lemma: "Dene", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Danes", stave: true}   # Deniga
+    beo.359.2: {lemma: "frēa", morph: "NOUN|Case=Gen|Gender=Masc|Number=Sing", gloss: "lord's"}   # frēan
+    beo.359.3: {lemma: "cunnan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "knew"}   # cūðe
+    beo.359.4: {lemma: "hē", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|Person=3", gloss: "he"}   # hē
+    beo.359.5: {lemma: "duguþ", morph: "NOUN|Case=Gen|Gender=Fem|Number=Sing", gloss: "of-the-veterans", stave: true}   # duguðe
+    beo.359.6: {lemma: "þēaw", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "custom"}   # þēaw
+    beo.360: {metre: "long line, two half-lines · stave w"}
+    beo.360.1: {lemma: "Wulfgār", morph: "PROPN|Case=Nom|Gender=Masc|Number=Sing", gloss: "Wulfgar", stave: true}   # Wulfgār
+    beo.360.2: {lemma: "maþelian", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "spoke"}   # maðelode
+    beo.360.3: {lemma: "tō", morph: "ADP", gloss: "to"}   # tō
+    beo.360.4: {lemma: "hē", morph: "PRON|Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes", gloss: "his"}   # his
+    beo.360.5: {lemma: "winedryhten", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "friend-lord", stave: true}   # wine-drihtne
+    beo.361: {metre: "long line, two half-lines · stave f"}
+    beo.361.1: {lemma: "hēr", morph: "ADV", gloss: "here"}   # Her
+    beo.361.2: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres", gloss: "are"}   # syndon
+    beo.361.3: {lemma: "geferian", morph: "VERB|Case=Nom|Gender=Masc|Number=Plur|Tense=Past|VerbForm=Part", gloss: "brought", stave: true}   # geferede
+    beo.361.4: {lemma: "feorran", morph: "ADV", gloss: "from-afar", stave: true}   # feorran
+    beo.361.5: {lemma: "cuman", morph: "VERB|Case=Nom|Gender=Masc|Number=Plur|Tense=Past|VerbForm=Part", gloss: "come"}   # cumene
+    beo.362: {metre: "long line, two half-lines · stave g"}
+    beo.362.1: {lemma: "ofer", morph: "ADP", gloss: "over"}   # ofer
+    beo.362.2: {lemma: "geofon", morph: "NOUN|Case=Gen|Gender=Neut|Number=Sing", gloss: "ocean's", stave: true}   # geofenes
+    beo.362.3: {lemma: "begang", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "expanse"}   # begang
+    beo.362.4: {lemma: "Gēatas", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Geats", stave: true}   # Gēata
+    beo.362.5: {lemma: "lēode", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "people"}   # lēode
+    # beo.363: yldestan: the chief, superlative of eald as the comparison rule has it
+    beo.363: {metre: "long line, two half-lines · stave vowel"}
+    beo.363.1: {lemma: "se", morph: "DET|Case=Acc|Gender=Masc|Number=Sing|PronType=Dem", gloss: "the"}   # þone
+    beo.363.2: {lemma: "eald", morph: "ADJ|Case=Acc|Degree=Sup|Gender=Masc|Number=Sing", gloss: "eldest", stave: true}   # yldestan
+    beo.363.3: {lemma: "ōretmecg", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "battle-men", stave: true}   # oret-mecgas
+    beo.364: {metre: "long line, two half-lines · stave b"}
+    beo.364.1: {lemma: "Bēowulf", morph: "PROPN|Case=Acc|Gender=Masc|Number=Sing", gloss: "Beowulf", stave: true}   # Bēowulf
+    beo.364.2: {lemma: "nemnan", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres", gloss: "name"}   # nemnað
+    beo.364.3: {lemma: "hē", morph: "PRON|Case=Nom|Number=Plur|Person=3", gloss: "they"}   # Hy
+    beo.364.4: {lemma: "bēna", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "suppliants", stave: true}   # bēnan
+    beo.364.5: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres", gloss: "are"}   # synt
+    # beo.365: the b-verse stave falls on the pronoun þe; wið glossed with, the sense of converse with
+    beo.365: {metre: "long line, two half-lines · stave þ"}
+    beo.365.1: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.365.2: {lemma: "hē", morph: "PRON|Case=Nom|Number=Plur|Person=3", gloss: "they"}   # hie
+    beo.365.3: {lemma: "þēoden", morph: "NOUN|Case=Voc|Gender=Masc|Number=Sing", gloss: "lord", stave: true}   # þēoden
+    beo.365.4: {lemma: "mīn", morph: "DET|Case=Voc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs", gloss: "my"}   # mīn
+    beo.365.5: {lemma: "wiþ", morph: "ADP", gloss: "with"}   # wið
+    beo.365.6: {lemma: "þū", morph: "PRON|Case=Dat|Number=Sing|Person=2", gloss: "thee", stave: true}   # þe
+    beo.365.7: {lemma: "mōtan", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres", gloss: "may"}   # mōton
+    beo.366: {metre: "long line, two half-lines · stave w"}
+    beo.366.1: {lemma: "word", morph: "NOUN|Case=Dat|Gender=Neut|Number=Plur", gloss: "with-words", stave: true}   # wordum
+    beo.366.2: {lemma: "wrixlan", morph: "VERB|VerbForm=Inf", gloss: "exchange", stave: true}   # wrixlan
+    beo.366.3: {lemma: "nō", morph: "ADV", gloss: "not"}   # nō
+    beo.366.4: {lemma: "þū", morph: "PRON|Case=Nom|Number=Sing|Person=2", gloss: "thou"}   # þu
+    beo.366.5: {lemma: "hē", morph: "PRON|Case=Dat|Number=Plur|Person=3", gloss: "them"}   # him
+    beo.366.6: {lemma: "wearn", morph: "NOUN|Case=Acc|Gender=Fem|Number=Sing", gloss: "refusal", stave: true}   # wearne
+    beo.366.7: {lemma: "getēon", morph: "VERB|Mood=Imp|Number=Sing|Person=2|Tense=Pres", gloss: "grant"}   # getēoh
+    # beo.367: gegn-: a root, not the prefix ge-, so it carries the stave; glædnian with the genitive, to receive gladly
+    beo.367: {metre: "long line, two half-lines · stave g"}
+    beo.367.1: {lemma: "þīn", morph: "DET|Case=Gen|Gender=Masc|Number=Plur|Poss=Yes|PronType=Prs", gloss: "of-thy"}   # þīnra
+    beo.367.2: {lemma: "gegncwide", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "counter-speeches", stave: true}   # gegn-cwida
+    beo.367.3: {lemma: "glædnian", morph: "VERB|VerbForm=Inf", gloss: "rejoice", stave: true}   # glædnian
+    beo.367.4: {lemma: "Hrōþgār", morph: "PROPN|Case=Voc|Gender=Masc|Number=Sing", gloss: "Hrothgar"}   # Hrōðgār
+    beo.368: {metre: "long line, two half-lines · stave w"}
+    beo.368.1: {lemma: "hē", morph: "PRON|Case=Nom|Number=Plur|Person=3", gloss: "they"}   # Hy
+    beo.368.2: {lemma: "on", morph: "ADP", gloss: "in"}   # on
+    beo.368.3: {lemma: "wīggeatwe", morph: "NOUN|Case=Dat|Gender=Fem|Number=Plur", gloss: "war-gear", stave: true}   # wīg-geatwum
+    beo.368.4: {lemma: "weorþe", morph: "ADJ|Case=Nom|Gender=Masc|Number=Plur", gloss: "worthy", stave: true}   # wyrðe
+    beo.368.5: {lemma: "þyncan", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres", gloss: "seem"}   # þinceað
+    # beo.369: geǣhtlan: the glossary's sense, worthy of the esteem of earls; some read it as a noun of persons, worthy as reckoned by earls
+    beo.369: {metre: "long line, two half-lines · stave vowel"}
+    beo.369.1: {lemma: "eorl", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-earls", stave: true}   # eorla
+    beo.369.2: {lemma: "geæhtla", morph: "NOUN|Case=Gen|Gender=Masc|Number=Sing", gloss: "esteem", stave: true}   # geǣhtlan
+    beo.369.3: {lemma: "hūru", morph: "ADV", gloss: "indeed"}   # hūru
+    beo.369.4: {lemma: "se", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem", gloss: "the"}   # se
+    beo.369.5: {lemma: "ealdor", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "chief", stave: true}   # aldor
+    beo.369.6: {lemma: "dugan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "is-strong"}   # dēah
+    beo.370: {metre: "long line, two half-lines · stave h"}
+    beo.370.1: {lemma: "se", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem", gloss: "who"}   # se
+    beo.370.2: {lemma: "se", morph: "DET|Case=Dat|Gender=Masc|Number=Plur|PronType=Dem", gloss: "the"}   # þǣm
+    beo.370.3: {lemma: "heaþorinc", morph: "NOUN|Case=Dat|Gender=Masc|Number=Plur", gloss: "war-men", stave: true}   # heaðo-rincum
+    beo.370.4: {lemma: "hider", morph: "ADV", gloss: "hither", stave: true}   # hider
+    beo.370.5: {lemma: "wīsian", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "guided"}   # wīsade
+    beo.371: {metre: "long line, two half-lines · stave h"}
+    beo.371.1: {lemma: "Hrōþgār", morph: "PROPN|Case=Nom|Gender=Masc|Number=Sing", gloss: "Hrothgar", stave: true}   # Hrōðgār
+    beo.371.2: {lemma: "maþelian", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "spoke"}   # maðelode
+    beo.371.3: {lemma: "helm", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "protector", stave: true}   # helm
+    beo.371.4: {lemma: "Scyldingas", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Scyldings"}   # Scyldinga
+    # beo.372: cniht-wesende tagged as an adjective, Clark Hall's class, not AUX.prp
+    beo.372: {metre: "long line, two half-lines · stave c"}
+    beo.372.1: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # Ic
+    beo.372.2: {lemma: "hē", morph: "PRON|Case=Acc|Gender=Masc|Number=Sing|Person=3", gloss: "him"}   # hine
+    beo.372.3: {lemma: "cunnan", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past", gloss: "knew", stave: true}   # cūðe
+    beo.372.4: {lemma: "cnihtwesende", morph: "ADJ|Case=Acc|Gender=Masc|Number=Sing", gloss: "boy-being", stave: true}   # cniht-wesende
+    # beo.373: his: Beowulf's; eald-fæder here his father Ecgtheow, though the glossary gives grandfather, ancestor
+    beo.373: {metre: "long line, two half-lines · stave vowel"}
+    beo.373.1: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "was"}   # Wæs
+    beo.373.2: {lemma: "hē", morph: "PRON|Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes", gloss: "his"}   # his
+    beo.373.3: {lemma: "ealdfæder", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "old-father", stave: true}   # eald-fæder
+    beo.373.4: {lemma: "Ecgþēow", morph: "PROPN|Case=Nom|Gender=Masc|Number=Sing", gloss: "Ecgtheow", stave: true}   # Ecgþēo
+    beo.373.5: {lemma: "hātan", morph: "VERB|Case=Nom|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "called"}   # hāten
+    # beo.374: tō hām forgeaf: gave in marriage
+    beo.374: {metre: "long line, two half-lines · stave h"}
+    beo.374.1: {lemma: "se", morph: "PRON|Case=Dat|Gender=Masc|Number=Sing|PronType=Dem", gloss: "to-whom"}   # þæm
+    beo.374.2: {lemma: "tō", morph: "ADP", gloss: "to"}   # tō
+    beo.374.3: {lemma: "hām", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "home", stave: true}   # hām
+    beo.374.4: {lemma: "forgiefan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "gave"}   # forgeaf
+    beo.374.5: {lemma: "Hrēþel", morph: "PROPN|Case=Nom|Gender=Masc|Number=Sing", gloss: "Hrethel", stave: true}   # Hrēðel
+    beo.374.6: {lemma: "Gēatas", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Geats"}   # Gēata
+    beo.375: {metre: "long line, two half-lines · stave vowel"}
+    beo.375.1: {lemma: "ānga", morph: "ADJ|Case=Acc|Gender=Fem|Number=Sing", gloss: "only", stave: true}   # āngan
+    beo.375.2: {lemma: "dōhtor", morph: "NOUN|Case=Acc|Gender=Fem|Number=Sing", gloss: "daughter"}   # dōhtor
+    beo.375.3: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "is"}   # is
+    beo.375.4: {lemma: "hē", morph: "PRON|Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes", gloss: "his"}   # his
+    beo.375.5: {lemma: "eafora", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "son", stave: true}   # eafora
+    beo.375.6: {lemma: "nū", morph: "ADV", gloss: "now"}   # nu
+    # beo.376: the b-verse alliterates on its second lift, holdne; sōhte stands in the dip
+    beo.376: {metre: "long line, two half-lines · stave h"}
+    beo.376.1: {lemma: "heard", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "hardy", stave: true}   # heard
+    beo.376.2: {lemma: "hēr", morph: "ADV", gloss: "hither"}   # her
+    beo.376.3: {lemma: "cuman", morph: "VERB|Case=Nom|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "come"}   # cumen
+    beo.376.4: {lemma: "sēcan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "sought"}   # sōhte
+    beo.376.5: {lemma: "hold", morph: "ADJ|Case=Acc|Gender=Masc|Number=Sing", gloss: "gracious", stave: true}   # holdne
+    beo.376.6: {lemma: "wine", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "friend"}   # wine
+    beo.377: {metre: "long line, two half-lines · stave s"}
+    beo.377.1: {lemma: "þonne", morph: "ADV", gloss: "then"}   # þonne
+    beo.377.2: {lemma: "secgan", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "said", stave: true}   # sægdon
+    beo.377.3: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.377.4: {lemma: "sǣlīþend", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "sea-farers", stave: true}   # sǣ-līðende
+    # beo.378: fyredon under Clark Hall's ferian, the glossary's fyrian; Gēata: gifts for the Geats
+    beo.378: {metre: "long line, two half-lines · stave g"}
+    beo.378.1: {lemma: "se", morph: "PRON|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # þā
+    beo.378.2: {lemma: "þe", morph: "PRON|PronType=Rel", gloss: "who"}   # þe
+    beo.378.3: {lemma: "giefsceatt", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "gift-treasures", stave: true}   # gif-sceattas
+    beo.378.4: {lemma: "Gēatas", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Geats", stave: true}   # Gēata
+    beo.378.5: {lemma: "ferian", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "carried"}   # fyredon
+    beo.379: {metre: "long line, two half-lines · stave þ"}
+    beo.379.1: {lemma: "þider", morph: "ADV", gloss: "thither", stave: true}   # þyder
+    beo.379.2: {lemma: "tō", morph: "ADP", gloss: "as"}   # tō
+    beo.379.3: {lemma: "þanc", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "thanks", stave: true}   # þance
+    beo.379.4: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.379.5: {lemma: "hē", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|Person=3", gloss: "he"}   # hē
+    beo.379.6: {lemma: "þrītig", morph: "NUM|Case=Gen|Gender=Neut|Number=Sing", gloss: "of-thirty", stave: true}   # þrittiges
+    beo.380: {metre: "long line, two half-lines · stave m"}
+    beo.380.1: {lemma: "mann", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-men", stave: true}   # manna
+    beo.380.2: {lemma: "mægencræft", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "main-strength", stave: true}   # mægen-cræft
+    beo.380.3: {lemma: "on", morph: "ADP", gloss: "in"}   # on
+    beo.380.4: {lemma: "hē", morph: "PRON|Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes", gloss: "his"}   # his
+    beo.380.5: {lemma: "mundgripe", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "hand-grip", stave: true}   # mund-grīpe
+    beo.381: {metre: "long line, two half-lines · stave h"}
+    beo.381.1: {lemma: "heaþorōf", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "battle-famed", stave: true}   # heaðo-rōf
+    beo.381.2: {lemma: "habban", morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Pres", gloss: "has", stave: true}   # hæbbe
+    beo.381.3: {lemma: "hē", morph: "PRON|Case=Acc|Gender=Masc|Number=Sing|Person=3", gloss: "him"}   # Hine
+    beo.381.4: {lemma: "hālig", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "holy", stave: true}   # hālig
+    beo.381.5: {lemma: "god", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "God"}   # god
+    # beo.382: ār-stafum: out of kindness, for help; the b-verse stave falls on the pronoun us, onsende stressing its root
+    beo.382: {metre: "long line, two half-lines · stave vowel"}
+    beo.382.1: {lemma: "for", morph: "ADP", gloss: "for"}   # for
+    beo.382.2: {lemma: "ārstæf", morph: "NOUN|Case=Dat|Gender=Masc|Number=Plur", gloss: "favor-staves", stave: true}   # ār-stafum
+    beo.382.3: {lemma: "wē", morph: "PRON|Case=Dat|Number=Plur|Person=1", gloss: "to-us", stave: true}   # us
+    beo.382.4: {lemma: "onsendan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "sent"}   # onsende
+    beo.383: {metre: "long line, two half-lines · stave w"}
+    beo.383.1: {lemma: "tō", morph: "ADP", gloss: "to"}   # tō
+    beo.383.2: {lemma: "Westdene", morph: "PROPN|Case=Dat|Gender=Masc|Number=Plur", gloss: "West-Danes", stave: true}   # West-Denum
+    beo.383.3: {lemma: "se", morph: "PRON|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem", gloss: "of-that"}   # þæs
+    beo.383.4: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.383.5: {lemma: "wēn", morph: "NOUN|Case=Acc|Gender=Fem|Number=Sing", gloss: "hope", stave: true}   # wēn
+    beo.383.6: {lemma: "habban", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "have"}   # hæbbe
+    beo.384: {metre: "long line, two half-lines · stave g"}
+    beo.384.1: {lemma: "wiþ", morph: "ADP", gloss: "against"}   # wið
+    beo.384.2: {lemma: "Grendel", morph: "PROPN|Case=Gen|Gender=Masc|Number=Sing", gloss: "Grendel's", stave: true}   # Grendles
+    beo.384.3: {lemma: "gryre", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "terror", stave: true}   # gryre
+    beo.384.4: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.384.5: {lemma: "se", morph: "DET|Case=Dat|Gender=Masc|Number=Sing|PronType=Dem", gloss: "to-the"}   # þæm
+    beo.384.6: {lemma: "gōd", morph: "ADJ|Case=Dat|Gender=Masc|Number=Sing", gloss: "good-one", stave: true}   # gōdan
+    beo.384.7: {lemma: "sculan", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "shall"}   # sceal
+    beo.385: {metre: "long line, two half-lines · stave m"}
+    beo.385.1: {lemma: "for", morph: "ADP", gloss: "for"}   # for
+    beo.385.2: {lemma: "hē", morph: "PRON|Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes", gloss: "his"}   # his
+    beo.385.3: {lemma: "mōdþracu", morph: "NOUN|Case=Dat|Gender=Fem|Number=Sing", gloss: "mind-boldness", stave: true}   # mōd-þræce
+    beo.385.4: {lemma: "māþum", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "treasures", stave: true}   # mādmas
+    beo.385.5: {lemma: "bēodan", morph: "VERB|VerbForm=Inf", gloss: "offer"}   # bēodan
+    # beo.386: the b-verse alliterates on the stressed adverb in, its second lift; hāt stands in the dip
+    beo.386: {metre: "long line, two half-lines · stave vowel"}
+    beo.386.1: {lemma: "bēon", morph: "AUX|Mood=Imp|Number=Sing|Person=2|Tense=Pres", gloss: "be"}   # Bēo
+    beo.386.2: {lemma: "þū", morph: "PRON|Case=Nom|Number=Sing|Person=2", gloss: "thou"}   # þu
+    beo.386.3: {lemma: "on", morph: "ADP", gloss: "in"}   # on
+    beo.386.4: {lemma: "ōfost", morph: "NOUN|Case=Dat|Gender=Fem|Number=Sing", gloss: "haste", stave: true}   # ōfeste
+    beo.386.5: {lemma: "hātan", morph: "VERB|Mood=Imp|Number=Sing|Person=2|Tense=Pres", gloss: "bid"}   # hāt
+    beo.386.6: {lemma: "hē", morph: "PRON|Case=Acc|Number=Plur|Person=3", gloss: "them"}   # hig
+    beo.386.7: {lemma: "in", morph: "ADV", gloss: "in", stave: true}   # in
+    beo.386.8: {lemma: "gān", morph: "VERB|VerbForm=Inf", gloss: "go"}   # gān
+    beo.387: {metre: "long line, two half-lines · stave s"}
+    beo.387.1: {lemma: "sēon", morph: "VERB|VerbForm=Inf", gloss: "see", stave: true}   # sēon
+    beo.387.2: {lemma: "sibbegedryht", morph: "NOUN|Case=Acc|Gender=Fem|Number=Sing", gloss: "kin-band", stave: true}   # sibbe-gedriht
+    beo.387.3: {lemma: "samod", morph: "ADV", gloss: "all", stave: true}   # samod
+    beo.387.4: {lemma: "ætgædere", morph: "ADV", gloss: "together"}   # ætgædere
+    beo.388: {metre: "long line, two half-lines · stave w"}
+    beo.388.1: {lemma: "gesecgan", morph: "VERB|Mood=Imp|Number=Sing|Person=2|Tense=Pres", gloss: "say"}   # gesaga
+    beo.388.2: {lemma: "hē", morph: "PRON|Case=Dat|Number=Plur|Person=3", gloss: "to-them"}   # him
+    beo.388.3: {lemma: "ēac", morph: "ADV", gloss: "also"}   # ēac
+    beo.388.4: {lemma: "word", morph: "NOUN|Case=Dat|Gender=Neut|Number=Plur", gloss: "with-words", stave: true}   # wordum
+    beo.388.5: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.388.6: {lemma: "hē", morph: "PRON|Case=Nom|Number=Plur|Person=3", gloss: "they"}   # hie
+    beo.388.7: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres", gloss: "are"}   # sint
+    beo.388.8: {lemma: "wilcuma", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "welcome-comers", stave: true}   # wil-cuman
+    # beo.389: the glossary prints þā wið duru healle Wulfgār ēode in brackets; wið glossed toward, of motion
+    beo.389: {metre: "long line, two half-lines · stave d · the second half-line is supplied by the editors"}
+    beo.389.1: {lemma: "Dene", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Danes", stave: true}   # Deniga
+    beo.389.2: {lemma: "lēode", morph: "NOUN|Case=Dat|Gender=Masc|Number=Plur", gloss: "to-the-people"}   # lēodum
+    beo.389.3: {lemma: "þā", morph: "ADV", gloss: "then"}   # Þā
+    beo.389.4: {lemma: "wiþ", morph: "ADP", gloss: "toward"}   # wið
+    beo.389.5: {lemma: "duru", morph: "NOUN|Case=Acc|Gender=Fem|Number=Sing", gloss: "door", stave: true}   # duru
+    beo.389.6: {lemma: "heall", morph: "NOUN|Case=Gen|Gender=Fem|Number=Sing", gloss: "of-hall"}   # healle
+    # beo.390: see 389
+    beo.390: {metre: "long line, two half-lines · stave w · the first half-line is supplied by the editors"}
+    beo.390.1: {lemma: "Wulfgār", morph: "PROPN|Case=Nom|Gender=Masc|Number=Sing", gloss: "Wulfgar", stave: true}   # Wulfgār
+    beo.390.2: {lemma: "gān", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "went"}   # eode
+    beo.390.3: {lemma: "word", morph: "NOUN|Case=Acc|Gender=Neut|Number=Sing", gloss: "word", stave: true}   # word
+    beo.390.4: {lemma: "inne", morph: "ADV", gloss: "within"}   # inne
+    beo.390.5: {lemma: "ābēodan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "announced"}   # ābēad
+    beo.391: {metre: "long line, two half-lines · stave s"}
+    beo.391.1: {lemma: "gē", morph: "PRON|Case=Dat|Number=Plur|Person=2", gloss: "to-you"}   # Ēow
+    beo.391.2: {lemma: "hātan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "bade"}   # hēt
+    beo.391.3: {lemma: "secgan", morph: "VERB|VerbForm=Inf", gloss: "say", stave: true}   # secgan
+    beo.391.4: {lemma: "sigedryhten", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "victory-lord", stave: true}   # sige-drihten
+    beo.391.5: {lemma: "mīn", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs", gloss: "my"}   # mīn
+    beo.392: {metre: "long line, two half-lines · stave vowel"}
+    beo.392.1: {lemma: "ealdor", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "lord", stave: true}   # aldor
+    beo.392.2: {lemma: "Ēastdene", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-East-Danes", stave: true}   # Ēast-Dena
+    beo.392.3: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.392.4: {lemma: "hē", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|Person=3", gloss: "he"}   # hē
+    beo.392.5: {lemma: "ēower", morph: "DET|Case=Acc|Gender=Neut|Number=Plur|Poss=Yes|PronType=Prs", gloss: "your"}   # ēower
+    beo.392.6: {lemma: "æþelu", morph: "NOUN|Case=Acc|Gender=Neut|Number=Plur", gloss: "lineage", stave: true}   # æðelu
+    beo.392.7: {lemma: "cunnan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "knows"}   # can
+    # beo.393: the a-verse stave falls on the verb syndon
+    beo.393: {metre: "long line, two half-lines · stave s"}
+    beo.393.1: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.393.2: {lemma: "gē", morph: "PRON|Case=Nom|Number=Plur|Person=2", gloss: "ye"}   # ge
+    beo.393.3: {lemma: "hē", morph: "PRON|Case=Dat|Gender=Masc|Number=Sing|Person=3", gloss: "to-him"}   # him
+    beo.393.4: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Plur|Person=2|Tense=Pres", gloss: "are", stave: true}   # syndon
+    beo.393.5: {lemma: "ofer", morph: "ADP", gloss: "over"}   # ofer
+    beo.393.6: {lemma: "sǣwylm", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "sea-surges", stave: true}   # sǣ-wylmas
+    beo.394: {metre: "long line, two half-lines · stave h"}
+    beo.394.1: {lemma: "heardhycgende", morph: "ADJ|Case=Nom|Gender=Masc|Number=Plur", gloss: "hard-minded", stave: true}   # heard-hicgende
+    beo.394.2: {lemma: "hider", morph: "ADV", gloss: "hither", stave: true}   # hider
+    beo.394.3: {lemma: "wilcuma", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "welcome-comers"}   # wil-cuman
+    beo.395: {metre: "long line, two half-lines · stave g"}
+    beo.395.1: {lemma: "nū", morph: "ADV", gloss: "now"}   # Nu
+    beo.395.2: {lemma: "gē", morph: "PRON|Case=Nom|Number=Plur|Person=2", gloss: "ye"}   # ge
+    beo.395.3: {lemma: "mōtan", morph: "AUX|Mood=Ind|Number=Plur|Person=2|Tense=Pres", gloss: "may"}   # mōton
+    beo.395.4: {lemma: "gangan", morph: "VERB|VerbForm=Inf", gloss: "go", stave: true}   # gangan
+    beo.395.5: {lemma: "in", morph: "ADP", gloss: "in"}   # in
+    beo.395.6: {lemma: "ēower", morph: "DET|Case=Dat|Gender=Fem|Number=Plur|Poss=Yes|PronType=Prs", gloss: "your"}   # ēowrum
+    beo.395.7: {lemma: "gūþgeatwe", morph: "NOUN|Case=Dat|Gender=Fem|Number=Plur", gloss: "war-gear", stave: true}   # guð-geatawum
+    beo.396: {metre: "long line, two half-lines · stave h"}
+    beo.396.1: {lemma: "under", morph: "ADP", gloss: "under"}   # under
+    beo.396.2: {lemma: "heregrīma", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "army-mask", stave: true}   # here-grīman
+    beo.396.3: {lemma: "Hrōþgār", morph: "PROPN|Case=Acc|Gender=Masc|Number=Sing", gloss: "Hrothgar", stave: true}   # Hrōðgār
+    beo.396.4: {lemma: "gesēon", morph: "VERB|VerbForm=Inf", gloss: "see"}   # gesēon
+    beo.397: {metre: "long line, two half-lines · stave h"}
+    beo.397.1: {lemma: "lǣtan", morph: "VERB|Mood=Imp|Number=Plur|Person=2|Tense=Pres", gloss: "let"}   # lǣtað
+    beo.397.2: {lemma: "hildebord", morph: "NOUN|Case=Acc|Gender=Neut|Number=Plur", gloss: "battle-boards", stave: true}   # hilde-bord
+    beo.397.3: {lemma: "hēr", morph: "ADV", gloss: "here", stave: true}   # her
+    beo.397.4: {lemma: "onbidian", morph: "VERB|VerbForm=Inf", gloss: "await"}   # onbidian
+    # beo.398: wudu: the wooden spears
+    beo.398: {metre: "long line, two half-lines · stave w"}
+    beo.398.1: {lemma: "wudu", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "wood", stave: true}   # wudu
+    beo.398.2: {lemma: "wælsceaft", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "slaughter-shafts", stave: true}   # wæl-sceaftas
+    beo.398.3: {lemma: "word", morph: "NOUN|Case=Gen|Gender=Neut|Number=Plur", gloss: "of-words", stave: true}   # worda
+    beo.398.4: {lemma: "geþing", morph: "NOUN|Case=Gen|Gender=Neut|Number=Sing", gloss: "outcome"}   # geþinges
+    beo.399: {metre: "long line, two half-lines · stave r"}
+    beo.399.1: {lemma: "ārīsan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "arose", stave: true}   # Ārās
+    beo.399.2: {lemma: "þā", morph: "ADV", gloss: "then"}   # þā
+    beo.399.3: {lemma: "se", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem", gloss: "the"}   # se
+    beo.399.4: {lemma: "rīce", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "mighty-one", stave: true}   # rīca
+    beo.399.5: {lemma: "ymb", morph: "ADP", gloss: "around"}   # ymb
+    beo.399.6: {lemma: "hē", morph: "PRON|Case=Acc|Gender=Masc|Number=Sing|Person=3", gloss: "him"}   # hine
+    beo.399.7: {lemma: "rinc", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "warrior", stave: true}   # rinc
+    beo.399.8: {lemma: "manig", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "many-a"}   # manig
+    # beo.400: the b-verse alliterates on the adverb þǣr, its second position; sume stands in the dip
+    beo.400: {metre: "long line, two half-lines · stave þ"}
+    beo.400.1: {lemma: "þrȳþlīc", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "mighty", stave: true}   # þryðlīc
+    beo.400.2: {lemma: "þegn", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-thanes", stave: true}   # þegna
+    beo.400.3: {lemma: "hēap", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "troop"}   # hēap
+    beo.400.4: {lemma: "sum", morph: "PRON|Case=Nom|Gender=Masc|Number=Plur|PronType=Ind", gloss: "some"}   # sume
+    beo.400.5: {lemma: "þǣr", morph: "ADV", gloss: "there", stave: true}   # þǣr
+    beo.400.6: {lemma: "bīdan", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "waited"}   # bidon
+    beo.401: {metre: "long line, two half-lines · stave h"}
+    beo.401.1: {lemma: "heaþorēaf", morph: "NOUN|Case=Acc|Gender=Neut|Number=Sing", gloss: "battle-gear", stave: true}   # heaðo-rēaf
+    beo.401.2: {lemma: "healdan", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "guarded", stave: true}   # hēoldon
+    beo.401.3: {lemma: "swā", morph: "SCONJ", gloss: "as"}   # swā
+    beo.401.4: {lemma: "hē", morph: "PRON|Case=Dat|Number=Plur|Person=3", gloss: "them"}   # him
+    beo.401.5: {lemma: "se", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem", gloss: "the"}   # se
+    beo.401.6: {lemma: "heard", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "hardy-one", stave: true}   # hearda
+    beo.401.7: {lemma: "bebēodan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "commanded"}   # bebēad
+    # beo.402: secg: Wulfgar
+    beo.402: {metre: "long line, two half-lines · stave s"}
+    beo.402.1: {lemma: "snyrian", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "hastened", stave: true}   # Snyredon
+    beo.402.2: {lemma: "ætsomne", morph: "ADV", gloss: "together"}   # ætsomne
+    beo.402.3: {lemma: "þā", morph: "SCONJ", gloss: "when"}   # þā
+    beo.402.4: {lemma: "secg", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "man", stave: true}   # secg
+    beo.402.5: {lemma: "wīsian", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "guided"}   # wīsode
+    # beo.403: hyge-rōf bracketed in the glossary as an editors' reading
+    beo.403: {metre: "long line, two half-lines · stave h"}
+    beo.403.1: {lemma: "under", morph: "ADP", gloss: "under"}   # under
+    beo.403.2: {lemma: "Heorot", morph: "PROPN|Case=Gen|Gender=Neut|Number=Sing", gloss: "Heorot's", stave: true}   # Heorotes
+    beo.403.3: {lemma: "hrōf", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "roof", stave: true}   # hrōf
+    beo.403.4: {lemma: "hygerōf", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "mind-brave", stave: true}   # hyge-rōf
+    beo.403.5: {lemma: "gān", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "went"}   # eode
+    # beo.404: þæt glossed until, as the glossary renders it
+    beo.404: {metre: "long line, two half-lines · stave h"}
+    beo.404.1: {lemma: "heard", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "hardy", stave: true}   # heard
+    beo.404.2: {lemma: "under", morph: "ADP", gloss: "under"}   # under
+    beo.404.3: {lemma: "helm", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "helmet", stave: true}   # helme
+    beo.404.4: {lemma: "þæt", morph: "SCONJ", gloss: "until"}   # þæt
+    beo.404.5: {lemma: "hē", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|Person=3", gloss: "he"}   # hē
+    beo.404.6: {lemma: "on", morph: "ADP", gloss: "in"}   # on
+    beo.404.7: {lemma: "heoþu", morph: "NOUN|Case=Dat|Gender=Fem|Number=Sing", gloss: "hall", stave: true}   # heoðe
+    beo.404.8: {lemma: "gestandan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "stood"}   # gestōd
+    beo.405: {metre: "long line, two half-lines · stave b"}
+    beo.405.1: {lemma: "Bēowulf", morph: "PROPN|Case=Nom|Gender=Masc|Number=Sing", gloss: "Beowulf", stave: true}   # Bēowulf
+    beo.405.2: {lemma: "maþelian", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "spoke"}   # maðelode
+    beo.405.3: {lemma: "on", morph: "ADP", gloss: "on"}   # on
+    beo.405.4: {lemma: "hē", morph: "PRON|Case=Dat|Gender=Masc|Number=Sing|Person=3", gloss: "him"}   # him
+    beo.405.5: {lemma: "byrne", morph: "NOUN|Case=Nom|Gender=Fem|Number=Sing", gloss: "byrnie", stave: true}   # byrne
+    beo.405.6: {lemma: "scīnan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "shone"}   # scān
+    beo.406: {metre: "long line, two half-lines · stave s"}
+    beo.406.1: {lemma: "searonet", morph: "NOUN|Case=Nom|Gender=Neut|Number=Sing", gloss: "armor-net", stave: true}   # searo-net
+    beo.406.2: {lemma: "sēowian", morph: "VERB|Case=Nom|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part", gloss: "sewn", stave: true}   # sēowed
+    beo.406.3: {lemma: "smiþ", morph: "NOUN|Case=Gen|Gender=Masc|Number=Sing", gloss: "smith's", stave: true}   # smiðes
+    beo.406.4: {lemma: "orþanc", morph: "NOUN|Case=Dat|Gender=Masc|Number=Plur", gloss: "with-skill"}   # or-þancum
+    beo.407: {metre: "long line, two half-lines · stave h"}
+    beo.407.1: {lemma: "wesan", morph: "AUX|Mood=Imp|Number=Sing|Person=2|Tense=Pres", gloss: "be"}   # Wes
+    beo.407.2: {lemma: "þū", morph: "PRON|Case=Nom|Number=Sing|Person=2", gloss: "thou"}   # þu
+    beo.407.3: {lemma: "Hrōþgār", morph: "PROPN|Case=Voc|Gender=Masc|Number=Sing", gloss: "Hrothgar", stave: true}   # Hrōðgār
+    beo.407.4: {lemma: "hāl", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "hale", stave: true}   # hāl
+    beo.407.5: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.407.6: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "am"}   # eom
+    beo.407.7: {lemma: "Hygelāc", morph: "PROPN|Case=Gen|Gender=Masc|Number=Sing", gloss: "Hygelac's", stave: true}   # Higelāces
+    beo.408: {metre: "long line, two half-lines · stave m"}
+    beo.408.1: {lemma: "mǣg", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "kinsman", stave: true}   # mǣg
+    beo.408.2: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.408.3: {lemma: "maguþegn", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "young-thane", stave: true}   # mago-þegn
+    beo.408.4: {lemma: "habban", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "have"}   # hæbbe
+    beo.408.5: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.408.6: {lemma: "mǣrþu", morph: "NOUN|Case=Gen|Gender=Fem|Number=Plur", gloss: "of-glorious-deeds", stave: true}   # mǣrða
+    beo.408.7: {lemma: "fela", morph: "PRON|Case=Acc|Gender=Neut|PronType=Ind", gloss: "many"}   # fela
+    beo.409: {metre: "long line, two half-lines · stave g"}
+    beo.409.1: {lemma: "onginnan", morph: "VERB|Tense=Past|VerbForm=Part", gloss: "undertaken", stave: true}   # ongunnen
+    beo.409.2: {lemma: "on", morph: "ADP", gloss: "in"}   # on
+    beo.409.3: {lemma: "geoguþ", morph: "NOUN|Case=Dat|Gender=Fem|Number=Sing", gloss: "youth", stave: true}   # geogoðe
+    beo.409.4: {lemma: "ic", morph: "PRON|Case=Dat|Number=Sing|Person=1", gloss: "to-me"}   # Me
+    beo.409.5: {lemma: "weorþan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "became"}   # wearð
+    beo.409.6: {lemma: "Grendel", morph: "PROPN|Case=Gen|Gender=Masc|Number=Sing", gloss: "Grendel's", stave: true}   # Grendles
+    beo.409.7: {lemma: "þing", morph: "NOUN|Case=Nom|Gender=Neut|Number=Sing", gloss: "affair"}   # þing
+    beo.410: {metre: "long line, two half-lines · stave vowel"}
+    beo.410.1: {lemma: "on", morph: "ADP", gloss: "on"}   # on
+    beo.410.2: {lemma: "mīn", morph: "DET|Case=Dat|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs", gloss: "my"}   # mīnre
+    beo.410.3: {lemma: "ēþelturf", morph: "NOUN|Case=Dat|Gender=Fem|Number=Sing", gloss: "homeland-turf", stave: true}   # ēðel-tyrf
+    beo.410.4: {lemma: "undierne", morph: "ADV", gloss: "openly", stave: true}   # undyrne
+    beo.410.5: {lemma: "cūþ", morph: "ADJ|Case=Nom|Gender=Neut|Number=Sing", gloss: "known"}   # cūð
+    beo.411: {metre: "long line, two half-lines · stave s"}
+    beo.411.1: {lemma: "secgan", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres", gloss: "say"}   # secgað
+    beo.411.2: {lemma: "sǣlīþend", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "sea-farers", stave: true}   # sǣ-līðend
+    beo.411.3: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.411.4: {lemma: "þes", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem", gloss: "this"}   # þes
+    beo.411.5: {lemma: "sele", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "hall", stave: true}   # sele
+    beo.411.6: {lemma: "standan", morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Pres", gloss: "stands"}   # stande
+    # beo.412: sēlesta is the weak masculine form, though reced is neuter; the glossary reads nom. sg. m.
+    beo.412: {metre: "long line, two half-lines · stave r"}
+    beo.412.1: {lemma: "reced", morph: "NOUN|Case=Nom|Gender=Neut|Number=Sing", gloss: "hall", stave: true}   # reced
+    beo.412.2: {lemma: "sēl", morph: "ADJ|Case=Nom|Degree=Sup|Gender=Masc|Number=Sing", gloss: "best"}   # sēlesta
+    beo.412.3: {lemma: "rinc", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-warriors", stave: true}   # rinca
+    beo.412.4: {lemma: "gehwilc", morph: "PRON|Case=Dat|Gender=Masc|Number=Sing|PronType=Ind", gloss: "to-each"}   # gehwylcum
+    beo.413: {metre: "long line, two half-lines · stave vowel"}
+    beo.413.1: {lemma: "īdel", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "empty", stave: true}   # īdel
+    beo.413.2: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.413.3: {lemma: "unnyt", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "useless", stave: true}   # unnyt
+    beo.413.4: {lemma: "siþþan", morph: "SCONJ", gloss: "after"}   # siððan
+    beo.413.5: {lemma: "ǣfenlēoht", morph: "NOUN|Case=Nom|Gender=Neut|Number=Sing", gloss: "evening-light", stave: true}   # ǣfen-lēoht
+    # beo.414: beholen: the stave falls on the root, after the prefix be-
+    beo.414: {metre: "long line, two half-lines · stave h"}
+    beo.414.1: {lemma: "under", morph: "ADP", gloss: "under"}   # under
+    beo.414.2: {lemma: "heofon", morph: "NOUN|Case=Gen|Gender=Masc|Number=Sing", gloss: "of-heaven", stave: true}   # heofenes
+    beo.414.3: {lemma: "hādor", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "brightness", stave: true}   # hādor
+    beo.414.4: {lemma: "behelan", morph: "VERB|Case=Nom|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part", gloss: "hidden", stave: true}   # beholen
+    beo.414.5: {lemma: "weorþan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "becomes"}   # weorðeð
+    beo.415: {metre: "long line, two half-lines · stave l"}
+    beo.415.1: {lemma: "þā", morph: "ADV", gloss: "then"}   # Þā
+    beo.415.2: {lemma: "ic", morph: "PRON|Case=Acc|Number=Sing|Person=1", gloss: "me"}   # me
+    beo.415.3: {lemma: "se", morph: "PRON|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem", gloss: "that"}   # þæt
+    beo.415.4: {lemma: "gelǣran", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "advised", stave: true}   # gelǣrdon
+    beo.415.5: {lemma: "lēode", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "people", stave: true}   # lēode
+    beo.415.6: {lemma: "mīn", morph: "DET|Case=Nom|Gender=Masc|Number=Plur|Poss=Yes|PronType=Prs", gloss: "my"}   # mīne
+    beo.416: {metre: "long line, two half-lines · stave s"}
+    beo.416.1: {lemma: "se", morph: "DET|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem", gloss: "the"}   # þā
+    beo.416.2: {lemma: "sēl", morph: "ADJ|Case=Nom|Degree=Sup|Gender=Masc|Number=Plur", gloss: "best", stave: true}   # sēlestan
+    beo.416.3: {lemma: "snotor", morph: "ADJ|Case=Nom|Gender=Masc|Number=Plur", gloss: "wise", stave: true}   # snotere
+    beo.416.4: {lemma: "ceorl", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "men"}   # ceorlas
+    # beo.417: the b-verse stave falls on the pronoun þe
+    beo.417: {metre: "long line, two half-lines · stave þ"}
+    beo.417.1: {lemma: "þēoden", morph: "NOUN|Case=Voc|Gender=Masc|Number=Sing", gloss: "prince", stave: true}   # þēoden
+    beo.417.2: {lemma: "Hrōþgār", morph: "PROPN|Case=Voc|Gender=Masc|Number=Sing", gloss: "Hrothgar"}   # Hrōðgār
+    beo.417.3: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.417.4: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.417.5: {lemma: "þū", morph: "PRON|Case=Acc|Number=Sing|Person=2", gloss: "thee", stave: true}   # þe
+    beo.417.6: {lemma: "sēcan", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past", gloss: "sought"}   # sōhte
+    # beo.418: the b-verse stave falls on the possessive mīnne
+    beo.418: {metre: "long line, two half-lines · stave m"}
+    beo.418.1: {lemma: "forþām", morph: "SCONJ", gloss: "because"}   # forþan
+    beo.418.2: {lemma: "hē", morph: "PRON|Case=Nom|Number=Plur|Person=3", gloss: "they"}   # hie
+    beo.418.3: {lemma: "mægen", morph: "NOUN|Case=Gen|Gender=Neut|Number=Sing", gloss: "of-might", stave: true}   # mægenes
+    beo.418.4: {lemma: "cræft", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "strength"}   # cræft
+    beo.418.5: {lemma: "mīn", morph: "DET|Case=Acc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs", gloss: "my", stave: true}   # mīnne
+    beo.418.6: {lemma: "cunnan", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "knew"}   # cūðon
+    beo.419: {metre: "long line, two half-lines · stave s"}
+    beo.419.1: {lemma: "self", morph: "ADJ|Case=Nom|Gender=Masc|Number=Plur", gloss: "themselves", stave: true}   # selfe
+    beo.419.2: {lemma: "ofersēon", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "saw", stave: true}   # ofersāwon
+    beo.419.3: {lemma: "þā", morph: "SCONJ", gloss: "when"}   # þā
+    beo.419.4: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.419.5: {lemma: "of", morph: "ADP", gloss: "from"}   # of
+    beo.419.6: {lemma: "searu", morph: "NOUN|Case=Dat|Gender=Neut|Number=Plur", gloss: "conflicts", stave: true}   # searwum
+    beo.419.7: {lemma: "cuman", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past", gloss: "came"}   # cwom
+    # beo.420: fīfe: the glossary queries the number
+    beo.420: {metre: "long line, two half-lines · stave f"}
+    beo.420.1: {lemma: "fāh", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "stained", stave: true}   # fāh
+    beo.420.2: {lemma: "fram", morph: "ADP", gloss: "from"}   # from
+    beo.420.3: {lemma: "fēond", morph: "NOUN|Case=Dat|Gender=Masc|Number=Plur", gloss: "foes", stave: true}   # fēondum
+    beo.420.4: {lemma: "þǣr", morph: "SCONJ", gloss: "where"}   # þǣr
+    beo.420.5: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.420.6: {lemma: "fīf", morph: "NUM|Case=Acc|Gender=Masc|Number=Plur", gloss: "five", stave: true}   # fīfe
+    beo.420.7: {lemma: "gebindan", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past", gloss: "bound"}   # geband
+    beo.421: {metre: "long line, two half-lines · stave vowel"}
+    beo.421.1: {lemma: "ȳþan", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past", gloss: "laid-waste", stave: true}   # ȳðde
+    beo.421.2: {lemma: "eoten", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-giants", stave: true}   # eotena
+    beo.421.3: {lemma: "cynn", morph: "NOUN|Case=Acc|Gender=Neut|Number=Sing", gloss: "kin"}   # cyn
+    beo.421.4: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.421.5: {lemma: "on", morph: "ADP", gloss: "on"}   # on
+    beo.421.6: {lemma: "ȳþ", morph: "NOUN|Case=Dat|Gender=Fem|Number=Plur", gloss: "waves", stave: true}   # ȳðum
+    beo.421.7: {lemma: "slēan", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past", gloss: "slew"}   # slōg
+    beo.422: {metre: "long line, two half-lines · stave n"}
+    beo.422.1: {lemma: "nicor", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "water-monsters", stave: true}   # niceras
+    beo.422.2: {lemma: "niht", morph: "NOUN|Case=Gen|Gender=Fem|Number=Sing", gloss: "by-night", stave: true}   # nihtes
+    beo.422.3: {lemma: "nearoþearf", morph: "NOUN|Case=Acc|Gender=Fem|Number=Sing", gloss: "narrow-need", stave: true}   # nearo-þearfe
+    beo.422.4: {lemma: "drēogan", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past", gloss: "endured"}   # drēah
+    # beo.423: āhsodon under Clark Hall's āscian, the glossary's āhsian; wēan āhsodon: they had courted trouble
+    beo.423: {metre: "long line, two half-lines · stave w"}
+    beo.423.1: {lemma: "wrecan", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past", gloss: "avenged"}   # wræc
+    beo.423.2: {lemma: "Wederas", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Weders", stave: true}   # Wedera
+    beo.423.3: {lemma: "nīþ", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "affliction"}   # nīð
+    beo.423.4: {lemma: "wēa", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "woe", stave: true}   # wēan
+    beo.423.5: {lemma: "āscian", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past", gloss: "asked-for"}   # āhsodon
+    beo.424: {metre: "long line, two half-lines · stave g"}
+    beo.424.1: {lemma: "forgrindan", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past", gloss: "ground-down", stave: true}   # forgrand
+    beo.424.2: {lemma: "gram", morph: "ADJ|Case=Dat|Gender=Masc|Number=Plur", gloss: "angry-ones", stave: true}   # gramum
+    beo.424.3: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.424.4: {lemma: "nū", morph: "ADV", gloss: "now"}   # nu
+    beo.424.5: {lemma: "wiþ", morph: "ADP", gloss: "against"}   # wið
+    beo.424.6: {lemma: "Grendel", morph: "PROPN|Case=Acc|Gender=Masc|Number=Sing", gloss: "Grendel", stave: true}   # Grendel
+    beo.424.7: {lemma: "sculan", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "shall"}   # sceal
+    beo.425: {metre: "long line, two half-lines · stave vowel"}
+    beo.425.1: {lemma: "wiþ", morph: "ADP", gloss: "against"}   # wið
+    beo.425.2: {lemma: "se", morph: "DET|Case=Dat|Gender=Masc|Number=Sing|PronType=Dem", gloss: "the"}   # þam
+    beo.425.3: {lemma: "āglǣca", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "monster", stave: true}   # aglǣcan
+    beo.425.4: {lemma: "ān", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "alone", stave: true}   # āna
+    beo.425.5: {lemma: "gehēgan", morph: "VERB|VerbForm=Inf", gloss: "hold"}   # gehegan
+    # beo.426: the b-verse stave falls on the pronoun þe, or on þā; gehegan þing: hold a meeting, settle the matter
+    beo.426: {metre: "long line, two half-lines · stave þ"}
+    beo.426.1: {lemma: "þing", morph: "NOUN|Case=Acc|Gender=Neut|Number=Sing", gloss: "meeting", stave: true}   # þing
+    beo.426.2: {lemma: "wiþ", morph: "ADP", gloss: "with"}   # wið
+    beo.426.3: {lemma: "þyrs", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "giant", stave: true}   # þyrse
+    beo.426.4: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # Ic
+    beo.426.5: {lemma: "þū", morph: "PRON|Case=Acc|Number=Sing|Person=2", gloss: "thee", stave: true}   # þe
+    beo.426.6: {lemma: "nū", morph: "ADV", gloss: "now"}   # nu
+    beo.426.7: {lemma: "þā", morph: "ADV", gloss: "then"}   # þā
+    # beo.427: brego vocative, an address; the glossary reads nom. sg.
+    beo.427: {metre: "long line, two half-lines · stave b"}
+    beo.427.1: {lemma: "brego", morph: "NOUN|Case=Voc|Gender=Masc|Number=Sing", gloss: "prince", stave: true}   # brego
+    beo.427.2: {lemma: "Beorhtdene", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Bright-Danes", stave: true}   # Beorht-Dena
+    beo.427.3: {lemma: "biddan", morph: "VERB|VerbForm=Inf", gloss: "ask", stave: true}   # biddan
+    beo.427.4: {lemma: "willan", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "will"}   # wille
+    beo.428: {metre: "long line, two half-lines · stave vowel"}
+    beo.428.1: {lemma: "eodor", morph: "NOUN|Case=Voc|Gender=Masc|Number=Sing", gloss: "protector", stave: true}   # eodor
+    beo.428.2: {lemma: "Scyldingas", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Scyldings"}   # Scyldinga
+    beo.428.3: {lemma: "ān", morph: "NUM|Case=Gen|Gender=Fem|Number=Sing", gloss: "one", stave: true}   # ānre
+    beo.428.4: {lemma: "bēn", morph: "NOUN|Case=Gen|Gender=Fem|Number=Sing", gloss: "boon"}   # bēne
+    beo.429: {metre: "long line, two half-lines · stave w"}
+    beo.429.1: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.429.2: {lemma: "þū", morph: "PRON|Case=Nom|Number=Sing|Person=2", gloss: "thou"}   # þu
+    beo.429.3: {lemma: "ic", morph: "PRON|Case=Dat|Number=Sing|Person=1", gloss: "me"}   # me
+    beo.429.4: {lemma: "ne", morph: "ADV", gloss: "not"}   # ne
+    beo.429.5: {lemma: "forwiernan", morph: "VERB|Mood=Sub|Number=Sing|Person=2|Tense=Pres", gloss: "refuse", stave: true}   # forwyrne
+    beo.429.6: {lemma: "wīgend", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-warriors", stave: true}   # wīgendra
+    beo.429.7: {lemma: "hlēo", morph: "NOUN|Case=Voc|Gender=Masc|Number=Sing", gloss: "shelter"}   # hlēo
+    beo.430: {metre: "long line, two half-lines · stave f"}
+    beo.430.1: {lemma: "frēowine", morph: "NOUN|Case=Voc|Gender=Masc|Number=Sing", gloss: "noble-friend", stave: true}   # frēo-wine
+    beo.430.2: {lemma: "folc", morph: "NOUN|Case=Gen|Gender=Neut|Number=Plur", gloss: "of-peoples", stave: true}   # folca
+    beo.430.3: {lemma: "nū", morph: "SCONJ", gloss: "now-that"}   # nu
+    beo.430.4: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.430.5: {lemma: "þus", morph: "ADV", gloss: "thus"}   # þus
+    beo.430.6: {lemma: "feorran", morph: "ADV", gloss: "from-afar", stave: true}   # feorran
+    beo.430.7: {lemma: "cuman", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past", gloss: "came"}   # com
+    beo.431: {metre: "long line, two half-lines · stave vowel"}
+    beo.431.1: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.431.2: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.431.3: {lemma: "mōtan", morph: "AUX|Mood=Sub|Number=Sing|Person=1|Tense=Pres", gloss: "may"}   # mōte
+    beo.431.4: {lemma: "ān", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "alone", stave: true}   # āna
+    beo.431.5: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.431.6: {lemma: "mīn", morph: "DET|Case=Gen|Gender=Masc|Number=Plur|Poss=Yes|PronType=Prs", gloss: "my"}   # mīnra
+    beo.431.7: {lemma: "eorl", morph: "NOUN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-earls", stave: true}   # eorla
+    beo.431.8: {lemma: "gedryht", morph: "NOUN|Case=Nom|Gender=Fem|Number=Sing", gloss: "troop"}   # gedryht
+    beo.432: {metre: "long line, two half-lines · stave h"}
+    beo.432.1: {lemma: "þes", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem", gloss: "this"}   # þes
+    beo.432.2: {lemma: "heard", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "hardy", stave: true}   # hearda
+    beo.432.3: {lemma: "hēap", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "band", stave: true}   # hēap
+    beo.432.4: {lemma: "Heorot", morph: "PROPN|Case=Acc|Gender=Neut|Number=Sing", gloss: "Heorot", stave: true}   # Heorot
+    beo.432.5: {lemma: "fǣlsian", morph: "VERB|VerbForm=Inf", gloss: "cleanse"}   # fǣlsian
+    # beo.433: gēahsod: the stave falls on the root, after ge-; headword geāscian for the glossary's âhsian
+    beo.433: {metre: "long line, two half-lines · stave vowel"}
+    beo.433.1: {lemma: "habban", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "have"}   # Hæbbe
+    beo.433.2: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.433.3: {lemma: "ēac", morph: "ADV", gloss: "also"}   # ēac
+    beo.433.4: {lemma: "geāscian", morph: "VERB|Tense=Past|VerbForm=Part", gloss: "learned", stave: true}   # gēahsod
+    beo.433.5: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.433.6: {lemma: "se", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem", gloss: "the"}   # se
+    beo.433.7: {lemma: "āglǣca", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "monster", stave: true}   # æglǣca
+    # beo.434: won-hȳdum: recklessness; rēceð under Clark Hall's reccan (to care), the glossary's rēcan
+    beo.434: {metre: "long line, two half-lines · stave w"}
+    beo.434.1: {lemma: "for", morph: "ADP", gloss: "for"}   # for
+    beo.434.2: {lemma: "hē", morph: "PRON|Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes", gloss: "his"}   # his
+    beo.434.3: {lemma: "wanhygd", morph: "NOUN|Case=Dat|Gender=Fem|Number=Plur", gloss: "wan-heedings", stave: true}   # won-hȳdum
+    beo.434.4: {lemma: "wǣpen", morph: "NOUN|Case=Gen|Gender=Neut|Number=Plur", gloss: "of-weapons", stave: true}   # wǣpna
+    beo.434.5: {lemma: "ne", morph: "ADV", gloss: "not"}   # ne
+    beo.434.6: {lemma: "reccan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "recks"}   # rēceð
+    beo.435: {metre: "long line, two half-lines · stave h"}
+    beo.435.1: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.435.2: {lemma: "se", morph: "PRON|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem", gloss: "that"}   # þæt
+    beo.435.3: {lemma: "þonne", morph: "ADV", gloss: "then"}   # þonne
+    beo.435.4: {lemma: "forhycgan", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "scorn", stave: true}   # forhicge
+    beo.435.5: {lemma: "swā", morph: "ADV", gloss: "so"}   # swā
+    beo.435.6: {lemma: "ic", morph: "PRON|Case=Dat|Number=Sing|Person=1", gloss: "to-me"}   # me
+    beo.435.7: {lemma: "Hygelāc", morph: "PROPN|Case=Nom|Gender=Masc|Number=Sing", gloss: "Hygelac", stave: true}   # Higelāc
+    beo.435.8: {lemma: "wesan", morph: "AUX|Mood=Sub|Number=Sing|Person=3|Tense=Pres", gloss: "may-be"}   # sīe
+    beo.436: {metre: "long line, two half-lines · stave m"}
+    beo.436.1: {lemma: "mīn", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs", gloss: "my"}   # mīn
+    beo.436.2: {lemma: "mandryhten", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "man-lord", stave: true}   # mon-drihten
+    beo.436.3: {lemma: "mōd", morph: "NOUN|Case=Gen|Gender=Neut|Number=Sing", gloss: "of-mind", stave: true}   # mōdes
+    beo.436.4: {lemma: "blīþe", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "glad"}   # blīðe
+    beo.437: {metre: "long line, two half-lines · stave s"}
+    beo.437.1: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.437.2: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.437.3: {lemma: "sweord", morph: "NOUN|Case=Acc|Gender=Neut|Number=Sing", gloss: "sword", stave: true}   # sweord
+    beo.437.4: {lemma: "beran", morph: "VERB|Mood=Sub|Number=Sing|Person=1|Tense=Pres", gloss: "bear"}   # bere
+    beo.437.5: {lemma: "oþþe", morph: "CCONJ", gloss: "or"}   # oððe
+    beo.437.6: {lemma: "sīd", morph: "ADJ|Case=Acc|Gender=Masc|Number=Sing", gloss: "broad", stave: true}   # sīdne
+    beo.437.7: {lemma: "scield", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "shield"}   # scyld
+    beo.438: {metre: "long line, two half-lines · stave g"}
+    beo.438.1: {lemma: "geolorand", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "yellow-shield", stave: true}   # geolo-rand
+    beo.438.2: {lemma: "tō", morph: "ADP", gloss: "to"}   # tō
+    beo.438.3: {lemma: "gūþ", morph: "NOUN|Case=Dat|Gender=Fem|Number=Sing", gloss: "battle", stave: true}   # gūðe
+    beo.438.4: {lemma: "ac", morph: "CCONJ", gloss: "but"}   # ac
+    beo.438.5: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.438.6: {lemma: "mid", morph: "ADP", gloss: "with"}   # mid
+    beo.438.7: {lemma: "grāp", morph: "NOUN|Case=Dat|Gender=Fem|Number=Sing", gloss: "grip", stave: true}   # grāpe
+    beo.438.8: {lemma: "sculan", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "shall"}   # sceal
+    # beo.439: fōn wið: grapple with
+    beo.439: {metre: "long line, two half-lines · stave f"}
+    beo.439.1: {lemma: "fōn", morph: "VERB|VerbForm=Inf", gloss: "grapple", stave: true}   # fōn
+    beo.439.2: {lemma: "wiþ", morph: "ADP", gloss: "with"}   # wið
+    beo.439.3: {lemma: "fēond", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "foe", stave: true}   # fēonde
+    beo.439.4: {lemma: "and", morph: "CCONJ", gloss: "and"}   # and
+    beo.439.5: {lemma: "ymb", morph: "ADP", gloss: "about"}   # ymb
+    beo.439.6: {lemma: "feorh", morph: "NOUN|Case=Acc|Gender=Neut|Number=Sing", gloss: "life", stave: true}   # feorh
+    beo.439.7: {lemma: "sacan", morph: "VERB|VerbForm=Inf", gloss: "strive"}   # sacan
+    beo.440: {metre: "long line, two half-lines · stave l"}
+    beo.440.1: {lemma: "lāþ", morph: "ADJ|Case=Nom|Gender=Masc|Number=Sing", gloss: "foe", stave: true}   # lāð
+    beo.440.2: {lemma: "wiþ", morph: "ADP", gloss: "against"}   # wið
+    beo.440.3: {lemma: "lāþ", morph: "ADJ|Case=Dat|Gender=Masc|Number=Sing", gloss: "foe", stave: true}   # lāðum
+    beo.440.4: {lemma: "þǣr", morph: "ADV", gloss: "there"}   # þǣr
+    beo.440.5: {lemma: "gelīefan", morph: "VERB|VerbForm=Inf", gloss: "trust", stave: true}   # gelȳfan
+    beo.440.6: {lemma: "sculan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "must"}   # sceal
+    beo.441: {metre: "long line, two half-lines · stave d"}
+    beo.441.1: {lemma: "dryhten", morph: "NOUN|Case=Gen|Gender=Masc|Number=Sing", gloss: "the-Lord's", stave: true}   # dryhtnes
+    beo.441.2: {lemma: "dōm", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "judgment", stave: true}   # dōme
+    beo.441.3: {lemma: "se", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem", gloss: "he"}   # se
+    beo.441.4: {lemma: "þe", morph: "PRON|PronType=Rel", gloss: "whom"}   # þe
+    beo.441.5: {lemma: "hē", morph: "PRON|Case=Acc|Gender=Masc|Number=Sing|Person=3", gloss: "him"}   # hine
+    beo.441.6: {lemma: "dēaþ", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "death", stave: true}   # dēað
+    beo.441.7: {lemma: "niman", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "takes"}   # nimeð
+    beo.442: {metre: "long line, two half-lines · stave w"}
+    beo.442.1: {lemma: "wēnan", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres", gloss: "ween", stave: true}   # Wēn'
+    beo.442.2: {lemma: "ic", morph: "PRON|Case=Nom|Number=Sing|Person=1", gloss: "I"}   # ic
+    beo.442.3: {lemma: "þæt", morph: "SCONJ", gloss: "that"}   # þæt
+    beo.442.4: {lemma: "hē", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|Person=3", gloss: "he"}   # hē
+    beo.442.5: {lemma: "willan", morph: "AUX|Mood=Sub|Number=Sing|Person=3|Tense=Pres", gloss: "will", stave: true}   # wille
+    beo.442.6: {lemma: "gif", morph: "SCONJ", gloss: "if"}   # gif
+    beo.442.7: {lemma: "hē", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|Person=3", gloss: "he"}   # hē
+    beo.442.8: {lemma: "wealdan", morph: "VERB|VerbForm=Inf", gloss: "prevail", stave: true}   # wealdan
+    beo.442.9: {lemma: "mōtan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "may"}   # mōt
+    beo.443: {metre: "long line, two half-lines · stave g"}
+    beo.443.1: {lemma: "in", morph: "ADP", gloss: "in"}   # in
+    beo.443.2: {lemma: "se", morph: "DET|Case=Dat|Gender=Masc|Number=Sing|PronType=Dem", gloss: "the"}   # þæm
+    beo.443.3: {lemma: "gūþsele", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "war-hall", stave: true}   # gūð-sele
+    beo.443.4: {lemma: "Gēatas", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Geats", stave: true}   # Gēatena
+    beo.443.5: {lemma: "lēode", morph: "NOUN|Case=Acc|Gender=Masc|Number=Plur", gloss: "people"}   # lēode
+    # beo.444: unforhte may be the adverb, fearlessly; the glossary queries it
+    beo.444: {metre: "long line, two half-lines · stave vowel"}
+    beo.444.1: {lemma: "etan", morph: "VERB|VerbForm=Inf", gloss: "eat", stave: true}   # etan
+    beo.444.2: {lemma: "unforht", morph: "ADJ|Case=Acc|Gender=Masc|Number=Plur", gloss: "unafraid", stave: true}   # unforhte
+    beo.444.3: {lemma: "swā", morph: "SCONJ", gloss: "as"}   # swā
+    beo.444.4: {lemma: "hē", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|Person=3", gloss: "he"}   # hē
+    beo.444.5: {lemma: "oft", morph: "ADV", gloss: "often", stave: true}   # oft
+    beo.444.6: {lemma: "dōn", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past", gloss: "did"}   # dyde
+    # beo.445: Hrēðmen: the Danes; the b-verse stave falls on the possessive mīnne, which goes with hafalan
+    beo.445: {metre: "long line, two half-lines · stave m"}
+    beo.445.1: {lemma: "mægen", morph: "NOUN|Case=Acc|Gender=Neut|Number=Sing", gloss: "host", stave: true}   # mægen
+    beo.445.2: {lemma: "Hrēþmenn", morph: "PROPN|Case=Gen|Gender=Masc|Number=Plur", gloss: "of-Hrethmen"}   # Hrēðmanna
+    beo.445.3: {lemma: "nā", morph: "ADV", gloss: "not"}   # Nā
+    beo.445.4: {lemma: "þū", morph: "PRON|Case=Nom|Number=Sing|Person=2", gloss: "thou"}   # þu
+    beo.445.5: {lemma: "mīn", morph: "DET|Case=Acc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs", gloss: "my", stave: true}   # mīnne
+    beo.445.6: {lemma: "þurfan", morph: "AUX|Mood=Ind|Number=Sing|Person=2|Tense=Pres", gloss: "needst"}   # þearft
+    # beo.446: hafalan hȳdan: cover my head, give me burial
+    beo.446: {metre: "long line, two half-lines · stave h"}
+    beo.446.1: {lemma: "hafela", morph: "NOUN|Case=Acc|Gender=Masc|Number=Sing", gloss: "head", stave: true}   # hafalan
+    beo.446.2: {lemma: "hȳdan", morph: "VERB|VerbForm=Inf", gloss: "hide", stave: true}   # hȳdan
+    beo.446.3: {lemma: "ac", morph: "CCONJ", gloss: "but"}   # ac
+    beo.446.4: {lemma: "hē", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|Person=3", gloss: "he"}   # hē
+    beo.446.5: {lemma: "ic", morph: "PRON|Case=Acc|Number=Sing|Person=1", gloss: "me"}   # me
+    beo.446.6: {lemma: "habban", morph: "VERB|VerbForm=Inf", gloss: "have", stave: true}   # habban
+    beo.446.7: {lemma: "willan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "will"}   # wile
+    beo.447: {metre: "long line, two half-lines · stave d"}
+    beo.447.1: {lemma: "drēor", morph: "NOUN|Case=Dat|Gender=Masc|Number=Sing", gloss: "with-gore", stave: true}   # drēore
+    beo.447.2: {lemma: "fāh", morph: "ADJ|Case=Acc|Gender=Masc|Number=Sing", gloss: "stained"}   # fāhne
+    beo.447.3: {lemma: "gif", morph: "SCONJ", gloss: "if"}   # gif
+    beo.447.4: {lemma: "ic", morph: "PRON|Case=Acc|Number=Sing|Person=1", gloss: "me"}   # mec
+    beo.447.5: {lemma: "dēaþ", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "death", stave: true}   # dēað
+    beo.447.6: {lemma: "niman", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "takes"}   # nimeð
+    beo.448: {metre: "long line, two half-lines · stave b"}
+    beo.448.1: {lemma: "beran", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "bears"}   # byreð
+    beo.448.2: {lemma: "blōdig", morph: "ADJ|Case=Acc|Gender=Neut|Number=Sing", gloss: "bloody", stave: true}   # blōdig
+    beo.448.3: {lemma: "wæl", morph: "NOUN|Case=Acc|Gender=Neut|Number=Sing", gloss: "corpse"}   # wæl
+    beo.448.4: {lemma: "byrgan", morph: "VERB|VerbForm=Inf", gloss: "taste", stave: true}   # byrgean
+    beo.448.5: {lemma: "þencan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "means"}   # þenceð
+    beo.449: {metre: "long line, two half-lines · stave vowel"}
+    beo.449.1: {lemma: "etan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "eats"}   # eteð
+    beo.449.2: {lemma: "āngenga", morph: "NOUN|Case=Nom|Gender=Masc|Number=Sing", gloss: "lone-goer", stave: true}   # ān-genga
+    beo.449.3: {lemma: "unmurnlīce", morph: "ADV", gloss: "unmourningly", stave: true}   # unmurnlīce
+    # beo.450: the b-verse stave falls on the possessive mīnes, which goes with līces
+    beo.450: {metre: "long line, two half-lines · stave m"}
+    beo.450.1: {lemma: "mearcian", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "marks", stave: true}   # mearcað
+    beo.450.2: {lemma: "mōrhop", morph: "NOUN|Case=Acc|Gender=Neut|Number=Plur", gloss: "moor-retreats", stave: true}   # mōr-hopu
+    beo.450.3: {lemma: "nō", morph: "ADV", gloss: "not"}   # nō
+    beo.450.4: {lemma: "þū", morph: "PRON|Case=Nom|Number=Sing|Person=2", gloss: "thou"}   # þu
+    beo.450.5: {lemma: "ymb", morph: "ADP", gloss: "about"}   # ymb
+    beo.450.6: {lemma: "mīn", morph: "DET|Case=Gen|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs", gloss: "my", stave: true}   # mīnes
+    beo.450.7: {lemma: "ne", morph: "ADV", gloss: "not"}   # ne
+    beo.450.8: {lemma: "þurfan", morph: "AUX|Mood=Ind|Number=Sing|Person=2|Tense=Pres", gloss: "needst"}   # þearft
+    beo.451: {metre: "long line, two half-lines · stave l"}
+    beo.451.1: {lemma: "līc", morph: "NOUN|Case=Gen|Gender=Neut|Number=Sing", gloss: "body's", stave: true}   # līces
+    beo.451.2: {lemma: "feorm", morph: "NOUN|Case=Acc|Gender=Fem|Number=Sing", gloss: "sustenance"}   # feorme
+    beo.451.3: {lemma: "lange", morph: "ADV|Degree=Cmp", gloss: "longer", stave: true}   # leng
+    beo.451.4: {lemma: "sorgian", morph: "VERB|VerbForm=Inf", gloss: "care"}   # sorgian
+    beo.452: {metre: "long line, two half-lines · stave h"}
+    beo.452.1: {lemma: "onsendan", morph: "VERB|Mood=Imp|Number=Sing|Person=2|Tense=Pres", gloss: "send"}   # Onsend
+    beo.452.2: {lemma: "Hygelāc", morph: "PROPN|Case=Dat|Gender=Masc|Number=Sing", gloss: "to-Hygelac", stave: true}   # Higelāce
+    beo.452.3: {lemma: "gif", morph: "SCONJ", gloss: "if"}   # gif
+    beo.452.4: {lemma: "ic", morph: "PRON|Case=Acc|Number=Sing|Person=1", gloss: "me"}   # mec
+    beo.452.5: {lemma: "hild", morph: "NOUN|Case=Nom|Gender=Fem|Number=Sing", gloss: "battle", stave: true}   # hild
+    beo.452.6: {lemma: "niman", morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Pres", gloss: "takes"}   # nime
+    beo.453: {metre: "long line, two half-lines · stave b"}
+    beo.453.1: {lemma: "beaduscrūd", morph: "NOUN|Case=Gen|Gender=Neut|Number=Plur", gloss: "of-battle-garments", stave: true}   # beadu-scrūda
+    beo.453.2: {lemma: "gōd", morph: "ADJ|Case=Acc|Degree=Sup|Gender=Neut|Number=Sing", gloss: "best", stave: true}   # betst
+    beo.453.3: {lemma: "se", morph: "PRON|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem", gloss: "which"}   # þæt
+    beo.453.4: {lemma: "mīn", morph: "DET|Case=Acc|Gender=Neut|Number=Plur|Poss=Yes|PronType=Prs", gloss: "my"}   # mīne
+    beo.453.5: {lemma: "brēost", morph: "NOUN|Case=Acc|Gender=Neut|Number=Plur", gloss: "breast", stave: true}   # brēost
+    beo.453.6: {lemma: "werian", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "guards"}   # wereð
+    # beo.454: Hrēðlan: the weak genitive, as if from Hrēðla
+    beo.454: {metre: "long line, two half-lines · stave h"}
+    beo.454.1: {lemma: "hrægl", morph: "NOUN|Case=Gen|Gender=Neut|Number=Plur", gloss: "of-garments", stave: true}   # hrægla
+    beo.454.2: {lemma: "sēl", morph: "ADJ|Case=Acc|Degree=Sup|Gender=Neut|Number=Sing", gloss: "best"}   # sēlest
+    beo.454.3: {lemma: "se", morph: "PRON|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem", gloss: "that"}   # þæt
+    beo.454.4: {lemma: "wesan", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "is"}   # is
+    beo.454.5: {lemma: "Hrēþel", morph: "PROPN|Case=Gen|Gender=Masc|Number=Sing", gloss: "Hrethel's", stave: true}   # Hrēðlan
+    beo.454.6: {lemma: "lāf", morph: "NOUN|Case=Nom|Gender=Fem|Number=Sing", gloss: "heirloom"}   # lāf
+    # beo.455: scel: a modal with no infinitive expressed, VERB; Wyrd glossed fate, the glossary capitalizes it
+    beo.455: {metre: "long line, two half-lines · stave w"}
+    beo.455.1: {lemma: "Wēland", morph: "PROPN|Case=Gen|Gender=Masc|Number=Sing", gloss: "Weland's", stave: true}   # Wēlandes
+    beo.455.2: {lemma: "geweorc", morph: "NOUN|Case=Nom|Gender=Neut|Number=Sing", gloss: "work", stave: true}   # geweorc
+    beo.455.3: {lemma: "gān", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "goes"}   # Gǣð
+    beo.455.4: {lemma: "ā", morph: "ADV", gloss: "ever"}   # ā
+    beo.455.5: {lemma: "wyrd", morph: "NOUN|Case=Nom|Gender=Fem|Number=Sing", gloss: "fate", stave: true}   # Wyrd
+    beo.455.6: {lemma: "swā", morph: "SCONJ", gloss: "as"}   # swā
+    beo.455.7: {lemma: "hē", morph: "PRON|Case=Nom|Gender=Fem|Number=Sing|Person=3", gloss: "she"}   # hīo
+    beo.455.8: {lemma: "sculan", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres", gloss: "must"}   # scel

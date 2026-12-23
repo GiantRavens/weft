@@ -1,12 +1,16 @@
 run:
   weft: 0.1.0
-  lines: 1-11
+  lines: 1-3184
 counts:
-  lines: 11
-  tokens: 54
-failures: {}
-samples: {}
-failure_rate: {}
+  lines: 3184
+  tokens: 17394
+failures:
+  margin-number-mismatch: 1
+samples:
+  margin-number-mismatch:
+  - 2475 printed 2175
+failure_rate:
+  margin-number-mismatch: 0.0
 shift_left: []
 predicted_gaps:
 - 'no open treebank for Old English poetry: lemma and morphology hand-annotated (Clark Hall), draft'
@@ -14,3 +18,8 @@ predicted_gaps:
 - 'compound stress: the editor''s hyphens mark compounds; first element stressed'
 - palatal c and g inferred from spelling; editions that dot them (ċ, ġ) would remove the guesswork
 - Gummere and Morris reorder words across lines 1-3; spans group lines where they do
+- 'line numbers are this edition''s (after Heyne), 3,184 in all: Heyne supposes a lost line at 586-587 and sets the damaged lines 2219-2222 as one more line than Klaeber and Wyatt, and divides the damaged
+  lines 3155-3157 differently, so from 587 the ids run one ahead of the standard numbering, from 2220 two ahead and from 3156 three ahead; Morris''s margin numbers follow Wyatt'
+- the edition prints 2175 in the margin for line 2475 (margin-number-mismatch, 1)
+- the damaged lines of the manuscript (2215-2231 and 3150-3182) are printed with dots for lost letters; those words are not parsed
+- the section headings (I-XLIII) and their titles are Harrison and Sharp's, after Heyne; the manuscript's fitt numbers differ

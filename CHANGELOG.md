@@ -9,6 +9,19 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Beowulf
+
+The whole of Beowulf. The Beowulf page held the first eleven lines; it now gives all 3,184 lines of Harrison and
+Sharp's edition (1894), with the edition's 43 section titles. Every word has its sound in late West Saxon, its
+dictionary form, its grammar and a literal gloss, and every line has two public-domain translations beside it,
+Gummere (1910) and Morris and Wyatt (1895).
+
+No treebank covers Old English verse, so every word was parsed by hand against Clark Hall's dictionary and the
+edition's glossary, in 21 ranges worked to one set of conventions and then harmonized. An independent reading of a
+random 120 lines found 2 errors in 664 words, now fixed. Some spellings of dictionary forms were chosen from memory
+and are still to be checked against Clark Hall. 63 reader's notes cover the gaps in the manuscript, the episodes and
+the disputed readings. The work is a draft until a reader of Old English has reviewed it.
+
 ### The whole of Odyssey book 1, Metamorphoses book 1 and Gylfaginning
 
 Three works that held only a short opening now hold a complete unit. The

@@ -181,6 +181,40 @@ The verbatim check joins each line's tokens and looks for the result in the sour
   instead of `verify_in`; the comparison is without spaces and each token's `src` is the OCR's
   reading where it differs from the print.
 
+### A verse text with headings (Beowulf)
+
+`format: verse-text` reads a plain-text edition whose lines carry their numbers in the margin. Two options
+serve an edition that prints section headings between the lines, as Harrison and Sharp's Beowulf does:
+`headings: true` takes a line in capitals as a heading, not a verse (a heading may run onto a second
+line), and gives every line after it a `stanza` and a `stanza_title`, which the page shows as the section
+title; `end_before: "APPENDIX"` stops reading before the back matter. The reader checks each margin number
+against its own count and reports `margin-number-mismatch:N printed M` instead of trusting the print: the
+edition misprints 2475 as 2175, and the manifest's `predicted_gaps` says so.
+
+Three print habits become punctuation, not word: a dash after a stop (`eorðan.--`), an editor's `(?)`
+query, and for Old English an inner quotation's single marks (`'Meaht`, `sceoldest!'`); an elision such as
+`Wēn'` keeps its mark. A token of dots alone is a printed gap: it has no sound, and the overlay codes it
+`lacuna`, `X`, `damaged`. The caesura (a run of three or more spaces) is counted after these merges.
+
+### Annotating a long poem with no treebank
+
+Beowulf's 17,394 words were annotated in 21 ranges of 120-210 lines, each by one hand working from the
+same convention table, then harmonized (`zz-harmonize.yaml`). What made the hands agree:
+
+- **A work sheet per range** that shows each line's tokens beside every glossary entry that cites the
+  line. Harrison and Sharp's glossary cites line numbers, so indexing it by line gives each word its
+  edition parse at hand. The index is noisy (a citation under the wrong line, an entry cut short), so the
+  sheet is evidence, not an answer.
+- **Two probe ranges first**, at the start and the end of the poem. Their questions settled the table
+  (indefinites, reflexives, the inflected infinitive, comparison, ie spellings) before the other 18
+  started.
+- **A range check** that reports any token missing a field and tests the declared stave against the
+  first sound of every starred word. It strips a prefix only where the glossary prints the headword
+  with a hyphen after it, so it still flags some correct lines; each hand reads its flags.
+- **Two kinds of note.** ` | note` on a verse line is shown with the meter, so it is kept for what a
+  reader needs (a hypermetric or damaged line); ` || comment` is the hand's reason for the reviewer
+  and is kept in the overlay as a comment.
+
 ## The overlay
 
 Where no treebank exists, the overlay carries lemma, morphology and gloss for every token (and for
@@ -204,7 +238,9 @@ already written as UD features is passed through. The expander checks every surf
 generated text and refuses a spec that does not match it, so the ids cannot drift; it is the same
 expansion the Hávamál overlays for stanzas 81 to 164 were produced with.
 
-A ` | note` on a prose line has no field on the page; the expander keeps it as a comment above the
+A ` || comment` at the very end of any line is the annotator's reason for the reviewer: it is kept as a comment
+and never shown. On a verse line a ` | note` joins the meter and is shown on the page, so keep it to what a
+reader needs (an irregular or hypermetric line). A ` | note` on a prose line has no field on the page; the expander keeps it as a comment above the
 line's entries (`# rag.9.17: bæði is the subjunctive of biðja`), so the reviewer reads the reason where
 the annotation is.
 
