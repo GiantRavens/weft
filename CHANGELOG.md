@@ -38,6 +38,166 @@ of book 1 taken from Lewis and Short. Eleven lines scanned by hand agree with
 it. About 80 new reader's notes cover names, customs and places
 where Snorri's quotation differs from the poem as the library prints it.
 
+### Plato's Republic: all of book 7
+
+The Republic page now gives the whole of book 7, from the image of the cave
+at 514a to the end of the book at 541b. It had held only the cave. The rest of
+the book is where Socrates explains the image and sets out the education of
+the rulers: number, geometry, astronomy and harmony, then dialectic, and the
+schedule that brings the best of them to the good itself at fifty. That is
+about 8,600 words in 28 passages, each word with its sound in two
+pronunciations, its dictionary form, its grammar and a literal English gloss,
+and each passage with the translations of Benjamin Jowett (1888) and of John
+Llewelyn Davies and David James Vaughan (1852). Eighteen new notes cover the
+places a reader is most likely to need help, such as the shell game at 521c,
+the play on νόμος as law and strain, and the four names of the divided line.
+
+As with the other Greek works, the glosses and corrections are drafts until a
+reader of Greek has reviewed them. The grammar starts from an automatic
+analysis that was read word by word; about one word in ten from 517 on was
+corrected, and an independent reading found a few more, now fixed. The
+Davies and Vaughan text exists only as a scan of a later reprint read by OCR;
+156 misreadings were corrected against the page images, and each is listed
+in the file. The other books will follow one at a time.
+
+A small fix came with it: in Greek, a word printed against a dash with no
+space between them (σώματος—τῷ) was read as one word, so the second word had
+no grammar of its own. The two are now split, and the dash shows as
+punctuation. This also tidies 31 words in the Meditations.
+
+The place shown in the header now gives the passage's position when its name
+is not a count: "Passage 514 · 1 of 28" for the Republic, where passages are
+named by Stephanus page, and "Section 5.3 · 104 of 486" in the Meditations.
+
+### Long works open one book at a time
+
+A work of many books now has one page per book, with a bar of the books
+above and below the text. The Meditations were the first to need it: the
+whole work on one page came to 18 MB, too much for a phone, and each book is
+now between 1.0 and 1.7 MB. The section list in the header still covers the
+whole work and jumps across pages, and a link made earlier to any line, such
+as one from search or a citation, opens the page that now holds it. The
+Republic will be published the same way, book by book.
+
+### The Meditations of Marcus Aurelius are now complete
+
+The Meditations, the private notes the Roman emperor Marcus Aurelius kept in
+Greek in about AD 170 to 180, can now be read whole. The page had held books 1
+and 2 of the twelve. It now gives all twelve, about 29,000 words in 486
+sections, each word with its sound in three pronunciations, its dictionary
+form, its grammar and a literal English gloss, and each passage with the
+translations of George Long (1862) and Meric Casaubon (1634).
+
+Three things are worth knowing before relying on it. The glosses are by hand
+and are drafts until a reader of Greek has reviewed them; the page says so.
+The dictionary forms and the grammar start from an automatic analysis, which
+was read word by word: about one word in eight in books 3 to 12 was corrected.
+An independent reading of about one word in ten then found nine more tags
+wrong, now corrected, so some errors remain. And neither translator had the
+Greek printed here. Both worked from older editions, and Casaubon numbers his
+sections differently, so his English is matched to the Greek by content.
+Thirty-six new notes report the places where a reader is most likely to
+stumble: where the editor marks the text corrupt, where the translators follow
+another reading, the verses Marcus quotes, and the missing section 12.18,
+which this edition joins to 12.17.
+
+The electronic Greek text has small slips, mostly a wrong breathing or accent.
+The page prints it as fetched and analyses the word that was meant; the page's
+source file lists the cases found.
+
+### The Daodejing is now complete
+
+The Daodejing, the short Chinese classic attributed to Laozi and compiled in
+about the 4th to 3rd century BC, can now be read whole. The page had held only
+the first two of its 81 chapters. It now gives all 81, about 5,300 characters,
+each with its sound in Old Chinese, Tang Chinese and Mandarin, its part of
+speech and a literal English gloss, and each passage with the translations of
+James Legge (1891) and John Chalmers (1868). Twenty-five rare characters have
+no Tang reading in the source used and show a question mark there.
+
+Much of the book rhymes, and the rhymes are lost in modern readings. Where the
+Old Chinese reconstruction supports a rhyme, the page marks the rhyming lines
+of a chapter with a letter, on more than 200 lines. This is a lower bound: rhymes
+that fall inside a line, or on a character the main reconstruction does not
+cover, are not marked, and the page's source file lists the known cases.
+
+Three things are worth knowing before relying on it. The glosses and parts of
+speech are by hand, with no reference analysis to start from, and are drafts
+until a reader of Classical Chinese has reviewed them; the page says so. The
+reading of about 780 characters that have more than one was chosen by hand.
+The Chinese is the text that comes down with Wang Bi's commentary, as Chinese
+Wikisource prints it, and it is not always the text the two translators had:
+sixteen new notes report what Wang Bi and Legge make of the hard places and
+where they and the Chinese part ways, such as the straw dogs of chapter 5 and
+the three names kings call themselves in chapter 39.
+
+### Sunzi's Art of War is now complete
+
+Sunzi's Art of War, the Chinese treatise on strategy from about the 5th to 4th
+century BC, can now be read whole. The page had held only the first of its 13
+chapters. It now gives all 13, about 6,100 characters, each with its sound in
+Old Chinese, Tang Chinese and Mandarin, its part of speech and a literal
+English gloss, and each passage with the translations of Lionel Giles (1910)
+and E. F. Calthrop (1908).
+
+Three things are worth knowing before relying on it. The glosses and parts of
+speech are by hand, with no reference analysis to start from, and are drafts
+until a reader of Classical Chinese has reviewed them; the page says so. Many
+characters have more than one reading, and the one each passage needs was
+chosen by hand for about 960 of them. The Chinese shown is the text of Chinese
+Wikisource, which is not always the text Giles translated: in about twenty-five
+places the difference shows in his English, and notes mark the main ones. Twenty-six
+new notes report what Giles's commentary says about the terms and passages a
+reader is likely to ask about, such as the pair 奇 and 正 in chapter 5 and the
+nine kinds of ground in chapter 11.
+
+To try it, open Sunzi, The Art of War from the library's front page and go to
+any chapter.
+
+### The Enchiridion of Epictetus is now complete
+
+The Handbook of Epictetus, a short guide to Stoic practice compiled by his
+student Arrian about AD 125, can now be read whole. The page had held only the
+first of its 53 chapters. It now gives all 53, about 5,000 Greek words, each
+with its sound, its dictionary form and grammar, and a literal English gloss,
+and each passage with the translations of George Long (1877) and Thomas
+Wentworth Higginson (1865).
+
+This is the first work finished under a change of direction: the library has
+mostly offered passages, and the aim now is to complete major works. The
+grammar of each word begins from an automatic analysis, which was then read
+word by word; about one word in ten was corrected. The glosses, corrections
+and notes are drafts until a reader of Greek has reviewed them, and the page
+says so. Seventeen new notes explain terms and passages a reader is likely to
+ask about, and record three places where the printed edition of 1916 and its
+electronic text differ or carry a misprint. The two translations number the
+last chapters differently from the Greek, so they are matched by content.
+
+To read it, open the Enchiridion from the library at
+[weftlibrary.org](https://weftlibrary.org/).
+
+### Ten works in Dutch, Middle Dutch and Afrikaans
+
+The library now reads Dutch across nine centuries, and Afrikaans for the first
+time. Ten works were added: the two Old Dutch lines known as Hebban olla
+vogala (about 1100); the opening of the beast epic Van den vos Reynaerde
+(about 1260); all fifteen stanzas of the Wilhelmus, now the Dutch national
+anthem, from the print of 1581; the preamble and abjuration of the Act of
+Abjuration of 1581; openings from Bredero's Spaanschen Brabander (1617),
+Vondel's Lucifer (1654) and Multatuli's Max Havelaar (1860); and in Afrikaans
+the opening of Meurant's Zamenspraak (1861) and two whole poems, Marais's
+Winternag (1905) and Celliers's Die vlakte (1908).
+
+Each page gives the sound of its own time and place first, with a modern
+reading second. The Middle Dutch and Afrikaans sound rules are new and are
+marked approximate where the evidence is thin; `docs/languages.md` says what
+each rests on. Lemma, grammar and gloss are by hand against named
+dictionaries, and all of it is draft until a reader of these languages has
+reviewed it.
+
+To read them, open the library at [weftlibrary.org](https://weftlibrary.org/)
+and look under Dutch, Middle Dutch and Afrikaans.
+
 ## The library so far, December 5, 2026
 
 Weft is a library of interlinear editions of classical texts. An interlinear

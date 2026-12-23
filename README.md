@@ -97,7 +97,7 @@ One hundred and seven works built across thirty-one languages, oldest first in t
 | Aristotle, Metaphysics | the whole of A.1, 980a21-982a3 | restored, Erasmian | Taylor 1801, M'Mahon 1857 |
 | Aristotle, Nicomachean Ethics | the whole of 1.1-2, 1094a1-b11 | restored, Erasmian | Chase 1847, Peters 1881 |
 | Aristotle, Politics | the whole of 1.2, 1252a24-1253a39, the 'political animal' chapter | restored, Erasmian | Jowett 1885, Ellis 1776 |
-| Plato, Republic | 514a-517a, the whole image of the cave | restored, Erasmian | Jowett 1888, Davies and Vaughan 1852 |
+| Plato, Republic | book 7, 514a-541b: the cave and the education of the rulers | restored, Erasmian | Jowett 1888, Davies and Vaughan 1852 |
 | Genesis (Bereshit) | 1:1-2:3, the creation account | Tiberian, modern Israeli | JPS 1917, Geneva 1599, King James 1611 |
 | The Shema (Deuteronomy 6:4-9) | the first paragraph, 'Hear, O Israel' | Tiberian, modern Israeli | JPS 1917, Geneva 1599, King James 1611 |
 | Daniel 5: Belshazzar's feast | the whole chapter (Hebrew numbering, 30 verses), in Biblical Aramaic | Tiberian, modern reading | JPS 1917, Geneva 1599, King James 1611 |
@@ -109,11 +109,11 @@ One hundred and seven works built across thirty-one languages, oldest first in t
 | Ovid, Metamorphoses | the whole of book 1, 779 lines | classical, ecclesiastical | Golding 1567, More 1922 |
 | Res Gestae Divi Augusti | complete: the heading and all 35 chapters | classical (Rome under Augustus), ecclesiastical | Fairley 1898, Shipley 1924 |
 | Yijing (I Ching), the Zhouyi | all 64 hexagrams: names, judgments and line statements; a three-coin casting panel | Old Chinese (Baxter-Sagart), Tang, Mandarin | Legge 1882; Wilhelm and Baynes 1950 cited |
-| Sunzi, The Art of War | chapter 1, Laying Plans | Old Chinese (Baxter-Sagart), Tang, Mandarin | Giles 1910, Calthrop 1908 |
-| Daodejing (Laozi) | chapters 1-2 | Old Chinese (Baxter-Sagart), Tang, Mandarin | Legge 1891, Chalmers 1868 |
+| Sunzi, The Art of War | complete: all 13 chapters | Old Chinese (Baxter-Sagart), Tang, Mandarin | Giles 1910, Calthrop 1908 |
+| Daodejing (Laozi) | complete: all 81 chapters | Old Chinese (Baxter-Sagart), Tang, Mandarin | Legge 1891, Chalmers 1868 |
 | The Gospel of Mark in Sahidic Coptic | 1:1-20 | Sahidic (approximate, 4th-5th c.), Bohairic church reading | Horner 1911 (from the Coptic), King James 1611 |
-| Epictetus, Enchiridion | the whole of chapter 1 | Koine, restored, Erasmian | Long 1877, Higginson 1865 |
-| Marcus Aurelius, Meditations | Books 1 and 2, complete | Koine, restored, Erasmian | Long 1862, Casaubon 1634 |
+| Epictetus, Enchiridion | complete: all 53 chapters | Koine, restored, Erasmian | Long 1877, Higginson 1865 |
+| Marcus Aurelius, Meditations | complete: all 12 books | Koine, restored, Erasmian | Long 1862, Casaubon 1634 |
 | Völuspá (Poetic Edda) | complete, stanzas 1-66 | Old Norse, modern Icelandic | Bellows 1923, Thorpe 1866 |
 | Hávamál (Poetic Edda) | all 164 stanzas: the guest's wisdom, Odin's loves, the counsels to Loddfáfnir, the Rúnatal and the eighteen charms | Old Norse, modern Icelandic | Bellows 1923, Thorpe 1866 |
 | Vafþrúðnismál (Poetic Edda) | all 55 stanzas: Odin's contest of knowledge with the giant Vafþrúðnir, from the making of the world from Ymir to the question no one but Odin can answer | Old Norse, modern Icelandic | Bellows 1923, Thorpe 1866 |
