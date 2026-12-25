@@ -35,6 +35,10 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--private", action="store_true", help="include private/ overlays and private works; writes to private/build/")
     pv = sub.add_parser("previews", help="screenshot built pages for link cards (needs the previews extra)")
     pv.add_argument("work", help="a work's folder name, or 'all' for every built page")
+    ep = sub.add_parser("epub", help="write EPUBs of the finished major works into site/build/epub (needs the epub extra); run before build")
+    ep.add_argument("works", nargs="*", help="work or collection names; none, or 'all', for every one")
+    ep.add_argument("--force", action="store_true", help="rewrite books even when nothing changed")
+    ep.add_argument("--seed", metavar="URL", help="first fetch the published index and books, to keep their versions")
     c = sub.add_parser("check", help="selftest: every token has every layer, every reference resolves")
     c.add_argument("work")
     al = sub.add_parser("align", help="align verse-numbered translations (USFM) to the work automatically")
@@ -101,6 +105,13 @@ def main(argv: list[str] | None = None) -> int:
         if not a.private:   # visit counting on the published pages only (pipeline/weft/analytics.py)
             from . import analytics
             print(f"analytics: stamped {analytics.stamp_dir(repo / 'site' / 'build')} pages")
+    elif a.cmd == "epub":
+        from . import epub
+        report = epub.run(repo / "site" / "build" / "epub", [w for w in a.works if w != "all"], a.force, a.seed)
+        for key, what in report:
+            print(f"{key:28} {what}")
+        if any(what.startswith("FAILED") for _, what in report):
+            sys.exit(1)
     elif a.cmd == "previews":
         from . import build, previews
         out = repo / "site" / "build"

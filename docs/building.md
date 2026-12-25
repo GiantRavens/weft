@@ -215,6 +215,16 @@ same convention table, then harmonized (`zz-harmonize.yaml`). What made the hand
   reader needs (a hypermetric or damaged line); ` || comment` is the hand's reason for the reviewer
   and is kept in the overlay as a comment.
 
+## EPUB books
+
+`weft epub` writes a book for each finished major work, and for each collection, into `site/build/epub/`; run it
+before `weft build`, which links the books it finds there. It needs the `epub` extra (`uv pip install -e '.[epub]'`).
+The deploy runs it with `--seed`, which first fetches the published books so an unchanged work keeps its version.
+
+To add a work: its manifest must say `extent: whole`; add it to `SPEC` in `pipeline/weft/epub.py`; put larger cover
+art in `art/epub/<work>.jpg` with an entry in `art/epub/credits.json` if the image in `art/works/` is too small.
+A Chinese title that uses a new character fails the cover and names it: add the character to the font subset.
+
 ## The overlay
 
 Where no treebank exists, the overlay carries lemma, morphology and gloss for every token (and for

@@ -442,6 +442,10 @@ def run(repo: Path, work: str, private: bool = False) -> Path:
     pages, fails = pages_of(load_manifest(work_dir), data["lines"])
     if fails:
         raise SystemExit(f"{work}: pages: " + "; ".join(fails))
+    if not private:
+        from . import epubs
+        if (e := epubs.for_work(out_dir, work)):      # the EPUB of a finished work, and any collection that holds it
+            data["work"]["epub"] = e
     art, ill = load_art(repo), load_illustration(repo, work, private=private)
     for k in range(len(pages) or 1):
         part = json.loads(json.dumps(page_slice(data, pages, k) if pages else data, ensure_ascii=False))   # a copy: packing must not touch data
@@ -653,7 +657,9 @@ def write_index(repo: Path, out_dir: Path, private: bool = False) -> Path:
     """A plain front door listing every built work in out_dir. A private build lists the
     private works with the public ones, each marked."""
     import html as H
+    from . import epubs
     rows, age = [], None
+    ep = {} if private else {k: epubs._entry(v) for k, v in epubs.load(out_dir).items() if not v.get("members")}
     for m in library_order(repo, private):   # oldest composition first; works without a date go last
         page = out_dir / f"{m['work']}.html"
         if not page.exists():
@@ -691,12 +697,19 @@ def write_index(repo: Path, out_dir: Path, private: bool = False) -> Path:
                     f'<span class="a">{H.escape(m["author"])} · {span}</span>'
                     + (f'<span class="pill {H.escape(ext["is"])}" title="{H.escape(ext["of"])}">{H.escape(ext["label"])}</span>' if (ext := extent_of(m)) else "")
                     + '</a>'
+                    + (f'<a class="epub" href="{H.escape(ep[m["work"]]["href"])}" download title="Download this edition as an EPUB, version {H.escape(ep[m["work"]]["version"])}">EPUB</a>' if m["work"] in ep else "")
                     + ('<p class="pv">Private: in your build only</p>' if m.get("_private") else "")
                     + (f'<p class="w">{H.escape(written[:1].upper() + written[1:])}</p>' if written else "")
                     + f'<p>{"Reads right to left · " if m["language"] in RTL else ""}'
                     f'{H.escape(", ".join(m["schemes"]))} · {H.escape(trs)}</p></div></li>')
     if age is not None:
         rows.append("</ul></section>")
+    cols = [] if private else epubs.collections(out_dir)
+    if cols:      # finished works gathered into one volume each
+        titles = {m["work"]: short_title(m) for m in library_order(repo, private)}
+        items = "".join(f'<li><a href="{H.escape(c["href"])}" download>{H.escape(c["title"])}</a> · '
+                        f'{H.escape(", ".join(titles.get(w, w) for w in c["members"]))} · EPUB, version {H.escape(c["version"])}</li>' for c in cols)
+        rows.append(f'<section class="age collections"><h2>Collections<span>finished works gathered into one EPUB each</span></h2><ul class="cols">{items}</ul></section>')
     idx = out_dir / "index.html"
     ms = library_order(repo, private)
     art = load_art(repo)
@@ -740,6 +753,8 @@ ul{list-style:none;padding:0;margin:0}li{border-top:1px solid var(--rule);paddin
 .body>a:hover .t{color:var(--accent)}.t{font-size:1.6rem;font-weight:700}.a{color:var(--soft)}
 .pill{display:inline-block;font:600 .62rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--soft);white-space:nowrap;align-self:center}
 .pill.whole{border-color:var(--accent);color:var(--accent)}.pill.section{color:var(--ink)}
+a.epub{display:inline-block;margin:7px 0 0;font:600 .62rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;white-space:nowrap}a.epub:hover{background:var(--accent);color:var(--bg,#fff)}
+.cols{list-style:none;padding:0}.cols li{display:block;font:.9rem/1.6 Inter,system-ui,sans-serif;color:var(--soft)}.cols li a{color:var(--ink);font-weight:600;text-decoration:none}.cols li a:hover{color:var(--accent)}
 li p{margin:6px 0 0;font:.85rem/1.5 Inter,system-ui,sans-serif;color:var(--soft)}
 .docnav{font:600 .78rem/1.4 Inter,system-ui,sans-serif;letter-spacing:.04em;color:var(--soft);margin:.4rem 0 0}
 .docnav a{color:var(--accent);text-decoration:none}.docnav a:hover{text-decoration:underline}.docnav span{color:var(--ink)}

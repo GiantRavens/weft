@@ -127,10 +127,16 @@
     : `${D.work.author} · ${shortRef(first.id)}–${shortRef(first.id).split(".")[0] === shortRef(last.id).split(".")[0] ? lineNo(last.id) : shortRef(last.id)}`;
   if (D.work.extent) // how much of the work this page holds; the title carries the denominator
     $("#work-byline").append(" ", h("span", { class: `pill ${D.work.extent.is}`, title: D.work.extent.of, text: D.work.extent.label }));
+  const E = D.work.epub; // the finished edition as an EPUB, and any collection that holds this work
+  if (E && E.href)
+    $("#work-byline").append(" ", h("a", { class: "pill epub", href: E.href, download: "", title: `Download this edition as an EPUB, version ${E.version}`, text: "EPUB" }));
   const unreviewed = (c) => c && Object.values(c).some((x) => x.status !== "reviewed");
   const anyDraft = D.lines.some((l) => unreviewed(l.curated) || l.tokens.some((t) => t.curated && Object.values(t.curated).some((c) => c.status !== "reviewed")));
   // the notes about the page are divs, not paragraphs: Safari's Reader counts paragraph text, and these
   // would make a work page look like an article whose text Reader then drops (the interlinear lines)
+  if (E) $("#colophon").append(h("div", { class: "epub-line" },
+    ...(E.href ? [h("a", { href: E.href, download: "", text: "Download this edition as an EPUB" }), ` (version ${E.version}).`] : []),
+    ...(E.also || []).flatMap((c) => [E.href ? " Also in " : "This work is in ", h("a", { href: c.href, download: "", text: c.title }), ", an EPUB collection."])));
   $("#colophon").append(
     h("div", { text: `Text: ${D.edition.name} (${D.edition.license}). Lemma and morphology: ${D.treebank.name} (${D.treebank.license}).` }),
     h("div", { text: "Translations: " + D.translations.map((t) => `${t.translator}, ${t.year} (${t.license})`).join("; ") + "."

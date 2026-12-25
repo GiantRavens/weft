@@ -9,6 +9,33 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Finished works can be downloaded as EPUB books
+
+Every major work that Weft holds complete can now be downloaded as an EPUB, the
+standard book file that reading apps open. There are 20 of them, among them Beowulf, the Meditations of Marcus Aurelius,
+Hávamál, the Daodejing, Sunzi's Art of War and Ragnars saga. Each book keeps
+the interlinear page: under every word of the original come its sound and a
+literal English gloss, and under each passage comes a published translation.
+Two collections gather shorter finished works into one volume each: Poems of
+the Poetic Edda, with seven poems, and The Ragnar Cycle, with the saga, the
+tale of the sons and the death-song Krákumál.
+
+An EPUB is offered only for a finished major work, so a page that holds one
+book of a longer work, or a short piece, has no download. Each book has a
+cover, a contents page and an About page. The About page gives the version,
+the sources and their licenses, and the address of the live page, because
+Weft editions change as corrections come in. The version changes only when
+the text, glosses, translation or notes change, so two copies with the same
+version hold the same edition. The books carry the Gentium Book Plus typeface
+for Latin, Greek and Norse text. Chinese uses the reading app's own font. As on
+the site, most annotation is still a draft, and each book's About page says so
+when it is.
+
+To try it, open a work marked "Complete work" at
+[weftlibrary.org](https://weftlibrary.org/) and choose the EPUB link beside
+that mark, or at the foot of the page. The collections are listed at the end
+of the front page.
+
 ### The whole of Beowulf
 
 The whole of Beowulf. The Beowulf page held the first eleven lines; it now gives all 3,184 lines of Harrison and

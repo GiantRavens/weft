@@ -33,6 +33,13 @@ jobs:
           uv pip install -e .
       - name: Test
         run: uv run --with pytest pytest -q tests
+      - name: EPUB books
+        # before the pages, which link only the books on disk; a failed book is a warning, not a reason to hold the library back.
+        # --seed keeps the version of an unchanged book: a runner starts with an empty folder
+        continue-on-error: true
+        run: |
+          uv pip install -e '.[epub]'
+          .venv/bin/weft epub --seed https://weftlibrary.org/epub/
       - name: Build the library
         run: .venv/bin/weft build all
       - name: Link-preview images

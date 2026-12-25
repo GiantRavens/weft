@@ -71,6 +71,12 @@ links to its line.
 Each page is also a single self-contained file. `site/build/<work>.html` opens from disk with no
 server, so a page or the whole folder can be sent as an attachment.
 
+## Downloads
+
+Each finished major work, and two collections, can be downloaded as an EPUB from its page on
+[weftlibrary.org](https://weftlibrary.org/). The books are built at deploy time by `weft epub`
+([docs/building.md](docs/building.md)); they are not stored in this repository.
+
 ## Quickstart
 
     uv venv && uv pip install -e .
