@@ -9,6 +9,28 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Machiavelli's Prince, the whole book
+
+Weft now holds all of Machiavelli's Il Principe: the dedication to Lorenzo de' Medici and all
+twenty-six chapters, about 27,000 words of Italian. Until now the library had part of chapters 17
+and 18. Every word has its sound and a literal English gloss beneath it, and under each sentence
+come two English versions, W. K. Marriott's of 1908 and Luigi Ricci's of 1903. Because the whole
+work is here, it can also be downloaded as an EPUB book.
+
+The Italian is the text of an 1814 edition, as transcribed page by page on Italian Wikisource;
+every line here is checked against those pages. It
+differs in places from the text modern scholars print, and where the difference changes the sense
+a note on the line says so. About 500 notes name the people, wars and places Machiavelli takes
+for granted, and point out words that have shifted since his day, such as virtù, which the
+glosses leave in Italian. The grammar and glosses were written without a treebank and checked
+in a second pass. They are a draft that no scholar of Renaissance Italian has reviewed.
+Ricci's version, as Project Gutenberg prints it, lacks the last third of chapter 13, so those
+lines show Marriott alone.
+
+To try it, open The Prince from the library page and start at chapter 15, where Machiavelli says
+he will write about things as they are. The chapter links in the earlier version have changed:
+chapters are now numbered 0 (the dedication) to 26.
+
 ### The Ogura Hyakunin Isshu, all one hundred poems
 
 Weft now holds the whole of the Ogura Hyakunin Isshu, the anthology of one hundred poems by one

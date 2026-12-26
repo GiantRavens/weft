@@ -73,7 +73,7 @@ console.log(JSON.stringify(out));""")
     r = json.loads(subprocess.run([NODE, str(script)], capture_output=True, text=True, check=True).stdout)
     assert r["fable"]["works"][0] == "swahili-tales-steere"
     assert set(r["saga"]["works"][:2]) == {"saga-grettir", "ragnars-saga"} and "edda-grimnismal" in r["saga"]["lines"]
-    assert r["pope"]["works"][0] == "inter-caetera-1493" and r["pope"]["lines"][0] == "luther-95-theses"
+    assert r["pope"]["works"][0] == "inter-caetera-1493" and "luther-95-theses" in r["pope"]["lines"][:3]   # The Prince, whole, names the pope more often
     langs = {lang for lang, _ in r["god"]["gloss"]}
     assert len(langs) >= 10 and {"θεός", "deus", "Gott"} <= {lemma for _, lemma in r["god"]["gloss"]}
     assert "epictetus-enchiridion" not in r["epic"]["works"] and "homer-iliad" in r["epic"]["works"]   # whole words

@@ -159,7 +159,7 @@ One hundred and seven works built across thirty-one languages, oldest first in t
 | Camões, Os Lusíadas | Canto I, stanzas 1-3, the proposition | Lisbon about 1540 (after Oliveira and Barros), modern European, modern Brazilian | Burton 1880; Mickle 1776 cited |
 | Erasmus, The Praise of Folly | Folly's opening | Low Countries Latin (about 1500), classical | Wilson 1668, Kennett 1683 |
 | Tale of the Heike, the opening | Gion shōja, 11 lines (vulgate text) | as recited about 1371, modern | Sadler 1918 (public domain in the US only), Weft editorial |
-| Machiavelli, The Prince | chapters 17-18 | Florentine (about 1513), modern Italian | Marriott 1908, Ricci 1903 |
+| Machiavelli, The Prince | the whole book: the dedication and all 26 chapters, from the 1814 edition | Florentine (about 1513), modern Italian | Marriott 1908, Ricci 1903 (lacks the end of chapter 13) |
 | Luther's German Bible (1545) | John 1:1-14, Psalm 23 | East Central German of the 1540s, modern German | Tyndale 1534, Coverdale 1535, King James |
 | Luther, the Ninety-five Theses | all 95, with the preamble | Latin as read in Saxony (about 1517), ecclesiastical, classical | Works of Martin Luther (Philadelphia, 1915) |
 | More, Utopia | Book 1, the sheep that devour men | Tudor English Latin (about 1516), classical | Robinson 1551, Burnet 1684 |

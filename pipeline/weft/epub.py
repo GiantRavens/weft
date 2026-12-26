@@ -59,6 +59,7 @@ SPEC = {
     "hyakunin-isshu": dict(crop=(0.02, 0.03, 0.98, 0.97), focus=(0.40, 0.5), title=S("百|hundred", "人|poets", "一|one", "首|poem-each"),
         sound={"百": "hyaku", "人": "nin", "一": "is", "首": "shu"},      # a title in kanji has no kana to compute the sound from
         author="FUJIWARA NO TEIKA, COMPILER", extent="All 100 poems"),
+    "machiavelli-prince": dict(crop=(0.0, 0.03, 1.0, 0.80), focus=(0.5, 0.3), title=S("Il|the", "Principe|prince"), author="NICCOLÒ MACHIAVELLI", extent="The dedication and all 26 chapters"),
     "krakumal": dict(crop=(0.06, 0.06, 0.95, 0.93), focus=(0.4, 0.6), title=S("Krákumál|Kraka's-lay"), author="ANONYMOUS  ·  12TH CENTURY", extent="All 29 stanzas"),
 }
 

@@ -1,17 +1,17 @@
 work: machiavelli-prince
-title: "Il Principe, chapters 17 and 18: feared or loved; the fox and the lion"
+title: "Il Principe (The Prince)"
 author: "Niccolò Machiavelli (1469–1527)"
 language: it
 kind: philosophy
 wikipedia: {title: "The Prince", match: work}
-prefix: prin                          # prin.<section>.<line>[.<token>]; sections are printed pages
+prefix: prin                          # prin.<chapter>.<line>[.<token>]; section 0 is the dedication
 urn: urn:weft:it:machiavelli.principe # Weft-local identifier
 unit: section
-section_noun: passage
-pilot: {sections: ["17", "18a", "18b"]}
+section_noun: chapter
+pilot: {sections: ["15", "17", "18", "25"]}
 written: {year: 1513, display: "1513", label: "written in 1513 and circulated in manuscript; first printed in 1532, after Machiavelli's death"}
 status: phase-0
-extent: {is: section, of: "chapters 17 and 18 of 26"}
+extent: {is: whole, of: "the dedication and all 26 chapters"}
 edition:
   id: italia1814
   name: "Il principe di Niccolò Machiavelli (imprint 'Italia', 1814; New York Public Library copy, Google scan at the Internet Archive, ilprincipedinic00machgoog), as proofread on Italian Wikisource"
@@ -24,27 +24,706 @@ scheme_labels:
   florentine: "Florentine as Machiavelli and his readers likely spoke it, around 1513 (approximate)"
 quantities: pipeline/weft/data/it_lexicon.yaml   # stress, open and closed e and o, voiced s and z
 sources_extra:
-  - id: ws-djvu74
-    name: "Italian Wikisource, 'Pagina:Il Principe.djvu/74' (printed p. 64), revision 2416822"
-    file: sources/ws-djvu74.txt
-    url: "https://it.wikisource.org/w/index.php?oldid=2416822&action=raw"
+  - id: ws-djvu013
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/13' (printed p. 3)
+    file: sources/ws-djvu013.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416759&action=raw
+    sha256: c0a808a292fac43c12598a1018fb5f3b90a4d80d3cba57d2828bf53674066878
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu014
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/14' (printed p. 4)
+    file: sources/ws-djvu014.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416760&action=raw
+    sha256: 751d5bb83ed9478837f48e817ed0ffcc1db368c317cd7952d24e8d1354c0d30b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu015
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/15' (printed p. 5)
+    file: sources/ws-djvu015.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416761&action=raw
+    sha256: 7056becdafb0986a8c625fb4b279b2bfc134f0b25a843dd30c8e8fef1160971b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu016
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/16' (printed p. 6)
+    file: sources/ws-djvu016.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416762&action=raw
+    sha256: 0744de0a8a3099857cfb7e7fec4a1e7e6ef6c7ada7ba46795930b6c933dbdac0
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu017
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/17' (printed p. 7)
+    file: sources/ws-djvu017.txt
+    url: https://it.wikisource.org/w/index.php?oldid=3405057&action=raw
+    sha256: 801220f76cc0dfc821747e75ec3ca05c1e796cb3f9c6ccc63d18e387a8a0ac98
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu018
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/18' (printed p. 8)
+    file: sources/ws-djvu018.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416763&action=raw
+    sha256: 82a58bdf5dc2ea1b14809c4458d6835fdb34655ea3f644e0f26cfe2a8bcc66c7
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu019
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/19' (printed p. 9)
+    file: sources/ws-djvu019.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416764&action=raw
+    sha256: ccd799e973586a699fcbb0b90cad51db98cfef02c059f89d694121a6045f9d96
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu020
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/20' (printed p. 10)
+    file: sources/ws-djvu020.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416766&action=raw
+    sha256: be7b0109ec1606dcb4c6885548fd9a540a542b6d424715947f6f5013c7967730
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu021
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/21' (printed p. 11)
+    file: sources/ws-djvu021.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416767&action=raw
+    sha256: 3a3ba2edac6d940abcd7f48fe8b8eafb43847f441ec6ed98064065180fb55d6f
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu022
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/22' (printed p. 12)
+    file: sources/ws-djvu022.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2763883&action=raw
+    sha256: c17e592645972529206a45d0a07308c05e31315710c0b7598201b97f6ce142ff
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu023
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/23' (printed p. 13)
+    file: sources/ws-djvu023.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416769&action=raw
+    sha256: 468e7cda2fc9648f75231a23bdf26fa31d633f9df8157996cefe3abacc260bcd
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu024
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/24' (printed p. 14)
+    file: sources/ws-djvu024.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416770&action=raw
+    sha256: a2d2e5c95cb6da0c30aca057617e8ea4798095cefb8e278316766e6951b48f5b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu025
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/25' (printed p. 15)
+    file: sources/ws-djvu025.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416771&action=raw
+    sha256: eef018b9b459fe85567fcbd488e542f31a5dcc41b9b1f79ec313865119d4ad7f
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu026
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/26' (printed p. 16)
+    file: sources/ws-djvu026.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416772&action=raw
+    sha256: c5c74fb279b8b2d92cf034a39d66b5f0acfe31a0a8cc281d7c15b663bc05f763
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu027
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/27' (printed p. 17)
+    file: sources/ws-djvu027.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416773&action=raw
+    sha256: 1b3eda8bffbced23ae45c7eb6691ae8ec26a7806a359531b047c4cb2f3495126
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu028
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/28' (printed p. 18)
+    file: sources/ws-djvu028.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416774&action=raw
+    sha256: f471be9423f4b77a2218f963497b2bbad557c0f82e898ffed9286b1fc33f6824
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu029
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/29' (printed p. 19)
+    file: sources/ws-djvu029.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416775&action=raw
+    sha256: a3eac4f0d4ec73ccf5f4cc8d3c4c35b27bbf7027b01a4845a564efdde48ef739
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu030
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/30' (printed p. 20)
+    file: sources/ws-djvu030.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416777&action=raw
+    sha256: f9d0284b901528c328e8887c7ec023005269040f3a1f6e9a4091fa020c36f138
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu031
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/31' (printed p. 21)
+    file: sources/ws-djvu031.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416778&action=raw
+    sha256: 4cb7a5cb22436c9e4dd30d9030c5c71164735a272f6a2f441976a6ed736fd4b0
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu032
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/32' (printed p. 22)
+    file: sources/ws-djvu032.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416779&action=raw
+    sha256: a48c41cdf955f90d35a521d7af0752ee4ec1918bd3c1eb813e67c8ac1e29b2ca
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu033
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/33' (printed p. 23)
+    file: sources/ws-djvu033.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416780&action=raw
+    sha256: 105d02273033f82ac2d26c5a7e5cfcc8e1f88f0cbfe4160d86e01dfb4427619b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu034
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/34' (printed p. 24)
+    file: sources/ws-djvu034.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416781&action=raw
+    sha256: dc6e1d4f4b70415a8fc20c1a2c785b820c387efe168e852307d103e9517bb953
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu035
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/35' (printed p. 25)
+    file: sources/ws-djvu035.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416782&action=raw
+    sha256: a212140c93f927d5eda94a53c35ad8c76a3513c4bec41a4f88b39c8bdd98f06c
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu036
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/36' (printed p. 26)
+    file: sources/ws-djvu036.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416783&action=raw
+    sha256: 4f6347b45c7ddaf37639cb6e37fedefa6d3727a45a2d3db8105d18005e8d94cb
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu037
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/37' (printed p. 27)
+    file: sources/ws-djvu037.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2335750&action=raw
+    sha256: df19b4131bebfd67bcd5a1419994749ea94eebdb0b02f646f249fbbffa541e04
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu038
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/38' (printed p. 28)
+    file: sources/ws-djvu038.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416784&action=raw
+    sha256: 8216cb2fedd7be3ec5d58c923dc6002c29bd034f30dd4ef6f6f6e8a55399c9d7
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu039
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/39' (printed p. 29)
+    file: sources/ws-djvu039.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416785&action=raw
+    sha256: 6bce7913f0ffab20f220a4993bcfb690b75bd113330d7ce3a2cbcfe74e0aaf43
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu040
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/40' (printed p. 30)
+    file: sources/ws-djvu040.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416787&action=raw
+    sha256: 8c26a66aae9c1bd071c27ac073f8cdee22833361b584448a430351658d306091
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu041
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/41' (printed p. 31)
+    file: sources/ws-djvu041.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416788&action=raw
+    sha256: b7febb69519d579e9659aa7f274f14de7d3fd5b70ccfa871f75b915ffcc40979
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu042
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/42' (printed p. 32)
+    file: sources/ws-djvu042.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416789&action=raw
+    sha256: d3f509adca210d5095e8c0a179571d069b30ab99e7273e49c474b55b8569c294
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu043
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/43' (printed p. 33)
+    file: sources/ws-djvu043.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416790&action=raw
+    sha256: 400d7473a90aa06a40ba247539b518009380a308be1ebf4c51670aead5841cc9
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu044
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/44' (printed p. 34)
+    file: sources/ws-djvu044.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416791&action=raw
+    sha256: 53e6cea5a3d676cde97afd0c2b309f710eceb79325f156f9ac4738fe45183e36
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu045
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/45' (printed p. 35)
+    file: sources/ws-djvu045.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416792&action=raw
+    sha256: 0942342febad0fa79f2eea6f226dcd0aceee2a3e3c916523fe7da1d3b179ee64
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu046
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/46' (printed p. 36)
+    file: sources/ws-djvu046.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416793&action=raw
+    sha256: a35fce37906472a7466b6432bf207295e69dc3df851c837f497b9a9f49b2452a
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu047
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/47' (printed p. 37)
+    file: sources/ws-djvu047.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416794&action=raw
+    sha256: 78c16228749485d31dfc63c812ddb341a5e062cf87cc32d4d90e2a5d9bf1f98b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu048
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/48' (printed p. 38)
+    file: sources/ws-djvu048.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416795&action=raw
+    sha256: 37510806a5b30a8b5099a2a008e007461f7a7d33aeda24ce77f3d878c8bd3eb6
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu049
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/49' (printed p. 39)
+    file: sources/ws-djvu049.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416796&action=raw
+    sha256: e29053f8e0f23f5f83764d27c5673334d4dde3d58a84316747a824e3aeeb5c26
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu050
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/50' (printed p. 40)
+    file: sources/ws-djvu050.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416798&action=raw
+    sha256: 930acdf669f090fb0096ba305fa4c78325a60c5e6b9e48c2a27e9001d2162465
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu051
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/51' (printed p. 41)
+    file: sources/ws-djvu051.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416799&action=raw
+    sha256: 151694daa36a25977e04c66e009b54c4cb346b946bb7704fa485d74e26943f7e
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu052
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/52' (printed p. 42)
+    file: sources/ws-djvu052.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416800&action=raw
+    sha256: e51b6e69f5120d44ce6ff2cca1f3738adf3befdfe6fd84540f61e1094aa3497e
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu053
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/53' (printed p. 43)
+    file: sources/ws-djvu053.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2335751&action=raw
+    sha256: b318387e8f768b04ca2e59e4c5e479d7902633787670716b7e7173faa2103932
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu054
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/54' (printed p. 44)
+    file: sources/ws-djvu054.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416801&action=raw
+    sha256: 5e0a041dcff0f06e5c32dee112647173c09539d180c9f5e7bf05bfee39c4120a
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu055
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/55' (printed p. 45)
+    file: sources/ws-djvu055.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416802&action=raw
+    sha256: 139a1d91b6cfbf6b237e5563a9356ae0992b9058ec4787d1d07e56dc45281af0
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu056
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/56' (printed p. 46)
+    file: sources/ws-djvu056.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416803&action=raw
+    sha256: 08020a81a946f615dce32d391d58f34dd70512a8bbd7b0d00b56d678634d24f9
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu057
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/57' (printed p. 47)
+    file: sources/ws-djvu057.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416804&action=raw
+    sha256: fccab659e0d1537e0ce1e291d83c0844f4f649ef9f9cbbf883bb187e087f85a0
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu058
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/58' (printed p. 48)
+    file: sources/ws-djvu058.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416805&action=raw
+    sha256: a7fbf3ef25661023dadcef3ff6b6a4002ff3f4f35437d7df02837087968f36b2
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu059
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/59' (printed p. 49)
+    file: sources/ws-djvu059.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416806&action=raw
+    sha256: a85f9e0d907cf520440aa79d26e0f21b35c6c8d22fccf8347ea07f9cba9c0bf9
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu060
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/60' (printed p. 50)
+    file: sources/ws-djvu060.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416808&action=raw
+    sha256: e8bb795e2c729cde12ae73493846e4e95fb997782253fe86ed486545d4aa8045
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu061
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/61' (printed p. 51)
+    file: sources/ws-djvu061.txt
+    url: https://it.wikisource.org/w/index.php?oldid=1978287&action=raw
+    sha256: e2d7a4484dbe9e977854c91f63ec731f8eb5f5e46f2e1c956dab470231676b07
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu062
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/62' (printed p. 52)
+    file: sources/ws-djvu062.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416809&action=raw
+    sha256: eff968f728dd352d7836f49f40314f3810489ce549b34b188aca80ab19bee57f
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu063
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/63' (printed p. 53)
+    file: sources/ws-djvu063.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416810&action=raw
+    sha256: b7ad93a663c08aa7f0f73b7b134d9ea817c6639ba4655903a4b13ba3baa635d8
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu064
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/64' (printed p. 54)
+    file: sources/ws-djvu064.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416811&action=raw
+    sha256: 8969e09d8fe649a27cca723148dc8546cb7147a5c7afa31d7590dc57d130a4ad
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu065
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/65' (printed p. 55)
+    file: sources/ws-djvu065.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416812&action=raw
+    sha256: 07db92859cea27bb87f2010bc9a19ee72f90b1eb22af68906c5b0427d71ff92b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu066
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/66' (printed p. 56)
+    file: sources/ws-djvu066.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416813&action=raw
+    sha256: a87ffcdbf79269f22640fe47ff31303d09829ebef6a84ebc89c84ff023568923
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu067
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/67' (printed p. 57)
+    file: sources/ws-djvu067.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416814&action=raw
+    sha256: 2364dc34822f1437fb178b58ad3766eb1c785603c997d614e8ce1db14262c8be
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu068
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/68' (printed p. 58)
+    file: sources/ws-djvu068.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416815&action=raw
+    sha256: 6eecb555f0b5306c6fa720a628df8878bf30495e2c81fd72614cfb6cd4d2e284
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu069
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/69' (printed p. 59)
+    file: sources/ws-djvu069.txt
+    url: https://it.wikisource.org/w/index.php?oldid=3235339&action=raw
+    sha256: 5301a69343ed5f5ef1ba7d6f74eceee603347fb9b2f1a0e6842f70210d648efc
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu070
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/70' (printed p. 60)
+    file: sources/ws-djvu070.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416818&action=raw
+    sha256: fd0fa9573ee88d67dfb6cc5737f3ecb43f46a3ba61b253ac144dfb7f8defad10
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu071
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/71' (printed p. 61)
+    file: sources/ws-djvu071.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416819&action=raw
+    sha256: 2bdd3ed1899d6214773ccab3762b110f2f15594b951dedf4f8d87f1015a7aad5
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu072
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/72' (printed p. 62)
+    file: sources/ws-djvu072.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416820&action=raw
+    sha256: 8e5c519ef4381ca722779091c1b9821b3127394aa3efce5bfa8ad250ccd72d3b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu073
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/73' (printed p. 63)
+    file: sources/ws-djvu073.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416821&action=raw
+    sha256: d73e93bf8c1eb3f722aff10cb772beafd617e82336460c1082bdb73a351cb1e3
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu074
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/74' (printed p. 64)
+    file: sources/ws-djvu074.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416822&action=raw
     sha256: fd0152cbde49f07e45e726fbb0dde23f072f31cb94187fe787ec164cb6c54036
-    license: "public domain (1814); Wikisource CC BY-SA 4.0"
-    license_url: "https://it.wikisource.org/wiki/Indice:Il_Principe.djvu"
-  - id: ws-djvu76
-    name: "Italian Wikisource, 'Pagina:Il Principe.djvu/76' (printed p. 66), revision 2416824"
-    file: sources/ws-djvu76.txt
-    url: "https://it.wikisource.org/w/index.php?oldid=2416824&action=raw"
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu075
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/75' (printed p. 65)
+    file: sources/ws-djvu075.txt
+    url: https://it.wikisource.org/w/index.php?oldid=3405058&action=raw
+    sha256: 8dbfe791774e970cd6d32b7acbcb9a00bdd4427006d013cfc191a607724c3407
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu076
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/76' (printed p. 66)
+    file: sources/ws-djvu076.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416824&action=raw
     sha256: 42ff708735df96ba0247ebc890e28a17493c65aa52d705b6a44a0e52c530020e
-    license: "public domain (1814); Wikisource CC BY-SA 4.0"
-    license_url: "https://it.wikisource.org/wiki/Indice:Il_Principe.djvu"
-  - id: ws-djvu77
-    name: "Italian Wikisource, 'Pagina:Il Principe.djvu/77' (printed p. 67), revision 2416825"
-    file: sources/ws-djvu77.txt
-    url: "https://it.wikisource.org/w/index.php?oldid=2416825&action=raw"
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu077
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/77' (printed p. 67)
+    file: sources/ws-djvu077.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416825&action=raw
     sha256: 1b98ab3fddd304474f513775f39a70999931644ce3d2cd1e297559b019cb69cc
-    license: "public domain (1814); Wikisource CC BY-SA 4.0"
-    license_url: "https://it.wikisource.org/wiki/Indice:Il_Principe.djvu"
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu078
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/78' (printed p. 68)
+    file: sources/ws-djvu078.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416826&action=raw
+    sha256: 440237d5f054b35007a91158e256687f6ca5f040949744dd5c97a6dcaf968941
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu079
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/79' (printed p. 69)
+    file: sources/ws-djvu079.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416827&action=raw
+    sha256: 14f2cad9473de094cca1fe8fd9388dd16117a8650d6a224b023fdf54b36eb98f
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu080
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/80' (printed p. 70)
+    file: sources/ws-djvu080.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416829&action=raw
+    sha256: 45af7470a893f906709571b659a861d2d7b9e1e8871b8658379301d0dde94688
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu081
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/81' (printed p. 71)
+    file: sources/ws-djvu081.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416830&action=raw
+    sha256: 7d6b4bac67752b435b556b767864a502b4dca45ea4d7ca031d40ab016a3eaa87
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu082
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/82' (printed p. 72)
+    file: sources/ws-djvu082.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416831&action=raw
+    sha256: fb9e077f67cc684c5ce29a3c2ac08427994a68c11578ab668c17fde1822576a8
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu083
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/83' (printed p. 73)
+    file: sources/ws-djvu083.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416832&action=raw
+    sha256: 1659e1c38ed7e66fb36126b8ee95a5ec97333789f1814101a590fd83ccdcd9fc
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu084
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/84' (printed p. 74)
+    file: sources/ws-djvu084.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416833&action=raw
+    sha256: 2c3e0daf49ec0e6d2ee0852a742b1e46ac9f4f3604f4823c1a0f2a922621796b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu085
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/85' (printed p. 75)
+    file: sources/ws-djvu085.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416834&action=raw
+    sha256: 1debf39e9ff3d0454b9a4f79ba5871189a5750f7eac5378f4c3d49e7028bff1f
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu086
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/86' (printed p. 76)
+    file: sources/ws-djvu086.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416835&action=raw
+    sha256: f139fc3ee6dbc910b68bf2063d4f2822edd094f639a21fc02aaeb5b6e02dc653
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu087
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/87' (printed p. 77)
+    file: sources/ws-djvu087.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416836&action=raw
+    sha256: 365f6dfaf323faeeb1316eaa8f478fc56ca0eba478fa64575f8b81faa404bfb6
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu088
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/88' (printed p. 78)
+    file: sources/ws-djvu088.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416837&action=raw
+    sha256: 5be091fbb2c73306a1959ee23263d2a409b8927970468e363743689e6ec064df
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu089
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/89' (printed p. 79)
+    file: sources/ws-djvu089.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416838&action=raw
+    sha256: 0268adc09509c73e7fb0a798501e3540a215880c3717711975c92c3f819f1e69
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu090
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/90' (printed p. 80)
+    file: sources/ws-djvu090.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416840&action=raw
+    sha256: d58fdcb33d0f6314e9f1bbddb899546fd50077c08b27307727cc42601ef4caf2
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu091
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/91' (printed p. 81)
+    file: sources/ws-djvu091.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416841&action=raw
+    sha256: d93a091018abf364307f0f135a1f716496e6b563c5561a2329e4bbd3d1eaff7a
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu092
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/92' (printed p. 82)
+    file: sources/ws-djvu092.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416842&action=raw
+    sha256: 2b1e128063b404ff2cc0b9b248240e550df13ef922fd0361922da556c68f405e
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu093
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/93' (printed p. 83)
+    file: sources/ws-djvu093.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416843&action=raw
+    sha256: efbba4ea062485993b482f6a4f3ae1d5146e1fb1dbc9d6e6a95a24417e0e1e3b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu094
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/94' (printed p. 84)
+    file: sources/ws-djvu094.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416844&action=raw
+    sha256: f5e61d24be6a39de77941432be325f79d5ac2553aef4e7ce42a70960020d5401
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu095
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/95' (printed p. 85)
+    file: sources/ws-djvu095.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416845&action=raw
+    sha256: 94e0e15d1bf2bcb2518a628f914d25ba5334f8ca8a8e98d0ac0111731a2212c8
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu096
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/96' (printed p. 86)
+    file: sources/ws-djvu096.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416846&action=raw
+    sha256: 75bdafbc6585f5440c9bd621864b235927507af3f9e427b4b908f9f36fd7d778
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu097
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/97' (printed p. 87)
+    file: sources/ws-djvu097.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416847&action=raw
+    sha256: 937d286565228965913bad52e13aab0e89f4d757e707e554afd73bcaef26562d
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu098
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/98' (printed p. 88)
+    file: sources/ws-djvu098.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2338561&action=raw
+    sha256: 14ffeb4e32686313b481477dc95dab2d08acc2ca0cb41f059e9082c5c95c768d
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu099
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/99' (printed p. 89)
+    file: sources/ws-djvu099.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416848&action=raw
+    sha256: 96acd9414dd0de44d0b56f96614dd71efb50dc5adef92f46ec51e6672a87763b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu100
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/100' (printed p. 90)
+    file: sources/ws-djvu100.txt
+    url: https://it.wikisource.org/w/index.php?oldid=3405056&action=raw
+    sha256: 2987b9f5e93c6a3b889e294fe861bc7ca1777798a6f059a2a4ee9360d1b533da
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu101
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/101' (printed p. 91)
+    file: sources/ws-djvu101.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416731&action=raw
+    sha256: 25119fc46ff63cb4de64ddfc796524186cc36371104cccf57c881888986749e9
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu102
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/102' (printed p. 92)
+    file: sources/ws-djvu102.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416732&action=raw
+    sha256: 857e4b8b02064f4eac9cf06ad1a7e79563f08b636b3e80573a52f8f889f2636b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu103
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/103' (printed p. 93)
+    file: sources/ws-djvu103.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416733&action=raw
+    sha256: af4e8cdf7e6cb819d89933229efc7f9a5e008d63ac034e0d5c393a84abae98fe
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu104
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/104' (printed p. 94)
+    file: sources/ws-djvu104.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416734&action=raw
+    sha256: c3abd085933602f1aca602471a7f5ad51b1a477941369fbb80963f61ba01d4c7
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu105
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/105' (printed p. 95)
+    file: sources/ws-djvu105.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416735&action=raw
+    sha256: 460a63eaa9231b4af316c662cc3b8da6d5504a597888e4c30b7d690f9b04f64b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu106
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/106' (printed p. 96)
+    file: sources/ws-djvu106.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416736&action=raw
+    sha256: a786cf23a50f31b8962bc470be79269f057c6cfdbb67ceed6dc3d742c75b8b87
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu107
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/107' (printed p. 97)
+    file: sources/ws-djvu107.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416737&action=raw
+    sha256: 0988d36b88891eb975d73444e662ba2ed31100c5c54280767258c5a51632281b
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu108
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/108' (printed p. 98)
+    file: sources/ws-djvu108.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416738&action=raw
+    sha256: 15c7e30c28c5d232dfbca38430894420eb9241d6107e86d242a6e6c8ca42a718
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu109
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/109' (printed p. 99)
+    file: sources/ws-djvu109.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416739&action=raw
+    sha256: 304d5c602a721ceaf2008545b35cb76709341cade82d10e3793d400e2505bd1d
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu110
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/110' (printed p. 100)
+    file: sources/ws-djvu110.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416741&action=raw
+    sha256: 366d53e6a78d78192c3aafe6dd3b8f525cc4a69b2c07f2b70d116d5738049ba2
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu111
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/111' (printed p. 101)
+    file: sources/ws-djvu111.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416742&action=raw
+    sha256: 95c89992debc7a5c541d52e852282cc6258a8525ce76dd86f1b620080dce6397
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
+  - id: ws-djvu112
+    name: Italian Wikisource, 'Pagina:Il Principe.djvu/112' (printed p. 102)
+    file: sources/ws-djvu112.txt
+    url: https://it.wikisource.org/w/index.php?oldid=2416743&action=raw
+    sha256: 08eaca145d3616306ffd89159f6c6889ed2398c755306ab2c1c06635413b8554
+    license: public domain (1814); Wikisource CC BY-SA 4.0
+    license_url: https://it.wikisource.org/wiki/Indice:Il_Principe.djvu
 translations:
   - id: marriott1908
     translator: W. K. Marriott
@@ -64,11 +743,22 @@ translations:
     file: sources/ricci1903.txt
     url: https://www.gutenberg.org/cache/epub/57037/pg57037.txt
     sha256: 45e0ad8b224d74b3f535b1c36b0264a702c6f644f73438f0d2fc602ef35f4382
+    partial: "the Project Gutenberg text of Ricci lacks the end of chapter 13, lines 58 to 74 here"
+pages:
+- {label: "Dedication; 1-3 Kinds of principality; mixed principalities", first: '0', last: '3'}
+- {label: "4-7 Conquered states; new princes; Cesare Borgia", first: '4', last: '7'}
+- {label: "8-11 Crime, citizens, strength, the Church", first: '8', last: '11'}
+- {label: "12-14 Arms and the art of war", first: '12', last: '14'}
+- {label: "15-18 What princes are praised for; feared or loved; the fox and the lion", first: '15', last: '18'}
+- {label: "19 Avoiding contempt and hatred", first: '19', last: '19'}
+- {label: "20-23 Fortresses, esteem, secretaries, flatterers", first: '20', last: '23'}
+- {label: "24-26 Why Italy was lost; fortune; the exhortation", first: '24', last: '26'}
 sound_confidence: medium
 predicted_gaps:
   - "the 1814 edition is a pre-critical text; its chapter 17 title has clemenzia where the modern critical editions have pietà, and its spelling and punctuation are not Machiavelli's"
   - "the Florentine of 1513 is reconstructed; open and closed e and o come from a lexicon built on the modern Tuscan standard and the Latin source vowels, and the gorgia toscana is left out"
   - "Latinizing spellings (esperienzia, osservanzia, cognoscere) are read as written; whether readers sounded them so is not known"
-  - "one sentence of chapter 18 runs across a page break and is divided there into two lines"
-  - "no treebank; lemma, morphology and gloss are hand-annotated, draft"
-  - "the translations follow other Italian texts; Marriott and Ricci join several of these sentences into one, so the spans are grouped"
+  - "the chapter titles are the 1814 edition's Italian ones; the manuscripts have Latin titles"
+  - "the pinned text of Ricci lacks the end of chapter 13, so those lines carry Marriott only"
+  - "no treebank; lemma, morphology and gloss are annotated without a treebank and checked in a second pass, draft"
+  - "the translations follow other Italian texts; Marriott and Ricci join or divide these sentences, so a span may cover several lines"
