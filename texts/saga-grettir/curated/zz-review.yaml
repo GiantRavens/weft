@@ -1,0 +1,89 @@
+# Review overlay for Grettis saga chapters 14-34. It loads after zz-harmonize.yaml and wins field by field.
+# Corrections from an adversarial review: a seeded sample of 40 prose sentences, every zz-harmonize entry of the
+# impersonal, of-X genitive, those, patronymic and dative classes, two stanzas, and the cohorts those turned up.
+# Written by work/review/write_review.py; rerun the script rather than editing by hand.
+- by: "adversarial review of the chapter 14-34 glosses, after the harmonizing pass"
+  date: "2026-12-23"
+  why: "fixed-phrase genitives, impersonals wrongly added or missed, hafa as a main verb, slíkur as DET, Ljárskógar, verse name forms, sample corrections"
+  status: "draft"
+  set:
+    gre.14.71.31: {morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act"}   # hafði: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.16.145.8: {lemma: "hann", morph: "PRON|Case=Nom|Gender=Masc|Number=Plur|PronType=Prs", gloss: "they"}   # þeir: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.16.190.10: {morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act"}   # hefði: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.16.210.7: {gloss: "the-other", morph: "DET|Case=Gen|Gender=Masc|Number=Sing|PronType=Dem"}   # hins: hins vegna, on behalf of the slain man: genitive governed by vegna is plain, and the referent is masculine
+    gre.17.223.12: {gloss: "of-friendship"}   # vináttu: fyrir sakir X: genitive after sakir is of-X, as afls/hreysti in 22.767 and 28.978
+    gre.17.231.3: {lemma: "hann", morph: "PRON|Case=Nom|Gender=Masc|Number=Plur|PronType=Prs", gloss: "they"}   # þeir: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.17.279.2: {morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act"}   # hefi: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.17.283v2.2: {gloss: "Haflidi"}   # Hafliði: names anglicised without accents, Norse letters or the -r ending, as the prose (Haflidi, Mak)
+    gre.17.283v4.3: {gloss: "Reydarfell"}   # Reyðarfelli: names anglicised without accents, Norse letters or the -r ending, as the prose (Haflidi, Mak)
+    gre.17.285.5: {morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act"}   # hefir: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.17.313.20: {gloss: "strength's"}   # afls: fyrir X sakir is a fixed phrase: for X's sake, not for of-X sake
+    gre.18.355.2: {lemma: "hann", morph: "PRON|Case=Nom|Gender=Masc|Number=Plur|PronType=Prs", gloss: "they"}   # þeir: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.18.398v7.3: {gloss: "Fafnir's"}   # Fáfnis: names anglicised without accents, Norse letters or the -r ending, as the prose (Haflidi, Mak)
+    gre.19.454.11: {morph: "VERB|Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act"}   # hafið: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.19.457.24: {morph: "VERB|VerbForm=Inf|Voice=Act"}   # hafa: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.19.457.25: {gloss: "needs"}   # þarf: generic subject (one needs, one could): plain verb, no it-
+    gre.19.464.6: {morph: "DET|Case=Acc|Gender=Masc|Number=Sing|PronType=Dem"}   # slíkan: slíkur modifying a noun in the same case: DET, not PRON
+    gre.19.465.4: {morph: "VERB|VerbForm=Inf|Voice=Act"}   # hafa: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.19.484.7: {morph: "VERB|VerbForm=Inf|Voice=Act"}   # hafa: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.19.550.11: {gloss: "strength's"}   # afls: fyrir X sakir is a fixed phrase: for X's sake, not for of-X sake
+    gre.19.550.16: {morph: "VERB|Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act"}   # hefðu: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.19.571.13: {morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act"}   # hefði: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.19.576.10: {morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem"}   # slíkur: slíkur modifying a noun in the same case: DET, not PRON
+    gre.20.608.9: {morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act"}   # hafi: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.20.613.8: {morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act"}   # hafði: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.20.620.4: {morph: "VERB|VerbForm=Inf|Voice=Act"}   # hafa: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.20.623.10: {morph: "VERB|VerbForm=Inf|Voice=Mid"}   # hafast: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.21.662.2: {gloss: "it-befell"}   # bar: bera til, no nominative subject: it-
+    gre.21.666.7: {gloss: "delayed"}   # seinkaði: Bessi (the bear) is the subject: Bessi had wind of the man and was slow to move (Morris, Hight); not impersonal
+    gre.21.671.8: {morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act"}   # höfðu: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.21.676.10: {gloss: "could"}   # mátti: generic subject (one needs, one could): plain verb, no it-
+    gre.21.681.2: {gloss: "got"}   # gat: gat séð, got sight of, as gre.23.772.2; could seen is not English
+    gre.21.681.7: {gloss: "tucked"}   # drepið: drepa undir sig, thrust or tuck under oneself (C and D read dregit, drawn)
+    gre.21.712.7: {morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act"}   # hafði: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.21.721.19: {morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act"}   # hafi: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.22.763.5: {morph: "DET|Case=Acc|Gender=Fem|Number=Sing|PronType=Dem"}   # slíka: slíkur modifying a noun in the same case: DET, not PRON
+    gre.23.786.4: {morph: "VERB|VerbForm=Inf|Voice=Act"}   # hafa: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.23.790.24: {morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act"}   # hefir: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.24.825.5: {gloss: "might"}   # mátti: generic subject (one needs, one could): plain verb, no it-
+    gre.24.827.9: {morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act"}   # hefir: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.24.828.19: {morph: "VERB|Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act"}   # hafir: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.24.831.25: {morph: "DET|Case=Acc|Gender=Neut|Number=Plur|PronType=Dem"}   # slík: slíkur modifying a noun in the same case: DET, not PRON
+    gre.24.833.14: {morph: "VERB|VerbForm=Inf|Voice=Act"}   # hafa: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.24.864.12: {morph: "DET|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem"}   # slíkt: slíkur modifying a noun in the same case: DET, not PRON
+    gre.24.866v13.2: {gloss: "Byleist's"}   # Býlests: names anglicised without accents, Norse letters or the -r ending, as the prose (Haflidi, Mak)
+    gre.25.885.6: {lemma: "hann", morph: "PRON|Case=Gen|Gender=Masc|Number=Plur|PronType=Prs", gloss: "of-them"}   # þeirra: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.25.889.3: {lemma: "hann", morph: "PRON|Case=Nom|Gender=Masc|Number=Plur|PronType=Prs", gloss: "they"}   # þeir: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.25.890.6: {morph: "VERB|VerbForm=Inf|Voice=Act"}   # hafa: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.25.900.1: {lemma: "hann", morph: "PRON|Case=Nom|Gender=Masc|Number=Plur|PronType=Prs", gloss: "they"}   # Þeir: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.26.914.15: {morph: "VERB|Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act"}   # hefðu: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.26.919.5: {lemma: "ljárskógar"}   # Ljárskógum: the farm Ljárskógar is plural, like melar, vogar, reykjahólar
+    gre.26.925.15: {lemma: "ljárskógar"}   # Ljárskógum: the farm Ljárskógar is plural, like melar, vogar, reykjahólar
+    gre.27.930.7: {gloss: "kinship's"}   # frændsemis: fyrir X sakir is a fixed phrase: for X's sake, not for of-X sake
+    gre.27.945.11: {lemma: "hann", morph: "PRON|Case=Dat|Gender=Masc|Number=Plur|PronType=Prs", gloss: "them"}   # þeim: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.27.947.13: {lemma: "ljárskógar"}   # Ljárskógum: the farm Ljárskógar is plural, like melar, vogar, reykjahólar
+    gre.27.949.5: {lemma: "hann", morph: "PRON|Case=Nom|Gender=Masc|Number=Plur|PronType=Prs", gloss: "they"}   # þeir: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.27.952v4.2: {gloss: "Mak's"}   # Máks: names anglicised without accents, Norse letters or the -r ending, as the prose (Haflidi, Mak)
+    gre.27.952v8.2: {gloss: "Skuf's"}   # Skúfs: names anglicised without accents, Norse letters or the -r ending, as the prose (Haflidi, Mak)
+    gre.27.959.10: {gloss: "kinship's"}   # frændsemis: fyrir X sakir is a fixed phrase: for X's sake, not for of-X sake
+    gre.27.961.7: {lemma: "hann", morph: "PRON|Case=Dat|Gender=Masc|Number=Plur|PronType=Prs", gloss: "to-them"}   # þeim: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.28.981.5: {lemma: "hann", morph: "PRON|Case=Dat|Gender=Masc|Number=Plur|PronType=Prs", gloss: "them"}   # þeim: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.28.1024.12: {morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act"}   # hafði: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.28.1042v2.1: {gloss: "Jalfad"}   # Jálfaðr: names anglicised without accents, Norse letters or the -r ending, as the prose (Haflidi, Mak)
+    gre.28.1042v6.1: {gloss: "gold-Gaut's"}   # seimgauts: names anglicised without accents, Norse letters or the -r ending, as the prose (Haflidi, Mak)
+    gre.28.1049.13: {morph: "VERB|VerbForm=Inf|Voice=Act"}   # hafa: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.29.1060.2: {lemma: "hann", morph: "PRON|Case=Nom|Gender=Masc|Number=Plur|PronType=Prs", gloss: "they"}   # þeir: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.29.1061.1: {lemma: "hann", morph: "PRON|Case=Nom|Gender=Masc|Number=Plur|PronType=Prs", gloss: "they"}   # Þeir: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.29.1069.12: {gloss: "it-is"}   # er: hér er við X um að eiga, no nominative subject: it-, as 34.1368
+    gre.29.1070.10: {morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act"}   # hafa: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.30.1098.6: {lemma: "hann", morph: "PRON|Case=Nom|Gender=Masc|Number=Plur|PronType=Prs", gloss: "they"}   # þeir: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.31.1196v3.4: {gloss: "Hild's"}   # Hildar: names anglicised without accents, Norse letters or the -r ending, as the prose (Haflidi, Mak)
+    gre.32.1212.4: {lemma: "hann", morph: "PRON|Case=Dat|Gender=Masc|Number=Plur|PronType=Prs", gloss: "them"}   # þeim: kin-collective þeir X (þeir feðgar): the personal pronoun in apposition, as þeir Þorsteinn; not demonstrative those
+    gre.32.1225.12: {gloss: "strength's"}   # afls: fyrir X sakir is a fixed phrase: for X's sake, not for of-X sake
+    gre.32.1225.15: {gloss: "daring's"}   # áræðis: fyrir X sakir is a fixed phrase: for X's sake, not for of-X sake
+    gre.32.1261.5: {morph: "VERB|Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act"}   # hafið: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.32.1273.7: {gloss: "should"}   # skyldi: hvort hans skyldi eigi leita: generic subject (whether one should search for him): plain verb, no it-
+    gre.33.1321.4: {morph: "VERB|VerbForm=Inf|Voice=Act"}   # hafa: hafa as a main verb (have, hold, keep), no supine: VERB, not AUX
+    gre.33.1342.8: {gloss: "goodwill's"}   # góðvilja: fyrir X sakir is a fixed phrase: for X's sake, not for of-X sake
+    gre.33.1342.11: {gloss: "keeping's"}   # geymslu: fyrir X sakir is a fixed phrase: for X's sake, not for of-X sake
+    gre.34.1381.10: {gloss: "it-were"}   # væri: en til væri haft, no nominative subject: it-

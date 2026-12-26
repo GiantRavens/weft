@@ -246,7 +246,7 @@ def test_grettir_draft_and_check():
         before = (work / "gen/chapter14.yaml").read_text()
         report = draft.run(work)
         assert (work / "gen/chapter14.yaml").read_text() == before
-        assert report["counts"] == {"lines": 124, "tokens": 1248}   # all the prose of chapter 14
+        assert report["counts"] == {"lines": 1540, "tokens": 18032}   # chapters 14-34, prose and verse
         assert report["failures"] == {}
     r = check.run(REPO, "saga-grettir")
     assert r["ok"], r["problems"]

@@ -9,6 +9,16 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Grettis saga, chapters 14 to 34
+
+The Grettis saga page held chapter 14. It now runs from chapter 14 to chapter 34, which is all of the saga that the
+IcePaHC treebank parses: 1,390 sentences of prose and twenty stanzas, 18,032 words, with Morris and Magnússon (1869)
+and Hight (1914) beside them. It takes in Grettir's youth and his first outlawry, and ends in chapter 34, before he
+meets the ghost Glámr. The saga has 95 chapters, so this is a section, not the whole.
+
+The glosses and the corrections to the treebank's grammar are a draft that no reader of Old Norse has reviewed.
+The stanzas are the least certain part. Reader's notes so far cover chapter 14 only.
+
 ### Finished works can be downloaded as EPUB books
 
 Every major work that Weft holds complete can now be downloaded as an EPUB, the

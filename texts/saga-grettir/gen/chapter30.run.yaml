@@ -1,0 +1,28 @@
+run:
+  weft: 0.1.0
+  book: 30
+  lines: 1087-1153
+counts:
+  lines: 67
+  tokens: 706
+failures: {}
+samples: {}
+failure_rate: {}
+shift_left: []
+predicted_gaps:
+- 'IcePaHC spells the saga in modern Icelandic (kallaður, not kallaðr): the old-norse reading is approximate'
+- 'UD layer is an automatic conversion of hand-made Penn parses: expect some wrong case and part-of-speech tags'
+- 'unit is the sentence: a saga is prose, so lines are sentences and spans are clauses'
+- the three verses of chapter 14 (after sentences 31, 53 and 94) are not in IcePaHC, which leaves out verse; they are set in from the edition of 1853 as transcribed on heimskringla.no, in that edition's
+  older spelling, and hand-annotated after Cleasby and Vigfusson and the Lexicon Poeticum (draft). The readings and kenning resolutions follow the standard editions as recalled, not checked against Íslenzk
+  fornrit VII page by page; the phrase gildra sára gögl in the second verse is disputed. The verse lemmas follow the modern spelling IcePaHC uses for the prose lemmas (ég, það, -ur nominatives), and the
+  sound is read from normalized forms where the 1853 spelling would mislead it (verses.yaml, say)
+- the UD conversion needed 54 corrections in sentences 10-104 (case, person and gender features, the preterite infinitive mundu tagged as finite, pronouns converted as proper nouns, a few lemmas), each
+  recorded in the curated overlay
+- 'chapters 15-34 (2026-12-23) were glossed by eight hands from one brief, then harmonized (curated/zz-harmonize.yaml) and reviewed on a seeded sample of 40 sentences (curated/zz-review.yaml): 6 of 483
+  sampled tokens had an error in some layer before review. The UD conversion needed corrections in about 8 tokens in 100, most often a finite verb converted with noun or adjective features, hafa as a main
+  verb tagged AUX, and Bardi converted as a neuter. All glosses are draft, from Zoega and Cleasby-Vigfusson as recalled, not checked entry by entry'
+- the seventeen stanzas of chapters 15-34 (curated/verses-15-34.yaml) are annotated from recall of the Lexicon Poeticum, with doubtful readings marked in comments; the kenning resolutions are checked only
+  against Morris (1869) and Hight (1914), not against Islenzk fornrit VII
+- 'chapters 1-13 and 35-95 are not in IcePaHC: about 44,000 words, which would need hand annotation with no treebank'
+- the treebank file is 61 MB for one chapter; acceptable, but a slicing acquire step would help

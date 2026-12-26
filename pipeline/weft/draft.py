@@ -6,6 +6,7 @@ actual) goes to gen/<book>.run.yaml so the data diff stays clean between runs.
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import re
 import unicodedata
@@ -283,6 +284,7 @@ def insert_verses(units: list, work_dir: Path, spec: dict, book, fail, first: in
     src = (work_dir / vf["verify_in"]).read_text()
     if src.lstrip().startswith('{"'):          # a MediaWiki API envelope (heimskringla.no): the wikitext inside
         src = json.loads(src)["parse"]["wikitext"]["*"]
+    src = html.unescape(src)                  # wikitext keeps some letters as entities (bl&#339;ddi for blœddi)
     for pat in vf.get("verify_strip") or []:
         src = re.sub(pat, "", src)
     src = " ".join(src.split())

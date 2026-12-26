@@ -1,0 +1,402 @@
+# Harmonizing overlay for Grettis saga chapters 14-34. It loads after the chapter overlays and the verse
+# overlay and wins field by field: it makes the eight hands agree with the rulings in HARMONIZE.md.
+# Written by work/harmonize/harmonize.py from gen + curated; do not edit by hand, rerun the script.
+- by: "harmonizing pass over the chapter 14-34 overlays, against the HARMONIZE rulings"
+  date: "2026-12-23"
+  why: "one convention across chapters 14-34: sinn, preterite infinitives, mest/meir, dual, datives and genitives, names, nicknames, impersonals, participles, sá/þeir, lemmas, gloss splits"
+  status: "draft"
+  set:
+    gre.14.8.7: {gloss: "his-own"}   # sínum: sinn is his-own
+    gre.14.9.9: {gloss: "his-own"}   # sínum: sinn is his-own
+    gre.14.11.4: {gloss: "Asmund's"}   # Ásmundar: possessive or apposition genitive name: X's
+    gre.14.11.10: {gloss: "Ospak's"}   # Óspaks: possessive or apposition genitive name: X's
+    gre.14.11.11: {gloss: "Kjallak's-son's"}   # Kjallakssonar: patronymic: X's-son
+    gre.14.12.5: {gloss: "Asmund's"}   # Ásmundar: possessive or apposition genitive name: X's
+    gre.14.13.5: {gloss: "Winelander's"}   # Vínlendings: Hight's Winelander
+    gre.14.14.4: {lemma: "melar", morph: "PROPN|Case=Dat|Definite=Ind|Gender=Masc|Number=Plur"}   # Melum: the place Melar, as in chapter 30
+    gre.14.15.1: {gloss: "of-them"}   # Þeirra: genitive pronoun: of-them
+    gre.14.16.2: {gloss: "Glum's"}   # Glúms: possessive or apposition genitive name: X's
+    gre.14.16.4: {gloss: "Thordis's"}   # Þórdísar: possessive or apposition genitive name: X's
+    gre.14.16.5: {gloss: "Asmund's-daughter's"}   # Ásmundardóttur: patronymic: X's-son
+    gre.14.20.6: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.14.23.14: {gloss: "us-two"}   # okkur: dual pronoun
+    gre.14.25.4: {lemma: "tigur"}   # tigir: one lemma for the word: tigur
+    gre.14.30.2: {gloss: "it-pleased"}   # líkaði: no nominative subject: it-
+    gre.14.34.1: {lemma: "fá"}   # Fást: middle voice under the headword fá
+    gre.14.42.1: {lemma: "gera"}   # Gerðist: middle voice under the headword gera
+    gre.14.42.12: {gloss: "his-own"}   # sitt: sinn is his-own
+    gre.14.48.4: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.14.51.14: {gloss: "his-own"}   # sínum: sinn is his-own
+    gre.14.54.2: {gloss: "it-seemed"}   # þótti: no nominative subject: it-
+    gre.14.54.16: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.14.62.1: {gloss: "it-would-seem"}   # Þætti: no nominative subject: it-
+    gre.14.64.3: {gloss: "it-seems"}   # þykir: no nominative subject: it-
+    gre.14.66.2: {gloss: "it-came"}   # gerði: no nominative subject: it-
+    gre.14.70.12: {gloss: "to-Kengala"}   # Kengálu: verb-governed or possessive dative: to-
+    gre.14.70.13: {gloss: "it-would-be"}   # yrði: no nominative subject: it-
+    gre.14.71.24: {morph: "VERB|Case=Nom|Gender=Neut|Number=Sing|VerbForm=Part|Voice=Act"}   # gefið: participle in verbal use: VERB VerbForm=Part
+    gre.14.72.7: {gloss: "to-her"}   # henni: verb-governed or possessive dative: to-
+    gre.14.76.2: {gloss: "of-them"}   # þeirra: genitive pronoun: of-them
+    gre.14.83.3: {lemma: "skjóta"}   # Skýst: middle voice under the headword skjóta
+    gre.14.86.7: {gloss: "it-changed"}   # brá: no nominative subject: it-
+    gre.14.87.14: {gloss: "it-seems"}   # þykir: no nominative subject: it-
+    gre.14.90.2: {gloss: "it-seemed"}   # þótti: no nominative subject: it-
+    gre.14.90.6: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.14.90.7: {morph: "VERB|Case=Nom|Gender=Neut|Number=Sing|VerbForm=Part|Voice=Act"}   # orðið: participle in verbal use: VERB VerbForm=Part
+    gre.14.90.13: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.14.93.16: {gloss: "of-kinsman"}   # frænda: genitive of a common noun as possessor: of-X
+    gre.14.95.8: {gloss: "it-seems"}   # þykir: no nominative subject: it-
+    gre.14.95.9: {lemma: "mjög"}   # meir: adverbial, lemma mjög
+    gre.14.95.15: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.14.101.2: {lemma: "gera"}   # gerðist: middle voice under the headword gera
+    gre.15.115.2: {gloss: "Asgeir's-son"}   # Ásgeirsson: patronymic: X's-son
+    gre.15.116.4: {lemma: "gera"}   # gerðist: middle voice under the headword gera
+    gre.15.122.1: {gloss: "it-was"}   # Var: no nominative subject: it-
+    gre.15.124.2: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.15.125.1: {gloss: "it-was"}   # Var: no nominative subject: it-
+    gre.16.139.2: {gloss: "scrabbler"}   # krafla: nickname krafla translated (krafla, to scrabble, paw)
+    gre.16.139.3: {lemma: "gera"}   # gerðist: middle voice under the headword gera
+    gre.16.141.4: {gloss: "Asmund's"}   # Ásmundar: possessive or apposition genitive name: X's
+    gre.16.141.5: {gloss: "grayhair-long's"}   # hærulangs: possessive or apposition genitive name: X's
+    gre.16.145.8: {lemma: "sá", morph: "DET|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # þeir: þeir before a noun: demonstrative those
+    gre.16.151.16: {gloss: "our-two"}   # okkra: dual pronoun
+    gre.16.152.4: {lemma: "gera"}   # gerist: middle voice under the headword gera
+    gre.16.159.5: {lemma: "tigur"}   # tigu: one lemma for the word: tigur
+    gre.16.164.8: {gloss: "it-seemed"}   # þótti: no nominative subject: it-
+    gre.16.177.3: {gloss: "it-has"}   # hefir: no nominative subject: it-
+    gre.16.195.3: {gloss: "that"}   # þá: sá: that
+    gre.16.202v7.5: {gloss: "of-them"}   # þeira: genitive pronoun: of-them
+    gre.16.203.9: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.16.214.10: {gloss: "it-seemed"}   # þótti: no nominative subject: it-
+    gre.16.216.10: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.17.225.6: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.17.226.5: {gloss: "to-him"}   # sér: verb-governed or possessive dative: to-
+    gre.17.231.3: {lemma: "sá", morph: "DET|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # þeir: þeir before a noun: demonstrative those
+    gre.17.238.15: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.17.239.5: {gloss: "to-you"}   # þér: verb-governed or possessive dative: to-
+    gre.17.246.7: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.17.249.3: {gloss: "to-himself"}   # sér: verb-governed or possessive dative: to-
+    gre.17.251.5: {lemma: "reykjanes"}   # Reykjarnes: one lemma for the word: reykjanes
+    gre.17.260.16: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.17.269.7: {lemma: "dvelja"}   # dveldist: middle voice under the headword dvelja
+    gre.17.280.4: {lemma: "sá", morph: "DET|Case=Gen|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # þeirra: þeir before a noun: demonstrative those
+    gre.17.280.15: {gloss: "you"}   # yður: líka: English takes a direct object (it-pleases you)
+    gre.17.281.1: {lemma: "illur"}   # Verri: one lemma for the word: illur
+    gre.17.285.13: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.17.286.27: {gloss: "you"}   # yður: líka: English takes a direct object (it-pleases you)
+    gre.17.298.7: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.17.306.11: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.17.313.20: {gloss: "of-strength"}   # afls: genitive of a common noun as possessor: of-X
+    gre.17.318.1: {gloss: "it-was"}   # Var: no nominative subject: it-
+    gre.17.319.5: {lemma: "skammt"}   # skammt: one lemma for the word: skammt
+    gre.17.322.5: {lemma: "skammt"}   # skammt: one lemma for the word: skammt
+    gre.17.323.6: {lemma: "ey"}   # eyjunni: one lemma for the word: ey
+    gre.17.324.4: {gloss: "of-landed"}   # lends: genitive of a common noun as possessor: of- on the phrase
+    gre.17.324.5: {gloss: "man"}   # manns: genitive of a common noun as possessor: of- on the phrase
+    gre.18.325.11: {lemma: "ey"}   # eyjunni: one lemma for the word: ey
+    gre.18.328.4: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.18.328.10: {lemma: "ey"}   # eyjunni: one lemma for the word: ey
+    gre.18.329.1: {gloss: "it-was"}   # Var: no nominative subject: it-
+    gre.18.332.7: {lemma: "tigur"}   # tigir: one lemma for the word: tigur
+    gre.18.339.4: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.18.339.8: {gloss: "to-himself"}   # sér: verb-governed or possessive dative: to-
+    gre.18.341.11: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.18.344.11: {lemma: "ey"}   # eynni: one lemma for the word: ey
+    gre.18.346.7: {gloss: "to-himself"}   # sér: verb-governed or possessive dative: to-
+    gre.18.355.2: {lemma: "sá", morph: "DET|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # þeir: þeir before a noun: demonstrative those
+    gre.18.355.8: {lemma: "ey"}   # eynni: one lemma for the word: ey
+    gre.18.355.38: {lemma: "ey"}   # eyna: one lemma for the word: ey
+    gre.18.357.7: {lemma: "fá"}   # fást: middle voice under the headword fá
+    gre.18.358.3: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.18.369.1: {gloss: "it-was"}   # Var: no nominative subject: it-
+    gre.18.370.7: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.18.374.8: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.18.399.12: {gloss: "it-has"}   # hefir: no nominative subject: it-
+    gre.18.400.27: {gloss: "to-you"}   # þér: verb-governed or possessive dative: to-
+    gre.18.400.36: {gloss: "to-me"}   # mér: verb-governed or possessive dative: to-
+    gre.18.403.4: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.18.403.22: {gloss: "to-you"}   # þér: verb-governed or possessive dative: to-
+    gre.19.407.8: {gloss: "Hakon's-son"}   # Hákonarson: patronymic: X's-son
+    gre.19.414.10: {gloss: "Kar's-son"}   # Kársson: patronymic: X's-son
+    gre.19.419.11: {gloss: "to-themselves"}   # sér: verb-governed or possessive dative: to-
+    gre.19.425.15: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.19.438.8: {lemma: "ey"}   # eynni: one lemma for the word: ey
+    gre.19.448.10: {lemma: "tigur"}   # tigir: one lemma for the word: tigur
+    gre.19.450.11: {gloss: "to-themselves"}   # sér: verb-governed or possessive dative: to-
+    gre.19.452.6: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.19.457.4: {lemma: "þykja"}   # þættist: middle voice under the headword þykja
+    gre.19.491.9: {gloss: "to-them"}   # þeim: verb-governed or possessive dative: to-
+    gre.19.494.3: {gloss: "to-them"}   # þeim: verb-governed or possessive dative: to-
+    gre.19.501.13: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.19.502.5: {lemma: "hvortveggja"}   # hvorirtveggju: one lemma for the word: hvortveggja
+    gre.19.504.4: {lemma: "kveld"}   # kveldið: one lemma for the word: kveld
+    gre.19.505.6: {lemma: "gera"}   # gerast: middle voice under the headword gera
+    gre.19.506.4: {gloss: "it-seems"}   # Þykir: no nominative subject: it-
+    gre.19.507.13: {gloss: "to-housewife"}   # húsfreyju: verb-governed or possessive dative: to-
+    gre.19.512.10: {gloss: "to-you"}   # yður: verb-governed or possessive dative: to-
+    gre.19.519.2: {lemma: "gera"}   # gerðust: middle voice under the headword gera
+    gre.19.521.15: {gloss: "to-themselves"}   # sér: verb-governed or possessive dative: to-
+    gre.19.522.11: {gloss: "to-them"}   # þeim: verb-governed or possessive dative: to-
+    gre.19.540.9: {lemma: "skjaldþili"}   # skjaldþilið: one lemma for the word: skjaldþili
+    gre.19.548.10: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.19.549.18: {lemma: "verja"}   # vörðust: middle voice under the headword verja
+    gre.19.550.7: {lemma: "fá"}   # fást: middle voice under the headword fá
+    gre.19.556.1: {lemma: "bera"}   # Bárust: middle voice under the headword bera
+    gre.19.557.1: {lemma: "verja"}   # Vörðust: middle voice under the headword verja
+    gre.19.574.27: {lemma: "bjarga"}   # borgið: one lemma for the word: bjarga
+    gre.19.575.11: {lemma: "kveld"}   # kveld: one lemma for the word: kveld
+    gre.19.581.5: {lemma: "kveld"}   # kveldið: one lemma for the word: kveld
+    gre.19.582.11: {lemma: "ey"}   # eyna: one lemma for the word: ey
+    gre.19.583.13: {lemma: "kveld"}   # kveldið: one lemma for the word: kveld
+    gre.19.590.6: {gloss: "Thorfinn's"}   # Þorfinns: possessive or apposition genitive name: X's
+    gre.20.600.22: {gloss: "the-bad"}   # illi: Ögmundur illi is the-bad throughout
+    gre.20.603.10: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.20.606.11: {lemma: "láta"}   # lést: middle voice under the headword láta
+    gre.20.606.14: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.20.610.6: {lemma: "ráða"}   # ráðist: middle voice under the headword ráða
+    gre.20.612.17: {lemma: "framganga"}   # framgöngu: one lemma for the word: framganga
+    gre.20.617.20: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.20.618.8: {lemma: "velgerningur"}   # velgerning: one lemma for the word: velgerningur
+    gre.20.625.6: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.20.626.8: {lemma: "mjög"}   # meir: adverbial, lemma mjög
+    gre.21.645.13: {lemma: "kveld"}   # kveldum: one lemma for the word: kveld
+    gre.21.648.1: {lemma: "gera"}   # Gerðist: middle voice under the headword gera
+    gre.21.662.6: {lemma: "kveld"}   # kveldum: one lemma for the word: kveld
+    gre.21.666.7: {gloss: "it-delayed"}   # seinkaði: no nominative subject: it-
+    gre.21.670.11: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.21.676.2: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.21.693.9: {gloss: "to-him"}   # sér: verb-governed or possessive dative: to-
+    gre.21.705.6: {lemma: "brjóta"}   # braust: middle voice under the headword brjóta
+    gre.21.716.5: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.21.719.6: {lemma: "þykja"}   # þykjast: middle voice under the headword þykja
+    gre.21.725.5: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.22.729.17: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.22.741.3: {gloss: "that"}   # þá: sá: that
+    gre.22.747.16: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.22.750.15: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.22.753.6: {gloss: "his-own"}   # sitt: sinn is his-own
+    gre.22.753.12: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.22.756.4: {gloss: "of-earl"}   # jarls: genitive of a common noun as possessor: of-X
+    gre.22.758.3: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.22.760.10: {gloss: "of-earl"}   # jarls: genitive of a common noun as possessor: of-X
+    gre.22.762.4: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.22.764.51: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.23.782.22: {gloss: "of-earl"}   # jarls: genitive of a common noun as possessor: of-X
+    gre.23.782.25: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.23.783.11: {gloss: "Thing"}   # þing: þing: Thing, as elsewhere
+    gre.23.784.4: {gloss: "the-Thing"}   # þingið: þing: Thing, as elsewhere
+    gre.23.788.15: {gloss: "of-many"}   # margs: genitive of a common noun as possessor: of- on the phrase
+    gre.23.788.16: {gloss: "man"}   # manns: genitive of a common noun as possessor: of- on the phrase
+    gre.23.791.13: {gloss: "of-them"}   # þeirra: genitive pronoun: of-them
+    gre.23.792.1: {gloss: "it-was"}   # Var: no nominative subject: it-
+    gre.23.800.3: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.24.804.6: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.24.810.2: {gloss: "to-them"}   # þeim: verb-governed or possessive dative: to-
+    gre.24.822.20: {gloss: "of-earl"}   # jarls: genitive of a common noun as possessor: of-X
+    gre.24.822.23: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.24.823.12: {gloss: "Thing"}   # þing: þing: Thing, as elsewhere
+    gre.24.824.22: {gloss: "the-Thing"}   # þingsins: þing: Thing, as elsewhere
+    gre.24.826.17: {gloss: "to-you"}   # yður: verb-governed or possessive dative: to-
+    gre.24.828.6: {lemma: "leiða"}   # leiðist: middle voice under the headword leiða
+    gre.24.833.7: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.24.833.10: {gloss: "to-one"}   # einum: verb-governed or possessive dative: to-
+    gre.24.833.17: {gloss: "of-many"}   # margra: genitive of a common noun as possessor: of- on the phrase
+    gre.24.833.18: {gloss: "men"}   # manna: genitive of a common noun as possessor: of- on the phrase
+    gre.24.834.29: {gloss: "to-those"}   # þeim: verb-governed or possessive dative: to-
+    gre.24.836.4: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.24.838.10: {gloss: "to-you"}   # þér: verb-governed or possessive dative: to-
+    gre.24.840.11: {lemma: "koma"}   # komumst: middle voice under the headword koma
+    gre.24.849.7: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.24.849.30: {gloss: "of-one"}   # eins: genitive of a common noun as possessor: of- on the phrase
+    gre.24.849.31: {gloss: "man"}   # manns: genitive of a common noun as possessor: of- on the phrase
+    gre.24.850.6: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.24.851.1: {gloss: "it-was"}   # Var: no nominative subject: it-
+    gre.24.860.5: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.24.861.7: {lemma: "geta"}   # gast: middle voice under the headword geta
+    gre.24.865.7: {lemma: "kærleikur"}   # kærleika: one lemma for the word: kærleikur
+    gre.24.868.27: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.25.872.2: {gloss: "scrabbler"}   # krafla: nickname krafla translated (krafla, to scrabble, paw)
+    gre.25.873.2: {gloss: "Asgeir's-son"}   # Ásgeirsson: patronymic: X's-son
+    gre.25.873.10: {lemma: "gera"}   # gerðist: middle voice under the headword gera
+    gre.25.877.5: {gloss: "Mak's-son"}   # Máksson: patronymic: X's-son
+    gre.25.880.4: {gloss: "hands-of"}   # handa: til handa: hands-of
+    gre.25.880.5: {gloss: "Thorgils"}   # Þorgilsi: til handa X: X plain
+    gre.25.885.11: {gloss: "Havar's-son's"}   # Hávarssonar: patronymic: X's-son
+    gre.25.887.9: {gloss: "Mak's-son"}   # Máksson: patronymic: X's-son
+    gre.25.887.13: {lemma: "almenningar"}   # Almenningum: one lemma for the word: almenningar
+    gre.25.889.3: {morph: "DET|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem"}   # þeir: sá is demonstrative
+    gre.25.894.2: {gloss: "of-them"}   # þeirra: genitive pronoun: of-them
+    gre.25.896.4: {gloss: "of-them"}   # þeirra: genitive pronoun: of-them
+    gre.25.900.1: {lemma: "sá", morph: "DET|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem"}   # Þeir: þeir before a noun: demonstrative those
+    gre.25.901.1: {gloss: "of-them"}   # Þeirra: genitive pronoun: of-them
+    gre.26.907.6: {gloss: "Thord's-son's"}   # Þórðarsonar: patronymic: X's-son
+    gre.26.907.8: {gloss: "Olaf's-son's"}   # Ólafssonar: patronymic: X's-son
+    gre.26.907.10: {gloss: "Thorstein's-son's"}   # Þorsteinssonar: patronymic: X's-son
+    gre.26.908.3: {gloss: "Kuggi's-son's"}   # Kuggasonar: patronymic: X's-son
+    gre.26.909.5: {gloss: "grayhair-long's"}   # hærulangs: possessive or apposition genitive name: X's
+    gre.26.910.2: {gloss: "Kuggi's-son"}   # Kuggason: patronymic: X's-son
+    gre.26.910.8: {gloss: "Mak's-son's"}   # Mákssonar: patronymic: X's-son
+    gre.26.914.8: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.26.915.4: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.26.916.15: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.26.922.6: {gloss: "Thord's-son's"}   # Þórðarsonar: patronymic: X's-son
+    gre.26.925.10: {lemma: "tigur"}   # tigu: one lemma for the word: tigur
+    gre.27.926.5: {lemma: "reykjahólar"}   # Reykjahólum: one lemma for the word: reykjahólar
+    gre.27.927.5: {gloss: "Mar's-son's"}   # Mássonar: patronymic: X's-son
+    gre.27.927.6: {gloss: "Atli's-son's"}   # Atlasonar: patronymic: X's-son
+    gre.27.927.9: {gloss: "Ulf's-son's"}   # Úlfssonar: patronymic: X's-son
+    gre.27.928.3: {gloss: "Ari's-son's"}   # Arasonar: patronymic: X's-son
+    gre.27.929.8: {gloss: "Havar's-son's"}   # Hávarssonar: patronymic: X's-son
+    gre.27.930.7: {gloss: "of-kinship"}   # frændsemis: genitive of a common noun as possessor: of-X
+    gre.27.931.9: {gloss: "to-every"}   # hverjum: verb-governed or possessive dative: to-
+    gre.27.932.7: {lemma: "reykjahólar"}   # Reykjahólum: one lemma for the word: reykjahólar
+    gre.27.936.4: {gloss: "Mak's-son's"}   # Mákssonar: patronymic: X's-son
+    gre.27.939.6: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.27.940.8: {gloss: "Kuggi's-son"}   # Kuggasonar: patronymic: X's-son
+    gre.27.940.33: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.27.940.35: {gloss: "of-sensible"}   # skynsamra: genitive of a common noun as possessor: of- on the phrase
+    gre.27.940.36: {gloss: "men"}   # manna: genitive of a common noun as possessor: of- on the phrase
+    gre.27.943.5: {gloss: "it-would"}   # mundi: no nominative subject: it-
+    gre.27.945.10: {gloss: "hands-of"}   # handa: til handa: hands-of
+    gre.27.949.5: {morph: "DET|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem"}   # þeir: sá is demonstrative
+    gre.27.952v2.2: {lemma: "gera"}   # gerðist: middle voice under the headword gera
+    gre.27.953.2: {lemma: "sætta"}   # sættist: middle voice under the headword sætta
+    gre.27.954.15: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.27.955.10: {gloss: "Mak's-son's"}   # Mákssonar: patronymic: X's-son
+    gre.27.959.1: {gloss: "Skapti"}   # Skafti: Skapti, as elsewhere in the work
+    gre.27.959.10: {gloss: "of-kinship"}   # frændsemis: genitive of a common noun as possessor: of-X
+    gre.27.961.7: {gloss: "to-those"}   # þeim: verb-governed or possessive dative: to-
+    gre.27.961.21: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.27.964.6: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.27.968.13: {gloss: "to-himself"}   # sér: verb-governed or possessive dative: to-
+    gre.27.970.7: {gloss: "Sleita's-son"}   # Sleituson: patronymic: X's-son
+    gre.27.971.5: {gloss: "Mak's-son's"}   # Mákssonar: patronymic: X's-son
+    gre.28.977.2: {gloss: "Asmund's-son"}   # Ásmundarson: patronymic: X's-son
+    gre.28.978.9: {gloss: "of-strength"}   # afls: genitive of a common noun as possessor: of-X
+    gre.28.978.11: {gloss: "of-valour"}   # hreysti: genitive of a common noun as possessor: of-X
+    gre.28.982.2: {lemma: "gera"}   # gerðist: middle voice under the headword gera
+    gre.28.983.2: {lemma: "gera"}   # gerðust: middle voice under the headword gera
+    gre.28.983.3: {lemma: "sá", morph: "DET|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem"}   # þeir: þeir before a noun: demonstrative those
+    gre.28.985.3: {gloss: "Asgeir's-son"}   # Ásgeirsson: patronymic: X's-son
+    gre.28.985.4: {gloss: "Audun's-son's"}   # Auðunarsonar: patronymic: X's-son
+    gre.28.985.5: {gloss: "Asgeir's-son's"}   # Ásgeirssonar: patronymic: X's-son
+    gre.28.989.19: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.28.992.15: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.28.999.10: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.28.1010.2: {gloss: "spoke"}   # mælti: mælti: spoke, as everywhere else
+    gre.28.1010.4: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.28.1016.11: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.28.1023.22: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.28.1029.4: {gloss: "Gudmund's-son"}   # Guðmundarson: patronymic: X's-son
+    gre.28.1034.1: {gloss: "it-is"}   # Er: no nominative subject: it-
+    gre.28.1037.18: {gloss: "we-two"}   # við: dual pronoun
+    gre.28.1038.13: {gloss: "it-becomes"}   # verður: no nominative subject: it-
+    gre.28.1045.10: {gloss: "it-be"}   # sé: no nominative subject: it-
+    gre.28.1048.5: {gloss: "to-you"}   # þér: verb-governed or possessive dative: to-
+    gre.28.1051.6: {gloss: "spoke"}   # mælti: mælti: spoke, as everywhere else
+    gre.28.1053.13: {gloss: "it-will"}   # mun: no nominative subject: it-
+    gre.28.1054.9: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.29.1057.6: {lemma: "fjölmennur"}   # fjölmennt: one lemma for the word: fjölmennur
+    gre.29.1060.2: {lemma: "sá", morph: "DET|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # þeir: þeir before a noun: demonstrative those
+    gre.29.1061.1: {lemma: "sá", morph: "DET|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # Þeir: þeir before a noun: demonstrative those
+    gre.29.1065.2: {lemma: "gera"}   # gerðist: middle voice under the headword gera
+    gre.29.1077.1: {lemma: "bera"}   # Bárust: middle voice under the headword bera
+    gre.29.1082.1: {gloss: "it-was"}   # Var: no nominative subject: it-
+    gre.29.1086.15: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.30.1088.6: {gloss: "Thorodd's-son's"}   # Þóroddssonar: patronymic: X's-son
+    gre.30.1093.2: {gloss: "of-them"}   # þeirra: genitive pronoun: of-them
+    gre.30.1095.8: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.30.1095.9: {lemma: "illur"}   # verra: one lemma for the word: illur
+    gre.30.1095.18: {gloss: "to-no"}   # öngum: verb-governed or possessive dative: to-
+    gre.30.1098.6: {lemma: "sá", morph: "DET|Case=Nom|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # þeir: þeir before a noun: demonstrative those
+    gre.30.1105.10: {gloss: "grayhair-long's"}   # hærulangs: possessive or apposition genitive name: X's
+    gre.30.1111.5: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.30.1111.16: {gloss: "of-them"}   # þeirra: genitive pronoun: of-them
+    gre.30.1113.1: {gloss: "it-was"}   # Var: no nominative subject: it-
+    gre.30.1115.17: {lemma: "kveld"}   # kveldið: one lemma for the word: kveld
+    gre.30.1120.3: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.30.1127.11: {lemma: "hvortveggja"}   # hvorirtveggju: one lemma for the word: hvortveggja
+    gre.30.1128.5: {gloss: "it-were"}   # væri: no nominative subject: it-
+    gre.30.1131.13: {gloss: "it-were"}   # væri: no nominative subject: it-
+    gre.30.1141.3: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act", gloss: "should"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.30.1143.10: {lemma: "ráða"}   # réðist: middle voice under the headword ráða
+    gre.30.1146.6: {lemma: "hvortveggja"}   # hvorirtveggju: one lemma for the word: hvortveggja
+    gre.30.1149.14: {lemma: "gera"}   # gerðist: middle voice under the headword gera
+    gre.30.1150.8: {gloss: "his-own"}   # sinn: sinn is his-own
+    gre.30.1153.2: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.30.1153.11: {gloss: "it-be"}   # sé: no nominative subject: it-
+    gre.31.1155.5: {gloss: "Solmund's-son's"}   # Sölmundarsonar: patronymic: X's-son
+    gre.31.1162.3: {gloss: "of-wise-man"}   # spaks: genitive of a common noun as possessor: of-X
+    gre.31.1166.13: {gloss: "to-me"}   # mér: verb-governed or possessive dative: to-
+    gre.31.1168.2: {gloss: "it-will"}   # mun: no nominative subject: it-
+    gre.31.1171.18: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.31.1183.4: {gloss: "of-them"}   # þeirra: genitive pronoun: of-them
+    gre.31.1195.11: {gloss: "it-be"}   # sé: no nominative subject: it-
+    gre.31.1198.24: {lemma: "fá"}   # fást: middle voice under the headword fá
+    gre.32.1201.3: {gloss: "Grim's-son"}   # Grímsson: patronymic: X's-son
+    gre.32.1201.4: {gloss: "Thorhall's-son's"}   # Þórhallarsonar: patronymic: X's-son
+    gre.32.1201.5: {gloss: "Fridmund's-son's"}   # Friðmundarsonar: patronymic: X's-son
+    gre.32.1204.7: {lemma: "mjög", morph: "ADV|Degree=Sup"}   # mest: adverbial, lemma mjög
+    gre.32.1206.2: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.32.1210.14: {gloss: "Thorodd's-son's"}   # Þóroddssonar: patronymic: X's-son
+    gre.32.1212.4: {lemma: "sá", morph: "DET|Case=Dat|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # þeim: þeir before a noun: demonstrative those
+    gre.32.1213.26: {gloss: "it-were"}   # væri: no nominative subject: it-
+    gre.32.1221.9: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.32.1222.19: {gloss: "of-other"}   # annarra: genitive of a common noun as possessor: of- on the phrase
+    gre.32.1222.20: {gloss: "men"}   # manna: genitive of a common noun as possessor: of- on the phrase
+    gre.32.1223.15: {gloss: "to-you"}   # þér: verb-governed or possessive dative: to-
+    gre.32.1223.21: {morph: "VERB|Case=Nom|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act"}   # ættaður: participle in verbal use: VERB VerbForm=Part
+    gre.32.1225.12: {gloss: "of-strength"}   # afls: genitive of a common noun as possessor: of-X
+    gre.32.1225.15: {gloss: "of-daring"}   # áræðis: genitive of a common noun as possessor: of-X
+    gre.32.1228.2: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.32.1230.5: {lemma: "sleðaás"}   # Sleðás: one lemma for the word: sleðaás
+    gre.32.1235.20: {gloss: "it-would"}   # mundi: no nominative subject: it-
+    gre.32.1244.2: {lemma: "hræða"}   # hræðist: middle voice under the headword hræða
+    gre.32.1260.24: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.32.1264.8: {gloss: "it-will"}   # mun: no nominative subject: it-
+    gre.32.1265.11: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # skyldu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.32.1265.13: {lemma: "illur"}   # verra: one lemma for the word: illur
+    gre.32.1268.7: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.32.1270.10: {lemma: "kveld"}   # kveldið: one lemma for the word: kveld
+    gre.32.1273.1: {gloss: "it-was"}   # Var: no nominative subject: it-
+    gre.32.1282.33: {gloss: "to-the-farmer"}   # bónda: verb-governed or possessive dative: to-
+    gre.32.1284.10: {gloss: "it-were"}   # væri: no nominative subject: it-
+    gre.32.1285.24: {lemma: "áverki"}   # áverka: one lemma for the word: áverki
+    gre.32.1286.4: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.32.1287.16: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.33.1301.5: {gloss: "to-himself"}   # sér: verb-governed or possessive dative: to-
+    gre.33.1307.3: {gloss: "of-two"}   # tveggja: genitive of a common noun as possessor: of- on the phrase
+    gre.33.1307.4: {gloss: "men"}   # manna: genitive of a common noun as possessor: of- on the phrase
+    gre.33.1312.10: {gloss: "it-be"}   # sé: no nominative subject: it-
+    gre.33.1312.12: {gloss: "to-weakling-men"}   # veslingsmönnum: verb-governed or possessive dative: to-
+    gre.33.1314.1: {gloss: "it-will"}   # Mun: no nominative subject: it-
+    gre.33.1320.9: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.33.1331.11: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.33.1332.5: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.33.1333.7: {lemma: "horfa"}   # horfast: middle voice under the headword horfa
+    gre.33.1334.14: {morph: "AUX|Tense=Past|VerbForm=Inf|Voice=Act"}   # mundu: preterite infinitive: Tense=Past, VerbForm=Inf
+    gre.33.1336.18: {gloss: "of-shepherd"}   # sauðamanns: genitive of a common noun as possessor: of-X
+    gre.33.1342.8: {gloss: "of-goodwill"}   # góðvilja: genitive of a common noun as possessor: of-X
+    gre.33.1342.11: {gloss: "of-keeping"}   # geymslu: genitive of a common noun as possessor: of-X
+    gre.33.1343.7: {gloss: "it-seemed"}   # þótti: no nominative subject: it-
+    gre.33.1346.2: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.33.1351.1: {gloss: "it-seemed"}   # Þótti: no nominative subject: it-
+    gre.33.1365.1: {gloss: "it-was"}   # Var: no nominative subject: it-
+    gre.33.1365.3: {lemma: "mjög", morph: "ADV|Degree=Sup"}   # mest: adverbial, lemma mjög
+    gre.33.1366.3: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.33.1367.5: {lemma: "horfa"}   # horfast: middle voice under the headword horfa
+    gre.34.1368.2: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.34.1368.9: {gloss: "Asmund's-son"}   # Ásmundarson: patronymic: X's-son
+    gre.34.1369.4: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.34.1370.9: {gloss: "to-him"}   # honum: verb-governed or possessive dative: to-
+    gre.34.1372.10: {gloss: "Gudmund's-son's"}   # Guðmundarsonar: patronymic: X's-son
+    gre.34.1372.13: {gloss: "of-them"}   # þeirra: genitive pronoun: of-them
+    gre.34.1375.5: {gloss: "Bard's-son"}   # Bárðarson: patronymic: X's-son
+    gre.34.1379.11: {gloss: "it-was"}   # var: no nominative subject: it-
+    gre.34.1385.6: {lemma: "fá"}   # fást: middle voice under the headword fá
+    gre.34.1386.13: {gloss: "it-were"}   # væri: no nominative subject: it-
+    gre.34.1387.17: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.34.1388.9: {gloss: "it-is"}   # er: no nominative subject: it-
+    gre.34.1388.13: {morph: "VERB|Case=Nom|Gender=Neut|Number=Sing|VerbForm=Part|Voice=Act"}   # komið: participle in verbal use: VERB VerbForm=Part
+    gre.34.1388.19: {gloss: "it-will"}   # mun: no nominative subject: it-
+    gre.34.1389.6: {gloss: "we-two"}   # við: dual pronoun

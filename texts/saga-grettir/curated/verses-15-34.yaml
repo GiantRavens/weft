@@ -1,0 +1,643 @@
+# Human overlay for the skaldic verses of Grettis saga chapters 16-34 (none fall in chapters 15, 20, 23,
+# 25, 26, 29, 30, 32-34), which IcePaHC leaves out and verses.yaml sets in from the 1853 edition.
+# Lemma, morphology and gloss are hand-annotated after Cleasby and Vigfusson and Finnur Jónsson's Lexicon
+# Poeticum, as recalled, and checked only against the Morris-Magnússon (1869) and Hight (1914) translations,
+# not against Íslenzk fornrit VII. Lemmas follow the modern spelling IcePaHC uses for the prose lemmas
+# (ég, það, sig, og, að, úr, oft, -ur nominatives). Skaldic word order is interlaced: each word is glossed
+# where it stands, and the comment above each stanza gives its prose order and resolves its kennings.
+# Readings marked doubtful are doubtful; none is a silent guess.
+- by: Claude Opus 5.5 (Weft phase 0), for review by Skip and a scholar
+  date: 2026-12-23
+  why: "the seventeen stanzas of chapters 16-34 (after sentences 202, 245, 259, 283, 295, 296, 398, 402, 587, 717, 741, 866, 867, 952, 1042, 1196), which IcePaHC leaves out: hand annotation after Cleasby and Vigfusson and the Lexicon Poeticum, draft"
+  status: draft
+  set:
+
+    # Chapter 16, after 202: Grettir to Thorkell's men, on Skeggi, whom he has killed with the axe.
+    # Prose order: Hygg ek, at gráð hamartröll hljóp til Skeggja fyrir stundu áðan með för ramri; blóð var á
+    # gunnar gríði. Sú harðmynnt, er lítt sparði vígtenn, gein um haus hánum ok klauf enni; var ek hjá viðreign þeira.
+    # 'I think a greedy crag-troll leapt at Skeggi a while ago with a mighty rush; blood was on the troll-wife of
+    # battle. She, hard-mouthed, who little spared her war-teeth, gaped over his head and split his brow; I was
+    # by at their struggle.' Kenning: gunnar gríðr 'troll-wife of battle' = axe; the troll's gaping is the axe's bite.
+    gre.16.202v1.1: {lemma: "hyggja", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "think"}   # Hygg
+    gre.16.202v1.2: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.16.202v1.3: {lemma: "að", morph: "SCONJ", gloss: "that"}   # at
+    gre.16.202v1.4: {lemma: "hlaupa", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "leapt"}   # hjlóp: a slip of the transcription for hljóp; say gives hljóp
+    gre.16.202v1.5: {lemma: "til", morph: "ADP", gloss: "to"}   # til
+    gre.16.202v1.6: {lemma: "skeggi", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Skeggi"}   # Skeggja
+    gre.16.202v2.1: {lemma: "hamartröll", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Neut|Number=Sing", gloss: "crag-troll"}   # hamartröll
+    gre.16.202v2.2: {lemma: "með", morph: "ADP", gloss: "with"}   # með
+    gre.16.202v2.3: {lemma: "för", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Sing", gloss: "rush"}   # för
+    gre.16.202v2.4: {lemma: "rammur", morph: "ADJ|Case=Dat|Definite=Ind|Degree=Pos|Gender=Fem|Number=Sing", gloss: "mighty"}   # ramri
+    gre.16.202v3.1: {lemma: "blóð", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Neut|Number=Sing", gloss: "blood"}   # blóð
+    gre.16.202v3.2: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "was"}   # var
+    gre.16.202v3.3: {lemma: "á", morph: "ADP", gloss: "on"}   # á
+    gre.16.202v3.4: {lemma: "gunnur", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "battle's"}   # gunnar
+    gre.16.202v3.5: {lemma: "gríður", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Sing", gloss: "troll-wife"}   # gríði: gunnar gríðr, 'troll-wife of battle': the axe
+    gre.16.202v4.1: {lemma: "gráður", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Neut|Number=Sing", gloss: "greedy"}   # gráð: doubtful: read as an adjective gráðr 'greedy' with hamartröll; it may be the noun gráð 'greed'
+    gre.16.202v4.2: {lemma: "fyrir", morph: "ADP", gloss: "before"}   # fyrir
+    gre.16.202v4.3: {lemma: "stund", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Sing", gloss: "while"}   # stunda: doubtful: the 1853 stunda, read as the dative stundu, 'a while ago'
+    gre.16.202v4.4: {lemma: "áðan", morph: "ADV", gloss: "just-now"}   # áðan
+    gre.16.202v5.1: {lemma: "sá", morph: "DET|Case=Nom|Gender=Fem|Number=Sing|PronType=Dem", gloss: "she"}   # Sú: the troll-wife, the axe
+    gre.16.202v5.2: {lemma: "gína", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "gaped"}   # gein
+    gre.16.202v5.3: {lemma: "um", morph: "ADP", gloss: "over"}   # um
+    gre.16.202v5.4: {lemma: "haus", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Masc|Number=Sing", gloss: "skull"}   # haus
+    gre.16.202v5.5: {lemma: "hann", morph: "PRON|Case=Dat|Gender=Masc|Number=Sing|PronType=Prs", gloss: "him"}   # hánum: the 1853 hánum, honum in the prose
+    gre.16.202v6.1: {lemma: "harðmynntur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Fem|Number=Sing", gloss: "hard-mouthed"}   # harðmynnt
+    gre.16.202v6.2: {lemma: "er", morph: "SCONJ", gloss: "who"}   # er
+    gre.16.202v6.3: {lemma: "lítt", morph: "ADV", gloss: "little"}   # lítt
+    gre.16.202v6.4: {lemma: "spara", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "spared"}   # sparði
+    gre.16.202v7.1: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "was"}   # var
+    gre.16.202v7.2: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.16.202v7.3: {lemma: "hjá", morph: "ADP", gloss: "beside"}   # hjá
+    gre.16.202v7.4: {lemma: "viðureign", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Sing", gloss: "struggle"}   # viðreign
+    gre.16.202v7.5: {lemma: "hann", morph: "PRON|Case=Gen|Gender=Masc|Number=Plur|PronType=Prs", gloss: "their"}   # þeira
+    gre.16.202v8.1: {lemma: "vígtönn", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Fem|Number=Plur", gloss: "war-teeth"}   # vígtenn
+    gre.16.202v8.2: {lemma: "og", morph: "CCONJ", gloss: "and"}   # ok
+    gre.16.202v8.3: {lemma: "kljúfa", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "split"}   # klauf
+    gre.16.202v8.4: {lemma: "enni", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Neut|Number=Sing", gloss: "forehead"}   # enni
+
+    # Chapter 17, after 245: Grettir to Hafliði, on the sword his mother gave him.
+    # Prose order: Hygg ek, blakkþollr byrjar skikkju, at auðigir beiðendr móins leiðar bjuggu [mik] heldr snauðan
+    # heiman. En ern auðnorn réð sanna við mik fornan orðskvið fyrir gjöf benskóðs, at móðir er bezt barni.
+    # 'I think, tree of the steed of the wind's cloak, that the wealthy claimants of the serpent's path sent me from
+    # home rather poor. But the brisk Norn of wealth proved true for me the old saying, by the gift of a sword, that
+    # a mother is best to her child.' Kennings: byrjar skikkja 'cloak of the fair wind' = sail; its blakkr 'steed' =
+    # ship; þollr 'fir' of the ship = seafarer, Hafliði. Móins leið 'path (lair) of Móinn, a serpent' = gold; its
+    # beiðendr 'claimants' = men, Grettir's kin. auðnorn 'Norn of wealth' = woman, Ásdís. benskóð 'wound-harm' = sword.
+    gre.17.245v1.1: {lemma: "hyggja", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "think"}   # Hygg
+    gre.17.245v1.2: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.17.245v1.3: {lemma: "að", morph: "SCONJ", gloss: "that"}   # at
+    gre.17.245v1.4: {lemma: "heiman", morph: "ADV", gloss: "from-home"}   # heiman
+    gre.17.245v1.5: {lemma: "búa", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "fitted-out"}   # bjuggu
+    gre.17.245v2.1: {lemma: "heldur", morph: "ADV|Degree=Cmp", gloss: "rather"}   # heldr
+    gre.17.245v2.2: {lemma: "auðugur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Plur", gloss: "wealthy"}   # auðigir
+    gre.17.245v2.3: {lemma: "snauður", morph: "ADJ|Case=Acc|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "poor"}   # snauðan: the object mik is understood
+    gre.17.245v3.1: {lemma: "blakkþollur", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "steed-fir"}   # blakkþollr: vocative: þollr of the blakkr byrjar skikkju, 'fir of the steed of the wind's cloak': a seafarer, Hafliði
+    gre.17.245v3.2: {lemma: "byr", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "fair-wind's"}   # byrjar
+    gre.17.245v3.3: {lemma: "skikkja", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "cloak's"}   # skikkju
+    gre.17.245v4.1: {lemma: "beiðandi", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Plur", gloss: "claimers"}   # beiðendr
+    gre.17.245v4.2: {lemma: "móinn", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Moin's"}   # móins: Móinn, a serpent; Móins leið, the serpent's lair: gold
+    gre.17.245v4.3: {lemma: "leið", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "path's"}   # leiðar
+    gre.17.245v5.1: {lemma: "en", morph: "CCONJ", gloss: "but"}   # Enn: the 1853 spelling of the conjunction en
+    gre.17.245v5.2: {lemma: "ráða", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "did"}   # rèð: ráða with the infinitive, 'did'
+    gre.17.245v5.3: {lemma: "orðskviður", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Masc|Number=Sing", gloss: "proverb"}   # orðskvið
+    gre.17.245v5.4: {lemma: "sanna", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "prove-true"}   # sanna
+    gre.17.245v6.1: {lemma: "auðnorn", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Fem|Number=Sing", gloss: "wealth-Norn"}   # auðnorn: 'Norn of wealth': a woman, Ásdís
+    gre.17.245v6.2: {lemma: "við", morph: "ADP", gloss: "towards"}   # við
+    gre.17.245v6.3: {lemma: "ég", morph: "PRON|Case=Acc|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # mik
+    gre.17.245v6.4: {lemma: "forn", morph: "ADJ|Case=Acc|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "old"}   # fornan
+    gre.17.245v7.1: {lemma: "ern", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Fem|Number=Sing", gloss: "brisk"}   # ern
+    gre.17.245v7.2: {lemma: "að", morph: "SCONJ", gloss: "that"}   # at
+    gre.17.245v7.3: {lemma: "góður", morph: "ADJ|Case=Nom|Degree=Sup|Gender=Neut|Number=Sing", gloss: "best"}   # bezt
+    gre.17.245v7.4: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "is"}   # er
+    gre.17.245v7.5: {lemma: "barn", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Neut|Number=Sing", gloss: "to-child"}   # barni
+    gre.17.245v8.1: {lemma: "benskóð", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Sing", gloss: "wound-harm's"}   # benskóðs: 'harm of wounds': a sword; the stem (benskóð n. or benskóðr m.) is not certain
+    gre.17.245v8.2: {lemma: "fyrir", morph: "ADP", gloss: "through"}   # fyrir
+    gre.17.245v8.3: {lemma: "gjöf", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Fem|Number=Sing", gloss: "gift"}   # gjöf
+    gre.17.245v8.4: {lemma: "móðir", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Fem|Number=Sing", gloss: "mother"}   # móðir
+
+    # Chapter 17, after 259: Grettir's couplet at the crew, who say their claws are cold.
+    # Prose order: Happ er, ef hverr fingr skal kropna hér á kyrpingum.
+    # 'It is luck if every finger on the cripples shall go numb here.' No kenning. kyrpingr is doubtful in sense:
+    # Cleasby gives 'a cripple'; Morris has 'scurvy starvelings'.
+    gre.17.259v1.1: {lemma: "happ", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Neut|Number=Sing", gloss: "luck"}   # Happ
+    gre.17.259v1.2: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "is"}   # er
+    gre.17.259v1.3: {lemma: "ef", morph: "SCONJ", gloss: "if"}   # ef
+    gre.17.259v1.4: {lemma: "hér", morph: "ADV", gloss: "here"}   # hèr
+    gre.17.259v1.5: {lemma: "skulu", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "shall"}   # skal
+    gre.17.259v1.6: {lemma: "kropna", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "go-numb"}   # kropna
+    gre.17.259v2.1: {lemma: "hver", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Tot", gloss: "every"}   # hverr
+    gre.17.259v2.2: {lemma: "fingur", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "finger"}   # fingr
+    gre.17.259v2.3: {lemma: "á", morph: "ADP", gloss: "on"}   # á
+    gre.17.259v2.4: {lemma: "kyrpingur", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Plur", gloss: "cripples"}   # kyrpingum: doubtful sense: 'shrivelled, crooked fellows', said of the crew
+
+    # Chapter 17, after 283: Grettir's mocking verse on Hafliði.
+    # Prose order: Annat var þá, er hvellr Hafliði át drafla at inni at Reyðarfelli; hann þóttist þá heima. Ok
+    # darra dómskreytandi neytir dagverðar tysvar degi einum [á] tveggja nesja takreins (?).
+    # 'It was otherwise when shrill Hafliði ate curds at home at Reyðarfell; he thought himself at home then. And
+    # the adorner of the court of spears takes breakfast twice in one day [on the ship?].' Kennings: darra dómr
+    # 'court of spears' = battle; its skreytandi 'adorner' = warrior, Hafliði. tveggja nesja takreinn is doubtful:
+    # Morris and Hight read a ship ('the reindeer that glides between ness and ness'), taking -reins as hreins
+    # 'of the reindeer'; the construction of the genitive is not clear. Morris calls the stanza 'about as obscure as the original'.
+    gre.17.283v1.1: {lemma: "annar", morph: "DET|Case=Nom|Gender=Neut|Number=Sing|PronType=Ind", gloss: "otherwise"}   # Annat
+    gre.17.283v1.2: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "was"}   # var
+    gre.17.283v1.3: {lemma: "þá", morph: "ADV", gloss: "then"}   # þá
+    gre.17.283v1.4: {lemma: "er", morph: "SCONJ", gloss: "when"}   # er
+    gre.17.283v1.5: {lemma: "að", morph: "ADP", gloss: "at"}   # at
+    gre.17.283v1.6: {lemma: "inni", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Neut|Number=Sing", gloss: "home"}   # inni
+    gre.17.283v2.1: {lemma: "eta", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "ate"}   # át
+    gre.17.283v2.2: {lemma: "hafliði", morph: "PROPN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Hafliði"}   # Hafliði
+    gre.17.283v2.3: {lemma: "drafli", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Masc|Number=Sing", gloss: "curds"}   # drafla
+    gre.17.283v3.1: {lemma: "hann", morph: "PRON|Case=Nom|Gender=Masc|Number=Sing|PronType=Prs", gloss: "he"}   # hann
+    gre.17.283v3.2: {lemma: "þykja", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid", gloss: "thought-himself"}   # þóttist
+    gre.17.283v3.3: {lemma: "þá", morph: "ADV", gloss: "then"}   # þá
+    gre.17.283v3.4: {lemma: "heima", morph: "ADV", gloss: "at-home"}   # heima
+    gre.17.283v4.1: {lemma: "hvellur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "shrill"}   # hvellr
+    gre.17.283v4.2: {lemma: "að", morph: "ADP", gloss: "at"}   # at
+    gre.17.283v4.3: {lemma: "reyðarfell", morph: "PROPN|Case=Dat|Definite=Ind|Gender=Neut|Number=Sing", gloss: "Reyðarfell"}   # Reyðarfelli
+    gre.17.283v5.1: {lemma: "og", morph: "CCONJ", gloss: "and"}   # Ok
+    gre.17.283v5.2: {lemma: "dagverður", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "breakfast"}   # dagverðar: genitive object of neytir
+    gre.17.283v5.3: {lemma: "darri", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Plur", gloss: "of-spears"}   # darra
+    gre.17.283v6.1: {lemma: "dómskreytandi", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "court-adorner"}   # dómskreytandi: darra dóms skreytandi, 'adorner of the court of spears': a warrior, Hafliði
+    gre.17.283v6.2: {lemma: "neyta", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "partakes"}   # neytir
+    gre.17.283v7.1: {lemma: "tysvar", morph: "ADV", gloss: "twice"}   # tysvar
+    gre.17.283v7.2: {lemma: "tveir", morph: "NUM|Case=Gen|Gender=Neut|Number=Plur|NumType=Card", gloss: "of-two"}   # tveggja
+    gre.17.283v7.3: {lemma: "nes", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Plur", gloss: "nesses'"}   # nesja
+    gre.17.283v8.1: {lemma: "takreinn", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "grip-reindeer's"}   # takreins: doubtful: read with tveggja nesja as a ship-kenning ('reindeer of two nesses'), after Morris and Hight; the first element tak- and the construction are unclear
+    gre.17.283v8.2: {lemma: "dagur", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Sing", gloss: "day"}   # degi
+    gre.17.283v8.3: {lemma: "einn", morph: "NUM|Case=Dat|Gender=Masc|Number=Sing|NumType=Card", gloss: "one"}   # einum
+
+    # Chapter 17, after 295: Hafliði's verse, rousing Grettir from his den under the boat.
+    # Prose order: Stattu upp ór gröf, Grettir! Knörr grefr hola vörru. Minnstu meginkátr á mál við hinn glaðláta
+    # svanna. Hrund, hörnauma, hefir saumat fast þér at höndum; skorð vill, at þú verðir vel við, meðan lönd eru niðri.
+    # 'Stand up out of the pit, Grettir! The ship digs a hollow furrow. Remember, mighty merry, your talk with the
+    # cheerful lady. The woman, the linen-goddess, has sewn your sleeves fast at the hands; the lady wants you to
+    # answer well while the lands are sunk from sight.' Woman-heiti and kennings: svanni, hrund (the valkyrie name
+    # Hrund), hörnauma 'flax-Nauma', skorð 'prop': all the mate's wife.
+    gre.17.295v1.1: {lemma: "standa", morph: "VERB|Mood=Imp|Number=Sing|Person=2|VerbForm=Fin|Voice=Act", gloss: "stand-thou"}   # Stattu: stattu = statt þú, the pronoun joined on
+    gre.17.295v1.2: {lemma: "upp", morph: "ADP", gloss: "up"}   # upp
+    gre.17.295v1.3: {lemma: "úr", morph: "ADP", gloss: "out-of"}   # ór
+    gre.17.295v1.4: {lemma: "gröf", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Sing", gloss: "pit"}   # gröf
+    gre.17.295v1.5: {lemma: "grettir", morph: "PROPN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Grettir"}   # Grettir
+    gre.17.295v2.1: {lemma: "grafa", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "digs"}   # Grefr
+    gre.17.295v2.2: {lemma: "knörr", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "ship"}   # knörr
+    gre.17.295v2.3: {lemma: "holur", morph: "ADJ|Case=Acc|Definite=Ind|Degree=Pos|Gender=Fem|Number=Sing", gloss: "hollow"}   # hola
+    gre.17.295v2.4: {lemma: "vörr", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Fem|Number=Sing", gloss: "furrow"}   # vörru: vörr 'oar-stroke, wake'; the declension of vörru is uncertain
+    gre.17.295v3.1: {lemma: "minna", morph: "VERB|Mood=Imp|Number=Sing|Person=2|VerbForm=Fin|Voice=Mid", gloss: "remember"}   # minnstu: minnstu = minnst þú
+    gre.17.295v3.2: {lemma: "á", morph: "ADP", gloss: "on"}   # á
+    gre.17.295v3.3: {lemma: "mál", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Neut|Number=Sing", gloss: "talk"}   # mál
+    gre.17.295v3.4: {lemma: "við", morph: "ADP", gloss: "with"}   # við
+    gre.17.295v3.5: {lemma: "svanni", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Masc|Number=Sing", gloss: "lady"}   # svanna: svanni, a poetic word for a woman, masculine in form
+    gre.17.295v4.1: {lemma: "meginkátur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "mighty-merry"}   # meginkátr
+    gre.17.295v4.2: {lemma: "hinn", morph: "DET|Case=Acc|Gender=Masc|Number=Sing|PronType=Dem", gloss: "the"}   # hinn
+    gre.17.295v4.3: {lemma: "glaðlátur", morph: "ADJ|Case=Acc|Definite=Def|Degree=Pos|Gender=Masc|Number=Sing", gloss: "cheerful"}   # glaðláta
+    gre.17.295v5.1: {lemma: "fast", morph: "ADV", gloss: "firmly"}   # Fast
+    gre.17.295v5.2: {lemma: "hafa", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "has"}   # hefir
+    gre.17.295v5.3: {lemma: "hrund", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Fem|Number=Sing", gloss: "Hrund"}   # hrund: the valkyrie name as a word for a woman
+    gre.17.295v5.4: {lemma: "að", morph: "ADP", gloss: "at"}   # at
+    gre.17.295v5.5: {lemma: "hönd", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Plur", gloss: "hands"}   # höndum
+    gre.17.295v6.1: {lemma: "hörnauma", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Fem|Number=Sing", gloss: "flax-Nauma"}   # hörnauma: 'Nauma of flax': a woman, in apposition to hrund
+    gre.17.295v6.2: {lemma: "þú", morph: "PRON|Case=Dat|Number=Sing|Person=2|PronType=Prs", gloss: "for-you"}   # þèr
+    gre.17.295v6.3: {lemma: "sauma", morph: "VERB|VerbForm=Sup|Voice=Act", gloss: "sewn"}   # saumat
+    gre.17.295v7.1: {lemma: "skorð", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Fem|Number=Sing", gloss: "prop"}   # skorð: skorð 'prop', a word for a woman
+    gre.17.295v7.2: {lemma: "vilja", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "wants"}   # vill
+    gre.17.295v7.3: {lemma: "að", morph: "SCONJ", gloss: "that"}   # at
+    gre.17.295v7.4: {lemma: "þú", morph: "PRON|Case=Nom|Number=Sing|Person=2|PronType=Prs", gloss: "you"}   # þú
+    gre.17.295v7.5: {lemma: "vel", morph: "ADV", gloss: "well"}   # vel
+    gre.17.295v7.6: {lemma: "verða", morph: "VERB|Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "be"}   # verðir: verða vel við, 'take it well, respond well'
+    gre.17.295v8.1: {lemma: "við", morph: "ADP", gloss: "to"}   # við
+    gre.17.295v8.2: {lemma: "meðan", morph: "SCONJ", gloss: "while"}   # meðan
+    gre.17.295v8.3: {lemma: "land", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Neut|Number=Plur", gloss: "lands"}   # lönd
+    gre.17.295v8.4: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "are"}   # eru
+    gre.17.295v8.5: {lemma: "niðri", morph: "ADV", gloss: "down"}   # niðri
+
+    # Chapter 17, after 296: Grettir's answer.
+    # Prose order: Stöndum upp, þó at skip ríði undir alltíðum; veit ek, at víf man láta verr, ef ek ligg á
+    # knerri. Því man aldygg hvít kona hyggja öllungis illa, ef [ek] skal hér láta vinna fyrir mik hvert sinn.
+    # 'Let us stand up, though the ship pitches under very often; I know the woman will take it worse if I lie in
+    # the ship. So the wholly true, fair woman will think altogether ill if I shall let others work for me here every time.' No kenning.
+    gre.17.296v1.1: {lemma: "standa", morph: "VERB|Mood=Imp|Number=Plur|Person=1|VerbForm=Fin|Voice=Act", gloss: "let-us-stand"}   # Stöndum
+    gre.17.296v1.2: {lemma: "upp", morph: "ADP", gloss: "up"}   # upp
+    gre.17.296v1.3: {lemma: "þó", morph: "SCONJ", gloss: "though"}   # þó
+    gre.17.296v1.4: {lemma: "að", morph: "SCONJ", gloss: "that"}   # at
+    gre.17.296v1.5: {lemma: "undir", morph: "ADV", gloss: "under"}   # undir
+    gre.17.296v2.1: {lemma: "alltíðum", morph: "ADV", gloss: "very-often"}   # all-tíðum: the dative plural of alltíðr as an adverb
+    gre.17.296v2.2: {lemma: "skip", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Neut|Number=Sing", gloss: "ship"}   # skip
+    gre.17.296v2.3: {lemma: "ríða", morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "ride"}   # ríði
+    gre.17.296v3.1: {lemma: "vita", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "know"}   # veit
+    gre.17.296v3.2: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.17.296v3.3: {lemma: "að", morph: "SCONJ", gloss: "that"}   # at
+    gre.17.296v3.4: {lemma: "víf", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Neut|Number=Sing", gloss: "woman"}   # víf
+    gre.17.296v3.5: {lemma: "munu", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "will"}   # man
+    gre.17.296v3.6: {lemma: "láta", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "express"}   # láta: láta verr, 'speak worse of it'
+    gre.17.296v4.1: {lemma: "illa", morph: "ADV|Degree=Cmp", gloss: "worse"}   # verr
+    gre.17.296v4.2: {lemma: "ef", morph: "SCONJ", gloss: "if"}   # ef
+    gre.17.296v4.3: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.17.296v4.4: {lemma: "liggja", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "lie"}   # ligg
+    gre.17.296v4.5: {lemma: "á", morph: "ADP", gloss: "on"}   # á
+    gre.17.296v4.6: {lemma: "knörr", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Sing", gloss: "ship"}   # knerri
+    gre.17.296v5.1: {lemma: "því", morph: "ADV", gloss: "therefore"}   # Því
+    gre.17.296v5.2: {lemma: "munu", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "will"}   # man
+    gre.17.296v5.3: {lemma: "öldungis", morph: "ADV", gloss: "altogether"}   # öllungis
+    gre.17.296v5.4: {lemma: "illa", morph: "ADV", gloss: "ill"}   # illa
+    gre.17.296v6.1: {lemma: "aldyggur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Fem|Number=Sing", gloss: "wholly-true"}   # aldygg
+    gre.17.296v6.2: {lemma: "kona", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Fem|Number=Sing", gloss: "woman"}   # kona
+    gre.17.296v6.3: {lemma: "hyggja", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "think"}   # hyggja
+    gre.17.296v7.1: {lemma: "hvítur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Fem|Number=Sing", gloss: "fair"}   # hvít
+    gre.17.296v7.2: {lemma: "ef", morph: "SCONJ", gloss: "if"}   # ef
+    gre.17.296v7.3: {lemma: "hér", morph: "ADV", gloss: "here"}   # hèr
+    gre.17.296v7.4: {lemma: "skulu", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "shall"}   # skal: the subject ek is understood
+    gre.17.296v7.5: {lemma: "láta", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "let"}   # láta
+    gre.17.296v8.1: {lemma: "hver", morph: "DET|Case=Acc|Gender=Neut|Number=Sing|PronType=Tot", gloss: "every"}   # hvert
+    gre.17.296v8.2: {lemma: "sinn", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Neut|Number=Sing", gloss: "time"}   # sinn
+    gre.17.296v8.3: {lemma: "fyrir", morph: "ADP", gloss: "for"}   # fyrir
+    gre.17.296v8.4: {lemma: "ég", morph: "PRON|Case=Acc|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # mik
+    gre.17.296v8.5: {lemma: "vinna", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "work"}   # vinna
+
+    # Chapter 18, after 398: Grettir to Thorfinn, on the treasure of Kárr's mound.
+    # Prose order: Báru blikrýrandi, bauga ván í haugi hefir-a brugðizt mér (bragnar spyri þetta brátt at skýru).
+    # Þó sé ek hitt, at fár hrotta hriðullr muni síðan leita þinnig fullteitr at Fáfnis mýri.
+    # 'Diminisher of the wave's gleam, the hope of rings in the mound has not failed me (may men soon learn this
+    # clearly). Yet I see this, that few shakers of the sword will afterwards seek there, fully glad, to Fáfnir's
+    # moor.' Kennings: báru blik 'gleam of the wave' = gold; its rýrandi 'diminisher' = generous man, Thorfinn.
+    # hrotta hriðullr 'shaker of the sword' = warrior (the noun hriðullr is doubtful). Fáfnis mýrr 'Fáfnir's moor',
+    # the dragon's lair = a gold-hoard, the mound.
+    gre.18.398v1.1: {lemma: "ég", morph: "PRON|Case=Dat|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # Mèr
+    gre.18.398v1.2: {lemma: "hafa", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "has-not"}   # hefir-a: hefir-a, with the negative suffix -a
+    gre.18.398v1.3: {lemma: "bregðast", morph: "VERB|VerbForm=Sup|Voice=Mid", gloss: "failed"}   # brugðizt
+    gre.18.398v1.4: {lemma: "bára", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "wave's"}   # báru
+    gre.18.398v2.1: {lemma: "blikrýrandi", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "gleam-diminisher"}   # blikrýrandi: vocative: báru blik, the wave's gleam, is gold; its diminisher, a generous man, Thorfinn
+    gre.18.398v2.2: {lemma: "að", morph: "ADP", gloss: "at"}   # at
+    gre.18.398v2.3: {lemma: "skýr", morph: "ADJ|Case=Dat|Definite=Ind|Degree=Pos|Gender=Neut|Number=Sing", gloss: "clear"}   # skýru: at skýru, 'clearly'
+    gre.18.398v3.1: {lemma: "brátt", morph: "ADV", gloss: "soon"}   # brátt
+    gre.18.398v3.2: {lemma: "spyrja", morph: "VERB|Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "may-learn"}   # spyrì: the 1853 spyrì, a slip for spyri; say gives spyri
+    gre.18.398v3.3: {lemma: "bragnar", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Plur", gloss: "men"}   # bragnar
+    gre.18.398v3.4: {lemma: "þessi", morph: "DET|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem", gloss: "this"}   # þetta
+    gre.18.398v4.1: {lemma: "baugur", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Plur", gloss: "of-rings"}   # bauga
+    gre.18.398v4.2: {lemma: "von", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Fem|Number=Sing", gloss: "hope"}   # ván
+    gre.18.398v4.3: {lemma: "í", morph: "ADP", gloss: "in"}   # í
+    gre.18.398v4.4: {lemma: "haugur", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Sing", gloss: "mound"}   # haugi
+    gre.18.398v5.1: {lemma: "þó", morph: "ADV", gloss: "yet"}   # Þó
+    gre.18.398v5.2: {lemma: "sjá", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "see"}   # sè
+    gre.18.398v5.3: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.18.398v5.4: {lemma: "hinn", morph: "PRON|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem", gloss: "this"}   # hitt
+    gre.18.398v5.5: {lemma: "að", morph: "SCONJ", gloss: "that"}   # at
+    gre.18.398v5.6: {lemma: "hrotti", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "sword's"}   # hrotta
+    gre.18.398v6.1: {lemma: "hriðullur", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "shaker"}   # hriðullr: doubtful: hrotta hriðullr, 'shaker of the sword', a warrior; the noun is not in the common dictionaries
+    gre.18.398v6.2: {lemma: "munu", morph: "AUX|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "will"}   # muni
+    gre.18.398v6.3: {lemma: "síðan", morph: "ADV", gloss: "afterwards"}   # síðan
+    gre.18.398v7.1: {lemma: "fár", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "few"}   # fár
+    gre.18.398v7.2: {lemma: "að", morph: "ADP", gloss: "to"}   # at
+    gre.18.398v7.3: {lemma: "fáfnir", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Fáfnir's"}   # Fáfnis
+    gre.18.398v7.4: {lemma: "mýri", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Sing", gloss: "moor"}   # mýri: Fáfnis mýrr, the dragon's lair: a gold-hoard, the mound
+    gre.18.398v8.1: {lemma: "fullteitur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "full-glad"}   # fullteitr
+    gre.18.398v8.2: {lemma: "þangað", morph: "ADV", gloss: "thither"}   # þinnig: the 1853 þinnig
+    gre.18.398v8.3: {lemma: "leita", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "seek"}   # leita
+
+    # Chapter 18, after 402: Grettir to Thorfinn, on the short sword from the mound.
+    # Prose order: Báru hyrlestir, fekk ek tekit í firna dökkum haugi sax, þat er vexir sár seggja (draugr fell).
+    # Ok dýrr hjálma logi, hættr ýtum álms angrs, skyldi aldri ganga firr hendi mér, ef ek ætta.
+    # 'Destroyer of the wave's fire, I took in the monstrously dark mound a short sword that makes men's wounds grow
+    # (the ghost fell). And the precious flame of helmets, dangerous to the men of the bow's harm, should never go
+    # from my hand if I owned it.' Kennings: báru hyrr 'fire of the wave' = gold; its lestir 'destroyer' = generous
+    # man, Thorfinn (Morris 'lessener of waves flashing flame'). hjálma logi 'flame of helmets' = sword. ýtar álms
+    # angrs 'men of the bow's harm' = warriors (doubtful; Morris 'breakers of the bow'). báru is read as the genitive
+    # of bára 'wave', not as the verb 'bore'.
+    gre.18.402v1.1: {lemma: "fá", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "got"}   # Fèkk: fá with the supine, 'managed to'; say gives the normalized fekk
+    gre.18.402v1.2: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.18.402v1.3: {lemma: "í", morph: "ADP", gloss: "in"}   # í
+    gre.18.402v1.4: {lemma: "firn", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Plur", gloss: "monstrously"}   # firna: firna, 'of monstrous things', as an intensive
+    gre.18.402v1.5: {lemma: "dökkur", morph: "ADJ|Case=Dat|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "dark"}   # dökkum
+    gre.18.402v2.1: {lemma: "falla", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "fell"}   # fèll: say gives the normalized fell
+    gre.18.402v2.2: {lemma: "draugur", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "ghost"}   # draugr
+    gre.18.402v2.3: {lemma: "taka", morph: "VERB|VerbForm=Sup|Voice=Act", gloss: "taken"}   # tekit
+    gre.18.402v2.4: {lemma: "haugur", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Sing", gloss: "mound"}   # haugi
+    gre.18.402v3.1: {lemma: "sax", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Neut|Number=Sing", gloss: "short-sword"}   # sax
+    gre.18.402v3.2: {lemma: "það", morph: "PRON|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem", gloss: "that"}   # þat
+    gre.18.402v3.3: {lemma: "er", morph: "SCONJ", gloss: "which"}   # er
+    gre.18.402v3.4: {lemma: "seggur", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Plur", gloss: "of-men"}   # seggja
+    gre.18.402v3.5: {lemma: "vexa", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "makes-grow"}   # vexir: read as vexir, present of vexa 'make grow', with sár as object; doubtful
+    gre.18.402v4.1: {lemma: "sár", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Neut|Number=Plur", gloss: "wounds"}   # sár
+    gre.18.402v4.2: {lemma: "hyrlestir", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "fire-destroyer"}   # hyrlestir: vocative, with báru: 'destroyer of the wave's fire', a generous man, Thorfinn
+    gre.18.402v4.3: {lemma: "bára", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "wave's"}   # báru
+    gre.18.402v5.1: {lemma: "og", morph: "CCONJ", gloss: "and"}   # Ok
+    gre.18.402v5.2: {lemma: "skulu", morph: "AUX|Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "should"}   # skýldi: the 1853 skýldi, a slip for skyldi; say gives skyldi
+    gre.18.402v5.3: {lemma: "ég", morph: "PRON|Case=Dat|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # mèr
+    gre.18.402v5.4: {lemma: "aldrei", morph: "ADV", gloss: "never"}   # aldri
+    gre.18.402v6.1: {lemma: "álmur", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "bow's"}   # álms: álmr 'elm', the bow
+    gre.18.402v6.2: {lemma: "dýr", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "precious"}   # dýrr
+    gre.18.402v6.3: {lemma: "logi", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "flame"}   # logi: hjálma logi, 'flame of helmets': the sword
+    gre.18.402v6.4: {lemma: "hjálmur", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Plur", gloss: "of-helmets"}   # hjálma
+    gre.18.402v7.1: {lemma: "ýtar", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Plur", gloss: "to-men"}   # ýtum: ýtar álms angrs, 'men of the bow's harm': warriors; doubtful
+    gre.18.402v7.2: {lemma: "hættur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "dangerous"}   # hættr
+    gre.18.402v7.3: {lemma: "ef", morph: "SCONJ", gloss: "if"}   # ef
+    gre.18.402v7.4: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.18.402v7.5: {lemma: "eiga", morph: "VERB|Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "owned"}   # ætta
+    gre.18.402v8.1: {lemma: "angur", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Sing", gloss: "harm's"}   # angrs
+    gre.18.402v8.2: {lemma: "hönd", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Sing", gloss: "hand"}   # hendi
+    gre.18.402v8.3: {lemma: "fjarri", morph: "ADV|Degree=Cmp", gloss: "farther"}   # firr: firr, the comparative
+    gre.18.402v8.4: {lemma: "ganga", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "go"}   # ganga
+
+    # Chapter 19, after 587: Grettir to the mistress, after the berserks are dead.
+    # Prose order: Höfum búit tólf gunnelds runnum gröf hjá gjálfri; einn nam ek útrauðr vinna öllum bráðan dauða.
+    # Ítr vel-borin gulls selja, hver verk, þau er einn fær orkat, munu of gørvast gild, ef slík eru lítil?
+    # 'We have made a grave by the surging sea for twelve bushes of the battle-fire; alone, unflinching, I brought
+    # sudden death on them all. Glorious, well-born willow of gold, what deeds that one man can do will be counted
+    # great, if such are small?' Kennings: gunnelds runnar 'bushes of battle-fire (the sword)' = warriors, the
+    # berserks; gulls selja 'willow of gold' = woman, Thorfinn's wife.
+    gre.19.587v1.1: {lemma: "tólf", morph: "NUM|Case=Dat|Gender=Masc|Number=Plur|NumType=Card", gloss: "twelve"}   # Tólf
+    gre.19.587v1.2: {lemma: "hafa", morph: "AUX|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "have"}   # höfum
+    gre.19.587v1.3: {lemma: "gröf", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Fem|Number=Sing", gloss: "grave"}   # gröf
+    gre.19.587v1.4: {lemma: "hjá", morph: "ADP", gloss: "by"}   # hjá
+    gre.19.587v1.5: {lemma: "gjálfur", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Neut|Number=Sing", gloss: "sea-surge"}   # gjálfri
+    gre.19.587v2.1: {lemma: "gunneldur", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "battle-fire's"}   # gunnelds: gunnar eldr, the sword
+    gre.19.587v2.2: {lemma: "búa", morph: "VERB|VerbForm=Sup|Voice=Act", gloss: "made"}   # búit
+    gre.19.587v2.3: {lemma: "runnur", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Plur", gloss: "bushes"}   # runnum: gunnelds runnar, 'bushes of the sword': warriors, the berserks
+    gre.19.587v3.1: {lemma: "einn", morph: "NUM|Case=Nom|Gender=Masc|Number=Sing|NumType=Card", gloss: "alone"}   # einn
+    gre.19.587v3.2: {lemma: "nema", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "took"}   # nam: nema with the infinitive, 'set about, did'
+    gre.19.587v3.3: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.19.587v3.4: {lemma: "allur", morph: "DET|Case=Dat|Gender=Masc|Number=Plur|PronType=Ind", gloss: "all"}   # öllum
+    gre.19.587v3.5: {lemma: "vinna", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "work"}   # vinna
+    gre.19.587v4.1: {lemma: "ótrauður", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "unflinching"}   # útrauðr: the 1853 ú- for ó-
+    gre.19.587v4.2: {lemma: "bráður", morph: "ADJ|Case=Acc|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "sudden"}   # bráðan
+    gre.19.587v4.3: {lemma: "dauði", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Masc|Number=Sing", gloss: "death"}   # dauða
+    gre.19.587v5.1: {lemma: "hver", morph: "DET|Case=Nom|Gender=Neut|Number=Plur|PronType=Int", gloss: "which"}   # Hver
+    gre.19.587v5.2: {lemma: "munu", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "will"}   # munu
+    gre.19.587v5.3: {lemma: "gildur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Neut|Number=Plur", gloss: "great"}   # gild
+    gre.19.587v5.4: {lemma: "um", morph: "PART", gloss: "(particle)"}   # of: of, the verbal particle of verse, without meaning
+    gre.19.587v5.5: {lemma: "gera", morph: "VERB|VerbForm=Inf|Voice=Mid", gloss: "be-made"}   # gjörvast: say gives the normalized gørvast
+    gre.19.587v6.1: {lemma: "gull", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Sing", gloss: "of-gold"}   # gulls
+    gre.19.587v6.2: {lemma: "velborinn", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Fem|Number=Sing", gloss: "well-born"}   # vel-borin
+    gre.19.587v6.3: {lemma: "selja", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Fem|Number=Sing", gloss: "willow"}   # selja: vocative: gulls selja, 'willow of gold', a woman, the mistress
+    gre.19.587v7.1: {lemma: "verk", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Neut|Number=Plur", gloss: "deeds"}   # verk
+    gre.19.587v7.2: {lemma: "það", morph: "PRON|Case=Nom|Gender=Neut|Number=Plur|PronType=Dem", gloss: "those"}   # þau
+    gre.19.587v7.3: {lemma: "er", morph: "SCONJ", gloss: "which"}   # er
+    gre.19.587v7.4: {lemma: "einn", morph: "NUM|Case=Nom|Gender=Masc|Number=Sing|NumType=Card", gloss: "one-man"}   # einn
+    gre.19.587v7.5: {lemma: "fá", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "can"}   # fær
+    gre.19.587v7.6: {lemma: "orka", morph: "VERB|VerbForm=Sup|Voice=Act", gloss: "achieved"}   # orkat
+    gre.19.587v8.1: {lemma: "ítur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Fem|Number=Sing", gloss: "glorious"}   # ítr
+    gre.19.587v8.2: {lemma: "ef", morph: "SCONJ", gloss: "if"}   # ef
+    gre.19.587v8.3: {lemma: "slíkur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Neut|Number=Plur", gloss: "such"}   # slík
+    gre.19.587v8.4: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "are"}   # eru
+    gre.19.587v8.5: {lemma: "lítill", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Neut|Number=Plur", gloss: "small"}   # lítil
+
+    # Chapter 21, after 717: Grettir on Björn and the bear's den.
+    # Prose order: Opt kvam heim í húmi hræddr sá vígnjörðr, er gørði vitja vetrliða í haust; þá blœddi engum.
+    # Engi sá mik sitja síð fyrir bjarnar híði; þó kvam ek út ór helliskúta ullar otra.
+    # 'Often that battle-Njörðr came home afraid in the dusk, he who went to visit the bear in the autumn; no one
+    # bled then. No one saw me sit late before the bear's den; yet I came out of the cave of the otter of wool.'
+    # Kennings: vetrliði 'winter-survivor' = bear (a heiti); vígnjörðr 'Njörðr of battle' = warrior, said of Björn in
+    # mockery. ullar otr 'otter of wool' is read as the shaggy bear (Morris 'the shaggy one'); doubtful, and the
+    # construction of otra with helliskúta is uncertain.
+    gre.21.717v1.1: {lemma: "oft", morph: "ADV", gloss: "often"}   # Opt
+    gre.21.717v1.2: {lemma: "koma", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "came"}   # kvam: kvam, the older form of kom
+    gre.21.717v1.3: {lemma: "heim", morph: "ADV", gloss: "home"}   # heim
+    gre.21.717v1.4: {lemma: "í", morph: "ADP", gloss: "in"}   # í
+    gre.21.717v1.5: {lemma: "húm", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Neut|Number=Sing", gloss: "dusk"}   # húmi
+    gre.21.717v2.1: {lemma: "hræddur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "afraid"}   # hræddr
+    gre.21.717v2.2: {lemma: "þá", morph: "ADV", gloss: "then"}   # þá
+    gre.21.717v2.3: {lemma: "enginn", morph: "DET|Case=Dat|Gender=Masc|Number=Sing|PronType=Ind", gloss: "no-one"}   # engum
+    gre.21.717v2.4: {lemma: "blæða", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "bled"}   # blœddi: blœddi impersonal, 'no one bled'
+    gre.21.717v3.1: {lemma: "sá", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Dem", gloss: "he"}   # sá
+    gre.21.717v3.2: {lemma: "er", morph: "SCONJ", gloss: "who"}   # er
+    gre.21.717v3.3: {lemma: "vetrliði", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "bear's"}   # vetrliða: vetrliði, 'winter-survivor', a word for the bear
+    gre.21.717v3.4: {lemma: "vitja", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "visit"}   # vitja
+    gre.21.717v4.1: {lemma: "vígnjörður", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "battle-Njord"}   # vígnjörðr: 'Njörðr of battle': a warrior, Björn, in mockery
+    gre.21.717v4.2: {lemma: "í", morph: "ADP", gloss: "in"}   # í
+    gre.21.717v4.3: {lemma: "haust", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Neut|Number=Sing", gloss: "autumn"}   # haust
+    gre.21.717v4.4: {lemma: "gera", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "did"}   # gjörði: gera with the infinitive; say gives the normalized gørði
+    gre.21.717v5.1: {lemma: "sjá", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "saw"}   # Sá
+    gre.21.717v5.2: {lemma: "enginn", morph: "DET|Case=Nom|Gender=Masc|Number=Sing|PronType=Ind", gloss: "no-one"}   # engi
+    gre.21.717v5.3: {lemma: "ég", morph: "PRON|Case=Acc|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # mik
+    gre.21.717v5.4: {lemma: "sitja", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "sit"}   # sitja
+    gre.21.717v6.1: {lemma: "síð", morph: "ADV", gloss: "late"}   # síð
+    gre.21.717v6.2: {lemma: "fyrir", morph: "ADP", gloss: "before"}   # fyrir
+    gre.21.717v6.3: {lemma: "björn", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "bear's"}   # bjarnar
+    gre.21.717v6.4: {lemma: "híði", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Neut|Number=Sing", gloss: "den"}   # híði
+    gre.21.717v7.1: {lemma: "þó", morph: "ADV", gloss: "yet"}   # þó
+    gre.21.717v7.2: {lemma: "koma", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "came"}   # kvam
+    gre.21.717v7.3: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.21.717v7.4: {lemma: "ull", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "of-wool"}   # ullar
+    gre.21.717v7.5: {lemma: "otur", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Plur", gloss: "otters'"}   # otra: ullar otr, 'otter of wool': the bear; doubtful
+    gre.21.717v8.1: {lemma: "út", morph: "ADV", gloss: "out"}   # út
+    gre.21.717v8.2: {lemma: "úr", morph: "ADP", gloss: "out-of"}   # ór
+    gre.21.717v8.3: {lemma: "helliskúti", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Sing", gloss: "cave-overhang"}   # helliskúta
+
+    # Chapter 22, after 741: Grettir to Björn before their fight.
+    # Prose order: Gat ek unnit ígultanna (orð lék á því forðum); hugstríðr reif hart meginsíðan feld af höldi.
+    # Bellinn baugs baldr olli því, en nú skal gjalda; opt þykkjumst ek ekki allhœlinn í kappmælum.
+    # 'I overcame the hedgehog-tooth (word went about it once); the hard-minded one tore the great wide cloak hard off
+    # the man. The mischievous Baldr of the ring caused that, and now he shall pay; often I think myself not too
+    # boastful in boasting-matches.' Kennings: ígultanni 'hedgehog-tooth' = bear (a heiti); baugs baldr 'Baldr of
+    # the ring' = man, Björn.
+    gre.22.741v1.1: {lemma: "ígultanni", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Masc|Number=Sing", gloss: "hedgehog-tooth"}   # Ígultanna: ígultanni, a word for the bear
+    gre.22.741v1.2: {lemma: "geta", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "got"}   # gat
+    gre.22.741v1.3: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.22.741v1.4: {lemma: "vinna", morph: "VERB|VerbForm=Sup|Voice=Act", gloss: "overcome"}   # unnit
+    gre.22.741v2.1: {lemma: "orð", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Neut|Number=Sing", gloss: "word"}   # orð
+    gre.22.741v2.2: {lemma: "leika", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "played"}   # lèk: orð lék á því, 'it was talked of'
+    gre.22.741v2.3: {lemma: "á", morph: "ADP", gloss: "on"}   # á
+    gre.22.741v2.4: {lemma: "það", morph: "PRON|Case=Dat|Gender=Neut|Number=Sing|PronType=Dem", gloss: "it"}   # því
+    gre.22.741v2.5: {lemma: "forðum", morph: "ADV", gloss: "formerly"}   # forðum
+    gre.22.741v3.1: {lemma: "feldur", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Masc|Number=Sing", gloss: "cloak"}   # feld
+    gre.22.741v3.2: {lemma: "rífa", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "tore"}   # reif
+    gre.22.741v3.3: {lemma: "hart", morph: "ADV", gloss: "hard"}   # hart
+    gre.22.741v3.4: {lemma: "af", morph: "ADP", gloss: "off"}   # af
+    gre.22.741v3.5: {lemma: "höldur", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Sing", gloss: "man"}   # höldi: the speaker
+    gre.22.741v4.1: {lemma: "hugstríður", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "hard-minded"}   # hugstríðr: the bear
+    gre.22.741v4.2: {lemma: "meginsíður", morph: "ADJ|Case=Acc|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "great-wide"}   # meginsíðan: with feld
+    gre.22.741v5.1: {lemma: "baugur", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "ring's"}   # Baugs
+    gre.22.741v5.2: {lemma: "valda", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "caused"}   # olli
+    gre.22.741v5.3: {lemma: "það", morph: "PRON|Case=Dat|Gender=Neut|Number=Sing|PronType=Dem", gloss: "that"}   # því
+    gre.22.741v5.4: {lemma: "bellinn", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "mischievous"}   # bellinn
+    gre.22.741v6.1: {lemma: "baldur", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Baldr"}   # baldr: baugs baldr, 'Baldr of the ring': a man, Björn
+    gre.22.741v6.2: {lemma: "en", morph: "CCONJ", gloss: "and"}   # en
+    gre.22.741v6.3: {lemma: "nú", morph: "ADV", gloss: "now"}   # nú
+    gre.22.741v6.4: {lemma: "skulu", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "shall"}   # skal
+    gre.22.741v6.5: {lemma: "gjalda", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "pay"}   # gjalda
+    gre.22.741v7.1: {lemma: "oft", morph: "ADV", gloss: "often"}   # opt
+    gre.22.741v7.2: {lemma: "þykja", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid", gloss: "think-myself"}   # þykkjumst: the old first person in -umst
+    gre.22.741v7.3: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.22.741v7.4: {lemma: "ekki", morph: "ADV", gloss: "not"}   # ekki
+    gre.22.741v8.1: {lemma: "allhælinn", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "very-boastful"}   # allhœlinn
+    gre.22.741v8.2: {lemma: "í", morph: "ADP", gloss: "in"}   # í
+    gre.22.741v8.3: {lemma: "kappmæli", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Neut|Number=Plur", gloss: "boast-speeches"}   # kappmælum
+
+    # Chapter 24, after 866, first stanza (lines 1-8): on Thorfinn.
+    # Prose order: Þorfinnr, aldar Þundar sessi, var alinn oss til hjálpar, þá er víf kvaddi mik lífs í valskorum, lukt ok læst.
+    # 'Thorfinn, bench-mate of the Óðinn of men, was born to help me, when the woman claimed my life in the press of
+    # the slain, shut and locked in.' Kennings: aldar Þundr 'Óðinn of men' = ruler, the jarl; his sessi 'bench-mate'
+    # = Thorfinn, the jarl's counsellor (doubtful; Hight takes Þundar sessi alone, 'comrade of Odin'). víf 'the
+    # woman' is read as Hel, named in the next stanza. valskor and the agreement of lukt ok læst are doubtful.
+    #
+    # Chapter 24, after 866, second stanza (lines 9-16): on Thorsteinn Drómundr.
+    # Prose order: Stórskip Rauða hafs ok skáli Regins stálgoðs bana var, er mest manna varnaði mér Býleists bróðurdóttur.
+    # 'The great ship of the Red Sea and the hall of Reginn of the steel-god's bane were [there], who most of all men
+    # kept me from Býleistr's brother's daughter.' Kennings, after Morris's note: stórskip Rauða hafs 'great ship of
+    # the Red Sea' = a drómundr, Thorsteinn's byname Drómundr; Regins skáli 'the dwarf Reginn's hall' = stone,
+    # -steinn; stálgoðs bani 'slayer of the steel-god' read as Þórr, Þór- (doubtful): together Þorsteinn Drómundr.
+    # Býleists bróðurdóttir 'Býleistr's brother's (Loki's) daughter' = Hel, death.
+    gre.24.866v1.1: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "was"}   # Var
+    gre.24.866v1.2: {lemma: "þorfinnur", morph: "PROPN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Thorfinn"}   # Þorfinnr
+    gre.24.866v2.1: {lemma: "þundur", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Thund's"}   # Þundar: Þundr, a name of Óðinn
+    gre.24.866v2.2: {lemma: "sessi", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "bench-mate"}   # sessi: aldar Þundar sessi, 'bench-mate of the Óðinn of men': the jarl's counsellor, Thorfinn; doubtful
+    gre.24.866v3.1: {lemma: "öld", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "of-men"}   # aldar
+    gre.24.866v3.2: {lemma: "ala", morph: "PART", gloss: "born"}   # alinn
+    gre.24.866v4.1: {lemma: "ég", morph: "PRON|Case=Dat|Number=Plur|Person=1|PronType=Prs", gloss: "us"}   # oss: the plural for the speaker
+    gre.24.866v4.2: {lemma: "til", morph: "ADP", gloss: "to"}   # til
+    gre.24.866v4.3: {lemma: "hjálp", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "help"}   # hjálpar
+    gre.24.866v5.1: {lemma: "þá", morph: "ADV", gloss: "then"}   # þá
+    gre.24.866v5.2: {lemma: "er", morph: "SCONJ", gloss: "when"}   # er
+    gre.24.866v5.3: {lemma: "ég", morph: "PRON|Case=Acc|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # mik
+    gre.24.866v5.4: {lemma: "víf", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Neut|Number=Sing", gloss: "woman"}   # víf: read as Hel, death; doubtful
+    gre.24.866v6.1: {lemma: "í", morph: "ADP", gloss: "in"}   # í
+    gre.24.866v6.2: {lemma: "valskor", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Plur", gloss: "slaughter-straits"}   # valskorum: doubtful: valr 'the slain' and skor 'notch, cut'; the sense 'press of battle' is a guess, marked
+    gre.24.866v7.1: {lemma: "lykja", morph: "PART", gloss: "shut"}   # lukt: lukt ok læst, 'shut and locked'; the neuter, and what it agrees with, are uncertain
+    gre.24.866v7.2: {lemma: "og", morph: "CCONJ", gloss: "and"}   # ok
+    gre.24.866v7.3: {lemma: "læsa", morph: "PART", gloss: "locked"}   # læst
+    gre.24.866v8.1: {lemma: "líf", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Sing", gloss: "life"}   # lífs
+    gre.24.866v8.2: {lemma: "um", morph: "PART", gloss: "(particle)"}   # um: the verbal particle of verse
+    gre.24.866v8.3: {lemma: "kveðja", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "claimed"}   # kvaddi: kveðja e-n e-s, 'demand something of someone'
+    gre.24.866v9.1: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "was"}   # Var
+    gre.24.866v9.2: {lemma: "stórskip", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Neut|Number=Sing", gloss: "great-ship"}   # stórskip: stórskip Rauða hafs, 'great ship of the Red Sea': a drómundr, Thorsteinn's byname
+    gre.24.866v10.1: {lemma: "stálgoð", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Sing", gloss: "steel-god's"}   # stálgoðs: doubtful
+    gre.24.866v10.2: {lemma: "bani", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "slayer's"}   # bana: stálgoðs bani read as Þórr, giving Þór- (doubtful)
+    gre.24.866v11.1: {lemma: "rauður", morph: "ADJ|Case=Gen|Definite=Def|Degree=Pos|Gender=Neut|Number=Sing", gloss: "Red"}   # Rauða
+    gre.24.866v11.2: {lemma: "haf", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Sing", gloss: "Sea's"}   # hafs
+    gre.24.866v12.1: {lemma: "og", morph: "CCONJ", gloss: "and"}   # ok
+    gre.24.866v12.2: {lemma: "reginn", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Reginn's"}   # Regins: the dwarf Reginn
+    gre.24.866v12.3: {lemma: "skáli", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "hall"}   # skáli: Regins skáli, 'the dwarf's hall': stone, giving -steinn
+    gre.24.866v13.1: {lemma: "er", morph: "SCONJ", gloss: "who"}   # er
+    gre.24.866v13.2: {lemma: "býleistur", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Býleistr's"}   # Býlests: Býleistr, Loki's brother
+    gre.24.866v14.1: {lemma: "bróðurdóttir", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "brother's-daughter"}   # bróðurdóttur: Býleists bróðurdóttir: Loki's daughter, Hel; genitive with varna
+    gre.24.866v15.1: {lemma: "maður", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Plur", gloss: "of-men"}   # manna
+    gre.24.866v15.2: {lemma: "mjög", morph: "ADV|Degree=Sup", gloss: "most"}   # mest
+    gre.24.866v16.1: {lemma: "ég", morph: "PRON|Case=Dat|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # mèr
+    gre.24.866v16.2: {lemma: "varna", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "kept-from"}   # varnaði: varna e-m e-s, 'keep someone from something'
+
+    # Chapter 24, after 867 (Ok enn þessa): on Bessi.
+    # Prose order: Þótti þá þengils mönnum eigi dælt við oss at sóknum, er hlébarðr vildi brenna bragða borg hlífar eldi.
+    # 'Then the prince's men found us no easy match in attack, when the leopard wished to burn the fortress of
+    # thoughts with the fire of the shield.' Kennings, after Morris's note: hlébarðr 'leopard' (also a word for the
+    # bear) = Bessi; hlífar eldr 'fire of the shield' = sword; bragða borg 'fortress of thoughts (or tricks)' = head.
+    gre.24.867v1.1: {lemma: "þykja", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "seemed"}   # Þótti
+    gre.24.867v1.2: {lemma: "þá", morph: "ADV", gloss: "then"}   # þá
+    gre.24.867v2.1: {lemma: "þengill", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "prince's"}   # þengils: the jarl
+    gre.24.867v2.2: {lemma: "maður", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Plur", gloss: "men"}   # mönnum
+    gre.24.867v3.1: {lemma: "ekki", morph: "ADV", gloss: "not"}   # eigi
+    gre.24.867v3.2: {lemma: "dæll", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Neut|Number=Sing", gloss: "easy"}   # dælt
+    gre.24.867v4.1: {lemma: "við", morph: "ADP", gloss: "with"}   # við
+    gre.24.867v4.2: {lemma: "ég", morph: "PRON|Case=Dat|Number=Plur|Person=1|PronType=Prs", gloss: "us"}   # oss
+    gre.24.867v4.3: {lemma: "að", morph: "ADP", gloss: "in"}   # at
+    gre.24.867v4.4: {lemma: "sókn", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Plur", gloss: "attacks"}   # sóknum
+    gre.24.867v5.1: {lemma: "er", morph: "SCONJ", gloss: "when"}   # er
+    gre.24.867v5.2: {lemma: "hlébarður", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "leopard"}   # hlèbarðr: hlébarðr, also a word for the bear: Bessi, after Morris
+    gre.24.867v6.1: {lemma: "hlíf", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "shield's"}   # hlífar
+    gre.24.867v6.2: {lemma: "eldur", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Sing", gloss: "fire"}   # eldi: hlífar eldr, 'fire of the shield': the sword
+    gre.24.867v7.1: {lemma: "bragð", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Plur", gloss: "of-thoughts"}   # bragða
+    gre.24.867v7.2: {lemma: "borg", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Fem|Number=Sing", gloss: "fortress"}   # borg: bragða borg, 'fortress of thoughts': the head
+    gre.24.867v8.1: {lemma: "brenna", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "burn"}   # brenna
+    gre.24.867v8.2: {lemma: "vilja", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "wished"}   # vildi
+
+    # Chapter 27, after 952: Thormóðr's Þorgeirsdrápa, not Grettir's verse, on Þorgeirr's killings.
+    # Prose order: Höldr lét kapp goldit Máks syni með heppni (hríð sverða gerðist þá; hrafn gat at slíta hrátt
+    # hold). Enn var viggríðandi síðan at vígi Skúfs ok Bjarna (vígs kœnn bar gjarna greipr at gunni).
+    # 'The man had his zeal repaid to Mákr's son with luck (a storm of swords arose then; the raven got to tear raw
+    # flesh). Again the rider of the steed was afterwards at the slaying of Skúfr and Bjarni (the man skilled in
+    # battle bore his hands gladly to the fight).' Kennings: hríð sverða 'storm of swords' = battle; viggríðandi
+    # 'rider of the steed' = seafarer, warrior, Þorgeirr. Máks sonr is Þorgils Máksson, killed in chapter 25.
+    gre.27.952v1.1: {lemma: "kapp", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Neut|Number=Sing", gloss: "zeal"}   # Kapp
+    gre.27.952v1.2: {lemma: "láta", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "had"}   # lèt
+    gre.27.952v1.3: {lemma: "höldur", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "man"}   # höldr: Þorgeirr
+    gre.27.952v1.4: {lemma: "með", morph: "ADP", gloss: "with"}   # með
+    gre.27.952v1.5: {lemma: "heppni", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Sing", gloss: "luck"}   # heppni
+    gre.27.952v2.1: {lemma: "hríð", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Fem|Number=Sing", gloss: "storm"}   # hríð: hríð sverða, 'storm of swords': battle
+    gre.27.952v2.2: {lemma: "gerast", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid", gloss: "arose"}   # gerðist
+    gre.27.952v2.3: {lemma: "þá", morph: "ADV", gloss: "then"}   # þá
+    gre.27.952v2.4: {lemma: "sverð", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Plur", gloss: "of-swords"}   # sverða
+    gre.27.952v3.1: {lemma: "hrár", morph: "ADJ|Case=Acc|Definite=Ind|Degree=Pos|Gender=Neut|Number=Sing", gloss: "raw"}   # hrátt
+    gre.27.952v3.2: {lemma: "geta", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "got"}   # gat
+    gre.27.952v3.3: {lemma: "hrafn", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "raven"}   # hrafn
+    gre.27.952v3.4: {lemma: "að", morph: "PART", gloss: "to"}   # at
+    gre.27.952v3.5: {lemma: "slíta", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "tear"}   # slíta
+    gre.27.952v4.1: {lemma: "hold", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Neut|Number=Sing", gloss: "flesh"}   # hold
+    gre.27.952v4.2: {lemma: "mákur", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Mákr's"}   # Máks
+    gre.27.952v4.3: {lemma: "sonur", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Sing", gloss: "son"}   # syni: Máks sonr, Þorgils Máksson
+    gre.27.952v4.4: {lemma: "gjalda", morph: "PART", gloss: "repaid"}   # goldit: agreeing with kapp
+    gre.27.952v5.1: {lemma: "enn", morph: "ADV", gloss: "again"}   # Enn
+    gre.27.952v5.2: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "was"}   # var
+    gre.27.952v5.3: {lemma: "víg", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Sing", gloss: "of-battle"}   # vígs: with kœnn, 'skilled in battle'
+    gre.27.952v5.4: {lemma: "að", morph: "ADP", gloss: "at"}   # at
+    gre.27.952v5.5: {lemma: "víg", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Neut|Number=Sing", gloss: "slaying"}   # vígi
+    gre.27.952v6.1: {lemma: "viggríðandi", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "steed-rider"}   # viggríðandi: 'rider of the steed': a seafarer, Þorgeirr
+    gre.27.952v6.2: {lemma: "síðan", morph: "ADV", gloss: "afterwards"}   # síðan
+    gre.27.952v7.1: {lemma: "kænn", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "skilled"}   # kœnn
+    gre.27.952v7.2: {lemma: "bera", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "bore"}   # bar
+    gre.27.952v7.3: {lemma: "greip", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Fem|Number=Plur", gloss: "hands"}   # greipr
+    gre.27.952v7.4: {lemma: "að", morph: "ADP", gloss: "to"}   # at
+    gre.27.952v7.5: {lemma: "gunnur", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Fem|Number=Sing", gloss: "battle"}   # gunni
+    gre.27.952v8.1: {lemma: "gjarna", morph: "ADV", gloss: "gladly"}   # gjarna
+    gre.27.952v8.2: {lemma: "skúfur", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Skúfr's"}   # Skúfs
+    gre.27.952v8.3: {lemma: "og", morph: "CCONJ", gloss: "and"}   # ok
+    gre.27.952v8.4: {lemma: "bjarni", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Bjarni's"}   # Bjarna
+
+    # Chapter 28, after 1042: Grettir to Barði, on Auðunn.
+    # Prose order: Jálfaðr, eigi veit, nema kverk svelli utan at sjálfum þér fyrir kapp ok orku; kvelling er þat.
+    # Svá bannaði sinnir seimgauts mér ungum endr fyrir löngu ákall, er vark heima, fjalla þinul (?).
+    # 'Jálfaðr, no one knows but that your own throat may swell outward for zeal and strength; that is a torment.
+    # So the follower of the gold-Gautr once long ago denied the cry to me, young, when I was at home, the rope of the
+    # mountains.' Kennings: Jálfaðr, a name of Óðinn, for the man addressed (Hight takes him as Barði, Morris as
+    # Auðunn); sinnir seimgauts 'follower of the Gautr of gold' = man, Auðunn; fjalla þinull 'rope of the mountains'
+    # = snake, a play on the name Grettir, which is also a snake-heiti (Morris 'the young, fell-creeping lad'). The
+    # second half is doubtful in construction: þinul is accusative where the dative ungum would lead one to expect a dative.
+    gre.28.1042v1.1: {lemma: "ekki", morph: "ADV", gloss: "not"}   # Eigi
+    gre.28.1042v1.2: {lemma: "vita", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "knows"}   # veit: impersonal, 'no one knows'
+    gre.28.1042v1.3: {lemma: "nema", morph: "SCONJ", gloss: "but-that"}   # nema
+    gre.28.1042v1.4: {lemma: "utan", morph: "ADV", gloss: "outward"}   # utan
+    gre.28.1042v2.1: {lemma: "jálfaður", morph: "PROPN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Jálfaðr"}   # Jálfaðr: vocative: a name of Óðinn, for the man addressed; doubtful whether Barði or Auðunn
+    gre.28.1042v2.2: {lemma: "að", morph: "ADP", gloss: "on"}   # at
+    gre.28.1042v2.3: {lemma: "þú", morph: "PRON|Case=Dat|Number=Sing|Person=2|PronType=Prs", gloss: "you"}   # þèr
+    gre.28.1042v2.4: {lemma: "sjálfur", morph: "PRON|Case=Dat|Gender=Masc|Number=Sing|PronType=Dem", gloss: "self"}   # sjálfum
+    gre.28.1042v3.1: {lemma: "kverk", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Fem|Number=Sing", gloss: "throat"}   # kverk
+    gre.28.1042v3.2: {lemma: "fyrir", morph: "ADP", gloss: "for"}   # fyrir
+    gre.28.1042v3.3: {lemma: "kapp", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Neut|Number=Sing", gloss: "zeal"}   # kapp
+    gre.28.1042v3.4: {lemma: "og", morph: "CCONJ", gloss: "and"}   # ok
+    gre.28.1042v3.5: {lemma: "orka", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Fem|Number=Sing", gloss: "strength"}   # orku
+    gre.28.1042v4.1: {lemma: "kvelling", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Fem|Number=Sing", gloss: "torment"}   # kvelling
+    gre.28.1042v4.2: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "is"}   # er
+    gre.28.1042v4.3: {lemma: "það", morph: "PRON|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem", gloss: "that"}   # þat
+    gre.28.1042v4.4: {lemma: "svella", morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "swell"}   # svelli
+    gre.28.1042v5.1: {lemma: "svo", morph: "ADV", gloss: "so"}   # svá
+    gre.28.1042v5.2: {lemma: "banna", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "denied"}   # bannaði
+    gre.28.1042v5.3: {lemma: "sinnir", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "follower"}   # sinnir: sinnir seimgauts: a man, Auðunn
+    gre.28.1042v6.1: {lemma: "seimgautur", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "gold-Gautr's"}   # seimgauts: 'Gautr (Óðinn) of gold': a man
+    gre.28.1042v6.2: {lemma: "er", morph: "SCONJ", gloss: "when"}   # er
+    gre.28.1042v6.3: {lemma: "vera", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act", gloss: "was-I"}   # vark: vark = var ek, the pronoun joined on
+    gre.28.1042v6.4: {lemma: "heima", morph: "ADV", gloss: "at-home"}   # heima
+    gre.28.1042v7.1: {lemma: "ungur", morph: "ADJ|Case=Dat|Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing", gloss: "young"}   # ungum
+    gre.28.1042v7.2: {lemma: "endur", morph: "ADV", gloss: "once"}   # endr
+    gre.28.1042v7.3: {lemma: "fyrir", morph: "ADP", gloss: "ago"}   # fyrir
+    gre.28.1042v7.4: {lemma: "langur", morph: "ADJ|Case=Dat|Definite=Ind|Degree=Pos|Gender=Neut|Number=Sing", gloss: "long"}   # lóngu: the 1853 lóngu, a slip for löngu; say gives löngu
+    gre.28.1042v8.1: {lemma: "ákall", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Neut|Number=Sing", gloss: "cry"}   # ákall
+    gre.28.1042v8.2: {lemma: "þinull", morph: "NOUN|Case=Acc|Definite=Ind|Gender=Masc|Number=Sing", gloss: "rope"}   # þinul: fjalla þinull, 'rope of the mountains': a snake, Grettir; doubtful
+    gre.28.1042v8.3: {lemma: "fjall", morph: "NOUN|Case=Gen|Definite=Ind|Gender=Neut|Number=Plur", gloss: "of-mountains"}   # fjalla
+
+    # Chapter 31, after 1196: Grettir on the odds he will fight.
+    # Prose order: Mistar mótkennandi, treysti ek mér við þrenna, hvat er heiptminnigt skal vinna í Hildar veðri;
+    # vilk eigi mœta fleiri farsætendum en fjórum at gnýfengnum gungnis gráð, ef ek skal ráða.
+    # 'Knower of Mist's meeting, I trust myself against three, whatever vengeful deed must be done in Hildr's storm;
+    # I will not meet more waylayers than four in the din-caught greed of Gungnir, if I shall decide.' Kennings:
+    # Mistar mót 'meeting of Mist (a valkyrie)' = battle; its kennandi 'knower' = warrior, the hearer. Hildar veðr
+    # 'storm of Hildr (a valkyrie)' = battle. gungnis gnýr 'din of Gungnir (Óðinn's spear)' = battle; gráð 'greed' in
+    # battle is doubtful, as is the construction of the last two lines. farsætendr 'those who lie in wait on a journey'
+    # follows Morris ('my wayfaring that bar').
+    gre.31.1196v1.1: {lemma: "treysta", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "trust"}   # Treysti
+    gre.31.1196v1.2: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.31.1196v1.3: {lemma: "ég", morph: "PRON|Case=Dat|Number=Sing|Person=1|PronType=Prs", gloss: "myself"}   # mèr
+    gre.31.1196v1.4: {lemma: "við", morph: "ADP", gloss: "against"}   # við
+    gre.31.1196v1.5: {lemma: "mist", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "Mist's"}   # Mistar: Mist, a valkyrie
+    gre.31.1196v2.1: {lemma: "mótkennandi", morph: "NOUN|Case=Nom|Definite=Ind|Gender=Masc|Number=Sing", gloss: "meeting-knower"}   # mótkennandi: vocative: Mistar mót, battle; its knower, a warrior
+    gre.31.1196v2.2: {lemma: "þrennir", morph: "NUM|Case=Acc|Gender=Masc|Number=Plur|NumType=Card", gloss: "three"}   # þrenna
+    gre.31.1196v3.1: {lemma: "hver", morph: "PRON|Case=Acc|Gender=Neut|Number=Sing|PronType=Int", gloss: "whatever"}   # hvat
+    gre.31.1196v3.2: {lemma: "er", morph: "SCONJ", gloss: "that"}   # er
+    gre.31.1196v3.3: {lemma: "í", morph: "ADP", gloss: "in"}   # í
+    gre.31.1196v3.4: {lemma: "hildur", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Fem|Number=Sing", gloss: "Hildr's"}   # Hildar: Hildr, a valkyrie
+    gre.31.1196v3.5: {lemma: "veður", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Neut|Number=Sing", gloss: "storm"}   # veðri: Hildar veðr, battle
+    gre.31.1196v4.1: {lemma: "heiftminnugur", morph: "ADJ|Case=Nom|Definite=Ind|Degree=Pos|Gender=Neut|Number=Sing", gloss: "wrath-mindful"}   # heiptminnigt
+    gre.31.1196v4.2: {lemma: "skulu", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "shall"}   # skal
+    gre.31.1196v4.3: {lemma: "vinna", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "do"}   # vinna
+    gre.31.1196v5.1: {lemma: "vilja", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "will-I"}   # vilk: vilk = vil ek, the pronoun joined on
+    gre.31.1196v5.2: {lemma: "ekki", morph: "ADV", gloss: "not"}   # eigi
+    gre.31.1196v5.3: {lemma: "margur", morph: "ADJ|Case=Dat|Degree=Cmp|Gender=Masc|Number=Plur", gloss: "more"}   # fleiri
+    gre.31.1196v5.4: {lemma: "en", morph: "SCONJ", gloss: "than"}   # enn: the 1853 enn; say gives en
+    gre.31.1196v5.5: {lemma: "fjórir", morph: "NUM|Case=Dat|Gender=Masc|Number=Plur|NumType=Card", gloss: "four"}   # fjórum
+    gre.31.1196v6.1: {lemma: "farsætandi", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Masc|Number=Plur", gloss: "waylayers"}   # farsætendum: 'those who lie in wait on a journey', after Morris; doubtful
+    gre.31.1196v6.2: {lemma: "mæta", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "meet"}   # mœta
+    gre.31.1196v7.1: {lemma: "að", morph: "ADP", gloss: "in"}   # at
+    gre.31.1196v7.2: {lemma: "gnýfenginn", morph: "ADJ|Case=Dat|Definite=Ind|Degree=Pos|Gender=Neut|Number=Sing", gloss: "din-caught"}   # gnýfengnum: doubtful
+    gre.31.1196v7.3: {lemma: "gungnir", morph: "PROPN|Case=Gen|Definite=Ind|Gender=Masc|Number=Sing", gloss: "Gungnir's"}   # gungnis: Óðinn's spear
+    gre.31.1196v8.1: {lemma: "gráð", morph: "NOUN|Case=Dat|Definite=Ind|Gender=Neut|Number=Sing", gloss: "greed"}   # gráð: doubtful: gungnis gnýr is battle; gráð 'greed, hunger' and its case are uncertain
+    gre.31.1196v8.2: {lemma: "ef", morph: "SCONJ", gloss: "if"}   # ef
+    gre.31.1196v8.3: {lemma: "ég", morph: "PRON|Case=Nom|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # ek
+    gre.31.1196v8.4: {lemma: "skulu", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act", gloss: "shall"}   # skal
+    gre.31.1196v8.5: {lemma: "ráða", morph: "VERB|VerbForm=Inf|Voice=Act", gloss: "decide"}   # ráða
