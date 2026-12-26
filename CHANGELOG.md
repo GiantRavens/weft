@@ -9,6 +9,16 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Search for "epub" to find the books
+
+Typing epub or ebook into the search page now lists every work that can be downloaded as an EPUB
+book, and the two collections. Each result carries an EPUB badge that downloads the book. Add a
+word to narrow it: "prince epub" finds Machiavelli's Prince alone.
+
+The EPUB badges on the library page, on each work's page and in search results now say what they
+do when you point at them: "Click to download this work as an EPUB book for your e-reader",
+with the book's version. To try it, open Search and type epub.
+
 ### Machiavelli's Prince, the whole book
 
 Weft now holds all of Machiavelli's Il Principe: the dedication to Lorenzo de' Medici and all

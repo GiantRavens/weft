@@ -189,6 +189,10 @@ indexes into `private/build`. Per work it holds the about record, each line's te
 surface, lemma and gloss, the translation spans and the notes. Token IDs are not stored: a token's ID is
 its line's ID and its position from 1.
 
+A public index also records the EPUB books found in `epub/` beside the pages: `e` on a work (`[href, version]`)
+and `c` at the top, one entry per collection (title, `e`, member titles). A work with a book matches the
+query words epub and ebook, so run `weft epub` before `weft build all`, as the deploy does.
+
 The matching is in `site/search.js`, shared by the page and the tests. Text and query are folded the
 same way (accents and marks dropped, ß ss, þ th, ð d), words match whole with a plural -s or -es, and
 Chinese and Japanese match within the text. A link to a line or a word, `work.html#od.1.1.5`, opens

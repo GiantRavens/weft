@@ -697,7 +697,7 @@ def write_index(repo: Path, out_dir: Path, private: bool = False) -> Path:
                     f'<span class="a">{H.escape(m["author"])} · {span}</span>'
                     + (f'<span class="pill {H.escape(ext["is"])}" title="{H.escape(ext["of"])}">{H.escape(ext["label"])}</span>' if (ext := extent_of(m)) else "")
                     + '</a>'
-                    + (f'<a class="epub" href="{H.escape(ep[m["work"]]["href"])}" download title="Download this edition as an EPUB, version {H.escape(ep[m["work"]]["version"])}">EPUB</a>' if m["work"] in ep else "")
+                    + (f'<a class="epub" href="{H.escape(ep[m["work"]]["href"])}" download title="Click to download this work as an EPUB book for your e-reader (version {H.escape(ep[m["work"]]["version"])})">EPUB</a>' if m["work"] in ep else "")
                     + ('<p class="pv">Private: in your build only</p>' if m.get("_private") else "")
                     + (f'<p class="w">{H.escape(written[:1].upper() + written[1:])}</p>' if written else "")
                     + f'<p>{"Reads right to left · " if m["language"] in RTL else ""}'

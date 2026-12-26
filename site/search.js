@@ -7,7 +7,8 @@
    plural -s or -es (god finds gods, of-God). Chinese and Japanese have no spaces between words, so a
    query in those scripts matches anywhere in the text. Every query word must match.
 
-   Results, in order: works (what a work is: title, subjects, author, date, kind, language, summary);
+   Results, in order: works (what a work is: title, subjects, author, date, kind, language, summary;
+   a work with an EPUB book also answers to "epub" and "ebook", so "epub" alone lists every book);
    the word across languages (source words whose gloss holds the query, grouped by language and lemma,
    and source words or lemmas equal to it); then lines (translations, notes, the text itself), by work. */
 (function (root) {
@@ -19,7 +20,7 @@
   const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 
   function terms(query) {
-    return words(query).filter((t, i, a) => a.indexOf(t) === i);
+    return words(String(query || "").replace(/\be[- ]books?\b/gi, "ebook")).filter((t, i, a) => a.indexOf(t) === i);   // e-book is one word
   }
   const wordMatch = (w, t) => w === t || w === t + "s" || w === t + "es" || (t.length > 3 && t.endsWith("s") && w === t.slice(0, -1));
   /* the terms a text matches, as a set; a text matches the query when it matches every term */
@@ -34,10 +35,10 @@
   const all = (text, ts) => hits(text, ts).size === ts.length;
 
   /* works: weighted by the field that matched; every term must match somewhere in the work's record */
-  const FIELDS = [["t", 6], ["st", 6], ["sub", 5], ["desc", 3], ["a", 3], ["k", 2], ["f", 2], ["l", 2], ["wl", 1], ["sum", 1]];
+  const FIELDS = [["t", 6], ["st", 6], ["sub", 5], ["desc", 3], ["a", 3], ["k", 2], ["f", 2], ["l", 2], ["wl", 1], ["sum", 1], ["e", 4]];
   function workFields(w) {
     return { t: w.t, st: w.st, sub: (w.ab.subjects || []).join(" · "), desc: w.ab.description || "", a: w.a, k: w.k, f: w.f, l: w.l,
-             wl: w.wl + " " + w.d, sum: w.ab.summary || "" };
+             wl: w.wl + " " + w.d, sum: w.ab.summary || "", e: w.e ? "EPUB ebook" : "" };
   }
   function matchWorks(idx, ts) {
     const out = [];
@@ -97,8 +98,10 @@
 
   function search(idx, query) {
     const ts = terms(query);
-    if (!ts.length) return { terms: ts, works: [], word: [], lines: [] };
-    return { terms: ts, works: matchWorks(idx, ts), word: matchWord(idx, ts), lines: matchLines(idx, ts) };
+    if (!ts.length) return { terms: ts, works: [], books: [], word: [], lines: [] };
+    /* collections: EPUB books that gather several works; found by "epub", their title, or a member's title */
+    const books = (idx.c || []).filter((c) => all(`EPUB ebook collection ${c.t} ${c.m.join(" ")}`, ts));
+    return { terms: ts, works: matchWorks(idx, ts), books, word: matchWord(idx, ts), lines: matchLines(idx, ts) };
   }
 
   const api = { fold, words, terms, hits, search };
@@ -153,13 +156,19 @@
     const r = search(idx, q);
     if (!r.terms.length) { $("#count").textContent = `${idx.works.length} works. Search for a word in any language or in English, a name, or a subject.`; return; }
     const nLines = r.lines.reduce((a, x) => a + x.n, 0);
-    $("#count").textContent = `${r.works.length} ${r.works.length === 1 ? "work" : "works"} · ${r.word.length} source ${r.word.length === 1 ? "word" : "words"} · ${nLines} ${nLines === 1 ? "passage" : "passages"}`;
+    $("#count").textContent = `${r.works.length} ${r.works.length === 1 ? "work" : "works"}${r.books.length ? ` · ${r.books.length} EPUB ${r.books.length === 1 ? "collection" : "collections"}` : ""} · ${r.word.length} source ${r.word.length === 1 ? "word" : "words"} · ${nLines} ${nLines === 1 ? "passage" : "passages"}`;
     if (r.works.length) {
       out.append(h("h2", { text: "Works" }), h("ul", { class: "works" }, r.works.slice(0, 30).map(({ work: w }) =>
         h("li", {}, h("a", { href: href(w), class: "wt" }, marked(w.t, r.terms)),
+          w.e ? h("a", { class: "epub", href: w.e[0], download: "", title: `Click to download this work as an EPUB book for your e-reader (version ${w.e[1]})`, text: "EPUB" }) : null,
           h("span", { class: "meta" }, `${w.a} · ${w.d} · ${w.l}`),
           (w.ab.subjects || []).length ? h("span", { class: "subj" }, marked(w.ab.subjects.join(" · "), r.terms)) : null,
           w.ab.summary ? h("p", { class: "sum" }, marked(w.ab.summary, r.terms, 260)) : null))));
+    }
+    if (r.books.length) {
+      out.append(h("h2", { text: "Collections" }), h("ul", { class: "works" }, r.books.map((c) =>
+        h("li", {}, h("a", { href: c.e[0], download: "", class: "wt", title: `Click to download this collection as an EPUB book for your e-reader (version ${c.e[1]})` }, marked(c.t, r.terms)),
+          h("span", { class: "meta" }, marked(`EPUB collection · ${c.m.join(" · ")}`, r.terms))))));
     }
     const wordList = (groups) => h("ul", { class: "word" }, groups.slice(0, 80).map((g) =>
       h("li", {}, h("span", { class: "lang", text: g.lang }),

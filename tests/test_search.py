@@ -11,6 +11,7 @@ from weft import about, search
 from weft.paths import private_works
 
 REPO = Path(__file__).resolve().parents[1]
+NODE = shutil.which("node")
 
 
 @pytest.fixture(scope="module")
@@ -52,7 +53,6 @@ def test_a_curated_about_stands_in_where_no_article_fits():
         ["about-curated-status", "about-curated-subjects"]
 
 
-NODE = shutil.which("node")
 
 
 @pytest.mark.skipif(not NODE, reason="node is not installed")
@@ -80,3 +80,50 @@ console.log(JSON.stringify(out));""")
     assert {"úlfr", "ulfr"} <= set(r["ulfr"]["form"])        # accents folded
     assert "θεός" in r["θεος"]["form"]
     assert "yijing" in r["王"]["lines"]                      # Chinese: matched within the text
+
+
+def test_the_index_records_a_work_s_epub_only_when_the_book_is_on_disk(tmp_path):
+    for w in ("krakumal", "dante-inferno-1"):
+        (tmp_path / f"{w}.html").write_text("")
+    (tmp_path / "epub").mkdir()
+    (tmp_path / "epub" / "index.json").write_text(json.dumps({
+        "krakumal": {"file": "krakumal.epub", "version": "2026.12.26-abc", "title": "Krákumál"},
+        "dante-inferno-1": {"file": "dante-inferno-1.epub", "version": "x", "title": "Inferno"}}))       # listed, but no file: not linked
+    (tmp_path / "epub" / "krakumal.epub").write_bytes(b"x")
+    got = {w["w"]: w.get("e") for w in search.build_index(REPO, out_dir=tmp_path)["works"]}
+    assert got == {"krakumal": ["epub/krakumal.epub", "2026.12.26-abc"], "dante-inferno-1": None}
+
+
+@pytest.mark.skipif(not NODE, reason="node is not installed")
+def test_epub_finds_the_books(index, tmp_path):
+    """A reader who types epub gets every work that has a book, and no other work."""
+    books = {"machiavelli-prince", "beowulf", "krakumal"}
+    idx = dict(index, works=[dict(w, e=[f"epub/{w['w']}.epub", "v"]) if w["w"] in books else w for w in index["works"]])
+    (tmp_path / "index.json").write_text(json.dumps(idx, ensure_ascii=False))
+    script = tmp_path / "q.js"
+    script.write_text(f"""
+const S = require({json.dumps(str(REPO / "site" / "search.js"))});
+const idx = JSON.parse(require("fs").readFileSync({json.dumps(str(tmp_path / "index.json"))}, "utf8"));
+const out = {{}};
+for (const q of ["epub", "EPUBs", "ebook", "e-book", "prince epub", "book"]) out[q] = S.search(idx, q).works.map(x => x.work.w);
+console.log(JSON.stringify(out));""")
+    r = json.loads(subprocess.run([NODE, str(script)], capture_output=True, text=True, check=True).stdout)
+    for q in ("epub", "EPUBs", "ebook", "e-book"):
+        assert set(r[q]) == books, q
+    assert r["prince epub"] == ["machiavelli-prince"]
+    assert not books <= set(r["book"])            # the word book is not a request for the downloads
+
+
+@pytest.mark.skipif(not NODE, reason="node is not installed")
+def test_epub_finds_the_collections_too(index, tmp_path):
+    idx = dict(index, c=[{"t": "Poems of the Poetic Edda", "e": ["epub/poetic-edda.epub", "v"], "m": ["Völuspá", "Hávamál"]}])
+    (tmp_path / "index.json").write_text(json.dumps(idx, ensure_ascii=False))
+    script = tmp_path / "q.js"
+    script.write_text(f"""
+const S = require({json.dumps(str(REPO / "site" / "search.js"))});
+const idx = JSON.parse(require("fs").readFileSync({json.dumps(str(tmp_path / "index.json"))}, "utf8"));
+const out = {{}};
+for (const q of ["epub", "havamal", "edda ebook", "pope", ""]) out[q] = S.search(idx, q).books.map(c => c.t);
+console.log(JSON.stringify(out));""")
+    r = json.loads(subprocess.run([NODE, str(script)], capture_output=True, text=True, check=True).stdout)
+    assert r["epub"] == r["havamal"] == r["edda ebook"] == ["Poems of the Poetic Edda"] and r["pope"] == r[""] == []

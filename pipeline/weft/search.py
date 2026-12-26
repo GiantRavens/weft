@@ -21,7 +21,7 @@ from . import __version__, about
 from .build import INDEX_FAMILY, KINDS, LANG_NAMES, assemble, display_date, library_order, pages_of, short_title
 
 
-def work_record(m: dict, data: dict, work_dir: Path) -> dict:
+def work_record(m: dict, data: dict, work_dir: Path, epub: dict | None = None) -> dict:
     a = about.load(work_dir) or {}
     lang = m["language"]
     return {
@@ -38,18 +38,25 @@ def work_record(m: dict, data: dict, work_dir: Path) -> dict:
         "N": [[n.get("attach", ""), str(n.get("text", ""))] for n in data["notes"]],
         # a work divided into pages (pin 282): the page file of each section, so a hit links straight to it
         **({"pg": {s: p["file"] for p in pages for s in p["sections"]}} if (pages := pages_of(m, data["lines"])[0]) else {}),
+        # the work's EPUB book, when one is on disk: a search for "epub" finds it and the result links the download
+        **({"e": [epub["href"], epub["version"]]} if epub else {}),
     }
 
 
 def build_index(repo: Path, private: bool = False, out_dir: Path | None = None) -> dict:
     from .paths import resolve_for_build
+    from . import epubs
+    books = {} if private or out_dir is None else {k: epubs._entry(v) for k, v in epubs.load(out_dir).items() if not v.get("members")}
     works = []
     for m in library_order(repo, private):
         if out_dir is not None and not (out_dir / f"{m['work']}.html").exists():
             continue                                    # index what is built, so every link resolves
         work_dir, private_dir = resolve_for_build(repo, m["work"], private)
-        works.append(work_record(m, assemble(work_dir, private_dir), work_dir))
-    return {"v": 1, "weft": __version__, "private": private, "works": works}
+        works.append(work_record(m, assemble(work_dir, private_dir), work_dir, books.get(m["work"])))
+    titles = {w["w"]: w["st"] for w in works}
+    cols = [] if private or out_dir is None else [
+        {"t": c["title"], "e": [c["href"], c["version"]], "m": [titles.get(w, w) for w in c["members"]]} for c in epubs.collections(out_dir)]
+    return {"v": 1, "weft": __version__, "private": private, "works": works, **({"c": cols} if cols else {})}
 
 
 def report(idx: dict) -> dict:

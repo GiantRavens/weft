@@ -129,7 +129,7 @@
     $("#work-byline").append(" ", h("span", { class: `pill ${D.work.extent.is}`, title: D.work.extent.of, text: D.work.extent.label }));
   const E = D.work.epub; // the finished edition as an EPUB, and any collection that holds this work
   if (E && E.href)
-    $("#work-byline").append(" ", h("a", { class: "pill epub", href: E.href, download: "", title: `Download this edition as an EPUB, version ${E.version}`, text: "EPUB" }));
+    $("#work-byline").append(" ", h("a", { class: "pill epub", href: E.href, download: "", title: `Click to download this work as an EPUB book for your e-reader (version ${E.version})`, text: "EPUB" }));
   const unreviewed = (c) => c && Object.values(c).some((x) => x.status !== "reviewed");
   const anyDraft = D.lines.some((l) => unreviewed(l.curated) || l.tokens.some((t) => t.curated && Object.values(t.curated).some((c) => c.status !== "reviewed")));
   // the notes about the page are divs, not paragraphs: Safari's Reader counts paragraph text, and these
