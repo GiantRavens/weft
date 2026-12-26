@@ -691,13 +691,15 @@ def write_index(repo: Path, out_dir: Path, private: bool = False) -> Path:
         thumb = (f'<a class="th" href="{H.escape(page.name)}" tabindex="-1" aria-hidden="true">'
                  f'<img src="{ill["src"]}" alt=""></a>') if ill else '<span class="th"></span>'
         lang_name = m.get("lang_name") or LANG_NAMES.get(m["language"], m["language"])
+        # how much of the work is here, and its EPUB book: in the left column under the language, where they are easy to scan
+        tags = (f'<span class="pill {H.escape(ext["is"])}" title="{H.escape(ext["of"])}">{H.escape(ext["label"])}</span>' if (ext := extent_of(m)) else "") \
+            + (f'<a class="epub" href="{H.escape(ep[m["work"]]["href"])}" download title="Click to download this work as an EPUB book for your e-reader (version {H.escape(ep[m["work"]]["version"])})">EPUB</a>' if m["work"] in ep else "")
         when = f'<div class="when"><span class="yr">{H.escape(display_date(m.get("written") or {}))}</span>' \
-               f'<span class="lg">{H.escape(lang_name)}</span></div>'
+               f'<span class="lg">{H.escape(lang_name)}</span>' \
+               + (f'<span class="tags">{tags}</span>' if tags else "") + '</div>'
         rows.append(f'<li>{when}{thumb}<div class="body"><a href="{H.escape(page.name)}"><span class="t">{H.escape(m["title"])}</span>'
                     f'<span class="a">{H.escape(m["author"])} · {span}</span>'
-                    + (f'<span class="pill {H.escape(ext["is"])}" title="{H.escape(ext["of"])}">{H.escape(ext["label"])}</span>' if (ext := extent_of(m)) else "")
                     + '</a>'
-                    + (f'<a class="epub" href="{H.escape(ep[m["work"]]["href"])}" download title="Click to download this work as an EPUB book for your e-reader (version {H.escape(ep[m["work"]]["version"])})">EPUB</a>' if m["work"] in ep else "")
                     + ('<p class="pv">Private: in your build only</p>' if m.get("_private") else "")
                     + (f'<p class="w">{H.escape(written[:1].upper() + written[1:])}</p>' if written else "")
                     + f'<p>{"Reads right to left · " if m["language"] in RTL else ""}'
@@ -753,7 +755,8 @@ ul{list-style:none;padding:0;margin:0}li{border-top:1px solid var(--rule);paddin
 .body>a:hover .t{color:var(--accent)}.t{font-size:1.6rem;font-weight:700}.a{color:var(--soft)}
 .pill{display:inline-block;font:600 .62rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--soft);white-space:nowrap;align-self:center}
 .pill.whole{border-color:var(--accent);color:var(--accent)}.pill.section{color:var(--ink)}
-a.epub{display:inline-block;margin:7px 0 0;font:600 .62rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;white-space:nowrap}a.epub:hover{background:var(--accent);color:var(--bg,#fff)}
+.when .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}.when .pill{white-space:normal;align-self:flex-start;line-height:1.25}
+a.epub{display:inline-block;font:600 .62rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;white-space:nowrap}a.epub:hover{background:var(--accent);color:var(--bg,#fff)}
 .cols{list-style:none;padding:0}.cols li{display:block;font:.9rem/1.6 Inter,system-ui,sans-serif;color:var(--soft)}.cols li a{color:var(--ink);font-weight:600;text-decoration:none}.cols li a:hover{color:var(--accent)}
 li p{margin:6px 0 0;font:.85rem/1.5 Inter,system-ui,sans-serif;color:var(--soft)}
 .docnav{font:600 .78rem/1.4 Inter,system-ui,sans-serif;letter-spacing:.04em;color:var(--soft);margin:.4rem 0 0}

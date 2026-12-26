@@ -19,6 +19,13 @@ The EPUB badges on the library page, on each work's page and in search results n
 do when you point at them: "Click to download this work as an EPUB book for your e-reader",
 with the book's version. To try it, open Search and type epub.
 
+### Tags moved to the left column on the library page
+
+On the library page, the tag that says how much of a work is here (complete work, complete
+section, excerpt) and the EPUB badge now sit in the left column, under the date and language.
+They used to follow the title and were easy to miss among the text. On a phone they sit in the
+row above the title, beside the date and language.
+
 ### Machiavelli's Prince, the whole book
 
 Weft now holds all of Machiavelli's Il Principe: the dedication to Lorenzo de' Medici and all
