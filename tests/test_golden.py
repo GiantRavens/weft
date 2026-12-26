@@ -1327,3 +1327,43 @@ def test_verse_text_headings_and_margin_numbers():
     assert sect[2146][1].endswith("BEÓWULF REIGNS.")              # the heading's second line joins it
     assert draft.heading_case("THE DISCOURSE IS ENDED.--BEÓWULF PREPARES TO LEAVE.") == \
         "The Discourse Is Ended.--Beówulf Prepares to Leave."
+
+
+def test_middle_english_sound_and_count():
+    """Chaucer's London English: the lexicon gives the sound, one rule decides final -e, and the
+    line count allows one weak syllable over ten."""
+    from weft import middleenglish as me
+    say = lambda w, **k: me.phonemize(w, "london-1390", None, **k)
+    assert say("shoures")["respell"] == "SHOO-ruhs"         # ou is the vowel of goose, before the shift
+    assert say("knight")["respell"] == "knikht"             # k and gh are sounded
+    assert say("swete")["respell"] == "SWAY-tuh"            # close long e; final -e sounded
+    assert say("zzyx")["known"] is False                    # a form the lexicon lacks is reported
+    assert me.entry_problems("ˈsoːt(ə)") == [] and me.entry_problems("soːtə")   # two syllables need a stress mark
+    line = lambda s: [{"t": w} for w in s.split()]
+    # droghte of, Marche hath: -e drops before a vowel and before a weak h
+    l2 = line("The droghte of Marche hath perced to the rote,")
+    assert me.resolve("droghte", l2[1], l2[2])[0] == ["drɔːxt"] or len(me.resolve("droghte", l2[1], l2[2])[0]) == 1
+    assert len(me.resolve("Marche", l2[3], l2[4])[0]) == 1
+    assert me.scan(l2) == (11, True)                        # ten and a weak eleventh: ro-te
+    assert me.line_metre(l2, {"metre": {"name": "pentameter"}}) == ("11 syllables · ends on an unstressed syllable", [])
+    # an edition mark overrules the rule; m counts a glide; extra declares a long line
+    l = line("Ful ofte tyme he hadde the bord bigonne")
+    assert me.line_metre(l, {"metre": {"name": "pentameter"}})[1]            # hadde the: twelve as the rule reads it
+    l[4]["e"] = "-"
+    assert me.line_metre(l, {"metre": {"name": "pentameter"}})[1] == []
+    h = line("Twenty bokes, clad in blak or reed,")
+    assert "headless" in me.line_metre(h, {"metre": {"name": "pentameter"}})[0]
+    assert me.token_fields("rote,", {"t": "rote,"}, {})[0].get("punct") == ","
+    assert me.resolve("/ˈrɔːt(ə)/", {"t": "rote"}, None)[0] == ["ˈrɔː", "tə"]   # a homograph sounded by the edition
+
+
+def test_chaucer_general_prologue_checks():
+    """The General Prologue passes its check, every line is counted, and the standard line numbers hold."""
+    r = check.run(REPO, "chaucer-general-prologue")
+    assert r["ok"], r["problems"]
+    data = yaml.safe_load((REPO / "texts/chaucer-general-prologue/gen/sections.yaml").read_text())
+    lines = data["lines"]
+    assert len(lines) == 858 and all(l.get("metre") for l in lines)
+    assert lines[444]["id"] == "ct.gp.445" and lines[444]["text"].startswith("A good Wyf was ther of bisyde Bathe")
+    assert lines[630]["text"] == "Ne oynement that wolde clense and byte,"      # the printed reading, not the transcription's "dense"
+    assert sum(1 for l in lines if "headless" in l["metre"]) == 7             # the seven headless lines

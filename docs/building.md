@@ -175,7 +175,7 @@ The verbatim check joins each line's tokens and looks for the result in the sour
   in `ipa`. A displayed equation is a line of its own, `{equation: {tex, say, gloss}}`: the TeX is
   checked against the source, the page builds MathML from it, and `say` is sounded in each scheme.
 - **Liaison and sound marks** are per language: French `z` and `zf`, Italian `m` and `dialefe`,
-  German `src` and `ipa`, Norse nothing. The module's docstring lists its fields; read it before
+  German `src` and `ipa`, Middle English `e`, `n`, `m`, `weak` and `extra`, Norse nothing. The module's docstring lists its fields; read it before
   the first token.
 - **An OCR source** for German uses the section field `check: {file, format: fraktur-ocr, strip}`
   instead of `verify_in`; the comparison is without spaces and each token's `src` is the OCR's

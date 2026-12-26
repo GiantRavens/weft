@@ -9,6 +9,28 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Chaucer: the General Prologue of the Canterbury Tales
+
+Chaucer is in the library. The General Prologue of the Canterbury Tales is here whole, all 858
+lines, from "Whan that Aprille with his shoures sote" to the drawing of lots that gives the Knight
+the first tale. Every word has its sound as Londoners likely said it about 1390, a gloss, its
+dictionary form and its grammar, and the lines carry Tatlock and MacKaye's prose translation of
+1912. It is the library's first Middle English text.
+
+Chaucer's English looks close to ours and is often not: lewed means unlearned, gentil means noble,
+corage means heart, and his can mean its. The gloss gives the sense the word has in its line, and
+1,078 notes explain the people, places, offices and old senses a first reading trips on, from
+Thomas Becket to what a manciple did. The sound line shows the language before its long vowels
+shifted (shoures is SHOO-ruhs, swete is SWAY-tuh) and sounds the final -e where the verse needs
+it. Under each line is its syllable count; the seven lines that open on the stress are marked.
+
+The text is Walter Skeat's of 1894, checked letter for letter against the Wikisource transcription
+and, at one word, against the printed page: line 631 reads "clense" in Skeat's book, where the
+online transcriptions have "dense". The annotation is by hand and is a draft; each batch of lines
+was annotated by one model pass and checked by an independent reviewer pass, and no person has
+yet read it through. To try it, open the library and search for Chaucer, or go to line 445 for
+the Wife of Bath.
+
 ### Search for "epub" to find the books
 
 Typing epub or ebook into the search page now lists every work that can be downloaded as an EPUB

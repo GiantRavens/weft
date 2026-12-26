@@ -98,6 +98,7 @@ shows no invitation.
 | Old Irish | `oldirish` | Pangur Bán | old-irish (only) | low |
 | Middle Welsh | `welsh` | Y Gododdin, Pa gur, Preiddeu Annwn | middle-welsh (only) | low |
 | Old English | `oldenglish` | Beowulf, Cædmon's Hymn | west-saxon (only) | medium |
+| Middle English | `middleenglish` | Chaucer, General Prologue | london-1390 (only) | medium |
 | Old Norse | `norse` | Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða, Grettis saga | old-norse (first), modern-icelandic | medium |
 | | | Snorri, Gylfaginning | old-norse (first), modern-icelandic | medium |
 | Old East Slavic | `oldeastslavic` | Primary Chronicle, 859-862 | orv1100 (first), ru | low |
@@ -633,6 +634,45 @@ are the later standard's.
 **What a specialist could improve.** The quantity table (three entries at present) and the prefix list;
 the palatalization rules in `oldenglish.py`; a second scheme, since none is offered; an early Northumbrian scheme for Cædmon's Hymn and the
 other 8th-century records.
+
+## Middle English
+
+**Scheme.** `london-1390`, "London English as Chaucer and his first hearers likely spoke it, about
+1390". One scheme, from before the long vowels shifted: name has the vowel of father, swete the
+vowel of they, ryde the vowel of machine, hous the vowel of goose. gh is sounded, as are the k of
+knight and the l of folk. The page shows each word respelled in English letters with the stressed
+syllable in capitals, and under each line its syllable count.
+
+**What it rests on.** A hand-made lexicon, `pipeline/weft/data/enm_lexicon.yaml`: every spelling in
+the text with its sound in IPA, stress and syllable breaks. Middle English spelling does not say
+which long e or o a word has (open as in heeth, close as in swete), so the rules cannot do this
+alone; each entry was set from the word's source (Old English, Old French, Latin), its rhymes and
+its later history, after the accounts in Skeat's edition and the handbooks of Chaucer's
+pronunciation. One rule works on top of the lexicon: a final -e is sounded, except before a word
+that begins with a vowel or with a weak h (he, his, him, hem, hir, hath, have, hadde, and French
+words with silent h). The edition can overrule it for one word in one line (`e: "-"` or `"+"`),
+give a word a different sound in one line (`n: "/ˈkaun.tər.bri/"`, for syncope or a homograph),
+or say how many syllables a word counts for where it glides into the next (`m: 1` on many in
+"many a"). The meter check counts each line: ten syllables, nine when the line opens on the
+stress, and one more allowed at the end if it is weak. A line that Chaucer wrote longer is
+declared in the edition (`extra: true`) and reported, not flagged.
+
+**Where it is weakest.** Open against close long e and o: readers and handbooks disagree on single
+words, and Chaucer himself rhymes the two now and then (the Prologue has twelve couplets that do
+not rhyme exactly as reconstructed; they are left as they are). Whether a final -e was sounded in
+a given line is decided by the count, and a line can often be made to scan in two ways. Stress
+inside the line is not checked by the build, only the number of syllables; the Prologue was
+swept once for words whose stress fell off the beat, and nine were left as real inversions. French words are stressed where the
+rhyme or the count asks (vertú, licóur, coráge), which is a judgment in mid-line. A word not in
+the lexicon is spelled out letter by letter and reported `pron-not-in-lexicon`; the Prologue
+reports none. Initial th is voiced in the small words (the, that, this, ther, they), as
+Chaucer's rhymes on "to thee" suggest, and voiceless elsewhere; the change was under way and a
+reader of 1390 may have said either.
+
+**What a specialist could improve.** The lexicon's long e and o, entry by entry; the 288 hand
+marks in the Prologue's edition; a foot-by-foot scansion in place of the count; a second scheme
+for a later or a northern reading. The lexicon covers the General Prologue only: each new tale
+needs its new words added.
 
 ## Old Norse
 
