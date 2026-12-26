@@ -12,7 +12,7 @@ folder keeps the versions already in readers' hands.
 
 The books are build output and are never committed. Cover art and its credits are in art/epub/; works without their
 own entry in art/epub/credits.json are credited from art/works/credits.yaml. A new work whose title uses Chinese
-characters not yet in art/epub/NotoSerifTC-cover-subset.otf (Noto Serif CJK TC, SIL OFL 1.1) fails its cover with
+or Japanese characters not yet in art/epub/NotoSerifTC-cover-subset.otf (Noto Serif CJK TC, SIL OFL 1.1) fails its cover with
 the missing characters named."""
 from __future__ import annotations
 import colorsys, datetime, hashlib, html, io, json, re, urllib.request, uuid, zipfile
@@ -56,6 +56,9 @@ SPEC = {
     "inter-caetera-1493": dict(crop=(0.02, 0.03, 0.98, 0.97), focus=(0.4, 0.62), title=S("Inter|among", "caetera|other-things"), author="POPE ALEXANDER VI", extent="The whole bull"),
     "edda-vafthrudnismal": dict(crop=(0.12, 0.10, 0.88, 0.80), focus=(0.5, 0.4), title=S("Vafþrúðnismál|Vafthrudnir's-sayings"), author="POETIC EDDA", extent="All 55 stanzas"),
     "edda-grimnismal": dict(crop=(0.06, 0.06, 0.94, 0.80), focus=(0.5, 0.45), title=S("Grímnismál|Grimnir's-sayings"), author="POETIC EDDA", extent="All 54 stanzas"),
+    "hyakunin-isshu": dict(crop=(0.02, 0.03, 0.98, 0.97), focus=(0.40, 0.5), title=S("百|hundred", "人|poets", "一|one", "首|poem-each"),
+        sound={"百": "hyaku", "人": "nin", "一": "is", "首": "shu"},      # a title in kanji has no kana to compute the sound from
+        author="FUJIWARA NO TEIKA, COMPILER", extent="All 100 poems"),
     "krakumal": dict(crop=(0.06, 0.06, 0.95, 0.93), focus=(0.4, 0.6), title=S("Krákumál|Kraka's-lay"), author="ANONYMOUS  ·  12TH CENTURY", extent="All 29 stanzas"),
 }
 
@@ -87,7 +90,7 @@ span.w span { display: block; white-space: nowrap; }
 span.src { font-size: 1.05em; }
 span.snd { font-size: 0.72em; font-style: italic; color: #555; }
 span.gls { font-size: 0.72em; color: #333; }
-p.tr { margin: 0.2em 0 0 0; padding-left: 0.6em; border-left: 2px solid #bbb; font-size: 0.92em; }
+p.tr { white-space: pre-line; margin: 0.2em 0 0 0; padding-left: 0.6em; border-left: 2px solid #bbb; font-size: 0.92em; }
 p.trby { font-size: 0.75em; color: #666; margin-top: -0.6em; }
 a.nref { font-size: 0.7em; vertical-align: super; text-decoration: none; }
 aside.note { font-size: 0.85em; }
@@ -111,6 +114,7 @@ ol.contents li { margin: 0 0 0.55em; }
 ol.contents a { text-decoration: none; }
 h3.num { font-size: 0.85em; font-weight: normal; color: #777; margin: 1.2em 0 0.3em; }
 :lang(zh), :lang(lzh), :lang(zh-Hant) { font-family: "Songti TC", "PingFang TC", "Noto Serif TC", serif; }
+:lang(ja) { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Songti TC", serif; }
 :lang(he), :lang(arc), :lang(hbo) { font-family: "Noto Serif Hebrew", "Times New Roman", serif; }
 """
 
@@ -229,11 +233,11 @@ def seam(d, y0, pal):
 
 def cover_text(work, spec, d, scheme):
     """every string the cover draws, with the font file that draws it"""
-    lang = d["work"]["language"]; cjk = lang in ("lzh", "zh", "och")
+    lang = d["work"]["language"]; cjk = lang in ("lzh", "zh", "och", "ja")
     gent, ital = "GentiumBookPlus-Regular.ttf", "GentiumBookPlus-Italic.ttf"
     out = []
     for w, g in spec["title"]:
-        try: snd = PHON[lang].phonemize(w, scheme).get("respell", "")
+        try: snd = spec.get("sound", {}).get(w) or PHON[lang].phonemize(w, scheme).get("respell", "")
         except Exception: snd = ""
         out += [(w, CJK_FONT if cjk else gent), (snd, ital), (g, gent)]
     out += [("WEFT LIBRARY", gent), (spec["author"], gent), (spec["extent"].upper(), gent),
@@ -269,11 +273,11 @@ def cover(work, spec, d, scheme, out_jpg):
     lang = d["work"]["language"]
     words = []
     for w, g in spec["title"]:
-        try: snd = PHON[lang].phonemize(w, scheme).get("respell", "")
+        try: snd = spec.get("sound", {}).get(w) or PHON[lang].phonemize(w, scheme).get("respell", "")
         except Exception: snd = ""
         words.append((w, snd, g))
     # fit the title: wrap the words into rows and shrink the type until the rows fit between the lockup and the author
-    cjk = d["work"]["language"] in ("lzh", "zh", "och")
+    cjk = d["work"]["language"] in ("lzh", "zh", "och", "ja")
     tfont = (lambda z: ImageFont.truetype(str(ART / CJK_FONT), z)) if cjk else (lambda z: font("Regular", z))
     gap, maxw = 70, W - 200
     top, budget = ART_H + SEAM + 246, 444

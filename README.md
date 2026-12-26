@@ -196,6 +196,7 @@ One hundred and seven works built across thirty-one languages, oldest first in t
 | General Act of the Berlin Conference | the preamble, chapter I (free trade in the Congo basin) and articles 34-35 (effective occupation) | diplomatic French of 1885, modern | Hertslet's Foreign Office translation, American Journal of International Law 1909 |
 | Zamenhof, the Unua Libro specimens | the Lord's Prayer, Mi'a pens'o, El Heine and Ho, mi'a kor’ (1887), in the print's divided spelling; the first invented language in the public library | as Zamenhof described it | Weft editorial (draft); the King James prayer |
 | Haiku of Bashō | 9 haiku, 1680-1694 | Edo (1680s-90s), modern | Chamberlain 1902, Aston 1899, Hearn 1898 and 1900, Noguchi 1914; Yuasa 1966 cited |
+| Ogura Hyakunin Isshu | all 100 poems: one hundred poets, one poem each, chosen by Fujiwara no Teika about 1235 | Kyoto about 1235, modern (Hepburn) | Porter 1909, Noguchi 1907 |
 | Grettis saga | chapters 14-34 of 95, prose and twenty stanzas (draft) | Old Norse, modern Icelandic | Morris and Magnússon 1869, Hight 1914 |
 | Krákumál | all 29 stanzas: Ragnar Lothbrok's death song in King Ella's snake pit | Old Norse, modern Icelandic | Vigfusson and Powell 1883, Johnstone 1782, Schlauch 1930 (US public domain only) |
 | Ragnars saga loðbrókar | the whole saga, 20 chapters and their verses | Old Norse, modern Icelandic | Weft editorial (draft); Schlauch 1930 (US public domain only); Vigfusson and Powell 1883 for the verses; Waggoner 2009, Crawford 2017 cited |

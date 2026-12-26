@@ -104,6 +104,7 @@ shows no invitation.
 | Persian | `persian` | Rubaiyat | early (first), modern | medium |
 | Middle Mongolian | `mongolian` | Secret History of the Mongols, 1-10 | mm-1250 (only) | low |
 | Japanese | `japanese` | Bashō | edo-1686 (first), modern | medium |
+| | | Ogura Hyakunin Isshu | teika-1235 (first), hepburn | medium |
 | Franco-Italian | `oldfrench` | Marco Polo, Cipangu | fr1300 (first), it1300 | medium |
 | Italian | `italian` | Dante, Petrarch, Machiavelli | florentine (first), modern | medium |
 | | | Da Ponte, Le nozze di Figaro (1786) | florentine (first), modern | medium |
@@ -743,8 +744,15 @@ sometimes omits a mark.
   (approximate)": medial は as wa; づ and ぢ as dzu and dji; え, ゑ and medial へ as ye; medial -afu
   as ō.
 - `modern`, standard Hepburn.
+- `teika-1235`, labeled "Kyoto, c. 1235: as Teika's generation read a poem aloud (approximate)", for
+  the Ogura Hyakunin Isshu: initial は ひ ふ へ ほ as fa fi fu fe fo and medial as wa i u ye wo; ち and つ
+  as ti and tu; ぢ and づ as di and du, apart from じ zhi and ず zu; せ as she; お and を as wo. A pair of
+  vowels left by a lost medial f stays two vowels and two morae (てふ is te-u, おもふ o-mo-u), because the
+  long vowels of later Japanese are dated after about 1300.
+- `hepburn`, the modern reading in Hepburn, with long vowels (てふ is chō). An apostrophe in a token's
+  reading keeps a verb's final ふ a separate vowel (おも'ふ is omou).
 
-Hyphens divide morae; pitch accent is not marked in either scheme.
+Hyphens divide morae; pitch accent is not marked in any scheme.
 
 **What it rests on.** Reconstructions that keep づ and ぢ distinct into the 1600s, and the
 Portuguese missionaries' spellings around 1600 (Rodrigues) for ye (module). The sound is computed
@@ -753,6 +761,10 @@ from each token's reading in historical kana.
 **Where it is weakest.** The dzu of づ, the ye of え and ゑ, and the ō of medial -afu are each
 uncertain by the 1680s (manifest and key). The module reads a token written only は as the
 particle wa; a noun spelled は alone would be misread. Pitch accent is absent.
+
+For `teika-1235` the weakest points are the date at which vowel pairs fused, taken as about 1300 for
+every word alike, the sh of せ, and reading poems of the 7th to 12th centuries in one 13th-century
+voice. The readings are those the Japanese Wikisource page prints, not a critical edition's.
 
 **What a specialist could improve.** The three uncertain rules in `japanese.py`; pitch accent, if a
 period source supports it; the kana readings in `texts/basho-furuike/edition.yaml`.

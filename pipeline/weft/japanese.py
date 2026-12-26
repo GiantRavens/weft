@@ -30,6 +30,14 @@ long o, eu a palatal yō, iu yū, uu ū. Hyphens divide syllables; a long vowel,
 first half of a doubled consonant each count as a further mora. All four are approximate, and
 none marks pitch accent.
 
+teika-1235  Japanese as a court poet read a poem aloud in Kyoto about 1235, when Fujiwara no Teika
+           chose the Hyakunin Isshu. The consonants are those of kakuichi-1371 (fa fi fu fe fo; ti and
+           tu; di and du apart from zhi and zu; she and zhe; ye; wo; medial は ひ ふ へ ほ as wa i u ye wo,
+           a change complete by about 1000). The difference is the vowels: a pair such as au, eu, iu or
+           ou, left when a medial f was lost, is still two vowels, each its own mora, and has not yet
+           fused into a long vowel (てふ is te-u, not chō; おもふ is o-mo-u). The fusion is dated to the
+           14th to 16th centuries, so about 1300 is taken as the line; the date is approximate. Poems
+           made centuries earlier are read as Teika's generation read them, not as their authors spoke.
 kakuichi-1371  Japanese as a biwa hōshi recited it in Kyoto in the later 14th century (Kakuichi
            fixed his text in 1371). h is a lip sound, fa fi fu fe fo; t and d keep their stop
            before i and u (ti, tu, di, du: the change to chi and tsu is usually dated to the 15th
@@ -136,8 +144,9 @@ def _ipa(m: str) -> str:
 # ---------------------------------------------------------------------------------------------
 # The fuller reader (schemes kakuichi-1371, keicho-1615, genroku-1703, hepburn)
 
-NEW_SCHEMES = ("kakuichi-1371", "keicho-1615", "genroku-1703", "hepburn")
-_OLD = {"kakuichi-1371": 1371, "keicho-1615": 1615, "genroku-1703": 1703, "hepburn": 2000}
+NEW_SCHEMES = ("teika-1235", "kakuichi-1371", "keicho-1615", "genroku-1703", "hepburn")
+_OLD = {"teika-1235": 1235, "kakuichi-1371": 1371, "keicho-1615": 1615, "genroku-1703": 1703, "hepburn": 2000}
+_LONG_FROM = 1300                # vowel pairs (au, eu, iu, ou) are still two vowels before about this date
 
 # each kana as (onset, vowel); historical kana keep their own onset (ゐ ゑ を are w-)
 _UNITS = {}
@@ -191,6 +200,8 @@ def _parse(kana: str) -> list[dict]:
 def _lengthen(units: list[dict], year: int, modern_kana: bool = False) -> list[dict]:
     """Form long vowels within a word: au/afu open ō, ou closed ō, eu yō, iu yū, uu ū. In modern
     kana (a token's `mod`) only ou and uu are long vowels: au and iu are written as said."""
+    if year < _LONG_FROM:                                 # teika-1235: てふ is te-u, おもふ o-mo-u, おほ o-wo
+        return [dict(u) for u in units]
     out: list[dict] = []
     for u in units:
         prev = out[-1] if out else None
@@ -646,6 +657,20 @@ KEY = {
         ("ō", "long o, two morae: よこたふ is read yo-ko-tō"),
         ("", "Pitch accent is not marked."),
     ],
+    "teika-1235": [
+        ("", "Hyphens divide morae, the unit the verse counts: 5, 7, 5, 7, 7. Reconstructed from indirect evidence; approximate throughout."),
+        ("f", "は ひ ふ へ ほ at the start of a word: a breathy f made with the lips only, not the teeth"),
+        ("wa, i, u, ye, wo", "は ひ ふ へ ほ inside a word: かは is kawa, おもふ is o-mo-u"),
+        ("e-u, a-u", "two vowels, two morae: てふ is te-u; the long vowels of later Japanese (chō) had not yet formed"),
+        ("ti, tu", "ち and つ before the change to chi and tsu (usually dated to the 15th and 16th centuries)"),
+        ("di, du", "ぢ and づ, still distinct from じ (zhi) and ず (zu)"),
+        ("zh", "as s in measure: じ is zhi, ぜ is zhe"),
+        ("she", "せ; the s before e and i was probably sh"),
+        ("ye", "え, ゑ and a medial へ"),
+        ("wo", "お and を, and a medial ほ"),
+        ("r", "a light tap, between r and l"),
+        ("", "Pitch accent is not marked, though Teika's generation marked it in manuscripts."),
+    ],
     "kakuichi-1371": [
         ("", "Hyphens divide syllables. A long vowel, a final n and a doubled consonant each add a mora. Reconstructed from indirect evidence; approximate throughout."),
         ("f", "は ひ ふ へ ほ at the start of a word: a breathy f made with the lips only, not the teeth"),
@@ -694,6 +719,7 @@ KEY = {
 }
 SCHEME_LABELS = {"edo-1686": "Edo, 1686: as Bashō's contemporaries spoke (approximate)",
                  "modern": "Modern Japanese (Hepburn)",
+                 "teika-1235": "Kyoto, c. 1235: as Teika's generation read a poem aloud (approximate)",
                  "kakuichi-1371": "Kyoto, late 14th century: as the biwa reciters spoke (approximate)",
                  "keicho-1615": "Kyoto and Fushimi, c. 1615: as the Jesuits recorded it (approximate)",
                  "genroku-1703": "Edo, c. 1700 (approximate)",

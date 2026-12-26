@@ -9,6 +9,29 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The Ogura Hyakunin Isshu, all one hundred poems
+
+Weft now holds the whole of the Ogura Hyakunin Isshu, the anthology of one hundred poems by one
+hundred poets that Fujiwara no Teika chose about 1235. It is the best known collection of classical
+Japanese verse, and the poems are still learned by heart for the card game karuta. Every word of
+every poem has its sound and a literal English gloss beneath it, and under each poem come two
+English versions: William Porter's rhymed verses of 1909 and Yone Noguchi's of 1907. Because the
+whole work is here, it can also be downloaded as an EPUB book.
+
+The sound row shows the poems as Teika's generation would have read them aloud in Kyoto, which
+differs from modern Japanese in ways you can see at once: the word spelled てふ is te-u, two
+beats, where a karuta reader today says chō. Switch the sound to the modern reading to compare.
+The reconstruction is approximate, and the page says where it is weakest. The grammar and glosses
+were written without a treebank and checked in a second pass. They are a draft that no scholar of
+classical Japanese has reviewed. About 170 notes explain the pillow words, the pivot words
+that mean two things at once, and the places the poems name.
+
+Open [the Hyakunin Isshu](https://weftlibrary.org/hyakunin-isshu.html) and try poem 2, by
+Empress Jitō, or poem 9, by Ono no Komachi.
+
+Verse translations in the EPUB books now keep their line breaks. Before, the lines of a rhymed
+translation ran together into one paragraph.
+
 ### Grettis saga, chapters 14 to 34
 
 The Grettis saga page held chapter 14. It now runs from chapter 14 to chapter 34, which is all of the saga that the

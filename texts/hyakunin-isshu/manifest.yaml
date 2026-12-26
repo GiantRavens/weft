@@ -1,0 +1,898 @@
+# The Ogura Hyakunin Isshu: one hundred poems by one hundred poets, chosen by Fujiwara no Teika about 1235.
+work: hyakunin-isshu
+title: 'Ogura Hyakunin Isshu (小倉百人一首): One Hundred Poets, One Poem Each'
+short_title: Hyakunin Isshu
+author: Fujiwara no Teika (1162–1241), compiler; one hundred poets, 7th to 13th century
+language: ja
+lang_name: Classical Japanese
+kind: poetry
+wikipedia: {title: "Ogura Hyakunin Isshu", match: work}
+prefix: hi                       # hi.<poem>.<line>[.<token>]
+urn: urn:weft:ja:teika.hyakunin-isshu   # Weft-local identifier
+unit: section
+section_noun: poem
+written: {year: 1235, display: "c. 1235", label: "chosen about 1235 in Kyoto by Fujiwara no Teika, by tradition for the sliding doors of a villa at Mount Ogura; the poems run from the 7th century to Teika's own day, in rough order of time"}
+status: phase-0
+extent: {is: whole, of: "all 100 poems"}
+pilot: {sections: []}
+edition:
+  id: ja-wikisource
+  name: 小倉百人一首, the Japanese Wikisource text (revision 240235), with the reading in historical kana that it prints under each poem
+  format: weft-edition
+  file: edition.yaml
+  license: text public domain (the last poet died in 1242); Wikisource transcription CC BY-SA 4.0; Weft word division CC BY-SA 4.0
+treebank: null                   # hand annotation, draft
+schemes: [teika-1235, hepburn]   # default = as Teika's generation read a poem aloud; then the modern reading
+scheme_labels:
+  teika-1235: "Kyoto, c. 1235: as Teika's generation read a poem aloud (approximate)"
+  hepburn: "Modern reading, as the poems are recited at karuta today (Hepburn romanization)"
+sound_confidence: medium
+sources_extra:
+- id: ja-wikisource
+  name: 小倉百人一首, Japanese Wikisource
+  file: sources/ja-wikisource.txt
+  url: https://ja.wikisource.org/w/index.php?oldid=240235&action=raw
+  sha256: 493b1d8152e83698a13f9ac4fb959ce81134784608c2059de03ef70e64ff95d7
+  license: public domain (PD-old); Wikisource CC BY-SA 4.0
+  license_url: https://ja.wikisource.org/wiki/小倉百人一首
+- id: porter1909-p001
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 1, scan page 17, English Wikisource
+  file: sources/porter1909-p001.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738204&action=raw
+  sha256: 704ad17812ffa997db990fca4acad57782368d51c359d58f408fae1451f50d14
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p002
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 2, scan page 19, English Wikisource
+  file: sources/porter1909-p002.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738205&action=raw
+  sha256: 52197c1f1481ea1605371fce7548a552ec426a99000971f81de741cd4cc86a28
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p003
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 3, scan page 21, English Wikisource
+  file: sources/porter1909-p003.txt
+  url: https://en.wikisource.org/w/index.php?oldid=15473317&action=raw
+  sha256: a3a193c95a1cacdc1d78ffad26c7f64711fea31a781127bc65400ae74dcdafd3
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p004
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 4, scan page 23, English Wikisource
+  file: sources/porter1909-p004.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738207&action=raw
+  sha256: 17f08ec28a962e657227141adfb7f8eb923bbd98a4a5204c64a84137129555b6
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p005
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 5, scan page 25, English Wikisource
+  file: sources/porter1909-p005.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738208&action=raw
+  sha256: 594c52342afc92f3d41575578b3f50d92b48f4409473e6b20dc6762da17d230b
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p006
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 6, scan page 27, English Wikisource
+  file: sources/porter1909-p006.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738209&action=raw
+  sha256: 3c1ab20b35714210de67352b0f0ffd8c0d4a52188d1c4a44b8a07dc068c95da9
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p007
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 7, scan page 29, English Wikisource
+  file: sources/porter1909-p007.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13725939&action=raw
+  sha256: de2870565314b41ff2ff624e1c3224c9915aa07c95c6f839b48ca259fc67c8ae
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p008
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 8, scan page 31, English Wikisource
+  file: sources/porter1909-p008.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13725941&action=raw
+  sha256: f06546e99db0c2dfd50925fb5c18112b7b200e3791f0e8ce1d044b258332e648
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p009
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 9, scan page 33, English Wikisource
+  file: sources/porter1909-p009.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738210&action=raw
+  sha256: 20535a4890669b65142525581b1ac0ede6b6f078a52b7be9bebcde9cf2ddd3c2
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p010
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 10, scan page 35, English Wikisource
+  file: sources/porter1909-p010.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738211&action=raw
+  sha256: 7cf59483d8b81954549e3a428a649460ebc364a2ecf74c872cad692dac864748
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p011
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 11, scan page 37, English Wikisource
+  file: sources/porter1909-p011.txt
+  url: https://en.wikisource.org/w/index.php?oldid=15473318&action=raw
+  sha256: 2906f80448a5e19c34db2cfc27e89853d58c8707193611a19af9876e233a933e
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p012
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 12, scan page 39, English Wikisource
+  file: sources/porter1909-p012.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738212&action=raw
+  sha256: b8625062ad195d1aa1452cc57d7923b466367118c164b705a970b1d6f0879724
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p013
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 13, scan page 41, English Wikisource
+  file: sources/porter1909-p013.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738214&action=raw
+  sha256: 5c5efce6d18714c0683bfa89726cf05315f66b7b96df17d1224ea1f99e1380dc
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p014
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 14, scan page 43, English Wikisource
+  file: sources/porter1909-p014.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13727654&action=raw
+  sha256: 1bf0db31daa01679d8a3ad4e29776059a819da0c195e6c051ba8a15edf36806c
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p015
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 15, scan page 45, English Wikisource
+  file: sources/porter1909-p015.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738215&action=raw
+  sha256: 513d5be1fe0bbc8009dd4657fe683a6e39175ada1ceffde99db342f4da5e6b20
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p016
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 16, scan page 47, English Wikisource
+  file: sources/porter1909-p016.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13727803&action=raw
+  sha256: 572ca07317d96e73308767d8b4a2bb44870df10afafdf7b40db58c7f2a233e8b
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p017
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 17, scan page 49, English Wikisource
+  file: sources/porter1909-p017.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738216&action=raw
+  sha256: 2df470302d438643e18f0ada94dda3a9a6b7f0c4dd167d0c975e8199ec6c4260
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p018
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 18, scan page 51, English Wikisource
+  file: sources/porter1909-p018.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738217&action=raw
+  sha256: b96291428b7b7444a32566d9ac047b0190bbeacb6bd318232c75443a7b3e8b2f
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p019
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 19, scan page 53, English Wikisource
+  file: sources/porter1909-p019.txt
+  url: https://en.wikisource.org/w/index.php?oldid=15473319&action=raw
+  sha256: 5ee78375be3c29cebc6864b1d396da9b7981053ae8f9a5bc3a0b4e78ce099a16
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p020
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 20, scan page 55, English Wikisource
+  file: sources/porter1909-p020.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738219&action=raw
+  sha256: e456ca28183d0faed05a18fc0eab7c86ef1bdbe376326c7a008fb454b135be13
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p021
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 21, scan page 57, English Wikisource
+  file: sources/porter1909-p021.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738232&action=raw
+  sha256: ed4cb8596873edc9298c9fde8081fa032e9c996bc39085129c868a2593d481cc
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p022
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 22, scan page 59, English Wikisource
+  file: sources/porter1909-p022.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738233&action=raw
+  sha256: 3fbe1cbd237574e0afdf27897e68a38b99a3166835d8845d44b87ebb65e286e3
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p023
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 23, scan page 61, English Wikisource
+  file: sources/porter1909-p023.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738222&action=raw
+  sha256: 02e900acd5b153ccc59ff8aebed51eef54d3d5c25ac3c3e052666d00e1f7ea4c
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p024
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 24, scan page 63, English Wikisource
+  file: sources/porter1909-p024.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738223&action=raw
+  sha256: eb4e6863adda9091ce96fb4fb421adcabd3f734665ff7321f2e76373d3fc0df8
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p025
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 25, scan page 65, English Wikisource
+  file: sources/porter1909-p025.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738234&action=raw
+  sha256: 7ab81163393d31df0e2eefa07c174673898430a3023cd15d3be788dcb93b275e
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p026
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 26, scan page 67, English Wikisource
+  file: sources/porter1909-p026.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13727921&action=raw
+  sha256: 0b0e7d36fa9c0a63bd7cdeee265857fc621c9b0a4b20f5e0f3a8e403d15fb6c7
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p027
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 27, scan page 69, English Wikisource
+  file: sources/porter1909-p027.txt
+  url: https://en.wikisource.org/w/index.php?oldid=15473320&action=raw
+  sha256: 9a1cba62d8acf0059d48544c1b6c28c884fc178ca8f1433186d713741d09327c
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p028
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 28, scan page 71, English Wikisource
+  file: sources/porter1909-p028.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738235&action=raw
+  sha256: 0ff1e5ae10c4439e3882ff3fca38254cecc44e4323d555481f8a7713ed16fdb5
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p029
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 29, scan page 73, English Wikisource
+  file: sources/porter1909-p029.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13727930&action=raw
+  sha256: 9ff18b371b5ddc39b9d5e67312705352f2dfdb734fb92530a4b98eb13f749eb8
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p030
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 30, scan page 75, English Wikisource
+  file: sources/porter1909-p030.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738237&action=raw
+  sha256: 70c6bd184c8b1aca1b29b148c44990f014be4eef2ba1f66a97dc01027d80dcf9
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p031
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 31, scan page 77, English Wikisource
+  file: sources/porter1909-p031.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13727949&action=raw
+  sha256: 197cfc9cf139d5d11c96e2fffaa195a3c437c640dda7611e2cd3fdf66aaea935
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p032
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 32, scan page 79, English Wikisource
+  file: sources/porter1909-p032.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13727952&action=raw
+  sha256: c5348ccef05e9143972715bd352d03c2d782fc5ab83a81da6cfd3c9e3e275129
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p033
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 33, scan page 81, English Wikisource
+  file: sources/porter1909-p033.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13727955&action=raw
+  sha256: 30138424c97b0595ae6ea99b6ee42aa6a3d39ce90a2d7ef39b88e4c9464a4a28
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p034
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 34, scan page 83, English Wikisource
+  file: sources/porter1909-p034.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738238&action=raw
+  sha256: 223dc2dd3855e32eccc82ebed30a5d82eaf7042bba46a9bb4391c801403307a3
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p035
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 35, scan page 85, English Wikisource
+  file: sources/porter1909-p035.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738226&action=raw
+  sha256: 6f4d9831c7a8c2ae5c6ae625d2105d935d58586cd2c704527d99d8b14fbbbe39
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p036
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 36, scan page 87, English Wikisource
+  file: sources/porter1909-p036.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738244&action=raw
+  sha256: 25b738741dcadfe84b84986994288a48f4c2e7614aec70b597d5764e1d4f7753
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p037
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 37, scan page 89, English Wikisource
+  file: sources/porter1909-p037.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13802312&action=raw
+  sha256: 445e650388d789716c593fb266c473a2f038fa00814f42f57317b458581e1ab1
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p038
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 38, scan page 91, English Wikisource
+  file: sources/porter1909-p038.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13802313&action=raw
+  sha256: 0cb9a21c70fca9d84b209af00ee735360022eac635f9b6de5d826b0677ac5c47
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p039
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 39, scan page 93, English Wikisource
+  file: sources/porter1909-p039.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13802316&action=raw
+  sha256: 16b9844f5bcb41634dd2ceeb7880ad5567a22105d675af787be08433bdf73ec4
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p040
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 40, scan page 95, English Wikisource
+  file: sources/porter1909-p040.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13802318&action=raw
+  sha256: b026386941e5a64bf2fcad532ecba8a6dc249d01b6dd2d29f18f1b9f9c3417fd
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p041
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 41, scan page 97, English Wikisource
+  file: sources/porter1909-p041.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13802330&action=raw
+  sha256: 1b1dce791d883b29322f4086c2dfc5144b7a79536d218a337f373dfafecbc760
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p042
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 42, scan page 99, English Wikisource
+  file: sources/porter1909-p042.txt
+  url: https://en.wikisource.org/w/index.php?oldid=14398426&action=raw
+  sha256: 33adf4a15aa6dc3bf5891bc423783c1deaeaae8b655449644fa9f762471cb365
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p043
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 43, scan page 101, English Wikisource
+  file: sources/porter1909-p043.txt
+  url: https://en.wikisource.org/w/index.php?oldid=14398429&action=raw
+  sha256: 4ba7cd266dc9d7157bc6d9c83efe6c830d2f2b1eaafad3d50533278d7bdb79aa
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p044
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 44, scan page 103, English Wikisource
+  file: sources/porter1909-p044.txt
+  url: https://en.wikisource.org/w/index.php?oldid=14398433&action=raw
+  sha256: 1f9bc137a3400052d29e59d28f44528a3c7ef3a6775527ab340998cff75ac36a
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p045
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 45, scan page 105, English Wikisource
+  file: sources/porter1909-p045.txt
+  url: https://en.wikisource.org/w/index.php?oldid=14398436&action=raw
+  sha256: 77788921f54edec580b161693289c26b87621cc71fc98168f47904463cf4d71a
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p046
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 46, scan page 107, English Wikisource
+  file: sources/porter1909-p046.txt
+  url: https://en.wikisource.org/w/index.php?oldid=14398549&action=raw
+  sha256: 5ae7c49f9ba9b0793778c53ccc34e76efae0614acc9024bc05faf5dc6126c92f
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p047
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 47, scan page 109, English Wikisource
+  file: sources/porter1909-p047.txt
+  url: https://en.wikisource.org/w/index.php?oldid=14398717&action=raw
+  sha256: 8a65614b2e508168a5eb19c92ef264cd68dd7d5ee7de774dcdf6f3f6543f6a03
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p048
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 48, scan page 111, English Wikisource
+  file: sources/porter1909-p048.txt
+  url: https://en.wikisource.org/w/index.php?oldid=14398713&action=raw
+  sha256: aff8e5f6d4776920d4abaa4b1b77fb05f232d2f945b22d4b4370331e1a5b287a
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p049
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 49, scan page 113, English Wikisource
+  file: sources/porter1909-p049.txt
+  url: https://en.wikisource.org/w/index.php?oldid=14398720&action=raw
+  sha256: 199b9988cd0e111ca548c41064b9b50f52e39078e8f6c85ca70a30318afbd939
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p050
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 50, scan page 115, English Wikisource
+  file: sources/porter1909-p050.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13740445&action=raw
+  sha256: 2c328fe9076ca1d330c35e83b9dc699473e9b5d6b372d9e90d3200796c81117e
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p051
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 51, scan page 117, English Wikisource
+  file: sources/porter1909-p051.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13740615&action=raw
+  sha256: 40c1cc53d95f57019984a492e5eeeccf8ab794f48f0c4c1c59899f76ad1c6558
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p052
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 52, scan page 119, English Wikisource
+  file: sources/porter1909-p052.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13740619&action=raw
+  sha256: 9283005e2809765133a95c3f119650b2953dd58cb6930aa13fa77d676304fc74
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p053
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 53, scan page 121, English Wikisource
+  file: sources/porter1909-p053.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13740623&action=raw
+  sha256: 84de1075175510637247dffb1e475e2ed4cf5c29500d404aa2669d93d4719eb9
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p054
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 54, scan page 123, English Wikisource
+  file: sources/porter1909-p054.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13740626&action=raw
+  sha256: 3a171a311e67b85198b1126490e398832f8f098e70b0f6e85da73b6b23bc390d
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p055
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 55, scan page 125, English Wikisource
+  file: sources/porter1909-p055.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13740628&action=raw
+  sha256: 92d549bb87ad5092a0b28e10075b91566939538d81f66b9f6bd85291bbd9926c
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p056
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 56, scan page 127, English Wikisource
+  file: sources/porter1909-p056.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13740631&action=raw
+  sha256: b1cb35bc2c8c8a888c747a1eab3ed97effbeefdae2e157e31521a36d005b3734
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p057
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 57, scan page 129, English Wikisource
+  file: sources/porter1909-p057.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13740636&action=raw
+  sha256: 9de2de23403dd148c0fa8939531a9f4b19ee490da58f2554fccd64e3df094be3
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p058
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 58, scan page 131, English Wikisource
+  file: sources/porter1909-p058.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13740640&action=raw
+  sha256: 1a8eebf9100ef5f0b4d73e1ec5aa25a9d90c5b4c915712e7a084aa584d9a7d8d
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p059
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 59, scan page 133, English Wikisource
+  file: sources/porter1909-p059.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13740687&action=raw
+  sha256: aa3c6a9521737191673ff43d09b166f9d206643dbce87ae5d230ff0113714f60
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p060
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 60, scan page 135, English Wikisource
+  file: sources/porter1909-p060.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13740690&action=raw
+  sha256: e11f895a09cd3aa3fd4d4146ce49d8b33c3424a529a2fcff4c3becf483ad5207
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p061
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 61, scan page 137, English Wikisource
+  file: sources/porter1909-p061.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13742834&action=raw
+  sha256: 9149ffac00500f241fbf599a681d462c1a63d4e13255d08a452f99845431acff
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p062
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 62, scan page 139, English Wikisource
+  file: sources/porter1909-p062.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13742853&action=raw
+  sha256: 9ae24790744db58972f28acb531fe968abaa58a7fd20118f4c5ee444b339a7ab
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p063
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 63, scan page 141, English Wikisource
+  file: sources/porter1909-p063.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13742868&action=raw
+  sha256: 3d507cb6ba24256e87278f1487f06e62e7ed2d05aa49a80abc1a517c97d729de
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p064
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 64, scan page 143, English Wikisource
+  file: sources/porter1909-p064.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13742884&action=raw
+  sha256: 4ca17821ac2529cf2f66fd708a673629051933e4542b310477fd4b25761d0f12
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p065
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 65, scan page 145, English Wikisource
+  file: sources/porter1909-p065.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13742897&action=raw
+  sha256: f9ef8f5b21a26255e7c426f3f755391f1c6e035e4587394cc67c996e9c9e6f0d
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p066
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 66, scan page 147, English Wikisource
+  file: sources/porter1909-p066.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743305&action=raw
+  sha256: a321141691293a9a5ddf10df7c0a822c69971a2642dbd68443b0bf9997481c9d
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p067
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 67, scan page 149, English Wikisource
+  file: sources/porter1909-p067.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743307&action=raw
+  sha256: 7fc500bfb972483936366d8a637741c8062e10e4b89ab5d46fb942ced01cfdee
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p068
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 68, scan page 151, English Wikisource
+  file: sources/porter1909-p068.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743312&action=raw
+  sha256: cb439ec943311a6daa3d4e336b2babbe7248c45bded6a0f4d02e93097a218f3e
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p069
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 69, scan page 153, English Wikisource
+  file: sources/porter1909-p069.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743320&action=raw
+  sha256: 12a4d9f34c7e3961c42f8542e5a616414de260118ac677ec163c2b60ddbcadb2
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p070
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 70, scan page 155, English Wikisource
+  file: sources/porter1909-p070.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743322&action=raw
+  sha256: 98dd622bbfd6f6ff1b8ff5c22086c219be6190a6fab52e863ca5d3f298792e14
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p071
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 71, scan page 157, English Wikisource
+  file: sources/porter1909-p071.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743384&action=raw
+  sha256: afaa23f6125a6e040d8a6ad56cc2b7fdf384a509ed9f5a6d3b977a9199b3ee53
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p072
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 72, scan page 159, English Wikisource
+  file: sources/porter1909-p072.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743386&action=raw
+  sha256: 877357228bca0b67d1081f16cc2bca116e262e83120ea5c5b0125ec9d285c051
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p073
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 73, scan page 161, English Wikisource
+  file: sources/porter1909-p073.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743387&action=raw
+  sha256: b89227187e6604b808c7cc987062167aefa22d001d846ed6ef24cb14396dae8a
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p074
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 74, scan page 163, English Wikisource
+  file: sources/porter1909-p074.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743389&action=raw
+  sha256: 9452be208aa8cc658b35d0a08f7d116772c96a28d70d64383eb18ea73ae624a2
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p075
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 75, scan page 165, English Wikisource
+  file: sources/porter1909-p075.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743390&action=raw
+  sha256: 269c71d9f2ea2db5a80be9480b73613cd58df3da38415c577c64fd5036ea87f8
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p076
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 76, scan page 167, English Wikisource
+  file: sources/porter1909-p076.txt
+  url: https://en.wikisource.org/w/index.php?oldid=14362880&action=raw
+  sha256: 7c677ac31bc3c3fb46b7d73c5bb2d104efa1ad0434a7391d49bb354d4efe8093
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p077
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 77, scan page 169, English Wikisource
+  file: sources/porter1909-p077.txt
+  url: https://en.wikisource.org/w/index.php?oldid=14422614&action=raw
+  sha256: 19d5b5b1251b3d1484317b67b8398112a0a07d1191720b773080fed433397a1c
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p078
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 78, scan page 171, English Wikisource
+  file: sources/porter1909-p078.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743397&action=raw
+  sha256: 99eb2e23a54ca8f32411fb216e4c2453cf5a0b3440541c050ba22f22a1e9f67e
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p079
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 79, scan page 173, English Wikisource
+  file: sources/porter1909-p079.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743399&action=raw
+  sha256: 5417369945c6b68fd9383ad47983a9ea7354ee0d5334e2e32c72960d4a0bfbb6
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p080
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 80, scan page 175, English Wikisource
+  file: sources/porter1909-p080.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13743401&action=raw
+  sha256: ff06d155a7b492da495a26a1f76c3280286c6f7f92b8a9cfe472361dbb3fbe7d
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p081
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 81, scan page 177, English Wikisource
+  file: sources/porter1909-p081.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746853&action=raw
+  sha256: 36d049504539b03fe9a8c62849d22603a7b44f8f868ff40bbe8e9be0b1bcdc49
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p082
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 82, scan page 179, English Wikisource
+  file: sources/porter1909-p082.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746858&action=raw
+  sha256: 4503f6fcf91d121ae3cefb9edabbd89f6c2b61d5f7f05361ccff4d1cc46236b7
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p083
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 83, scan page 181, English Wikisource
+  file: sources/porter1909-p083.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746863&action=raw
+  sha256: 6666c208cdc662e4092711f653702eabc9f77a897d2af167578fb7798b11902e
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p084
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 84, scan page 183, English Wikisource
+  file: sources/porter1909-p084.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746865&action=raw
+  sha256: e6c082a7bee0a6375969e0cf9e3bf1fbea5d18a090ecb0e478584e4461b9b8cf
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p085
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 85, scan page 185, English Wikisource
+  file: sources/porter1909-p085.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746867&action=raw
+  sha256: 9ca00e550dd717cad5e1c12395fe3362dc7f6a0d7a289063706869d4856fbe7e
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p086
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 86, scan page 187, English Wikisource
+  file: sources/porter1909-p086.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746946&action=raw
+  sha256: 2155b29fe086b1145137a2bc40ade7c4fd977051cc7cba62e232c342820863f4
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p087
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 87, scan page 189, English Wikisource
+  file: sources/porter1909-p087.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746913&action=raw
+  sha256: 16b76ac91e028e7a6cc8a525e1e67986d5117f301514318676a83db98129a47e
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p088
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 88, scan page 191, English Wikisource
+  file: sources/porter1909-p088.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746916&action=raw
+  sha256: b3c68ea2555f1fb95f10425dffc0e355e9c104438156dcc61d5fb3bb8cadd897
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p089
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 89, scan page 193, English Wikisource
+  file: sources/porter1909-p089.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746947&action=raw
+  sha256: 06595ca34616e2e299974adfb80821c9ff288b4d69d6b3232312a3a68ecb1e37
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p090
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 90, scan page 195, English Wikisource
+  file: sources/porter1909-p090.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746919&action=raw
+  sha256: 464c7656e3879b6c48827eb8748c28dd903138f136977b5b0fa3cadedbe76367
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p091
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 91, scan page 197, English Wikisource
+  file: sources/porter1909-p091.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746943&action=raw
+  sha256: 7c6846c319db2568e486bfd484390db25e29c986b9706234b595a67abcb95d62
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p092
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 92, scan page 199, English Wikisource
+  file: sources/porter1909-p092.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746945&action=raw
+  sha256: 6ffad712265e78e1aa98b4da5d90364b41ef3417b6d318832a3fbaca13e59185
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p093
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 93, scan page 201, English Wikisource
+  file: sources/porter1909-p093.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746948&action=raw
+  sha256: 65ba8140fb7dcb17f8eecf1e1f1a1a4fee4fa81118bb8d03350b33e1deab39db
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p094
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 94, scan page 203, English Wikisource
+  file: sources/porter1909-p094.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746950&action=raw
+  sha256: 86a5941d46363c10a12216ac32615d1a0bad12d1e58985dbf956640f10714ad6
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p095
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 95, scan page 205, English Wikisource
+  file: sources/porter1909-p095.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746951&action=raw
+  sha256: 1ebe21f41513ca2fcb227eed917a1900d0bc6f262056a5336edfe0c6ad09710f
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p096
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 96, scan page 207, English Wikisource
+  file: sources/porter1909-p096.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746953&action=raw
+  sha256: 40eb2f9fe9695fc7018fb7fb675b7c7998cdb2e86f4c6ace0f85dc8fde7fe3f1
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p097
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 97, scan page 209, English Wikisource
+  file: sources/porter1909-p097.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746963&action=raw
+  sha256: 0357a0e0b768633f8a1a9ba35bbc30f8b28b88c946fb9b032f6cbdc6c83a628b
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p098
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 98, scan page 211, English Wikisource
+  file: sources/porter1909-p098.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746965&action=raw
+  sha256: 71b46feccacd4b04aac622ebc7fc722b10e2196f1d9a920524180a8a53b8d526
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p099
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 99, scan page 213, English Wikisource
+  file: sources/porter1909-p099.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13746969&action=raw
+  sha256: de276a874d39be1bb4413dc25a8399988fa523c2b1c1040e5f4e6e2847ae6ab5
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: porter1909-p100
+  name: Porter, A Hundred Verses from Old Japan (1909), poem 100, scan page 215, English Wikisource
+  file: sources/porter1909-p100.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13738227&action=raw
+  sha256: cf8098697aacc218cf876ff7e937b82bd318c10f56934fff0c04301e87431ec3
+  license: public domain (Porter died 1929); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: noguchi1907-p01
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 1, English Wikisource
+  file: sources/noguchi1907-p01.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733658&action=raw
+  sha256: c1bcdf7bb790e408ad2624151f6fdfa704864c3dcedd0f40bec3869eae2ff52c
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p02
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 2, English Wikisource
+  file: sources/noguchi1907-p02.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13748700&action=raw
+  sha256: 5aefc06bdbfafca4de57d64bda7ec3a0781cf82eaf143501e1eb056009af1b91
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p03
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 3, English Wikisource
+  file: sources/noguchi1907-p03.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733664&action=raw
+  sha256: 1bd91dbcecff211e27f5d5bfe67514bd5e416fb4c23c816ff931e8b3eaaf9a3d
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p04
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 4, English Wikisource
+  file: sources/noguchi1907-p04.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733742&action=raw
+  sha256: b83343327aaf4080413e3b1bceb9b62c69a2fcd1395fab14f88a03d95aa01ca3
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p05
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 5, English Wikisource
+  file: sources/noguchi1907-p05.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733746&action=raw
+  sha256: 9ccc5aa586ecf82246d969d23993d11ba9f9a930c758ea3caf6ff334f9d89243
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p06
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 6, English Wikisource
+  file: sources/noguchi1907-p06.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733747&action=raw
+  sha256: c02a9658686017ea95cb5f04f8c54d2241487ef9c97c503d6b2ed7ffd1d813ae
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p07
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 7, English Wikisource
+  file: sources/noguchi1907-p07.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733748&action=raw
+  sha256: 62c8917ff6c0d03dd4c1ad22a56ddb9f34981655ecb6a75baf792ee6568083d5
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p08
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 8, English Wikisource
+  file: sources/noguchi1907-p08.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733749&action=raw
+  sha256: 48cbfbc3888532eb8e06b81c181713aa60e7601c31f1ce0f8fb7ef0d8d7d8ac6
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p09
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 9, English Wikisource
+  file: sources/noguchi1907-p09.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733750&action=raw
+  sha256: 1033ab1c7662bf26cd0a45c7b34ca2cdfb3fc2db2819e8102355c2dc1f3dbcb0
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p10
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 10, English Wikisource
+  file: sources/noguchi1907-p10.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733752&action=raw
+  sha256: bf62e0ddb241c3b32b39ed12439348b238d39c1c5a9ff77f25453e4861a83c28
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p11
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 11, English Wikisource
+  file: sources/noguchi1907-p11.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733855&action=raw
+  sha256: 19746904cd6c95e035ec52b81773b735f7f71200233904992356c98775c6bc36
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p12
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 12, English Wikisource
+  file: sources/noguchi1907-p12.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733861&action=raw
+  sha256: d53ac9e66ca2a54f8b9b1453976cbcd7f5d12203e646170c8580b63f8a6fc342
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p13
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 13, English Wikisource
+  file: sources/noguchi1907-p13.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733868&action=raw
+  sha256: 30082e2c1ee32e52fcbf24bb0aeb7f05d4b9085936df41989de487611f15b5df
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p14
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 14, English Wikisource
+  file: sources/noguchi1907-p14.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733873&action=raw
+  sha256: a65a0e3ca6977871e6956b4f9b0c004db5c02908a31d619019a2a638d4604fb3
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p15
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 15, English Wikisource
+  file: sources/noguchi1907-p15.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733879&action=raw
+  sha256: 8278cba02b381eeefa5e0d3de2a6a311f4aa0cab29f46f6b519bd998240de5a3
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p16
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 16, English Wikisource
+  file: sources/noguchi1907-p16.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733885&action=raw
+  sha256: cb326d8c340e434c9f66553d32d52d38586dc56325615727da8c9716ff3edc48
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p17
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 17, English Wikisource
+  file: sources/noguchi1907-p17.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733892&action=raw
+  sha256: 92ecb9b562649602505237af62f744ebd69c1df717cb227c6b5713a23505eebc
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p18
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 18, English Wikisource
+  file: sources/noguchi1907-p18.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733898&action=raw
+  sha256: 35f312a8f740f4cb8ee64b682c6eb699f0137b1a3bcf3c25fa1f66e0852e3225
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p19
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 19, English Wikisource
+  file: sources/noguchi1907-p19.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733904&action=raw
+  sha256: 319880db88aad16f325348ae9cbc254a069e3e7a2422aca943332ad1b0ad07d2
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+- id: noguchi1907-p20
+  name: Noguchi, Hyaku Nin Isshu in English (Waseda Bungaku, 1907), page 20, English Wikisource
+  file: sources/noguchi1907-p20.txt
+  url: https://en.wikisource.org/w/index.php?oldid=13733909&action=raw
+  sha256: 9471100f603f8f8f43372d64f68ebc532befbce8735191429b5c62016131d22c
+  license: public domain (Noguchi died 1947); Wikisource transcription CC BY-SA 4.0
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+translations:
+- id: porter1909
+  translator: William N. Porter
+  year: 1909
+  form: rhymed verse, five lines to a poem; a free paraphrase (A Hundred Verses from Old Japan, Oxford)
+  license: public-domain
+  license_url: https://en.wikisource.org/wiki/A_Hundred_Verses_from_Old_Japan
+- id: noguchi1907
+  translator: Yone Noguchi
+  year: 1907
+  form: free verse, by a Japanese poet writing in English (Hyaku Nin Isshu in English, Waseda Bungaku)
+  license: public-domain
+  license_url: https://en.wikisource.org/wiki/Hyaku_Nin_Isshu_in_English
+predicted_gaps:
+- "The Japanese text is the Japanese Wikisource page, which is not backed by a scan of a named printed edition. Each phrase is checked verbatim against the pinned revision, but the page's choice of characters (which words are in kanji) follows no one manuscript. A scan-backed edition would be a better base."
+- "The sound row is reconstructed. Vowel pairs are kept apart (te-u) on the view that long vowels formed after about 1300, and the consonants follow the same evidence as the library's Heike reading; both are approximate. The poems span six centuries and are read here as Teika's generation read them, not as each poet spoke."
+- "Pitch accent is not marked."
+- "Lemma, part of speech and gloss are by hand, in draft, by five hands on one convention table and then reviewed; no treebank exists to check them against. A pivot word carries both senses in its gloss but only one lemma."
+- "Notes that report a headnote or an earlier poem rest on the annotators' knowledge, not on a pinned copy of the source anthology."
+- "Porter's translation is a free rhymed paraphrase and Noguchi's is loose; neither tracks the Japanese word for word. Porter's commentary on each poem is not reproduced."
+- "The source anthology of each poem (Kokinshū, Shinkokinshū and others), which the Wikisource page gives, is not yet shown on the page."
