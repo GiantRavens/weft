@@ -51,7 +51,7 @@ def test_draft_is_deterministic_and_matches_committed_gen():
         report = draft.run(WORK)
         after = (WORK / "gen/book01.yaml").read_text()
         assert before == after, "draft output changed: review the diff, then commit the new gen"
-        assert report["counts"] == {"lines": 444, "tokens": 3175}   # the whole of book 1
+        assert report["counts"] == {"lines": 444 + 566, "tokens": 3175 + 4041}   # books 1 and 9, whole
         assert report["shift_left"] == []
 
 
@@ -488,7 +488,7 @@ def test_renaissance_works_check():
 
 def test_hexameter_scanner_matches_hand_scansion():
     """The generated meter row equals every hand scansion in curated/ (Odyssey 1.1-10, Iliad 1.1-52) and
-    every choice between two fits (Iliad 6.96, 6.277, 6.493):
+    every choice between two fits (Iliad 6.96, 6.277, 6.493), but for the lines marked as ones it misses:
     the hand work is the scanner's regression test."""
     for work in ("homer-odyssey", "homer-iliad"):
         wd = REPO / "texts" / work
@@ -499,12 +499,43 @@ def test_hexameter_scanner_matches_hand_scansion():
             for cs in yaml.safe_load(f.read_text()) or []:
                 for k, v in (cs.get("set") or {}).items():
                     # a line the scanner cannot fit (synecphonesis at Iliad 1.277) is scanned by hand and
-                    # marked scanner: no-fit; it is the scanner's open case, not a regression
-                    if isinstance(v, dict) and "metre" in v and v.get("scanner") != "no-fit":
+                    # marked scanner: no-fit; a line it scans wrongly would be marked scanner: wrong (none is now).
+                    # They are its open cases, not regressions
+                    if isinstance(v, dict) and "metre" in v and v.get("scanner") not in ("no-fit", "wrong"):
                         hand[k] = v["metre"]
         assert hand, work
         wrong = {k: (made.get(k), v) for k, v in hand.items() if made.get(k) != v}
         assert not wrong, (work, wrong)
+
+
+def test_hexameter_final_eo_and_correption_of_iota_subscript():
+    """A final -εω is one syllable as a matter of course only in the genitive; a verb's -έω and a dative's -έῳ are two,
+    or one where the verse needs it. A final ῳ, ῃ or ᾳ is read short before a vowel, as other long finals are."""
+    import unicodedata as ud
+    nfc = lambda x: ud.normalize("NFC", x)
+    lines = {l["id"]: l for w in ("homer-iliad", "homer-odyssey") for f in (REPO / "texts" / w / "gen").glob("book[0-9][0-9].yaml")
+             for l in yaml.safe_load(f.read_text())["lines"]}
+    forced = lambda w: bool(greek._synizesis_candidates([w], None, set())[0])
+    assert all(map(forced, ("Πηληϊάδεω", "Λαέρτεω,", "ἀγκυλομήτεω·", "Ἴδεώ")))
+    assert not any(map(forced, ("ἐρέω·", "ἔω,", "εἰδέω", "θεῷ", "χρυσέῳ", "ἄνεῳ", "χρεὼ")))
+    for n, metre in {
+            "il.1.1": "—◡◡|—◡◡|——|—◡◡|—◡◡|—×",         # Πηληϊάδεω: the genitive, one syllable
+            "od.9.505": "——|——|—◡◡|—◡◡|—◡◡|—×",        # Λαέρτεω, the same
+            "il.1.76": "—◡◡|—◡◡|—◡◡|—◡◡|—◡◡|—×",       # ἐρέω: a verb, three syllables
+            "il.1.119": "——|—◡◡|—◡◡|—◡◡|—◡◡|—×",       # ἔω
+            "od.1.343": "——|—◡◡|—◡◡|——|—◡◡|—×",        # ποθέω
+            "il.1.515": "—◡◡|—◡◡|—◡◡|—◡◡|—◡◡|—×",      # εἰδέω at the verse end: a verb that does need one
+            "il.1.127": "—◡◡|——|—◡◡|—◡◡|—◡◡|—×",       # θεῷ: two
+            "od.1.21": "—◡◡|—◡◡|—◡◡|——|—◡◡|—×",        # ἀντιθέῳ: four
+            "il.1.15": "—◡◡|——|——|—◡◡|—◡◡|—×",         # χρυσέῳ: a dative that does need one, and is then shortened
+            "od.9.328": "—◡◡|—◡◡|—◡◡|—◡◡|—◡◡|—×"}.items():   # κηλέῳ at the verse end, the same
+        assert lines[n]["metre"] == metre, n
+    assert [nfc(greek._correpted(x)) for x in ("mýː.tʰɔːi", "tʰe.ɔ̂ːi", "pán.tɛːi", "pɔːí", "kʰɔ́ː.raːi", "e.mêu")] == \
+        [nfc(x) for x in ("mýː.tʰɔj", "tʰe.ɔ̂j", "pán.tɛj", "pɔ́j", "kʰɔ́ː.raj", "e.mêw")]
+    said = lambda n: nfc(lines[n]["phrase"]["restored"]["ipa"])
+    assert said("il.1.221").startswith(nfc("mýː.tʰɔj a.tʰɛː"))             # μύθῳ Ἀθηναίης
+    assert said("il.1.384").startswith(nfc("pán.tɛj"))                      # πάντῃ ἀνὰ
+    assert nfc("ɛː.me.té.rɔːi e.nì") in said("il.1.30")                     # ἡμετέρῳ ἐνὶ: kept long at the head of a foot
 
 
 def test_latin_hexameter_scanner_matches_hand_scansion():
@@ -1506,13 +1537,14 @@ def test_sophocles_ajax():
             assert not (metre.split("|")[2][0] == "—" and st[8] != st[9] and st[7] == st[8]), l["text"]
             scanned += 1
     assert scanned == 1004
-def test_iliad_books_one_and_six():
-    """The Iliad holds two whole books, each on its own page: book 1 as it was, and book 6 (529 lines) with
-    every word glossed, its translations in files of their own, and the scanner's three two-way lines settled."""
+def test_iliad_books_one_six_and_nine():
+    """The Iliad holds three whole books, each on its own page: book 1 as it was, and books 6 (529 lines) and 9 (709)
+    with every word glossed, their translations in files of their own, and the lines the scanner leaves open settled."""
     from weft.build import assemble, pages_of
     wd = REPO / "texts" / "homer-iliad"
     m = yaml.safe_load((wd / "manifest.yaml").read_text())
-    assert m["pilot"]["book"] == 1 and {"book": 6, "first": 1, "last": 529} in m["pilot"]["also"]
+    assert m["pilot"]["book"] == 1
+    assert m["pilot"]["also"] == [{"book": 6, "first": 1, "last": 529}, {"book": 9, "first": 1, "last": 713}]
     r = check.run(REPO, "homer-iliad")
     assert r["ok"], r["problems"]
     b1 = yaml.safe_load((wd / "gen" / "book01.yaml").read_text())["lines"]
@@ -1520,12 +1552,16 @@ def test_iliad_books_one_and_six():
     assert len(b1) == 611 and b1[0]["text"] == "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος"
     assert len(b6) == 529 and b6[145]["id"] == "il.6.146"
     assert b6[145]["text"] == "οἵη περ φύλλων γενεὴ τοίη δὲ καὶ ἀνδρῶν."       # as the generations of leaves
+    b9 = yaml.safe_load((wd / "gen" / "book09.yaml").read_text())["lines"]
+    nums = [int(l["id"].split(".")[2]) for l in b9]
+    assert len(b9) == 709 and nums == [*range(1, 458), *range(462, 714)]    # the edition has no 9.458-461 (Plutarch quotes them)
     data = assemble(wd)
-    assert len(data["lines"]) == 1140 and r["tokens"] == 4519 + 3755
+    assert len(data["lines"]) == 1140 + 709 and r["tokens"] == 4519 + 3755 + 5093
     by = {l["id"]: l for l in data["lines"]}
-    t = by["il.6.51"]["tokens"][1]                    # φάτο is the imperfect of φημί, as ἔφατʼ is
-    assert (t["surface"], t["lemma"], t["morph"]) == ("φάτο", "φημί", "v3siie---")
-    # every word of book 6 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
+    for l in data["lines"]:                           # φάτο is the imperfect of φημί, as ἔφατʼ is, in every book
+        for t in l["tokens"]:
+            assert t["surface"] != "φάτο" or (t["lemma"], t["morph"]) == ("φημί", "v3siie---"), t["id"]
+    # every word of books 6 and 9 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
     for l in data["lines"][611:]:
         for t in l["tokens"]:
             assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
@@ -1533,20 +1569,73 @@ def test_iliad_books_one_and_six():
     assert (t["surface"], t["lemma"], t["morph"]) == ("οὔτʼ", "οὔτε", "d--------")
     # the lines the scanner fits two ways (Ἰλίου, Ἰλίῳ with long first ι) carry the settled scansion
     assert by["il.6.96"]["metre"] == by["il.6.277"]["metre"] == "——|—◡◡|—◡◡|——|—◡◡|—×"
+    assert by["il.9.413"]["text"] == "ὤλετο μέν μοι νόστος, ἀτὰρ κλέος ἄφθιτον ἔσται·"
+    # ἐρέω is three syllables (9.103); ἢ οὐκ is said as one, and the scanner misses it (9.537)
+    assert by["il.9.103"]["metre"] == by["il.9.314"]["metre"] == "—◡◡|—◡◡|——|—◡◡|—◡◡|—×"
+    assert by["il.9.537"]["metre"] == "—◡◡|—◡◡|—◡◡|—◡◡|—◡◡|—×"
     # one page per book: a book is a section, read from the line id; book 1 keeps the work's address
     pages, fails = pages_of(m, data["lines"])
     assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
-        ("Book 1", "homer-iliad.html", ["1"]), ("Book 6", "homer-iliad-6.html", ["6"])]
+        ("Book 1", "homer-iliad.html", ["1"]), ("Book 6", "homer-iliad-6.html", ["6"]),
+        ("Book 9", "homer-iliad-9.html", ["9"])]
     # a translation's spans lie in one file per book and are read as one alignment, in the order of the text
     assert sorted(s["tr"] for s in data["sense"]) == ["butler1898", "lang-leaf-myers1883"]
     for s in data["sense"]:
         firsts = [sp["lines"][0] for sp in s["spans"]]
         books = [f.split(".")[1] for f in firsts]
-        assert firsts[0] == "il.1.1" and "il.6.1" in firsts and books == sorted(books, key=int)
+        assert firsts[0] == "il.1.1" and {"il.6.1", "il.9.1"} <= set(firsts) and books == sorted(books, key=int)
         assert not any(a.split(".")[1] != b.split(".")[1] for a, b in (sp["lines"] for sp in s["spans"]))
-    notes6 = [n for n in data["notes"] if n["attach"].startswith("il.6.")]
-    assert len(notes6) >= 50 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes6)
-    assert not any("kirk" in n["id"] for n in notes6)       # Kirk's commentary on book 6 is in copyright and was not used
+        # both translations print the lines the edition leaves out; they stand under 9.457, the line before the gap
+        gap = next(sp for sp in s["spans"] if sp["lines"][1] == "il.9.457")
+        assert "to kill him" in gap["text"] or "to slay him" in gap["text"]
+    for b in ("6", "9"):
+        notes = [n for n in data["notes"] if n["attach"].startswith(f"il.{b}.")]
+        assert len(notes) >= 50 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
+        assert not any("kirk" in n["id"] for n in notes)    # Kirk's and Hainsworth's commentaries are in copyright and were not used
+
+
+def test_odyssey_books_one_and_nine():
+    """The Odyssey holds two whole books, each on its own page: book 1 as it was, and book 9 (566 lines), with the
+    words the treebank lacks supplied and the lines the scanner cannot read scanned."""
+    from weft.build import assemble, pages_of
+    m = yaml.safe_load((WORK / "manifest.yaml").read_text())
+    assert m["pilot"]["book"] == 1 and {"book": 9, "first": 1, "last": 566} in m["pilot"]["also"]
+    r = check.run(REPO, "homer-odyssey")
+    assert r["ok"], r["problems"]
+    b1 = yaml.safe_load((WORK / "gen" / "book01.yaml").read_text())["lines"]
+    b9 = yaml.safe_load((WORK / "gen" / "book09.yaml").read_text())["lines"]
+    assert len(b1) == 444 and len(b9) == 566 and b9[365]["id"] == "od.9.366"
+    assert b9[365]["text"] == "Οὖτις ἐμοί γʼ ὄνομα· Οὖτιν δέ με κικλήσκουσι"        # Nobody is my name
+    data = assemble(WORK)
+    assert len(data["lines"]) == 1010 and r["tokens"] == 3175 + 4041
+    by = {l["id"]: l for l in data["lines"]}
+    # every word of book 9 has a gloss, a lemma and a whole tag, also in 9.521-535 and 9.566, which the treebank lacks
+    for l in data["lines"][444:]:
+        for t in l["tokens"]:
+            assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
+    t = by["od.9.528"]["tokens"][0]                   # hear, Poseidon: the curse begins
+    assert (t["surface"], t["lemma"], t["morph"]) == ("κλῦθι", "κλύω", "v2sama---")
+    # the trick: the name Οὖτις, its double μή τις, and μῆτις, cunning, are three different words
+    assert by["od.9.366"]["tokens"][0]["lemma"] == by["od.9.408"]["tokens"][2]["lemma"] == "Οὖτις"
+    assert [t["lemma"] for t in by["od.9.410"]["tokens"][3:5]] == ["μή", "τις"]
+    assert next(t for t in by["od.9.414"]["tokens"] if t["surface"] == "μῆτις")["lemma"] == "μῆτις"
+    # the lines ruled on in curated/ carry that scansion; the scanner still cannot fit 9.311 and 9.344
+    assert by["od.9.311"]["metre"] == by["od.9.344"]["metre"] == "—◡◡|—◡◡|——|——|—◡◡|—×"
+    assert by["od.9.394"]["metre"] == "——|——|—◡◡|—◡◡|—◡◡|—×"
+    assert by["od.9.365"]["metre"] == "—◡◡|—◡◡|——|—◡◡|—◡◡|—×"      # ἐξερέω is a verb of four syllables, no genitive in -εω
+    # one page per book; book 1 keeps the work's address, and book 9's is fixed by its number
+    pages, fails = pages_of(m, data["lines"])
+    assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
+        ("Book 1", "homer-odyssey.html", ["1"]), ("Book 9", "homer-odyssey-9.html", ["9"])]
+    assert sorted(s["tr"] for s in data["sense"]) == ["butcher-lang1879", "butler1900"]
+    for s in data["sense"]:
+        books = [sp["lines"][0].split(".")[1] for sp in s["spans"]]
+        assert s["spans"][0]["lines"][0] == "od.1.1" and "od.9.1" in [sp["lines"][0] for sp in s["spans"]] and books == sorted(books, key=int)
+        assert not any(a.split(".")[1] != b.split(".")[1] for a, b in (sp["lines"] for sp in s["spans"]))
+    # Butler's printed footnote numbers ("one another.76") stay out of the text
+    assert not [sp["text"] for s in data["sense"] for sp in s["spans"] if any(c.isdigit() for c in sp["text"])]
+    notes9 = [n for n in data["notes"] if n["attach"].startswith("od.9.")]
+    assert len(notes9) >= 50 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes9)
 
 
 def test_treebank_lines_read_past_a_sentence_with_no_citation(tmp_path):
@@ -1573,3 +1662,12 @@ def test_readme_counts_the_works():
     assert 100 < n < 200 and f"One hundred and {say(n - 100)} works built" in readme, n
     pill = re.search(r"complete work \((\d+) works.*?a hymn: (\d+) works\) or excerpt \((\d+) works", readme)
     assert [int(x) for x in pill.groups()] == [is_.count("whole"), is_.count("section"), is_.count("excerpt")]
+
+
+def test_changelog_entries_are_whole():
+    """A merge once left the tail of one entry under another: no line that starts in mid-sentence may
+    follow the end of a sentence, every heading follows a blank line, and no conflict mark is left."""
+    text = (REPO / "CHANGELOG.md").read_text()
+    lines = text.split("## Unreleased", 1)[1].split("\n## ", 1)[0].splitlines()
+    assert [b for a, b in zip(lines, lines[1:]) if (a.endswith(".") or not a.strip()) and b[:1].islower()] == []
+    assert not re.search(r"[^\n]\n### ", text) and not re.search(r"^(<{7}|={7}|>{7})", text, re.M)

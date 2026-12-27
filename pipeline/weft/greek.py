@@ -392,9 +392,10 @@ def phonemize(word: str, scheme: str, quantities: dict[str, str] | None = None) 
 # a final —× is tried, and the cheapest one that fits wins. Each costed choice the winner used is
 # reported as a failure class, so a reviewer sees where the scan leaned on a rule.
 # Not modeled: digamma beyond the short list below, lengthening before initial liquids other than
-# as a costed option, and synizesis beyond word-final -εω (others are tried at a cost).
+# as a costed option. Synizesis is taken as given only in the genitive in -εω (Πηληϊάδεω), told by its
+# accent; any other ε before a vowel (ἐρέω, θεῷ, χρυσέῳ, θεοί) is two syllables, or one at a cost.
 
-SCANNER_VERSION = "0.1"
+SCANNER_VERSION = "0.2"
 DOUBLE_CONS = {"ζ", "ξ", "ψ"}
 STOPS, LIQUIDS = set("πβφτδθκγχ"), set("λρμν")
 # words that began with digamma (ϝ) in Homer's language, unaccented and lowercase stems; the lost
@@ -458,10 +459,12 @@ def _scan_units(words: list[str], quantities: dict | None, merge: set[tuple[int,
     return nuclei
 
 
-def _synizesis_candidates(words: list[str], quantities, marked: set[str], dative_forced: bool = True):
+def _synizesis_candidates(words: list[str], quantities, marked: set[str]):
     """-> (forced merges, optional merges): (word index, nucleus index) pairs whose nucleus joins
-    the next. Word-final -εω (the Homeric genitive) and marked words are forced; any other ε
-    before a vowel is optional at a cost."""
+    the next. Forced: marked words, and a word-final -εω whose accent stands before the ε, the Homeric
+    genitive (Πηληϊάδεω, Ἀτρεΐδεω; Ἴδεώ θʼ). The accent can stand so far back only because -εω counts as
+    one syllable. A verb accents the ε (ἐρέω, ἔω) and a dative has its iota (θεῷ, χρυσέῳ): these, and any
+    other ε before a vowel, are optional at a cost."""
     forced, optional = set(), set()
     for wi, raw in enumerate(words):
         w = normalize_elision(raw)
@@ -477,10 +480,10 @@ def _synizesis_candidates(words: list[str], quantities, marked: set[str], dative
             if b != a + 1 or seq[a][-1].base != "ε" or len(seq[a]) != 1 or DIAER in seq[b][0].marks:
                 continue
             is_final = k + 1 == len(vi) - 1 and b == len(seq) - 1
-            # -έῳ (νέῳ, ἀργαλέῳ) is a dative, not the genitive -εω: forced in the hexameter works as first
-            # written, a costed option for the measures scanned by template
-            dative = IOTA_SUB in seq[b][0].marks and not dative_forced
-            if (is_final and _bare(seq[b][0].base) == "ω" and len(seq[b]) == 1 and not dative) or _bare(raw).rstrip("’") in marked:
+            accents = [any(l.marks & {ACUTE, GRAVE, CIRC} for l in seq[j]) for j in vi[:k + 1]]
+            genitive = is_final and len(seq[b]) == 1 and seq[b][0].base == "ω" and IOTA_SUB not in seq[b][0].marks \
+                and any(accents) and not accents[-1]
+            if genitive or _bare(raw).rstrip("’") in marked:
                 forced.add((wi, k))
             else:
                 optional.add((wi, k))
@@ -570,8 +573,7 @@ def hexameter_fits(opts: list[dict], start: float = 0.0, foot_cost=None):
 
 
 def scan_hexameter(words: list[str], quantities: dict | None = None, synizesis: set[str] | None = None,
-                   digamma_stems: tuple[str, ...] = DIGAMMA_STEMS, detail: bool = False, fits=None,
-                   dative_forced: bool = True):
+                   digamma_stems: tuple[str, ...] = DIGAMMA_STEMS, detail: bool = False, fits=None):
     """Scan one dactylic hexameter. ``words`` are the line's surfaces as printed (elision marks
     kept, punctuation tolerated). ``quantities`` is the work's merged quantity table; ``synizesis``
     names words (unaccented, lowercase) to read with synizesis. Returns (metre string or None,
@@ -579,7 +581,7 @@ def scan_hexameter(words: list[str], quantities: dict | None = None, synizesis: 
     long vowel or diphthong the winning scan reads short before the next word's vowel (correption)."""
     marked = {_bare(s) for s in (synizesis or set())}
     digamma = lambda w: _bare(normalize_elision(w)).startswith(digamma_stems)
-    forced, optional = _synizesis_candidates(words, quantities, marked, dative_forced)
+    forced, optional = _synizesis_candidates(words, quantities, marked)
     optional = sorted(optional)
     best = []   # (cost, metre, flags)
     for m in range(1 << len(optional)):
@@ -683,11 +685,11 @@ def scan_line(words: list[str], name: str, quantities: dict | None = None, detai
     metre_templates names). Returns what scan_hexameter returns. A measure with one template cannot be
     ambiguous; its failure is metre-no-fit."""
     if name == "hexameter":
-        return scan_hexameter(words, quantities, detail=detail, dative_forced=False)
+        return scan_hexameter(words, quantities, detail=detail)
     templates = metre_templates(name)
     if templates is None:
         return (None, [("metre-unknown", name)]) + (([],) if detail else ())
-    return scan_hexameter(words, quantities, detail=detail, fits=_template_fits(templates), dative_forced=False)
+    return scan_hexameter(words, quantities, detail=detail, fits=_template_fits(templates))
 
 
 # ---------------------------------------------------------------- iambic trimeter scanner
@@ -1003,7 +1005,8 @@ def clitic(surface: str, lemma: str | None = None) -> str | None:
 
 def _correpted(ipa: str) -> str:
     """The last nucleus read short: a long vowel loses its length mark; the second part of a diphthong
-    becomes a glide (καὶ ἐν: [kàj]), its pitch mark moving to the first part."""
+    becomes a glide (καὶ ἐν: [kàj]), its pitch mark moving to the first part. ᾳ, ῃ and ῳ do both
+    (ἄκρῳ ἐπʼ: [á.krɔj])."""
     nfd = ud.normalize("NFD", ipa)
     if nfd.endswith("ː"):
         return ud.normalize("NFC", nfd[:-1])
@@ -1011,8 +1014,13 @@ def _correpted(ipa: str) -> str:
     while j > 0 and ud.combining(nfd[j - 1]):
         j -= 1
     base, marks = nfd[j - 1:j], nfd[j:]
-    if base in ("i", "u", "y") and j >= 2 and nfd[j - 2] in "aeoɛɔ":
-        k = j - 1
+    k = j - 1                                     # where the first part ends, its length mark left out
+    if k > 0 and nfd[k - 1] == "ː":
+        k -= 1
+    v = k                                         # its vowel, under a circumflex on the first part
+    while v > 0 and ud.combining(nfd[v - 1]):
+        v -= 1
+    if base in ("i", "u", "y") and v > 0 and nfd[v - 1] in "aeoɛɔ":
         return ud.normalize("NFC", nfd[:k] + marks + {"i": "j", "u": "w", "y": "ɥ"}[base])
     return ipa
 

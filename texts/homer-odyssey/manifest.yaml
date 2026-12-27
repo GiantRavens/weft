@@ -9,8 +9,12 @@ urn: urn:cts:greekLit:tlg0012.tlg002
 unit: line
 written: {year: -700, display: "725–675 BC", label: "composed about 725–675 BC"}   # composition date; the library sorts by year
 status: phase-0
-extent: {is: section, of: "the whole of book 1, all 444 lines; the Odyssey has 24 books"}
-pilot: {book: 1, first: 1, last: 444}
+extent: {is: section, of: "books 1 and 9, whole: 1,010 of the poem's 12,107 lines in this edition; the Odyssey has 24 books"}
+# the books built: the first under pilot, each further one under also; `weft draft homer-odyssey` drafts them all
+pilot: {book: 1, first: 1, last: 444, also: [{book: 9, first: 1, last: 566}]}
+pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
+- {label: "Book 1", first: '1', last: '1'}
+- {label: "Book 9", first: '9', last: '9', number: 9}
 edition:
   id: perseus-grc2
   name: Perseus perseus-grc2 (Murray)
@@ -63,6 +67,14 @@ commentaries:
     source: "Clarendon Press print, scan at archive.org"
     url: https://archive.org/details/homersodysseyedi01home
 sound_confidence: medium
+# Book 9, beside the gaps below (kept here as comments: predicted_gaps is copied into each book's run report, and
+# book 1's report stays as published). The text matches the pinned source; the draft reports morph-empty-declinable
+# 25, form-mismatch 3 (9.88, 9.197, 9.483), metre-no-fit 2 (9.311, 9.344), count-mismatch
+# 17 and no-treebank-word 121 (9.520-535 and 9.566: the treebank cites no line for the words of 9.521-535 and lacks
+# 9.566). curated/book09.yaml supplies those 121 words, corrects 220 other parses of the 4,041, and settles five
+# scansions: the two lines above, and 9.18, 9.365 and 9.394 (ἔω, ἐξερέω, ἐλαϊνέῳ), which the scanner agrees with since
+# version 0.2.
+# Butcher and Lang leave out line 9.483 and Butler 9.531. φάτο is the imperfect of φημί in both books, as in the Iliad.
 predicted_gaps:
   - "a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads"
   - "treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences"

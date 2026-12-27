@@ -271,14 +271,17 @@ which the spelling does not show, comes from quantity tables: `grc_quantities.ya
 `grc_quantities_iliad.yaml` and `grc_quantities_marcus.yaml`, each entry from the LSJ headword and,
 for verse, the foot where the hexameter shows it.
 
-**The hexameter scanner.** `greek.scan_hexameter` (version 0.1) scores every arrangement of five
+**The hexameter scanner.** `greek.scan_hexameter` (version 0.2) scores every arrangement of five
 dactyls or spondees plus a final foot, with a cost for each rule it leans on (epic correption, muta
 cum liquida, metrical lengthening, an unlisted long α ι υ, synizesis, neglected digamma), and
 reports each costed choice as a failure class. `test_hexameter_scanner_matches_hand_scansion` in
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
-62 lines (Odyssey 1.1-10 and Iliad 1.1-52), plus the Odyssey's hand scansions of 1.226 and 1.298, which
-are marked `scanner: no-fit` (synecphonesis and synizesis it does not model). Not modeled: digamma beyond a short list of stems,
-lengthening before initial liquids except as a costed option, and synizesis beyond word-final -εω.
+62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the six lines marked
+`scanner: no-fit` (Iliad 1.277 and 9.537, Odyssey 1.226, 1.298, 9.311 and 9.344), where two words share
+a syllable, which the scanner does not model. A genitive in -εω, told by an accent that stands before
+the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
+(ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
+digamma beyond a short list of stems, and lengthening before initial liquids except as a costed option.
 
 **Other measures.** `greek.scan_line` scans a line in a measure that a section of the edition declares
 (`metre:`, one name or one per line): the elegiac pentameter, the Sapphic line and the adonic, matched
@@ -320,8 +323,9 @@ pass scanned 93 by hand and found one wrong, a long alpha since added to the tab
   back if it is one of the enclitics (μοι, τε, γε, τις, the unaccented forms of εἰμί and φημί, and
   Homer's pronouns, told from the article οἱ by the treebank lemma), forward otherwise (ἐν, οὐ, ὁ).
   In a hexameter the first scheme also reads short each final long vowel or diphthong the scan
-  shortens before a vowel (correption: καὶ ἡμῖν, [kàj]); the later schemes do not. In Iliad 1 that
-  is 203 correptions, 455 elisions, 281 enclitics and 108 proclitics. Not modeled: a final consonant
+  shortens before a vowel (correption: καὶ ἡμῖν, [kàj]; μύθῳ Ἀθηναίης, [mýː.tʰɔj]); the later schemes
+  do not. It misses the few shortened before a word that once began with w (καὶ ἔργῳ, Iliad 1.395). In Iliad 1 that
+  is 215 correptions, 455 elisions, 281 enclitics and 108 proclitics. Not modeled: a final consonant
   carried into the next word's first syllable, crasis, and an enclitic's own accent before another
   enclitic (the edition prints it, and an accented word is not joined).
 

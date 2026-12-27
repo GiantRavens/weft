@@ -9,6 +9,87 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Homer's rhythm marks, corrected
+
+Some of the marks that show how a line of Homer is sounded were wrong, and are now corrected. They were
+wrong in 77 of the 2,859 lines: 14 in the row of long and short syllables, and 63 in the row that gives
+the line as it is spoken whole. Three lines of Sappho and Tyrtaeus had the second fault as well.
+
+The 14 lines are Iliad 1.76, 1.119, 1.127, 1.204, 1.212, 1.233, 1.297, 1.310, 1.447, 6.334, 9.30 and 9.695,
+and Odyssey 1.21 and 1.343. The program that marks the rhythm took ε and ω at the end of a word as one
+syllable wherever it met them. That is right for a name like Πηληϊάδεω, "of the son of Peleus", but the
+verb ἐρέω, "I will say", has three syllables there, and θεῷ, "to the god", has two. At 9.30 and 9.695 the word
+is ἄνεῳ, "silent", and the older marks are also possible there.
+
+In the spoken line, a long vowel at the end of a word is often said short when the next word begins with
+a vowel, and a small ˘ marks it. The mark was missing after endings written with a small iota underneath
+(ῳ, ῃ), as in μύθῳ Ἀθηναίης, and in three places after the ending -εῦ.
+
+In Iliad 1 and Odyssey 1, φάτο, "he spoke", is now labeled an imperfect, as it already was in the other
+books, and ἔφαντʼ at Odyssey 1.194 with it.
+
+Each changed line was scanned again, syllable by syllable, by a model. No person has yet checked them. To
+see one, open Iliad 1 at line 76 and turn on the meter row.
+
+### Chaucer's notes, checked against sources
+
+The notes on the General Prologue and the Miller's Tale that state a fact from outside the poem have
+been looked up, one by one, and each now names the source it rests on. About 1,200 notes were
+checked. 66 were wrong and are corrected, and 295 said more than the evidence allows and now say
+less.
+
+Some of the corrections matter to a reader. The Wife of Bath's gap teeth were said to mean travel in
+medieval lore; that idea is modern. The dress law of 1363, which the note on the guildsmen leans on,
+was dropped the year after it was made. The checking was done by a model, mostly in Walter Skeat's
+notes and the first Oxford dictionary, so it does not reflect recent scholarship. To see it, open
+either work, choose a word with a dotted underline and read its note.
+
+### The whole of Odyssey book 9
+
+The Odyssey page now has a second whole book: book 9, all 566 lines, beside book 1. This is the book in
+which Odysseus tells his own story: the raid on the Cicones, the Lotus-eaters, and the Cyclops, whom
+he tricks by saying that his name is Nobody. Every word has its sound, a gloss, its dictionary form and
+its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of 1879 stand under
+the lines.
+
+145 notes explain what a first reading trips on: what a host owed a stranger and how both sides break
+the rule here, why the wine of Maron matters, how the pun on Nobody works in Greek, and how the curse
+at the end of the book governs the rest of the poem. Each outside fact in a note was looked up when
+the note was written, and the note's source line says where. The rhythm of each line is marked, as in book 1.
+
+Each book has its own page. Book 1 keeps its address and its text is unchanged; the bar above the text
+leads to book 9.
+
+The grammar starts from the Ancient Greek Dependency Treebank. It has no reading for 121 words, in
+the lines around the curse and in the last line, so those were supplied here, and 220 of its other
+readings were corrected. The reason is recorded beside each. The annotation is a draft: it was made by one model
+pass and checked by an independent reviewer pass, and no person has yet read it through. To try it,
+open the Odyssey, choose Book 9, and go to line 366 for the name, line 408 for what comes of it, or
+line 528 for the curse.
+
+### The whole of Iliad book 9
+
+The Iliad now has a third whole book: book 9, all 709 lines, beside books 1 and 6. In this book the
+Greeks are losing, and Agamemnon sends Odysseus, Phoenix and Ajax to Achilles with a long list of
+gifts and a request that he come back to the war. He says no to each of them. Every word has its
+sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one
+by Lang, Leaf and Myers of 1883 stand under the lines.
+
+170 notes explain what a first reading trips on: how the three speeches differ, what the gifts are
+worth, the choice Achilles has between a long life and a lasting name, the Prayers who limp after
+Ruin, the story of Meleager, and why the poem speaks of two envoys (lines 182 to 198) when three
+were sent. The numbers jump from 457 to 462, because the manuscripts lack four lines that Plutarch
+quotes. A note there says what they contain, and both translations print them.
+
+Book 9 has its own page. Books 1 and 6 keep their addresses and their text is unchanged; the bar
+above the text leads from one book to the next.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 293 of its 5,093 readings
+corrected in this book and the reason recorded beside each. The annotation is a draft: it was made
+by one model pass and checked by an independent reviewer pass, and no person has yet read it
+through. To try it, open the Iliad, choose Book 9, and go to line 186, where the envoys find Achilles
+singing to the lyre, or line 410 for his choice of two fates.
+
 ### Chaucer: the Miller's Prologue and Tale
 
 The Miller's Prologue and Tale from the Canterbury Tales is in the library, whole: all 746 lines,
@@ -105,9 +186,6 @@ corrected in this book and the reason recorded beside each. The annotation is a 
 by one model pass and checked by an independent reviewer pass, and no person has yet read it
 through. To try it, open the Iliad, choose Book 6, and go to line 146 for the generations of leaves
 or line 466 for the helmet that frightens the child.
-books, and the notes on Sappho give the modern number for most fragments. The annotation is a
-draft made by one model pass and checked by an independent reviewer pass, and no person has yet
-read it through. To try it, search the library for Sappho or Tyrtaeus.
 
 ### Chaucer: the General Prologue of the Canterbury Tales
 
