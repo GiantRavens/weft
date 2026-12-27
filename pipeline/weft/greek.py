@@ -698,19 +698,22 @@ def scan_line(words: list[str], name: str, quantities: dict | None = None, detai
 # hexameter scanner, with tragedy's rules in place of Homer's: no epic correption, no digamma, no metrical
 # lengthening; a short vowel before a stop and a liquid inside a word may be short or long (Attic
 # correption), before such a pair opening the next word it is short, and β γ δ before λ μ ν always make
-# position. An α, ι or υ the spelling and the quantity table leave open may be either.
+# position. Inside a word the light reading before a stop and a liquid is preferred, slightly, as the usual one.
+# A final short vowel before a word that begins with ῥ may count as long (τί δὲ ῥυθμίζεις), and μή runs into
+# a following εἰ- (μὴ εἰδέναι).
+# An α, ι or υ the spelling and the quantity table leave open may be either.
 #
 # Resolution: a long place (2, 4, 6, 8, 10) may be two shorts, at a cost, more at the tenth place and
 # more again when the two shorts lie in different words. The first anceps may be two shorts (an anapaest
 # in the first foot); the anceps of the second and third metron only inside a word that begins with a
 # capital (a proper name). The cheapest reading wins, and what it leaned on is reported. An anceps is
 # written by its syllable, long or short, and as × where the syllable itself could be either.
-TRIMETER_VERSION = "0.1"
+TRIMETER_VERSION = "0.1"       # the last three rules above came with the Antigone; no scan of the Ajax changed by them
 TRIMETER_COST = {
     "resolution": 1.0, "resolution-tenth": 1.6, "resolution-split": 1.0,
     "anapaest-first-foot": 1.2, "anapaest-name": 2.2,
     "synizesis-assumed": 1.5, "synecphonesis": 0.5, "internal-correption": 1.5,
-    "dichronon-long": 0.05, "mcl-initial-long": 2.5,
+    "dichronon-long": 0.05, "mcl-initial-long": 2.5, "mcl-inside-long": 0.1, "before-rho-long": 0.05,
 }
 TRIMETER_FLAGGED = {"internal-correption", "mcl-initial-long"}
 _VOICED, _NASAL_L = set("βγδ"), set("λμν")
@@ -741,13 +744,15 @@ def _trimeter_options(n: dict, last: bool) -> dict:
         if len(cons) == 2 and cons[0][1] in STOPS and cons[1][1] in LIQUIDS \
                 and not (cons[0][1] in _VOICED and cons[1][1] in _NASAL_L) and cons[0][0] == cons[1][0]:
             if cons[0][0] == wi:          # inside the word: either weight
-                return {"S": (0, "mcl"), "L": (0, "mcl")}
+                return {"S": (0, "mcl"), "L": (TRIMETER_COST["mcl-inside-long"], "mcl")}
             if length == "unknown":       # ἡμέρα κλίνει: the vowel's own length decides, and it is not known
                 return {"S": (0, "dichronon"), "L": (TRIMETER_COST["dichronon-long"], "dichronon")}
             return {"S": (0, None), "L": (TRIMETER_COST["mcl-initial-long"], "mcl-initial-long")}
         return {"L": (0, None)}
     if length == "unknown":
         return {"S": (0, "dichronon"), "L": (TRIMETER_COST["dichronon-long"], "dichronon")}
+    if len(cons) == 1 and cons[0][1] == "ρ" and cons[0][0] != wi:      # τί δὲ ῥυθμίζεις
+        return {"S": (0, None), "L": (TRIMETER_COST["before-rho-long"], "before-rho")}
     return {"S": (0, None)}
 
 
@@ -819,10 +824,11 @@ def scan_trimeter(words: list[str], quantities: dict | None = None, detail: bool
     ``detail``, a third item: for each of the twelve places, the index of the word its first syllable
     belongs to (so a verse divided between speakers can be divided too)."""
     words = [w.lstrip(ELISION_MARKS) or w for w in words]          # prodelision: ʼστι
-    # a long final vowel run into the next word's οὐ (synecphonesis) is tried as one fused word
+    # a long final vowel run into the next word's οὐ, or μή into an εἰ- (synecphonesis), is tried as one fused word
     variants = [(words, list(range(len(words))), set())]
     for i in range(len(words) - 1):
-        if _bare(words[i]) in _SYNECPHONESIS and _bare(words[i + 1]).startswith("ου"):
+        if (_bare(words[i]) in _SYNECPHONESIS and _bare(words[i + 1]).startswith("ου")
+                or _bare(words[i]) == "μη" and _bare(words[i + 1]).startswith("ει")):
             fused = words[:i] + [words[i] + ud.normalize("NFC", "".join(
                 c for c in ud.normalize("NFD", words[i + 1]) if c not in (PSILI, DASIA)))] + words[i + 2:]
             nv = len([x for x in nuclei_split(letters(words[i])) if isinstance(x, list)])

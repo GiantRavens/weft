@@ -9,6 +9,84 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Sophocles: the Antigone, whole
+
+Sophocles' Antigone is in the library, complete, from the two sisters before dawn to Creon's return
+with the body of his son. It is the second Greek play here, after the Ajax. Every word has its sound
+in Attic Greek of the 5th century BC, a gloss, its dictionary form and its grammar, and the lines
+carry R. C. Jebb's prose translation of 1904.
+
+Antigone's two brothers have killed each other in a war for Thebes. Creon, the new king, buries one
+and orders that the other be left for the birds, and Antigone buries him anyway. 292 notes explain
+the people, the gods, the staging and the words with a second sense. The longer ones cover what
+Greeks owed the dead, the song on man and its hard word deinos, the unwritten laws, the lines on a
+brother and a husband that some editors have doubted, and a line that the manuscripts give
+to Ismene and this edition to Antigone. A note that states a fact from outside the play names
+its source.
+
+The page names the speaker above each speech, and sets chanted and sung lines in from the margin.
+Under each spoken line is its meter, the iambic trimeter. The songs have no meter row.
+
+The Greek is Francis Storr's text of 1912. In 17 places the electronic file differed from the printed
+page, and the page is followed. Dictionary form and grammar come from the Perseus treebank, with
+273 words corrected or supplied. The glosses, corrections and notes were made by one model pass and
+checked by an independent reviewer pass, and no person has yet read them through. To try it, open the
+library and search for Antigone, or go to line 450 for her answer to Creon.
+
+### The Passion of Perpetua and Felicity, whole
+
+The library now has the Passion of Perpetua and Felicity, the account of a group of Christians put to
+death at Carthage about the year 203. Eight of its twenty-one chapters are the diary that Vibia
+Perpetua, one of them, wrote in prison. She was about twenty-two and was nursing a baby. It is one of
+the earliest texts by a Christian woman that has come down to us. The page has the whole Latin text,
+3,455 words, and every word has its sound, a gloss, its dictionary form and its grammar.
+
+The account names three writers, and each chapter's title says whose words it is given as: Perpetua's,
+those of her teacher Saturus, or those of an editor who joined them and told the end. Most scholars
+accept Perpetua's part as her own; Saturus's is more in doubt, and a note says so. The
+Latin is Armitage Robinson's edition of 1891, read from images of its pages. Robert Wallis's
+translation of 1885 stands under the whole text. Herbert Bindley's of 1900, made from Robinson's Latin,
+stands under the chapters he translated. The notes explain Perpetua's four visions and Saturus's one, the trial, the games and the
+points that are still open, such as who the editor was. Each names the source it rests on.
+
+The sound is the classical pronunciation of Rome, the nearest the library has. It is about two hundred
+years too old for Perpetua, and the page says what it leaves out of the Latin spoken in Africa. The
+annotation is a draft: it was made by one model pass and checked by an independent reviewer pass,
+and no person has yet read it through. To try it, open the work and begin at chapter 3, where the
+diary starts, or go to chapter 4 for the vision of the ladder.
+
+### Chaucer: the Wife of Bath's Prologue and Tale
+
+The Wife of Bath's Prologue and Tale from the Canterbury Tales is in the library, whole: all 1,264
+lines, from her defense of her five marriages to the knight who must learn what women most desire.
+Every word has its sound as Londoners likely said it about 1390, a gloss, its dictionary form and
+its grammar. The lines carry Tatlock and MacKaye's prose translation of 1912.
+
+The Wife argues from books, and most readers now do not know those books. The notes show where she
+quotes Paul and Solomon, where she turns Saint Jerome's letter against marriage to her own use, and
+who the women are in the book of wicked wives that her fifth husband reads aloud. In the tale they
+follow the speech on true nobility to Dante and Boethius, and show what she changes in Ovid's story
+of Midas. The work has 1,091 notes, and those that state a fact from outside the poem name the
+source it was looked up in, most often Walter Skeat's commentary of 1894.
+
+The translation of 1912 leaves out some of the Wife's plainest lines about sex and softens others.
+The glosses give Chaucer's words plainly, and 36 notes mark the places where the translation leaves
+lines out or softens them.
+
+Lines carry their standard numbers, 1 to 1264 in Group D of the Tales, so a line here has the same
+number as in Skeat's edition. Each line shows its syllable count. All but thirteen
+count ten: twelve open on the stress with nine, and line 575 runs one over. Lines
+575 to 584 are missing from most of the manuscripts Skeat printed from, and three shorter passages
+from some of them; a note at each says so.
+
+The text is Skeat's of 1894, checked letter for letter against the Wikisource transcription. A
+comparison with a scan of the printed book found thirteen places where the transcription had
+slipped, and the edition follows the page. One changes the sense: at line 1108 the page has "bere",
+bear, and the transcription had "here". The annotation is a draft. Each batch of lines was
+annotated by one model pass and checked by an independent reviewer pass, and no person has yet read
+it through. To try it, open the library and search for Wife of Bath, or go to line 857 for the start
+of the tale.
+
 ### Homer's rhythm marks, corrected
 
 Some of the marks that show how a line of Homer is sounded were wrong, and are now corrected. They were
@@ -43,6 +121,9 @@ medieval lore; that idea is modern. The dress law of 1363, which the note on the
 was dropped the year after it was made. The checking was done by a model, mostly in Walter Skeat's
 notes and the first Oxford dictionary, so it does not reflect recent scholarship. To see it, open
 either work, choose a word with a dotted underline and read its note.
+
+The sound of a few common words was wrong as well and is corrected in all three works: two and who now
+have the open o of so and go, which is how Chaucer rhymes two, and there begins like ther.
 
 ### The whole of Odyssey book 9
 

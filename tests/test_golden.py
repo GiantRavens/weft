@@ -1426,6 +1426,26 @@ def test_chaucer_millers_tale_checks():
     assert gap and gap[0]["text"] == "* * * * *"
     notes = yaml.safe_load((REPO / "texts/chaucer-millers-tale/notes/millers-tale.yaml").read_text())
     assert any(n["attach"] == "ct.mit.3716" and "leaves out lines 3716 to 3759" in n["text"] for n in notes)
+def test_chaucer_wife_of_bath_checks():
+    """The Wife of Bath's Prologue and Tale pass their check, and every line carries its Fragment D number."""
+    r = check.run(REPO, "chaucer-wife-of-bath")
+    assert r["ok"], r["problems"]
+    data = yaml.safe_load((REPO / "texts/chaucer-wife-of-bath/gen/sections.yaml").read_text())
+    lines = data["lines"]
+    assert len(lines) == 1264 and all(l.get("metre") for l in lines)
+    by = {l["id"]: l for l in lines}
+    assert lines[0]["id"] == "ct.wbp.1" and lines[0]["text"] == "'Experience, though noon auctoritee"
+    # the prologue ends at 856 and the tale goes on with the fragment's count
+    assert lines[855]["id"] == "ct.wbp.856" and lines[856]["id"] == "ct.wbt.857" and lines[-1]["id"] == "ct.wbt.1264"
+    # the printed readings, where the transcription slipped
+    assert by["ct.wbp.108"]["text"] == "Bad nat every wight he sholde go selle"
+    assert "woot thy pacience" in by["ct.wbp.849"]["text"]
+    assert " bere yow" in by["ct.wbt.1108"]["text"]
+    # a dash joined to two words divides them and is not part of a word's sound
+    assert "that,—as" in by["ct.wbp.104"]["text"]
+    # the translation of 1912 leaves lines out, and notes say so
+    notes = yaml.safe_load((REPO / "texts/chaucer-wife-of-bath/notes/wife-of-bath.yaml").read_text())
+    assert any(n["attach"] == "ct.wbp.115" and "leaves out lines 115 to 134" in n["text"] for n in notes)
 def test_greek_scan_line_other_measures():
     """The declared measures beside the hexameter: pentameter, Sapphic line, adonic, and their failures."""
     from weft import greek
@@ -1476,6 +1496,9 @@ def test_trimeter_scanner():
         ("νῦν δʼ εἰμὶ δούλη· θεοῖς γὰρ ὧδʼ ἔδοξέ που", "——◡—|——◡—|◡—◡×", ["metre-synizesis-assumed"]),
         # an anapaest past the first foot is allowed to a name only: Λᾱομέδοντος
         ("βασίλεια, Λαομέδοντος· ἔκκριτον δέ νιν", "◡◡—◡—|◡◡—◡—|×—◡×", ["metre-anapaest-first-foot", "metre-anapaest-name"]),
+        # a short final vowel may count as long before ῥ-, and μή runs into εἰ- (Antigone 318, 33)
+        ("τί δὲ ῥυθμίζεις τὴν ἐμὴν λύπην ὅπου;", "×—◡—|——◡—|×—◡×", []),
+        ("καὶ δεῦρο νεῖσθαι ταῦτα τοῖσι μὴ εἰδόσιν", "——◡—|——◡—|×—◡×", ["metre-synecphonesis"]),
     ]:
         metre, fl = scan(text)
         assert (metre, sorted(c for c, _ in fl)) == (want, sorted(flags)), text
@@ -1506,6 +1529,14 @@ def test_tei_drama_reader(tmp_path):
     assert [meta[n]["stanza"] for n, _ in lines] == ["a", "a", "a", "b", "b", "b"] and meta["2"]["bracketed"]
     assert meta["5"].get("other_voice") and not meta["4"].get("other_voice")
     assert probs == ["speaker-unnamed:Κῆρυξ", "line-number-missing-or-repeated:5", "part-start-not-a-line:9"]
+    # stated delivery, a correction from the printed page, and a transcriber's note inside a verse
+    x.write_text(x.read_text().replace("πόλλʼ ἄγαν.", "πόλλʼ<note>sic</note>ἄγαν."), encoding="utf-8")
+    spec["delivery"] = [{"first": 4, "as": "spoken"}, {"first": 5, "last": 8, "as": "lyric"}]
+    spec["corrections"] = [{"at": "4", "file": "κλεινὰ", "print": "κλεινὴ", "page": 1}, {"at": "3", "file": "ὦ", "print": "ἦ", "page": 1},
+                           {"at": "7", "file": "ὦ", "print": "ἦ", "page": 1}]
+    lines, meta, probs = draft.drama_lines(x, spec)
+    assert dict(lines)["1b"] == "πόλλʼ ἄγαν." and dict(lines)["4"] == "ὦ κλεινὴ" and meta["4"]["delivery"] == "spoken"
+    assert {"edition-correction-not-found:3 ὦ", "edition-correction-not-a-line:7", "delivery-not-a-run-of-lines:5-8 lyric"} <= set(probs)
 
 
 def test_sophocles_ajax():
@@ -1537,6 +1568,40 @@ def test_sophocles_ajax():
             assert not (metre.split("|")[2][0] == "—" and st[8] != st[9] and st[7] == st[8]), l["text"]
             scanned += 1
     assert scanned == 1004
+
+
+def test_sophocles_antigone():
+    """The Antigone whole: every line under its standard number, the printed page's readings where the file departs
+    from it, sung stanzas told from spoken verse in the last scene, and a scan that keeps Porson's law."""
+    work = REPO / "texts/sophocles-antigone"
+    r = check.run(REPO, "sophocles-antigone")
+    assert r["ok"], r["problems"]
+    if sources_present(work):
+        before = (work / "gen/lines.yaml").read_text()
+        report = draft.run(work)
+        assert (work / "gen/lines.yaml").read_text() == before, "draft output changed: review the diff, then commit the new gen"
+        assert not report["failures"], report["samples"]
+    lines = {l["id"]: l for l in yaml.safe_load((work / "gen/lines.yaml").read_text())["lines"]}
+    assert len(lines) == 1257 and sum(len(l["tokens"]) for l in lines.values()) == 7360
+    assert lines["ant.1"]["text"].startswith("ὦ κοινὸν αὐτάδελφον") and lines["ant.1"]["speaker"] == "Antigone"
+    assert "ant.1353" in lines and len({l["stanza"] for l in lines.values()}) == 14
+    assert lines["ant.572"]["speaker"] == "Antigone"                             # Ismene in the manuscripts
+    assert "ἀντιπάλου" in lines["ant.125"]["text"] and "κοπὶς" in lines["ant.602"]["text"]      # as Storr prints
+    assert [lines[f"ant.{n}"]["delivery"] for n in (100, 162, 333, 531, 876, 1271, 1301, 1353)] == \
+        ["lyric", "spoken", "lyric", "spoken", "lyric", "lyric", "spoken", "chanted"]
+    assert not any(l.get("metre") for l in lines.values() if l["delivery"] != "spoken")
+    table = dict(Q)
+    table.update(yaml.safe_load((REPO / "pipeline/weft/data/grc_quantities_antigone.yaml").read_text()))
+    scanned = 0
+    for l in lines.values():
+        if l["delivery"] == "spoken" and l.get("metre"):
+            metre, _, st = greek.scan_trimeter(l["text"].split(), table, detail=True)
+            assert metre == l["metre"], l["text"]
+            assert not (metre.split("|")[2][0] == "—" and st[8] != st[9] and st[7] == st[8]), l["text"]
+            scanned += 1
+    assert scanned == 912                                                        # all but the two cries, 323 and 1048
+
+
 def test_iliad_books_one_six_and_nine():
     """The Iliad holds three whole books, each on its own page: book 1 as it was, and books 6 (529 lines) and 9 (709)
     with every word glossed, their translations in files of their own, and the lines the scanner leaves open settled."""
@@ -1649,6 +1714,22 @@ def test_treebank_lines_read_past_a_sentence_with_no_citation(tmp_path):
         w("δ", "n--------", "9.3"), w("ε", "n--------", "9.1")])) + "</treebank>")
     got = load_lines(f, 9, 1, 2)
     assert [[x["form"] for x in got[k]] for k in ("9.1", "9.2")] == [["α"], ["γ"]]      # and still stops after the last line
+
+
+def test_passio_perpetuae_checks():
+    """The Passion passes its check, its lines carry the standard sentence numbers, and the chapter titles say whose words they are."""
+    r = check.run(REPO, "passio-perpetuae")
+    assert r["ok"], r["problems"]
+    work = REPO / "texts/passio-perpetuae"
+    lines = yaml.safe_load((work / "gen/sections.yaml").read_text())["lines"]
+    assert len(lines) == 152 and sum(len(l["tokens"]) for l in lines) == 3455
+    by = {l["id"]: l for l in lines}
+    assert by["perp.4.3"]["text"].startswith("uideo scalam aeream mirae magnitudinis")
+    titles = [s["title"].split(":")[0] for s in yaml.safe_load((work / "edition.yaml").read_text())["sections"]]
+    assert titles == ["Editor"] * 2 + ["Perpetua's diary"] * 8 + ["Saturus's vision"] * 3 + ["Editor"] * 8
+    # one spelling, two forms: "non in nostra esse potestate" is ablative, "libertas nostra" nominative
+    say = lambda line, word: [t["sound"]["classical"]["ipa"] for t in by[line]["tokens"] if t["surface"] == word]
+    assert say("perp.5.6", "nostra") == ["ˈnɔs.traː"] and say("perp.18.5", "nostra") == ["ˈnɔs.tra"]
 
 
 def test_readme_counts_the_works():

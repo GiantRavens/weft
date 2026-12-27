@@ -441,10 +441,17 @@ edition:
   parts:                       # each runs to the line before the next
     - {id: prologue, first: 1, title: "Prologue (1–133): Athena, Odysseus, Ajax"}
   speakers: {Ἀθήνα: Athena}    # the edition's label: the name the page shows
+  delivery:                    # optional: where the file's divisions give the wrong delivery for a run of lines
+    - {first: 531, last: 581, as: spoken}
+  corrections:                 # optional: where the transcription departs from the page it was made from
+    - {at: "125", file: "ἀντιπάλῳ", print: "ἀντιπάλου", page: 324}
 treebank:
   format: agdt-stream          # matched in order, not by line citation
   differences:                 # take: false when it is another word, which is then parsed by hand
     - {at: aj.645.1, treebank: δίων, take: false, why: "..."}
+    - {at: ant.591.4, treebank: "", take: false, why: "..."}   # empty: the treebank has no word there
+  extra:                       # optional: words the treebank has and the edition lacks, by the line they precede
+    - {before: ant.1335, words: "μέλειν"}
 metre: trimeter                # scans the spoken verses
 ```
 
@@ -452,7 +459,8 @@ A line in `gen/lines.yaml` then carries `stanza` and `stanza_title` (its part), 
 `speaker_printed` on the first line of each speech, `delivery` (`spoken`, `chanted` for anapaests, `lyric`
 for sung verses), `bracketed: true` for a verse the editor brackets, and `gap: true` for a marked loss. The page names the
 speaker above the speech and sets chanted and sung lines in from the margin. An unnamed speaker, a missing or
-repeated line number and a part that begins at no line are reported by the draft.
+repeated line number and a part that begins at no line are reported by the draft, and so is a correction, a
+delivery or a treebank entry that matches nothing.
 
 ## Meter
 

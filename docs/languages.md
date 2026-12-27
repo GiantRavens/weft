@@ -81,6 +81,7 @@ shows no invitation.
 | | | Li Bai | tang (first), mandarin, cantonese | medium |
 | Sahidic Coptic | `coptic` | Gospel of Mark 1 | sahidic (first), bohairic | medium |
 | Latin | `latin` | Ovid, Res Gestae | classical (first), ecclesiastical | medium |
+| | | Passion of Perpetua and Felicity (about 203) | classical (first, as the nearest to Carthage), ecclesiastical | medium |
 | | | Bede, Ecclesiastical History I.15 (731) | classical (first, as Northumbrian book Latin), ecclesiastical | medium |
 | | | Bayeux Tapestry | anglo-norman (first), classical | medium |
 | | | Henry I's Charter of Liberties | anglo-latin (first), classical | medium |
@@ -98,7 +99,7 @@ shows no invitation.
 | Old Irish | `oldirish` | Pangur Bán | old-irish (only) | low |
 | Middle Welsh | `welsh` | Y Gododdin, Pa gur, Preiddeu Annwn | middle-welsh (only) | low |
 | Old English | `oldenglish` | Beowulf, Cædmon's Hymn | west-saxon (only) | medium |
-| Middle English | `middleenglish` | Chaucer, General Prologue, Miller's Prologue and Tale | london-1390 (only) | medium |
+| Middle English | `middleenglish` | Chaucer, General Prologue, Miller's Prologue and Tale, Wife of Bath's Prologue and Tale | london-1390 (only) | medium |
 | Old Norse | `norse` | Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða, Grettis saga | old-norse (first), modern-icelandic | medium |
 | | | Snorri, Gylfaginning | old-norse (first), modern-icelandic | medium |
 | Old East Slavic | `oldeastslavic` | Primary Chronicle, 859-862 | orv1100 (first), ru | low |
@@ -300,7 +301,11 @@ place resolved into two shorts, an anapaest in the first foot (elsewhere only in
 together, a diphthong shortened inside a word (τοιοῦτος). It reports each such licence. All 1,004 undivided spoken
 trimeters of the Ajax fit, none breaks Porson's law, which the scanner does not use, and a second model
 pass scanned 93 by hand and found one wrong, a long alpha since added to the table
-(`grc_quantities_ajax.yaml`) with the others of its kind. Sung and chanted verse is not scanned.
+(`grc_quantities_ajax.yaml`) with the others of its kind. The Antigone added three small rules: a light reading
+is preferred, slightly, before a stop and a liquid inside a word; a final short vowel may count as long before ῥ
+(τί δὲ ῥυθμίζεις); and μή runs into a following εἰ- (μὴ εἰδέναι). No scan of the Ajax changed by them. All 912
+spoken trimeters of the Antigone fit, and none breaks Porson's law (`grc_quantities_antigone.yaml`). Sung and
+chanted verse is not scanned.
 
 **Where it is weakest.**
 - Vowel length of α ι υ. A form in a hand quantity table takes its length from there. A form no table
@@ -445,7 +450,7 @@ ending, and a reviewer adds the endings.
 
 | Id | Label | Used by | What it represents |
 |---|---|---|---|
-| `classical` | Classical: restored pronunciation of Cicero's and Ovid's Rome | first for Ovid, the Res Gestae and Bede (relabeled for Northumbria about 731); third for Luther; second elsewhere | after W. S. Allen, *Vox Latina*: c and g hard, v as w, ae as ai, length audible |
+| `classical` | Classical: restored pronunciation of Cicero's and Ovid's Rome | first for Ovid, the Res Gestae, the Passion of Perpetua (relabeled for Carthage about 203; its manifest says what the scheme does not capture) and Bede (relabeled for Northumbria about 731); third for Luther; second elsewhere | after W. S. Allen, *Vox Latina*: c and g hard, v as w, ae as ai, length audible |
 | `ecclesiastical` | Ecclesiastical: Italianate church Latin | second for Ovid and the Res Gestae; second of three for Luther | soft c and g before front vowels, v as v, ae as e, length heard only in stress |
 | `anglo-norman` | As first read: Latin in Normandy and Norman England around 1070 (approximate) | Bayeux Tapestry | c before front vowels ts, g and j dʒ, h silent, u as French u, s between vowels z |
 | `danish-medieval` | As first read: Latin in Denmark around 1200 (approximate) | Saxo, Gesta Danorum (Holder 1886) | c before front vowels s, ti before a vowel s (Holder writes ci), g hard, consonantal u and w v, qu kv, h sounded but k in michi, th t, length heard only in stress |
@@ -682,20 +687,20 @@ declared in the edition (`extra: true`) and reported, not flagged.
 
 **Where it is weakest.** Open against close long e and o: readers and handbooks disagree on single
 words, and Chaucer himself rhymes the two now and then (the Prologue has twelve couplets that do
-not rhyme exactly as reconstructed and the Miller's Prologue and Tale eleven; they are left as they are). Whether a final -e was sounded in
+not rhyme exactly as reconstructed the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are). Whether a final -e was sounded in
 a given line is decided by the count, and a line can often be made to scan in two ways. Stress
 inside the line is not checked by the build, only the number of syllables; the Prologue was
-swept once for words whose stress fell off the beat, and nine were left as real inversions; the Miller's Prologue and Tale was swept the same way, and twelve were left. French words are stressed where the
+swept once for words whose stress fell off the beat, and nine were left as real inversions; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left. French words are stressed where the
 rhyme or the count asks (vertú, licóur, coráge), which is a judgment in mid-line. A word not in
-the lexicon is spelled out letter by letter and reported `pron-not-in-lexicon`; the Prologue
-and the Miller's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
+the lexicon is spelled out letter by letter and reported `pron-not-in-lexicon`; the General Prologue,
+the Miller's Prologue and Tale and the Wife of Bath's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
 Chaucer's rhymes on "to thee" suggest, and voiceless elsewhere; the change was under way and a
 reader of 1390 may have said either.
 
 **What a specialist could improve.** The lexicon's long e and o, entry by entry; the 288 hand
-marks in the Prologue's edition and the 236 in the Miller's; a foot-by-foot scansion in place of the count; a second scheme
-for a later or a northern reading. The lexicon (2,689 spellings) covers the General Prologue and the Miller's Prologue and Tale only: each new tale
-needs its new words added. A spelling shared by two words (see for the verb and for the sea, dede for deed and for dead) has one
+marks in the Prologue's edition the 236 in the Miller's and the 549 in the Wife of Bath's; a foot-by-foot scansion in place of the count; a second scheme
+for a later or a northern reading. The lexicon (3,722 spellings) covers the General Prologue, the Miller's Prologue and Tale and the Wife of Bath's Prologue and Tale only: each new tale
+needs its new words added. A spelling shared by two words (see for the verb and for the sea, dede for deed and for dead, sone for son and for soon) has one
 entry, and the other word is given its sound line by line in the edition.
 
 ## Old Norse

@@ -1,0 +1,54 @@
+work: chaucer-wife-of-bath
+title: "The Canterbury Tales: The Wife of Bath's Prologue and Tale"
+author: "Geoffrey Chaucer (c. 1343–1400)"
+language: enm
+kind: poetry
+wikipedia: {title: "The Wife of Bath's Tale", match: work}
+prefix: ct                            # ct.wbp.<line>, ct.wbt.<line>[.<token>]: the line number is the standard one (Skeat's D 1-1264)
+urn: urn:weft:enm:chaucer.canterbury-tales.wife-of-bath   # Weft-local identifier
+unit: section
+section_noun: part
+pilot: {sections: ["wbp", "wbt"]}
+written: {year: 1390, display: "c. 1387–1400", label: "Chaucer began the Canterbury Tales about 1387 and left them unfinished at his death in 1400"}
+status: phase-0
+extent: {is: section, of: "the Wife of Bath's Prologue and Tale, all 1,264 lines (Fragment D, 1-1264); the Canterbury Tales run to about 17,000 lines of verse and two tales in prose"}
+edition:
+  id: skeat1894
+  name: "The Complete Works of Geoffrey Chaucer, edited by Walter W. Skeat, volume 4, The Canterbury Tales: Text (Oxford: Clarendon Press, 1894), Group D, The Wife of Bath's Prologue and The Tale of the Wyf of Bathe, as transcribed on English Wikisource"
+  format: weft-edition
+  file: edition.yaml
+  license: "public domain (1894; Skeat died in 1912); Wikisource transcription CC BY-SA 4.0; Weft token division CC BY-SA 4.0"
+treebank: null                        # no openly licensed treebank of the Canterbury Tales; the annotation is Weft's own, draft
+schemes: [london-1390]
+scheme_labels:
+  london-1390: "London English as Chaucer and his first hearers likely spoke it, about 1390 (approximate)"
+sources_extra:
+  - id: ws-skeat-wife
+    name: "English Wikisource, 'Canterbury Tales (ed. Skeat)/Wife of Bath', revision 12478343"
+    file: sources/ws-skeat-wife.txt
+    url: "https://en.wikisource.org/w/index.php?oldid=12478343&action=raw"
+    sha256: c03f4076f92079863e137c0118a85a64f4fd18a53b6e80d429e9cdee82d79ffa
+    license: "Wikisource CC BY-SA 4.0"
+    license_url: "https://en.wikisource.org/wiki/Wikisource:Copyright_policy"
+translations:
+  - id: tatlock-mackaye1912
+    translator: John S. P. Tatlock and Percy MacKaye
+    year: 1912
+    form: "prose, close to Chaucer's wording and order but with some of the bawdy lines left out or softened, The Complete Poetical Works of Geoffrey Chaucer, Now First Put into Modern English (New York: Macmillan, 1912); Project Gutenberg eBook 79952"
+    license: public-domain
+    license_url: https://www.gutenberg.org/policy/license.html
+    file: sources/tatlock-mackaye1912.txt
+    url: https://www.gutenberg.org/cache/epub/79952/pg79952.txt
+    sha256: d7ab5559eb9e65abd4fc7ef47eb4b639f802cd5e6dd2656a7d8c87e61bc6d55e
+sound_confidence: medium
+predicted_gaps:
+  - "the translation of 1912 is expurgated: it leaves out or softens some of the Wife's plainest words without marking the place; each such line carries a note, and the glosses give Chaucer's words plainly"
+  - "the London English of about 1390 is reconstructed from spelling, rhyme, the sources of each word and later sound changes; which long e or o a word has (open or close) is a judgment, word by word, and readers differ"
+  - "final -e is sounded unless the next word begins with a vowel or a weak h; where the line needs otherwise the edition marks the token, and another reader may scan a line differently"
+  - "the meter is counted, not scanned foot by foot: a line is ten syllables, or nine when it opens on the stress, with an unstressed eleventh allowed at the end"
+  - "lemma, grammar and gloss were annotated by one model pass and checked by an independent reviewer pass; they are a draft that no person has read through, and no treebank stands behind them"
+  - "Skeat's text of 1894 is not the text of modern editions (the Riverside Chaucer follows the Hengwrt and Ellesmere manuscripts more closely); his spelling is regularised and he prints I for J"
+  - "Skeat prints lines that only some manuscripts have (575-584, 609-612, 619-626, 717-720), from the Ellesmere manuscript and others; a note at each place says so"
+  - "the notes rest mostly on Skeat's commentary of 1894 and other older books, with the ancient and medieval texts they point to; they do not survey recent scholarship"
+  - "the Wikisource page writes every quotation mark as a straight one where Skeat's page has curved ones; the edition follows the transcription"
+  - "Tatlock and MacKaye translate in prose and reorder within the sentence, so a span of the translation covers one to several lines"

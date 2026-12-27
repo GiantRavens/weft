@@ -1,0 +1,170 @@
+work: sophocles-antigone
+title: "Antigone"
+author: Sophocles (c. 496–406 BC)
+language: grc
+kind: poetry
+wikipedia: {title: "Antigone (Sophocles play)", match: work}
+prefix: ant                      # ant.<line>[.<token>]: the line number is the one every edition cites (Brunck's numbering, as Storr prints it)
+urn: urn:cts:greekLit:tlg0011.tlg002
+unit: section
+section_noun: part
+written: {year: -441, display: "c. 441 BC", label: "first played at Athens, probably in 442 or 441 BC; the date is not recorded, and rests on an ancient report that its success led to the election of Sophocles as a general for the war with Samos in 440"}
+status: phase-0
+extent: {is: whole, of: "the whole play, 1,353 lines in the standard numbering (1,257 printed verses)"}
+edition:
+  id: perseus-grc2
+  name: "Perseus perseus-grc2, the Greek text of Francis Storr's Loeb edition (Sophocles, vol. 1, London and New York, 1912)"
+  format: tei-drama
+  file: sources/perseus-grc2.xml
+  url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0011/tlg002/tlg0011.tlg002.perseus-grc2.xml
+  sha256: 4178a17aac2e0aa4445819c055ae6499456edd2eabde207a27cdb5af47930c44
+  license: "Storr's text (1912) is public domain; the Perseus transcription CC BY-SA 4.0"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  terms: https://github.com/PerseusDL/canonical-greekLit#license
+  # the parts of the play, each from its first line to the line before the next part; the file prints 332 and
+  # 333 as one line under the number 333, and 582 and 583 as one under 583
+  parts:
+    - {id: prologue, first: 1, title: "Prologue (1–99): Antigone, Ismene"}
+    - {id: parodos, first: 100, title: "Parodos (100–161): the entry of the Chorus"}
+    - {id: episode-1, first: 162, title: "First episode (162–331): Creon, the Guard"}
+    - {id: stasimon-1, first: 333, title: "First stasimon (332–383): the ode on man"}
+    - {id: episode-2, first: 384, title: "Second episode (384–581): the Guard, Antigone, Creon, Ismene"}
+    - {id: stasimon-2, first: 583, title: "Second stasimon (582–630): the house of Labdacus"}
+    - {id: episode-3, first: 631, title: "Third episode (631–780): Creon and Haemon"}
+    - {id: stasimon-3, first: 781, title: "Third stasimon (781–805): the hymn to Love"}
+    - {id: kommos, first: 806, title: "Kommos (806–882): the lament of Antigone"}
+    - {id: episode-4, first: 883, title: "Fourth episode (883–943): Antigone led away"}
+    - {id: stasimon-4, first: 944, title: "Fourth stasimon (944–987): Danae, Lycurgus, Cleopatra"}
+    - {id: episode-5, first: 988, title: "Fifth episode (988–1114): Tiresias"}
+    - {id: stasimon-5, first: 1115, title: "Fifth stasimon (1115–1154): the hymn to Dionysus"}
+    - {id: exodos, first: 1155, title: "Exodos (1155–1353): the Messenger, Eurydice, Creon"}
+  # The transcription departs from the printed page in these places, several of them words of Jebb's text left
+  # standing; each was read on the page image of the 1912 book (Internet Archive, sophocleswitheng01soph).
+  # At 1137 the last letter of the word is broken in 1912 and clear in the printing of 1916.
+  corrections:
+    - {at: "125", file: "ἀντιπάλῳ", print: "ἀντιπάλου", page: 324}
+    - {at: "215", file: "σκοποὶ νῦν", print: "σκοποί νυν", page: 330}
+    - {at: "221", file: "γʼ, οὗτος", print: "γʼ οὗτος", page: 330}
+    - {at: "229", file: "μενεῖς", print: "μένεις", page: 330}
+    - {at: "230", file: "ἀλγύνει", print: "ἀλγυνεῖ", page: 330}
+    - {at: "356", file: "ὀργὰς", print: "ἀγορὰς", page: 340}
+    - {at: "391", file: "ἀπειλαῖς αἷς ἐχειμάσθην τότε", print: "ἀπειλαῖς, αἷς ἐχειμάσθην τότε,", page: 344}
+    - {at: "444", file: "ᾖ", print: "ᾗ", page: 348}
+    - {at: "493", file: "πρόσθεν, ᾑρῆσθαι", print: "πρόσθεν ᾑρῆσθαι", page: 350}
+    - {at: "581", file: "τὸν, Ἅιδην", print: "τὸν Ἅιδην", page: 360}
+    - {at: "602", file: "κόνις", print: "κοπὶς", page: 360}
+    - {at: "693", file: "οἷʼ, ὀδύρεται", print: "οἷʼ ὀδύρεται", page: 366}
+    - {at: "702", file: "τιμιώτερον,", print: "τιμιώτερον.", page: 368}
+    - {at: "731", file: "κελεύσαιμʼ, εὐσεβεῖν", print: "κελεύσαιμʼ εὐσεβεῖν", page: 370}
+    - {at: "1137", file: "πᾶσαι", print: "πασᾶν", page: 400}
+    - {at: "1202", file: "'λέλειπτο", print: "ʼλέλειπτο", page: 406}
+    - {at: "1315", file: "παίσασ'", print: "παίσασʼ", page: 414}
+  # The file sets the spoken scene after the anapaests of 526 to 530 inside their division. In the last scene
+  # its divisions run Creon's sung stanzas and the spoken verses between them together: the two are told apart
+  # here by their meter and by the matching of stanza to stanza.
+  delivery:
+    - {first: 531, last: 581, as: spoken}
+    - {first: 876, last: 882, as: lyric}
+    - {first: 1270, as: spoken}
+    - {first: 1271, last: 1276, as: lyric}
+    - {first: 1278, last: 1283, as: spoken}
+    - {first: 1293, as: spoken}
+    - {first: 1294, last: 1300, as: lyric}
+    - {first: 1301, last: 1305, as: spoken}
+    - {first: 1306, last: 1311, as: lyric}
+    - {first: 1312, last: 1316, as: spoken}
+    - {first: 1317, last: 1325, as: lyric}
+    - {first: 1326, last: 1327, as: spoken}
+    - {first: 1328, last: 1332, as: lyric}
+    - {first: 1334, last: 1338, as: spoken}
+    - {first: 1339, last: 1346, as: lyric}
+  # the speaker labels of the edition, and the English name the page shows for each
+  speakers:
+    Ἀντιγόνη: Antigone
+    Ἰσμήνη: Ismene
+    Χορός: Chorus
+    Κρέων: Creon
+    Φύλαξ: Guard
+    Αἵμων: Haemon
+    Τειρεσίας: Tiresias
+    Ἄγγελος: Messenger
+    Εὐρυδίκη: Eurydice
+    Ἐξάγγελος: Second messenger
+treebank:
+  id: agdt-2.1
+  name: Ancient Greek Dependency Treebank 2.1 (on perseus-grc2)
+  format: agdt-stream
+  file: sources/agdt-antigone.tb.xml
+  url: https://raw.githubusercontent.com/PerseusDL/treebank_data/58190cd0dcd787599e94a623a85357befdc39f77/v2.1/Greek/texts/tlg0011.tlg002.perseus-grc2.tb.xml
+  sha256: 694e23277d51f3489da565fdee4e416f77727cb28d56544eb07bb1fa1dd8954f
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+  terms: https://github.com/PerseusDL/treebank_data#license
+  # words the treebank's file has and the edition lacks: it repeats a line, and it carries over a word
+  extra:
+    - {before: ant.117, words: "ξύν θ̓ ἱπποκόμοις κορύθεσσιν"}
+    - {before: ant.1335, words: "μέλειν"}
+  # words the treebank's text prints otherwise; it stands nearer to Jebb's text than to Storr's in places
+  differences:
+    - {at: ant.71.3, treebank: "ὁποία", why: "the treebank's accent; the same word"}
+    - {at: ant.76.5, treebank: "σοὶ", take: false, why: "the treebank has Jebb's σοὶ"}
+    - {at: ant.80.5, treebank: "προὔχοἰ", why: "the treebank writes the elision mark over the last vowel; the same word"}
+    - {at: ant.110.4, treebank: "γᾷ", why: "the treebank has the Doric form; the same word"}
+    - {at: ant.113.3, treebank: "γᾶν", why: "the treebank has the Doric form; the same word"}
+    - {at: ant.125.3, treebank: "ἀντιπάλῳ", take: false, why: "the treebank has Jebb's dative for Storr's genitive"}
+    - {at: ant.196.7, treebank: "ἐφαγνίσαι", take: false, why: "the treebank has the compound with ἐπί"}
+    - {at: ant.212.4, treebank: "καὶ", take: false, why: "one word in the edition, καὶ and ἐς run together; two in the treebank"}
+    - {at: ant.215.3, treebank: "σκοποὶ", why: "the treebank's accent; the same word"}
+    - {at: ant.215.4, treebank: "νῦν", take: false, why: "the treebank has νῦν, now, for the edition's unaccented νυν, then"}
+    - {at: ant.215.5, treebank: "εἴτε", take: false, why: "the treebank reads the conjunction εἴτε; the edition has the optative of εἰμί"}
+    - {at: ant.217.3, treebank: "ἑτοῖμοι", why: "the treebank's accent; the same word"}
+    - {at: ant.264.3, treebank: "ἑτοῖμοι", why: "the treebank's accent; the same word"}
+    - {at: ant.229.2, treebank: "μενεῖς", take: false, why: "the treebank has the future for the edition's present"}
+    - {at: ant.230.8, treebank: "ἀλγύνει", take: false, why: "the treebank has the present for the edition's future"}
+    - {at: ant.299.4, treebank: "πράγματ’", why: "the treebank does not write the aspirate; the same word"}
+    - {at: ant.356.1, treebank: "ὀργὰς", take: false, why: "the treebank has ὀργὰς, the reading Jebb prints"}
+    - {at: ant.571.4, treebank: "υἱέσι", why: "the edition has the movable nu; the same word"}
+    - {at: ant.591.3, treebank: "βρέμουσιν", why: "the treebank has the movable nu; the same word"}
+    - {at: ant.591.4, treebank: "", take: false, why: "the treebank's text has no δ᾽ here"}
+    - {at: ant.597.9, treebank: "ὕπερ", why: "the treebank's accent; the same word"}
+    - {at: ant.602.2, treebank: "κόνις", take: false, why: "the treebank has κόνις, the reading of the manuscripts"}
+    - {at: ant.654.4, treebank: "αἴδου", why: "the treebank writes it small; the same word"}
+    - {at: ant.687.2, treebank: "μεντἂν", why: "the treebank's accent; the same word"}
+    - {at: ant.803.4, treebank: "δάκρυων", why: "the treebank's accent; the same word"}
+    - {at: ant.823.3, treebank: "λυγρότατον", take: false, why: "the treebank has the neuter for the edition's feminine"}
+    - {at: ant.971.2, treebank: "φινείδαις", why: "the treebank's spelling; the same word"}
+    - {at: ant.982.2, treebank: "ἐρεχθειδᾶν", why: "the treebank's spelling; the same word"}
+    - {at: ant.1102.5, treebank: "δοκεῖς", take: false, why: "the treebank has δοκεῖς, the reading of the manuscripts"}
+    - {at: ant.1195.4, treebank: "ἁλήθεἰ", why: "the treebank writes the elision mark over the last vowel; the same word"}
+    - {at: ant.1269.3, treebank: "σαῖς", why: "the longer form of the dative; the same word"}
+    - {at: ant.1321.3, treebank: "ὅτι", take: false, why: "two words in the edition, one in the treebank"}
+    - {at: ant.1321.4, treebank: "", take: false, why: "two words in the edition, one in the treebank"}
+    - {at: ant.1340.8, treebank: "κἄκτανον", take: false, why: "the treebank reads καὶ ἔκτανον; the edition has the short form of κατέκτανον"}
+metre: trimeter                  # the spoken verses are scanned by weft.greek.scan_trimeter; chanted and sung verses carry no meter
+schemes: [restored, erasmian]
+quantities:
+  - pipeline/weft/data/grc_quantities.yaml
+  - pipeline/weft/data/grc_quantities_antigone.yaml
+translations:
+  - id: jebb1904
+    translator: Richard Claverhouse Jebb
+    year: 1904
+    form: "prose; The Tragedies of Sophocles, translated into English prose (Cambridge University Press, 1904), in the printing of 1917, pages 125 to 172 of the English Wikisource scan, each page proofread there and pinned by revision. The translation first stood beside the Greek in Jebb's edition of the play (1888)"
+    license: public-domain
+    license_url: https://en.wikisource.org/wiki/Tragedies_of_Sophocles_(Jebb_1917)/Antigone
+    file: sources/jebb1917.json
+    url: "https://en.wikisource.org/w/api.php?action=query&prop=revisions&revids=9283060|9283073|6338590|6341045|6341047|6341048|6341149|6341150|6341237|6341240|6341243|6341247|6341251|6342466|6342468|6342471|6342485|6342487|6342516|6342517|6342519|6342521|6342522|6348742|6348743|6348745|6348747|6348750|6349388|6349393|6349399|6349406|6349409|9283081|6349417|6349419|6349420|6340962|6349440|6349441|6349470|6349472|6349473|6349475|6349486|6349488|6349490|6349492&rvprop=ids|content&rvslots=main&format=json&formatversion=2"
+    sha256: 1f4e97e712bf3565200a109a96fa7d04f77a8cae2d739d03cf8419fab358ee50
+    note: "public domain by the translator's death (1905) plus seventy years, and by publication before 1931 in the United States; the Wikisource transcription is CC BY-SA 4.0"
+sound_confidence: medium
+predicted_gaps:
+  - "lemma and grammar are the Perseus treebank's, made by hand by its annotator, with 273 of 7,360 words corrected or supplied in curated/ after every word was read; gloss, corrections and notes were made by one model pass and checked by an independent reviewer model pass, draft"
+  - "the Perseus file keeps Jebb's reading in places where its printed source, Storr's edition of 1912, has another: 17 places were read on images of the 1912 pages and are set right under edition.corrections. The rest of the text was compared with a machine reading of the same pages, which misses some short words and accents, so a slip of that kind may remain"
+  - "the treebank stands on a text nearer to Jebb's: 34 differences are declared under treebank.differences, and the words that are not the same are parsed in curated/"
+  - "the 912 spoken verses are scanned by weft.greek.scan_trimeter and every one fits. Chanted and sung verses have no meter row, and the cries outside the verse (lines 323 and 1048) have none"
+  - "an anceps is marked × where the length of its vowel is known neither from the spelling nor from the quantity tables; the length of alpha, iota and upsilon is read short in the sound row where no source marks it"
+  - "in line 648 the meter needs a long syllable where Storr's print has a short one, the end of φρένας (Jebb prints γʼ after it); the scan row marks the place long"
+  - "the songs keep the edition's Doric alpha and its line division; line numbers skip where Storr prints two old lines as one, so 1,257 printed verses carry the numbers 1 to 1353"
+  - "Storr's text of 1912 is not that of modern editions, and Jebb translates his own text: in a few lines he follows another reading, and the note on the word says so where it matters"
+  - "Jebb's prose reorders within the sentence, so a span of the translation covers one to eleven lines"
+  - "the pitch accent and the sounds are reconstructed Attic of the 5th century BC; how the songs were sung is lost"

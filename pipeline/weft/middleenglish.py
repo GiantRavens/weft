@@ -1,6 +1,6 @@
 """Middle English sound layer (weft.middleenglish): Chaucer's London English, about 1390.
 
-Scope. Two works use this module so far: the General Prologue and the Miller's Prologue and Tale
+Scope. Three works use this module so far: the General Prologue, the Miller's Prologue and Tale, and the Wife of Bath's Prologue and Tale
 of the Canterbury Tales, in Skeat's text. The one scheme, `london-1390`, is the pronunciation scholars reconstruct for educated London
 speech in Chaucer's last years, before the Great Vowel Shift. It is approximate. What it assumes:
 

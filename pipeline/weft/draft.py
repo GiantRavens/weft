@@ -84,7 +84,14 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
     inside anapaests, otherwise `spoken`; in a lyric division `other_voice` marks a line of a speaker who
     is not the one that opens the division. A line the editor
     brackets as not the poet's (<del>) is printed in square brackets, as the book prints it, and a
-    marked loss (<gap>) is left as the file has it, without a sign."""
+    marked loss (<gap>) is left as the file has it, without a sign. A transcriber's <note> inside a line
+    is not part of the verse and is left out.
+
+    Where the file's divisions are wrong or too coarse (spoken verse inside a division of anapaests, a
+    spoken verse of the singer inside a song), `edition.delivery` states the delivery of a run of lines:
+    {first, last, as}, where last may be left out for a single line. Where the transcription departs from the
+    printed page it was made from, `edition.corrections` states it: {at, file, print, page}. The words `file`
+    must stand once in the line `at`, and `print` takes their place."""
     root = ET.parse(xml_path).getroot()
     body = root.find(f".//{TEI}body")
     starts = {str(p["first"]): p for p in spec.get("parts") or []}
@@ -92,6 +99,21 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
     lines, meta, probs = [], {}, []
     part = None
     sung = {"strophe", "antistrophe", "epode", "kommos"}
+    fixes: dict = {}
+    for fix in spec.get("corrections") or []:
+        fixes.setdefault(str(fix["at"]), []).append(fix)
+    stated = [{"first": str(d["first"]), "last": str(d.get("last", d["first"])), "as": d["as"]} for d in spec.get("delivery") or []]
+
+    def verse_text(el) -> str:
+        """The verse without its notes; a note set between two words with no space still parts them."""
+        out = el.text or ""
+        for ch in el:
+            if ch.tag == f"{TEI}note":
+                tail = ch.tail or ""
+                out += (" " if out[-1:].isalpha() and tail[:1].isalpha() else "") + tail
+            else:
+                out += verse_text(ch) + (ch.tail or "")
+        return out
 
     def walk(el, delivery, speaker, song=None):
         nonlocal part
@@ -116,7 +138,11 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
                     continue
                 for d in c.iter(f"{TEI}del"):
                     d.text, d.tail = "[" + (d.text or ""), "]" + (d.tail or "")
-                text = " ".join("".join(c.itertext()).split())
+                text = " ".join(verse_text(c).split())
+                for fix in fixes.pop(n, []):
+                    if text.count(fix["file"]) != 1:
+                        probs.append(f"edition-correction-not-found:{n} {fix['file']}")
+                    text = text.replace(fix["file"], fix["print"])
                 if n in starts:
                     part = starts.pop(n)
                 if part is None:
@@ -134,6 +160,16 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
     walk(body, "spoken", None)
     for n in starts:
         probs.append(f"part-start-not-a-line:{n}")
+    for n in fixes:
+        probs.append(f"edition-correction-not-a-line:{n}")
+    order = [n for n, _ in lines]
+    for d in stated:
+        if d["first"] not in meta or d["last"] not in meta or d["as"] not in ("spoken", "chanted", "lyric"):
+            probs.append(f"delivery-not-a-run-of-lines:{d['first']}-{d['last']} {d['as']}")
+            continue
+        for n in order[order.index(d["first"]):order.index(d["last"]) + 1]:
+            meta[n]["delivery"] = d["as"]
+            meta[n].pop("other_voice", None)
     return lines, meta, probs
 
 
@@ -673,6 +709,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             fail("treebank-word-count", f"edition carries {need} treebank words, treebank has {len(stream)}")
     tb_diffs = {str(d["at"]): d for d in (m.get("treebank") or {}).get("differences") or []}
     tb_diffs_used: set = set()
+    tb_extra = {str(d["before"]): d for d in (m.get("treebank") or {}).get("extra") or []}
+    tb_extra_used: set = set()
     by_hand: set = set()         # tokens that take no treebank word by declaration
     # a tag the treebank left empty is a gap only until curated/ fills it
     morph_set = set(_curated_token_fields(work_dir, ("morph",))[0]) if tb_fmt == "agdt-stream" else set()
@@ -809,14 +847,31 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             # {at, treebank, take}); it is matched under the treebank's form, and with take: false (the
             # treebank has another word there, not another spelling) it keeps no parse and is annotated by hand
             asked = list(surfaces)
+            # (`treebank: ""` says the treebank has no word there at all)
+            absent = []
             for k in range(len(asked)):
                 d = tb_diffs.get(f"{lid(book, n)}.{k + 1}")
-                if d:
+                if d and not d["treebank"]:
+                    absent.append(k)
+                    tb_diffs_used.add(f"{lid(book, n)}.{k + 1}")
+                    by_hand.add(f"{lid(book, n)}.{k + 1}")
+                elif d:
                     asked[k] = d["treebank"]
+            asked = [w for k, w in enumerate(asked) if k not in absent]
+            # words the treebank has and the edition lacks (a line its file repeats) are declared by the line
+            # they stand before (treebank.extra: {before, words}) and passed over
+            ex = tb_extra.get(str(lid(book, n)))
+            if ex:
+                skip = ex["words"].split()
+                if [treebank._letters(r["form"]) for r in stream[cursor:cursor + len(skip)]] == [treebank._letters(w) for w in skip]:
+                    cursor += len(skip)
+                    tb_extra_used.add(str(lid(book, n)))
             cursor, moved = treebank.resync_line(asked, stream, cursor)
             pairs, fl, cursor = treebank.reconcile_stream(asked, stream, cursor)
             fl = ([moved] if moved else []) + fl
-            for k in range(len(asked)):
+            for k in absent:
+                pairs.insert(k, None)
+            for k in range(len(pairs)):
                 d = tb_diffs.get(f"{lid(book, n)}.{k + 1}")
                 if d and pairs[k] is not None:
                     tb_diffs_used.add(f"{lid(book, n)}.{k + 1}")
@@ -1140,6 +1195,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
 
     for k in sorted(set(tb_diffs) - tb_diffs_used):
         fail("treebank-difference-unused", k)
+    for k in sorted(set(tb_extra) - tb_extra_used):
+        fail("treebank-extra-unused", k)
     gen = {
         "work": m["work"],
         "pipeline": {"weft": __version__, phon.__name__.rsplit(".", 1)[-1]: phon.VERSION},

@@ -210,6 +210,10 @@ fields are in `docs/schema.md`.
 - `treebank.format: agdt-stream` matches the treebank to the edition as one run of words, because its line
   citations follow another print in the songs. A word the two texts print differently is declared in
   `treebank.differences`; an entry that matches nothing is reported.
+- Compare the file with the printed page. The Perseus Antigone gives Storr's text but keeps Jebb's reading in
+  places. Each such place was read on an image of the page and is declared in `edition.corrections`, with its page.
+- Read the delivery of a last scene line by line. In the Antigone the file runs sung stanzas and the spoken
+  verses between them together; `edition.delivery` tells them apart.
 - `metre: trimeter` scans the spoken verses. Read every resolution and every rarer licence the draft
   counts: a name whose long alpha the spelling hides (Μενέλᾱος, Λᾱομέδων) scans as a false resolution
   until the quantity table lists it. Porson's law, which the scanner does not use, is a free check on it.

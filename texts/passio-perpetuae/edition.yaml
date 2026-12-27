@@ -1,0 +1,994 @@
+# Weft edition of the Passio Sanctarum Perpetuae et Felicitatis, in the text of J. Armitage Robinson, The Passion of
+# S. Perpetua (Texts and Studies I.2, Cambridge, 1891), pp. 60-94, the left-hand pages. The words were read from the
+# page images of the Internet Archive copy MN5140ucmf_2 and are checked line by line against its OCR, pinned in the
+# manifest: verify_strip sets aside Robinson's critical notes and margin numbers, and verify_corrections lists the
+# places where the OCR misreads the page ({ocr: as the file has it, print: as the page has it}).
+# Robinson's spelling is kept: u for consonantal v, i for j (iam, Iesu), catechumini, tegnon, lacrymis, adprehendere,
+# inmobiles; so are his brackets [et] in 21.11 and his round brackets.
+# Sections are the 21 chapters; lines are the numbered sentences of the later editions, so perp.4.3 is chapter 4,
+# sentence 3. Whose words each chapter is stands in its title: an editor's (1, 2, 14-21), Perpetua's own (3-10), or
+# Saturus's own (11.2-13.8, which the editor introduces in 11.1).
+# n gives a word its own vowel lengths where the same spelling stands for two forms.
+work: passio-perpetuae
+joiner: ' '
+verify_in: sources/robinson1891-ocr.txt
+verify_strip: "(?ms)(?:-[ ]*\\n\\s*)?^Deest titulus in A\\..*?^62 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^2 et nos\\] nos et A.*?^64 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^1 inquit A uidens B.*?^66 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^1 subito\\] quasi B.*?^68 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^1 om\\. ipsa B eiecit.*?^70 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^1 nominabat sed dominam\\].*?^72 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^2 mammam B desiderauit.*?^74 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^1 natali [cC]esaris.*?^76 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^1 om\\. carceris B pulsasse.*?^78 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^2 uolebat; ego autem\\].*?^80 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^1,2 fuerunt quattuor angeli.*?^82 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^2 nobis et\\] nostros B.*?^84 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^1 mensium\\] mensuum.*?^86 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^1 ei\\] et B respondit.*?^88 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^2 perisse B ad.*?^90 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^1 uexati sunt BC.*?^92 PASSIO [^\\n]*\\n|(?:-[ ]*\\n\\s*)?^1 uenerat B.*?^94 PASSIO [^\\n]*\\n|-[ ]*\\n\\s*(?:(?:5|10|15|20|25|1o|1s|ro|rs|rg|is|23|zs|s|g|3)\\s+)?|^\\s*(?:5|10|15|20|25|1o|1s|ro|rs|rg|is|23|zs|s|g|3)\\s+(?=\\S)|[ ]+(?=[;:?!])"
+verify_corrections:
+- {ocr: "documenta saeque utrique", print: "documenta aeque utrique"}
+- {ocr: "In nowissimis enim diebus, dictt Dominus, Act. ii. efundam de", print: "In nouissimis enim diebus, dicit Dominus, effundam de"}
+- {ocr: "et prophetabun fil filiaeque", print: "et prophetabunt filii filiaeque"}
+- {ocr: "et twuenes wisiones uidebunt,", print: "et iuuenes uisiones uidebunt,"}
+- {ocr: "desperatio fidel apud", print: "desperatio fidei apud"}
+- {ocr: "martyrum sive 1oin reuelationum", print: "martyrum siue in reuelationum"}
+- {ocr: "credentibus im beneficium.", print: "credentibus in beneficium."}
+- {ocr: "quod audiwmus et contrectawimus 1Jn.i. annuntiamus et wobis, fratres", print: "quod audiuimus et contrectauimus annuntiamus et uobis, fratres"}
+- {ocr: "filioli: wt et wos qui interfuistis ’“’ rememoremini", print: "filioli: ut et uos qui interfuistis rememoremini"}
+- {ocr: "communionem habeatts cum", print: "communionem habeatis cum"}
+- {ocr: "amen. | . II. Apprehensi", print: "amen. Apprehensi"}
+- {ocr: "inter 20hos et", print: "inter hos et"}
+- {ocr: "conscriptum Manu sua", print: "conscriptum manu sua"}
+- {ocr: "Video. quid alio", print: "Video. et ego dixi ei: Numquid alio"}
+- {ocr: "et ego dixi ei: Numet ait:", print: "et ait:"}
+- {ocr: "Christiana. stunc pater", print: "Christiana. tunc pater"}
+- {ocr: "erueret: mentis diaboli. sed", print: "erueret: sed"}
+- {ocr: "cum argutunc paucis", print: "cum argumentis diaboli. tunc paucis"}
+- {ocr: "illius. spatio", print: "illius. in ipso spatio"}
+- {ocr: "sumus: in ipso et", print: "sumus: et"}
+- {ocr: "et expaul, quia", print: "et expaui, quia"}
+- {ocr: "tenebras. ualidus", print: "tenebras. o diem asperum! aestus ualidus"}
+- {ocr: "militum. macerabar", print: "militum. nouissime macerabar"}
+- {ocr: "ibi. o diem asperum! aestus nouissime tunc", print: "ibi. tunc"}
+- {ocr: "praemio ut. paucis", print: "praemio ut paucis"}
+- {ocr: "infantem lactabam: iam", print: "infantem lactabam iam"}
+- {ocr: "defectum. matrem", print: "defectum. sollicita pro eo adloquebar matrem"}
+- {ocr: "filium. cebam ideo", print: "filium. tabescebam ideo"}
+- {ocr: "beneficio. sollicita pro eo adloquebar tabestales sollicitudines", print: "beneficio. tales sollicitudines"}
+- {ocr: "subito © praetorium,", print: "subito praetorium,"}
+- {ocr: "alicubi. IV. Tune dixit", print: "alicubi. Tunc dixit"}
+- {ocr: "ostendatur stibi an", print: "ostendatur tibi an"}
+- {ocr: "mihi hoe. uideo", print: "mihi hoc. uideo"}
+- {ocr: "et an1ogustam, per", print: "et angustam, per"}
+- {ocr: "cubans Mirae magnitudinis,", print: "cubans mirae magnitudinis,"}
+- {ocr: "Christi. ipsa", print: "Christi. et desub ipsa"}
+- {ocr: "lente elecit caput:", print: "lente eiecit caput:"}
+- {ocr: "circumstantes dixeruot Amen.", print: "circumstantes dixerunt Amen."}
+- {ocr: "commanducans roadhuc dulcis", print: "commanducans adhuc dulcis"}
+- {ocr: "ad hune florem", print: "ad hunc florem"}
+- {ocr: "nostra 5esse potestate", print: "nostra esse potestate"}
+- {ocr: "immensus. ascen1odimus in", print: "immensus. ascendimus in"}
+- {ocr: "et ad'me. et", print: "et ad me. et"}
+- {ocr: "macerarer. _ VII. Post", print: "macerarer. Post"}
+- {ocr: "facere 1omultum, et", print: "facere multum, et"}
+- {ocr: "marginem habeus quam", print: "marginem habens quam"}
+- {ocr: "natale tune Getae", print: "natale tunc Getae"}
+- {ocr: "cicatricem: margine usque ad umbilicum pueri; et", print: "cicatricem: et"}
+- {ocr: "summisso et", print: "summisso margine usque ad umbilicum pueri; et"}
+- {ocr: "non defiClebat. gaudens. esse de poena. et", print: "non deficiebat. et"}
+- {ocr: "infantium et", print: "infantium gaudens. et"}
+- {ocr: "eum IX. Deinde", print: "eum esse de poena. Deinde"}
+- {ocr: "creaturam. senecta eius. ™e Pomponium", print: "creaturam. ego dolebam pro infelici senecta eius. Pridie quam pugnaremus, uideo in horomate hoc uenisse Pomponium"}
+- {ocr: "exspectamus: uenl. et", print: "exspectamus: ueni. et"}
+- {ocr: "et Induxit me", print: "et induxit me"}
+- {ocr: "in afa. uolutantem.", print: "in afa uolutantem."}
+- {ocr: "si hune uicerit,", print: "si hunc uicerit,"}
+- {ocr: "et recessit, et accessi mus ad", print: "et recessit. et accessimus ad"}
+- {ocr: "et calcani illi", print: "et calcaui illi"}
+- {ocr: "persecutione wiui arserunt;", print: "persecutione uiui arserunt;"}
+- {ocr: "Agios, 8, agios,", print: "Agios, agios,"}
+- {ocr: "iuuenili; culus pedes", print: "iuuenili; cuius pedes"}
+- {ocr: "modo. . XIII. Et", print: "modo. Et"}
+- {ocr: "ut s'uos ad", print: "ut uos ad"}
+- {ocr: "adhuc im carcere", print: "adhuc in carcere"}
+- {ocr: "Domini eius modi contigit.", print: "Domini eiusmodi contigit."}
+- {ocr: "dolores inuaserorunt. et", print: "dolores inuaserunt. et"}
+- {ocr: "hominum wanissimorum uerebatur,", print: "hominum uanissimorum uerebatur,"}
+- {ocr: "faciem el respondit:", print: "faciem ei respondit:"}
+- {ocr: "uigore ocu lorum deiciens", print: "uigore oculorum deiciens"}
+- {ocr: "iniustitia lustitiam: concessit", print: "iniustitia iustitiam: concessit"}
+- {ocr: "simpliciter inducerentur, Perpetua", print: "simpliciter inducerentur. Perpetua"}
+- {ocr: "aliquid et,de dominicis", print: "aliquid et de dominicis"}
+- {ocr: "et accipretis petentibus", print: "et accipietis petentibus"}
+- {ocr: "inter 20se de", print: "inter se de"}
+- {ocr: "obiit. spaturus solummodo", print: "obiit. Saturus solummodo"}
+- {ocr: "de catiea prodire", print: "de cauea prodire"}
+- {ocr: "discissam r3ad uelamentum", print: "discissam ad uelamentum"}
+- {ocr: "quodam tune catechumino,", print: "quodam tunc catechumino,"}
+- {ocr: "inquit, pro25ducimur ad", print: "inquit, producimur ad"}
+- {ocr: "leopardi conrosumor. et", print: "leopardi consumor. et"}
+- {ocr: "gladio penezo tranti in", print: "gladio penetranti in"}
+- {ocr: "comites homicidi adiungerent,", print: "comites homicidii adiungerent,"}
+- {ocr: "in iugulym suum", print: "in iugulum suum"}
+- {ocr: "aedificationem Hcclesiae legere", print: "aedificationem Ecclesiae legere"}
+sections:
+- id: "1"
+  title: "Editor: why new examples are written down"
+  lines:
+  - "Si uetera fidei exempla, et Dei gratiam testificantia et aedificationem hominis operantia, propterea in litteris sunt digesta, ut lectione eorum quasi repraesentatione rerum et Deus honoretur et homo confortetur; cur non et noua documenta aeque utrique causae conuenientia et digerantur?"
+  - "uel quia proinde et haec uetera futura quandoque sunt et necessaria posteris, si in praesenti suo tempore minori deputantur auctoritati, propter praesumptam uenerationem antiquitatis."
+  - tokens:
+    - {t: "sed"}
+    - {t: "uiderint"}
+    - {t: "qui"}
+    - {t: "unam"}
+    - {t: "uirtutem"}
+    - {t: "Spiritus", n: "spīritūs"}
+    - {t: "unius"}
+    - {t: "Sancti"}
+    - {t: "pro"}
+    - {t: "aetatibus"}
+    - {t: "iudicent"}
+    - {t: "temporum:"}
+    - {t: "cum"}
+    - {t: "maiora"}
+    - {t: "reputanda"}
+    - {t: "sunt"}
+    - {t: "nouitiora"}
+    - {t: "quaeque"}
+    - {t: "ut"}
+    - {t: "nouissimiora,"}
+    - {t: "secundum"}
+    - {t: "exuperationem"}
+    - {t: "gratiae"}
+    - {t: "in"}
+    - {t: "ultima"}
+    - {t: "saeculi"}
+    - {t: "spatia"}
+    - {t: "decretam."}
+  - "In nouissimis enim diebus, dicit Dominus, effundam de Spiritu meo super omnem carnem, et prophetabunt filii filiaeque eorum: et super seruos et ancillas meas de meo Spiritu effundam: et iuuenes uisiones uidebunt, et senes somnia somniabunt."
+  - tokens:
+    - {t: "itaque"}
+    - {t: "et"}
+    - {t: "nos"}
+    - {t: "qui"}
+    - {t: "sicut"}
+    - {t: "prophetias"}
+    - {t: "ita"}
+    - {t: "et"}
+    - {t: "uisiones"}
+    - {t: "nouas"}
+    - {t: "pariter"}
+    - {t: "repromissas"}
+    - {t: "et"}
+    - {t: "agnoscimus"}
+    - {t: "et"}
+    - {t: "honoramus,"}
+    - {t: "ceterasque"}
+    - {t: "uirtutes"}
+    - {t: "Spiritus", n: "spīritūs"}
+    - {t: "Sancti"}
+    - {t: "ad"}
+    - {t: "instrumentum"}
+    - {t: "Ecclesiae"}
+    - {t: "deputamus,"}
+    - {t: "cui"}
+    - {t: "et"}
+    - {t: "missus"}
+    - {t: "est"}
+    - {t: "idem", n: "īdem"}
+    - {t: "omnia"}
+    - {t: "donatiua"}
+    - {t: "administrans"}
+    - {t: "in"}
+    - {t: "omnibus"}
+    - {t: "prout"}
+    - {t: "unicuique"}
+    - {t: "distribuit"}
+    - {t: "Dominus,"}
+    - {t: "necessario"}
+    - {t: "et"}
+    - {t: "digerimus"}
+    - {t: "et"}
+    - {t: "ad"}
+    - {t: "gloriam"}
+    - {t: "Dei"}
+    - {t: "lectione"}
+    - {t: "celebramus;"}
+    - {t: "ut"}
+    - {t: "ne"}
+    - {t: "qua"}
+    - {t: "aut"}
+    - {t: "imbecillitas"}
+    - {t: "aut"}
+    - {t: "desperatio"}
+    - {t: "fidei"}
+    - {t: "apud"}
+    - {t: "ueteres"}
+    - {t: "tantum"}
+    - {t: "aestimet"}
+    - {t: "gratiam"}
+    - {t: "diuinitatis"}
+    - {t: "conuersatam,"}
+    - {t: "siue"}
+    - {t: "in"}
+    - {t: "martyrum"}
+    - {t: "siue"}
+    - {t: "in"}
+    - {t: "reuelationum"}
+    - {t: "dignatione:"}
+    - {t: "cum"}
+    - {t: "semper"}
+    - {t: "Deus"}
+    - {t: "operetur"}
+    - {t: "quae"}
+    - {t: "repromisit,"}
+    - {t: "non"}
+    - {t: "credentibus"}
+    - {t: "in"}
+    - {t: "testimonium,"}
+    - {t: "credentibus"}
+    - {t: "in"}
+    - {t: "beneficium."}
+  - "et nos itaque quod audiuimus et contrectauimus annuntiamus et uobis, fratres et filioli: ut et uos qui interfuistis rememoremini gloriae Domini, et qui nunc cognoscitis per auditum communionem habeatis cum sanctis martyribus, et per illos cum Domino Iesu Christo, cui est claritas et honor in saecula saeculorum. amen."
+- id: "2"
+  title: "Editor: the arrest, and who Perpetua was"
+  lines:
+  - "Apprehensi sunt adolescentes catechumini, Reuocatus et Felicitas conserua eius, Saturninus et Secundulus. inter hos et Vibia Perpetua, honeste nata, liberaliter instituta, matronaliter nupta,"
+  - "habens patrem et matrem et fratres duos, alterum aeque catechuminum, et filium infantem ad ubera:"
+  - tokens:
+    - {t: "erat"}
+    - {t: "autem"}
+    - {t: "ipsa"}
+    - {t: "circiter"}
+    - {t: "annorum"}
+    - {t: "uiginti"}
+    - {t: "duo."}
+    - {t: "haec"}
+    - {t: "ordinem"}
+    - {t: "totum"}
+    - {t: "martyrii"}
+    - {t: "sui"}
+    - {t: "iam"}
+    - {t: "hinc"}
+    - {t: "ipsa"}
+    - {t: "narrauit,"}
+    - {t: "sicut"}
+    - {t: "conscriptum"}
+    - {t: "manu"}
+    - {t: "sua", n: "suā"}
+    - {t: "et"}
+    - {t: "suo"}
+    - {t: "sensu"}
+    - {t: "reliquit."}
+- id: "3"
+  title: "Perpetua's diary: her father, baptism, prison"
+  lines:
+  - tokens:
+    - {t: "Cum"}
+    - {t: "adhuc,"}
+    - {t: "inquit,"}
+    - {t: "cum"}
+    - {t: "prosecutoribus"}
+    - {t: "essem,"}
+    - {t: "et"}
+    - {t: "me"}
+    - {t: "pater"}
+    - {t: "uerbis"}
+    - {t: "euertere"}
+    - {t: "cupiret"}
+    - {t: "et"}
+    - {t: "deicere"}
+    - {t: "pro"}
+    - {t: "sua", n: "suā"}
+    - {t: "affectione"}
+    - {t: "perseueraret:"}
+    - {t: "Pater,"}
+    - {t: "inquam,"}
+    - {t: "uides,"}
+    - {t: "uerbi"}
+    - {t: "gratia,"}
+    - {t: "uas"}
+    - {t: "hoc"}
+    - {t: "iacens,"}
+    - {t: "urceolum"}
+    - {t: "siue"}
+    - {t: "aliud?"}
+    - {t: "et"}
+    - {t: "dixit:"}
+    - {t: "Video."}
+  - "et ego dixi ei: Numquid alio nomine uocari potest, quam quod est? et ait: Non. Sic et ego aliud me dicere non possum, nisi quod sum, Christiana."
+  - tokens:
+    - {t: "tunc"}
+    - {t: "pater"}
+    - {t: "motus"}
+    - {t: "hoc", n: "hōc"}
+    - {t: "uerbo"}
+    - {t: "mittit"}
+    - {t: "se"}
+    - {t: "in"}
+    - {t: "me,"}
+    - {t: "ut"}
+    - {t: "oculos"}
+    - {t: "mihi"}
+    - {t: "erueret:"}
+    - {t: "sed"}
+    - {t: "uexauit"}
+    - {t: "tantum,"}
+    - {t: "et"}
+    - {t: "profecto"}
+    - {t: "est"}
+    - {t: "uictus"}
+    - {t: "cum"}
+    - {t: "argumentis"}
+    - {t: "diaboli."}
+  - "tunc paucis diebus quod caruissem patrem, Domino gratias egi, et refrigeraui absentia illius."
+  - "in ipso spatio paucorum dierum baptizati sumus: et mihi Spiritus dictauit non aliud petendum ab aqua, nisi sufferentiam carnis. post paucos dies recipimur in carcerem: et expaui, quia numquam experta eram tales tenebras."
+  - "o diem asperum! aestus ualidus turbarum beneficio, concussurae militum. nouissime macerabar sollicitudine infantis ibi."
+  - "tunc Tertius et Pomponius, benedicti diaconi qui nobis ministrabant, constituerunt praemio ut paucis horis emissi in meliorem locum carceris refrigeraremus."
+  - "tunc exeuntes de carcere uniuersi sibi uacabant: ego infantem lactabam iam inedia defectum. sollicita pro eo adloquebar matrem et confortabam fratrem, commendabam filium. tabescebam ideo quod illos tabescere uideram mei beneficio."
+  - "tales sollicitudines multis diebus passa sum: et usurpaui ut mecum infans in carcere maneret; et statim conualui et releuata sum a labore et sollicitudine infantis: et factus est mihi carcer subito praetorium, ut ibi mallem essem quam alicubi."
+- id: "4"
+  title: "Perpetua's diary: the first vision, the ladder"
+  lines:
+  - "Tunc dixit mihi frater meus: Domina soror, iam in magna dignatione es, tanta ut postules uisionem et ostendatur tibi an passio sit an commeatus."
+  - "et ego quae me sciebam fabulari cum Domino, cuius beneficio tanta experta eram, fidenter repromisi ei, dicens: Crastina die tibi renuntiabo. et postulaui, et ostensum est mihi hoc."
+  - "uideo scalam aeream mirae magnitudinis pertingentem usque ad caelum, et angustam, per quam nonnisi singuli ascendere possent: et in lateribus scalae omne genus ferramentorum infixum. erant ibi gladii, lanceae, hami, macherae: ut, si quis neglegenter aut non sursum adtendens ascenderet, laniaretur et carnes eius inhaererent ferramentis."
+  - tokens:
+    - {t: "et"}
+    - {t: "erat"}
+    - {t: "sub"}
+    - {t: "ipsa", n: "ipsā"}
+    - {t: "scala"}
+    - {t: "draco"}
+    - {t: "cubans"}
+    - {t: "mirae"}
+    - {t: "magnitudinis,"}
+    - {t: "qui"}
+    - {t: "ascendentibus"}
+    - {t: "insidias"}
+    - {t: "praestabat,"}
+    - {t: "et"}
+    - {t: "exterrebat"}
+    - {t: "ne"}
+    - {t: "ascenderent."}
+  - "ascendit autem Saturus prior, qui postea se propter nos ultro tradiderat, quia ipse nos aedificauerat, et tunc cum adducti sumus praesens non fuerat."
+  - "et peruenit in caput scalae, et conuertit se et dixit mihi: Perpetua, sustineo te: sed uide ne te mordeat draco ille. et dixi ego: Non me nocebit in nomine Iesu Christi."
+  - tokens:
+    - {t: "et"}
+    - {t: "desub"}
+    - {t: "ipsa", n: "ipsā"}
+    - {t: "scala,"}
+    - {t: "quasi"}
+    - {t: "timens"}
+    - {t: "me,"}
+    - {t: "lente"}
+    - {t: "eiecit"}
+    - {t: "caput:"}
+    - {t: "et"}
+    - {t: "quasi"}
+    - {t: "primum"}
+    - {t: "gradum"}
+    - {t: "calcarem,"}
+    - {t: "calcaui"}
+    - {t: "illi"}
+    - {t: "caput."}
+    - {t: "et"}
+    - {t: "ascendi,"}
+  - "et uidi spatium immensum horti, et in medio sedentem hominem canum, in habitu pastoris, grandem, oues mulgentem: et circumstantes candidati milia multa."
+  - "et leuauit caput et aspexit me, et dixit mihi: Bene uenisti, tegnon. et clamauit me, et de caseo quod mulgebat dedit mihi quasi buccellam; et ego accepi iunctis manibus, et manducaui: et uniuersi circumstantes dixerunt Amen."
+  - "et ad sonum uocis experrecta sum, commanducans adhuc dulcis nescio quid. et retuli statim fratri meo, et intelleximus passionem esse futuram: et coepimus nullam iam spem in saeculo habere."
+- id: "5"
+  title: "Perpetua's diary: her father pleads"
+  lines:
+  - "Post paucos dies rumor cucurrit ut audiremur. superuenit autem et de ciuitate pater meus, consumptus taedio: et ascendit ad me, ut me deiceret, dicens:"
+  - "Miserere, filia, canis meis; miserere patri, si dignus sum a te pater uocari; si his te manibus ad hunc florem aetatis prouexi; si te praeposui omnibus fratribus tuis: ne me dederis in dedecus hominum."
+  - "aspice fratres tuos: aspice matrem tuam et materteram: aspice filium tuum, qui post te uiuere non poterit."
+  - "depone animos; ne uniuersos nos extermines: nemo enim nostrum libere loquetur, si tu aliquid fueris passa."
+  - tokens:
+    - {t: "haec"}
+    - {t: "dicebat"}
+    - {t: "pater"}
+    - {t: "pro"}
+    - {t: "sua", n: "suā"}
+    - {t: "pietate,"}
+    - {t: "basians"}
+    - {t: "mihi"}
+    - {t: "manus,", n: "manūs"}
+    - {t: "et"}
+    - {t: "se"}
+    - {t: "ad"}
+    - {t: "pedes"}
+    - {t: "meos"}
+    - {t: "iactans:"}
+    - {t: "et"}
+    - {t: "lacrymis"}
+    - {t: "me"}
+    - {t: "non"}
+    - {t: "filiam"}
+    - {t: "nominabat,"}
+    - {t: "sed"}
+    - {t: "dominam."}
+  - tokens:
+    - {t: "et"}
+    - {t: "ego"}
+    - {t: "dolebam"}
+    - {t: "causam"}
+    - {t: "patris"}
+    - {t: "mei,"}
+    - {t: "quod"}
+    - {t: "solus"}
+    - {t: "de"}
+    - {t: "passione"}
+    - {t: "mea", n: "meā"}
+    - {t: "gauisurus"}
+    - {t: "non"}
+    - {t: "esset"}
+    - {t: "de"}
+    - {t: "toto"}
+    - {t: "genere"}
+    - {t: "meo;"}
+    - {t: "et"}
+    - {t: "confortaui"}
+    - {t: "eum,"}
+    - {t: "dicens:"}
+    - {t: "Hoc"}
+    - {t: "fiet"}
+    - {t: "in"}
+    - {t: "illa", n: "illā"}
+    - {t: "catasta"}
+    - {t: "quod"}
+    - {t: "Deus"}
+    - {t: "uoluerit:"}
+    - {t: "scito"}
+    - {t: "enim"}
+    - {t: "nos"}
+    - {t: "non"}
+    - {t: "in"}
+    - {t: "nostra", n: "nostrā"}
+    - {t: "esse"}
+    - {t: "potestate"}
+    - {t: "constitutos,"}
+    - {t: "sed"}
+    - {t: "in"}
+    - {t: "Dei."}
+    - {t: "et"}
+    - {t: "recessit"}
+    - {t: "a"}
+    - {t: "me"}
+    - {t: "contristatus."}
+- id: "6"
+  title: "Perpetua's diary: the hearing before Hilarianus"
+  lines:
+  - "Alio die cum pranderemus, subito rapti sumus ut audiremur: et peruenimus ad forum. rumor statim per uicinas fori partes cucurrit, et factus est populus immensus."
+  - "ascendimus in catastam. interrogati ceteri confessi sunt. uentum est et ad me. et apparuit pater ilico cum filio meo, et extraxit me de gradu, supplicans: Miserere infanti."
+  - "et Hilarianus procurator, qui tunc loco proconsulis Minuci Timiniani defuncti ius gladii acceperat: Parce, inquit, canis patris tui: parce infantiae pueri. fac sacrum pro salute Imperatorum."
+  - "et ego respondi: Non facio. Hilarianus, Christiana es? inquit. et ego respondi: Christiana sum."
+  - tokens:
+    - {t: "et"}
+    - {t: "cum"}
+    - {t: "staret"}
+    - {t: "pater"}
+    - {t: "ad"}
+    - {t: "me"}
+    - {t: "deiciendam,"}
+    - {t: "iussus"}
+    - {t: "est"}
+    - {t: "ab"}
+    - {t: "Hilariano"}
+    - {t: "deici,"}
+    - {t: "et"}
+    - {t: "uirga"}
+    - {t: "percussit."}
+    - {t: "et"}
+    - {t: "doluit"}
+    - {t: "mihi"}
+    - {t: "casus", n: "cāsus"}
+    - {t: "patris"}
+    - {t: "mei,"}
+    - {t: "quasi"}
+    - {t: "ego"}
+    - {t: "fuissem"}
+    - {t: "percussa:"}
+    - {t: "sic"}
+    - {t: "dolui"}
+    - {t: "pro"}
+    - {t: "senecta"}
+    - {t: "eius"}
+    - {t: "misera."}
+  - "tunc nos uniuersos pronuntiat, et damnat ad bestias: et hilares descendimus ad carcerem."
+  - "tunc quia consueuerat a me infans mammas accipere, et mecum in carcere manere, statim mitto ad patrem Pomponium diaconum, postulans infantem. sed pater dare noluit."
+  - "et quomodo Deus uoluit, neque ille amplius mammas desiderat, neque mihi feruorem fecerunt: ne sollicitudine infantis et dolore mammarum macerarer."
+- id: "7"
+  title: "Perpetua's diary: the second vision, Dinocrates in the dark"
+  lines:
+  - "Post dies paucos, dum uniuersi oramus, subito media oratione profecta est mihi uox, et nominaui Dinocraten: et obstipui quod numquam mihi in mentem uenisset nisi tunc; et dolui commemorata casus eius."
+  - "et cognoui me statim dignam esse, et pro eo petere debere. et coepi de ipso orationem facere multum, et ingemiscere ad Dominum."
+  - tokens:
+    - {t: "continuo"}
+    - {t: "ipsa", n: "ipsā"}
+    - {t: "nocte"}
+    - {t: "ostensum"}
+    - {t: "est"}
+    - {t: "mihi"}
+    - {t: "hoc."}
+  - "uideo Dinocraten exeuntem de loco tenebroso, ubi et complura loca erant tenebrosa, aestuantem valde et sitientem, sordido uultu et colore pallido; et uulnus in facie eius, quod cum moreretur habuit."
+  - "hic Dinocrates fuerat frater meus carnalis, annorum septem, qui per infirmitatem facie cancerata male obiit, ita ut mors eius odio fuerit omnibus hominibus."
+  - tokens:
+    - {t: "pro"}
+    - {t: "hoc", n: "hōc"}
+    - {t: "ergo"}
+    - {t: "orationem"}
+    - {t: "feceram:"}
+    - {t: "et"}
+    - {t: "inter"}
+    - {t: "me"}
+    - {t: "et"}
+    - {t: "illum"}
+    - {t: "grande"}
+    - {t: "erat"}
+    - {t: "diastema,"}
+    - {t: "ita"}
+    - {t: "ut"}
+    - {t: "uterque"}
+    - {t: "ad"}
+    - {t: "inuicem"}
+    - {t: "accedere"}
+    - {t: "non"}
+    - {t: "possemus."}
+  - "erat deinde in ipso loco ubi Dinocrates erat piscina plena aqua, altiorem marginem habens quam erat statura pueri: et extendebat se Dinocrates quasi bibiturus."
+  - "ego dolebam quod et piscina illa aquam habebat, et tamen propter altitudinem marginis bibiturus non esset."
+  - "et experrecta sum, et cognoui fratrem meum laborare. sed fidebam me profuturam labori eius: et orabam pro eo omnibus diebus quousque transiuimus in carcerem castrensem: munere enim castrensi eramus pugnaturi: natale tunc Getae Caesaris."
+  - "et feci pro illo orationem die et nocte gemens et lacrymans ut mihi donaretur."
+- id: "8"
+  title: "Perpetua's diary: the third vision, Dinocrates at play"
+  lines:
+  - "Die quo in neruo mansimus, ostensum est mihi hoc. uideo locum illum quem retro uideram, et Dinocraten mundo corpore, bene uestitum, refrigerantem; et ubi erat uulnus, uideo cicatricem:"
+  - "et piscinam illam quam retro uideram, summisso margine usque ad umbilicum pueri; et aquam de ea trahebat sine cessatione:"
+  - "et super margine fiala aurea plena aqua; et accessit Dinocrates, et de ea bibere coepit: quae fiala non deficiebat."
+  - "et satiatus accessit de aqua ludere more infantium gaudens. et experrecta sum. tunc intellexi translatum eum esse de poena."
+- id: "9"
+  title: "Perpetua's diary: Pudens, and her father's last visit"
+  lines:
+  - "Deinde post dies paucos Pudens, miles optio praepositus carceris, qui nos magnificare coepit intellegens magnam uirtutem esse in nobis, multos ad nos admittebat, ut et nos et illi inuicem refrigeraremus."
+  - "ut autem proximauit dies muneris, intrat ad me pater meus consumptus taedio, et coepit barbam suam euellere et in terram mittere, et prosternere se in faciem, et inproperare annis suis, et dicere tanta uerba quae mouerent uniuersam creaturam."
+  - "ego dolebam pro infelici senecta eius."
+- id: "10"
+  title: "Perpetua's diary: the fourth vision, the Egyptian"
+  lines:
+  - tokens:
+    - {t: "Pridie"}
+    - {t: "quam"}
+    - {t: "pugnaremus,"}
+    - {t: "uideo"}
+    - {t: "in"}
+    - {t: "horomate"}
+    - {t: "hoc", n: "hōc"}
+    - {t: "uenisse"}
+    - {t: "Pomponium"}
+    - {t: "diaconum"}
+    - {t: "ad"}
+    - {t: "ostium"}
+    - {t: "carceris,"}
+    - {t: "et"}
+    - {t: "pulsare"}
+    - {t: "uehementer."}
+  - "et exiui ad eum, et aperui ei: qui erat uestitus discinctam candidam, habens multiplices galliculas."
+  - "et dixit mihi: Perpetua, te exspectamus: ueni. et tenuit mihi manum, et coepimus ire per aspera loca et flexuosa."
+  - tokens:
+    - {t: "uix"}
+    - {t: "tandem"}
+    - {t: "peruenimus"}
+    - {t: "anhelantes"}
+    - {t: "ad"}
+    - {t: "amphitheatrum,"}
+    - {t: "et"}
+    - {t: "induxit"}
+    - {t: "me"}
+    - {t: "in"}
+    - {t: "media"}
+    - {t: "arena."}
+    - {t: "et"}
+    - {t: "dixit"}
+    - {t: "mihi:"}
+    - {t: "Noli"}
+    - {t: "pauere;"}
+    - {t: "hic", n: "hīc"}
+    - {t: "sum"}
+    - {t: "tecum,"}
+    - {t: "et"}
+    - {t: "conlaboro"}
+    - {t: "tecum."}
+    - {t: "et"}
+    - {t: "abiit."}
+  - "et adspicio populum ingentem adtonitum. et quia sciebam me ad bestias datam esse, mirabar quod non mitterentur mihi bestiae."
+  - "et exiuit quidam contra me Aegyptius foedus specie cum adiutoribus suis pugnaturus mecum. ueniunt et ad me adolescentes decori adiutores et fautores mei."
+  - "et expoliata sum, et facta sum masculus. et coeperunt me fautores mei oleo defrigere, quomodo solent in agonem: et illum contra Aegyptium uideo in afa uolutantem."
+  - "et exiuit uir quidam mirae magnitudinis, ut etiam excederet fastigium amphitheatri, discinctatus purpuram inter duos clauos per medium pectus, habens galliculas multiformes ex auro et argento factas: efferens uirgam quasi lanista, et ramum uiridem in quo erant mala aurea."
+  - "et petiit silentium, et dixit: Hic Aegyptius, si hanc uicerit, occidet illam gladio; et, si hunc uicerit, accipiet ramum istum."
+  - "et recessit. et accessimus ad inuicem, et coepimus mittere pugnos. ille mihi pedes adprehendere uolebat: ego autem illi calcibus faciem caedebam."
+  - tokens:
+    - {t: "et"}
+    - {t: "sublata"}
+    - {t: "sum"}
+    - {t: "in"}
+    - {t: "aere,"}
+    - {t: "et"}
+    - {t: "coepi"}
+    - {t: "eum"}
+    - {t: "sic"}
+    - {t: "caedere"}
+    - {t: "quasi"}
+    - {t: "terram"}
+    - {t: "non"}
+    - {t: "calcans."}
+    - {t: "at"}
+    - {t: "ubi"}
+    - {t: "uidi"}
+    - {t: "moram"}
+    - {t: "fieri,"}
+    - {t: "iunxi"}
+    - {t: "manus,", n: "manūs"}
+    - {t: "ut"}
+    - {t: "digitos"}
+    - {t: "in"}
+    - {t: "digitos"}
+    - {t: "mitterem."}
+    - {t: "et"}
+    - {t: "adprehendi"}
+    - {t: "illi"}
+    - {t: "caput,"}
+    - {t: "et"}
+    - {t: "cecidit"}
+    - {t: "in"}
+    - {t: "faciem;"}
+    - {t: "et"}
+    - {t: "calcaui"}
+    - {t: "illi"}
+    - {t: "caput."}
+  - "et coepit populus clamare, et fautores mei psallere. et accessi ad lanistam, et accepi ramum."
+  - tokens:
+    - {t: "et"}
+    - {t: "osculatus"}
+    - {t: "est"}
+    - {t: "me,"}
+    - {t: "et"}
+    - {t: "dixit"}
+    - {t: "mihi:"}
+    - {t: "Filia,"}
+    - {t: "pax"}
+    - {t: "tecum."}
+    - {t: "et"}
+    - {t: "coepi"}
+    - {t: "ire"}
+    - {t: "cum"}
+    - {t: "gloria", n: "glōriā"}
+    - {t: "ad"}
+    - {t: "portam"}
+    - {t: "Sanauiuariam."}
+    - {t: "et"}
+    - {t: "experrecta"}
+    - {t: "sum:"}
+  - "et intellexi me non ad bestias, sed contra diabolum esse pugnaturam: sed sciebam mihi esse uictoriam."
+  - "hoc usque in pridie muneris egi: ipsius autem muneris actum, si quis uoluerit, scribat."
+- id: "11"
+  title: "Saturus's vision: the angels and the garden"
+  lines:
+  - "Sed et Saturus benedictus hanc uisionem suam edidit, quam ipse conscripsit."
+  - "Passi, inquit, eramus, et exiuimus de carne, et coepimus ferri a quattuor angelis in orientem, quorum manus nos non tangebat."
+  - "ibamus autem non supini sursum uersi, sed quasi mollem cliuum ascendentes."
+  - "et liberato primo mundo uidimus lucem immensam: et dixi Perpetuae: erat enim haec in latere meo: Hoc est quod nobis Dominus promittebat: percepimus promissionem."
+  - "et dum gestamur ab ipsis quattuor angelis, factum est nobis spatium grande, quod tale fuit quasi uiridarium, arbores habens rosae et omne genus flores."
+  - "altitudo arborum erat in modum cypressi, quarum folia canebant sine cessatione."
+  - "ibi autem in uiridario alii quattuor angeli fuerunt clariores ceteris: qui ubi uiderunt nos honorem nobis dederunt, et dixerunt ceteris angelis: Ecce sunt, ecce sunt: cum admiratione. et expauescentes quattuor illi angeli, qui gestabant nos, deposuerunt nos:"
+  - "et pedibus nostris transiuimus stadium uiolatum:"
+  - tokens:
+    - {t: "ubi"}
+    - {t: "inuenimus"}
+    - {t: "Iocundum"}
+    - {t: "et"}
+    - {t: "Saturninum"}
+    - {t: "et"}
+    - {t: "Artaxium,"}
+    - {t: "qui"}
+    - {t: "eadem", n: "eādem"}
+    - {t: "persecutione"}
+    - {t: "uiui"}
+    - {t: "arserunt;"}
+    - {t: "et"}
+    - {t: "Quintum,"}
+    - {t: "qui"}
+    - {t: "et"}
+    - {t: "ipse"}
+    - {t: "martyr"}
+    - {t: "in"}
+    - {t: "carcere"}
+    - {t: "exierat;"}
+    - {t: "et"}
+    - {t: "quaerebamus"}
+    - {t: "de"}
+    - {t: "illis"}
+    - {t: "ubi"}
+    - {t: "essent."}
+  - "ceteri angeli dixerunt nobis: Venite prius, introite, et salutate Dominum."
+- id: "12"
+  title: "Saturus's vision: before the throne"
+  lines:
+  - "Et uenimus prope locum, cuius loci parietes tales erant, quasi de luce aedificati; et ante ostium loci illius angeli quattuor stabant, qui introeuntes uestierunt stolas candidas."
+  - "et introiuimus, et audiuimus uocem unitam dicentem: Agios, agios, agios: sine cessatione."
+  - "et uidimus in eodem loco sedentem quasi hominem canum, niueos habentem capillos, et uultu iuuenili; cuius pedes non uidimus."
+  - "et in dextra et in sinistra seniores quattuor; et post illos ceteri seniores conplures stabant."
+  - tokens:
+    - {t: "et"}
+    - {t: "introeuntes"}
+    - {t: "cum"}
+    - {t: "admiratione"}
+    - {t: "stetimus"}
+    - {t: "ante"}
+    - {t: "thronum:"}
+    - {t: "et"}
+    - {t: "quattuor"}
+    - {t: "angeli"}
+    - {t: "subleuauerunt"}
+    - {t: "nos:"}
+    - {t: "et"}
+    - {t: "osculati"}
+    - {t: "sumus"}
+    - {t: "illum,"}
+    - {t: "et"}
+    - {t: "de"}
+    - {t: "manu"}
+    - {t: "sua", n: "suā"}
+    - {t: "traiecit"}
+    - {t: "nobis"}
+    - {t: "in"}
+    - {t: "faciem."}
+  - "et ceteri seniores dixerunt nobis: Stemus. et stetimus, et pacem fecimus. et dixerunt nobis seniores: Ite et ludite."
+  - tokens:
+    - {t: "et"}
+    - {t: "dixi"}
+    - {t: "Perpetuae:"}
+    - {t: "Habes"}
+    - {t: "quod"}
+    - {t: "uis."}
+    - {t: "et"}
+    - {t: "dixit"}
+    - {t: "mihi:"}
+    - {t: "Deo"}
+    - {t: "gratias,"}
+    - {t: "ut"}
+    - {t: "quomodo"}
+    - {t: "in"}
+    - {t: "carne"}
+    - {t: "hilaris"}
+    - {t: "fui,"}
+    - {t: "hilarior"}
+    - {t: "sum"}
+    - {t: "et"}
+    - {t: "hic", n: "hīc"}
+    - {t: "modo."}
+- id: "13"
+  title: "Saturus's vision: the bishop and the presbyter"
+  lines:
+  - "Et exiuimus, et uidimus ante fores Optatum episcopum ad dexteram, et Aspasium presbyterum doctorem ad sinistram, separatos et tristes."
+  - "et miserunt se ad pedes nobis, et dixerunt: Componite inter nos, quia existis, et sic nos reliquistis."
+  - "et diximus illis: Non tu es papa noster, et tu presbyter? ut uos ad pedes nobis mittatis? et moti sumus et conplexi illos sumus."
+  - "et coepit Perpetua graece cum illis loqui: et segregauimus eos in uiridarium sub arbore rosae."
+  - "et dum loquimur cum eis, dixerunt illis angeli: Sinite illos refrigerent; et si quas habetis inter uos dissensiones, dimittite uobis inuicem."
+  - "et conturbauerunt eos. et dixerunt Optato: Corrige plebem tuam; quia sic ad te conueniunt quasi de circo redeuntes, et de factionibus certantes."
+  - "et sic nobis uisum est quasi uellent claudere portas."
+  - "et coepimus illic multos fratres cognoscere, sed et martyras. uniuersi odore inenarrabili alebamur, qui nos satiabat. tunc gaudens experrectus sum."
+- id: "14"
+  title: "Editor: the death of Secundulus"
+  lines:
+  - "Hae uisiones insigniores ipsorum martyrum beatissimorum Saturi et Perpetuae, quas ipsi conscripserunt."
+  - "Secundulum uero Deus maturiore exitu de saeculo adhuc in carcere euocauit, non sine gratia, ut bestias lucraretur."
+  - "gladium tamen etsi non anima certe caro eius agnouit."
+- id: "15"
+  title: "Editor: Felicity gives birth"
+  lines:
+  - tokens:
+    - {t: "Circa"}
+    - {t: "Felicitatem"}
+    - {t: "uero,"}
+    - {t: "et"}
+    - {t: "illi"}
+    - {t: "gratia", n: "grātia"}
+    - {t: "Domini"}
+    - {t: "eiusmodi"}
+    - {t: "contigit."}
+  - "cum octo iam mensium uentrem haberet, (nam praegnans fuerat adprehensa) instante spectaculi die, in magno erat luctu, ne propter uentrem differretur; quia non licet praegnantes poenae repraesentari: et ne inter alios postea sceleratos sanctum et innocentem sanguinem funderet."
+  - "sed et commartyres grauiter contristabantur, ne tam bonam sociam quasi comitem solam in uia eiusdem spei relinquerent."
+  - "coniuncto itaque unito gemitu ad Dominum orationem fuderunt ante tertium diem muneris."
+  - "statim post orationem dolores inuaserunt. et cum pro naturali difficultate octaui mensis in partu laborans doleret, ait illi quidam ex ministris cataractariorum: Quae sic modo doles, quid facies obiecta bestiis, quas contempsisti cum sacrificare noluisti?"
+  - "et illa respondit: Modo ego patior quod patior; illic autem alius erit in me qui patietur pro me, quia et ego pro illo passura sum."
+  - "ita enixa est puellam, quam sibi quaedam soror in filiam educauit."
+- id: "16"
+  title: "Editor: Perpetua and the tribune"
+  lines:
+  - "Quoniam ergo permisit et permittendo uoluit Spiritus Sanctus ordinem ipsius muneris conscribi, etsi indigne ad supplementum tantae gloriae describendae, tamen quasi mandatum sanctissimae Perpetuae, immo fideicommissum eius exequimur, unum adicientes documentum de ipsius constantia et animi sublimitate."
+  - "cum a tribuno castigatius eo tractantur, quia ex admonitionibus hominum uanissimorum uerebatur, ne subtraherentur de carcere incantationibus aliquibus magicis; in faciem ei respondit:"
+  - "Quid utique non permittis nobis refrigerare noxiis nobilissimis, Caesaris scilicet, et natali eiusdem pugnaturis? aut non tua gloria est, si pinguiores illo producamur?"
+  - "horruit et erubuit tribunus; et ita iussit illos humanius haberi, ut fratribus eius et ceteris facultas fieret introeundi, et refrigerandi cum eis; iam et ipso optione carceris credente."
+- id: "17"
+  title: "Editor: the last supper"
+  lines:
+  - tokens:
+    - {t: "Pridie"}
+    - {t: "quoque"}
+    - {t: "cum"}
+    - {t: "illam"}
+    - {t: "cenam"}
+    - {t: "ultimam,"}
+    - {t: "quam"}
+    - {t: "liberam"}
+    - {t: "uocant,"}
+    - {t: "quantum"}
+    - {t: "in"}
+    - {t: "ipsis"}
+    - {t: "erat"}
+    - {t: "non"}
+    - {t: "cenam"}
+    - {t: "liberam"}
+    - {t: "sed"}
+    - {t: "agapen"}
+    - {t: "cenarent,"}
+    - {t: "eadem", n: "eādem"}
+    - {t: "constantia"}
+    - {t: "ad"}
+    - {t: "populum"}
+    - {t: "uerba"}
+    - {t: "ista"}
+    - {t: "iactabant,"}
+    - {t: "comminantes"}
+    - {t: "iudicium"}
+    - {t: "Dei,"}
+    - {t: "contestantes"}
+    - {t: "passionis"}
+    - {t: "suae"}
+    - {t: "felicitatem,"}
+    - {t: "inridentes"}
+    - {t: "concurrentium"}
+    - {t: "curiositatem;"}
+    - {t: "dicente"}
+    - {t: "Saturo:"}
+  - "Crastinus satis uobis non est, quod libenter uidetis quod odistis? hodie amici, cras inimici. notate tamen nobis facies nostras diligenter, ut recognoscatis nos in die illo."
+  - "ita omnes inde adtoniti discedebant: ex quibus multi crediderunt."
+- id: "18"
+  title: "Editor: into the amphitheater"
+  lines:
+  - "Inluxit dies uictoriae illorum, et processerunt de carcere in amphitheatrum, quasi in caelum, hilares uultu decori; si forte gaudio pauentes non timore."
+  - "sequebatur Perpetua lucido incessu, ut matrona Christi, ut Dei delicata: uigore oculorum deiciens omnium conspectum."
+  - "item Felicitas, saluam se peperisse gaudens ut ad bestias pugnaret, a sanguine ad sanguinem, ab obstetrice ad retiarium, lotura post partum baptismo secundo."
+  - "et cum ducti essent in portam, et cogerentur habitum induere, uiri quidem sacerdotum Saturni, feminae uero sacratarum Cereri; generosa illa in finem usque constantia repugnauit."
+  - "dicebat enim: Ideo ad hoc sponte peruenimus, ne libertas nostra obduceretur; ideo animam nostram addiximus, ne tale aliquid faceremus: hoc uobiscum pacti sumus."
+  - "agnouit iniustitia iustitiam: concessit tribunus, quomodo erant, simpliciter inducerentur."
+  - tokens:
+    - {t: "Perpetua"}
+    - {t: "psallebat,"}
+    - {t: "caput"}
+    - {t: "iam"}
+    - {t: "Aegyptii"}
+    - {t: "calcans."}
+    - {t: "Reuocatus"}
+    - {t: "et"}
+    - {t: "Saturninus"}
+    - {t: "et"}
+    - {t: "Saturus"}
+    - {t: "populo"}
+    - {t: "spectanti"}
+    - {t: "comminabantur"}
+    - {t: "de"}
+    - {t: "hoc.", n: "hōc"}
+  - "ut sub conspectu Hilariani peruenerint, gestu et nutu coeperunt Hilariano dicere: Tu nos, inquiunt, te autem Deus."
+  - "ad hoc populus exasperatus, flagellis eos uexari pro ordine uenatorum postulauit. et utique gratulati sunt, quod aliquid et de dominicis passionibus essent consecuti."
+- id: "19"
+  title: "Editor: the leopard, the bear and the boar"
+  lines:
+  - "Sed qui dixerat Petite et accipietis petentibus dederat eum exitum quem quisque desiderauerat."
+  - "nam, si quando inter se de martyrii sui uoto sermocinabantur, Saturninus quidem omnibus bestiis uelle se obici profitebatur: ut scilicet gloriosiorem gestaret coronam."
+  - "itaque in commissione spectaculi reuocatus leopardo expertus etiam super pulpitum ab urso erat uexatus."
+  - "Saturus autem nihil magis quam ursum abominabatur: sed uno morsu leopardi confici se iam praesumebat."
+  - tokens:
+    - {t: "itaque"}
+    - {t: "cum"}
+    - {t: "apro"}
+    - {t: "subministraretur,"}
+    - {t: "uenator"}
+    - {t: "potius"}
+    - {t: "qui"}
+    - {t: "illum"}
+    - {t: "apro"}
+    - {t: "subligauerat,"}
+    - {t: "subfossus"}
+    - {t: "ab"}
+    - {t: "eadem", n: "eādem"}
+    - {t: "bestia,"}
+    - {t: "post"}
+    - {t: "dies"}
+    - {t: "muneris"}
+    - {t: "obiit."}
+    - {t: "Saturus"}
+    - {t: "solummodo"}
+    - {t: "tractus"}
+    - {t: "est."}
+  - "et cum ad ursum substrictus esset in ponte, ursus de cauea prodire noluit. itaque secundo Saturus inlaesus reuocatur."
+- id: "20"
+  title: "Editor: the wild cow"
+  lines:
+  - "Puellis autem ferocissimam uaccam, ideoque praeter consuetudinem comparatam, diabolus praeparauit: sexui earum etiam de bestia aemulatus."
+  - "itaque dispoliatae et reticulis indutae producebantur. horruit populus, alteram respiciens puellam delicatam, alteram a partu recentem stillantibus mammis."
+  - "ita reuocatae et discinctis indutae. prior Perpetua iactata est, et concidit in lumbos."
+  - "et ubi sedit tunicam a latere discissam ad uelamentum femoris reduxit, pudoris potius memor quam doloris."
+  - tokens:
+    - {t: "dehinc"}
+    - {t: "requisita,"}
+    - {t: "et"}
+    - {t: "dispersos"}
+    - {t: "capillos"}
+    - {t: "infibulauit."}
+    - {t: "non"}
+    - {t: "enim"}
+    - {t: "decebat"}
+    - {t: "martyram"}
+    - {t: "sparsis"}
+    - {t: "capillis"}
+    - {t: "pati,"}
+    - {t: "ne"}
+    - {t: "in"}
+    - {t: "sua", n: "suā"}
+    - {t: "gloria", n: "glōriā"}
+    - {t: "plangere"}
+    - {t: "uideretur."}
+  - "ita surrexit, et elisam Felicitatem cum uidisset accessit, et manum ei tradidit et suscitauit illam. et ambae pariter steterunt,"
+  - "et populi duritia deuicta reuocatae sunt in portam Sanauiuariam."
+  - "illic Perpetua a quodam tunc catechumino, Rustico nomine, qui ei adhaerebat, suscepta, et quasi a somno expergita (adeo in Spiritu et in extasi fuerat) circumspicere coepit, et instupentibus omnibus ait: Quando, inquit, producimur ad uaccam illam, nescio."
+  - "et cum audisset quod iam euenerat, non prius credidit, nisi quasdam notas uexationis in corpore et habitu suo recognouisset."
+  - "exinde accersitum fratrem suum et illum catechuminum adlocuta est, dicens; In fide state, et inuicem omnes diligite; et passionibus nostris ne scandalizemini."
+- id: "21"
+  title: "Editor: Saturus and Pudens; the deaths"
+  lines:
+  - tokens:
+    - {t: "Item"}
+    - {t: "Saturus"}
+    - {t: "in"}
+    - {t: "alia", n: "aliā"}
+    - {t: "porta"}
+    - {t: "Pudentem"}
+    - {t: "militem"}
+    - {t: "exortabatur,"}
+    - {t: "dicens:"}
+    - {t: "Ad"}
+    - {t: "summam,"}
+    - {t: "inquit,"}
+    - {t: "certe,"}
+    - {t: "sicut"}
+    - {t: "praesumpsi"}
+    - {t: "et"}
+    - {t: "praedixi,"}
+    - {t: "nullam"}
+    - {t: "usque"}
+    - {t: "adhuc"}
+    - {t: "bestiam"}
+    - {t: "sensi."}
+    - {t: "et"}
+    - {t: "nunc"}
+    - {t: "de"}
+    - {t: "toto"}
+    - {t: "corde"}
+    - {t: "credas."}
+    - {t: "ecce"}
+    - {t: "prodeo"}
+    - {t: "illo,"}
+    - {t: "et"}
+    - {t: "ab"}
+    - {t: "uno"}
+    - {t: "morsu"}
+    - {t: "leopardi"}
+    - {t: "consumor."}
+  - "et statim in fine spectaculi, leopardo eiecto, de uno morsu tanto perfusus est sanguine, ut populus reuertenti illi secundi baptismatis testimonium reclamauerit: Saluum lotum, saluum lotum."
+  - tokens:
+    - {t: "plane"}
+    - {t: "utique"}
+    - {t: "saluus"}
+    - {t: "erat,"}
+    - {t: "qui"}
+    - {t: "hoc", n: "hōc"}
+    - {t: "modo", n: "modō"}
+    - {t: "lauerat."}
+  - "tunc Pudenti militi inquit: Vale, inquit, memor fidei meae; et haec te non conturbent, sed confirment."
+  - "simulque ansulam de digito eius petiit, et uulneri suo mersam reddidit ei hereditatem, pignus relinquens illi et memoriam sanguinis."
+  - "exinde iam exanimis prosternitur cum ceteris ad iugulationem solito loco."
+  - "et cum populus illos in medio postularet, ut gladio penetranti in eorum corpore oculos suos comites homicidii adiungerent, ultro surrexerunt, et se quo uolebat populus transtulerunt: ante iam osculati inuicem, ut martyrium per solemnia pacis consummarent."
+  - "ceteri quidem inmobiles, et cum silentio ferrum receperunt: multo magis Saturus, qui et prior ascenderat, prior reddidit spiritum; nam et Perpetuam sustinebat."
+  - "Perpetua autem, ut aliquid doloris gustaret, inter ossa conpuncta exululauit; et errantem dexteram tirunculi gladiatoris ipsa in iugulum suum transtulit."
+  - "fortasse tanta femina aliter non potuisset occidi, quae ab inmundo spiritu timebatur, nisi ipsa uoluisset."
+  - "O fortissimi ac beatissimi martyres! o uere uocati et electi in gloriam Domini nostri Iesu Christi; quam qui magnificat et honorificat et adorat, utique et haec non minora ueteribus exempla in aedificationem Ecclesiae legere debet, ut nouae quoque uirtutes unum et eundem semper Spiritum Sanctum usque adhuc operari testificentur, [et] omnipotentem Deum Patrem et Filium eius Iesum Christum Dominum nostrum, cui est claritas et inmensa potestas in saecula saeculorum. amen."
