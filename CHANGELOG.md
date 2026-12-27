@@ -31,7 +31,7 @@ handful count ten; two open on the stress with nine, and the carpenter's night-s
 The text is Walter Skeat's of 1894, checked letter for letter against the Wikisource
 transcription. A comparison with a scan of the printed book found four words where the
 transcription had slipped, and the edition follows the page: "he" at line 3201, "shalt" at 3502
-and 3722, and "hote" (hot) at 3812. The annotation is by hand and is a draft; each batch of
+and 3722, and "hote" (hot) at 3812. The annotation is a draft; each batch of
 lines was annotated by one model pass and checked by an independent reviewer pass, and no
 person has yet read it through. To try it, open the library and search for Miller, or go to
 line 3187 for the start of the tale.
