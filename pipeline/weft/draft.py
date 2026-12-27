@@ -312,6 +312,12 @@ def insert_verses(units: list, work_dir: Path, spec: dict, book, fail, first: in
     return out, ids, say
 
 
+def _first(g: dict) -> int:
+    """The number of a section's first line: 1, or the section's `first` where the lines carry the
+    numbers of a larger whole (the Miller's Tale opens at line 3187 of Fragment A)."""
+    return int(g.get("first") or 1)
+
+
 def run(work_dir: Path, book: int | None = None, first: int | None = None, last: int | None = None) -> dict:
     m = load_manifest(work_dir)
     pilot = m.get("pilot", {})
@@ -380,9 +386,9 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         glist = edition.get("inscriptions") or edition.get("sections")
         # a line {v: "..."} is a line of verse inside prose (a stanza in a saga): plain text, marked verse
         for g in glist:
-            for i, ln in enumerate(g["lines"], start=1):
+            for i, ln in enumerate(g["lines"], start=_first(g)):
                 if isinstance(ln, dict) and "v" in ln:
-                    g["lines"][i - 1] = ln["v"]
+                    g["lines"][i - _first(g)] = ln["v"]
                     verse_ids.add((str(g["id"]), i))
         groups = {str(g["id"]): g for g in glist}
         # a line is either plain text (tokenized normally) or explicit tokens (runic inscriptions)
@@ -401,11 +407,11 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                     out += joiner
             return out
         verify_text = {(str(g["id"]), i): token_line(ln["tokens"], verify=True)
-                       for g in glist for i, ln in enumerate(g["lines"], start=1) if isinstance(ln, dict) and "tokens" in ln}
+                       for g in glist for i, ln in enumerate(g["lines"], start=_first(g)) if isinstance(ln, dict) and "tokens" in ln}
         # a line may be a displayed equation ({equation: {tex, say, gloss}}): its text, for the verbatim
         # check and the page, is its TeX, which the source carries inside <math> tags
         units = [(str(g["id"]), i, ln if isinstance(ln, str) else ln["equation"]["tex"] if "equation" in ln else token_line(ln["tokens"]))
-                 for g in glist for i, ln in enumerate(g["lines"], start=1)]
+                 for g in glist for i, ln in enumerate(g["lines"], start=_first(g))]
         # Weft's edition must reproduce its cited source verbatim, line by line; a section may
         # name its own source (verify_in), otherwise the edition-wide one applies
         cache: dict[str, str] = {}
@@ -561,7 +567,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         caesura_at = len(halves[0].split()) if len(halves) == 2 else None
         printed_text = text
         text = " ".join(text.split())
-        token_edition = ed_fmt == "weft-edition" and not isinstance(groups[book]["lines"][n - 1], str)
+        token_edition = ed_fmt == "weft-edition" and not isinstance(groups[book]["lines"][n - _first(groups[book])], str)
         raw = [] if ((ed_fmt in ("conllu", "morphgnt", "oshb") and not verse_line) or token_edition) else text.split()
         # a dash standing alone (a parenthesis, or the dash after a refrain) is punctuation, not a
         # word: it joins the word before it, or the word after it at the start of a line
@@ -586,8 +592,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         equation = None
         if token_edition:
             g = groups[book]
-            equation = g["lines"][n - 1].get("equation")
-            etoks = g["lines"][n - 1].get("tokens") or []
+            equation = g["lines"][n - _first(g)].get("equation")
+            etoks = g["lines"][n - _first(g)].get("tokens") or []
             surfaces = [t["t"] for t in etoks]
             puncts, leads = [t.get("p") for t in etoks], [None] * len(surfaces)
         if ed_fmt == "oshb":
@@ -899,7 +905,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 line_rec["metre"] = m_str
             for cls, sample in mfails:
                 fail(cls, f"{book}.{n} {sample}")
-        eline = groups[book]["lines"][n - 1] if ed_fmt == "weft-edition" else None
+        eline = groups[book]["lines"][n - _first(groups[book])] if ed_fmt == "weft-edition" else None
         if isinstance(eline, dict) and eline.get("yomi"):
             # a whole-line reading aloud, e.g. kanbun read in Japanese word order (yomikudashi)
             line_rec["reading"] = eline["yomi"]

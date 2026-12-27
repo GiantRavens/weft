@@ -90,7 +90,7 @@ Each finished major work, and two collections, can be downloaded as an EPUB from
 
 ## Status
 
-One hundred and eight works built across thirty-two languages, oldest first in the library:
+One hundred and nine works built across thirty-two languages, oldest first in the library:
 
 | Work | Passage | Schemes | Translations |
 |---|---|---|---|
@@ -155,6 +155,7 @@ One hundred and eight works built across thirty-two languages, oldest first in t
 | Columbus, letter of 1493 | the landfall and first description | Castilian of about 1492, modern Spanish | Major 1870, Quaritch 1893 |
 | Petrarch, Canzoniere 1 | sonnet, 14 lines | Florentine (about 1350), modern Italian | Nott in Bohn 1859, Higginson 1903; Auslander 1931 cited |
 | Chaucer, The Canterbury Tales: General Prologue | the whole Prologue, 858 lines, from Skeat's text of 1894; lemma, grammar and gloss hand-annotated (draft) | London English (about 1390), with each line's syllable count | Tatlock and MacKaye 1912 (prose) |
+| Chaucer, The Canterbury Tales: The Miller's Prologue and Tale | the whole prologue and tale, 746 lines (A 3109-3854), from Skeat's text of 1894; lemma, grammar and gloss hand-annotated (draft); the bawdy words glossed plainly | London English (about 1390), with each line's syllable count | Tatlock and MacKaye 1912 (prose, expurgated; the gaps are noted) |
 | Pico della Mirandola, Oration on the Dignity of Man | opening and God's speech to Adam | Italian humanist Latin (1480s), classical | Greswell 1805 (partial), Weft editorial; Forbes 1948 and Caponigri 1956 cited |
 | Alexander VI, the bull Inter caetera | 4 May 1493, complete: the address, Columbus's voyage, the grant and the line, the mandate, the closing clauses and the chancery notes | Latin of the papal chancery (Italian manner, 1493), classical | Davenport 1917, Blair and Robertson 1903 |
 | Camões, Os Lusíadas | Canto I, stanzas 1-3, the proposition | Lisbon about 1540 (after Oliveira and Barros), modern European, modern Brazilian | Burton 1880; Mickle 1776 cited |
@@ -212,7 +213,7 @@ modern one exists. The Rigveda page reads the accent strokes of the Devanagari b
 accents, checks them against the transliteration, and computes the gāyatrī meter.
 
 Each page and library card carries an extent pill: complete work (38 works, among them the seven
-Eddic poems, the Zhouyi and the Wilhelmus), complete section (a canto, a chapter, a hymn: 42 works) or excerpt (28
+Eddic poems, the Zhouyi and the Wilhelmus), complete section (a canto, a chapter, a hymn: 43 works) or excerpt (28
 works). Every built line is glossed; the pill says how much of the work is built, and it changes as
 more lands. The field is `extent` in the manifest (`docs/schema.md`).
 

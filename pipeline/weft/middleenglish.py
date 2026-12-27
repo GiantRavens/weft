@@ -1,7 +1,7 @@
 """Middle English sound layer (weft.middleenglish): Chaucer's London English, about 1390.
 
-Scope. One work uses this module so far: the General Prologue of the Canterbury Tales, in Skeat's
-text. The one scheme, `london-1390`, is the pronunciation scholars reconstruct for educated London
+Scope. Two works use this module so far: the General Prologue and the Miller's Prologue and Tale
+of the Canterbury Tales, in Skeat's text. The one scheme, `london-1390`, is the pronunciation scholars reconstruct for educated London
 speech in Chaucer's last years, before the Great Vowel Shift. It is approximate. What it assumes:
 
 - Long vowels keep their older, continental values: the i of ryde is [iː] (as in machine), the ou

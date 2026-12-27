@@ -177,6 +177,9 @@ The verbatim check joins each line's tokens and looks for the result in the sour
 - **Liaison and sound marks** are per language: French `z` and `zf`, Italian `m` and `dialefe`,
   German `src` and `ipa`, Middle English `e`, `n`, `m`, `weak` and `extra`, Norse nothing. The module's docstring lists its fields; read it before
   the first token.
+- **Line numbers of a larger whole.** A section may carry `first: N`, the number of its first
+  line; its lines then count from N and not from 1. Chaucer's Miller's Tale uses it so that
+  `ct.mit.3187` is line 3187 of Fragment A, the number every edition cites.
 - **An OCR source** for German uses the section field `check: {file, format: fraktur-ocr, strip}`
   instead of `verify_in`; the comparison is without spaces and each token's `src` is the OCR's
   reading where it differs from the print.

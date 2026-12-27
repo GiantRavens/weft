@@ -98,7 +98,7 @@ shows no invitation.
 | Old Irish | `oldirish` | Pangur Bán | old-irish (only) | low |
 | Middle Welsh | `welsh` | Y Gododdin, Pa gur, Preiddeu Annwn | middle-welsh (only) | low |
 | Old English | `oldenglish` | Beowulf, Cædmon's Hymn | west-saxon (only) | medium |
-| Middle English | `middleenglish` | Chaucer, General Prologue | london-1390 (only) | medium |
+| Middle English | `middleenglish` | Chaucer, General Prologue, Miller's Prologue and Tale | london-1390 (only) | medium |
 | Old Norse | `norse` | Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða, Grettis saga | old-norse (first), modern-icelandic | medium |
 | | | Snorri, Gylfaginning | old-norse (first), modern-icelandic | medium |
 | Old East Slavic | `oldeastslavic` | Primary Chronicle, 859-862 | orv1100 (first), ru | low |
@@ -659,20 +659,21 @@ declared in the edition (`extra: true`) and reported, not flagged.
 
 **Where it is weakest.** Open against close long e and o: readers and handbooks disagree on single
 words, and Chaucer himself rhymes the two now and then (the Prologue has twelve couplets that do
-not rhyme exactly as reconstructed; they are left as they are). Whether a final -e was sounded in
+not rhyme exactly as reconstructed and the Miller's Prologue and Tale eleven; they are left as they are). Whether a final -e was sounded in
 a given line is decided by the count, and a line can often be made to scan in two ways. Stress
 inside the line is not checked by the build, only the number of syllables; the Prologue was
-swept once for words whose stress fell off the beat, and nine were left as real inversions. French words are stressed where the
+swept once for words whose stress fell off the beat, and nine were left as real inversions; the Miller's Prologue and Tale was swept the same way, and twelve were left. French words are stressed where the
 rhyme or the count asks (vertú, licóur, coráge), which is a judgment in mid-line. A word not in
 the lexicon is spelled out letter by letter and reported `pron-not-in-lexicon`; the Prologue
-reports none. Initial th is voiced in the small words (the, that, this, ther, they), as
+and the Miller's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
 Chaucer's rhymes on "to thee" suggest, and voiceless elsewhere; the change was under way and a
 reader of 1390 may have said either.
 
 **What a specialist could improve.** The lexicon's long e and o, entry by entry; the 288 hand
-marks in the Prologue's edition; a foot-by-foot scansion in place of the count; a second scheme
-for a later or a northern reading. The lexicon covers the General Prologue only: each new tale
-needs its new words added.
+marks in the Prologue's edition and the 236 in the Miller's; a foot-by-foot scansion in place of the count; a second scheme
+for a later or a northern reading. The lexicon (2,689 spellings) covers the General Prologue and the Miller's Prologue and Tale only: each new tale
+needs its new words added. A spelling shared by two words (see for the verb and for the sea, dede for deed and for dead) has one
+entry, and the other word is given its sound line by line in the edition.
 
 ## Old Norse
 

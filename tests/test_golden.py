@@ -1367,3 +1367,29 @@ def test_chaucer_general_prologue_checks():
     assert lines[444]["id"] == "ct.gp.445" and lines[444]["text"].startswith("A good Wyf was ther of bisyde Bathe")
     assert lines[630]["text"] == "Ne oynement that wolde clense and byte,"      # the printed reading, not the transcription's "dense"
     assert sum(1 for l in lines if "headless" in l["metre"]) == 7             # the seven headless lines
+
+
+def test_chaucer_millers_tale_checks():
+    """The Miller's Prologue and Tale pass their check, and every line carries its Fragment A number."""
+    r = check.run(REPO, "chaucer-millers-tale")
+    assert r["ok"], r["problems"]
+    data = yaml.safe_load((REPO / "texts/chaucer-millers-tale/gen/sections.yaml").read_text())
+    lines = data["lines"]
+    assert len(lines) == 746 and all(l.get("metre") for l in lines)
+    by = {l["id"]: l for l in lines}
+    # a section's `first` numbers its lines from the fragment's count, not from 1
+    assert lines[0]["id"] == "ct.mip.3109" and lines[77]["id"] == "ct.mip.3186" and lines[-1]["id"] == "ct.mit.3854"
+    assert by["ct.mit.3187"]["text"] == "Whylom ther was dwellinge at Oxenford"
+    assert by["ct.mit.3187"]["tokens"][0]["id"] == "ct.mit.3187.1"
+    # the printed readings, not the transcription's "be", "shall" and "hole"
+    assert by["ct.mit.3201"]["text"] == "And ther-to he was sleigh and ful privee,"
+    assert by["ct.mit.3502"]["text"].startswith("Thou shalt up-on") and "thou shalt laughen" in by["ct.mit.3722"]["text"]
+    assert by["ct.mit.3812"]["text"] == "The hote culter brende so his toute,"
+    # the night-spell is a charm in a looser measure, declared and not forced to ten
+    assert by["ct.mit.3483"]["metre"].startswith("8 syllables")
+    # the translation of 1912 leaves out the kiss: one span of asterisks, and a note saying so
+    sense = yaml.safe_load((REPO / "texts/chaucer-millers-tale/sense/tatlock-mackaye1912.yaml").read_text())
+    gap = [s for s in sense["spans"] if s["lines"] == ["ct.mit.3716", "ct.mit.3759"]]
+    assert gap and gap[0]["text"] == "* * * * *"
+    notes = yaml.safe_load((REPO / "texts/chaucer-millers-tale/notes/millers-tale.yaml").read_text())
+    assert any(n["attach"] == "ct.mit.3716" and "leaves out lines 3716 to 3759" in n["text"] for n in notes)

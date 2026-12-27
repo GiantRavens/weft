@@ -9,6 +9,33 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Chaucer: the Miller's Prologue and Tale
+
+The Miller's Prologue and Tale from the Canterbury Tales is in the library, whole: all 746 lines,
+from the drunken Miller pushing in after the Knight to the carpenter's fall from the roof. Every
+word has its sound as Londoners likely said it about 1390, a gloss, its dictionary form and its
+grammar. The lines carry Tatlock and MacKaye's prose translation of 1912.
+
+This is Chaucer's best known bawdy tale, and the translation of 1912 is not a full guide to it.
+It leaves out the misdirected kiss and what follows (lines 3716 to 3759, a row of asterisks in
+the book) and a few single lines, and it softens others. The glosses give Chaucer's words plainly,
+and 22 notes mark each place where the translation leaves a line out or softens it. The work
+has 937 notes in all; the rest explain the people, places, oaths and old senses a first reading
+trips on.
+
+Lines carry their standard numbers, 3109 to 3854 in the first fragment of the Tales, so a line
+here has the same number as in a printed edition. Each line shows its syllable count. All but a
+handful count ten; two open on the stress with nine, and the carpenter's night-spell (3483 to
+3486) is a charm in a looser measure and is marked as such.
+
+The text is Walter Skeat's of 1894, checked letter for letter against the Wikisource
+transcription. A comparison with a scan of the printed book found four words where the
+transcription had slipped, and the edition follows the page: "he" at line 3201, "shalt" at 3502
+and 3722, and "hote" (hot) at 3812. The annotation is by hand and is a draft; each batch of
+lines was annotated by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the library and search for Miller, or go to
+line 3187 for the start of the tale.
+
 ### Chaucer: the General Prologue of the Canterbury Tales
 
 Chaucer is in the library. The General Prologue of the Canterbury Tales is here whole, all 858
