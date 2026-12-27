@@ -1,0 +1,351 @@
+# Long α, ι, υ by lemma: lengths that LSJ gives only in the brackets after a headword (νίκη [ῑ]), at a principal
+# part (ἔλῡσα), in the note that closes an entry, or by the circumflex of the headword itself (πρᾶγμα, so πρᾱ́γματος).
+# weft.greek.lemma_quantity reads it, after the hand tables, which are keyed by form, and beside the marks LSJ prints
+# on the headword's own letters.
+#
+# Key: the lemma, matched with its accent, without regard to breathing or capital (θέα is not θεά, ἀρά not ἄρα). Fields:
+#   long       the letters to mark, written with the macron and without accents, one pattern or more. A pattern counts
+#              where the form has those letters in that order; ^ ties it to the start of the word, $ to the end.
+#   not        letters that rule a form out. Written with accents they are compared with the form as printed
+#              (κρινεῖ, the short future), without accents with its bare letters.
+#   for        the kinds of Greek the length holds in: epic, tragic, prose. Left out: all of them. LSJ's bracket often
+#              says "ῑ in Hom., ῐ in Trag.". A work's kind comes from its meter or its manifest (quantity_dialect),
+#              which may also name another kind (aeolic for Sappho): then only the rules without `for` apply.
+#   compounds  true: the rule also serves the verb with prepositions before it (ἀποκρίνω, ὑποκατακλίνω).
+#              τἀ- (the article run into a word in ἀ-, τἀγαθόν) needs no entry: LSJ s.v. ὁ gives ᾱ, whatever the lemma.
+#   src        what LSJ prints, or the rule of grammar where that is the ground.
+# A lemma whose forms differ by kind of Greek has a list of such rules, and every one that fits applies.
+# Not entered: a length LSJ marks in both ways for the same kind of Greek (ἀεί, ὄρνις, Ἄρης, epic λίην), a vowel long
+# only by position or lengthened for the meter in a few places, a bracket that belongs to another word or dialect form
+# (αἰών 'shore', ἡδύς [Dor. ᾱ]), and ἐπειδάν, whose -ᾱν LSJ calls only probable and Smyth (1768) does not mark.
+
+# ---- verbs: present stems in -ῑν-, -ῡν-, -ῡρ- and the like; the contracted future of a verb in -νω is short
+κρίνω: {long: κρῑν, not: κρινεῖ κρινοῦ κρινῶ κρινθ, compounds: true, src: "[ῑ], aor. ἔκρῑνα; fut. κρῐνῶ"}
+κλίνω: {long: κλῑν, not: κλινεῖ κλινοῦ κλινῶ κλινθ, compounds: true, src: "[ῑ], aor. ἔκλῑνα; fut. κλῐνῶ"}
+ὀρίνω: {long: ρῑν, not: ρινθ, src: "[ῑ]"}
+πίνω: {long: πῑν, compounds: true, src: "[ῑ always in πίνω]"}
+ὠδίνω: {long: δῑν, src: "[ῑ]"}
+αἰσχύνω: {long: σχῡν, not: σχυνθ σχυνεῖ σχυνοῦ, compounds: true, src: "[ῡ], aor. ᾔσχῡνα"}
+ἀμύνω: {long: μῡν, not: μυνεῖ μυνοῦ, compounds: true, src: "[ῡ], aor. ἤμῡνα"}
+ὀτρύνω: {long: τρῡν, not: τρυνεου τρυνεω, compounds: true, src: "[ῡ], aor. ὄτρῡνα; fut. ὀτρῠνέω"}
+ἐντύνω: {long: τῡν, src: "[ῡ], aor. ἔντῡνα"}
+ἀλεγύνω: {long: γῡν, src: "aor. ἀλέγῡνα; presents in -ύνω have ῡ"}
+βραδύνω: {long: δῡν, not: δυνεῖ δυνθ, src: "aor. ἐβράδῡνα, fut. -ῠνῶ; presents in -ύνω have ῡ"}
+μολύνω: {long: λῡν, not: λυνεῖ λυνθ, compounds: true, src: "aor. ἐμόλῡνα; συμμολύνω [ῡ]"}
+θαρσύνω: {long: σῡν, not: συνεῖ συνθ, src: "[ῡ]"}
+ἰθύνω: {long: ^ῑθῡν, not: θυνθ, src: "[ῑθῡνω]"}
+ἰθύω: {long: ^ῑθῡσ ^ῑθ, src: "[ῑ], aor. ἴθῡσα"}
+ὀδύρομαι: {long: δῡρ, src: "[ῡ], aor. ὠδῡράμην"}
+κατοδύρομαι: {long: δῡρ, src: "ὀδύρομαι [ῡ]"}
+μύρω: {long: μῡρ, src: "[ῡ]"}
+φύρω: {long: φῡρ, not: φυρμ φυρθ φυρσ, compounds: true, src: "[ῡ], aor. ἔφῡρα"}
+σύρω: {long: σῡρ, compounds: true, src: "ἐπισύρω [ῡ]"}
+πτύρομαι: {long: πτῡρ, not: ἐπτύρ πτυρεὶς πτυρῆ, src: "[ῡ]; aor. pass. ἐπτῠ́ρην"}
+ἐρύκω: {long: ρῡκ ρῡξ, not: ρυκακ ρυκανα, compounds: true, src: "[ῡ], ἐρῡκέμεν; aor. 2 ἠρῡ́κᾰκον left as printed"}
+τρύχω: {long: τρῡχ, src: "[ῡ]"}
+ψύχω: {long: ψῡχ ψῡξ, not: ψυχη, compounds: true, src: "ἀποψύχω [ῡ]; aor. pass. ἐψῠ́χην"}
+τύφω: {long: τῡφ, not: τυφη, src: "[ῡ]; aor. pass. ἐτῠ́φην"}
+πύθω: {long: πῡθ, src: "[ῡ]"}
+θλίβω: {long: θλῑβ θλῑψ, src: "[ῑ]"}
+τρίβω: {long: τρῑβ τρῑψ, not: τριβη τριβεὶς τριβεῖσ, compounds: true, src: "διατρίβω, κατατρίβω [ῑ]; pf. -τέτρῐφα, aor. pass. ἐτρῐ́βην"}
+βρίθω: {long: βρῑθ βρῑσ, src: "[ῑ], aor. ἔβρῑσα"}
+γίγνομαι: {long: γῑν γεγαᾱσι, compounds: true, src: "Ion. and after Arist. γίνομαι [ῑ]; γίγνομαι is not marked; pf. γεγάᾱσι"}
+γιγνώσκω: {long: γῑν, compounds: true, src: "ἀναγιγνώσκω, later ἀναγῑνώσκω; so the other compounds"}
+ἱκάνω: {long: κᾱν, compounds: true, src: "[ῐκᾱ]; ἀφικάνω [ᾱ]"}
+κιχάνω: {long: χᾱν, src: "κῐχάνω [ᾱ]"}
+φθάνω: {long: φθᾱν, for: epic, src: "φθᾱνω in Il. 9.506"}
+ἵκω: {long: ^ῑκ, src: "in ἵκω ῑ always"}
+ἀλύω: {long: λῡ, for: tragic, src: "ῡ always in Trag."}
+δινεύω: {long: δῑν, src: "also δῑνέω"}
+χρίω: {long: χρῑ, src: "even in pres. and impf. ῑ; in all other tenses ῑ"}
+πτύω: {long: πτῡε πτῡο πτῡω, not: πτυεντ, src: "ῡ in pres. and impf."}
+πρίω: {long: πρῑ, src: "[ῑ]"}
+καίω: {long: κᾱο κᾱε κᾱω, for: tragic prose, compounds: true, src: "Att. κάω [ᾱ]"}
+ἰλιγγιάω: {long: ^ῑλ, src: "[ῑ]"}
+ἰσοφαρίζω: {long: ^ῑσ, for: epic, src: "[ῑ]"}
+ἱλάσκομαι: {long: ^ῑλ, not: ἱλάσσεαι, src: "[ῑ regularly]; the meter has ῐ in ἱλάσσεαι, Il. 1.147"}
+ἱμείρω: {long: ^ῑμ, src: "[ῑ]"}
+ἰάομαι: {long: ^ῑα ^ιᾱσ, src: "[ῑ- in Hom., etc.]; aor. ἰασάμην beside Ion. ἰησάμην, so ᾱ"}
+ἀίσσω: {long: ^ᾱι, for: epic, src: "[ᾱ in Hom.]"}
+ἀναίσσω: {long: νᾱι, for: epic, src: "ἀναΐσσω [ᾰνᾱ]"}
+ἀδέω: {long: ^ᾱδ, for: epic, src: "[ᾱ]"}
+ἀράομαι: {long: ^ᾱρ, for: epic, src: "[ᾱρ Hom., ᾰρ Lyr., Trag.]"}
+ἐπαρά: {long: πᾱρ, for: epic, src: "[ἐπᾱρ- in Hom.]"}
+ἀμάω: {long: ^ᾱμω, for: epic, src: "(A) reap [Hom. has ᾱ in the simple verb]; (B) gather is not marked"}
+ἀτάομαι: {long: ^ᾱτ, src: "[ᾱτ]"}
+ἠπύω: {long: ^ᾱπ, src: "Dor. ἀπύω [ᾱ]"}
+ἀνιάω: {long: νῑ, for: epic tragic, src: "[ῑ always in Hom. and S.]"}
+κατανεύω: {long: κατᾱνευων, for: epic, src: "κατᾱνεύων Od. 9.490"}
+μνάομαι: {long: μνᾱα, src: "inf. μνάασθαι [μνᾱ-]"}
+οἴομαι: {long: ^οῑομ ^οῑε, for: epic, src: "Hom. uses ῑ in ὀΐομαι, ὀΐεαι"}
+
+# ---- verbs whose future, aorist or perfect is long though the present is not, or not always
+λύω:
+  - {long: λῡσ, compounds: true, src: "fut. λύσω [ῡ], aor. ἔλῡσα: ῡ always; pf. λέλῠμαι, aor. pass. ἐλῠ́θην"}
+  - {long: λῡω λῡε λῡο λῡη, compounds: true, for: tragic prose, src: "[in pres. and impf. ῡ always in Att., mostly ῠ in Ep.]"}
+δύω: {long: δῡσ δῡκ δῡμεν$ δῡμεναι$ δῡτην$ ^εδῡ$ ^εδῡν$ ^εδῡς$ δῡης$ ^δῡω$, compounds: true, src: "fut. δύσομαι [ῡ], ἔδῡσα, ἐδύτην [ῡ], ἔδῡμεν, subj. δύω [ῡ]"}
+φύω: {long: φῡσ πεφῡκ φῡ$ φῡν$ φῡς$ φῡμεν$ πεφυᾱσι, not: φύσει φύσις, compounds: true, src: "fut. φύσω [ῡ], ἔφῡσα, πέφῡκα, ἔφῡν, πεφύᾱσι: ῡ before a consonant; φύσει under this lemma is the noun φῠ́σις"}
+θύω: {long: θῡσ, compounds: true, src: "ῡ in fut. and aor."}
+δακρύω: {long: κρῡσ κρῡμ, src: "aor. ἐδάκρῡσα, pf. δεδάκρῡμαι"}
+ἱδρύω: {long: δρῡσ δρῡμ δρῡτ, compounds: true, src: "pf. ἵδρῡμαι; ῡ in fut. and aor."}
+κωλύω: {long: κωλῡσ κωλῡθ κωλῡμ κωλῡτ, src: "ῡ always before a consonant, common before a vowel"}
+ἰσχύω: {long: σχῡ, for: tragic prose, src: "aor. ἴσχῡσα; [ῡ in Trag. and Com.]"}
+ἀποξύω: {long: ξῡ, src: "[ῡ]"}
+καταρτύω: {long: τῡ, src: "[ῡ, exc. in Sol.]"}
+φιτύω: {long: τῡσ, src: "fut. -ύσω [ῡ]"}
+ἐφίημι: {long: φῑε, src: "ἐφῑείς, ἐφῑέμενος Hom.; ῑ in Att."}
+ἀφίημι: {long: φῑε φῑη, for: tragic prose, src: "ῑ always in Att."}
+ἀνίημι: {long: νῑε νῑη, for: tragic prose, src: "[ἀνῐ- Ep., ἀνῑ- Att.]"}
+μεθίημι: {long: θῑε θῑη, for: tragic prose, src: "generally ῐ in Hom. and Ep., ῑ in Att."}
+συνίημι: {long: νῑε νῑη, for: tragic prose, src: "ξυνίης [ῑ] S."}
+τίνω:
+  - {long: τῑσ, compounds: true, src: "fut. and aor. τείσω, ἔτεισα, printed with ι: ῑ"}
+  - {long: τῑν, compounds: true, for: epic, src: "[τῑνω in Ep.; τῐνω in Trag.]"}
+τίω: {long: τῑσ, src: "in fut., aor. and pf. pass. ῑ always"}
+φθίω: {long: φθῑν φθῑσ, not: φθισθ, for: epic, src: "Hom. ῑ in φθίνω, φθίσω, ἔφθισα; ῐ in Trag."}
+μηνίω: {long: νῑσ, src: "in aor. ῑ always"}
+μητίομαι: {long: τῑσ, src: "ῑ in fut. and aor."}
+ἀφικνέομαι: {long: φῑκετο$ φῑκετ$ φῑκεο$ φῑκομην$ φῑκομεθ φῑκομεσθα$ φῑκοντ, not: φικοντα$, src: "aor. ἀφῑκόμην, by the augment"}
+ἐξικνέομαι: {long: ξῑκομην$ ξῑκετο$ ξῑκοντο$, for: tragic prose, src: "augm. ἐξίκοντο [ῑ]; without the augment in Il. 9.479"}
+καθικνέομαι: {long: θῑκετο$ θῑκομην$ θῑκοντο$, src: "aor. καθῑκόμην"}
+δράω: {long: δρᾱσ, compounds: true, src: "aor. ἔδρᾱσα"}
+ἐάω: {long: ^εᾱσ ^ειᾱσ ^εᾱτ, not: εᾶτ, src: "fut. ἐάσω [ᾱ]; ᾱ in fut. and aor."}
+θεάομαι: {long: θεᾱσ, compounds: true, src: "fut. θεάσομαι [ᾱ], aor. ἐθεᾱσάμην"}
+πειράω: {long: ρᾱσ ρᾱθ, compounds: true, src: "fut. πειράσομαι [ᾱ], aor. ἐπείρᾱσα, ἐπειράθην [ᾱ]"}
+φωράω: {long: ρᾱσ, src: "fut. φωράσω [ᾱ]"}
+ἐρυθριάω: {long: ριᾱσ, src: "aor. ἠρυθρίᾱσα"}
+ὁράω: {long: ωρᾱκ ορᾱκ, compounds: true, src: "pf. ἑόρᾱκα; ἑώρᾱκα with the same -ᾱκ-"}
+συγκεράννυμι: {long: κρᾱμ κρᾱθ, src: "pf. συγκέκρᾱμαι, aor. pass. συνεκράθην [ᾱ]"}
+εὐφραίνω: {long: φρᾱν, not: φρανεῖ φρανῶ φρανοῦ φρανθ, src: "aor. εὔφρᾱνα"}
+κερδαίνω: {long: δᾱν, not: δανεῖ δανῶ δαντ, src: "aor. ἐκέρδᾱνα"}
+περαίνω: {long: ρᾱν, not: ρανεῖ ρανῶ ρανθ, src: "aor. ἐπέρᾱνα"}
+πράσσω: {long: πρᾱσσ πρᾱττ πρᾱκτ πρᾱξ πρᾱγ πρᾱχθ, compounds: true, src: "[ᾱ by nature, as is shown by πρᾶγμα, πρᾶξις]"}
+φρίσσω: {long: φρῑσσ φρῑττ φρῑξ φρῑκ, src: "[ῑ by nature]"}
+ῥίπτω: {long: ^ρῑπτ ^ρῑψ ^ερρῑψ ^ερρῑπτ ^ερρῑμμ, src: "[ῑ by nature]; ῥιφθῶ and ἐρρῐ́φην not marked"}
+κράζω: {long: κρᾱγ, not: κραγεῖ κραγὼ κραγών, src: "pf. κέκρᾱγα; aor. 2 ἔκρᾰγον"}
+βαίνω: {long: ^εβᾱ$, for: tragic, src: "Dor. ἔβᾱν, so ἔβᾱ for ἔβη"}
+τλάω: {long: ετλᾱ$, for: tragic, src: "Dor. ἔτλᾱ for ἔτλη"}
+τήκω: {long: τᾱκ, for: tragic, src: "Dor. τάκω [ᾱ]"}
+ἵστημι: {long: εστᾱκ, for: tragic, src: "ἕστᾱκεν S. Aj. 200, Doric"}
+φημί: {long: φᾱσι$ φᾱσιν$ ^φᾱς$, src: "ᾰ, except in φᾱσί and in the participle φᾱ́ς"}
+φυσιόω: {long: ^φῡσ, src: "φῡσιόω, from φῦσα"}
+
+# ---- nouns
+νίκη: {long: νῑκ, src: "[ῑ]"}
+θυμός: {long: θῡμ, src: "θῡμός; left out before for its homograph θύμος, thyme"}
+ὕλη: {long: ^ῡλ, src: "[ῡ]"}
+ὑλήεις: {long: ^ῡλ, src: "[ῡ]"}
+ὑλικός: {long: ^ῡλ, src: "[ῡ]"}
+αἰσχύνη: {long: σχῡν, src: "[ῡ]"}
+λαός: {long: λᾱο, src: "λᾱός"}
+λάινος: {long: λᾱι, src: "[ᾱ]"}
+ναός: {long: νᾱο, src: "νᾱός; elsewhere ᾱ"}
+ναῦς: {long: νᾱο νᾱι, src: "Dor. and Att. poet. gen. νᾱός, dat. νᾱΐ"}
+γραῦς: {long: γρᾱο, src: "gen. γρᾱός"}
+κράς: {long: κρᾱτ, src: "gen. κρᾱτός, dat. κρᾱτί"}
+κῆρυξ: {long: ρῡκ ρῡχ, src: "gen. -ῡκος"}
+φοῖνιξ: {long: νῑκ, src: "[in all senses of the word ῑ in general]"}
+ὄρνις: {long: ρνῑθ, src: "[in the trisyllabic cases ῑ always]"}
+θίς: {long: θῑν, src: "[ῑ], gen. θῑνός"}
+ἀκτίς: {long: κτῑς$ κτῑν, src: "[ῑ]"}
+ἴς: {long: ^ῑς$ ^ῑν, src: "[ῑ]"}
+κίων: {long: κῑον, not: κιον$, src: "[ῑ]"}
+βραχίων: {long: χῑο, src: "(A) arm [ῑ]"}
+ἰός: {long: ^ῑο, src: "arrow, poison, rust: [ῑ]"}
+ἰοχέαιρα: {long: ^ῑο, src: "[ῑ as in ἰός]"}
+ἴλη: {long: ^ῑλ, src: "[ῑ]"}
+ἴασις: {long: ^ῑα, src: "ἴᾱσις [ῑ]"}
+ἱμάτιον: {long: ^ῑμ, src: "[ῑμᾰ-]"}
+ἰθύς: {long: ^ῑθ ^ῑθῡν$, src: "adj. [ῑ]; (B) course, acc. ἰθύν [ῑθῡ]"}
+κίνησις: {long: κῑν, src: "[ῑ]"}
+κίνδυνος: {long: δῡν, src: "heterocl. dat. κίνδῡνι"}
+κινδυνεύω: {long: δῡν, src: "from κίνδῡνος, dat. κίνδῡνι"}
+κνῖσα: {long: κνῑσ, src: "Ep. κνίση [ῑ]"}
+δωτίνη: {long: τῑν, src: "[ῑ]"}
+ἀυτή: {long: ^αῡτ, src: "[ῡ]"}
+αὔω: {long: ^αῡσ, src: "[ᾰῡσω, ἤῡσα]"}
+ἄτη: {long: ^ᾱτ, src: "[ἄτη with ᾱ, contracted from ἀϝάτα]"}
+ἀήρ: {long: ^ᾱερ ^ᾱηρ, src: "[ᾱ]"}
+ἀετός: {long: ^ᾱετ, src: "[ᾱ always]"}
+ἀρά: {long: ^ᾱρ, for: epic, src: "[Ep. always ᾱρ, Att. always ᾰρ]"}
+ἀρητήρ: {long: ^ᾱρ, src: "[ᾱ]"}
+ἄριστον: {long: ^ᾱρ, for: tragic prose, src: "breakfast [ᾱ]; in the epic parses the form is ἄριστος, best"}
+ἀνήρ: {long: ^ᾱνερ, not: ἄνερ, for: epic, src: "[in trisyllabic forms with stem ἀνέρ- always ᾱ]"}
+ἀνία: {long: νῑ, for: epic tragic, src: "[in Hom. and S. always ῑ]"}
+Κρονίων: {long: κρονῑων$ κρονῑονος$, for: epic, src: "[Hom. has ῑ in Κρονίων, Κρονίονος, in other cases ῐ]"}
+διδυμάων: {long: μᾱο, src: "[ᾱ]"}
+Ἴλιος: {long: ^ῑλ, src: "[ῑλ]"}
+Φθία: {long: φθῑ, src: "[ῑ]"}
+Σίσυφος: {long: ^σῑσ, src: "[ῑ]"}
+Ἀφροδίτη: {long: δῑτ, src: "[ῑ]"}
+Ἰκάριος: {long: ^ῑκ, src: "[ῑκᾰ]"}
+Ἰταλία: {long: ^ῑτ, for: tragic, src: "[Ῑτ-, S. Ant. 1119]"}
+Μύσιος: {long: μῡσ, src: "[ῡ]"}
+Νῦσα: {long: νῡσ, src: "Νῡσήϊος; adj. Νύσιος [ῡ]"}
+Πάν: {long: ^πᾱν$, src: "gen. Πᾱνός, dat. Πᾱνί"}
+Πύθιος: {long: πῡθ, src: "[ῡ]"}
+Πυθία: {long: πῡθ, src: "Πῡθία"}
+Ἐλευσίνιος: {long: σῑν, src: "[σῑ]"}
+Ἐρινύς: {long: νῡς$ νῡν$, src: "[ῡ in the trisyllabic cases, nom. sg. -ῡς]"}
+Ἐρινῦς: {long: νῡς$ νῡν$, src: "[ῡ in the trisyllabic cases, nom. sg. -ῡς]"}
+ἰσχύς: {long: σχῡς$ σχῡν$, for: tragic prose, src: "[ῠ in gen., etc.; nom. and acc. sg. ῡ in Trag. and Com.]"}
+νέκυς: {long: νεκῡς$ νεκῡν$, for: epic, src: "[ῡ of nom. and acc. sg. in Hom.; ῠ E.]"}
+ὀφρῦς: {long: οφρῡς$ οφρῡν$, src: "[ῡ in nom. and acc. sg.]"}
+ὀφρύς: {long: οφρῡς$ οφρῡν$, src: "[ῡ in nom. and acc. sg.]"}
+ὀσφῦς: {long: οσφῡς$ οσφῡν$, src: "[ῡ in nom. and acc. sg.]"}
+ὀσφύς: {long: οσφῡς$ οσφῡν$, src: "[ῡ in nom. and acc. sg.]"}
+πληθύς: {long: θῡς$ θῡν$, src: "[ῡ in nom. and acc. sg.]"}
+ὀρχηστύς: {long: τῡς$ τῡν$, src: "[ῡ in nom. and acc.]"}
+θυγάτηρ: {long: ^θῡγατερ, not: θύγατερ, for: epic, src: "[ῡ in Ep. in the longer forms]"}
+φύλοπις: {long: φῡλ, src: "[ῡ]"}
+φύραμα: {long: φῡρ, src: "[ῡ]"}
+φυταλιά: {long: ^φῡτ, for: epic, src: "[ῡ in Ep., for the meter]"}
+θαλύσια: {long: λῡσ, src: "[ῡ]"}
+θύλακος: {long: θῡλ, src: "[ῡ]"}
+τρύπανον: {long: τρῡπ, src: "[ῡ]"}
+πρεσβύτης: {long: βῡτ, src: "[ῡ]"}
+ὑετός: {long: ^ῡετ, src: "[ῡ Hom., Hes., Att.]"}
+ὑπεροπλία: {long: πλῑ, for: epic, src: "[always with ῑ, for the meter]"}
+ὑποδεξίη: {long: ξῑ, for: epic, src: "ὑποδεξίη [ῑ] Il. 9.73"}
+ψύχωσις: {long: ψῡχ, src: "[ῡ]"}
+λίτρα: {long: λῑτρ, src: "[ῑ as in Lat. libra]"}
+κυνηγία: {long: νᾱγ, for: tragic, src: "κυνᾱγία, the form in Trag."}
+χορηγός: {long: ρᾱγ, for: tragic, src: "Dor. χορᾱγός"}
+μηχανή: {long: ^μᾱχ, for: tragic, src: "Dor. μᾱχᾰνά"}
+ὄνησις: {long: νᾱσ, for: tragic, src: "Dor. ὄνᾱσις"}
+θέα: {long: θεᾱν$, src: "(B) sight, θέᾱ"}
+θεά: {long: θεᾱων$, src: "θεᾱ́"}
+ἥλιος: {long: ^ᾱελι ^ᾱλι, src: "Dor. ἀέλιος, ἅλιος [ᾱ]"}
+
+# ---- nouns with a circumflex on the headword, which shows the vowel long in every case
+πρᾶγμα: {long: πρᾱγ, src: "πρᾶγμα"}
+πρᾶξις: {long: πρᾱξ, src: "πρᾶξις"}
+πρᾶσις: {long: πρᾱσ, src: "πρᾶσις"}
+πρᾶγος: {long: πρᾱγ, src: "πρᾶγος"}
+δρᾶμα: {long: δρᾱμ, src: "δρᾶμα"}
+κῦμα: {long: κῡμ, src: "κῦμα"}
+λῦμα: {long: λῡμ, src: "λῦμα"}
+μῦθος: {long: μῡθ, src: "μῦθος"}
+σῖτος: {long: σῑτ, src: "σῖτος"}
+σῦκον: {long: σῡκ, src: "σῦκον"}
+φῦλον: {long: φῡλ, src: "φῦλον"}
+ψῦχος: {long: ψῡχ, src: "ψῦχος"}
+κῦδος: {long: κῡδ, src: "κῦδος"}
+κλῖμαξ: {long: κλῑμ, src: "κλῖμαξ"}
+νεᾶνις: {long: νεᾱν, src: "νεᾶνις"}
+τᾶλις: {long: τᾱλ, src: "τᾶλις"}
+Ἶλος: {long: ^ῑλ, src: "Ἶλος"}
+
+# ---- adjectives, pronouns, numerals, adverbs
+μικρός: {long: μῑκρ, src: "[ῑ by nature]"}
+τίμιος: {long: τῑμ, src: "[τῑ]"}
+κύριος: {long: κῡρ, src: "[ῡ]"}
+κύδιστος: {long: κῡδ, src: "Comp. κῡδίων, from κῦδος"}
+ἀθάνατος: {long: ^ᾱθαν, src: "[ᾱθ- always in the Adj.]"}
+ἀέναος: {long: ^ᾱε, src: "[ᾱ-]"}
+ἀκούσιος: {long: ^ᾱκ, src: "[ᾱ]"}
+ἀέκων: {long: ^ᾱκ, src: "Att. contr. ἄκων [ᾱ]"}
+ἀκύμων: {long: κῡμ, src: "[ῡ]"}
+ἀμύμων: {long: μῡμ, src: "[ῡ]"}
+ἀνίκητος: {long: νῑκ, src: "[ῑ]"}
+εὐμετακίνητος: {long: κῑν, src: "[ῑ]"}
+ἁμός: {long: ^ᾱμ, not: ταμ, src: "[ᾱ]"}
+ὑμός: {long: ^ῡμ, src: "[ῡ]"}
+ἅτερος: {long: ^ᾱτερ, src: "[ᾱ], Att. contr. for ὁ ἕτερος"}
+ἕτερος: {long: ^θᾱτερ ^ᾱτερ, src: "ἅτερος [ᾱ], Att. crasis; so θάτερα"}
+ἴφιος: {long: ^ῑφ, src: "[ῑφ]"}
+ἵλαος:
+  - {long: ^ῑλ, src: "[ῑ always]"}
+  - {long: ^ιλᾱοσ$, for: epic, src: "[ᾱ Il. 1.583]; ἵλαον has ᾰ, Il. 9.639"}
+ἰσόθεος: {long: ^ῑσ, src: "[ῑσ- in Hom. and Trag.]"}
+ἴσος: {long: ^ῑσ ^εῑσ, for: epic, src: "[ῑ in early Ep.; ῐ in Trag.]"}
+ἔισος: {long: ^εῑσ, src: "[ῑ]"}
+ἱερός: {long: ^ῑρ, src: "ῑ always in the contracted forms (ἱρός)"}
+καλός:
+  - {long: κᾱλ, not: καλλ, for: epic, src: "[ᾱ in Ep.]; ᾰ in Trag."}
+  - {long: καλλῑον, for: tragic prose, src: "Comp. καλλίων, ῐ in Hom., ῑ in Trag. and later"}
+κακός: {long: κακῑον, for: tragic prose, src: "Comp. κακίων, with ῑ in Trag."}
+ἡδύς: {long: ηδῑον, for: tragic prose, src: "Comp. ἡδίων [ῑ]"}
+λιτός: {long: λῑτ, src: "simple [ῑ]"}
+πίων: {long: πῑον, src: "[ῑ]"}
+πῖος: {long: πῑοτ, src: "πῑότερος, πῑότατος"}
+χρύσεος: {long: χρῡσ, for: epic, src: "χρῡσός and derivatives; ῠ at times in lyric, S. Ant. 103"}
+παγχρύσεος: {long: χρῡσ, src: "[ῡ]"}
+συνεχής: {long: σῡνεχ, for: epic, src: "σῡνεχές Hom."}
+τετράκυκλος: {long: τετρᾱκ, for: epic, src: "[ᾱ only in Od. 9.242]"}
+ἐμφύλιος: {long: φῡλ, src: "= ἔμφῡλος"}
+δάιος: {long: ^δᾱι, src: "[δᾱΐος]"}
+διογενής: {long: ^δῑο, for: epic, src: "[Δῑ- in Ep.]"}
+δῖος: {long: ^δῑ, src: "δῖος"}
+κυάνεος: {long: ^κῡαν, for: epic, src: "[ῡ in dactylic verse]"}
+κυανοχαίτης: {long: ^κῡαν, for: epic, src: "[ῡ, for the meter]"}
+Κυάνεαι: {long: ^κῡαν, for: tragic, src: "[ῡ, S. Ant. 966]"}
+δύστηνος: {long: στᾱν, src: "Dor. δύστᾱνος"}
+δηρός: {long: ^δᾱρ, src: "Dor. δᾱρός"}
+ἄτλητος: {long: τλᾱτ, src: "Dor. ἄτλᾱτος"}
+πάνδημος: {long: δᾱμ, src: "Dor. πάνδᾱμος"}
+εὐήμερος: {long: ^ευᾱμ, src: "Dor. εὐάμερος [ᾱ]"}
+εὐήνεμος: {long: ^ευᾱν, src: "Dor. εὐάνεμος [ᾱ]"}
+Ἑλληνίς: {long: ελλᾱν, src: "Dor. Ἑλλᾱνίς"}
+θνητός: {long: θνᾱτ, src: "Dor. θνᾱτός"}
+τλήμων: {long: τλᾱμ, src: "Dor. τλάμων [ᾱ]"}
+τάλας: {long: ταλᾱς$, src: "[τᾰλᾱς]"}
+πᾶς: {long: ^πᾱσᾱς$ ^πᾱσ ^απᾱσ ^συμπᾱσ, src: "fem. πᾶσα, gen. pl. πᾱσῶν; acc. pl. -ᾱς"}
+ἅπας:
+  - {long: ^απᾱσᾱς$ ^απᾱσ, src: "as πᾶς"}
+  - {long: ^απᾱν$, for: tragic prose, src: "ἅπᾰν Od., ἅπᾱν Men. and Att. acc. to Hdn.Gr. 2.12"}
+σύμπας: {long: ^συμπᾱσᾱς$ ^συμπᾱσ ^ξυμπᾱσ, src: "as πᾶς"}
+σύ: {long: ^ῡμε ^ῡμα ^ῡμω ^ῡμι ^τῡνη, not: ὕμι ὔμ, src: "ὑμεῖς with ῡ, as ὑμέτερος [ῡ], ὑμός [ῡ]; Ep. τύνη [ῡ]"}
+σφεῖς: {long: ^σφᾱς$, for: tragic prose, src: "enclit. σφας [ᾱ]"}
+ὅδε: {long: τηνδῑ$ τοδῑ$, src: "ὁδί, ἡδί [ῑ]"}
+νυνί: {long: νυνῑ$, src: "νῦν strengthened by -ῑ"}
+τριάκοντα: {long: ᾱκ, src: "[ᾱκ]"}
+ἄγαν: {long: γᾱν$, src: "[ᾰγᾱν]; ᾰγᾰν only in late poets"}
+λίαν: {long: ιᾱν$, src: "[ᾱ always]; the ι is long and short in Trag."}
+μάτην: {long: ματᾱν$, src: "Dor. μάτᾱν"}
+ἔμπας: {long: πᾱς$, src: "ἔμπᾱς"}
+ἀνοιμωκτί: {long: κτῑ$, src: "[ῑ]"}
+ἐάν:
+  - {long: ^ᾱν$ ^κᾱν$, for: tragic prose, src: "contr. ἄν (B) [ᾱ], by crasis κἄν"}
+  - {long: ^εᾱν$, src: "[the second syll. of ἐάν is long]; Smyth 1768, 2283 ἐᾱ́ν"}
+ἐάντε: {long: ^εᾱντε$, src: "ἐάν with τε"}
+ἐπάν: {long: ^επᾱν$, src: "[ᾱ Men., Alex.]; Smyth 1768 ἐπᾱ́ν"}
+κἄν: {long: ^κᾱν$, src: "crasis of καὶ ἄν (B) [ᾱ]"}
+ἄν: {long: ^κᾱν$ ^τᾱν$, src: "crasis of καὶ ἄν, τοι ἄν"}
+παρεῖπον: {long: πᾱρειπων πᾱρειπουσ, for: epic, src: "[in Il. πᾱρειπών, πᾱρειποῦσα]; παρείπῃ is short, Il. 1.555"}
+ὁ: {long: ^τᾱων ^τᾱν$ ^ᾱ$, src: "gen. pl. τάων [ᾱ]; Dor. ἁ, τάν"}
+
+# ---- derived words whose own entries carry no mark: the length is the one LSJ marks on the word they are made from
+Πυθώ: {long: ^πῡθ, src: "Πῡθώ; left out before for its homograph πύθω"}
+Νύσιος: {long: νῡσ, src: "[ῡ]"}
+Νυσήϊος: {long: νῡσ, src: "Νῡσήϊος"}
+Λαέρτιος: {long: ^λᾱερ, src: "from Λᾱέρτης"}
+πάγχρυσος: {long: χρῡσ, src: "χρῡσός: ῡ 'in χρυσός and all derivs.'"}
+χαλινοποιικός: {long: χαλῑν, src: "from χαλῑνός"}
+Χρύσης: {long: χρῡσ, src: "χρῡσός: ῡ 'in χρυσός and all derivs.'"}
+Χρυσηίς: {long: χρῡσ, src: "χρῡσός: ῡ 'in χρυσός and all derivs.'"}
+Χρυσόθεμις: {long: χρῡσ, src: "χρῡσός: ῡ 'in χρυσός and all derivs.'"}
+Χρύσιππος: {long: χρῡσ, src: "χρῡσός: ῡ 'in χρυσός and all derivs.'"}
+ἀκίνητος: {long: κῑν, src: "from κῑνέω"}
+ἐνθυμέομαι: {long: θῡμ, src: "from θῡμός"}
+ἐνθυμέω: {long: θῡμ, src: "from θῡμός"}
+ἀπαρενθύμητος: {long: θῡμ, src: "from θῡμός"}
+θυμηδία: {long: θῡμ, src: "from θῡμός"}
+ἀναθυμίασις: {long: θῡμ, src: "from θῡμιάω"}
+προτιμέομαι: {long: τῑμ, src: "from τῑμάω"}
+ἐπιτιμήτωρ: {long: τῑμ, src: "from τῑμάω"}
+τιμητικός: {long: τῑμ, src: "from τῑμάω"}
+Διότιμος: {long: τῑμ, src: "from τῑμή"}
+πρακτός: {long: πρᾱκτ, src: "from πράσσω [ᾱ by nature]"}
+πρακτικός: {long: πρᾱκτ, src: "from πράσσω [ᾱ by nature]"}
+ἀντιπρακτικός: {long: πρᾱκτ, src: "from πράσσω [ᾱ by nature]"}
+ἄπρακτος: {long: πρᾱκτ, src: "from πράσσω [ᾱ by nature]"}
+δυσπραξία: {long: πρᾱξ, src: "from πρᾶξις"}
+πραγματεία: {long: πρᾱγ, src: "from πρᾶγμα"}
+πραγματεύομαι: {long: πρᾱγ, src: "from πρᾶγμα"}
+πραγμάτιον: {long: πρᾱγ, src: "from πρᾶγμα"}
+πολυπράγμων: {long: πρᾱγ, src: "from πρᾶγμα"}
+ψυχρολουσία: {long: ψῡχ, src: "from ψῡχρός"}
+ψυχαγωγέομαι: {long: ψῡχ, src: "from ψῡχή"}
+ἱμερόεις: {long: ^ῑμ, src: "from ἵμερος [ῑ]"}
+εὐόμιλος: {long: μῑλ, src: "from ὅμῑλος"}

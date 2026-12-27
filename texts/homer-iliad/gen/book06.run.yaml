@@ -7,24 +7,24 @@ counts:
   tokens: 3755
 failures:
   morph-empty-declinable: 23
-  metre-ambiguous: 3
   form-mismatch: 2
   tb-line-borrow: 2
 metre_licences:
-  metre-dichronon-long: 194
-  metre-lengthening-before-liquid: 2
-  metre-lengthening-final-consonant: 43
+  metre-dichronon-long: 43
+  metre-lengthening-final-consonant: 24
   metre-lengthening: 2
   metre-internal-correption: 3
+  metre-synizesis-assumed: 2
   metre-position-ignored: 1
+  metre-lengthening-before-liquid: 1
 quantity_sources:
   none-needed: 1843
-  unmarked: 1853
-  lexicon: 49
+  unmarked: 1708
+  lexicon: 194
   table: 10
 phrase_links:
   elision: 369
-  correption: 190
+  correption: 189
   enclitic: 198
   proclitic: 89
 samples:
@@ -34,10 +34,6 @@ samples:
   - 6.53 ᾧ (---------)
   - 6.55 τί (x--------)
   - 6.93 δυοκαίδεκα (m--------)
-  metre-ambiguous:
-  - 6.96 ——|—◡◡|—◡◡|——|—◡◡|—× or ——|—◡◡|—◡◡|—◡◡|——|—×
-  - 6.277 ——|—◡◡|—◡◡|——|—◡◡|—× or ——|—◡◡|—◡◡|—◡◡|——|—×
-  - 6.493 —◡◡|—◡◡|——|—◡◡|—◡◡|—× or —◡◡|—◡◡|—◡◡|——|—◡◡|—×
   form-mismatch:
   - 6.236 ἑκατόμβοιʼ|ἑκατόμβοἰ
   - 6.297 αἱ|αἳ
@@ -46,13 +42,12 @@ samples:
   - 6.451 8 word(s) from line 452
 failure_rate:
   morph-empty-declinable: 0.006
-  metre-ambiguous: 0.001
   form-mismatch: 0.001
   tb-line-borrow: 0.001
 shift_left: []
 predicted_gaps:
-- a/i/u vowel length not marked in the spelling; the two quantity tables cover the words they list (long by LSJ and confirmed by the metre), others take LSJ's headword marks where it gives them (50 tokens
-  in book 1, conf 0.8), and the rest are read short
+- a/i/u vowel length not marked in the spelling; the two quantity tables cover the words they list (long by LSJ and confirmed by the metre), others take the lengths LSJ gives for their lemma (conf 0.8),
+  and the rest are read short
 - treebank is on perseus-grc1, edition is grc2; expect form and elision-mark differences
 - both translations are prose paragraphs; spans follow sentences, or clauses where a long sentence covers many lines (one span still covers the whole proem, 1.1-7, and the longest later spans run to seven
   or eight lines)

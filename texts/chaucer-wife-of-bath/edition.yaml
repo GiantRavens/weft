@@ -10,16 +10,20 @@
 # first line of the tale. Skeat prints a heading before line 829, "Biholde the wordes bitween the
 # Somonour and the Frere"; a note on that line gives it.
 #
-# verify_corrections: thirteen readings of the printed page against the transcription, each read
+# verify_corrections: nine readings of the printed page against the transcription, each read
 # from the Internet Archive scan completeworksofg04chauuoft. Every line was compared with the scan's
 # text layer and with Project Gutenberg eBook 22120, and then proofread by a model pass against all
 # thirty-seven page images. P. 323: line 108 "sholde", 110 "him", 123 "noon", where both
 # transcriptions read "shold", "hime", "noone". P. 332, line 407: "a-bedde" (both "a bedde"). P. 333,
-# line 438: "certein" (both "certain"). P. 344: line 846 "But if" (Wikisource "But-if", Gutenberg as
-# the page), 849 "woot thy pacience" (both "wool thy patience"). P. 345: line 859 "All" (Wikisource
-# "Al", Gutenberg as the page), 862 a full stop (both a comma). P. 348, line 978: a full stop (both a
-# comma). P. 352, line 1108: "bere yow" (both "here yow", which spoils the sense). P. 355, lines 1219
-# and 1227: "chese" (Wikisource "chees", Gutenberg as the page).
+# line 438: "certein" (both "certain"). P. 344, line 849: "woot thy pacience" (both
+# "wool thy patience"). P. 345, line 862: a full stop (both a comma). P. 348, line 978: a full stop
+# (both a comma). P. 352, line 1108: "bere yow" (both "here yow", which spoils the sense).
+#
+# Skeat's own corrections: his list of errata at the front of the volume changes four lines here, and
+# this edition follows him, as the transcription does: 846 "But-if" (the page "But if"), 859 "Al"
+# (the page "All"), 1219 "Chees" and 1227 "chees" (the page "Chese", "chese"). His general list of errata
+# at the end of volume 6 adds two: 955 "whiche", which he marks as two syllables (the page "which"), and
+# 1009 "Plight" (the page "Plighte"). The transcription has the page's forms there.
 #
 # Each token's t is the word as printed with any punctuation after it and any opening quotation
 # mark before it; `weft draft` moves both to their own fields (weft.middleenglish token_fields).
@@ -40,14 +44,12 @@ verify_corrections:
   - {ocr: "for noone other", print: "for noon other"}
   - {ocr: "Namely a bedde", print: "Namely a-bedde"}
   - {ocr: "do, certain we", print: "do, certein we"}
-  - {ocr: "But-if I telle tales", print: "But if I telle tales"}
   - {ocr: "wel I wool thy patience", print: "wel I woot thy pacience"}
-  - {ocr: "Al was this land", print: "All was this land"}
   - {ocr: "opinion, as I rede,", print: "opinion, as I rede."}
   - {ocr: "out of doute,'", print: "out of doute.'"}
   - {ocr: "mighte here yow", print: "mighte bere yow"}
-  - {ocr: "Chees now", print: "Chese now"}
-  - {ocr: "Now chees your-selven", print: "Now chese your-selven"}
+  - {ocr: "The which vyce he hidde", print: "The whiche vyce he hidde"}
+  - {ocr: "Plighte me thy trouthe", print: "Plight me thy trouthe"}
 metre: {name: pentameter, rhyme: couplet}
 sections:
   - id: "wbp"
@@ -899,7 +901,7 @@ sections:
       - tokens: [{t: "That"}, {t: "alle", e: "-"}, {t: "the"}, {t: "folk"}, {t: "shal"}, {t: "laughen"}, {t: "in"}, {t: "this"}, {t: "place.'"}]
       - tokens: [{t: "'Now"}, {t: "elles,"}, {t: "Frere,", e: "+"}, {t: "I"}, {t: "bishrewe", e: "-"}, {t: "thy"}, {t: "face,'"}]
       - tokens: [{t: "Quod"}, {t: "this"}, {t: "Somnour,", n: "/sum.ˈnuːr/"}, {t: "'and"}, {t: "I"}, {t: "bishrewe"}, {t: "me,"}]
-      - tokens: [{t: "But"}, {t: "if"}, {t: "I"}, {t: "telle"}, {t: "tales"}, {t: "two", n: "/twɔː/"}, {t: "or"}, {t: "thre"}]
+      - tokens: [{t: "But-if"}, {t: "I"}, {t: "telle"}, {t: "tales"}, {t: "two", n: "/twɔː/"}, {t: "or"}, {t: "thre"}]
       - tokens: [{t: "Of"}, {t: "freres"}, {t: "er"}, {t: "I"}, {t: "come", e: "-"}, {t: "to"}, {t: "Sidingborne,"}]
       - tokens: [{t: "That"}, {t: "I"}, {t: "shal"}, {t: "make", e: "-"}, {t: "thyn"}, {t: "herte"}, {t: "for"}, {t: "to"}, {t: "morne;"}]
       - tokens: [{t: "For"}, {t: "wel"}, {t: "I"}, {t: "woot"}, {t: "thy"}, {t: "pacience"}, {t: "is"}, {t: "goon.'"}]
@@ -916,7 +918,7 @@ sections:
     lines:
       - tokens: [{t: "In"}, {t: "tholde"}, {t: "dayes"}, {t: "of"}, {t: "the"}, {t: "king"}, {t: "Arthour,"}]
       - tokens: [{t: "Of"}, {t: "which"}, {t: "that"}, {t: "Britons"}, {t: "speken"}, {t: "greet"}, {t: "honour,"}]
-      - tokens: [{t: "All"}, {t: "was"}, {t: "this"}, {t: "land"}, {t: "fulfild"}, {t: "of"}, {t: "fayerye."}]
+      - tokens: [{t: "Al"}, {t: "was"}, {t: "this"}, {t: "land"}, {t: "fulfild"}, {t: "of"}, {t: "fayerye."}]
       - tokens: [{t: "The"}, {t: "elf-queen,"}, {t: "with"}, {t: "hir"}, {t: "Ioly"}, {t: "companye,"}]
       - tokens: [{t: "Daunced"}, {t: "ful"}, {t: "ofte"}, {t: "in"}, {t: "many", m: 1}, {t: "a"}, {t: "grene"}, {t: "mede;"}]
       - tokens: [{t: "This"}, {t: "was"}, {t: "the"}, {t: "olde"}, {t: "opinion,"}, {t: "as"}, {t: "I"}, {t: "rede."}]
@@ -1012,7 +1014,7 @@ sections:
       - tokens: [{t: "Ovyde,"}, {t: "amonges"}, {t: "othere"}, {t: "thinges"}, {t: "smale,"}]
       - tokens: [{t: "Seyde,", e: "-"}, {t: "Myda"}, {t: "hadde,"}, {t: "under"}, {t: "his"}, {t: "longe"}, {t: "heres,"}]
       - tokens: [{t: "Growinge"}, {t: "up-on"}, {t: "his"}, {t: "heed"}, {t: "two", n: "/twɔː/"}, {t: "asses"}, {t: "eres,"}]
-      - tokens: [{t: "The"}, {t: "which"}, {t: "vyce"}, {t: "he"}, {t: "hidde,"}, {t: "as"}, {t: "he"}, {t: "best"}, {t: "mighte,"}]
+      - tokens: [{t: "The"}, {t: "whiche", n: "/ˈʍi.tʃə/"}, {t: "vyce"}, {t: "he"}, {t: "hidde,"}, {t: "as"}, {t: "he"}, {t: "best"}, {t: "mighte,"}]
       - tokens: [{t: "Ful"}, {t: "subtilly"}, {t: "from"}, {t: "every"}, {t: "mannes"}, {t: "sighte,"}]
       - tokens: [{t: "That,"}, {t: "save"}, {t: "his"}, {t: "wyf,"}, {t: "ther"}, {t: "wiste"}, {t: "of"}, {t: "it"}, {t: "na-mo."}]
       - tokens: [{t: "He"}, {t: "loved", n: "/luvd/"}, {t: "hir"}, {t: "most,"}, {t: "and"}, {t: "trusted"}, {t: "hir"}, {t: "also;"}]
@@ -1066,7 +1068,7 @@ sections:
       - tokens: [{t: "'I"}, {t: "nam"}, {t: "but"}, {t: "deed,"}, {t: "but-if"}, {t: "that"}, {t: "I"}, {t: "can"}, {t: "seyn"}]
       - tokens: [{t: "What"}, {t: "thing"}, {t: "it"}, {t: "is"}, {t: "that"}, {t: "wommen"}, {t: "most"}, {t: "desyre;"}]
       - tokens: [{t: "Coude", e: "-"}, {t: "ye"}, {t: "me"}, {t: "wisse,"}, {t: "I"}, {t: "wolde", e: "-"}, {t: "wel"}, {t: "quyte", e: "-"}, {t: "your"}, {t: "hyre.'"}]
-      - tokens: [{t: "'Plighte", e: "-"}, {t: "me"}, {t: "thy"}, {t: "trouthe,", e: "-"}, {t: "heer", n: "/heːr/"}, {t: "in"}, {t: "myn"}, {t: "hand,'"}, {t: "quod"}, {t: "she,"}]
+      - tokens: [{t: "'Plight"}, {t: "me"}, {t: "thy"}, {t: "trouthe,", e: "-"}, {t: "heer", n: "/heːr/"}, {t: "in"}, {t: "myn"}, {t: "hand,'"}, {t: "quod"}, {t: "she,"}]
       - tokens: [{t: "'The"}, {t: "nexte"}, {t: "thing"}, {t: "that"}, {t: "I"}, {t: "requere"}, {t: "thee,"}]
       - tokens: [{t: "Thou"}, {t: "shalt"}, {t: "it"}, {t: "do,"}, {t: "if"}, {t: "it"}, {t: "lye"}, {t: "in"}, {t: "thy"}, {t: "might;"}]
       - tokens: [{t: "And"}, {t: "I"}, {t: "wol"}, {t: "telle"}, {t: "it"}, {t: "yow"}, {t: "er"}, {t: "it"}, {t: "be"}, {t: "night.'"}]
@@ -1276,7 +1278,7 @@ sections:
       - tokens: [{t: "Been"}, {t: "grete"}, {t: "wardeyns"}, {t: "up-on", n: "/ˈu.pɔn/"}, {t: "chastitee."}]
       - tokens: [{t: "But"}, {t: "nathelees,"}, {t: "sin"}, {t: "I"}, {t: "knowe", e: "-"}, {t: "your"}, {t: "delyt,"}]
       - tokens: [{t: "I"}, {t: "shal"}, {t: "fulfille", e: "-"}, {t: "your"}, {t: "worldly"}, {t: "appetyt."}]
-      - tokens: [{t: "Chese", e: "-"}, {t: "now,'"}, {t: "quod"}, {t: "she,"}, {t: "'oon"}, {t: "of"}, {t: "thise"}, {t: "thinges"}, {t: "tweye,"}]
+      - tokens: [{t: "Chees", n: "/tʃeːs/"}, {t: "now,'"}, {t: "quod"}, {t: "she,"}, {t: "'oon"}, {t: "of"}, {t: "thise"}, {t: "thinges"}, {t: "tweye,"}]
       - tokens: [{t: "To"}, {t: "han"}, {t: "me"}, {t: "foul"}, {t: "and"}, {t: "old"}, {t: "til"}, {t: "that"}, {t: "I"}, {t: "deye,"}]
       - tokens: [{t: "And"}, {t: "be"}, {t: "to"}, {t: "yow"}, {t: "a"}, {t: "trewe", e: "+"}, {t: "humble"}, {t: "wyf,"}]
       - tokens: [{t: "And"}, {t: "never"}, {t: "yow"}, {t: "displese"}, {t: "in"}, {t: "al"}, {t: "my"}, {t: "lyf,"}]
@@ -1284,7 +1286,7 @@ sections:
       - tokens: [{t: "And"}, {t: "take", e: "-"}, {t: "your"}, {t: "aventure"}, {t: "of"}, {t: "the"}, {t: "repair"}]
       - tokens: [{t: "That"}, {t: "shal"}, {t: "be"}, {t: "to"}, {t: "your"}, {t: "hous,"}, {t: "by-cause"}, {t: "of"}, {t: "me,"}]
       - tokens: [{t: "Or"}, {t: "in"}, {t: "som"}, {t: "other"}, {t: "place,"}, {t: "may"}, {t: "wel"}, {t: "be."}]
-      - tokens: [{t: "Now"}, {t: "chese", e: "-"}, {t: "your-selven,"}, {t: "whether"}, {t: "that"}, {t: "yow"}, {t: "lyketh.'"}]
+      - tokens: [{t: "Now"}, {t: "chees", n: "/tʃeːs/"}, {t: "your-selven,"}, {t: "whether"}, {t: "that"}, {t: "yow"}, {t: "lyketh.'"}]
       - tokens: [{t: "This"}, {t: "knight"}, {t: "avyseth"}, {t: "him"}, {t: "and"}, {t: "sore"}, {t: "syketh,"}]
       - tokens: [{t: "But"}, {t: "atte"}, {t: "laste"}, {t: "he"}, {t: "seyde"}, {t: "in"}, {t: "this"}, {t: "manere,"}]
       - tokens: [{t: "'My"}, {t: "lady"}, {t: "and"}, {t: "my"}, {t: "love,"}, {t: "and"}, {t: "wyf"}, {t: "so"}, {t: "dere,"}]

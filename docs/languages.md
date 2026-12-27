@@ -99,7 +99,7 @@ shows no invitation.
 | Old Irish | `oldirish` | Pangur Bán | old-irish (only) | low |
 | Middle Welsh | `welsh` | Y Gododdin, Pa gur, Preiddeu Annwn | middle-welsh (only) | low |
 | Old English | `oldenglish` | Beowulf, Cædmon's Hymn | west-saxon (only) | medium |
-| Middle English | `middleenglish` | Chaucer, General Prologue, Miller's Prologue and Tale, Wife of Bath's Prologue and Tale | london-1390 (only) | medium |
+| Middle English | `middleenglish` | Chaucer, General Prologue, Miller's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale | london-1390 (only) | medium |
 | Old Norse | `norse` | Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða, Grettis saga | old-norse (first), modern-icelandic | medium |
 | | | Snorri, Gylfaginning | old-norse (first), modern-icelandic | medium |
 | Old East Slavic | `oldeastslavic` | Primary Chronicle, 859-862 | orv1100 (first), ru | low |
@@ -270,16 +270,17 @@ the nearest well-studied stage, not the poet's own (approximate)".
 History of the Language and its Speakers* (2nd edition, 2010), chapter 5. The length of α, ι, υ,
 which the spelling does not show, comes from quantity tables: `grc_quantities.yaml` (shared),
 `grc_quantities_iliad.yaml` and `grc_quantities_marcus.yaml`, each entry from the LSJ headword and,
-for verse, the foot where the hexameter shows it.
+for verse, the foot where the hexameter shows it. `grc_quantities_lemma.yaml` (shared) is keyed by
+lemma, not by form, and holds the lengths LSJ prints in brackets, at a principal part or in a closing note.
 
 **The hexameter scanner.** `greek.scan_hexameter` (version 0.2) scores every arrangement of five
 dactyls or spondees plus a final foot, with a cost for each rule it leans on (epic correption, muta
 cum liquida, metrical lengthening, an unlisted long α ι υ, synizesis, neglected digamma), and
 reports each costed choice as a failure class. `test_hexameter_scanner_matches_hand_scansion` in
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
-62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the six lines marked
-`scanner: no-fit` (Iliad 1.277 and 9.537, Odyssey 1.226, 1.298, 9.311 and 9.344), where two words share
-a syllable, which the scanner does not model. A genitive in -εω, told by an accent that stands before
+62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the seven lines marked
+`scanner: no-fit` (Iliad 1.277 and 9.537, Odyssey 1.226, 1.298, 9.311, 9.344 and 11.249), where two words
+share a syllable, which the scanner does not model. A genitive in -εω, told by an accent that stands before
 the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
 (ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
 digamma beyond a short list of stems, and lengthening before initial liquids except as a costed option.
@@ -310,13 +311,32 @@ chanted verse is not scanned.
 **Where it is weakest.**
 - Vowel length of α ι υ. A form in a hand quantity table takes its length from there. A form no table
   lists takes the long vowels its lemma's LSJ headword marks, carried onto the form's stem by matching
-  letters, and a first-declension -ας is long by rule (`weft.greek.quantity_from_lexicon`, after
-  `weft lexica`); such a sound carries `conf: 0.8` and names LSJ in its provenance. Measured against the
-  hand tables, which were checked against the hexameter, it agrees on 36 of 38 forms; the two it misses
-  are endings LSJ cannot give (alpha purum, ἐπιθυμίᾱν). LSJ marks only some doubtful vowels, so what
+  letters, then those the lemma table gives, then the length its declension gives the ending
+  (`weft.greek.quantity_from_lexicon`, after `weft lexica`); such a sound carries `conf: 0.8` and names LSJ in its provenance. Measured against the
+  hand tables, which were checked against the hexameter, it agrees on 36 of 38 forms; the two it missed
+  were endings LSJ cannot give (alpha purum, ἐπιθυμίᾱν), now given by the rule below. LSJ marks only some doubtful vowels, so what
   neither source knows is still read short; each draft report counts the sources (`quantity_sources`:
   table, lexicon, unmarked). Applied on 2026-10-30, it lengthened 155 tokens across the Greek works and
   changed no line's scansion. Headwords whose LSJ homographs mark them differently are left out.
+  The headword list reads only the headword's own letters, so νίκη [ῑ] was missed until 2026-12-27. The
+  lemma table (`grc_quantities_lemma.yaml`) now holds such lengths. An entry says which letters are long, which
+  forms are excepted (the short future κρινεῖ beside κρίνω), and, where LSJ limits it, the kind of Greek:
+  epic, tragic or prose (καλός has ᾱ in Homer, ᾰ in Athens). A work's kind follows its meter, or
+  `quantity_dialect` in its manifest. These lengths also enter the scan of a line, and the meter wins: a line
+  that would stop scanning keeps its first scan and is reported as `vowel-length-against-metre`.
+  The lemma is the one corrected in `curated/` where there is a correction, so a change of lemma there calls
+  for a new draft. An independent model pass checked two random samples of 200 changed words against LSJ
+  (two errors in each, since corrected with their kinds).
+  Endings, which LSJ has no reason to mark, come from the word's tag and lemma by the rules of Smyth's *Greek
+  Grammar* (`weft.greek.long_endings`, each rule with its section): -ᾱ, -ᾱν, -ᾱς of the first declension (σοφίᾱ, not
+  γέφυρᾰ, which the accent tells apart), the accusative plural τᾱ́ς against the third declension's παῖδᾰς, nouns in
+  -ίᾱς, the old genitives in -ᾱο and -ᾱ́ων, the dual in -ᾱ, βασιλέᾱ and βασιλέᾱς outside Homer, and participles in
+  -ᾱς, -ᾱσα, -ᾱσι and -ῡς. The rule reads both kinds of tag in use (Perseus and Universal Dependencies). It takes the
+  tag corrected in `curated/` where there is one, so a corrected tag also calls for a new draft. An α under a lemma
+  in -η is the Doric one, long, in verse only. The two short Doric plurals in Tyrtaeus are in his own table. An
+  elided word is left alone, since its ending is not there.
+  Still read short: ἐπειδάν, which LSJ calls only probably long, the endings of finite verbs (ἴᾱσι, ὅρᾱ), the third
+  declension's accusative plural in -ῡς, and words LSJ gives with both lengths.
 - Koine: the New Testament manifests note that scholars differ on how far η and υ had moved by the
   first century. The scheme models the first century; the Epictetus (early second century) and
   Marcus Aurelius (late second century) pages relabel it to say their texts are later.
@@ -687,19 +707,19 @@ declared in the edition (`extra: true`) and reported, not flagged.
 
 **Where it is weakest.** Open against close long e and o: readers and handbooks disagree on single
 words, and Chaucer himself rhymes the two now and then (the Prologue has twelve couplets that do
-not rhyme exactly as reconstructed the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are). Whether a final -e was sounded in
+not rhyme exactly as reconstructed the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not). Whether a final -e was sounded in
 a given line is decided by the count, and a line can often be made to scan in two ways. Stress
 inside the line is not checked by the build, only the number of syllables; the Prologue was
-swept once for words whose stress fell off the beat, and nine were left as real inversions; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left. French words are stressed where the
+swept once for words whose stress fell off the beat, and nine were left as real inversions; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, and the Nun's Priest's, where ten were left. French words are stressed where the
 rhyme or the count asks (vertú, licóur, coráge), which is a judgment in mid-line. A word not in
 the lexicon is spelled out letter by letter and reported `pron-not-in-lexicon`; the General Prologue,
-the Miller's Prologue and Tale and the Wife of Bath's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
+the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale and the Nun's Priest's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
 Chaucer's rhymes on "to thee" suggest, and voiceless elsewhere; the change was under way and a
 reader of 1390 may have said either.
 
 **What a specialist could improve.** The lexicon's long e and o, entry by entry; the 288 hand
-marks in the Prologue's edition the 236 in the Miller's and the 549 in the Wife of Bath's; a foot-by-foot scansion in place of the count; a second scheme
-for a later or a northern reading. The lexicon (3,722 spellings) covers the General Prologue, the Miller's Prologue and Tale and the Wife of Bath's Prologue and Tale only: each new tale
+marks in the Prologue's edition the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's and the 277 in the Nun's Priest's; a foot-by-foot scansion in place of the count; a second scheme
+for a later or a northern reading. The lexicon (4,782 spellings) covers the General Prologue, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale and the Nun's Priest's Prologue and Tale only: each new tale
 needs its new words added. A spelling shared by two words (see for the verb and for the sea, dede for deed and for dead, sone for son and for soon) has one
 entry, and the other word is given its sound line by line in the edition.
 

@@ -185,6 +185,25 @@ def _verse_block(block: list[str]) -> bool:
     return all(len(l) <= PROSE_LINE and re.search(r"\w", l) for l in block)
 
 
+def with_line_marks(quantities: dict, marks: dict[str, str | None]) -> dict:
+    """The work's quantity table with one line's vowel lengths from the lexicon beside it, for its scan. A form
+    that stands twice in the line with two lengths (marks None) is left as the table has it."""
+    return {**quantities, **{k: v for k, v in marks.items() if v}}
+
+
+def scan_marked(scan, quantities: dict, marks: dict[str, str | None]):
+    """-> (the scan, a contradiction or None). `scan` takes a quantity table and returns a tuple whose first item is
+    the meter. The lexicon's lengths take part, but the meter wins: a line that fits without them and not with
+    them keeps its first scan, and the lengths are returned for the vowel-length-against-metre sensor."""
+    first = scan(quantities)
+    if not any(marks.values()):
+        return first, None
+    second = scan(with_line_marks(quantities, marks))
+    if first[0] and not second[0]:
+        return first, " ".join(v for v in marks.values() if v)
+    return second, None
+
+
 def lexica_marks_missing() -> bool:
     from . import lexica
     return lexica.lsj_long_marks() is None
@@ -460,6 +479,9 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     metre_flags: Counter[str] = Counter()   # licenses the hexameter scanner used
     metre_kinds: Counter[str] = Counter()   # Greek sections with a declared measure: lines scanned, by measure
     qsrc: Counter[str] = Counter()          # Greek: where each token's vowel length came from (pin 17)
+    verse_marks: dict = {}                  # a play: spoken verse -> its line_marks
+    verse_scans: dict = {}                  # a play: spoken verse -> (its second half or None, the scan's flags)
+    line_marks: dict[str, str | None] = {}  # Greek: one line's vowel lengths from the lexicon, form -> marked form
     phrase_links: Counter[str] = Counter()  # Greek: the links the connected-speech row made (pin 18)
     samples: dict[str, list[str]] = {}
     lat_overlay = None                      # Latin hexameter: lemma and morph from curated/, read once
@@ -488,6 +510,9 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     quantities = {}
     for qp in ([qspec] if isinstance(qspec, str) else qspec):
         quantities.update(yaml.safe_load((repo / qp).read_text()) or {})
+    # the kind of Greek, which decides between LSJ's "long in Homer, short in tragedy" and the like
+    # (data/grc_quantities_lemma.yaml): told by the work's meter, or declared where the meter does not tell
+    quantity_dialect = m.get("quantity_dialect") or {"hexameter": "epic", "trimeter": "tragic"}.get(m.get("metre"), "prose")
     quant_path = (repo / qspec) if isinstance(qspec, str) else None
 
     # units: (book-or-stanza, line number, text)
@@ -660,6 +685,10 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 if mx is None and len(greek._scan_units(words, quantities, set())) < 6:
                     metre_flags["metre-outside-the-verse"] += 1
                     continue
+                if rec.get("metre"):
+                    # counted after the second scan (below the token loop), when the lemmas are known
+                    verse_scans[n] = (nb if nb in done else None, mflags)
+                    continue
                 for cls, sample in mflags:
                     if cls in ("metre-no-fit", "metre-ambiguous"):
                         fail(cls, f"{n} {sample}")
@@ -714,6 +743,12 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     by_hand: set = set()         # tokens that take no treebank word by declaration
     # a tag the treebank left empty is a gap only until curated/ fills it
     morph_set = set(_curated_token_fields(work_dir, ("morph",))[0]) if tb_fmt == "agdt-stream" else set()
+    # Greek vowel lengths go by the lemma and tag as corrected in curated/ (μέχρι ἄν is not ἐάν), else the treebank's
+    grc_lemmas = {}
+    if lang == "grc":
+        grc_lemmas, unread = _curated_token_fields(work_dir, ("lemma", "morph"))
+        for f in unread:
+            fail("curated-unparseable", f)
     prefix = m["prefix"]
     lines = []
     ntok = 0
@@ -914,6 +949,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         for f in fl:
             fail(f.split(":", 1)[0], f"{book}.{n} {f.split(':', 1)[1]}")
         toks = []
+        line_marks = {}
         for i, (s, p, lead, w) in enumerate(zip(surfaces, puncts, leads, pairs), start=1):
             tok: dict = {"id": f"{lid(book, n)}.{i}", "surface": s}
             if norm:
@@ -984,11 +1020,19 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             lexq = None
             if lang == "grc":
                 bare_s = greek.normalize_elision(s).rstrip("’")
+                cut = greek.normalize_elision(s).endswith("’")       # elided: its ending is not in the word
                 _, qhit = greek.apply_quantity(bare_s, quantities)
                 # a long α, ι, υ the spelling does not show: the hand table first, then the lemma's LSJ
-                # headword and the first-declension -ας rule (pin 17); what neither knows stays short
-                if not qhit and tok.get("lemma"):
-                    lexq = greek.quantity_from_lexicon(bare_s, tok["lemma"])
+                # headword, then the length its declension gives the ending (pin 17); what none knows stays short
+                q_lemma = grc_lemmas.get(tok["id"], {}).get("lemma") or tok.get("lemma")
+                if not qhit and q_lemma:
+                    q_morph = None if cut else grc_lemmas.get(tok["id"], {}).get("morph") or tok.get("morph")
+                    lexq = greek.quantity_from_lexicon(bare_s, q_lemma, quantity_dialect, tok.get("lemma"), q_morph)
+                    from_ending = bool(lexq and greek.ending_quantity(bare_s, q_lemma, q_morph, quantity_dialect))
+                if not qhit:
+                    mk_key = unicodedata.normalize("NFC", bare_s.lower())
+                    mk = lexq.lower() if lexq else None
+                    line_marks[mk_key] = mk if line_marks.get(mk_key, mk) == mk else None
                 qsrc["table" if qhit else "lexicon" if lexq else "unmarked" if greek.unmarked_dichrona(bare_s) else "none-needed"] += 1
             say = tok.get("norm", s)          # runic: sound comes from the normalized form
             if lexq:
@@ -1019,7 +1063,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             elif lang == "grc" and lexq:
                 # agreement with the hand tables, measured 2026-10-30: 36 of 38 forms (the two misses are
                 # endings LSJ cannot give), so a judgment, not a certainty (hard rule 2)
-                tok["prov"] = {"sound": f"weft.greek {greek.VERSION} + vowel length from LSJ ({tok['lemma']}) and the first declension"}
+                tok["prov"] = {"sound": f"weft.greek {greek.VERSION} + vowel length from LSJ ({q_lemma}) and the "
+                                         + ("declension of its ending (Smyth)" if from_ending else "first declension")}
                 tok["conf"] = {"sound": 0.8}
             if lang == "lzh":
                 tr = phon.phonemize(s, "tang", quantities, **tokctx)
@@ -1066,7 +1111,10 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         if lang == "grc" and m.get("metre") == "hexameter" and toks:
             # dactylic hexameter scanned from the printed words; the licenses it used (lengthening,
             # synizesis, correption...) are features of the verse, kept as telemetry, not failures
-            hx, hflags, corr = greek.scan_hexameter(text.split(), quantities, detail=True)
+            (hx, hflags, corr), against = scan_marked(
+                lambda q: greek.scan_hexameter(text.split(), q, detail=True), quantities, line_marks)
+            if against:
+                fail("vowel-length-against-metre", f"{book}.{n} {against}")
             if hx:
                 line_rec["metre"] = hx
             for cls, sample in hflags:
@@ -1098,7 +1146,10 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 kind = gm
             correption = set()
             if kind:
-                hx, hflags, corr = greek.scan_line(text.split(), kind, quantities, detail=True)
+                (hx, hflags, corr), against = scan_marked(
+                    lambda q: greek.scan_line(text.split(), kind, q, detail=True), quantities, line_marks)
+                if against:
+                    fail("vowel-length-against-metre", f"{book}.{n} {against}")
                 if hx:
                     line_rec["metre"] = hx
                     metre_kinds[kind.split("+")[0].split("-")[0]] += 1
@@ -1192,11 +1243,34 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             line_rec["text"] = " ".join(((t.get("lead") or "") + t["surface"] + (t.get("punct") or "")) for t in toks)
             line_rec["printed"] = printed_text
         lines.append(line_rec)
+        if n in verse_scans or any(n == half for half, _ in verse_scans.values()):
+            verse_marks[n] = line_marks
 
     for k in sorted(set(tb_diffs) - tb_diffs_used):
         fail("treebank-difference-unused", k)
     for k in sorted(set(tb_extra) - tb_extra_used):
         fail("treebank-extra-unused", k)
+    by_n = dict(zip((u[1] for u in units), lines)) if verse_scans else {}
+    for n, (half, flags) in verse_scans.items():
+        # a play's spoken verses once more, with the lengths the lemmas give: an anceps whose vowel is long is
+        # marked long. The first scan stands where the lengths would break the verse.
+        words = by_n[n]["text"].split()
+        both = words + (by_n[half]["text"].split() if half else [])
+        marks = dict(verse_marks.get(n, {}))
+        for k, v in (verse_marks.get(half, {}) if half else {}).items():
+            marks[k] = v if marks.get(k, v) == v else None
+        (mx, mflags, mstarts), against = scan_marked(lambda q: greek.scan_trimeter(both, q, detail=True), quantities, marks)
+        if against:
+            fail("vowel-length-against-metre", f"{n} {against}")
+        if half:
+            by_n[n]["metre"], by_n[half]["metre"] = greek.split_trimeter(mx, mstarts, len(words))
+        else:
+            by_n[n]["metre"] = mx
+        for cls, sample in mflags:
+            if cls in ("metre-no-fit", "metre-ambiguous"):
+                fail(cls, f"{n} {sample}")
+            else:
+                metre_flags[cls] += 1
     gen = {
         "work": m["work"],
         "pipeline": {"weft": __version__, phon.__name__.rsplit(".", 1)[-1]: phon.VERSION},

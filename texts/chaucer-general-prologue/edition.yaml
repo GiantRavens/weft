@@ -27,6 +27,7 @@ verify_in: sources/ws-skeat-prologue.txt
 verify_strip: "\\{\\{Line\\|[^{}]*\\}\\}|\\{\\{anchor\\|[^{}]*\\}\\}|\\{\\{sc\\||\\}\\}|<ref>.*?</ref>|<ref>.*$|^.*</ref>|'{2,3}"
 verify_corrections:
   - {ocr: "dense", print: "clense"}
+  - {ocr: "Thanne wolde he speke, and crye as he were wood", print: "Than wolde he speke, and crye as he were wood"}   # line 636: Skeat's own correction, errata in his volume 6
   - {ocr: "drede&mdash;", print: "drede—"}
   - {ocr: "saveth&mdash;", print: "saveth—"}
 metre: {name: pentameter, rhyme: couplet}
@@ -669,7 +670,7 @@ sections:
       - tokens: [{t: "Nor"}, {t: "of"}, {t: "the"}, {t: "knobbes"}, {t: "sittinge"}, {t: "on"}, {t: "his"}, {t: "chekes."}]
       - tokens: [{t: "Wel"}, {t: "loved", n: "/luvd/"}, {t: "he"}, {t: "garleek,"}, {t: "oynons,"}, {t: "and"}, {t: "eek"}, {t: "lekes,"}]
       - tokens: [{t: "And"}, {t: "for"}, {t: "to"}, {t: "drinken"}, {t: "strong"}, {t: "wyn,"}, {t: "reed"}, {t: "as"}, {t: "blood."}]
-      - tokens: [{t: "Thanne", e: "-"}, {t: "wolde"}, {t: "he"}, {t: "speke,"}, {t: "and"}, {t: "crye", n: "/kriː/"}, {t: "as"}, {t: "he"}, {t: "were"}, {t: "wood."}]
+      - tokens: [{t: "Than"}, {t: "wolde"}, {t: "he"}, {t: "speke,"}, {t: "and"}, {t: "crye", n: "/kriː/"}, {t: "as"}, {t: "he"}, {t: "were"}, {t: "wood."}]
       - tokens: [{t: "And"}, {t: "whan"}, {t: "that"}, {t: "he"}, {t: "wel"}, {t: "dronken"}, {t: "hadde", e: "-"}, {t: "the"}, {t: "wyn,"}]
       - tokens: [{t: "Than"}, {t: "wolde"}, {t: "he"}, {t: "speke"}, {t: "no"}, {t: "word"}, {t: "but"}, {t: "Latyn."}]
       - tokens: [{t: "A"}, {t: "fewe"}, {t: "termes"}, {t: "hadde"}, {t: "he,"}, {t: "two"}, {t: "or"}, {t: "three,"}]

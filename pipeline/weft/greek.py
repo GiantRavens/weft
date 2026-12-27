@@ -95,7 +95,7 @@ def normalize_elision(s: str) -> str:
     for i, ch in enumerate(s):
         if ch in ELISION_MARKS:
             out.append("’")
-        elif ch == PSILI and i > 0 and ud.normalize("NFD", s[i - 1])[0].lower() not in VOWELS | {"ρ"}:
+        elif ch == PSILI and i > 0 and ud.normalize("NFD", s[:i].rstrip(MACRON + BREVE)[-1:] or " ")[0].lower() not in VOWELS | {"ρ"}:
             out.append("’")  # treebank style: combining psili on a consonant = elision
         elif ch == PSILI and _final_elided_vowel(s, i):
             out.append("’")  # treebank style: psili on a word-final vowel after a consonant (ἄλγἐ) = elision
@@ -116,7 +116,8 @@ def letters(word: str) -> list[Letter]:
 
 
 def nuclei_split(ls: list[Letter]) -> list[list[Letter] | Letter]:
-    """Group vowel letters into nuclei (diphthongs); consonants stay single."""
+    """Group vowel letters into nuclei (diphthongs); consonants stay single. The first two vowels that can make a
+    diphthong do, but for α or η before υῖ, the feminine of a perfect participle (μεμαυῖαν: με-μα-υῖ-αν)."""
     seq: list = []
     i = 0
     while i < len(ls):
@@ -129,6 +130,7 @@ def nuclei_split(ls: list[Letter]) -> list[list[Letter] | Letter]:
                 and DIAER not in nxt.marks
                 and not (l.marks & {ACUTE, GRAVE, CIRC, PSILI, DASIA})
                 and IOTA_SUB not in l.marks
+                and not (l.base in "αη" and nxt.base == "υ" and i + 2 < len(ls) and ls[i + 2].base == "ι" and ls[i + 2].marks == {CIRC})
             ):
                 seq.append([l, nxt])
                 i += 2
@@ -882,6 +884,19 @@ _DICHRONA = set("αιυ")
 _CIRC, _IOTA_SUB, _DIAER, _MACRON, _BREVE = "͂", "ͅ", "̈", "̄", "̆"
 
 
+def _headword_ending(head: str, k: int, rest: str) -> bool:
+    """True when the long vowel at `k` of an LSJ headword belongs to the headword's own ending and the form, which
+    goes on with `rest` after that letter, does not have it. The meter showed three such endings carried too far:
+    -ᾱς of a stem in -ντ- or -ν- (Αἴᾱς but Αἴαντος, ἅπᾱς but ἅπαντα, μέλᾱς but μέλανος), -ῡς before a vowel
+    (Ἐρῑνῡ́ς but Ἐρῑνύες), and -νῡμι outside the active singular (ὄλλῡμι but ἀπόλλυμαι)."""
+    tail = head[k:]
+    if tail == "Umi":
+        return rest not in ("", "n", "s", "mi", "si", "sin")
+    if tail == "As" and (head[k - 1:k].lower() not in ("i", "e", "r") or head[:k].lower().endswith("ai")):
+        return rest != "s" and not (rest.startswith("s") and head.lower().endswith("pas"))
+    return tail == "Us" and rest[:1] in tuple("aehiouw")
+
+
 def lsj_quantity(form: str, lemma: str) -> str | None:
     """The form with a macron on each α, ι, υ that its lemma's LSJ headword marks long, carried over where
     the form's letters line up with the headword's (the stem through an augment or a new ending), or None
@@ -909,7 +924,7 @@ def lsj_quantity(form: str, lemma: str) -> str | None:
     long_at = set()
     for blk in SequenceMatcher(None, hb, fb, autojunk=False).get_matching_blocks():
         for i in range(blk.size):
-            if head[blk.a + i].isupper():
+            if head[blk.a + i].isupper() and not _headword_ending(head, blk.a + i, fb[blk.b + i + 1:]):
                 long_at.add(blk.b + i)
     changed = False
     for j in sorted(long_at):
@@ -918,10 +933,115 @@ def lsj_quantity(form: str, lemma: str) -> str | None:
         if base.lower() not in _DICHRONA or _CIRC in mk or _IOTA_SUB in mk or _MACRON in mk or _BREVE in mk:
             continue
         nxt = chars[k + 1] if k + 1 < len(chars) else ("", "")
+        prev = chars[k - 1] if k else ("", "")
         if nxt[0].lower() in ("ι", "υ") and _DIAER not in nxt[1] and base.lower() != nxt[0].lower():
             continue                             # the first part of a diphthong: not a separate long vowel
+        if base.lower() in "ιυ" and _DIAER not in mk and prev[0].lower() in tuple("αεοηυω") and not prev[1] \
+                and prev[0].lower() != base.lower():
+            continue                             # the second part of one (εἵλετο, φιλονεικίας)
         chars[k] = (base, _MACRON + mk)
         changed = True
+    return ud.normalize("NFC", "".join(b + m for b, m in chars)) if changed else None
+
+
+_PREPOSITIONS = r"(?:ανα|αν|αντι|αντ|ανθ|απο|απ|αφ|δια|δι|εισ|εκ|εξ|εν|εμ|εγ|ελ|επι|επ|εφ|κατα|κατ|καθ|μετα|μετ|μεθ|" \
+                r"παρα|παρ|περι|προσ|προ|[σξ]υ[νμγλσ]?|υπερ|υπο|υπ|υφ)+"
+_LEMMA_RULES: dict[str, list[dict]] | None = None
+
+
+def _lemma_key(lemma: str) -> str:
+    """The lemma in lower case with its accent, without breathing: θέα and θεά stay apart, Ἴλιος and ῎Ἴλιος meet
+    (the treebanks sometimes print a stray spacing accent, or ~ for the circumflex)."""
+    s = ud.normalize("NFD", lemma.lower().replace("~", _CIRC))
+    return ud.normalize("NFC", "".join(c for c in s if c.isalpha() or c in (ACUTE, _CIRC)))
+
+
+def lemma_rules() -> dict[str, list[dict]]:
+    """data/grc_quantities_lemma.yaml, read once: lemma key -> its rules, patterns split and checked."""
+    global _LEMMA_RULES
+    if _LEMMA_RULES is None:
+        import yaml
+        from pathlib import Path
+        raw = yaml.safe_load((Path(__file__).parent / "data" / "grc_quantities_lemma.yaml").read_text(encoding="utf-8"))
+        out: dict[str, list[dict]] = {}
+        for lemma, rules in raw.items():
+            for r in rules if isinstance(rules, list) else [rules]:
+                pats = []
+                for p in r["long"].split():
+                    nfd = ud.normalize("NFD", p.strip("^$"))
+                    letters_ = [c for c in nfd if not ud.combining(c)]
+                    marks = [len([c for c in nfd[:k] if not ud.combining(c)]) - 1 for k, c in enumerate(nfd) if c == _MACRON]
+                    if not marks or any(letters_[k] not in _DICHRONA for k in marks):
+                        raise ValueError(f"grc_quantities_lemma.yaml: {lemma}: {p} marks no alpha, iota or upsilon")
+                    body = re.escape("".join(letters_).replace("ς", "σ"))
+                    pats.append((re.compile(("^" if p[0] == "^" else "") + body + ("$" if p[-1] == "$" else "")), marks))
+                out.setdefault(_lemma_key(lemma), []).append(
+                    {"long": pats, "not": (r.get("not") or "").split(), "for": (r.get("for") or "").split(),
+                     "compounds": bool(r.get("compounds")), "bare": _bare(lemma)})
+        _LEMMA_RULES = out
+    return _LEMMA_RULES
+
+
+def _rules_for(lemma: str) -> list[dict]:
+    rules = lemma_rules()
+    found = rules.get(_lemma_key(lemma))
+    if found is not None:
+        return found
+    b = _bare(lemma)
+    return [r for rs in rules.values() for r in rs
+            if r["compounds"] and b.endswith(r["bare"]) and re.fullmatch(_PREPOSITIONS + r["bare"], b)]
+
+
+def _ruled_out(form: str, bare: str, nots: list[str]) -> bool:
+    for x in nots:
+        accented = any(ud.combining(c) for c in ud.normalize("NFD", x))
+        hay = ud.normalize("NFC", ud.normalize("NFD", form.lower()).replace(GRAVE, ACUTE)) if accented else bare
+        y = x.strip("^$").replace("ς", "σ")
+        hay = hay.replace("ς", "σ")
+        if (x[0] == "^" and not hay.startswith(y)) or (x[-1] == "$" and not hay.endswith(y)):
+            continue
+        if y in hay:
+            return True
+    return False
+
+
+def lemma_quantity(form: str, lemma: str, kind: str = "prose") -> str | None:
+    """The form with a macron on each α, ι, υ that a rule of data/grc_quantities_lemma.yaml makes long for this
+    lemma in this kind of Greek (epic, tragic, prose), or None when no rule adds one."""
+    if not lemma:
+        return None
+    chars: list[tuple[str, str]] = []
+    for ch in ud.normalize("NFD", form):
+        if ud.combining(ch) and chars:
+            chars[-1] = (chars[-1][0], chars[-1][1] + ch)
+        else:
+            chars.append((ch, ""))
+    idx = [k for k, (b, _) in enumerate(chars) if b.isalpha()]
+    bare = "".join(chars[k][0].lower() for k in idx).replace("ς", "σ")
+    changed = False
+    # crasis of the article with ᾰ gives ᾱ (LSJ s.v. ὁ: ἁνήρ, τἀγαθόν); only a crasis has a breathing after its τ
+    if bare.startswith("τα") and len(idx) > 2 and PSILI in chars[idx[1]][1] and not {_CIRC, _MACRON} & set(chars[idx[1]][1]):
+        chars[idx[1]] = (chars[idx[1]][0], _MACRON + chars[idx[1]][1])
+        changed = True
+    for r in _rules_for(lemma):
+        if (r["for"] and kind not in r["for"]) or _ruled_out(form, bare, r["not"]):
+            continue
+        for rx, marks in r["long"]:
+            for m in rx.finditer(bare):
+                for off in marks:
+                    j = m.start() + off
+                    k = idx[j]
+                    base, mk = chars[k]
+                    if any(x in mk for x in (_CIRC, _IOTA_SUB, _MACRON, _BREVE)):
+                        continue
+                    nxt = chars[idx[j + 1]] if j + 1 < len(idx) else ("", "")
+                    prev = chars[idx[j - 1]] if j else ("", "")
+                    if (not mk and nxt[0].lower() in ("ι", "υ") and _DIAER not in nxt[1] and nxt[0].lower() != base.lower()) \
+                            or (base.lower() in "ιυ" and _DIAER not in mk and prev[0].lower() in tuple("αεοηυω")
+                                and prev[0].lower() != base.lower() and not prev[1]):
+                        continue                 # part of a diphthong (its marks stand on the second letter)
+                    chars[k] = (base, _MACRON + mk)
+                    changed = True
     return ud.normalize("NFC", "".join(b + m for b, m in chars)) if changed else None
 
 
@@ -931,7 +1051,8 @@ def first_declension_as(form: str, lemma: str) -> str | None:
     from . import lexica
     lb = lexica.bare_grc(lemma)
     nfd = ud.normalize("NFD", form)
-    if not (lb.endswith(("a", "h")) and lexica.bare_grc(form).endswith("as")):
+    # -υίας, the feminine of a perfect participle, stands under a verb: its accent shows the long ending (-υῖα, -υίας)
+    if not ((lb.endswith(("a", "h")) and lexica.bare_grc(form).endswith("as")) or nfd.endswith("υι" + ACUTE + "ας")):
         return None
     # the α before the final ς, with any marks it carries
     k = nfd.rstrip().rfind("ς")
@@ -940,13 +1061,172 @@ def first_declension_as(form: str, lemma: str) -> str | None:
         j -= 1
     if j < 0 or nfd[j].lower() != "α" or any(m in nfd[j + 1:k] for m in (_CIRC, _MACRON, _BREVE, _IOTA_SUB)):
         return None
+    # the accent can contradict the rule: a word with a circumflex on the syllable before its last, or an accent
+    # on the third from the end, has a short last vowel (γυναῖκας, ἔοικας, ἄνωγας, μέμονάς τε)
+    marks = [set().union(*(l.marks for l in n)) for n in nuclei_split(letters(form)) if isinstance(n, list)]
+    if (len(marks) > 1 and CIRC in marks[-2]) or (len(marks) > 2 and ACUTE in marks[-3]):
+        return None
     return ud.normalize("NFC", nfd[:j + 1] + _MACRON + nfd[j + 1:])
 
 
-def quantity_from_lexicon(form: str, lemma: str) -> str | None:
-    """LSJ's stem marks, then the first-declension -ας rule, for a form no hand table lists (pin 17)."""
+# ---- endings: the length that case, number and declension give, which no dictionary has reason to print.
+# The rules are those of H. W. Smyth, A Greek Grammar for Colleges (1920), cited by section. They are told by the
+# word's tag, its lemma and its accent, not by its letters: σοφίας and παῖδας end alike and differ in declension.
+_AGDT_NUMBER = {"s": "sg", "p": "pl", "d": "du"}
+_UD_NUMBER = {"Sing": "sg", "Plur": "pl", "Dual": "du"}
+_UD_CASE = {"Nom": "n", "Gen": "g", "Dat": "d", "Acc": "a", "Voc": "v"}
+_SHORT_ALPHA = {"εισ", "ουδεισ", "μηδεισ", "μια", "ια", "ιοσ"}   # μία, οὐδεμία, epic ἴα: an accent like σοφία's, a short α
+
+
+def nominal_tag(morph: str | None) -> tuple[str, str, str, str] | None:
+    """A treebank tag of either kind (n-s---fa- or NOUN|Case=Acc|Gender=Fem|Number=Sing) -> (class, gender, number,
+    case), the class noun, adj or part, or None for a word that is not declined or whose tag gives no case."""
+    m = morph or ""
+    if "=" in m:
+        head, f = m.split("|")[0], dict(x.split("=", 1) for x in m.split("|") if "=" in x)
+        cls = "part" if f.get("VerbForm") == "Part" else "noun" if head in ("NOUN", "PROPN") else \
+            "adj" if head in ("ADJ", "DET", "PRON", "NUM") else ""
+        gender = f.get("Gender", "").lower()
+        out = (cls, "" if "," in gender else gender[:1], _UD_NUMBER.get(f.get("Number", ""), ""), _UD_CASE.get(f.get("Case", ""), ""))
+    elif len(m) == 9:
+        cls = "part" if m[0] == "t" or m[4] == "p" else "noun" if m[0] == "n" else "adj" if m[0] in "alpm" else ""
+        out = (cls, m[6].strip("-"), _AGDT_NUMBER.get(m[2], ""), m[7].strip("-"))
+    else:
+        return None
+    return out if out[0] and out[2] and out[3] else None
+
+
+def _vowel_accents(ls: list[Letter]) -> list[set[str]]:
+    """The accents of each syllable's vowel, in order. An iota written after an accented initial capital (Ἅιδας) is an
+    iota subscript, not a syllable."""
+    ls = [l for i, l in enumerate(ls) if not (i == 1 and l.base == "ι" and not l.marks and ls[0].base in VOWELS and ls[0].marks)]
+    return [set().union(*(l.marks for l in x)) & set(ACCENTS) for x in nuclei_split(ls) if isinstance(x, list)]
+
+
+def _first_declension_plural(w: str, lb: str, cls: str) -> bool:
+    """Whether a feminine accusative plural in -ας (bare letters `w`) is of the first declension (long) and not of
+    the third (short): σοφίας, ἀξίας, βαρείας, λυούσας, against παῖδας, βελτίονας, εὐδαίμονας."""
+    if cls == "noun":
+        return lb.endswith(("α", "η", "αι", "οσ"))
+    if cls == "part" or lb.endswith(("ω", "μι", "μαι")):  # and a verbal adjective in -τέος, -τός under its verb
+        return not w.endswith(("ντασ", "οτασ", "ωτασ"))
+    if lb.endswith(("οσ", "ουσ", "ου", "οι", "ο", "οδε", "αλληλων")):     # a comparative stands under its positive: βελτίονας, ἀγαθός
+        return not w.endswith("ονασ") or w == lb[:-2] + "ασ"
+    if lb.endswith(("α", "η")):                          # an adjective with only a feminine: ἀντιάνειρα
+        return True
+    return w.endswith(("ειασ", "εσσασ", "αινασ", "ασασ", "ουσασ", "τερασ", "τατασ", "πολλασ", "μεγαλασ"))
+
+
+def _long_alpha_singular(w: str, lb: str, cls: str, case: str, oxytone: bool, kind: str) -> bool:
+    """Whether the α of a feminine singular in -α, -αν is long, in a form whose accent allows it (Smyth 217-220, 287).
+    `w` is bare and ends in the α."""
+    if lb in _SHORT_ALPHA:
+        return False
+    if cls == "part":
+        return w.endswith("μενα") and case != "v"        # Doric λυομένᾱ; -ουσα, -ασα, -εισα and -υια are short
+    if oxytone:
+        return True                                      # χαρά, θεά, αἰσχρά; Doric ψυχά
+    if w[-2:-1] in ("ε", "ι", "ρ"):
+        # the feminine of an adjective in -ύς is short (epic ὠκέα), that of its comparative is not (βαρυτέρα)
+        return not lb.endswith("υσ") or w.endswith("τερα")
+    # after any other letter Attic has η, so an α under such a lemma is the Doric and Aeolic ᾱ (214 D.) in verse, not in
+    # prose, where the noun has a second form with a short α (νάρκα beside νάρκη). The vocative is long in the songs of
+    # tragedy (ὦ μεγάλα Σαλαμίς), and can be short in Homer and Sappho (νύμφα φίλη)
+    return kind != "prose" and (case != "v" or kind == "tragic") and \
+        lb.endswith("η" if cls == "noun" else ("οσ", "μεγασ", "πολυσ"))
+
+
+def long_endings(form: str, lemma: str, morph: str | None, kind: str = "prose") -> list[int]:
+    """The places, among the form's letters, of the α and υ that its declension makes long."""
+    tag = nominal_tag(morph)
+    if not tag or not lemma:
+        return []
+    cls, gen, num, case = tag
+    ls = letters(form)
+    w, lb = "".join(l.base for l in ls), _bare(lemma)
+    for suffix, head in (("δε", "δε"), ("περ", "περ"), ("τινασ", "τισ")):     # τάσδε, ἅσπερ, ἅστινας: the case is inside
+        if w.endswith(suffix) and lb.endswith(head) and len(w) > len(suffix):
+            w = w[:-len(suffix)]
+            break
+    ls = ls[:len(w)]
+    n, out = len(w), []
+    # -ᾱσα, -ῡσα in every case of the feminine participle, -ᾱσι, -ῡσι in the dative plural of a stem in -ντ- (250, 306, 308)
+    if cls == "part" and gen == "f" and (m := re.search(r"[αυ]σ(?:αν?|ησ|ασ|η|αι|αισ|αισιν?|ων|αων|αιν)$", w)):
+        out.append(m.start())
+    if num == "pl" and case == "d" and (cls == "part" or cls == "noun" and gen == "m" and lb.endswith("ασ")) \
+            and (m := re.search(r"[αυ]σιν?$", w)):
+        out.append(m.start())
+    # -ᾱων and -ᾱο, the old genitives of the first declension (214 D.)
+    first_m = cls in ("noun", "adj") and gen == "m" and lb.endswith(("ησ", "ασ")) and lb != "μεγασ"
+    if w.endswith("αων") and num == "pl" and case == "g" and (first_m or gen == "f" and (cls != "noun" or lb.endswith(("α", "η", "αι")))):
+        out.append(n - 3)
+    if w.endswith("αο") and num == "sg" and case == "g" and first_m:
+        out.append(n - 2)
+    # the last vowel. The accent may show it short: a circumflex on the syllable before it, or an accent on the third
+    # from the end (163, 164): μοῖρα, γέφυρα, ἀλήθεια, γυναῖκας
+    marks = _vowel_accents(ls)
+    short = (len(marks) > 1 and CIRC in marks[-2]) or (len(marks) > 2 and ACUTE in marks[-3])
+    oxytone = bool(marks) and bool({ACUTE, GRAVE} & marks[-1]) and not any({ACUTE, CIRC} & x for x in marks[:-1])
+    place, last = n - 1 if w.endswith(("α", "υ")) else n - 2, False
+    if short or not w:
+        pass
+    elif w.endswith(("ασ", "υσ")) and num == "sg" and case in "nv" and gen == "m":
+        # λύσας, δεικνύς (301), νεανίας, Αἴας, γίγας (222, 245), μέλας, τάλας, ἅπας (298, 299); not μέγας, nor φυγάς, -άδος
+        last = cls == "part" or w.endswith("ασ") and not oxytone and (cls == "noun" or first_m)
+    elif w.endswith("ασ") and num == "sg" and case == "g" and gen == "f":
+        last = True                                      # σοφίας, ἀξίας: no genitive of the third declension ends so
+    elif w.endswith("ασ") and num == "pl" and case == "a":
+        if gen == "f":
+            last = _first_declension_plural(w, lb, cls)
+        elif gen == "m":
+            last = first_m and w == lb[:-2] + "ασ" \
+                or w.endswith("εασ") and lb.endswith("ευσ") and kind in ("prose", "tragic")       # βασιλέας (275)
+    elif w.endswith("α") and num == "du" and case in "nav" and gen in "mf":
+        last = True                                      # Ἀτρεΐδα; the dual of the third declension ends in -ε
+    elif w.endswith(("α", "αν")) and num == "sg" and gen == "f" and case in "nav" and w.endswith("αν") == (case == "a"):
+        last = _long_alpha_singular(w.removesuffix("ν"), lb, cls, case, oxytone, kind)
+    elif w.endswith("εα") and num == "sg" and case == "a" and gen == "m" and cls == "noun" and kind in ("prose", "tragic"):
+        last = lb.endswith(("ευσ", "κλησ", "κλεησ"))     # βασιλέα, Περικλέα (265, 275)
+    elif first_m and num == "sg" and w.endswith(("α", "αν")):
+        # νεανίαν, νεανία (222, 226), but πολῖτα, δέσποτα; Doric Ἀτρείδαν and the genitive Ἀτρείδα (214 D., 225)
+        last = case == "a" and w.endswith("αν") or w.endswith("α") and (case == "g" or case == "v" and lb.endswith("ασ"))
+    if last:
+        out.append(place)
+    # not the υ of a diphthong: δούς, λύουσα, λύουσι
+    return sorted(k for k in set(out) if not (ls[k].base == "υ" and k and ls[k - 1].base in "αεηοω" and DIAER not in ls[k].marks))
+
+
+def ending_quantity(form: str, lemma: str, morph: str | None, kind: str = "prose") -> str | None:
+    """The form with a macron on each vowel `long_endings` finds, unless it carries a sign of its length already."""
+    at = set(long_endings(form, lemma, morph, kind))
+    if not at:
+        return None
+    out, k, changed, nfd = [], -1, False, ud.normalize("NFD", form)
+    for i, ch in enumerate(nfd):
+        out.append(ch)
+        if ud.combining(ch) or ch.lower() not in VOWELS and not ("α" <= ch.lower() <= "ω") and ch != "ϝ":
+            continue
+        k += 1
+        if k in at:
+            mk = re.match(r"[\u0300-\u036f]*", nfd[i + 1:]).group(0)
+            if not {CIRC, IOTA_SUB, MACRON, BREVE} & set(mk):
+                out.append(MACRON)
+                changed = True
+    return ud.normalize("NFC", "".join(out)) if changed else None
+
+
+def quantity_from_lexicon(form: str, lemma: str, kind: str = "prose", parsed: str | None = None,
+                          morph: str | None = None) -> str | None:
+    """LSJ's stem marks, then the lemma table (LSJ's bracketed marks, by kind of Greek), then the length of the
+    ending, for a form no hand table lists (pin 17). With a tag (`morph`) the ending's length comes from its
+    declension (`ending_quantity`); without one, only the first-declension -ας is known. `parsed` is the treebank's
+    lemma where `lemma` is a correction of it: ἀξίας keeps its long -ας under ἄξιος as it had it under ἀξία."""
     w = lsj_quantity(form, lemma) or form
-    w2 = first_declension_as(w, lemma) or w
+    w = lemma_quantity(w, lemma, kind) or w
+    if nominal_tag(morph):
+        w2 = ending_quantity(w, lemma, morph, kind) or w
+    else:
+        w2 = first_declension_as(w, lemma) or (parsed and lemma.endswith(("ος", "ός")) and first_declension_as(w, parsed)) or w
     return w2 if w2 != form else None
 
 

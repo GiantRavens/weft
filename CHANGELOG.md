@@ -9,6 +9,138 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Odyssey book 11, the visit to the dead
+
+The Odyssey page now has a third whole book: book 11, all 640 lines, beside books 1 and 9. In this book
+Odysseus sails to the edge of the world and speaks with the dead: the seer Tiresias, his own mother,
+Agamemnon, Achilles and others he knew at Troy. Every word has its sound, a gloss, its dictionary form and
+its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of 1879 stand under the
+lines.
+
+117 notes explain what a first reading trips on: why the ghosts come to the blood and who may drink, why
+Elpenor asks for burial, what the oar taken for a winnowing fan means, and why Odysseus stops his tale
+in the middle. Some point to other works in the library: one sets what Achilles says about death beside the
+choice he describes in Iliad 9, and one tells how Sophocles' play Ajax treats the hero's death. Other notes mark the lines that ancient critics doubted. Each outside fact was looked up when the note was
+written, and the note's source line says where.
+
+The book has its own page. Books 1 and 9 keep their addresses and their text is unchanged; the bar above
+the text leads from one to the next.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 283 of its 4,533 readings corrected
+and the reason recorded beside each. The annotation is a draft: it was made by one model pass and checked
+by an independent reviewer pass, and no person has yet read it through. To try it, open the Odyssey, choose
+Book 11, and go to line 206 for the three embraces, line 489 for Achilles, or line 563 for Ajax.
+
+### Chaucer: the Nun's Priest's Tale
+
+The Nun's Priest's Tale from the Canterbury Tales is in the library, whole: a cock dreams of a fox,
+argues with his wife about what dreams mean, and then meets the fox. The page has all 696 lines, from
+the Prologue in which the Knight stops the Monk's sad stories, through the Tale, to the Host's words
+in the Epilogue. Every word has its sound as Londoners likely said it about 1390, a gloss, its
+dictionary form and its grammar. The lines carry Tatlock and MacKaye's prose translation of 1912.
+
+The tale quotes many books and stories, and the notes say what each one is: the French poems about
+Renart the fox, the dreams in Cicero, Macrobius and the Bible, Andromache's dream of Hector's death,
+the arguments about free will, and the poet whose lament for King Richard the tale makes fun of. They
+also explain the medicine behind the hen's advice, and the Latin saying about women that the cock
+translates wrongly. There are 201 notes, and those that state a fact from outside the poem name the
+source it was looked up in, most often Walter Skeat's commentary of 1894.
+
+The line numbers are Skeat's, 3957 to 4652 of Group B. Most modern editions count these lines in
+Fragment VII. To get their number, take away 1190. The translation of 1912 leaves out four lines and
+some phrases, and softens others. The glosses give what Chaucer wrote, and a note marks each place.
+
+The text is Skeat's of 1894, with the corrections he later printed himself. The annotation is a
+draft: it was made by one model pass and checked by an independent reviewer pass, and no person has
+yet read it through. To try it, open the library and search for Nun's Priest, or go to line 4072,
+where the cock wakes from his dream.
+
+### Chaucer: seven corrected readings
+
+Seven lines of Chaucer now have the spelling their editor wanted. Walter Skeat listed corrections to
+his own edition of 1894, some in the same volume and some later, and the pages had followed the
+uncorrected print. In the Wife of Bath's Prologue and Tale, line 846 now begins "But-if", one word
+meaning unless; 859 begins "Al"; 955 has "whiche", in two syllables, which gives the line its
+missing beat; 1009 has "Plight"; and 1219 and 1227 have "Chees" and "chees", the command form of
+choose. In the General Prologue, line 636 begins "Than". The sounds follow the new spellings.
+
+### The whole of Iliad book 22, the death of Hector
+
+The Iliad now has a fourth whole book: book 22, all 515 lines, beside books 1, 6 and 9. The Trojans have
+fled inside their walls and Hector stands alone outside the gate. Achilles chases him round the city, kills him,
+and drags his body behind the chariot, while Hector's wife sits at her loom and has not yet heard. Every word
+has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by
+Lang, Leaf and Myers of 1883 stand under the lines.
+
+83 notes explain what a first reading trips on: why Priam and Hecuba plead as they do, the bargain Hector
+thinks of and drops, the scales in which Zeus weighs two deaths, why Hector is wearing Achilles' own armor, and why
+he begs for burial and not for his life. They point out the lines that look back to book 6, where Hector and his
+wife met for the last time, and the lines that ancient critics thought were not Homer's. A note that states a fact
+from outside the passage names its source.
+
+Book 22 has its own page. Books 1, 6 and 9 keep their addresses and their text is unchanged; the bar above
+the text leads from one book to the next.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 159 of its 3,789 readings corrected or
+supplied in this book and the reason recorded beside each. The annotation is a draft: it was made by one model pass
+and checked by an independent reviewer pass, and no person has yet read it through. To try it, open the Iliad,
+choose Book 22, and go to line 208 for the scales, line 337 for Hector's last request, or line 437 for his wife at
+her loom.
+
+### Chaucer: the Pardoner's Prologue and Tale
+
+The Pardoner's Tale from the Canterbury Tales is in the library, whole: three men set out to kill
+Death and find a heap of gold. The page has all 682 lines, from the Host's words to the Physician and
+the Pardoner, through the Prologue in which the Pardoner explains how he cheats his hearers, to his
+quarrel with the Host at the end. Every word has its sound as Londoners likely said it about 1390, a
+gloss, its dictionary form and its grammar. The lines carry Tatlock and MacKaye's prose translation
+of 1912, and their numbers are the ones other editions use for Fragment C.
+
+A pardoner carried official letters that let him offer indulgences in return for gifts of money. The
+notes say what the Church's own rules allowed him, and where his sermon borrows from Saint Jerome and
+Pope Innocent III. They also cover the older versions of the story, the plague, and the old man who
+cannot die. Readers have disagreed about who he is, and the note gives several views without choosing
+one. There are 194 notes, and those that state a fact from outside the poem name the source it was
+looked up in, most often Walter Skeat's commentary of 1894.
+
+The translation of 1912 leaves out one line and part of another, and softens nine more. The glosses
+give Chaucer's coarse words plainly, and a note marks each of these places.
+
+The text is Skeat's of 1894, compared with images of the printed pages. The annotation is a draft: it
+was made by one model pass and checked by an independent reviewer pass, and no person has yet read it
+through. To try it, open the library and search for Pardoner, or go to line 661, where the story of
+the three men begins.
+
+### Long vowels in the Greek works, corrected
+
+The sound line under the Greek works now shows many long vowels that it used to show as short. Greek
+spelling does not tell whether the letters α, ι and υ are long or short, so Weft takes their length from
+the Liddell, Scott and Jones dictionary. It had read only the marks on the dictionary's headwords and had
+missed the lengths printed in brackets after them, as for νίκη, victory, whose first vowel is long. It
+had also missed most long endings, such as the last vowel of σοφία, wisdom. No dictionary marks those,
+because the grammar of the word decides them.
+
+3,025 words in sixteen works have changed. The Meditations of Marcus Aurelius has 1,005, the Iliad 488
+in the three books already here, the Ajax 396, the Odyssey 277, the Enchiridion of Epictetus 253, Plato's
+Republic 244 and the Antigone 226. The rest are in Aristotle's Ethics, Metaphysics and Politics, the
+Nicene Creed, Sappho, Tyrtaeus and three New Testament passages, with 35 or fewer each. In 114 of these words
+the error ran the other way: a vowel shown as long is short, as in γυναῖκας, women, and Αἴαντος, of Ajax.
+
+An ending now takes its length from the word's case, number and declension, by the rules of Herbert Weir
+Smyth's Greek Grammar. So σοφίας, of wisdom, ends in a long vowel and παῖδας, children, in a short one,
+though both are spelled -ας. The accent settles others: the last vowel of γέφυρα, bridge, is short.
+
+Some lengths hold only in one kind of Greek. The first vowel of καλός, beautiful, is long in Homer and
+short in Athens, and each work now follows its own kind. The meter was used as a check. In eleven lines of
+Homer the rhythm marks changed, and in 143 lines of the two plays a syllable marked as either long or
+short is now marked long. No line that could be scanned before has stopped scanning. An independent model
+pass checked two random samples of 200 changed words each against the dictionary and found two wrong in
+each. Those four, and the kinds of error behind them, have been corrected. A third sample, of 200 words
+whose endings changed, was checked in the same way and none was found wrong.
+
+A few long vowels are still shown as short, among them the endings of some verbs, such as ἴασι, they go. To see a change, open the Iliad at book 6, line 2, and
+look at the sound of ἴθυσε.
+
 ### Sophocles: the Antigone, whole
 
 Sophocles' Antigone is in the library, complete, from the two sisters before dawn to Creon's return
