@@ -49,6 +49,16 @@ def edition_dialects(work_dir: Path, m: dict) -> set[str]:
     return {str(g["dialect"]) for g in (e.get("sections") or e.get("inscriptions") or []) if g.get("dialect")}
 
 
+def name_books(m: dict, lines: list[dict]) -> None:
+    """A poem in books on one page per book (the Iliad, `pages:` in the manifest): each book is a section.
+    The treebank drafts carry no section, so it is read from the line id here and gen/ stays as drafted."""
+    if m.get("pages") and (m.get("pilot") or {}).get("book"):
+        for line in lines:
+            if "stanza" not in line:
+                line["stanza"] = line["id"].split(".")[1]
+                line["stanza_title"] = f"Book {line['stanza']}"
+
+
 def assemble(work_dir: Path, private_dir: Path | None = None) -> dict:
     m = load_manifest(work_dir)
     lines, index = [], {}
@@ -62,6 +72,8 @@ def assemble(work_dir: Path, private_dir: Path | None = None) -> dict:
             index[line["id"]] = line
             for t in line["tokens"]:
                 index[t["id"]] = t
+
+    name_books(m, lines)
 
     # curated overlays, in file order then changeset order; later wins
     curated_log = []
@@ -93,11 +105,20 @@ def assemble(work_dir: Path, private_dir: Path | None = None) -> dict:
                 translations[t["id"]] = {k: v for k, v in t.items() if k in ("id", "translator", "year", "form", "license")}
                 references.pop(t["id"], None)      # owned copy in private/: shown inline, no citation notice
         sense_roots.append(private_dir / "sense")
-    sense = []
+    # a translation's spans may lie in several files, one per book (butler1898.yaml, butler1898-book06.yaml):
+    # they are one alignment, in the order of the text
+    sense, by_tr = [], {}
+    at = {line["id"]: i for i, line in enumerate(lines)}
     for d in sense_roots:
         for _, s in _load_yaml_dir(d):
-            if s["translation"] in translations:
-                sense.append({"tr": s["translation"], "spans": s["spans"]})
+            if s["translation"] not in translations:
+                continue
+            if s["translation"] in by_tr:
+                by_tr[s["translation"]]["spans"] = sorted(by_tr[s["translation"]]["spans"] + s["spans"],
+                                                          key=lambda sp: at.get(sp["lines"][0], len(at)))
+            else:
+                by_tr[s["translation"]] = {"tr": s["translation"], "spans": s["spans"]}
+                sense.append(by_tr[s["translation"]])
 
     notes = []
     for root in roots:
@@ -345,16 +366,18 @@ def render(data: dict, site_dir: Path) -> str:
                .replace("/*{{JS}}*/", js))
 
 
-def page_file(work: str, k: int) -> str:
+def page_file(work: str, k: int, number=None) -> str:
     """The file of a work's k-th page (pin 282): the first keeps the work's own address, so every link made
-    before the work was divided still opens it; the others are numbered from 2."""
-    return f"{work}.html" if k == 0 else f"{work}-{k + 1}.html"
+    before the work was divided still opens it; the others are numbered from 2, or by the `number` the
+    manifest gives the page, so a book added later between two others moves no address."""
+    return f"{work}.html" if k == 0 else f"{work}-{number or k + 1}.html"
 
 
 def pages_of(m: dict, lines: list[dict]) -> tuple[list[dict], list[str]]:
     """A long work's pages, from the manifest's `pages:` list ({label, first, last}, section ids as the
     edition gives them), each a run of whole sections in the order of the text. Returns the pages (label,
     file, sections) and the problems found; a work with no `pages:` is one page."""
+    name_books(m, lines)
     secs: list[str] = []
     for l in lines:
         s = str(l.get("stanza"))
@@ -369,8 +392,11 @@ def pages_of(m: dict, lines: list[dict]) -> tuple[list[dict], list[str]]:
         i, j = secs.index(a), secs.index(b)
         if i != at:
             fails.append(f"{p.get('label')}: begins at {a}, but the page before ends at {secs[at - 1] if at else '(start)'}")
-        out.append({"label": str(p.get("label") or a), "file": page_file(m["work"], k), "sections": secs[i: j + 1]})
+        out.append({"label": str(p.get("label") or a), "file": page_file(m["work"], k, p.get("number")), "sections": secs[i: j + 1]})
         at = j + 1
+    files = [p["file"] for p in out]
+    if len(set(files)) < len(files):
+        fails.append("two pages have one address: " + ", ".join(sorted({f for f in files if files.count(f) > 1})))
     if out and at != len(secs):
         fails.append(f"sections from {secs[at]} are on no page")
     return out, fails
@@ -675,7 +701,8 @@ def write_index(repo: Path, out_dir: Path, private: bool = False) -> Path:
         elif pl.get("stanzas"):
             span = "stanzas " + stanza_ranges(pl["stanzas"])
         else:
-            span = (f"{pl.get('book')}.{pl.get('first')}–{pl.get('last')}" if pl.get("book")
+            span = ("books " + stanza_ranges([pl["book"]] + [x["book"] for x in pl["also"]]) if pl.get("book") and pl.get("also")
+                    else f"{pl.get('book')}.{pl.get('first')}–{pl.get('last')}" if pl.get("book")
                     else (f"{pl['chapter']}:{pl.get('first')}–{pl['also'][-1]['chapter']}:{pl['also'][-1]['last']}" if pl.get("also")
                           else f"chapter {pl['chapter']}, {m.get('unit', 'line')}s {pl.get('first')}–{pl.get('last')}") if pl.get("chapter")
                     else f"lines {pl.get('first')}–{pl.get('last')}") if pl else ""

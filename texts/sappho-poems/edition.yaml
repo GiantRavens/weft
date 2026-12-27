@@ -1,0 +1,264 @@
+# Sappho, 32 fragments in the text of Wharton (5th edition, 1908), checked against the pinned transcription and the page images.
+work: sappho-poems
+format: weft-edition
+joiner: " "
+verify_in: sources/wharton1908-pg.html
+verify_strip: '<span class="pagenum"[^>]*>\{\d+\}</span>|<[^>]+>'
+verify_corrections:
+  - {ocr: "᾿Υμήναον", print: "Υ̓μήναον"}   # 91: the breathing set before the capital in the file, on it here
+  - {ocr: "αἴθε- ρας", print: "αἴθερας"}   # 1.11: one word, broken at the line end in the print
+  - {ocr: "φωνεύ- σας", print: "φωνεύσας"}   # 2.3: one word, broken at the line end in the print
+  - {ocr: "ἐπιρρόμ- βεισι", print: "ἐπιρρόμβεισι"}   # 2.11: one word, broken at the line end in the print
+  - {ocr: "ὄσσα δὲ μοι", print: "ὄσσα δέ μοι"}   # 1.26: page 50: acute
+  - {ocr: "ἔμεθεν μεν", print: "ἔμεθέν μεν"}   # 41.1: page 97: second accent before the enclitic
+  - {ocr: "τών ἐκ Πιερίας", print: "τῶν ἐκ Πιερίας"}   # 68.3: page 113: circumflex
+  - {ocr: "ἀπαλάισι", print: "ἀπάλαισι"}   # 78.2: page 121: the acute on the second alpha
+  - {ocr: "ἀβροσύναν, καὶ μοι", print: "ἀβροσύναν, καί μοι"}   # 79.1: page 123: acute
+  - {ocr: "Κλῆϊσ'", print: "Κλῆϊς'"}   # 85.2: page 126: final sigma before the apostrophe
+  - {ocr: "Αφρόδιταν", print: "Ἀφρόδιταν"}   # 90.2: page 129: the breathing is printed
+  - {ocr: "ἀὲρρετε", print: "ἀέρρετε"}   # 91.3: page 130: acute
+  - {ocr: "ἄνδρες· Υ̓μήναον", print: "ἄνδρες· Υ̓μήναον."}   # 91.4: page 130: full stop after the second refrain
+  - {ocr: "μείζων· [Υ̓μήναον]", print: "μείζων· [Υ̓μήναον]."}   # 91.8: page 130: full stop after the last refrain
+  - {ocr: "ἀκροτατῳ", print: "ἀκροτάτῳ"}   # 93.2: page 132: acute
+  - {ocr: "πρὸς σε,", print: "πρὸς σέ,"}   # 109.2: page 145: acute
+sections:
+  - id: "1"
+    title: "Fragment 1: Ode to Aphrodite"
+    metre: [sapphic, sapphic, sapphic, adonic, sapphic, sapphic, sapphic, adonic, sapphic, sapphic, null, adonic-1, sapphic, sapphic, sapphic, adonic, sapphic, sapphic, sapphic, adonic, sapphic, sapphic, sapphic, adonic, sapphic, sapphic, sapphic, adonic]
+    lines:
+      - "Ποικιλόθρον', ἀθάνατ' Ἀφρόδιτα,"
+      - "παῖ Δίος, δολόπλοκε, λίσσομαί σε"
+      - "μή μ' ἄσαισι μήτ' ὀνίαισι δάμνα,"
+      - "πότνια, θῦμον·"
+      - "ἀλλὰ τυῖδ' ἔλθ', αἴποτα κἀτέρωτα"
+      - "τᾶς ἔμας αὔδως ἀΐοισα πήλυι"
+      - "ἒκλυες, πάτρος δὲ δόμον λίποισα"
+      - "χρύσιον ἦλθες"
+      - "ἄρμ' ὐποζεύξαισα· κάλοι δέ σ' ἆγον"
+      - "ὤκεες στροῦθοι περὶ γᾶς μελαίνας"
+      - "πύκνα δινεῦντες πτέρ' ἀπ' ὠράνω αἴθερας"
+      - "διὰ μέσσω."
+      - "αἶψα δ' ἐξίκοντο· τὺ δ', ὦ μάκαιρα,"
+      - "μειδιάσαισ' ἀθανάτῳ προσώπῳ,"
+      - "ἤρε', ὄττι δηὖτε πέπονθα κὤττι"
+      - "δηὖτε κάλημι,"
+      - "κὤττι μοι μάλιστα θέλω γένεσθαι"
+      - "μαινόλᾳ θύμῳ· τίνα δηὖτε Πείθω"
+      - "μαῖς ἄγην ἐς σὰν φιλότατα, τίς σ', ὦ"
+      - "Ψάπφ', ἀδικήει;"
+      - "καὶ γὰρ αἰ φεύγει, ταχέως διώξει,"
+      - "αἰ δὲ δῶρα μὴ δέκετ' ἀλλὰ δώσει,"
+      - "αἰ δὲ μὴ φίλει, ταχέως φιλήσει"
+      - "κωὐκ ἐθέλοισα."
+      - "ἔλθε μοι καὶ νῦν, χαλεπᾶν δὲ λῦσον"
+      - "ἐκ μεριμνᾶν, ὄσσα δέ μοι τελέσσαι"
+      - "θῦμος ἰμέρρει, τέλεσον· σὺ δ' αὔτα"
+      - "σύμμαχος ἔσσο."
+  - id: "2"
+    title: "Fragment 2: He seems to me equal to the gods"
+    metre: [sapphic, sapphic, sapphic+1, adonic-1, sapphic, sapphic, sapphic, adonic, sapphic, sapphic, sapphic+2, adonic-2, sapphic, sapphic, sapphic, adonic, null]
+    lines:
+      - "Φαίνεταί μοι κήνος ἴσος θέοισιν"
+      - "ἔμμεν ὤνηρ, ὄστις ἐναντίος τοι"
+      - "ἰζάνει, καὶ πλασίον ἆδυ φωνεύσας"
+      - "ὑπακούει"
+      - "καὶ γελαίσας ἰμερόεν, τό μοι μάν"
+      - "καρδίαν ἐν στήθεσιν ἐπτόασεν·"
+      - "ὡς γὰρ εὔιδον βροχέως σε, φώνας"
+      - "οὐδὲν ἔτ' εἴκει·"
+      - "ἀλλὰ κὰμ μὲν γλῶσσα ἔαγε, λέπτον δ'"
+      - "αὔτικα χρῷ πῦρ ὐπαδεδρόμακεν,"
+      - "ὀππάτεσσι δ' οὐδὲν ὄρημ', ἐπιρρόμβεισι"
+      - "δ' ἄκουαι."
+      - "ἀ δέ μίδρως κακχέεται, τρόμος δέ"
+      - "παῖσαν ἄγρει, χλωροτέρα δὲ ποίας"
+      - "ἔμμι, τεθνάκην δ' ὀλίγω 'πιδεύης"
+      - "φαίνομαι [ἄλλα]."
+      - "ἀλλὰ πᾶν τόλματον, [ἐπεὶ καὶ πένητα]."
+  - id: "3"
+    title: "Fragment 3: The stars about the fair moon"
+    metre: [sapphic, sapphic, sapphic, adonic, null]
+    lines:
+      - "Ἄστερες μὲν ἀμφὶ κάλαν σελάνναν"
+      - "αἶψ ἀπυκρύπτοισι φάεννον εἶδος,"
+      - "ὄπποτα πλήθοισα μάλιστα λάμπῃ"
+      - "γᾶν [ἐπὶ πᾶσαν]"
+      - "ἀργυρία"
+  - id: "4"
+    title: "Fragment 4: Cool water through the apple boughs"
+    metre: [sapphic, sapphic, adonic]
+    lines:
+      - "Ἀμφὶ δὲ ψῦχρον κελάδει δι' ὔσδων"
+      - "μαλίνων, αἰθυσσομένων δὲ φύλλων"
+      - "κῶμα καταρρεῖ"
+  - id: "5"
+    title: "Fragment 5: Come, Cypris"
+    metre: [null, sapphic, sapphic, adonic]
+    lines:
+      - "Ἔλθε Κύπρι"
+      - "χρυσίαισιν ἐν κυλίκεσσιν ἄβρως"
+      - "συμμεμιγμένον θαλίαισι νέκταρ"
+      - "οἰνοχοεῦσα."
+  - id: "16"
+    title: "Fragment 16: The doves"
+    metre: [sapphic, null]
+    lines:
+      - "Ταῖσι [δὲ] ψῦχρος μὲν ἔγεντο θῦμος,"
+      - "παρ δ' ἴεισι τὰ πτέρα."
+  - id: "28"
+    title: "Fragment 28: To Alcaeus"
+    lines:
+      - "Αἰ δ' ἦχες ἔσλων ἴμερον η κάλων,"
+      - "καὶ μή τι ϝείπην γλῶσσ' ἐκύκα κάκον,"
+      - "αἴδως κέ σ' οὐ κίχανεν ὄππατ',"
+      - "ἀλλ' ἔλεγες περὶ τῶ δικαίως."
+  - id: "40"
+    title: "Fragment 40: Love the limb-loosener"
+    lines:
+      - "Ἔρος δαὖτέ μ' ὀ λυσιμελης δόνει,"
+      - "γλυκύπικρον ἀμάχανον ὄρπετον."
+  - id: "41"
+    title: "Fragment 41: To Atthis"
+    lines:
+      - "Ἄτθι, σοὶ δ' ἔμεθέν μεν ἀπήχθετο"
+      - "φροντίσδην, ἐπὶ δ' Ἀνδρομέδαν πότῃ."
+  - id: "42"
+    title: "Fragment 42: Love shook my heart"
+    lines:
+      - "Ἔρος δαὖτ' ἐτίναξεν ἔμοι φρένας,"
+      - "ἄνεμος κατ' ὄρος δρύσιν ἐμπέσων."
+  - id: "51"
+    title: "Fragment 51: The wedding of the gods"
+    lines:
+      - "Κῆ δ' ἀμβροσίας μὲν κράτηρ ἐκέκρατο,"
+      - "Ἐρμᾶς δ' ἔλεν ὄλπιν θέοις οἰνοχόησαι."
+      - "κῆνοι δ' ἄρα παντες καρχησιά τ' ἦχον"
+      - "κἄλειβον, ἀράσαντο δὲ πάμπαν ἔσλα"
+      - "τῷ γάμβρῳ."
+  - id: "52"
+    title: "Fragment 52: The moon has set"
+    lines:
+      - "Δέδυκε μὲν ἀ σελάννα"
+      - "καὶ Πληΐαδες, μέσαι δέ"
+      - "νύκτες, πάρα δ' ἔρχετ' ὤρα,"
+      - "ἔγω δὲ μόνα κατεύδω."
+  - id: "53"
+    title: "Fragment 53: The full moon"
+    lines:
+      - "Πλήρης μὲν ἐφαίνετ' ἀ σελάννα,"
+      - "αἰ δ' ὡς περὶ βῶμον ἐστάθησαν."
+  - id: "54"
+    title: "Fragment 54: The Cretan women dance"
+    lines:
+      - "Κρῆσσαί νύ ποτ' ὦδ' ἐμμελέως πόδεσσιν"
+      - "ὠρχεῦντ' ἀπάλοις ἀμφ' ἐρόεντα βῶμον"
+      - "πόας τέρεν ἄνθος μάλακον μάτεισαι."
+  - id: "62"
+    title: "Fragment 62: The death of Adonis"
+    lines:
+      - "Κατθνάσκει, Κυθέρη', ἄβρος Ἄδωνις, τί κε θεῖμεν·"
+      - "Καττύπτεσθε κόραι καὶ κατερείκεσθε χίτωνας."
+  - id: "68"
+    title: "Fragment 68: To a woman of no learning"
+    lines:
+      - "Κατθάνοισα δὲ κείσεαι πότα, κωὐ μναμοσύνα σέθεν"
+      - "ἔσσετ' οὔτε τότ' οὔτ' ὔστερον· οὐ γὰρ πεδέχεις βρόδων"
+      - "τῶν ἐκ Πιερίας, ἀλλ' ἀφάνης κἠν Ἀΐδα δόμοις"
+      - "φοιτάσεις πεδ' ἀμαύρων νεκύων ἐκπεποταμένα."
+  - id: "69"
+    title: "Fragment 69: No girl so wise"
+    lines:
+      - "Οὐδ' ἴαν δοκίμοιμι προσίδοισαν φάος ἀλίω"
+      - "ἔσσεσθαι σοφίαν πάρθενον εἰς οὐδένα πω χρόνον"
+      - "τοιαύταν."
+  - id: "70"
+    title: "Fragment 70: The country girl"
+    lines:
+      - "Τίς δ' ἀγροιῶτίς τοι θέλγει νόον,"
+      - "οὐκ ἐπισταμένα τὰ βράκε' ἔλκην ἐπὶ τῶν σφύρων;"
+  - id: "75"
+    title: "Fragment 75: To a younger man"
+    lines:
+      - "Ἀλλ' ἔων φίλος ἄμμιν [ἄλλο]"
+      - "λέχος ἄρνυσο νεώτερον·"
+      - "οὐ γὰρ τλάσομ' ἔγω ξυνοίκην"
+      - "νέῳ γ' ἔσσα γεραιτέρα."
+  - id: "78"
+    title: "Fragment 78: Garlands for Dica"
+    lines:
+      - "Σὺ δὲ στεφάνοις, ὦ Δίκα, περθέσθ' ἐράταις φόβαισιν,"
+      - "ὄρπακας ἀνήτοιο συνέρραισ' ἀπάλαισι χέρσιν·"
+      - "εὐάνθεσιν ἔκ γὰρ πέλεται καὶ χάριτος μακαιρᾶν"
+      - "μᾶλλον προτέρην· ἀστεφανώτοισι δ' ἀπυστρέφονται."
+  - id: "79"
+    title: "Fragment 79: I love delicacy"
+    lines:
+      - "Ἐγὼ δὲ φίλημ' ἀβροσύναν, καί μοι τὸ λάμπρον"
+      - "ἔρος ἀελίω καὶ τὸ κάλον λέλογχεν."
+  - id: "85"
+    title: "Fragment 85: Cleis"
+    lines:
+      - "Ἔστι μοι κάλα πάϊς, χρυσίοισιν ἀνθέμοισιν"
+      - "ἐμφέρην ἔχοισα μόρφαν, Κλῆϊς' ἀγαπάτα,"
+      - "ἀντί τᾶς ἔγω οὐδὲ Λυδίαν παῖσαν οὐδ' ἔρανναν."
+  - id: "90"
+    title: "Fragment 90: Sweet mother, I cannot weave"
+    lines:
+      - "Γλύκεια μᾶτερ, οὔτοι δύναμαι κρέκην τὸν ἴστον,"
+      - "πόθῳ δάμεισα παῖδος βραδίναν δι' Ἀφρόδιταν."
+  - id: "91"
+    title: "Fragment 91: Raise high the roof-beam"
+    lines:
+      - "Ἴψοι δὴ τὸ μέλαθρον"
+      - "Υ̓μήναον"
+      - "ἀέρρετε τέκτοντες ἄνδρες·"
+      - "Υ̓μήναον."
+      - "γάμβρος ἔρχεται ἶσος Ἄρευϊ,"
+      - "[Υ̓μήναον]"
+      - "ἄνδρος μεγάλω πόλυ μείζων·"
+      - "[Υ̓μήναον]."
+  - id: "93"
+    title: "Fragment 93: The sweet apple"
+    metre: [hexameter, hexameter, hexameter]
+    lines:
+      - "Οἶον τὸ γλυκύμαλον ἐρεύθεται ἄκρῳ ἐπ' ὔσδῳ"
+      - "ἄκρον ἐπ' ἀκροτάτῳ· λελάθοντο δὲ μαλοδρόπηες,"
+      - "οὐ μὰν ἐκλελάθοντ', ἀλλ' οὐκ ἐδύναντ' ἐπίκεσθαι."
+  - id: "94"
+    title: "Fragment 94: The hyacinth on the hills"
+    metre: [hexameter, hexameter]
+    lines:
+      - "Οἴαν τὰν ὐάκινθον ἐν οὔρεσι ποίμενες ἄνδρες"
+      - "πόσσι καταστείβοισι, χάμαι δ' ἐπιπορφύρει ἄνθος."
+  - id: "95"
+    title: "Fragment 95: Evening star"
+    metre: [hexameter, null]
+    lines:
+      - "Ϝέσπερε, πάντα φέρων, ὄσα φαίνολις ἐσκέδασ' αὔως,"
+      - "φέρεις οἶν, φέρες αἶγα, φέρεις ἄπυ ματέρι παῖδα."
+  - id: "98"
+    title: "Fragment 98: The doorkeeper's feet"
+    lines:
+      - "Θυρώρῳ πόδες ἐπτορόγυιοι,"
+      - "τὰ δὲ σάμβαλα πεμπεβόηα,"
+      - "πίσυγγοι δὲ δέκ' ἐξεπόνασαν."
+  - id: "99"
+    title: "Fragment 99: Happy bridegroom"
+    lines:
+      - "Ὄλβιε γάμβρε, σοὶ μὲν δὴ γάμος, ὠς ἄραο,"
+      - "ἐκτετέλεστ', ἔχης δὲ πάρθενον, ἂν ἄραο."
+  - id: "101"
+    title: "Fragment 101: The fair and the good"
+    lines:
+      - "Ὀ μὲν γὰρ κάλος, ὄσσον ἴδην, πέλεται [ἄγαθος],"
+      - "ὀ δὲ κἄγαθος αὔτικα καὶ κάλος ἔσσεται."
+  - id: "104"
+    title: "Fragment 104: To what shall I liken you"
+    lines:
+      - "Τίῳ σ', ὦ φίλε γάμβρε, κάλως ἐϊκάσδω;"
+      - "ὄρπακι βραδίνῳ σε κάλιστ' ἐϊκάσδω."
+  - id: "109"
+    title: "Fragment 109: Maidenhood"
+    lines:
+      - "Παρθενία, παρθενία, ποῖ με λίποισ' ἀποίχῃ;"
+      - "Οὐκέτι ἥξω πρὸς σέ, οὐκέτι ἥξω."

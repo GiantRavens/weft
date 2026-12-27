@@ -1,0 +1,93 @@
+work: sophocles-ajax
+title: "Ajax"
+author: Sophocles (c. 496–406 BC)
+language: grc
+kind: poetry
+wikipedia: {title: "Ajax (play)", match: work}
+prefix: aj                       # aj.<line>[.<token>]: the line number is the one every edition cites (Brunck's numbering, as Storr prints it)
+urn: urn:cts:greekLit:tlg0011.tlg003
+unit: section
+section_noun: part
+written: {year: -445, display: "c. 450–440 BC", label: "first played at Athens, probably in the 440s BC; the date is not recorded, and the play is usually thought the earliest of the seven that survive"}
+status: phase-0
+extent: {is: whole, of: "the whole play, 1,420 lines in the standard numbering (1,376 printed verses)"}
+edition:
+  id: perseus-grc2
+  name: "Perseus perseus-grc2, the Greek text of Francis Storr's Loeb edition (Sophocles, vol. 2, London and New York, 1913)"
+  format: tei-drama
+  file: sources/perseus-grc2.xml
+  url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0011/tlg003/tlg0011.tlg003.perseus-grc2.xml
+  sha256: 69ed953b502f6dfb42bdd14c2496bae3cb21b3d4b37d66989f8e736d0f2b4f33
+  license: "Storr's text (1913) is public domain; the Perseus transcription CC BY-SA 4.0"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  terms: https://github.com/PerseusDL/canonical-greekLit#license
+  # the parts of the play, each from its first line to the line before the next part
+  parts:
+    - {id: prologue, first: 1, title: "Prologue (1–133): Athena, Odysseus, Ajax"}
+    - {id: parodos, first: 134, title: "Parodos (134–200): the entry of the Chorus"}
+    - {id: episode-1, first: 201, title: "First episode (201–595): Tecmessa, the Chorus, Ajax"}
+    - {id: stasimon-1, first: 596, title: "First stasimon (596–645)"}
+    - {id: episode-2, first: 646, title: "Second episode (646–692): the deception speech"}
+    - {id: stasimon-2, first: 693, title: "Second stasimon (693–718)"}
+    - {id: episode-3, first: 719, title: "Third episode (719–865): the Messenger; the death of Ajax"}
+    - {id: kommos, first: 866, title: "Second entry of the Chorus and kommos (866–973): the body found"}
+    - {id: episode-4, first: 974, title: "Fourth episode (974–1184): Teucer and Menelaus"}
+    - {id: stasimon-3, first: 1185, title: "Third stasimon (1185–1222)"}
+    - {id: exodos, first: 1223, title: "Exodos (1223–1420): Agamemnon, Odysseus, the burial"}
+  # the speaker labels of the edition, and the English name the page shows for each
+  speakers:
+    Ἀθήνα: Athena
+    Ὀδυσσεύς: Odysseus
+    Αἴας: Ajax
+    Χορός: Chorus
+    Τέκμησσα: Tecmessa
+    Ἄγγελος: Messenger
+    Τεῦκρος: Teucer
+    Μενέλαος: Menelaus
+    Ἀγαμέμνων: Agamemnon
+    Ἡμιχόριον 1: First half-chorus
+    Ἡμιχόριον 2: Second half-chorus
+treebank:
+  id: agdt-2.1
+  name: Ancient Greek Dependency Treebank 2.1 (on perseus-grc1)
+  format: agdt-stream
+  file: sources/agdt-ajax.tb.xml
+  url: https://raw.githubusercontent.com/PerseusDL/treebank_data/58190cd0dcd787599e94a623a85357befdc39f77/v2.1/Greek/texts/tlg0011.tlg003.perseus-grc1.tb.xml
+  sha256: 96169244409da4e6a9cc7f3e934b8832bef8da8686dba8ceb21d51a73e935272
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+  terms: https://github.com/PerseusDL/treebank_data#license
+  # where the treebank's text has another form than the edition. take: false means it is another word, so
+  # the token keeps no parse from the treebank and is annotated by hand in curated/
+  differences:
+    - {at: aj.89.2, treebank: οὕτος, why: "the treebank's accent; the same word"}
+    - {at: aj.551.6, treebank: γένοἰ, why: "the treebank writes the elision mark over the last vowel; the same word"}
+    - {at: aj.645.1, treebank: δίων, take: false, why: "the treebank's text has the conjecture δίων for the edition's αἰών"}
+    - {at: aj.670.1, treebank: ἕτοιμ̓, take: false, why: "the treebank has ἕτοιμ̓ where every text has τιμαῖς; an error in the treebank's text"}
+    - {at: aj.1012.5, treebank: οὐχ, why: "the treebank's οὐχ for οὐκ; the same word"}
+metre: trimeter                  # the spoken verses are scanned by weft.greek.scan_trimeter; chanted and sung verses carry no meter
+schemes: [restored, erasmian]
+quantities:
+  - pipeline/weft/data/grc_quantities.yaml
+  - pipeline/weft/data/grc_quantities_ajax.yaml
+translations:
+  - id: jebb1904
+    translator: Richard Claverhouse Jebb
+    year: 1904
+    form: "prose; The Tragedies of Sophocles, translated into English prose (Cambridge University Press, 1904), in the printing of 1917, pages 177 to 226 of the English Wikisource scan, each page proofread there and pinned by revision. The translation first stood beside the Greek in Jebb's edition of the play (1896)"
+    license: public-domain
+    license_url: https://en.wikisource.org/wiki/Tragedies_of_Sophocles_(Jebb_1917)/Ajax
+    file: sources/jebb1917.json
+    url: "https://en.wikisource.org/w/api.php?action=query&prop=revisions&revids=8467033|8467034|6399165|8467035|8467036|8467038|8467039|8467040|8467041|8467042|8467043|8467044|8467045|8467046|8467047|8467049|8467050|8467051|8467052|8467053|8467054|8467055|8467056|8467057|8467058|6308480|8467060|8467061|6305840|6305842|6305848|6305855|6305859|6305923|6305927|6308351|6308353|6308396|6308401|6308410|6308463|6308472|6308493|6309661|6309665|6309669|6309674|6309691|6309694|6311468&rvprop=ids|content&rvslots=main&format=json&formatversion=2"
+    sha256: 3ab3bd067ca30302115c67617418e43dec492afebd8b0f936a667148fb7d0bb0
+    note: "public domain by the translator's death (1905) plus seventy years, and by publication before 1931 in the United States; the Wikisource transcription is CC BY-SA 4.0"
+sound_confidence: medium
+predicted_gaps:
+  - "lemma and grammar are the Perseus treebank's, made by hand by its annotators, with 415 of 7,915 words corrected in curated/ after every word was read (split negatives, crasis, empty tags, agreement); gloss, corrections and notes were made by one model pass and checked by an independent reviewer model pass, draft"
+  - "the treebank stands on another Perseus text of the play (grc1): five words differ, declared under treebank.differences; two of them are other words and are parsed by hand"
+  - "the spoken verses are scanned by weft.greek.scan_trimeter, 1,004 lines, plus eight verses divided between speakers; every one fits, and a sample of 93 was checked by a second pass. Chanted and sung verses have no meter row, and the cries outside the verse (lines 333, 336, 339, 737, 974, 1002) have none"
+  - "an anceps is marked × where the length of its vowel is known neither from the spelling nor from the quantity tables; the length of alpha, iota and upsilon is read short in the sound row where no source marks it"
+  - "the songs keep the edition's Doric alpha and its line division; line numbers skip where Storr prints two old lines as one, so 1,376 printed verses carry the numbers 1 to 1420"
+  - "Storr's text of 1913 is not that of modern editions, and Jebb translates his own text: in a few lines he follows another reading, and the note on the word says so where it matters"
+  - "Jebb's prose reorders within the sentence, so a span of the translation covers one to nine lines"
+  - "the pitch accent and the sounds are reconstructed Attic of the 5th century BC; how the songs were sung is lost"

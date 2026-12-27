@@ -9,8 +9,12 @@ urn: urn:cts:greekLit:tlg0012.tlg001
 unit: line
 written: {year: -725, display: "750–700 BC", label: "composed about 750–700 BC, probably a generation before the Odyssey"}
 status: phase-0
-extent: {is: section, of: "the whole of book 1, all 611 lines; the Iliad has 24 books"}
-pilot: {book: 1, first: 1, last: 611}
+extent: {is: section, of: "books 1 and 6, whole: 1,140 of the poem's 15,693 lines; the Iliad has 24 books"}
+# the books built: the first under pilot, each further one under also; `weft draft homer-iliad` drafts them all
+pilot: {book: 1, first: 1, last: 611, also: [{book: 6, first: 1, last: 529}]}
+pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
+- {label: "Book 1", first: '1', last: '1'}
+- {label: "Book 6", first: '6', last: '6', number: 6}
 edition:
   id: perseus-grc2
   name: Perseus perseus-grc2 (Monro and Allen)
@@ -56,6 +60,13 @@ translations:
     url: https://www.gutenberg.org/cache/epub/3059/pg3059.txt
     sha256: b3053a57e162b79a0a418ef8bf8f6b8796a834acc668832f38cda804e92ac2a2
 sound_confidence: medium
+# Book 6, beside the gaps below (kept here as comments: predicted_gaps is copied into each book's run report, and
+# book 1's report stays as published). The text matches the pinned source; the draft reports morph-empty-declinable
+# 23, metre-ambiguous 3 (6.96, 6.277, 6.493), form-mismatch 2 and tb-line-borrow 2 (6.383-384, 6.451-452). The empty
+# tags are filled and the three scansions settled in curated/book06.yaml, which corrects 322 of the 3,755 parses:
+# split negatives, empty or partial tags, aorist and future middles, epithets tagged as nouns, the city's name tagged
+# as an adjective, headwords. φάτο is given as the imperfect of φημί in book 6 and still as an aorist, the treebank's
+# tag, in book 1 (6 places).
 predicted_gaps:
   - "a/i/u vowel length not marked in the spelling; the two quantity tables cover the words they list (long by LSJ and confirmed by the metre), others take LSJ's headword marks where it gives them (50 tokens in book 1, conf 0.8), and the rest are read short"
   - "treebank is on perseus-grc1, edition is grc2; expect form and elision-mark differences"

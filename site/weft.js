@@ -245,7 +245,11 @@
               safeUrl(f.source) ? " · " : "", safeUrl(f.source) ? h("a", { href: safeUrl(f.source), text: "source" }) : null) : null)));
       }
       prevStanza = line.stanza;
-      text.append(h("section", { class: "lineset" + (newStanza ? " stanza-first" : "") + (line.verse ? " verse" : ""), id: line.id },
+      // a play: the speaker is named above the first line of each speech; a sung or chanted line is set in
+      if (line.speaker) text.append(h("p", { class: "speaker", title: line.speaker_printed || "" },
+        h("span", { text: line.speaker }), line.speaker_printed ? h("span", { class: "sp-orig", lang: LANG, text: line.speaker_printed }) : null));
+      text.append(h("section", { class: "lineset" + (newStanza ? " stanza-first" : "") + (line.verse ? " verse" : "") + (line.delivery && line.delivery !== "spoken" ? " " + line.delivery : ""), id: line.id,
+        ...(line.delivery && line.delivery !== "spoken" ? { title: line.delivery === "lyric" ? "sung (lyric)" : "chanted (anapaests)" } : {}) },
         gutter, h("div", { class: "body" }, strip,
           line.reading ? h("p", { class: "reading" }, h("span", { class: "rl", text: "Read aloud" }), h("span", { lang: LANG, text: line.reading })) : null,
           line.phrase && line.phrase[S.scheme] ? h("p", { class: "phrase", title: line.phrase[S.scheme].ipa },
@@ -401,6 +405,7 @@
         "A hyphenated gloss is one word of the original. The gloss is not a translation."),
       has((t) => t.stave) ? h("li", {}, sw("stave"), "A colored first letter marks a stave, the alliterating sound that binds a verse to its partner. The gray line beneath names the verse and its staves.") : null,
       !has((t) => t.stave) && metreMarks ? h("li", {}, "The row of long and short marks beneath a line is its meter, divided into feet by bars.") : null,
+      D.lines.some((l) => l.delivery) ? h("li", {}, "The speaker is named above each speech. Lines set in from the margin are chanted or sung, and only the spoken lines carry a meter row.") : null,
       !has((t) => t.stave) && !metreMarks && metreText ? h("li", {}, "The gray line beneath a line describes its meter.") : null,
       D.lines.some((l) => l.phrase) ? h("li", {}, "Loom can add a row, Spoken whole, with each line as it is said rather than word by word. ",
         "A tie (‿) joins words sounded as one: a word that lost its last vowel (elision) and the word after it, and a small unaccented word and the word it leans on. ",

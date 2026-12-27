@@ -125,8 +125,10 @@ def load_lines(tb_path: Path, book: int, first: int, last: int) -> dict[str, lis
         if el.tag != "sentence":
             continue
         hit = False
+        cites = set()
         for w in el.findall("word"):
             cite = (w.get("cite") or "").rsplit(":", 1)[-1]
+            cites.add(cite)
             if cite in want and not (w.get("postag") or "").startswith("u"):
                 out[cite].append({
                     "sentence": el.get("id"), "word": w.get("id"), "form": w.get("form"),
@@ -136,8 +138,9 @@ def load_lines(tb_path: Path, book: int, first: int, last: int) -> dict[str, lis
                 hit = True
         if hit:
             started = True
-        elif started:
-            break
+        elif started and (cites - {""}) and not cites & want:
+            break           # past the lines asked for; a sentence of stray punctuation (Odyssey 9.408) or one
+                            # whose words carry no citation (Odyssey 9.521-535) stands inside them and is passed over
         el.clear()
     return out
 
@@ -212,6 +215,28 @@ def load_stream(tb_path: Path, book: int, first: int, last: int) -> list[dict]:
                               "relation": w.get("relation"), "head": w.get("head"), "span": r})
         elif started:
             break
+        el.clear()
+    return words
+
+
+def load_agdt_stream(tb_path: Path) -> list[dict]:
+    """Every word of an AGDT file in order, punctuation dropped, for a work matched as one run of words
+    (`treebank.format: agdt-stream`). The form is made comparable with a printed edition's (the elision
+    mark normalized), so the stream reconciler can pair them; the citation the treebank gives the word
+    is kept as `cite`."""
+    words: list[dict] = []
+    for _, el in ET.iterparse(tb_path):
+        if el.tag != "sentence":
+            continue
+        for w in el.findall("word"):
+            # punctuation, and the nodes the annotators insert for a word left unsaid ("[0]", insertion_id)
+            if (w.get("postag") or "").startswith("u") or not w.get("form") or w.get("insertion_id") \
+                    or re.fullmatch(r"\[\d+\]", w.get("form")):
+                continue
+            words.append({"sentence": el.get("id"), "word": w.get("id"), "form": comparable(w.get("form")),
+                          "printed": w.get("form"), "lemma": w.get("lemma"), "postag": w.get("postag"),
+                          "relation": w.get("relation"), "head": w.get("head"),
+                          "cite": (w.get("cite") or "").rsplit(":", 1)[-1]})
         el.clear()
     return words
 

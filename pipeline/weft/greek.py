@@ -14,6 +14,7 @@ erasmian  The traditional English-speaking classroom scheme. Every written accen
 """
 from __future__ import annotations
 
+import re
 import unicodedata as ud
 from dataclasses import dataclass, field
 
@@ -109,7 +110,7 @@ def letters(word: str) -> list[Letter]:
         if ud.combining(ch):
             if out:
                 out[-1].marks.add(ch)
-        elif ch.lower() in VOWELS or ("α" <= ch.lower() <= "ω") or ch.lower() == "ς":
+        elif ch.lower() in VOWELS or ("α" <= ch.lower() <= "ω") or ch.lower() in ("ς", "ϝ"):   # ϝ: digamma, printed in Aeolic
             out.append(Letter(ch.lower().replace("ς", "σ")))
     return out
 
@@ -173,13 +174,13 @@ def syllabify(word: str) -> list[Syllable]:
 CONS = {
     "restored": {"β": "b", "γ": "ɡ", "δ": "d", "ζ": "zd", "θ": "tʰ", "κ": "k", "λ": "l",
                  "μ": "m", "ν": "n", "ξ": "ks", "π": "p", "ρ": "r", "σ": "s", "τ": "t",
-                 "φ": "pʰ", "χ": "kʰ", "ψ": "ps"},
+                 "φ": "pʰ", "χ": "kʰ", "ψ": "ps", "ϝ": "w"},
     "erasmian": {"β": "b", "γ": "ɡ", "δ": "d", "ζ": "dz", "θ": "θ", "κ": "k", "λ": "l",
                  "μ": "m", "ν": "n", "ξ": "ks", "π": "p", "ρ": "r", "σ": "s", "τ": "t",
-                 "φ": "f", "χ": "x", "ψ": "ps"},
+                 "φ": "f", "χ": "x", "ψ": "ps", "ϝ": "w"},
     "koine": {"β": "v", "γ": "ɣ", "δ": "ð", "ζ": "z", "θ": "θ", "κ": "k", "λ": "l",
               "μ": "m", "ν": "n", "ξ": "ks", "π": "p", "ρ": "r", "σ": "s", "τ": "t",
-              "φ": "f", "χ": "x", "ψ": "ps"},
+              "φ": "f", "χ": "x", "ψ": "ps", "ϝ": "w"},
 }
 VOW = {
     "restored": {"α": ("a", "aː"), "ε": ("e", "e"), "η": ("ɛː", "ɛː"), "ι": ("i", "iː"),
@@ -457,7 +458,7 @@ def _scan_units(words: list[str], quantities: dict | None, merge: set[tuple[int,
     return nuclei
 
 
-def _synizesis_candidates(words: list[str], quantities, marked: set[str]):
+def _synizesis_candidates(words: list[str], quantities, marked: set[str], dative_forced: bool = True):
     """-> (forced merges, optional merges): (word index, nucleus index) pairs whose nucleus joins
     the next. Word-final -εω (the Homeric genitive) and marked words are forced; any other ε
     before a vowel is optional at a cost."""
@@ -476,7 +477,10 @@ def _synizesis_candidates(words: list[str], quantities, marked: set[str]):
             if b != a + 1 or seq[a][-1].base != "ε" or len(seq[a]) != 1 or DIAER in seq[b][0].marks:
                 continue
             is_final = k + 1 == len(vi) - 1 and b == len(seq) - 1
-            if (is_final and _bare(seq[b][0].base) == "ω" and len(seq[b]) == 1) or _bare(raw).rstrip("’") in marked:
+            # -έῳ (νέῳ, ἀργαλέῳ) is a dative, not the genitive -εω: forced in the hexameter works as first
+            # written, a costed option for the measures scanned by template
+            dative = IOTA_SUB in seq[b][0].marks and not dative_forced
+            if (is_final and _bare(seq[b][0].base) == "ω" and len(seq[b]) == 1 and not dative) or _bare(raw).rstrip("’") in marked:
                 forced.add((wi, k))
             else:
                 optional.add((wi, k))
@@ -566,7 +570,8 @@ def hexameter_fits(opts: list[dict], start: float = 0.0, foot_cost=None):
 
 
 def scan_hexameter(words: list[str], quantities: dict | None = None, synizesis: set[str] | None = None,
-                   digamma_stems: tuple[str, ...] = DIGAMMA_STEMS, detail: bool = False):
+                   digamma_stems: tuple[str, ...] = DIGAMMA_STEMS, detail: bool = False, fits=None,
+                   dative_forced: bool = True):
     """Scan one dactylic hexameter. ``words`` are the line's surfaces as printed (elision marks
     kept, punctuation tolerated). ``quantities`` is the work's merged quantity table; ``synizesis``
     names words (unaccented, lowercase) to read with synizesis. Returns (metre string or None,
@@ -574,7 +579,7 @@ def scan_hexameter(words: list[str], quantities: dict | None = None, synizesis: 
     long vowel or diphthong the winning scan reads short before the next word's vowel (correption)."""
     marked = {_bare(s) for s in (synizesis or set())}
     digamma = lambda w: _bare(normalize_elision(w)).startswith(digamma_stems)
-    forced, optional = _synizesis_candidates(words, quantities, marked)
+    forced, optional = _synizesis_candidates(words, quantities, marked, dative_forced)
     optional = sorted(optional)
     best = []   # (cost, metre, flags)
     for m in range(1 << len(optional)):
@@ -586,7 +591,8 @@ def scan_hexameter(words: list[str], quantities: dict | None = None, synizesis: 
             seen.add(n["wi"])
         opts = [_options(n, words, k == len(nuclei) - 1, digamma) for k, n in enumerate(nuclei)]
         base = COST["synizesis-assumed"] * len(use)
-        for cost, metre, used in hexameter_fits(opts, base):
+        found = fits(opts, base, nuclei) if fits else hexameter_fits(opts, base)
+        for cost, metre, used in found:
             flags = [("metre-synizesis-assumed", words[wi]) for wi, _ in sorted(use)]
             corr = []
             for k, why in used:
@@ -603,6 +609,264 @@ def scan_hexameter(words: list[str], quantities: dict | None = None, synizesis: 
     if ties:
         flags = flags + [("metre-ambiguous", f"{metre} or {ties[0][1]}")]
     return (metre, flags, corr) if detail else (metre, flags)
+
+
+# ---------------------------------------------------------------- other measures, by template
+# The elegiac pentameter and the lines of the Sapphic stanza are scanned with the hexameter scanner's
+# syllable weights against their own templates. The pentameter has two halves, each two feet and a
+# long; only the first half may put a spondee for a dactyl, and a word must end between the halves. The Sapphic lines are fixed, syllable for
+# syllable, so the scan does not choose a pattern: it confirms that the printed words can bear it, and
+# reports the rules it leaned on. Not modeled: Aeolic vowel lengths the spelling does not show (they
+# are tried long at a cost, as in the hexameter), and the other Aeolic measures (glyconic, Alcaic,
+# the dactylic lines of Sappho's second and third books), which carry no meter row.
+SAPPHIC, ADONIC = "LSLXLSSLSLX", "LSSLX"
+_SIGN = {"L": "—", "S": "◡", "X": "×"}
+
+
+def _template_fits(templates: list[tuple[list[str], str]]):
+    """-> a fits(opts, start) for scan_hexameter's search: each template is (weights, display); X is
+    anceps and takes any syllable. A template of the pentameter shows ‖ where a word has to end; ‖ in the
+    split Sapphic line only marks the verse end inside a word, and is not tested."""
+    def fits(opts, start, nuclei):
+        for tmpl, shown in templates:
+            if len(tmpl) != len(opts):
+                continue
+            if "|—‖" in shown and not nuclei[sum(shown.split("‖")[0].count(c) for c in "—◡")]["first_in_word"]:
+                continue
+            cost, used = start, []
+            for k, (t, o) in enumerate(zip(tmpl, opts)):
+                if t == "X":
+                    continue
+                if t not in o:
+                    break
+                c, why = o[t]
+                cost += c
+                used.append((k, why))
+            else:
+                yield cost, shown, used
+    return fits
+
+
+def _pentameter_templates():
+    out = []
+    for a in ("D", "S"):
+        for b in ("D", "S"):
+            half = [w for f in (a, b) for w in ("LSS" if f == "D" else "LL")] + ["L"]
+            shown = "|".join({"D": "—◡◡", "S": "——"}[f] for f in (a, b)) + "|—‖—◡◡|—◡◡|×"
+            out.append((half + list("LSSLSS") + ["X"], shown))
+    return out
+
+
+def metre_templates(name: str):
+    """The templates for a declared measure, or None. `sapphic+2` is a Sapphic line whose last word runs
+    two syllables into the adonic that follows (αἴθε-ρας); `adonic-2` is that adonic's remainder."""
+    if name == "pentameter":
+        return _pentameter_templates()
+    base, k = name, 0
+    for sep in "+-":
+        if sep in name:
+            base, n = name.split(sep)
+            k = int(n) if sep == "+" else -int(n)
+    if base == "sapphic":
+        tmpl = SAPPHIC + ADONIC[:max(k, 0)]
+        shown = "".join(_SIGN[c] for c in SAPPHIC) + ("‖" + "".join(_SIGN[c] for c in ADONIC[:k]) if k > 0 else "")
+    elif base == "adonic":
+        tmpl = ADONIC[max(-k, 0):]
+        shown = "".join(_SIGN[c] for c in tmpl)
+    else:
+        return None
+    return [(list(tmpl), shown)]
+
+
+def scan_line(words: list[str], name: str, quantities: dict | None = None, detail: bool = False):
+    """Scan one line in a declared measure: hexameter, pentameter, sapphic, adonic (and the split forms
+    metre_templates names). Returns what scan_hexameter returns. A measure with one template cannot be
+    ambiguous; its failure is metre-no-fit."""
+    if name == "hexameter":
+        return scan_hexameter(words, quantities, detail=detail, dative_forced=False)
+    templates = metre_templates(name)
+    if templates is None:
+        return (None, [("metre-unknown", name)]) + (([],) if detail else ())
+    return scan_hexameter(words, quantities, detail=detail, fits=_template_fits(templates), dative_forced=False)
+
+
+# ---------------------------------------------------------------- iambic trimeter scanner
+# Scans one iambic trimeter of tragedy, the verse of spoken dialogue: three metra of the shape × — ◡ —
+# (anceps, long, short, long), twelve places, the last free. The syllables get their weights as in the
+# hexameter scanner, with tragedy's rules in place of Homer's: no epic correption, no digamma, no metrical
+# lengthening; a short vowel before a stop and a liquid inside a word may be short or long (Attic
+# correption), before such a pair opening the next word it is short, and β γ δ before λ μ ν always make
+# position. An α, ι or υ the spelling and the quantity table leave open may be either.
+#
+# Resolution: a long place (2, 4, 6, 8, 10) may be two shorts, at a cost, more at the tenth place and
+# more again when the two shorts lie in different words. The first anceps may be two shorts (an anapaest
+# in the first foot); the anceps of the second and third metron only inside a word that begins with a
+# capital (a proper name). The cheapest reading wins, and what it leaned on is reported. An anceps is
+# written by its syllable, long or short, and as × where the syllable itself could be either.
+TRIMETER_VERSION = "0.1"
+TRIMETER_COST = {
+    "resolution": 1.0, "resolution-tenth": 1.6, "resolution-split": 1.0,
+    "anapaest-first-foot": 1.2, "anapaest-name": 2.2,
+    "synizesis-assumed": 1.5, "synecphonesis": 0.5, "internal-correption": 1.5,
+    "dichronon-long": 0.05, "mcl-initial-long": 2.5,
+}
+TRIMETER_FLAGGED = {"internal-correption", "mcl-initial-long"}
+_VOICED, _NASAL_L = set("βγδ"), set("λμν")
+
+
+def _trimeter_options(n: dict, last: bool) -> dict:
+    """-> {"L": (cost, reason), "S": (cost, reason)} for one syllable of a trimeter."""
+    if last:
+        return {"L": (0, None), "S": (0, None)}
+    letters_ = [l for l in n["nuc"] if l.base != "·"]
+    if n["nuc"][-1].base == "·" or len(letters_) > 1:
+        length = "long"
+    else:
+        l = letters_[0]
+        if l.base in "ηω" or l.marks & {CIRC, IOTA_SUB, MACRON}:
+            length = "long"
+        elif l.base in "εο" or BREVE in l.marks:
+            length = "short"
+        else:
+            length = "unknown"
+    cons, wi, nwi = n["cons"], n["wi"], n["next_wi"]
+    units = sum(2 if c in DOUBLE_CONS else 1 for _, c in cons)
+    if length == "long":
+        if units == 0 and nwi == wi and len(letters_) > 1:      # a diphthong before a vowel in its own word (ποιῶ, τοιοῦτος)
+            return {"L": (0, None), "S": (TRIMETER_COST["internal-correption"], "internal-correption")}
+        return {"L": (0, None)}
+    if units >= 2:
+        if len(cons) == 2 and cons[0][1] in STOPS and cons[1][1] in LIQUIDS \
+                and not (cons[0][1] in _VOICED and cons[1][1] in _NASAL_L) and cons[0][0] == cons[1][0]:
+            if cons[0][0] == wi:          # inside the word: either weight
+                return {"S": (0, "mcl"), "L": (0, "mcl")}
+            if length == "unknown":       # ἡμέρα κλίνει: the vowel's own length decides, and it is not known
+                return {"S": (0, "dichronon"), "L": (TRIMETER_COST["dichronon-long"], "dichronon")}
+            return {"S": (0, None), "L": (TRIMETER_COST["mcl-initial-long"], "mcl-initial-long")}
+        return {"L": (0, None)}
+    if length == "unknown":
+        return {"S": (0, "dichronon"), "L": (TRIMETER_COST["dichronon-long"], "dichronon")}
+    return {"S": (0, None)}
+
+
+def trimeter_fits(opts: list[dict], word_of: list[int], capital: list[bool], start: float = 0.0):
+    """Every way the syllables fill the twelve places. ``opts`` as in hexameter_fits; ``word_of`` gives each
+    syllable's word, ``capital`` whether that word begins with a capital. Yields (cost, places, reasons):
+    places is a list of twelve strings, each the weights that fill the place ("L", "S", "SS", or "X" for an
+    anceps or final syllable that could be either)."""
+    shape = "ALSLALSLALSF"
+    n = len(opts)
+
+    def one(k, w):
+        return opts[k].get(w) if k < n else None
+
+    def go(e, k, cost, places, why):
+        if e == 12:
+            if k == n:
+                yield cost, places, why
+            return
+        if n - k < 12 - e or n - k > 2 * (12 - e):
+            return
+        t = shape[e]
+        if t == "F":
+            if k == n - 1:
+                yield from go(e + 1, k + 1, cost, places + ["X"], why)
+            return
+        long_, short = one(k, "L"), one(k, "S")
+        if t == "A" and long_ and short:
+            # an anceps takes either weight, so the choice costs nothing: "X", unless one of the two would
+            # need a flagged licence, and then it is the other
+            flagged = {w: r in TRIMETER_FLAGGED for w, (_, r) in (("L", long_), ("S", short))}
+            yield from go(e + 1, k + 1, cost, places + ["S" if flagged["L"] else "L" if flagged["S"] else "X"], why)
+        elif t in "AL" and long_:
+            yield from go(e + 1, k + 1, cost + long_[0], places + ["L"], why + ([(k, long_[1])] if long_[1] else []))
+        elif t in "AS" and short:
+            yield from go(e + 1, k + 1, cost + short[0], places + ["S"], why + ([(k, short[1])] if short[1] else []))
+        if t in "AL" and k + 1 < n:
+            a, b = one(k, "S"), one(k + 1, "S")
+            if a and b:
+                if t == "L":
+                    c, r = (TRIMETER_COST["resolution-tenth"], "resolution-tenth") if e == 9 else (TRIMETER_COST["resolution"], "resolution")
+                    if word_of[k] != word_of[k + 1]:
+                        c += TRIMETER_COST["resolution-split"]
+                elif e == 0:
+                    c, r = TRIMETER_COST["anapaest-first-foot"], "anapaest-first-foot"
+                elif capital[k] and word_of[k] == word_of[k + 1]:
+                    c, r = TRIMETER_COST["anapaest-name"], "anapaest-name"
+                else:
+                    return
+                yield from go(e + 1, k + 2, cost + c + a[0] + b[0], places + ["SS"],
+                              why + [(k, r)] + [(j, o[1]) for j, o in ((k, a), (k + 1, b)) if o[1]])
+
+    yield from go(0, 0, start, [], [])
+
+
+def _trimeter_string(places: list[str]) -> str:
+    sym = {"L": "—", "S": "◡", "SS": "◡◡", "X": "×"}
+    return "|".join("".join(sym[p] for p in places[i:i + 4]) for i in (0, 4, 8))
+
+
+_SYNECPHONESIS = {"μη", "η", "επει", "εγω"}      # μὴ οὐ, ἢ οὐ, ἐπεὶ οὐ, ἐγὼ οὐ: two words, one long syllable
+
+
+def scan_trimeter(words: list[str], quantities: dict | None = None, detail: bool = False):
+    """Scan one iambic trimeter. ``words`` are the line's surfaces as printed. Returns (meter string or
+    None, [(class, sample)]): the classes are the licenses the reading used (metre-resolution,
+    metre-anapaest-first-foot, metre-synizesis-assumed, metre-synecphonesis ...) and the two failures
+    metre-no-fit and metre-ambiguous (a second reading with another pattern costs nearly the same). With
+    ``detail``, a third item: for each of the twelve places, the index of the word its first syllable
+    belongs to (so a verse divided between speakers can be divided too)."""
+    words = [w.lstrip(ELISION_MARKS) or w for w in words]          # prodelision: ʼστι
+    # a long final vowel run into the next word's οὐ (synecphonesis) is tried as one fused word
+    variants = [(words, list(range(len(words))), set())]
+    for i in range(len(words) - 1):
+        if _bare(words[i]) in _SYNECPHONESIS and _bare(words[i + 1]).startswith("ου"):
+            fused = words[:i] + [words[i] + ud.normalize("NFC", "".join(
+                c for c in ud.normalize("NFD", words[i + 1]) if c not in (PSILI, DASIA)))] + words[i + 2:]
+            nv = len([x for x in nuclei_split(letters(words[i])) if isinstance(x, list)])
+            variants.append((fused, list(range(i + 1)) + list(range(i + 2, len(words))), {(i, nv - 1)}))
+    best = []
+    for ws, orig, fuse in variants:
+        forced, optional = _synizesis_candidates(ws, quantities, set())
+        optional = sorted(optional | forced)       # -εω is not forced here: any ε before a vowel may merge
+        for m in range(1 << len(optional)):
+            use = {optional[k] for k in range(len(optional)) if m >> k & 1}
+            nuclei = _scan_units(ws, quantities, use | fuse)
+            if not 12 <= len(nuclei) <= 18:
+                continue
+            opts = [_trimeter_options(n, k == len(nuclei) - 1) for k, n in enumerate(nuclei)]
+            word_of = [n["wi"] for n in nuclei]
+            capital = [ws[wi].lstrip("[(“\"")[:1].isupper() for wi in word_of]
+            base = TRIMETER_COST["synizesis-assumed"] * len(use) + TRIMETER_COST["synecphonesis"] * len(fuse)
+            for cost, places, why in trimeter_fits(opts, word_of, capital, base):
+                flags = [("metre-synizesis-assumed", ws[wi]) for wi, _ in sorted(use)] \
+                    + [("metre-synecphonesis", ws[wi]) for wi, _ in sorted(fuse)]
+                for k, r in why:
+                    if r in ("resolution", "resolution-tenth", "anapaest-first-foot", "anapaest-name") or r in TRIMETER_FLAGGED:
+                        flags.append((f"metre-{r}", f"{ws[word_of[k]]} (syllable {k + 1})"))
+                starts, k = [], 0
+                for p in places:
+                    starts.append(orig[word_of[k]]); k += 2 if p == "SS" else 1
+                best.append((round(cost, 3), _trimeter_string(places), flags, starts))
+    if not best:
+        return (None, [("metre-no-fit", " ".join(words))]) + (([],) if detail else ())
+    best.sort(key=lambda b: b[0])
+    cost, metre, flags, starts = best[0]
+    ties = [b for b in best[1:] if b[0] - cost < 0.25 and b[1] != metre]
+    if ties:
+        flags = flags + [("metre-ambiguous", f"{metre} or {ties[0][1]}")]
+    return (metre, flags, starts) if detail else (metre, flags)
+
+
+def split_trimeter(metre: str, starts: list[int], first_words: int) -> tuple[str, str]:
+    """A scanned verse divided between two speakers: the pattern up to the place where the second
+    speaker's first word begins, and the rest. The bar between metra stays with the half it closes."""
+    cut = next((k for k, w in enumerate(starts) if w >= first_words), 12)
+    places = [p for part in metre.split("|") for p in re.findall(r"◡◡|.", part)]
+    out = ["", ""]
+    for k, p in enumerate(places):
+        out[k >= cut] += p + ("|" if k in (3, 7) else "")
+    return out[0], out[1]
 
 
 # ---------------------------------------------------------------- long dichrona from LSJ (pin 17)

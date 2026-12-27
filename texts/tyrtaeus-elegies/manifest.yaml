@@ -1,0 +1,61 @@
+work: tyrtaeus-elegies
+title: "Elegies: the war poems for Sparta"
+short_title: Tyrtaeus, Elegies
+author: "Tyrtaeus (active about 640 BC)"
+language: grc
+lang_name: "Ancient Greek (the Ionic of early elegy, sung at Sparta about 640 BC)"
+kind: poetry
+wikipedia: {title: "Tyrtaeus", match: author}
+prefix: tyrt                       # tyrt.<fragment>.<line>[.<token>]: the fragment number is Bergk's, which West keeps for these eight
+urn: urn:cts:greekLit:tlg0266.tlg001
+unit: section
+section_noun: fragment
+written: {year: -640, display: "c. 640 BC", label: "composed at Sparta during the Second Messenian War, about the middle of the seventh century BC; the dates of the war and of the poet are uncertain by a generation"}
+status: phase-0
+extent: {is: excerpt, of: "the three long elegies whole (fragments 10, 11 and 12) and the five other elegiac fragments of two lines or more: 143 lines; two single lines and the marching song the edition also prints are left out, and the papyrus scraps found since are not in it"}
+pilot: {sections: ["2", "4", "5", "6", "7", "10", "11", "12"]}
+edition:
+  id: hiller-crusius1904
+  name: "Anthologia lyrica sive lyricorum Graecorum veterum praeter Pindarum reliquiae potiores, after Theodor Bergk, edited by Eduard Hiller and Otto Crusius (Leipzig: Teubner, 1904 printing), pages 24 to 29; read from the page images of the Internet Archive scan and checked against its OCR text"
+  format: weft-edition
+  file: edition.yaml
+  license: "public domain (Bergk died in 1881, Hiller in 1891, Crusius in 1918; printed 1904); Weft transcription and line records CC BY-SA 4.0"
+treebank: null                     # no treebank of Tyrtaeus was used; lemma, grammar and gloss are by hand, draft
+schemes: [restored, erasmian]
+scheme_labels:
+  restored: "Restored: classical Attic of the 5th century BC with its pitch accent; for Tyrtaeus, two centuries earlier and in Ionic, the nearest well-studied stage, not the poet's own speech (approximate)"
+quantities:
+  - pipeline/weft/data/grc_quantities.yaml
+  - pipeline/weft/data/grc_quantities_iliad.yaml
+  - pipeline/weft/data/grc_quantities_tyrtaeus.yaml
+sources_extra:
+  - id: hiller-crusius1904-ocr
+    name: "Anthologia lyrica, ed. Hiller and Crusius (Leipzig: Teubner, 1904 printing), OCR text of the Internet Archive scan anthologialyrica00hill_0"
+    file: sources/hiller-crusius1904-ocr.txt
+    url: https://archive.org/download/anthologialyrica00hill_0/anthologialyrica00hill_0_djvu.txt
+    sha256: 005a902b28e62c2239cba1e16b1a6c908c34f99be6cb715c759fd94545d05b88
+    license: public-domain
+    license_url: https://archive.org/details/anthologialyrica00hill_0
+  - id: banks1853-ocr
+    name: "The Idylls of Theocritus, Bion, and Moschus, and the War-Songs of Tyrtaeus, literally translated into English prose by the Rev. J. Banks (London: Henry G. Bohn, 1853), OCR text of the Internet Archive scan idyllstheocritus00theoiala"
+    file: sources/banks1853-ocr.txt
+    url: https://archive.org/download/idyllstheocritus00theoiala/idyllstheocritus00theoiala_djvu.txt
+    sha256: 84ca85743ead63d30e1f5207210cfab1dd0a8a179b8a91d3ef9879ccbecb981c
+    license: public-domain
+    license_url: https://archive.org/details/idyllstheocritus00theoiala
+translations:
+  - id: banks1853
+    translator: James Banks
+    year: 1853
+    form: "prose, literal, The War-Songs of Tyrtaeus in Bohn's Classical Library (London, 1853), pages 327 to 336; typed from the OCR of the Internet Archive scan and read against the page images"
+    partial: true
+    license: public-domain
+    license_url: https://archive.org/details/idyllstheocritus00theoiala
+sound_confidence: medium
+predicted_gaps:
+  - "the sound rows are classical Attic values for an Ionic poem two centuries older; the lengths of unmarked alpha, iota and upsilon come from the tables, which cover the words the meter shows long, and others are read short"
+  - "every line carries a meter row from the scanner: hexameter and pentameter by turns; four lines join two vowels in one syllable (4.7, 10.14, 12.6, 12.7), 10.20 and 12.12 shorten a long vowel or diphthong inside a word, and 11.7 lengthens the first syllable of Ares; the sound rows give the ordinary form of these words"
+  - "fragments 4 and 5 are joined by editors from separate quotations (4 from Plutarch and Diodorus; 5 from three quotations, two of them in Pausanias and Strabo); 10.11 is hardly sound as printed, by the editors' own note"
+  - "Banks (1853) translates an older text and has nothing for 4.3-4, 4.9-12 and 5.3, so those lines show no translation; where his English clearly renders another reading, a note says so"
+  - "the spoken line does not shorten a final ῳ before a vowel (11.18, 12.1) or the ending of 11.7 πολυδακρύου, though the scan reads them short"
+  - "lemma, grammar and gloss are by hand, checked by an independent reviewer model, draft; no treebank stands behind them"

@@ -27,8 +27,8 @@ PHON = {"grc": greek, "lat": latin, "non": norse, "ang": oldenglish, "hbo": hebr
         "pt": portuguese, "dum": middledutch, "odt": middledutch,   # Middle and Old Dutch share one module
         "af": afrikaans, "enm": middleenglish}
 NORMALIZE = {"heyne-to-macron": oldenglish.heyne_to_macron}
-LEAD = re.compile(r"^([(\[“«‹\"]+|[-–—]+\u00a0)")
-TRAIL = re.compile(r"((?:[,.·;:!?)\]”»›\"\u0387\u037e]|\u00a0[-–—]+|(?<=[,.;:!?])[-–—]{2,}|\u00a0\(\?\))+)$")   # "eorðan.--": the edition's dash after a stop
+LEAD = re.compile(r"^([(\[“«‹⟨\"]+|[-–—]+\u00a0)")
+TRAIL = re.compile(r"((?:[,.·;:!?)\]”»›⟩\"\u0387\u037e]|\u00a0[-–—]+|(?<=[,.;:!?])[-–—]{2,}|\u00a0\(\?\))+)$")   # "eorðan.--": the edition's dash after a stop
 
 
 def split_greek_words(raw: list[str]) -> list[str]:
@@ -68,6 +68,73 @@ def edition_lines(xml_path: Path, book: int, first: int, last: int) -> dict[int,
                     out[n] = " ".join("".join(l.itertext()).split())
             return out
     raise SystemExit(f"book {book} not found in {xml_path}")
+
+
+def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict[str, dict], list[str]]:
+    """A play in Perseus TEI (`edition.format: tei-drama`): every <l> of the edition, in order, under its
+    printed line number, which may carry a letter (591b, the second half of a verse divided between two
+    speakers; 394a, a lyric line the editor numbers so). Returns the lines as (number, text), and for each
+    number its part of the play, its speaker where a speech begins, and how it is delivered, plus the
+    problems found.
+
+    The parts are the manifest's (`edition.parts`: id, title, first line), since the file's own divisions
+    mark only spoken and sung stretches. The speaker is the <speaker> of the enclosing <sp>, in English
+    from `edition.speakers`. Delivery is read from the enclosing divisions: `lyric` inside a strophe,
+    antistrophe, epode or kommos (a sung passage, though a second voice may speak within it), `chanted`
+    inside anapaests, otherwise `spoken`; in a lyric division `other_voice` marks a line of a speaker who
+    is not the one that opens the division. A line the editor
+    brackets as not the poet's (<del>) is printed in square brackets, as the book prints it, and a
+    marked loss (<gap>) is left as the file has it, without a sign."""
+    root = ET.parse(xml_path).getroot()
+    body = root.find(f".//{TEI}body")
+    starts = {str(p["first"]): p for p in spec.get("parts") or []}
+    names = spec.get("speakers") or {}
+    lines, meta, probs = [], {}, []
+    part = None
+    sung = {"strophe", "antistrophe", "epode", "kommos"}
+
+    def walk(el, delivery, speaker, song=None):
+        nonlocal part
+        for c in el:
+            tag = c.tag.replace(TEI, "")
+            if tag == "div":
+                sub = (c.get("subtype") or "").lower()
+                walk(c, "lyric" if sub in sung else "chanted" if sub == "anapests" else delivery, None,
+                     {"voice": None} if sub in sung else None if sub == "anapests" else song)
+            elif tag == "sp":
+                sp = c.find(f"{TEI}speaker")
+                who = " ".join("".join(sp.itertext()).split()) if sp is not None else ""
+                if who not in names:
+                    probs.append(f"speaker-unnamed:{who}")
+                if song is not None and song["voice"] is None:
+                    song["voice"] = who
+                walk(c, delivery, [names.get(who, who), who, who], song)
+            elif tag == "l":
+                n = c.get("n")
+                if not n or n in meta:
+                    probs.append(f"line-number-missing-or-repeated:{n}")
+                    continue
+                for d in c.iter(f"{TEI}del"):
+                    d.text, d.tail = "[" + (d.text or ""), "]" + (d.tail or "")
+                text = " ".join("".join(c.itertext()).split())
+                if n in starts:
+                    part = starts.pop(n)
+                if part is None:
+                    probs.append(f"line-before-first-part:{n}")
+                    continue
+                rec = {"stanza": str(part["id"]), "stanza_title": part["title"], "delivery": delivery,
+                       "bracketed": c.find(f".//{TEI}del") is not None, "gap": c.find(f".//{TEI}gap") is not None}
+                if song is not None and speaker and speaker[2] != song["voice"]:
+                    rec["other_voice"] = True
+                if speaker and speaker[0]:
+                    rec["speaker"], rec["speaker_printed"] = speaker[:2]
+                    speaker[0] = None            # named once, on the first line of the speech
+                lines.append((n, text))
+                meta[n] = rec
+    walk(body, "spoken", None)
+    for n in starts:
+        probs.append(f"part-start-not-a-line:{n}")
+    return lines, meta, probs
 
 
 PROSE_LINE = 70        # a verse line of the Eddic editions is under 50 characters; a prose link runs past 70
@@ -326,7 +393,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     verse_say: dict = {}         # their normalized spoken forms, word for word, where given
     more: list = []          # further chapters to draft after this one (pilot.also), set below
     speakers: dict = {}      # stanza -> speaker, for dialogue poems in stanza-text
-    if ed_fmt in ("stanza-text", "weft-edition"):
+    if ed_fmt in ("stanza-text", "weft-edition", "tei-drama"):
         book = first = last = None
     elif ed_fmt == "conllu" and m["edition"].get("sent_prefix"):
         book = None
@@ -342,18 +409,27 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         first = first or pilot["first"]
         last = last or pilot["last"]
     else:
+        # a poem in books (the Iliad): the pilot names the first book built, `also` each further one
+        # ({book, first, last}); `weft draft <work>` drafts them all, `--book N` one of them
+        if book and book != pilot["book"] and not (first and last):
+            named = next((x for x in pilot.get("also", []) if x["book"] == book), None)
+            if named:
+                first, last = first or named["first"], last or named["last"]
+        more = [] if book else pilot.get("also", [])
         book = book or pilot["book"]
         first = first or pilot["first"]
         last = last or pilot["last"]
     repo = work_dir.parents[1]
     failures: Counter[str] = Counter()
     metre_flags: Counter[str] = Counter()   # licenses the hexameter scanner used
+    metre_kinds: Counter[str] = Counter()   # Greek sections with a declared measure: lines scanned, by measure
     qsrc: Counter[str] = Counter()          # Greek: where each token's vowel length came from (pin 17)
     phrase_links: Counter[str] = Counter()  # Greek: the links the connected-speech row made (pin 18)
     samples: dict[str, list[str]] = {}
     lat_overlay = None                      # Latin hexameter: lemma and morph from curated/, read once
 
     def fail(cls: str, sample: str):
+        sample = sample.removeprefix("None.")      # a work with no books cites its lines by number alone
         failures[cls] += 1
         samples.setdefault(cls, [])
         if len(samples[cls]) < 5:
@@ -507,6 +583,54 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             cls, _, sample = pr.partition(":")
             fail(cls, sample)
         units = [(None, n, ed[n]) for n in range(first, last + 1) if n in ed]
+    elif ed_fmt == "tei-drama":
+        # a play: one unit per printed verse, under the number every edition cites it by
+        d_lines, drama, d_probs = drama_lines(work_dir / m["edition"]["file"], m["edition"])
+        for pr in d_probs:
+            cls, _, sample = pr.partition(":")
+            fail(cls, sample)
+        units = [(None, n, t) for n, t in d_lines]
+        if m.get("metre") == "trimeter":
+            # the spoken verses are iambic trimeters and are scanned; chanted and sung verses carry no meter.
+            # A verse divided between two speakers (591 and 591b) is scanned whole and the pattern divided.
+            # In a lyric passage a line of the second voice that scans without doubt is a spoken trimeter.
+            # A cry outside the verse (ἰώ μοί μοι), under six syllables, has no meter and is counted, not failed.
+            texts = dict(d_lines)
+            order = [n for n, _ in d_lines]
+            done: set = set()
+            for k, n in enumerate(order):
+                rec = drama[n]
+                inside = rec["delivery"] == "lyric" and rec.pop("other_voice", False)
+                if n in done or not (rec["delivery"] == "spoken" or inside):
+                    continue
+                words = texts[n].split()
+                mx, mflags, mstarts = greek.scan_trimeter(words, quantities, detail=True)
+                nb = order[k + 1] if k + 1 < len(order) else None
+                if mx is None and nb == f"{n}b" and drama[nb]["delivery"] == rec["delivery"]:
+                    mx, mflags, mstarts = greek.scan_trimeter(words + texts[nb].split(), quantities, detail=True)
+                    if mx:
+                        rec["metre"], drama[nb]["metre"] = greek.split_trimeter(mx, mstarts, len(words))
+                        drama[nb].pop("other_voice", None)
+                        if inside:
+                            rec["delivery"] = drama[nb]["delivery"] = "spoken"
+                        done.add(nb)
+                        metre_flags["metre-divided-verse"] += 1
+                elif mx and not (inside and any(c == "metre-ambiguous" for c, _ in mflags)):
+                    rec["metre"] = mx
+                    if inside:
+                        rec["delivery"] = "spoken"
+                if inside and not rec.get("metre"):
+                    continue                      # a line of the song after all
+                if mx is None and len(greek._scan_units(words, quantities, set())) < 6:
+                    metre_flags["metre-outside-the-verse"] += 1
+                    continue
+                for cls, sample in mflags:
+                    if cls in ("metre-no-fit", "metre-ambiguous"):
+                        fail(cls, f"{n} {sample}")
+                    else:
+                        metre_flags[cls] += 1
+            for rec in drama.values():
+                rec.pop("other_voice", None)
     else:
         ed = edition_lines(work_dir / m["edition"]["file"], book, first, last)
         units = []
@@ -525,6 +649,10 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         tb = treebank.load_lines(tb_path, book, first, last)
     elif tb_fmt == "ldt-stream":
         stream, cursor = treebank.load_stream(tb_path, book, first, last), 0
+    elif tb_fmt == "agdt-stream":
+        # the whole AGDT file as one run of words: the treebank's line citations follow another print's
+        # line division in the songs, so the words are matched in order, not line by line
+        stream, cursor = treebank.load_agdt_stream(tb_path), 0
     elif tb_fmt == "conllu-verse":
         verses = treebank.load_conllu_verse(tb_path, m["treebank"]["token_prefix"], m["treebank"].get("verse_key", "Verso"),
                                             m["treebank"].get("match"))
@@ -543,6 +671,11 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         need = sum(t.get("w", 1) for g in glist for ln in g["lines"] if not isinstance(ln, str) for t in ln["tokens"])
         if need != len(stream):
             fail("treebank-word-count", f"edition carries {need} treebank words, treebank has {len(stream)}")
+    tb_diffs = {str(d["at"]): d for d in (m.get("treebank") or {}).get("differences") or []}
+    tb_diffs_used: set = set()
+    by_hand: set = set()         # tokens that take no treebank word by declaration
+    # a tag the treebank left empty is a gap only until curated/ fills it
+    morph_set = set(_curated_token_fields(work_dir, ("morph",))[0]) if tb_fmt == "agdt-stream" else set()
     prefix = m["prefix"]
     lines = []
     ntok = 0
@@ -671,6 +804,25 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             fl = ([moved] if moved else []) + fl
         elif tb_fmt == "glaux":
             pairs, fl, cursor = treebank.reconcile_stream(surfaces, stream, cursor)
+        elif tb_fmt == "agdt-stream":
+            # a word the treebank's text prints otherwise is declared in the manifest (treebank.differences:
+            # {at, treebank, take}); it is matched under the treebank's form, and with take: false (the
+            # treebank has another word there, not another spelling) it keeps no parse and is annotated by hand
+            asked = list(surfaces)
+            for k in range(len(asked)):
+                d = tb_diffs.get(f"{lid(book, n)}.{k + 1}")
+                if d:
+                    asked[k] = d["treebank"]
+            cursor, moved = treebank.resync_line(asked, stream, cursor)
+            pairs, fl, cursor = treebank.reconcile_stream(asked, stream, cursor)
+            fl = ([moved] if moved else []) + fl
+            for k in range(len(asked)):
+                d = tb_diffs.get(f"{lid(book, n)}.{k + 1}")
+                if d and pairs[k] is not None:
+                    tb_diffs_used.add(f"{lid(book, n)}.{k + 1}")
+                    if not d.get("take", True):
+                        pairs[k] = None
+                        by_hand.add(f"{lid(book, n)}.{k + 1}")
         elif tb_fmt == "conllu-citation":
             pairs, fl = [], []
             for et in etoks:
@@ -769,9 +921,9 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                     tok["gloss"] = w["tbgloss"]
                 # indeclinables (adverb, conjunction, particle, preposition, interjection) rightly
                 # carry no inflection; an empty tag on anything that declines or conjugates is a gap
-                if tb_fmt in ("agdt-cite", "ldt-stream", "glaux") and w["postag"][1:].strip("-") == "" and w["postag"][0] not in INDECLINABLE:
+                if tb_fmt in ("agdt-cite", "agdt-stream", "ldt-stream", "glaux") and w["postag"][1:].strip("-") == "" and w["postag"][0] not in INDECLINABLE and tok["id"] not in morph_set:
                     fail("morph-empty-declinable", f"{book}.{n} {s} ({w['postag']})")
-            elif tb_fmt != "none" and not verse_line:
+            elif tb_fmt != "none" and not verse_line and tok["id"] not in by_hand:
                 fail("no-treebank-word", f"{book}.{n} {s}")
             snd = {}
             lexq = None
@@ -835,6 +987,9 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             **({"stanza": book} if ed_fmt == "stanza-text" else {}),
             **({"stanza_title": f"Stanza {book} · {speakers[book]}"} if ed_fmt == "stanza-text" and speakers.get(book) else {}),
             **({"stanza": book, "stanza_title": groups[book]["title"]} if ed_fmt == "weft-edition" else {}),
+            # a play: the part it stands in, the speaker on the first line of each speech, and how the
+            # line is delivered (spoken, chanted or sung)
+            **({k: v for k, v in drama[n].items() if v not in (False, None)} if ed_fmt == "tei-drama" else {}),
             **({"stanza": ed_sect[n][0], "stanza_title": f"{ed_sect[n][0]}. {heading_case(ed_sect[n][1])}"}
                if ed_fmt == "verse-text" and ed_sect.get(n, ("", ""))[0] else {}),
             # a section may carry an image of its own (a tapestry scene, a manuscript page), shown above it
@@ -870,6 +1025,35 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             else:
                 correption = set()
                 fail("phrase-words-differ-from-tokens", f"{book}.{n} {len(text.split())} words, {len(toks)} tokens")
+        elif lang == "grc" and ed_fmt == "weft-edition" and toks and groups[book].get("metre"):
+            # a section of a Weft edition declares its measure: one name for every line (`elegiac` alternates
+            # hexameter and pentameter, `sapphic` runs three Sapphic lines and an adonic), or a list, one name
+            # per line, for a fragment that begins inside a couplet or a stanza; a null entry is a line with no
+            # meter row. The scan is weft.greek.scan_line; a declared line that does not fit is a failure.
+            gm = groups[book]["metre"]
+            if isinstance(gm, list):
+                if n == 1 and len(gm) != len(groups[book]["lines"]):
+                    fail("metre-list-length", f"{book}: {len(gm)} measures, {len(groups[book]['lines'])} lines")
+                kind = gm[n - 1] if n - 1 < len(gm) else None
+            elif gm == "elegiac":
+                kind = "hexameter" if n % 2 else "pentameter"
+            elif gm == "sapphic":
+                kind = "adonic" if n % 4 == 0 else "sapphic"
+            else:
+                kind = gm
+            correption = set()
+            if kind:
+                hx, hflags, corr = greek.scan_line(text.split(), kind, quantities, detail=True)
+                if hx:
+                    line_rec["metre"] = hx
+                    metre_kinds[kind.split("+")[0].split("-")[0]] += 1
+                for cls, sample in hflags:
+                    if cls in ("metre-no-fit", "metre-ambiguous", "metre-unknown"):
+                        fail(cls, f"{book}.{n} {sample}")
+                    else:
+                        metre_flags[cls] += 1
+                if len(text.split()) == len(toks):
+                    correption = set(corr)
         else:
             correption = set()
         if lang == "lat" and m.get("metre") == "hexameter" and toks:
@@ -954,6 +1138,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             line_rec["printed"] = printed_text
         lines.append(line_rec)
 
+    for k in sorted(set(tb_diffs) - tb_diffs_used):
+        fail("treebank-difference-unused", k)
     gen = {
         "work": m["work"],
         "pipeline": {"weft": __version__, phon.__name__.rsplit(".", 1)[-1]: phon.VERSION},
@@ -977,6 +1163,11 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         gen["layers"].update(phon.LAYERS)
     if lang == "grc" and m.get("metre") == "hexameter":
         gen["layers"]["metre"] = {"src": f"weft.greek hexameter scanner {greek.SCANNER_VERSION}"}
+    if lang == "grc" and metre_kinds:
+        gen["layers"]["metre"] = {"src": f"weft.greek scanner {greek.SCANNER_VERSION}, the measure declared line by line in the edition ("
+                                         + ", ".join(sorted(metre_kinds)) + ")"}
+    if lang == "grc" and m.get("metre") == "trimeter":
+        gen["layers"]["metre"] = {"src": f"weft.greek trimeter scanner {greek.TRIMETER_VERSION}: spoken verses only"}
     if lang == "lat" and m.get("metre") == "hexameter":
         gen["layers"]["metre"] = {"src": f"weft.latin hexameter scanner {latin.SCANNER_VERSION}"}
     if lang == "grc":
@@ -1019,10 +1210,12 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         "run": {"weft": __version__, **({"sections": [u[0] for u in units if u[1] == 1]} if ed_fmt == "weft-edition"
                                           else {"stanzas": pilot["stanzas"]} if ed_fmt == "stanza-text"
                                           else {"lines": f"{first}-{last}"} if ed_fmt == "verse-text"
+                                          else {"lines": f"{units[0][1]}-{units[-1][1]}"} if ed_fmt == "tei-drama"
                                           else {"book": book, "lines": f"{first}-{last}"})},
         "counts": {"lines": len(lines), "tokens": ntok},
         "failures": dict(failures),
         **({"metre_licences": dict(metre_flags)} if metre_flags else {}),
+        **({"metre_lines": dict(metre_kinds)} if metre_kinds else {}),
         **({"sensors_skipped": sensors_skipped} if sensors_skipped else {}),
         **({"quantity_sources": dict(qsrc)} if qsrc else {}),
         **({"phrase_links": dict(phrase_links)} if phrase_links else {}),
@@ -1033,8 +1226,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     }
     (work_dir / "gen" / f"{stem}.run.yaml").write_text(
         yaml.dump(report, allow_unicode=True, sort_keys=False, width=200))
-    for extra in (more if ed_fmt in ("conllu", "morphgnt", "oshb") else []):
-        r2 = run(work_dir, extra["chapter"], extra["first"], extra["last"])
+    for extra in (more if ed_fmt in ("conllu", "morphgnt", "oshb", "tei") else []):
+        r2 = run(work_dir, extra.get("chapter") or extra["book"], extra["first"], extra["last"])
         report["counts"] = {k: report["counts"][k] + r2["counts"][k] for k in report["counts"]}
         for k, v in r2["failures"].items():
             report["failures"][k] = report["failures"].get(k, 0) + v

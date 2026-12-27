@@ -140,6 +140,11 @@ body.wrap .strip { flex-wrap: wrap; overflow-x: visible; row-gap: 14px; }
 body.hide-metre .w.stave .src .form::first-letter { color: inherit; font-weight: inherit; }
 .stanza-head { font: 600 0.72rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 8px 0 18px 3.8rem; }
 .lineset.stanza-first { margin-top: 0; }
+/* a play: the speaker above a speech; sung and chanted lines set in from the spoken ones */
+.speaker { font: 600 0.78rem/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft, var(--ink-faint)); margin: 18px 0 6px 3.8rem; }
+.speaker .sp-orig { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink-faint); margin-left: 0.6em; }
+.lineset.lyric .body { padding-left: 1.6rem; }
+.lineset.chanted .body { padding-left: 0.8rem; }
 .snd { font: 500 var(--snd-size)/1.2 var(--sans); letter-spacing: 0.04em; color: var(--sound); white-space: nowrap; }
 .gls { font-style: italic; font-size: var(--gls-size); line-height: 1.2; color: var(--gloss); white-space: nowrap; }
 

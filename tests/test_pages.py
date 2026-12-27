@@ -54,3 +54,13 @@ def test_every_divided_work_lists_valid_pages():
         lines = [l for f in sorted((mp.parent / "gen").glob("*.yaml")) for l in (yaml.safe_load(f.read_text()) or {}).get("lines") or []]
         pages, fails = build.pages_of(m, lines)
         assert pages and fails == [], (m["work"], fails)
+
+
+def test_a_numbered_page_keeps_its_address_when_a_book_is_added_before_it():
+    six = {"label": "Book 6", "first": "6", "last": "6", "number": 6}
+    one, five = {"label": "Book 1", "first": "1", "last": "1"}, {"label": "Book 5", "first": "5", "last": "5", "number": 5}
+    files = lambda pages, *secs: [p["file"] for p in build.pages_of({"work": "w", "pages": pages}, _lines(*secs))[0]]
+    assert files([one, six], "1", "6") == ["w.html", "w-6.html"]
+    assert files([one, five, six], "1", "5", "6") == ["w.html", "w-5.html", "w-6.html"]
+    clash = {"work": "w", "pages": [one, five, dict(six, number=5)]}
+    assert any("one address" in f for f in build.pages_of(clash, _lines("1", "5", "6"))[1])

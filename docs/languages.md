@@ -69,7 +69,7 @@ shows no invitation.
 | Sumerian | `sumerian` | Enheduanna, Temple Hymn 5 | recon-2300 (first), classroom | low |
 | Akkadian | `akkadian` | Hammurabi, prologue | ob-1750 (first), classroom | low |
 | Vedic Sanskrit | `sanskrit` | Rigveda 1.1 | vedic (first), modern | medium |
-| Ancient Greek | `greek` | Iliad, Odyssey, Plato, Aristotle | restored (first), erasmian | medium |
+| Ancient Greek | `greek` | Iliad, Odyssey, Tyrtaeus, Sappho, Sophocles, Plato, Aristotle | restored (first), erasmian | medium |
 | | | Nicene Creed (381) | koine (first), erasmian | medium |
 | | | John, Beatitudes, 1 Corinthians 13 | koine (first), erasmian | medium |
 | | | Epictetus, Marcus Aurelius | koine (first), restored, erasmian | medium |
@@ -279,6 +279,25 @@ reports each costed choice as a failure class. `test_hexameter_scanner_matches_h
 62 lines (Odyssey 1.1-10 and Iliad 1.1-52), plus the Odyssey's hand scansions of 1.226 and 1.298, which
 are marked `scanner: no-fit` (synecphonesis and synizesis it does not model). Not modeled: digamma beyond a short list of stems,
 lengthening before initial liquids except as a costed option, and synizesis beyond word-final -εω.
+
+**Other measures.** `greek.scan_line` scans a line in a measure that a section of the edition declares
+(`metre:`, one name or one per line): the elegiac pentameter, the Sapphic line and the adonic, matched
+to templates with the hexameter scanner's syllable weights and costs. The pentameter must have a word
+end between its halves. The Sapphic pattern is fixed, so the scan confirms it and does not choose; a
+word that runs over the verse end is declared (`sapphic+2`, then `adonic-2`). `null` leaves a line
+without a meter row. Used for Tyrtaeus (72 pentameters) and Sappho (40 Sapphic lines, 14 adonics).
+Not modeled: glyconics, Alcaics and the other Aeolic measures.
+
+**Aeolic.** Sappho's page reads her spelling as printed, with Attic values: no h, the accent drawn
+back, digamma (ϝ) as w. There is no separate Aeolic scheme.
+
+**The trimeter scanner.** `greek.scan_trimeter` (version 0.1) reads the spoken verse of tragedy, twelve
+places in three metra (× — ◡ —). It tries every division of the syllables and takes the cheapest: a long
+place resolved into two shorts, an anapaest in the first foot (elsewhere only in a name), two vowels run
+together, a diphthong shortened inside a word (τοιοῦτος). It reports each such licence. All 1,004 undivided spoken
+trimeters of the Ajax fit, none breaks Porson's law, which the scanner does not use, and a second model
+pass scanned 93 by hand and found one wrong, a long alpha since added to the table
+(`grc_quantities_ajax.yaml`) with the others of its kind. Sung and chanted verse is not scanned.
 
 **Where it is weakest.**
 - Vowel length of α ι υ. A form in a hand quantity table takes its length from there. A form no table

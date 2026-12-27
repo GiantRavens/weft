@@ -199,6 +199,23 @@ query, and for Old English an inner quotation's single marks (`'Meaht`, `sceolde
 `Wēn'` keeps its mark. A token of dots alone is a printed gap: it has no sound, and the overlay codes it
 `lacuna`, `X`, `damaged`. The caesura (a run of three or more spaces) is counted after these merges.
 
+### A Greek play (Sophocles, Ajax)
+
+`format: tei-drama` reads a play in Perseus TEI. Each `<l>` is one line, under its printed number, which may
+carry a letter (591b, the second half of a verse divided between two speakers). The manifest supplies what
+the file does not say: `edition.parts`, the parts of the play by first line, and `edition.speakers`, the
+English name for each speaker label. Delivery (spoken, chanted, sung) comes from the file's divisions. The
+fields are in `docs/schema.md`.
+
+- `treebank.format: agdt-stream` matches the treebank to the edition as one run of words, because its line
+  citations follow another print in the songs. A word the two texts print differently is declared in
+  `treebank.differences`; an entry that matches nothing is reported.
+- `metre: trimeter` scans the spoken verses. Read every resolution and every rarer licence the draft
+  counts: a name whose long alpha the spelling hides (Μενέλᾱος, Λᾱομέδων) scans as a false resolution
+  until the quantity table lists it. Porson's law, which the scanner does not use, is a free check on it.
+- Speeches are the natural unit for aligning a prose translation: match speech to speech first, then
+  sentence to line inside each.
+
 ### Annotating a long poem with no treebank
 
 Beowulf's 17,394 words were annotated in 21 ranges of 120-210 lines, each by one hand working from the

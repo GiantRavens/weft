@@ -36,6 +36,79 @@ lines was annotated by one model pass and checked by an independent reviewer pas
 person has yet read it through. To try it, open the library and search for Miller, or go to
 line 3187 for the start of the tale.
 
+### Sappho's poems and the war elegies of Tyrtaeus
+
+Two early Greek poets are in the library. Sappho of Lesbos, who lived about 600 BC, is here in 32
+fragments, 135 lines, from the Ode to Aphrodite to the farewell of a bride to her maidenhood.
+Tyrtaeus, who made poems for the Spartan army about 640 BC, is here with his three long elegies
+and five shorter fragments, 143 lines. Every word has its sound, a gloss, its dictionary form and
+its grammar, and an English prose translation stands under the lines.
+
+Sappho wrote in the Greek of her island, which differs from the Greek of Athens in its accents,
+its endings and some of its words, so the dictionary form is given in its standard spelling. Very
+little of her work survives. The pieces here come down to us because later authors quoted them, and
+the 75 notes on her page say who quoted each fragment and where an editor has filled a gap. The 71 notes
+on Tyrtaeus explain the wars with Messenia, what happened at Sparta to a man who ran from battle,
+and how ancient writers say the poems were used on campaign.
+
+The page shows the meter under the lines that Weft can now scan: the pentameter that alternates
+with the hexameter in Tyrtaeus, and the stanza named after Sappho. Her songs in other measures
+carry no meter row.
+
+Sappho's text and translation are Henry Wharton's (1908 and 1885). The text of Tyrtaeus is the
+Teubner edition of Hiller and Crusius (1904), read from page images, and the translation is James
+Banks's of 1853, which lacks seven of the lines. The fragment numbers are those of these older
+books, and the notes on Sappho give the modern number for most fragments. The annotation is a
+draft made by one model pass and checked by an independent reviewer pass, and no person has yet
+read it through. To try it, search the library for Sappho or Tyrtaeus.
+
+### Sophocles: the Ajax, whole
+
+The library has its first Greek play. Sophocles' Ajax is here complete, from Athena finding Odysseus
+at the tent to the burial of Ajax, under the line numbers every edition uses. Every word has its
+sound in Attic Greek of the 5th century BC, a gloss, its dictionary form and its grammar, and the
+lines carry R. C. Jebb's prose translation of 1904.
+
+Ajax was the best of the Greeks at Troy after Achilles. When the armor of Achilles goes to Odysseus
+instead, he sets out to kill the commanders, and Athena turns him against the army's cattle. The
+play follows what he does when he wakes, and then a long quarrel over whether he may be buried.
+1,234 notes explain the people, the gods, the staging and the words with a second sense. One of them
+tells how the play is read to soldiers and veterans today.
+
+The page names the speaker above each speech, and sets chanted and sung lines in from the margin.
+Under each spoken line is its meter, the iambic trimeter, in long and short marks. The songs have
+no meter row.
+
+The Greek is Francis Storr's text of 1913. Dictionary form and grammar come from the Perseus
+treebank, with 415 words corrected. The glosses, corrections and notes were made by one model pass
+and checked by an independent reviewer pass, and no person has yet read them through. To try it,
+open the library and search for Ajax, or go to line 646 for the speech that deceives everyone on
+stage.
+
+### The whole of Iliad book 6
+
+The Iliad page now has a second whole book: book 6, all 529 lines, beside book 1. This is the book in
+which Diomedes and Glaucus find they are family friends and exchange armor in the middle of the
+battle, and in which Hector says goodbye to his wife Andromache and their small son at the gates of
+Troy. Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's
+translation of 1898 and the one by Lang, Leaf and Myers of 1883 stand under the lines.
+
+134 notes explain what a first reading trips on: who the people are, why a guest's gift binds two
+families for generations, what the poem says of the signs in the folded tablet, and where the scene at
+the gates is answered later in the poem. The rhythm of each line is marked, as in book 1.
+
+Each book has its own page, so the text opens quickly. Book 1 keeps its address and its text is
+unchanged; the bar above the text leads to book 6.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 322 of its 3,755 readings
+corrected in this book and the reason recorded beside each. The annotation is a draft: it was made
+by one model pass and checked by an independent reviewer pass, and no person has yet read it
+through. To try it, open the Iliad, choose Book 6, and go to line 146 for the generations of leaves
+or line 466 for the helmet that frightens the child.
+books, and the notes on Sappho give the modern number for most fragments. The annotation is a
+draft made by one model pass and checked by an independent reviewer pass, and no person has yet
+read it through. To try it, search the library for Sappho or Tyrtaeus.
+
 ### Chaucer: the General Prologue of the Canterbury Tales
 
 Chaucer is in the library. The General Prologue of the Canterbury Tales is here whole, all 858
@@ -53,7 +126,7 @@ it. Under each line is its syllable count; the seven lines that open on the stre
 
 The text is Walter Skeat's of 1894, checked letter for letter against the Wikisource transcription
 and, at one word, against the printed page: line 631 reads "clense" in Skeat's book, where the
-online transcriptions have "dense". The annotation is by hand and is a draft; each batch of lines
+online transcriptions have "dense". The annotation is a draft; each batch of lines
 was annotated by one model pass and checked by an independent reviewer pass, and no person has
 yet read it through. To try it, open the library and search for Chaucer, or go to line 445 for
 the Wife of Bath.

@@ -1,4 +1,5 @@
 """Golden passage guards. Run: uv run --with pytest pytest -q"""
+import re
 from pathlib import Path
 
 import shutil
@@ -486,12 +487,13 @@ def test_renaissance_works_check():
 
 
 def test_hexameter_scanner_matches_hand_scansion():
-    """The generated meter row equals every hand scansion in curated/ (Odyssey 1.1-10, Iliad 1.1-52):
+    """The generated meter row equals every hand scansion in curated/ (Odyssey 1.1-10, Iliad 1.1-52) and
+    every choice between two fits (Iliad 6.96, 6.277, 6.493):
     the hand work is the scanner's regression test."""
     for work in ("homer-odyssey", "homer-iliad"):
         wd = REPO / "texts" / work
-        gen = yaml.safe_load((wd / "gen" / "book01.yaml").read_text())
-        made = {l["id"]: l.get("metre") for l in gen["lines"]}
+        made = {l["id"]: l.get("metre") for f in sorted((wd / "gen").glob("book[0-9][0-9].yaml"))
+                for l in yaml.safe_load(f.read_text())["lines"]}
         hand = {}
         for f in sorted((wd / "curated").glob("*.yaml")):
             for cs in yaml.safe_load(f.read_text()) or []:
@@ -1393,3 +1395,181 @@ def test_chaucer_millers_tale_checks():
     assert gap and gap[0]["text"] == "* * * * *"
     notes = yaml.safe_load((REPO / "texts/chaucer-millers-tale/notes/millers-tale.yaml").read_text())
     assert any(n["attach"] == "ct.mit.3716" and "leaves out lines 3716 to 3759" in n["text"] for n in notes)
+def test_greek_scan_line_other_measures():
+    """The declared measures beside the hexameter: pentameter, Sapphic line, adonic, and their failures."""
+    from weft import greek
+    q = {"καλὸν": "κᾱλὸν"}
+    scan = lambda s, m, q=None: greek.scan_line(s.split(), m, q)
+    assert scan("ἄνδρ᾽ ἀγαθὸν περὶ ᾗ πατρίδι μαρνάμενον·", "pentameter")[0] == "—◡◡|—◡◡|—‖—◡◡|—◡◡|×"
+    assert scan("τεθνάμεναι γὰρ καλὸν ἐνὶ προμάχοισι πεσόντα", "hexameter", q)[0].endswith("|—×")
+    # the same weights with no word end at the middle are not a pentameter
+    assert scan("ἄνδρα γὰρ εὐδοκίμοισι περίδρομον ἔμμεναι", "pentameter")[1][0][0] == "metre-no-fit"
+    assert scan("καὶ γὰρ αἰ φεύγει, ταχέως διώξει,", "sapphic") == ("—◡—×—◡◡—◡—×", [])
+    assert scan("κωὐκ ἐθέλοισα.", "adonic") == ("—◡◡—×", [])
+    assert scan("κωὐκ ἐθέλοισα.", "sapphic")[1][0][0] == "metre-no-fit"
+    assert scan("κωὐκ ἐθέλοισα.", "glyconic") == (None, [("metre-unknown", "glyconic")])
+    assert len(greek.scan_line(["α"], "glyconic", detail=True)) == 3
+    # a word divided over the verse end: the first line's template and the remainder
+    assert greek.metre_templates("sapphic+2")[0][1].endswith("‖—◡") and greek.metre_templates("adonic-2")[0][1] == "◡—×"
+    # digamma is a consonant in every scheme
+    assert all(greek.phonemize("ϝέσπερε", s)["ipa"].startswith(("w", "ˈw")) for s in ("restored", "erasmian"))
+
+
+def test_sappho_and_tyrtaeus():
+    """Both lyric works pass their checks; line counts, a known line of each, and the declared meter hold."""
+    def work(w):
+        r = check.run(REPO, w)
+        assert r["ok"], r["problems"]
+        return {l["id"]: l for l in yaml.safe_load((REPO / "texts" / w / "gen/sections.yaml").read_text())["lines"]}
+    sap, tyr = work("sappho-poems"), work("tyrtaeus-elegies")
+    assert len(sap) == 135 and len(tyr) == 143
+    assert sap["sap.1.1"]["text"] == "Ποικιλόθρον', ἀθάνατ' Ἀφρόδιτα," and sap["sap.1.1"]["metre"] == "—◡—×—◡◡—◡—×"
+    assert sap["sap.1.4"]["metre"] == "—◡◡—×"
+    assert "metre" not in sap["sap.95.2"] and "metre" not in sap["sap.52.1"]     # no measure declared, no row
+    assert len([l for l in sap if l.startswith("sap.91.")]) == 8                 # four lines and four refrains
+    assert tyr["tyrt.10.1"]["text"].startswith("Τεθνάμεναι γὰρ καλὸν")
+    assert all(l.get("metre") for l in tyr.values())
+    assert sum("‖" in l["metre"] for l in tyr.values()) == 72                    # the pentameters
+    assert tyr["tyrt.10.31"]["text"].split()[1:] == tyr["tyrt.11.21"]["text"].split()[1:]   # the repeated couplet
+def test_trimeter_scanner():
+    """Sophocles' spoken verse: one line for each thing the iambic trimeter scanner has to know. A place is
+    marked by its syllable, × only where the spelling leaves an anceps open (and at the line's end)."""
+    table = dict(Q)
+    table.update(yaml.safe_load((REPO / "pipeline/weft/data/grc_quantities_ajax.yaml").read_text()))
+    scan = lambda s: greek.scan_trimeter(s.split(), table)
+    for text, want, flags in [
+        ("πεῖράν τινʼ ἐχθρῶν ἁρπάσαι θηρώμενον·", "——◡—|——◡—|——◡×", []),
+        ("ὦ Θάνατε Θάνατε, νῦν μʼ ἐπίσκεψαι μολών.", "—◡◡◡◡◡|◡—◡—|——◡×", ["metre-resolution"] * 2),
+        ("Τελαμῶνι; πῶς με τλήσεταί ποτʼ εἰσιδεῖν", "◡◡—◡—|◡—◡—|◡—◡×", ["metre-anapaest-first-foot"]),
+        ("τὸ μὴ οὐ πέτροισι πᾶς καταξανθεὶς θανεῖν·", "◡—◡—|×—◡—|——◡×", ["metre-synecphonesis"]),
+        ("νῦν δʼ εἰμὶ δούλη· θεοῖς γὰρ ὧδʼ ἔδοξέ που", "——◡—|——◡—|◡—◡×", ["metre-synizesis-assumed"]),
+        # an anapaest past the first foot is allowed to a name only: Λᾱομέδοντος
+        ("βασίλεια, Λαομέδοντος· ἔκκριτον δέ νιν", "◡◡—◡—|◡◡—◡—|×—◡×", ["metre-anapaest-first-foot", "metre-anapaest-name"]),
+    ]:
+        metre, fl = scan(text)
+        assert (metre, sorted(c for c, _ in fl)) == (want, sorted(flags)), text
+    assert scan("βασίλεια, λαομέδοντος· ἔκκριτον δέ νιν")[0] is None                # the same without its capital
+    # a verse shared by two speakers is scanned whole and divided where the second voice begins
+    a, b = "εὔφημα φώνει.".split(), "πόλλʼ ἄγαν ἤδη θροεῖς.".split()
+    metre, _, starts = greek.scan_trimeter(a + b, table, detail=True)
+    first, second = greek.split_trimeter(metre, starts, len(a))
+    assert first + second == metre and first == "——◡—|—"
+
+
+def test_tei_drama_reader(tmp_path):
+    """edition.format tei-drama: parts, speakers, delivery, a lettered half-line and a bracketed verse."""
+    x = tmp_path / "play.xml"
+    x.write_text("""<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><div type="edition">
+      <div subtype="episode"><sp><speaker>Αἴας</speaker><l n="1">εὔφημα φώνει.</l></sp>
+        <sp><speaker>Τέκμησσα</speaker><l n="1b">πόλλʼ ἄγαν.</l><l n="2"><del>καὶ ταῦτα</del></l></sp></div>
+      <div subtype="anapests"><sp><speaker>Χορός</speaker><l n="3">Τελαμώνιε παῖ</l></sp></div>
+      <div subtype="strophe"><sp><speaker>Χορός</speaker><l n="4">ὦ κλεινὰ</l></sp>
+        <sp><speaker>Κῆρυξ</speaker><l n="5">τί φῄς;</l><l n="5">τί φῄς;</l></sp></div>
+      </div></body></text></TEI>""", encoding="utf-8")
+    spec = {"parts": [{"id": "a", "first": 1, "title": "A"}, {"id": "b", "first": 3, "title": "B"}, {"id": "c", "first": 9, "title": "C"}],
+            "speakers": {"Αἴας": "Ajax", "Τέκμησσα": "Tecmessa", "Χορός": "Chorus"}}
+    lines, meta, probs = draft.drama_lines(x, spec)
+    assert [n for n, _ in lines] == ["1", "1b", "2", "3", "4", "5"] and dict(lines)["2"] == "[καὶ ταῦτα]"
+    assert [meta[n]["delivery"] for n, _ in lines] == ["spoken"] * 3 + ["chanted"] + ["lyric"] * 2
+    assert [meta[n].get("speaker") for n, _ in lines] == ["Ajax", "Tecmessa", None, "Chorus", "Chorus", "Κῆρυξ"]
+    assert [meta[n]["stanza"] for n, _ in lines] == ["a", "a", "a", "b", "b", "b"] and meta["2"]["bracketed"]
+    assert meta["5"].get("other_voice") and not meta["4"].get("other_voice")
+    assert probs == ["speaker-unnamed:Κῆρυξ", "line-number-missing-or-repeated:5", "part-start-not-a-line:9"]
+
+
+def test_sophocles_ajax():
+    """The Ajax whole: every line under its standard number, speakers, delivery, and a scan for the spoken
+    verses that keeps Porson's law (no word break after a long ninth place) from end to end."""
+    work = REPO / "texts/sophocles-ajax"
+    r = check.run(REPO, "sophocles-ajax")
+    assert r["ok"], r["problems"]
+    if sources_present(work):
+        before = (work / "gen/lines.yaml").read_text()
+        report = draft.run(work)
+        assert (work / "gen/lines.yaml").read_text() == before, "draft output changed: review the diff, then commit the new gen"
+        assert not report["failures"], report["samples"]
+    lines = {l["id"]: l for l in yaml.safe_load((work / "gen/lines.yaml").read_text())["lines"]}
+    assert len(lines) == 1376 and sum(len(l["tokens"]) for l in lines.values()) == 7915
+    assert lines["aj.1"]["text"] == "ἀεὶ μέν, ὦ παῖ Λαρτίου, δέδορκά σε" and lines["aj.1"]["speaker"] == "Athena"
+    assert "aj.1420" in lines and lines["aj.591b"]["speaker"] == "Ajax"
+    assert (lines["aj.591"]["metre"] + lines["aj.591b"]["metre"]).count("|") == 2       # one verse, two speakers
+    assert lines["aj.134"]["delivery"] == "chanted" and lines["aj.596"]["delivery"] == "lyric"
+    assert not any(l.get("metre") for l in lines.values() if l["delivery"] != "spoken")
+    assert len({l["stanza"] for l in lines.values()}) == 11
+    table = dict(Q)
+    table.update(yaml.safe_load((REPO / "pipeline/weft/data/grc_quantities_ajax.yaml").read_text()))
+    scanned = 0
+    for l in lines.values():
+        if l["delivery"] == "spoken" and (l.get("metre") or "").count("|") == 2:
+            metre, _, st = greek.scan_trimeter(l["text"].split(), table, detail=True)
+            assert metre == l["metre"], l["text"]
+            assert not (metre.split("|")[2][0] == "—" and st[8] != st[9] and st[7] == st[8]), l["text"]
+            scanned += 1
+    assert scanned == 1004
+def test_iliad_books_one_and_six():
+    """The Iliad holds two whole books, each on its own page: book 1 as it was, and book 6 (529 lines) with
+    every word glossed, its translations in files of their own, and the scanner's three two-way lines settled."""
+    from weft.build import assemble, pages_of
+    wd = REPO / "texts" / "homer-iliad"
+    m = yaml.safe_load((wd / "manifest.yaml").read_text())
+    assert m["pilot"]["book"] == 1 and {"book": 6, "first": 1, "last": 529} in m["pilot"]["also"]
+    r = check.run(REPO, "homer-iliad")
+    assert r["ok"], r["problems"]
+    b1 = yaml.safe_load((wd / "gen" / "book01.yaml").read_text())["lines"]
+    b6 = yaml.safe_load((wd / "gen" / "book06.yaml").read_text())["lines"]
+    assert len(b1) == 611 and b1[0]["text"] == "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος"
+    assert len(b6) == 529 and b6[145]["id"] == "il.6.146"
+    assert b6[145]["text"] == "οἵη περ φύλλων γενεὴ τοίη δὲ καὶ ἀνδρῶν."       # as the generations of leaves
+    data = assemble(wd)
+    assert len(data["lines"]) == 1140 and r["tokens"] == 4519 + 3755
+    by = {l["id"]: l for l in data["lines"]}
+    t = by["il.6.51"]["tokens"][1]                    # φάτο is the imperfect of φημί, as ἔφατʼ is
+    assert (t["surface"], t["lemma"], t["morph"]) == ("φάτο", "φημί", "v3siie---")
+    # every word of book 6 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
+    for l in data["lines"][611:]:
+        for t in l["tokens"]:
+            assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
+    t = by["il.6.383"]["tokens"][4]
+    assert (t["surface"], t["lemma"], t["morph"]) == ("οὔτʼ", "οὔτε", "d--------")
+    # the lines the scanner fits two ways (Ἰλίου, Ἰλίῳ with long first ι) carry the settled scansion
+    assert by["il.6.96"]["metre"] == by["il.6.277"]["metre"] == "——|—◡◡|—◡◡|——|—◡◡|—×"
+    # one page per book: a book is a section, read from the line id; book 1 keeps the work's address
+    pages, fails = pages_of(m, data["lines"])
+    assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
+        ("Book 1", "homer-iliad.html", ["1"]), ("Book 6", "homer-iliad-6.html", ["6"])]
+    # a translation's spans lie in one file per book and are read as one alignment, in the order of the text
+    assert sorted(s["tr"] for s in data["sense"]) == ["butler1898", "lang-leaf-myers1883"]
+    for s in data["sense"]:
+        firsts = [sp["lines"][0] for sp in s["spans"]]
+        books = [f.split(".")[1] for f in firsts]
+        assert firsts[0] == "il.1.1" and "il.6.1" in firsts and books == sorted(books, key=int)
+        assert not any(a.split(".")[1] != b.split(".")[1] for a, b in (sp["lines"] for sp in s["spans"]))
+    notes6 = [n for n in data["notes"] if n["attach"].startswith("il.6.")]
+    assert len(notes6) >= 50 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes6)
+    assert not any("kirk" in n["id"] for n in notes6)       # Kirk's commentary on book 6 is in copyright and was not used
+
+
+def test_treebank_lines_read_past_a_sentence_with_no_citation(tmp_path):
+    """The AGDT's Odyssey 9 holds a sentence that is only a stray mark (after 9.408) and sentences whose words cite
+    no line (9.521-535). The reader passes over them; it once stopped there and lost the rest of the book."""
+    from weft.treebank import load_lines
+    w = lambda form, tag, cite: f'<word id="1" form="{form}" lemma="{form}" postag="{tag}" cite="{cite and "urn:x:" + cite}"/>'
+    f = tmp_path / "tb.xml"
+    f.write_text("<treebank>" + "".join(f"<sentence id='{i}'>{x}</sentence>" for i, x in enumerate([
+        w("α", "n--------", "9.1"), w("̓", "u--------", "9.1"), w("β", "n--------", ""), w("γ", "n--------", "9.2"),
+        w("δ", "n--------", "9.3"), w("ε", "n--------", "9.1")])) + "</treebank>")
+    got = load_lines(f, 9, 1, 2)
+    assert [[x["form"] for x in got[k]] for k in ("9.1", "9.2")] == [["α"], ["γ"]]      # and still stops after the last line
+
+
+def test_readme_counts_the_works():
+    """The README's totals are those of the manifests, so a new work cannot leave them stale."""
+    ones = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+    tens = dict(zip(range(2, 10), "twenty thirty forty fifty sixty seventy eighty ninety".split()))
+    say = lambda n: ones[n] if n < 20 else tens[n // 10] + (f"-{ones[n % 10]}" if n % 10 else "")
+    is_ = [yaml.safe_load(p.read_text())["extent"]["is"] for p in (REPO / "texts").glob("*/manifest.yaml")]
+    readme = " ".join((REPO / "README.md").read_text().split())
+    n = len(is_)
+    assert 100 < n < 200 and f"One hundred and {say(n - 100)} works built" in readme, n
+    pill = re.search(r"complete work \((\d+) works.*?a hymn: (\d+) works\) or excerpt \((\d+) works", readme)
+    assert [int(x) for x in pill.groups()] == [is_.count("whole"), is_.count("section"), is_.count("excerpt")]
