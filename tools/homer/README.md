@@ -52,11 +52,27 @@ Your book's folder now holds:
 | `al/` | the lines of the book, and a proposal for dividing the alignment among readers |
 | `metre-todo.txt` | lines the scanner could not settle |
 
+Read the draft's report, which the script prints. If it names `count-mismatch` and then many `form-mismatch` or
+`tb-line-borrow` rows, look at the lines in turn: the treebank may lack some words of a line, and the draft then takes
+them from the next line and pushes every later parse out of place. Name the lines it has only in part under `treebank` in
+the manifest, and run the script again. *Iliad* 18 needed this:
+
+```yaml
+treebank:
+  incomplete: ["18.604", "18.605"]
+```
+
 ## Step 2. Compare the printed translation
 
-An electronic text can lack passages that the printed book has. Read the translation beside the Greek once, or compare it
-with a scan. If words are missing, put them back from the page in `tr/<short>.restore.yaml` (`<short>` is `butler` or
-`lang`), and run `tr_units.py N`:
+An electronic text can lack passages that the printed book has. The file for Lang, Leaf and Myers had lost a quarter of
+*Iliad* 16 and a fifth of book 18. Compare each translation with the scan text of the printed book. `<short>` is `butler` or
+`lang`:
+
+    uv run python tools/homer/trdiff.py N <short>
+
+It lists each place where one has more than four words that the other lacks. Page headings and footnotes of the print will show up, and so will
+misreadings of the scan. Run it again with `0` at the end to see single words. Where the electronic text is at fault, look at
+the page image, put the words back in `tr/<short>.restore.yaml`, and run `tr_units.py N`:
 
 ```yaml
 - lines: "306-351"        # the Greek lines
@@ -66,6 +82,7 @@ with a scan. If words are missing, put them back from the page in `tr/<short>.re
   why: "passage missing from the transcription"
 ```
 
+An electronic file and a scan may also come from two printings that differ on purpose. Restore only what is a slip.
 The published file lists each passage that was put back. Do this before anyone aligns the translation. Name the scan you used
 under `sources_extra` in the manifest.
 
@@ -188,6 +205,10 @@ For each line in `metre-todo.txt`, decide the scansion and write it in `metre.ya
 Leave out `scanner:` if the scanner offers your reading among others. Write `scanner: no-fit` if it finds none, and
 `scanner: wrong` if it gives a different one. If the scanner's reading is right, the line needs no row.
 
+When the scanner offers two readings, a test in `tests/test_golden.py` still wants its first one to be yours. If it is not,
+the reason is mostly a vowel whose length the dictionary gives and the draft missed. Add the word to
+`pipeline/weft/data/grc_quantities_lemma.yaml` with what LSJ prints, as for ἐπιθύω at *Iliad* 18.175, and draft again.
+
 Now build. This checks every batch, writes the published files, runs `weft draft`, `weft check` and `weft build`, shows that the
 other books are unchanged, and saves the questions in `audit/sensors.txt`. It stops at the first failure:
 
@@ -211,6 +232,8 @@ words with `setrows.py` and notes with `notefix.py`. Have someone else check you
 ## Step 8. Finish
 
 - Extend the book's test in `tests/test_golden.py`: number of lines and words, one known line, the list of pages.
+- Add the book's lines and words to the poem's totals in `test_draft_is_deterministic_and_matches_committed_gen`, and run
+  that test. It needs the sources, so it is skipped online, and a stale total shows only here.
 - Say in a comment in the manifest what the draft reported and how many parses were corrected.
 - Update the work's row in `README.md`, and add a note to `CHANGELOG.md`. Say who annotated, who checked, and whether a person has read it.
 
@@ -221,6 +244,7 @@ words with `setrows.py` and notes with `notefix.py`. Have someone else check you
 | `newbook.py` | starts a book (step 1); safe to run again |
 | `mkws.py` | writes the worksheets; `newbook.py` runs it |
 | `tr_units.py` | cuts the translations into units |
+| `trdiff.py` | shows where a translation differs from the scan of the printed book |
 | `check_spec.py` | checks one batch |
 | `lookup.py` | opens the poems, the scholia, the dictionary and your sources |
 | `rows.py` | shows a word wherever it stands in a book |

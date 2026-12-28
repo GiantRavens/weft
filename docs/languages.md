@@ -30,7 +30,7 @@ that use it. Where the repository names no source, this page says so.
   name one of them; `weft check` reports a `sound_key` for a scheme the work does not use.
 - **Confidence.** Every manifest sets `sound_confidence`, and `weft check` reports one that does not
   (pin 79, 2026-10-30). The rule: `low` where the sounds of the period are inferred indirectly and
-  specialists disagree, as the page's notice says (Old Egyptian, Sumerian, Akkadian, runic, Old East
+  specialists disagree, as the page's notice says (Old and Middle Egyptian, Sumerian, Akkadian, runic, Old East
   Slavic, Middle Mongolian, the Cherokee of 1827, the Kaddish's Aramaic); `none` where the pronunciation is
   documented by the author (Esperanto, and Tolkien's languages); `medium`, the default, for every
   other reconstruction. At `low` the page opens with "The pronunciation here is a reconstruction";
@@ -66,6 +66,7 @@ shows no invitation.
 | Language | Module | Works | Schemes | Confidence |
 |---|---|---|---|---|
 | Old Egyptian | `egyptian` | Pyramid Texts of Unas | old-egyptian (first), egyptological | low |
+| Middle Egyptian | `egyptian` | Tale of Sinuhe | middle-egyptian (first), egyptological | low |
 | Sumerian | `sumerian` | Enheduanna, Temple Hymn 5 | recon-2300 (first), classroom | low |
 | Akkadian | `akkadian` | Hammurabi, prologue | ob-1750 (first), classroom | low |
 | Vedic Sanskrit | `sanskrit` | Rigveda 1.1 | vedic (first), modern | medium |
@@ -102,7 +103,7 @@ shows no invitation.
 | Old Irish | `oldirish` | Pangur Bán | old-irish (only) | low |
 | Middle Welsh | `welsh` | Y Gododdin, Pa gur, Preiddeu Annwn | middle-welsh (only) | low |
 | Old English | `oldenglish` | Beowulf, Cædmon's Hymn | west-saxon (only) | medium |
-| Middle English | `middleenglish` | Chaucer, General Prologue, Knight's Tale, Miller's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale | london-1390 (only) | medium |
+| Middle English | `middleenglish` | Chaucer, General Prologue, Knight's Tale, Miller's Prologue and Tale, Reeve's Prologue and Tale, Cook's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale | london-1390 (only) | medium |
 | Old Norse | `norse` | Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða, Grettis saga | old-norse (first), modern-icelandic | medium |
 | | | Snorri, Gylfaginning | old-norse (first), modern-icelandic | medium |
 | Old East Slavic | `oldeastslavic` | Primary Chronicle, 859-862 | orv1100 (first), ru | low |
@@ -110,6 +111,7 @@ shows no invitation.
 | Persian | `persian` | Rubaiyat | early (first), modern | medium |
 | Middle Mongolian | `mongolian` | Secret History of the Mongols, 1-10 | mm-1250 (only) | low |
 | Japanese | `japanese` | Bashō | edo-1686 (first), modern | medium |
+| | | Diary of Murasaki Shikibu | heian-1008 (first), hepburn | low |
 | | | Ogura Hyakunin Isshu | teika-1235 (first), hepburn | medium |
 | Franco-Italian | `oldfrench` | Marco Polo, Cipangu | fr1300 (first), it1300 | medium |
 | Italian | `italian` | Dante, Petrarch, Machiavelli | florentine (first), modern | medium |
@@ -163,7 +165,7 @@ The registry that maps a manifest's `language` code to a module is `PHON` in
 chapter 3, and Allen, *The Ancient Egyptian Language: An Historical Study*). The ejective reading
 of d and ḏ is attributed to Loprieno. Each of the fourteen vocalized forms names its evidence in
 the `vocalization` map of `texts/pyramid-texts-unas/edition.yaml` (for example Coptic ⲛⲟⲩⲧⲉ for
-nā́ṯir, Greek Ὄννος for the king's name), and the page shows it in the word's provenance. The
+nā́ṯar, Greek Ὄννος for the king's name), and the page shows it in the word's provenance. The
 module states that these are Weft's inferences by the sound correspondences in those grammars,
 not forms quoted from them.
 
@@ -178,6 +180,28 @@ or a guess.
 **What a specialist could improve.** Add or correct entries in the `vocalization` map and the `n`
 field of the tokens, with the evidence named; revise consonant values in `egyptian.py`; propose an
 alternative consonant system as a second reconstruction.
+
+## Middle Egyptian
+
+**Schemes.**
+- `middle-egyptian`, "Reconstructed Middle Egyptian, about 1900 BC (conjectural)": the Old Egyptian
+  scheme above with one change, z read as s. The two sounds had merged by the Middle Kingdom, and
+  scribes used the two letters interchangeably.
+- `egyptological`: the same teaching convention as for Old Egyptian.
+
+**What it rests on.** The merger of z and s is taken from Wikipedia, "Egyptian language" (revision
+1393228701), section Middle Egyptian. The other consonant values are those given for Old Egyptian.
+The `vocalization` map of `texts/sinuhe/edition.yaml` names a Coptic word for each of the twenty
+vocalized forms (for example ⲙⲟⲟⲩ, water, and ⲣⲟⲙⲡⲉ, year). The Coptic forms were checked in
+Wiktionary's Egyptian entries.
+
+**Where it is weakest.** The vowels are mostly unknown. Every word outside those twenty forms falls back
+to the Egyptological convention and says so. The scheme does not show two changes that were under way
+in this period: j weakening to a glottal stop, and the loss of final t and r. Spelling does not show
+where they had happened.
+
+**What a specialist could improve.** The same as for Old Egyptian: more vocalized forms with their
+evidence, and a rule for the two missing changes.
 
 ## Sumerian
 
@@ -282,11 +306,11 @@ dactyls or spondees plus a final foot, with a cost for each rule it leans on (ep
 cum liquida, metrical lengthening, an unlisted long α ι υ, synizesis, neglected digamma), and
 reports each costed choice as a failure class. `test_hexameter_scanner_matches_hand_scansion` in
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
-62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the eight lines marked
-`scanner: no-fit` (Iliad 1.277, 9.537 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344 and 11.249), where two words
-share a syllable, or, in δαέρων at 24.769, two vowels inside one word, which the scanner does not model; and three
-lines marked `scanner: wrong` (Iliad 24.762, the same word, whose long α it shortens, and Iliad 16.60 and 16.98, where it runs
-together the εα of ἐάσομεν and ἔασι). A genitive in -εω, told by an accent that stands before
+62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the eleven lines marked
+`scanner: no-fit` (Iliad 1.277, 9.537, 18.458 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281 and 11.249), where two words
+share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and six
+lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 16.60, 16.98, 18.112 and 18.282 and Odyssey 10.349,
+where it runs together the εα of ἐάσομεν, ἔασι and ἐάσει). A genitive in -εω, told by an accent that stands before
 the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
 (ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
 digamma beyond a short list of stems, and lengthening before initial liquids except as a costed option.
@@ -727,19 +751,24 @@ declared in the edition (`extra: true`) and reported, not flagged.
 
 **Where it is weakest.** Open against close long e and o: readers and handbooks disagree on single
 words, and Chaucer himself rhymes the two now and then (the Prologue has twelve couplets that do
-not rhyme exactly as reconstructed, the Knight's Tale 20, the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not). Whether a final -e was sounded in
+not rhyme exactly as reconstructed, the Knight's Tale 20, the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not, in the Reeve's Prologue and Tale one does not, and in the Cook's Prologue and Tale all do). Whether a final -e was sounded in
 a given line is decided by the count, and a line can often be made to scan in two ways. Stress
 inside the line is not checked by the build, only the number of syllables; the Prologue was
-swept once for words whose stress fell off the beat, and nine were left as real inversions; the Knight's Tale was swept the same way, and 22 were left; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, and the Nun's Priest's, where ten were left. French words are stressed where the
+swept once for words whose stress fell off the beat, and nine were left as real inversions; the Knight's Tale was swept the same way, and 22 were left; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, the Nun's Priest's, where ten were left, the Reeve's, where four were left, and the Cook's, where none was left. French words are stressed where the
 rhyme or the count asks (vertú, licóur, coráge), which is a judgment in mid-line. A word not in
 the lexicon is spelled out letter by letter and reported `pron-not-in-lexicon`; the General Prologue,
-the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale and the Nun's Priest's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
+the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Reeve's Prologue and Tale and the Cook's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
 Chaucer's rhymes on "to thee" suggest, and voiceless elsewhere; the change was under way and a
 reader of 1390 may have said either.
 
+**Northern speech.** The two students of the Reeve's Tale speak a northern English, and the page sounds it as Skeat spells it: a long a
+where London has open o (na, swa, ham, banes), and the endings and words as printed (gas, slyk, whilk). The lexicon marks each such
+spelling `# northern`. Where a spelling is also a southern word (na, hethen), the students' word has its sound in the edition. The other
+speakers keep the London forms. How exactly Chaucer's readers would have said these words is not known.
+
 **What a specialist could improve.** The lexicon's long e and o, entry by entry; the 288 hand
-marks in the Prologue's edition, the 768 in the Knight's Tale, the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's and the 277 in the Nun's Priest's; a foot-by-foot scansion in place of the count; a second scheme
-for a later or a northern reading. The lexicon (6,124 spellings) covers the General Prologue, the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale and the Nun's Priest's Prologue and Tale only: each new tale
+marks in the Prologue's edition, the 768 in the Knight's Tale, the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's, the 277 in the Nun's Priest's, the 161 in the Reeve's and the 44 in the Cook's; a foot-by-foot scansion in place of the count; a second scheme
+for a later or a northern reading. The lexicon (6,482 spellings) covers the General Prologue, the Knight's Tale, the Miller's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale and the Nun's Priest's Prologue and Tale only: each new tale
 needs its new words added (`tools/chaucer/README.md` says how a tale is made, step by step). A spelling shared by two words (see for the verb and for the sea, dede for deed and for dead, sone for son and for soon) has one
 entry, and the other word is given its sound line by line in the edition.
 
@@ -866,6 +895,10 @@ sometimes omits a mark.
   (approximate)": medial は as wa; づ and ぢ as dzu and dji; え, ゑ and medial へ as ye; medial -afu
   as ō.
 - `modern`, standard Hepburn.
+- `heian-1008`, labeled "Kyoto, c. 1008: as a lady of her court may have read it aloud (approximate)",
+  for the diary of Murasaki Shikibu: は ひ ふ へ ほ as fa fi fu fe fo inside a word too (おもふ is o-mo-fu),
+  and the particle は as fa; ゐ ゑ を as wi we wo, apart from い え お; え as ye; no long vowels. The other
+  consonants are those of `teika-1235`.
 - `teika-1235`, labeled "Kyoto, c. 1235: as Teika's generation read a poem aloud (approximate)", for
   the Ogura Hyakunin Isshu: initial は ひ ふ へ ほ as fa fi fu fe fo and medial as wa i u ye wo; ち and つ
   as ti and tu; ぢ and づ as di and du, apart from じ zhi and ず zu; せ as she; お and を as wo. A pair of
@@ -887,6 +920,14 @@ particle wa; a noun spelled は alone would be misread. Pitch accent is absent.
 For `teika-1235` the weakest points are the date at which vowel pairs fused, taken as about 1300 for
 every word alike, the sh of せ, and reading poems of the 7th to 12th centuries in one 13th-century
 voice. The readings are those the Japanese Wikisource page prints, not a critical edition's.
+
+For `heian-1008` the dates are Hashimoto Shinkichi's (国語音韻の変遷, on Aozora Bunko): え and ye had merged
+by the reign of Murakami (946 to 967), the change of medial は to わ became general only after the height
+of the Heian period, and ゐ ゑ を fell together with い え お later still. Wikipedia's "Early Middle Japanese"
+has は as わ between vowels, and お merged with を, by the 11th century, so 1008 is close to the line. Hashimoto
+leaves the sound of early s and z open, so she and zhe are carried over from 1235 as a guess. A nasal that the
+kana leaves out (なめり) is not supplied in this row. The readings are Weft's, compared with the romanized text of the
+editor, Shibuya Eiichi.
 
 **What a specialist could improve.** The three uncertain rules in `japanese.py`; pitch accent, if a
 period source supports it; the kana readings in `texts/basho-furuike/edition.yaml`.

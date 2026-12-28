@@ -539,7 +539,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             for k, t in enumerate(toks):
                 # src: the source's spelling of this token where the edition prints it otherwise (TeX for a
                 # symbol, an OCR misreading); used for the verbatim check only, never for the line's text
-                out += ((t.get("src") if verify else None) or t["t"]) + (" " + t["p"] if t.get("p") else "")
+                # lead: a mark printed before the word, such as an opening quotation mark
+                out += (t.get("lead") or "") + ((t.get("src") if verify else None) or t["t"]) + (" " + t["p"] if t.get("p") else "")
                 if k + 1 < len(toks) and not t.get("glue"):
                     out += joiner
             return out
@@ -803,7 +804,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             equation = g["lines"][n - _first(g)].get("equation")
             etoks = g["lines"][n - _first(g)].get("tokens") or []
             surfaces = [t["t"] for t in etoks]
-            puncts, leads = [t.get("p") for t in etoks], [None] * len(surfaces)
+            puncts, leads = [t.get("p") for t in etoks], [t.get("lead") for t in etoks]
         if ed_fmt == "oshb":
             surfaces = [r["word"] for r in verses[n]]
             puncts = [r.get("punct") for r in verses[n]]
@@ -838,7 +839,10 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         elif tb_fmt == "agdt-cite":
             pairs, fl = treebank.reconcile(surfaces, tb.get(f"{book}.{n}", []))
             nxt_key = f"{book}.{n + 1}" if isinstance(n, int) else None
-            if any(f.startswith("count-mismatch") for f in fl) and nxt_key in tb:
+            # treebank.incomplete in the manifest names lines of which the treebank has only some words: borrowing
+            # there would shift every line after it (Iliad 18.604)
+            whole = f"{book}.{n}" not in (m["treebank"].get("incomplete") or [])
+            if whole and any(f.startswith("count-mismatch") for f in fl) and nxt_key in tb:
                 # the treebank cites a few words to the next line (Iliad 1.154, 1.526): borrow them
                 # when that makes this line's words match, and take them from the next line
                 tries = []

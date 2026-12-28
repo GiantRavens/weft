@@ -20,7 +20,8 @@ translation:
   file: texts/chaucer-reeves-tale/sources/tatlock-mackaye1912.txt
   start: "_The Prologue of the Reeve’s Tale._"
   end: "_Here is ended the Reeve’s Tale._"
-  rubric: "Explicit|Sequitur"           # pieces that are headings and render no line
+  rubric: "Explicit|Sequitur|^Here beginneth"   # pieces that are headings and render no line
+  cut: ["some easement the law", "the miller’s daughter said"]   # where to cut a sentence that jumps over lines left out
 sections:                              # each with the number of its first line; begin a section at the start of a couplet
   - {id: rep, first: 3855, title: "The Reeve's Prologue"}
   - {id: ret, first: 3921, title: "The Reeve's Tale"}

@@ -30,6 +30,14 @@ long o, eu a palatal yō, iu yū, uu ū. Hyphens divide syllables; a long vowel,
 first half of a doubled consonant each count as a further mora. All four are approximate, and
 none marks pitch accent.
 
+heian-1008  Japanese of the Kyoto court about 1008, when Murasaki Shikibu wrote her diary. The h row is a
+           lip sound everywhere, inside a word too (はべり fa-be-ri, おもふ o-mo-fu, the particle は fa): its
+           change to w between vowels became general only after the height of the Heian period. い and ゐ,
+           お and を, and え (ye) and ゑ (we) are still apart; え had already merged with ye by the reign of
+           Murakami (946 to 967). No vowel pair has fused into a long vowel. The dates are Hashimoto
+           Shinkichi's (Kokugo on'in no hensen, on Aozora Bunko, card 377). The other consonants are those
+           of teika-1235; how s and z sounded before 1500 is not known (Hashimoto), so she and zhe are a
+           guess. A nasal the kana leaves out (なめり, probably said with one) is not supplied.
 teika-1235  Japanese as a court poet read a poem aloud in Kyoto about 1235, when Fujiwara no Teika
            chose the Hyakunin Isshu. The consonants are those of kakuichi-1371 (fa fi fu fe fo; ti and
            tu; di and du apart from zhi and zu; she and zhe; ye; wo; medial は ひ ふ へ ほ as wa i u ye wo,
@@ -144,8 +152,9 @@ def _ipa(m: str) -> str:
 # ---------------------------------------------------------------------------------------------
 # The fuller reader (schemes kakuichi-1371, keicho-1615, genroku-1703, hepburn)
 
-NEW_SCHEMES = ("teika-1235", "kakuichi-1371", "keicho-1615", "genroku-1703", "hepburn")
-_OLD = {"teika-1235": 1235, "kakuichi-1371": 1371, "keicho-1615": 1615, "genroku-1703": 1703, "hepburn": 2000}
+NEW_SCHEMES = ("heian-1008", "teika-1235", "kakuichi-1371", "keicho-1615", "genroku-1703", "hepburn")
+_OLD = {"heian-1008": 1008, "teika-1235": 1235, "kakuichi-1371": 1371, "keicho-1615": 1615, "genroku-1703": 1703, "hepburn": 2000}
+_MEDIAL_W_FROM = 1050            # before this the h row is f inside a word too, and wi, we, wo stand apart from i, ye, o
 _LONG_FROM = 1300                # vowel pairs (au, eu, iu, ou) are still two vowels before about this date
 
 # each kana as (onset, vowel); historical kana keep their own onset (ゐ ゑ を are w-)
@@ -163,7 +172,7 @@ _HOLD = "'"                      # no long vowel across this point: もち'ふ i
 KANA_OK = set(KANA) | _SMALL | {_SEP, _HOLD, "ー"}
 
 
-def _parse(kana: str) -> list[dict]:
+def _parse(kana: str, year: int = 2000) -> list[dict]:
     """Historical kana -> units {c: onset, v: vowel, start: begins a word} plus Q (っ) and N (ん)."""
     units: list[dict] = []
     start = True
@@ -190,7 +199,7 @@ def _parse(kana: str) -> list[dict]:
             units.append({"n": True, "start": start}); start = False
             continue
         c, v = _UNITS.get(ch, ("?", ""))
-        if c == "h" and not start and units and not units[-1].get("q") and not units[-1].get("n"):
+        if c == "h" and year >= _MEDIAL_W_FROM and not start and units and not units[-1].get("q") and not units[-1].get("n"):
             c = "w"                                      # medial h: かは kawa, はふ hau
         units.append({"c": c, "v": v, "start": start, "hold": hold})
         start = hold = False
@@ -238,6 +247,8 @@ def _palatal(c: str) -> str:
 # onset spellings and IPA by period: (respelling, IPA)
 def _onset(c: str, v: str, year: int, first: bool) -> tuple[str, str]:
     early, mid = year < 1500, year < 1650             # 1371; 1615 and 1371
+    if year < _MEDIAL_W_FROM and (c == "w" or (c == "" and v == "o")):
+        return c, c                                  # wi, we and wo as written; お is o
     if c == "":
         if v == "e" and year < 1900:
             return "y", "j"                              # え: ye
@@ -307,7 +318,7 @@ def _vowel(u: dict, year: int, after_y: bool) -> tuple[str, str]:
 
 def _render(kana: str, scheme: str, modern_kana: bool = False) -> dict:
     year = _OLD[scheme]
-    units = _lengthen(_parse(kana), year, modern_kana)
+    units = _lengthen(_parse(kana, year), year, modern_kana)
     syl_r: list[str] = []
     syl_i: list[str] = []
     gem = None
@@ -344,7 +355,7 @@ def _new_phonemize(word: str, scheme: str, pick: dict | None = None) -> dict:
     pick = pick or {}
     if pick.get("oki") or not word or not any(ch in KANA_OK for ch in word):
         return {"ipa": "", "respell": "(silent)", "syllables": 0}
-    if word == "は":
+    if word == "は" and _OLD[scheme] >= _MEDIAL_W_FROM:
         return {"ipa": "wa", "respell": "wa", "syllables": 1}
     if scheme == "hepburn" and pick.get("mod"):
         r = _render(pick["mod"], scheme, modern_kana=True)   # today's reading, where the rules miss it
@@ -657,6 +668,18 @@ KEY = {
         ("ō", "long o, two morae: よこたふ is read yo-ko-tō"),
         ("", "Pitch accent is not marked."),
     ],
+    "heian-1008": [
+        ("", "Hyphens divide morae. A final n and a doubled consonant each add a mora. Reconstructed from indirect evidence; approximate throughout."),
+        ("f", "は ひ ふ へ ほ: a breathy f made with the lips only, not the teeth. It is still heard inside a word: おもふ, think, is o-mo-fu, and the particle は is fa"),
+        ("wi, we, wo", "ゐ, ゑ and を, still apart from い, え and お; they fell together with them in the next two centuries"),
+        ("ye", "え; the older plain e had merged with it by about 960"),
+        ("a-u, o-u", "two vowels, two morae: the long vowels of later Japanese had not yet formed"),
+        ("ti, tu", "ち and つ before the change to chi and tsu (usually dated to the 15th and 16th centuries)"),
+        ("di, du", "ぢ and づ, still distinct from じ (zhi) and ず (zu)"),
+        ("she, zh", "せ, and じ and ぜ, as s in measure; how s and z sounded this early is not known, so these are a guess"),
+        ("r", "a light tap, between r and l"),
+        ("", "Pitch accent is not marked."),
+    ],
     "teika-1235": [
         ("", "Hyphens divide morae, the unit the verse counts: 5, 7, 5, 7, 7. Reconstructed from indirect evidence; approximate throughout."),
         ("f", "は ひ ふ へ ほ at the start of a word: a breathy f made with the lips only, not the teeth"),
@@ -719,6 +742,7 @@ KEY = {
 }
 SCHEME_LABELS = {"edo-1686": "Edo, 1686: as Bashō's contemporaries spoke (approximate)",
                  "modern": "Modern Japanese (Hepburn)",
+                 "heian-1008": "Kyoto, c. 1008: the court of Murasaki Shikibu (approximate)",
                  "teika-1235": "Kyoto, c. 1235: as Teika's generation read a poem aloud (approximate)",
                  "kakuichi-1371": "Kyoto, late 14th century: as the biwa reciters spoke (approximate)",
                  "keicho-1615": "Kyoto and Fushimi, c. 1615: as the Jesuits recorded it (approximate)",

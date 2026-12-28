@@ -5,8 +5,9 @@
                   letter). A new spelling of a known word takes the known word's sound.
   --homographs    lists each spelling that is two words, or that an earlier work sounded in two ways, with the lines here
                   where it stands. One entry cannot be right for both: the rarer word gets its sound in the edition.
-  --add           adds lex/new*.txt (spelling, tab, sound) to the lexicon, in order. It adds and never changes: a spelling
-                  that is there already is refused.
+  --add           adds lex/new*.txt (spelling, tab, sound) to the lexicon, in order. A third column, after another tab, becomes
+                  a comment on the entry: a dialect form, for instance. It adds and never changes: a spelling that is there
+                  already with the same sound is passed over, and with another sound it is refused.
 """
 import collections
 import json
@@ -26,8 +27,9 @@ def loose(k: str) -> str:
     return re.sub(r"(?<=..)e(?=s$|$)", "", k)
 
 
-def new_entries(d: Path) -> tuple[dict, list[str]]:
-    out, problems = {}, []
+def new_entries(d: Path) -> tuple[dict, dict, list[str]]:
+    """({spelling: sound}, {spelling: comment}, problems)"""
+    out, why, problems = {}, {}, []
     for f in sorted((d / "lex").glob("new*.txt")):
         for k, ln in tale.rows(f):
             p = re.split(r"\t|\s{2,}", ln)
@@ -38,7 +40,9 @@ def new_entries(d: Path) -> tuple[dict, list[str]]:
             if out.get(p[0], p[1]) != p[1]:
                 problems.append(f"{f.name}:{k}: {p[0]} given twice, as {out[p[0]]} and {p[1]}")
             out[p[0]] = p[1]
-    return out, problems
+            if len(p) > 2:
+                why[p[0]] = p[2]
+    return out, why, problems
 
 
 if __name__ == "__main__":
@@ -49,16 +53,17 @@ if __name__ == "__main__":
         for j, w in enumerate(tale.words(l["t"]), 1):
             where[me.key(w)].append((l["n"], j))
     text = {l["n"]: l["t"] for l in L}
-    new, problems = new_entries(a.dir)
+    new, why, problems = new_entries(a.dir)
     print("\n".join(problems), end="\n" if problems else "")
     if a.add:
-        clash = [k for k in new if k in lex]
+        clash = [k for k in new if lex.get(k, new[k]) != new[k]]
         if problems or clash:
-            raise SystemExit(f"nothing added; already in the lexicon: {clash}")
+            raise SystemExit(f"nothing added; in the lexicon with another sound: {clash}")
+        new = {k: v for k, v in new.items() if k not in lex}
         src = me.LEXICON_PATH.read_text(encoding="utf-8")
         head = src[:re.search(r'^"', src, re.M).start()]
         rows = [r for r in src[len(head):].split("\n") if r.strip()]
-        rows += [f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}" for k, v in new.items()]
+        rows += [f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}" + (f"   # {why[k]}" if k in why else "") for k, v in new.items()]
         me.LEXICON_PATH.write_text(head + "\n".join(sorted(rows, key=lambda r: json.loads(r[:r.index('": ') + 1]))) + "\n", encoding="utf-8")
         print(f"added {len(new)}; the lexicon has {len(rows)} spellings")
     elif a.homographs:

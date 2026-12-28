@@ -1,4 +1,4 @@
-"""Old Egyptian: TLA tokens -> hieroglyphs, lemma and morphology; a hand vocalization -> sound.
+"""Old and Middle Egyptian: TLA tokens -> hieroglyphs, lemma and morphology; a hand vocalization -> sound.
 
 Weft's first Egyptian work is the opening of Pyramid Text 273 (the "Cannibal Hymn") as carved in
 the pyramid of Unas at Saqqara, about 2350 BC. Each token in the edition carries:
@@ -11,7 +11,7 @@ the pyramid of Unas at Saqqara, about 2350 BC. Each token in the edition carries
   tla  the TLA token id. Through it this module reads the TLA's lemma, part of speech and
        morphological features (the treebank, rule 3) and its Gardiner sign codes
   n    Weft's vocalization, hand-entered: the word in Egyptological letters with the vowels a
-       scholar would reconstruct, where evidence exists (pí.t, nā́ṯir, rín), and the bare
+       scholar would reconstruct, where evidence exists (pí.t, nā́ṯar, rín), and the bare
        transliteration where it does not (gp, sdꜣ). It drives both sound schemes
 
 The hieroglyph row is generated from the TLA's Gardiner codes. Unicode names the Egyptian
@@ -20,6 +20,10 @@ derived from the Unicode character names in Python's unicodedata, with no separa
 A code outside the basic block is reported (`sign-not-in-unicode`), never guessed; a lettered
 variant of a sign Unicode encodes (D3B) is shown as its base sign and reported
 (`sign-variant-shown-as-base`). Signs are written in a line, without the quadrat grouping of the wall.
+
+A literary papyrus is damaged and has its scribe's slips, and the TLA marks both in the word. A word
+the papyrus does not have, or that cannot be read whole, has no signs; the marks say so, and the
+word's provenance spells them out (editorial_state), so it is not reported as `signs-missing`.
 
 Morphology is the TLA's, recoded as Universal Dependencies features: participle VerbForm=Part,
 infinitive VerbForm=Inf, relative form VerbForm=Rel, the stative (pseudoparticiple)
@@ -44,6 +48,13 @@ old-egyptian   Reconstructed Old Egyptian, about 2350 BC. Consonant values follo
                Weft's inference by the sound correspondences in those grammars, not forms quoted
                from them. Where no such evidence was used, the word falls back to the
                Egyptological convention below, and its provenance says so.
+middle-egyptian  The same reconstruction for a text of the Middle Kingdom, about 1900 BC (Sinuhe), with
+               one consonant changed: z is read as s. By the beginning of the Middle Kingdom the two had
+               merged and scribes used the letters interchangeably (Wikipedia, "Egyptian language",
+               revision 1393228701, section Middle Egyptian). Two other changes of the period are not
+               modelled, because the spelling does not show where they apply: j as a glottal stop at the
+               start of an unstressed syllable and after a stressed vowel (same source), and the loss of
+               final t and r in speech.
 egyptological  The conventional pronunciation used in teaching: e inserted between consonants,
                ꜣ and ꜥ said as a, j as i, w as u. It is a modern convention for saying the words
                aloud and makes no claim about ancient speech.
@@ -99,13 +110,17 @@ FEATS = {
     "inflection": {"participle": "VerbForm=Part", "infinitive": "VerbForm=Inf", "relativeform": "VerbForm=Rel",
                    "pseudoParticiple": "Tense=Stative", "suffixConjugation": "VerbForm=Fin", "imperative": "Mood=Imp"},
     "voice": {"active": "Voice=Act", "passive": "Voice=Pass"},
-    "pronoun": {"personal_pronoun": "PronType=Prs", "demonstrative_pronoun": "PronType=Dem"},
+    "pronoun": {"personal_pronoun": "PronType=Prs", "demonstrative_pronoun": "PronType=Dem",
+                "relative_pronoun": "PronType=Rel", "interrogative_pronoun": "PronType=Int"},
     "morphology": {"n-morpheme": "Tense=Perf"},
 }
 # person, number and gender belong to the pronoun's lemma (TLA lemma id)
 PRONOUN_FEATS = {"10050": "Person=3|Number=Sing|Gender=Masc", "10090": "Person=3|Number=Sing|Gender=Fem",
                  "10100": "Person=3|Number=Plur", "10110": "Person=2|Number=Sing|Gender=Masc",
-                 "129490": "Person=3|Number=Sing|Gender=Masc", "136190": "Person=3|Number=Plur"}
+                 "129490": "Person=3|Number=Sing|Gender=Masc", "136190": "Person=3|Number=Plur",
+                 "10030": "Person=1|Number=Sing", "44000": "Person=1|Number=Sing", "27940": "Person=1|Number=Sing",
+                 "174900": "Person=2|Number=Sing|Gender=Masc", "90020": "Person=3|Number=Sing|Gender=Masc",
+                 "147350": "Person=3|Number=Sing"}
 
 
 def ud_morph(t: dict) -> str:
@@ -161,11 +176,30 @@ def to_hieroglyphs(codes: str) -> tuple[str, list[tuple[str, str]]]:
 ACUTE, MACRON = "́", "̄"
 VOWELS = set("aiuə")
 CLITICS = {"=f": "Coptic suffix -ϥ (f): a consonant joined to the word before",
-           "=s": "Coptic suffix -ⲥ (s): a consonant joined to the word before"}
+           "=s": "Coptic suffix -ⲥ (s): a consonant joined to the word before",
+           "=k": "Coptic suffix -ⲕ (k): a consonant joined to the word before"}
+
+# the TLA's marks in a word, as the TEI edition of the same corpus (AED-TEI) names them: supplied (omitted
+# or lost), surplus, damage, add place="above". Round brackets (sounds the script leaves out) are ordinary
+# spelling and need no word, unless nothing stands outside them.
+MARKS = [("〈", "in angle brackets 〈 〉: not on the papyrus; the scribe left it out and the TLA's editor supplied it"),
+         ("{", "in braces { }: on the papyrus, but a slip of the scribe in the TLA editor's judgment"),
+         ("[", "in square brackets [ ]: lost from the papyrus and restored by the TLA's editor"),
+         ("⸢", "in half brackets ⸢ ⸣: damaged on the papyrus"),
+         ("((", "in double round brackets (( )): added above the line on the papyrus")]
+
+
+def editorial_state(form: str) -> list[str]:
+    """What the TLA's marks say about a word: [] for a word that stands whole on its original."""
+    form = ud.normalize("NFC", form)                # the TLA file has the older code points U+2329 and U+232A for 〈 〉
+    out = [text for mark, text in MARKS if mark in form]
+    if not out and re.fullmatch(r"=?\([^()]*\)", form):
+        out = ["in round brackets ( ): not written, as often with this word; supplied by the TLA's editor"]
+    return out
 
 
 def skeleton(n: str) -> str:
-    """The consonantal transliteration under a vocalized form: nā́ṯir -> nṯr."""
+    """The consonantal transliteration under a vocalized form: nā́ṯar -> nṯr."""
     d = ud.normalize("NFD", n).replace(ACUTE, "").replace(MACRON, "")
     return ud.normalize("NFC", "".join(c for c in d if c not in VOWELS))
 
@@ -176,7 +210,8 @@ def vocalized(n: str) -> bool:
 
 def letters(s: str) -> str:
     """Letters only, for comparing TLA's transliteration with Weft's: markers and brackets dropped."""
-    s = re.sub(r"[.,](pl|du)\b", "", s).replace("i\u032f", "j").replace("ʾ", "")   # TLA i̯ is Leiden j; ʾ marks no sound here
+    s = re.sub(r"\{[^}]*\}", "", s)                                                 # {surplus signs}: not part of the word
+    s = re.sub(r"[.,]〈?(pl|du)\b", "", ud.normalize("NFC", s)).replace("i\u032f", "j").replace("u\u032f", "w").replace("ʾ", "")   # TLA i̯, u̯ are Leiden j, w; ʾ marks no sound here
     return "".join(c for c in ud.normalize("NFC", s).lower() if c.isalpha() or c in "ꜣꜥ")
 
 
@@ -202,6 +237,7 @@ def token_fields(surface: str, et: dict, group: dict, tb_row: dict | None = None
     fields: dict = {}
     fails: list[tuple[str, str]] = []
     n = et.get("n", surface)
+    state = editorial_state(surface)
     if tb_row:
         t = tb_row["tla"]
         codes = t.get("hiero", "")
@@ -213,7 +249,9 @@ def token_fields(surface: str, et: dict, group: dict, tb_row: dict | None = None
             theirs = html.unescape(t.get("hiero_unicode", ""))
             if theirs and theirs != glyphs:
                 fails.append(("script-differs-from-tla", f"{surface}: {glyphs} vs {theirs}"))
-        else:
+        elif t.get("hiero_inventar"):
+            state.append("the TLA lists the signs of this word without their order, so none are shown")
+        elif not state:
             fails.append(("signs-missing", surface))
         # sensor: Weft's vocalization must keep every letter of the TLA transliteration
         if not _subsequence(letters(surface), letters(skeleton(n))):
@@ -226,6 +264,8 @@ def token_fields(surface: str, et: dict, group: dict, tb_row: dict | None = None
         fields["conf"] = {"sound": 0.3}
     else:
         fields["prov"] = {"sound": "not reconstructed: no vowel evidence used; the first scheme gives the Egyptological convention"}
+    if state:
+        fields["prov"]["text"] = "; ".join(state)
     return fields, fails
 
 
@@ -384,7 +424,7 @@ def phonemize(word: str, scheme: str = "old-egyptian", quantities=None, **_) -> 
         c = skeleton(word).lstrip("=")
         return {"ipa": "".join(OE_IPA[x] for x in c), "respell": "-" + "".join(OE_RSP.get(x, x) for x in c), "syllables": 0}
     if vocalized(word):
-        return reconstruct(word)
+        return reconstruct(word.replace("z", "s") if scheme == "middle-egyptian" else word)
     return conventional(word)
 
 
@@ -404,6 +444,21 @@ KEY = {
         ("y", "the reed-leaf letter j where it is a consonant. Between two consonants j and w are read as the vowels i and u"),
         ("-f, -s", "the pronoun suffixes =f (he, his) and =s (she, her), single consonants joined to the word before, as in Coptic"),
     ],
+    "middle-egyptian": [
+        ("", "Middle Egyptian as it may have sounded about 1900 BC. Most of it is conjecture. Hieroglyphic and hieratic writing record consonants only; the vowels are inferred from Coptic, the language's last stage, written with vowels more than 2,000 years later. Weft vocalizes a word only where such evidence was used, and names it in the word's provenance. Every other word is given in the Egyptological convention (second scheme), in lower case without a stress mark, and its provenance says so. The scheme is the one for Old Egyptian with z read as s, because the two sounds had merged by the Middle Kingdom. It does not show other changes that were under way, such as j weakening to a catch in the throat, or final t and r falling silent."),
+        ("CAPS", "the stressed syllable, inferred from the stressed vowel of the word's Coptic descendant"),
+        ("aa, ee, oo", "long vowels, ā ī ū, held about twice as long"),
+        ("a, i, u", "short vowels: a as in father but short, i as in bit, u as in put"),
+        ("ʀ", "the letter ꜣ, taken here as an r made at the back of the mouth, like a French r. Its value is debated, and it later weakened to a glottal stop"),
+        ("ʕ", "the letter ꜥ, a squeeze in the throat like Arabic ʿayn"),
+        ("hh", "ḥ, a breathy h made deep in the throat, like Arabic ḥ"),
+        ("kh", "ḫ, as in Scottish loch"),
+        ("hy", "ẖ, the sound at the start of English hue, said with more friction"),
+        ("ty", "ṯ, a t made with the tongue against the hard palate, close to the t in tune in British speech"),
+        ("t', ty'", "d and ḏ, read here as ejectives (said with the throat closed and a popping release), as Loprieno proposes; others read them as voiced d and j"),
+        ("y", "the reed-leaf letter j where it is a consonant. Between two consonants j and w are read as the vowels i and u"),
+        ("-f, -s, -k", "the pronoun suffixes =f (he, his), =s (she, her) and =k (you, your), single consonants joined to the word before, as in Coptic"),
+    ],
     "egyptological": [
         ("", "The conventional pronunciation used in Egyptology teaching. It inserts an e between consonants and says ꜣ and ꜥ as a, j as i, and w as u, so that the consonants can be said aloud. It is a modern convention, not a reconstruction of ancient speech; no stress is marked because the convention has none."),
         ("e", "a vowel supplied by the convention; the script writes none"),
@@ -417,6 +472,7 @@ KEY = {
 }
 SCHEME_LABELS = {
     "old-egyptian": "Reconstructed Old Egyptian, about 2350 BC (conjectural)",
+    "middle-egyptian": "Reconstructed Middle Egyptian, about 1900 BC (conjectural)",
     "egyptological": "Egyptological convention (not a reconstruction)",
 }
 

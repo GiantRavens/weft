@@ -1,0 +1,1202 @@
+# Weft edition of five passages of the Tale of Sinuhe, from papyrus Berlin P 3022 (manuscript B).
+# One Weft line is one line of the papyrus, and it keeps the papyrus's own number: sn.flight.22 is B 22.
+# Lines 28, 173 and 199 hold the end of one passage and the start of the next, and appear in both.
+#
+# The transliteration is the Thesaurus Linguae Aegyptiae's (text JIPPXMXOTNCQDIKJIQVYWMKOWU, edited by
+# Frank Feder), from the TLA database excerpt of January 2018 (CC BY-SA 4.0) as distributed in the AES
+# corpus (Simon D. Schweitzer). `weft draft` checks it verbatim against that file.
+#
+#   t    the TLA written form, verbatim, with the TLA's marks: 〈 〉 left out by the scribe, { } written by
+#        mistake, [ ] lost, ⸢ ⸣ damaged, (( )) added above the line, ( ) sounds the script leaves out
+#   tla  the TLA token id: lemma, part of speech, features and Gardiner sign codes are read from it
+#   n    Weft's sound form. Vowels and an acute accent on the stressed vowel appear only where the evidence
+#        named under `vocalization` was used; otherwise n is the bare transliteration without the marks,
+#        with unwritten plural and dual endings supplied (.w, .wt, .wj)
+joiner: " "
+verify_in: sources/aes_sawlit.json
+verify_strip: '(?m)^(?![ \t]*"written_form": ").*\n?|^[ \t]*"written_form": "|",?$'
+sections:
+  - id: flight
+    title: "The flight: across the Nile, past the Walls of the Ruler, and into the desert"
+    first: 1
+    vocalization:
+      "ḥir": "Coptic ϩⲓ hi, 'on': the vowel i; unstressed, as a preposition"
+      "ẖā́naw": "Coptic ϩⲟⲩⲛ houn, 'inside', the same word as the Residence, the king's 'inside': a long stressed ā; the first vowel and the ending follow the reconstruction çaːnaw given in Wikipedia, 'Egyptian language', revision 1393228701"
+      "ꜥā́naḫ": "Coptic ⲱⲛϩ ōnh, 'to live' (infinitive): a long stressed ā (Coptic ō); the second vowel follows the reconstruction ˈʕaːnaχ given in Wiktionary, 'ꜥnḫ'"
+      "sā́ḫ.at": "Coptic ⲥⲱϣⲉ sōshe, 'field': a long stressed ā (Coptic ō); the vowel of the ending, reduced to e in Coptic, is written a"
+      "hárwu": "Coptic ϩⲟⲟⲩ hoou, 'day': a stressed short a (Coptic o), with the second o taken as the trace of the lost r; the second syllable is uncertain and follows the reconstruction ˈhaɾwuw given in Wiktionary, 'hrw', without its last w, which the script does not show"
+      "táꜣ": "Coptic ⲧⲟ to, 'land': a stressed a (Coptic o); the ꜣ, lost in Coptic, is kept as a consonant"
+      "mā́w.at": "Coptic ⲙⲟⲩ mou, 'death': a long stressed ā, the usual source of Coptic ou after m; the vowel of the ending is a guess"
+      "Kū́m.at": "Coptic ⲕⲏⲙⲉ kēme, 'Egypt': a long stressed vowel; ū, the usual source of Coptic ē, and the ending follow the reconstruction ˈkuːmat given in Wiktionary, 'kmt', after Loprieno"
+      "máw": "Coptic ⲙⲟⲟⲩ moou, 'water': a stressed a (Coptic o)"
+      "jarā́t.at": "Coptic ⲉⲣⲱⲧⲉ erōte, 'milk': stress on a long ā in the second syllable (Coptic ō); the vowels of the first and last syllables are guesses; the papyrus writes t for the older ṯ"
+    lines:
+      - tokens:   # B 1
+        - {t: "n", n: "n", tla: "IBUBd8jl0yhxfkmCkQwEyQm9nEI"}
+        - {t: "wꜥ", n: "wꜥ", tla: "IBUBd7pP58pu704Jnfuroq7QncY"}
+        - {t: "jm", n: "jm", tla: "IBUBd4EdjqFBpUEurUWrXRhancg"}
+        - {t: "⸢jst⸣", n: "jst", tla: "IBUBdWpaAOACK0OZgGF5bLikogY"}
+        - {t: "⸢w(j)⸣", n: "wj", tla: "IBUBd0atDYsXD076kIIFkLqe3yo"}
+        - {t: "⸢ꜥḥꜥ⸣.kw", n: "ꜥḥꜥ.kw", tla: "IBUBd2AEgiBgIEL8rVa5AFayp2c"}
+        - {t: "sḏm.n", n: "sḏm.n", tla: "IBUBdxZC2CumJ0dZn9Qyjzujr2M"}
+        - {t: "=j", n: "=j", tla: "IBUBd52er253oU56ms8daDQPaZA"}
+        - {t: "⸢ḫrw⸣", n: "ḫrw", tla: "IBUBd1ZdQPdF1EEPrexreHMn2dQ"}
+        - {t: "=f", n: "=f", tla: "IBUBd64kgCiNMkRHldRG2RF3H2E"}
+      - tokens:   # B 2
+        - {t: "jw", n: "jw", tla: "IBUBdzRbNCm0ZU7QhspRVuqYjfA"}
+        - {t: "=f", n: "=f", tla: "IBUBd9pTvISFI0T5kke8WKkfGOI"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBd07GXJ8y707mjDq9x7UtQK8"}
+        - {t: "mdwi̯.t", n: "mdwj.t", tla: "IBUBd3FFIeIUk0pIj9W9af163MM"}
+        - {t: "jw", n: "jw", tla: "IBUBd4sVzEH9PUx7iDvbpUUFXf0"}
+        - {t: "=j", n: "=j", tla: "IBUBd0rkcugGQkvZru3L8kfiWNg"}
+        - {t: "m-ꜥr(,w)", n: "m-ꜥr.w", tla: "IBUBd6icoS3xQ0JulsMdiSEMQrQ"}
+        - {t: "wꜣ(.w)", n: "wꜣ.w", tla: "IBUBd5BFOkv3u0DnkNAsmaTJeQ8"}
+        - {t: "pzḫ", n: "pzḫ", tla: "IBUBd8V6ZMsv9UAGtfVoudP6wZY"}
+        - {t: "jb", n: "jb", tla: "IBUBd07tg44d706NoQn0QD2G6io"}
+        - {t: "=j", n: "=j", tla: "IBUBd8KwuA9LW0ENnWjf578wtUs"}
+      - tokens:   # B 3
+        - {t: "zš", n: "zš", tla: "IBUBd0Yh5OyRzkmxr7kkNC3Nxyk"}
+        - {t: "ꜥ.wj", n: "ꜥ.wj", tla: "IBUBd6z9GKZ5pEqnnJI8VIEQgJY"}
+        - {t: "=j", n: "=j", tla: "IBUBd9eTLmp7O0kUt5F3O4oQoyk"}
+        - {t: "sdꜣ", n: "sdꜣ", tla: "IBUBd9kTo0vnB09zqTJ2fq24Fhs"}
+        - {t: "ḫr", n: "ḫr", tla: "IBUBd9yY68vLeU12i0h3mBTYwe4"}
+        - {t: "m", n: "m", tla: "IBUBd2ONgr0EOEVGiCWeTmpWbXg"}
+        - {t: "ꜥ,t", n: "ꜥ.t", tla: "IBUBd1pDwNdHiUrhmu7fFUR1Vgs"}
+        - {t: "=〈j〉", n: "=j", tla: "IBUBdWJh4Wr4BUWJuRWEYqFXUo4"}
+        - {t: "nb.t", n: "nb.t", tla: "IBUBd38kENDhQ00ZnWsiWAvJ39Q"}
+        - {t: "nfꜥ〈.n〉", n: "nfꜥ.n", tla: "IBUBd6zSMW6y8UNYqyZ0EFXnrqA"}
+        - {t: "=j", n: "=j", tla: "IBUBdwcI4n5ytUkYqXj7X0jfzNY"}
+      - tokens:   # B 4
+        - {t: "{r}wj", n: "wj", tla: "IBUBd0toZlMxQEFboMyZ9kJUq54"}
+        - {t: "m", n: "m", tla: "IBUBd6J57nT7bESKlewpAxsMvdI"}
+        - {t: "nftft", n: "nftft", tla: "IBUBd9WAfpH1yUJxqzAXU7kuDbo"}
+        - {t: "r", n: "r", tla: "IBUBd2ENFHeSD0MFtFTZpwcyjkw"}
+        - {t: "ḥḥ", n: "ḥḥ", tla: "IBUBd7QHAdyONERAvUJAhsQHCxg"}
+        - {t: "n", n: "n", tla: "IBUBd7tOjja2GEPlnu2pyxcZrxY"}
+        - {t: "=j", n: "=j", tla: "IBYAeBu7cNC3a0PqrpQbvZwyCzo"}
+        - {t: "s,t", n: "s.t", tla: "IBUBdypEgW12HUwgmE2p2iT0Qj4"}
+        - {t: "dgi̯", n: "dgj", tla: "IBUBd2XssmQRCE2rmpQthkFqe5I"}
+        - {t: "rdi̯.{t}〈n〉", n: "rdj.n", tla: "IBUBdwiHaxucWkwPjCzilfe3NPo"}
+        - {t: "=〈j〉", n: "=j", tla: "IBUBd5RdD4RviEwcshAK6Icdu1k"}
+      - tokens:   # B 5
+        - {t: "wj", n: "wj", tla: "IBUBd3CkojTpsEQzjhgVo9jAWyo"}
+        - {t: "jm,j-t〈w〉", n: "jm.j-tw", tla: "IBUBd9xoVqyISERgjKVOvoqofMM"}
+        - {t: "bꜣ,tj", n: "bꜣ.tj", tla: "IBUBdxknaRuOykJ0jlbQbhssoAU"}
+        - {t: "r", n: "r", tla: "IBUBd905vvS4EkPRkZoqWtQ9GzQ"}
+        - {t: "jri̯.t", n: "jrj.t", tla: "IBUBd8cBCnU8kkNrhzycfHINf0A"}
+        - {t: "wꜣ,t", n: "wꜣ.t", tla: "IBUBdQCAfZ2Rk0TTmohgipq7JK8"}
+        - {t: "šm.w", n: "šm.w", tla: "IBUBdxqeXFZem0bXsJnmWzlzji0"}
+        - {t: "〈ḥr〉", n: "ḥr", tla: "IBUBdxWfPDlskUK8iWa7LGIPGRE"}
+        - {t: "=s", n: "=s", tla: "IBUBdzE6EJwBZExBhpQOcgwCLEg"}
+        - {t: "jri̯.t", n: "jrj.t", tla: "IBUBd1qCvzqp6kxlimroCaXmVuo"}
+        - {t: "=j", n: "=j", tla: "IBUBd9kh5KNZSUPCk7VUSj3c2yY"}
+      - tokens:   # B 6
+        - {t: "šmi̯.t", n: "šmj.t", tla: "IBUBd1WOdQXoUk0OrsDVmLjexrU"}
+        - {t: "m-ḫnt,yt", n: "m-ḫnt.yt", tla: "IBUBd1t8V4jxo0MJjZkbgCYglXc"}
+        - {t: "n", n: "n", tla: "IBUBdxIcPrxs1EeLseo0qwW7W4M"}
+        - {t: "kꜣi̯", n: "kꜣj", tla: "IBUBd85gfExzy0Y0qmWB8NyqugU"}
+        - {t: "=〈j〉", n: "=j", tla: "IBUBdw9kOGtWrEIWuAvWtOBzv9M"}
+        - {t: "spr", n: "spr", tla: "IBUBd4BMfzRTN0IquuU59BrKPSA"}
+        - {t: "r", n: "r", tla: "IBUBdQqdipfQpk9boMYKpqIK3Zo"}
+        - {t: "ẖnw", n: "ẖā́naw", tla: "IBUBd7jIest3l07xulkfSQlj2Wo"}
+      - tokens:   # B 7
+        - {t: "pn", n: "pn", tla: "IBUBd2Zpi3waWEirprBkd7WcvtA"}
+        - {t: "ḫmt.n", n: "ḫmt.n", tla: "IBUBd6ii7H4EVkObjy9cSgWtQMg"}
+        - {t: "=j", n: "=j", tla: "IBUBd7JXgkAWAUU7oZ6zxIjX5uU"}
+        - {t: "ḫpr", n: "ḫpr", tla: "IBUBd69czzEiEkMIu2oCvfqfNQs"}
+        - {t: "ḥꜣꜥ,yt", n: "ḥꜣꜥ.yt", tla: "IBUBd8wOgeZauUv2i4e905HhRP4"}
+        - {t: "n", n: "n", tla: "IBUBd2xrU7d3KUmdrFfA0ZjCa6U"}
+        - {t: "ḏd", n: "ḏd", tla: "IBUBd6IjzXaxMUvej6LfICxjT7I"}
+        - {t: "=j", n: "=j", tla: "IBUBd8YcttIrUExSsTl2snPIuf4"}
+        - {t: "ꜥnḫ", n: "ꜥā́naḫ", tla: "IBUBd4MElg4gMULdrbhZvtWAKUI"}
+        - {t: "r-sꜣ", n: "r-sꜣ", tla: "IBUBd2gq4Gogdkfwp1Pl0a5oWTk"}
+        - {t: "=f", n: "=f", tla: "IBUBd7hcwEQLjEmYmMvQrxesa3M"}
+      - tokens:   # B 8
+        - {t: "nmj.n", n: "nmj.n", tla: "IBUBdWwOUv4jLEodu7TWn7LySpg"}
+        - {t: "=j", n: "=j", tla: "IBUBdx6m3VGO3UMWrkaioBLN4iM"}
+        - {t: "Mꜣꜥ,tj", n: "Mꜣꜥ.tj", tla: "IBUBdx3QyBeflEp0l2E7aqWUQoc"}
+        - {t: "={j}", n: "=j", tla: "IBUBd7WnsQJU1UUUgsKVs0VlcDM"}
+        - {t: "m-hꜣw", n: "m-hꜣw", tla: "IBUBdQes2RAqqkhdobfOya9FCI0"}
+        - {t: "Nh,t", n: "Nh.t", tla: "IBUBd5AkSXHZQUQah30YFwiKt4I"}
+      - tokens:   # B 9
+        - {t: "zmꜣ.n", n: "zmꜣ.n", tla: "IBUBdQQxKWAw60QEkwiDXS6FRUg"}
+        - {t: "=j", n: "=j", tla: "IBUBdyeUVtnvjEFTs7btdLVkUbY"}
+        - {t: "m", n: "m", tla: "IBUBd0DeY9lXxUchkoxe51hwtwg"}
+        - {t: "Jw-Snfrw", n: "Jw-Snfrw", tla: "IBUBdQ6jKdvpYE26q4Kw6yQAZsU"}
+        - {t: "wrš.n", n: "wrš.n", tla: "IBUBd9Fi5h3VpUUTt6pQIays5xk"}
+        - {t: "=j", n: "=j", tla: "IBUBd34s4WIhlUk5m3QCVUVtf4c"}
+        - {t: "〈jm〉", n: "jm", tla: "IBUBdQcNkPnJVUXYgI2cPwAaylU"}
+        - {t: "m", n: "m", tla: "IBUBd5R9Z5p6ZkNEq8Qv26Vek6Y"}
+        - {t: "ꜥḏ", n: "ꜥḏ", tla: "IBUBdW2S42jGK0FmmFRMNhu1t7o"}
+        - {t: "n", n: "n", tla: "IBUBdQEQO6hFjULemlq9a4PKwHg"}
+      - tokens:   # B 10
+        - {t: "sḫ,t", n: "sā́ḫ.at", tla: "IBUBdwfWIRWdeUOsm6ynSFDtQVg"}
+        - {t: "wḏi̯.n", n: "wḏj.n", tla: "IBUBdw6HM5AxCEcArDna8wxxjcY"}
+        - {t: "=j", n: "=j", tla: "IBUBd7tsIi6XvUeLrFT8lrmshkI"}
+        - {t: "wn", n: "wn", tla: "IBUBdxQP31DiT092trKXmrvaV2c"}
+        - {t: "hrw", n: "hárwu", tla: "IBUBdWF0BKI9gEw3gW3Fsap6SQ0"}
+        - {t: "ḫpi̯.n", n: "ḫpj.n", tla: "IBUBd6eG1RV0PUUPsyw7nsxH93E"}
+        - {t: "=j", n: "=j", tla: "IBUBd4qxzjollUPuk3b4PME9Lto"}
+        - {t: "z", n: "z", tla: "IBUBdW72eeoVdEPIobryF4X0dNs"}
+        - {t: "ꜥḥꜥ", n: "ꜥḥꜥ", tla: "IBUBd7ZqnZmecEz6vG0rY2PcOUY"}
+      - tokens:   # B 11
+        - {t: "m", n: "m", tla: "IBUBdWsQ8ikDfUAdkTqRJL9qX1k"}
+        - {t: "rʾ-wꜣ,t", n: "rʾ-wꜣ.t", tla: "IBUBdypC8dRcQEGWj9b2HiBv0rY"}
+        - {t: "tr(j).n", n: "trj.n", tla: "IBUBd6YVWGxtUEwWtiWjEoer2CY"}
+        - {t: "=f", n: "=f", tla: "IBUBdyrFOyaiCkjQpV9rrbhaY3c"}
+        - {t: "wj", n: "wj", tla: "IBUBdQgZpD7g0UfZvRlgQRIEMxE"}
+        - {t: "snḏ", n: "snḏ", tla: "IBUBd17lUPOVfUYsodZbsAUzgBk"}
+        - {t: "=〈j〉", n: "=j", tla: "IBUBd5qkx6UMSUCGgTn7XN3sW5o"}
+        - {t: "n", n: "n", tla: "IBUBd0QERkWhLEAkv0WsXK8YRuU"}
+        - {t: "=f", n: "=f", tla: "IBUBd6lRQt7WS0XqiQaTavchUbk"}
+        - {t: "ḫpr.n", n: "ḫpr.n", tla: "IBUBd0QKNRQgTkJnmbWO3F7PecE"}
+      - tokens:   # B 12
+        - {t: "⸢tr⸣", n: "tr", tla: "IBUBd6HQeawg2keWtXb8tiinY3w"}
+        - {t: "n", n: "n", tla: "IBUBd6dKm3s49UZZl1YAADO5i9E"}
+        - {t: "ms,yt", n: "ms.yt", tla: "IBUBd3xgE9Hs2EKzmNsCYo1qRpY"}
+        - {t: "sꜣḥ.n", n: "sꜣḥ.n", tla: "IBUBd42rRpRMeEV5mKR4ZveSdYw"}
+        - {t: "=j", n: "=j", tla: "IBUBd7vuGT9cdUMEu6mmt9MWQKY"}
+        - {t: "r", n: "r", tla: "IBUBd9XonYh0n0JupQnEchxFpNs"}
+        - {t: "dmj", n: "dmj", tla: "IBUBd1cxWHWbfEoJhYJxRIyo41E"}
+        - {t: "n", n: "n", tla: "IBUBd9WE9UhDBEozl89W6uCocvw"}
+      - tokens:   # B 13
+        - {t: "⸢Gꜣw⸣", n: "Gꜣw", tla: "IBUBdQGUWaD5W0n6mq3Is2WRxlk"}
+        - {t: "ḏꜣi̯.n", n: "ḏꜣj.n", tla: "IBUBd9GKN6MrTUGIgN5sj6xrS70"}
+        - {t: "=j", n: "=j", tla: "IBUBdxxV8vlep0KYgDmj61yR6S8"}
+        - {t: "m", n: "m", tla: "IBUBdW7d8bTxSEO6voPQp9PFBQI"}
+        - {t: "wsḫ,t", n: "wsḫ.t", tla: "IBUBd1AVrqo0b0x5lDAWTc3fJPM"}
+        - {t: "nn", n: "nn", tla: "IBUBd6pl6ZGhEUGwi2XqExmCGQg"}
+        - {t: "ḥm(w)", n: "ḥmw", tla: "IBUBd2XEnfIsx0aHsd41HX7zSH8"}
+        - {t: "=s", n: "=s", tla: "IBUBdzynbZsiqkejqVfXyqg5qkw"}
+      - tokens:   # B 14
+        - {t: "[m]", n: "m", tla: "IBUBd3hPDWk4s0J5rxjwPwCGudM"}
+        - {t: "⸢swt⸣", n: "swt", tla: "IBUBdWdRMlHIQEEZvW9znL2qgN8"}
+        - {t: "n", n: "n", tla: "IBUBdwhSUVWmXkC4lsR6tCU2t2E"}
+        - {t: "jmn,tj", n: "jmn.tj", tla: "IBUBd7RyivPp3ULjtQUgTdlivkE"}
+        - {t: "⸢swꜣ⸣.n", n: "swꜣ.n", tla: "IBUBdQUO8q84x0q2vB95aHzDFEc"}
+        - {t: "=j", n: "=j", tla: "IBUBd40yjWmcREC6ogm2uybl73Q"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBd9r1p7FsW0HzrfexzTXS8n8"}
+        - {t: "jꜣb,tjw", n: "jꜣb.tjw", tla: "IBUBdWVlGUECJ0kFpfpGlJ5Q6Js"}
+        - {t: "J(ꜣ)kw", n: "Jꜣkw", tla: "IBUBdQ6EobaQeUy0sJSJHbBjQEs"}
+      - tokens:   # B 15
+        - {t: "[m-ḥr,yt]", n: "m-ḥr.yt", tla: "IBUBd5ZHFZmaYkYdnPai8wFRB50"}
+        - {t: "[Nb,t]-ḏw-dšr", n: "Nb.t-ḏw-dšr", tla: "IBUBd0jnTZ2BxET3iZC4J4NyCK8"}
+        - {t: "rdi̯.{t}〈n〉", n: "rdj.n", tla: "IBUBdzcpdVwa3ERfjsXAvLK8g7U"}
+        - {t: "=j", n: "=j", tla: "IBUBd8ISr1NYkUIrpeOJDcKogkk"}
+      - tokens:   # B 16
+        - {t: "wꜣ,t", n: "wꜣ.t", tla: "IBUBd1N9gQ1o703Vv2HhJanZ5jI"}
+        - {t: "n", n: "n", tla: "IBUBd40FrsEZo0KgneXorUjpjmg"}
+        - {t: "rd,y.du", n: "rd.ywj", tla: "IBUBd2IFQQWzOkOBrhTWun70biM"}
+        - {t: "=j", n: "=j", tla: "IBUBd7mMn8ZUyk6bnw3KcmWRtBY"}
+        - {t: "m-ḫd", n: "m-ḫd", tla: "IBUBd1StOu7Vb0eOsfD4S4N4aU8"}
+        - {t: "dmj.n", n: "dmj.n", tla: "IBUBdWFKbLhAiEJaii0c1bvjjWk"}
+        - {t: "=j", n: "=j", tla: "IBUBd9BOWMk2fEC6kWxzVLG9jWQ"}
+      - tokens:   # B 17
+        - {t: "Jnb.pl-ḥqꜣ", n: "Jnb.w-ḥqꜣ", tla: "IBUBd8Em9A9Rh0elkmCSFgq2Img"}
+        - {t: "jri̯.y", n: "jrj.y", tla: "IBUBd2DQczk6e0nkrRmjY4ScWYo"}
+        - {t: "r", n: "r", tla: "IBUBdWQWP3zPaEIMl6DyakMX054"}
+        - {t: "ḫsf", n: "ḫsf", tla: "IBUBd7dz2vsjHkP6ky4bYiPHaqU"}
+        - {t: "St,tjw.pl", n: "St.tjw", tla: "IBUBd99aEeDLMEtqpKXiQlqGtVo"}
+        - {t: "šzp.n", n: "šzp.n", tla: "IBUBd5AKWyFU3Uv9lwk4LTdVsIM"}
+        - {t: "=j", n: "=j", tla: "IBUBdx9dTHKe4UXDhOS4xxipZbM"}
+      - tokens:   # B 18
+        - {t: "ksw", n: "ksw", tla: "IBUBdxehX6tHz0wNj7qdFWdi320"}
+        - {t: "=j", n: "=j", tla: "IBUBdx2Vw4Dux0M6qvlwyLvpUas"}
+        - {t: "m", n: "m", tla: "IBUBd6knqU2J7UVBuQRKtHyUBxc"}
+        - {t: "bꜣ,t", n: "bꜣ.t", tla: "IBUBd8GRjNvn00DWljSa3F8K0xw"}
+        - {t: "m", n: "m", tla: "IBUBdQQQi9hCAkG6gKeZSWiIclw"}
+        - {t: "snḏ", n: "snḏ", tla: "IBUBd2mh01jxzUVdqIqjyVG4Ync"}
+        - {t: "mꜣꜣ", n: "mꜣꜣ", tla: "IBUBd4e3PeiPnUChiFrX5tRVR88"}
+        - {t: "〈wj〉", n: "wj", tla: "IBUBdzttVjjKFkAjrdTdCeWM8VM"}
+      - tokens:   # B 19
+        - {t: "wrš.yw", n: "wrš.yw", tla: "IBUBd9HUkZIOJkHBl6nVSgrgI24"}
+        - {t: "tp", n: "tp", tla: "IBUBd5XXhYKp1Ereuq5SJWr8lRI"}
+        - {t: "ḥ(w),t", n: "ḥw.t", tla: "IBUBd5u1YvJXzUOYt0hDdODcQpM"}
+        - {t: "jm,(j)t", n: "jm.jt", tla: "IBUBdW116GUlAkWtkP3bgJgQNAQ"}
+        - {t: "hrw", n: "hrw", tla: "IBUBd9sbRRYQokldmj9jg0wwfmE"}
+        - {t: "=((s))", n: "=s", tla: "IBUBd5qXC9I9Y0WWtqd6QmxCs8A"}
+        - {t: "jri̯.〈t〉", n: "jrj.t", tla: "IBUBd5ijzQdBu0Q5iFIEa7qqDTU"}
+        - {t: "=j", n: "=j", tla: "IBUBd1lRktuBd0KQhGGboCd2L1U"}
+        - {t: "šmi̯.t", n: "šmj.t", tla: "IBUBdwOPMLbr5kqQoqf3RPdmQJs"}
+      - tokens:   # B 20
+        - {t: "〈r〉", n: "r", tla: "IBUBdQ8G5HPsg0lTs8ysZiY1VFg"}
+        - {t: "tr", n: "tr", tla: "IBUBdwd5BhwmjEeykLMQQh2p18c"}
+        - {t: "n", n: "n", tla: "IBUBd2uIQeHNGkJ5k3XHRFBwN3o"}
+        - {t: "ḫꜣw〈y〉", n: "ḫꜣwy", tla: "IBUBd6e9XUPmn0NIkghre788AdE"}
+        - {t: "ḥḏ.n", n: "ḥḏ.n", tla: "IBUBd1WieWiTDk95s5Vwj6z3Bm8"}
+        - {t: "tꜣ", n: "táꜣ", tla: "IBUBdyBScI9ijUMduYGLfNHPFWo"}
+        - {t: "pḥ.n", n: "pḥ.n", tla: "IBUBd6S6yV80iEp7qXae8JlaBGg"}
+        - {t: "=j", n: "=j", tla: "IBUBd8r1vYgoxk9PrWaye2liwFQ"}
+        - {t: "Ptn", n: "Ptn", tla: "IBUBd4vzxHCSG03dlGVnhPcxyrg"}
+      - tokens:   # B 21
+        - {t: "ḫni̯.kw", n: "ḫnj.kw", tla: "IBUBdymfh43UHUM5kH97OS0AY14"}
+        - {t: "r", n: "r", tla: "IBUBd6pHekvzm0jtiQ0xnY0QRfg"}
+        - {t: "jw", n: "jw", tla: "IBUBd5huXirYOUE4jWpsy60GqSY"}
+        - {t: "n", n: "n", tla: "IBUBd7sNuiPSFUfJjlaB40UHIw8"}
+        - {t: "Km-wr", n: "Km-wr", tla: "IBUBdx5bE3kd00QXoiuLyG36W2g"}
+        - {t: "ḫr", n: "ḫr", tla: "IBUBd5r28CnFbEYxp2fv2Wq332I"}
+        - {t: "n", n: "n", tla: "IBUBdQmCCeuYmE3opQkw3yqk8VM"}
+        - {t: "jb,t", n: "jb.t", tla: "IBUBdQQ2TW8s3UVgmWSIrVQmTb8"}
+      - tokens:   # B 22
+        - {t: "ꜣs.n", n: "ꜣs.n", tla: "IBUBd5LxgZL2JEKngDnHSVX6xTk"}
+        - {t: "=f", n: "=f", tla: "IBUBd9qTrMWP9kebp4w0pIQVPoM"}
+        - {t: "w(j)", n: "wj", tla: "IBUBd3uxFZQlUkZutmU2heXkku0"}
+        - {t: "ntb.kw", n: "ntb.kw", tla: "IBUBdWN3WkZ38kzSmGkQdWUtpJA"}
+        - {t: "ḫḫ", n: "ḫḫ", tla: "IBUBd4BwYctbfk7QvUR5Imohl2Y"}
+        - {t: "=j", n: "=j", tla: "IBUBd3iZhTR36U1fn8iDJiC7kdI"}
+        - {t: "ḫm.w", n: "ḫm.w", tla: "IBUBdzMmfM6cGEn7pJZlqgZbx3Y"}
+      - tokens:   # B 23
+        - {t: "ḏd.n", n: "ḏd.n", tla: "IBUBd7m5S9r6l0QThrhvvzhaqmo"}
+        - {t: "=j", n: "=j", tla: "IBUBd8T4MVlkcEKhixOV0bQQQWs"}
+        - {t: "dp,t", n: "dp.t", tla: "IBUBdze7LNiu1EDHplAh3vffayA"}
+        - {t: "m(w)t", n: "mā́w.at", tla: "IBUBdyaLQHmsVkd1ovKgO5OW4oM"}
+        - {t: "nn", n: "nn", tla: "IBUBd1hA6TRUZkxWr0A6CDEgyWM"}
+        - {t: "ṯzi̯.{t}〈n〉", n: "ṯzj.n", tla: "IBUBd7X1TWyLYEUgpCUXGpiPIbc"}
+        - {t: "=j", n: "=j", tla: "IBUBd8Am1TQgqU4tkmVHCn9DMIQ"}
+        - {t: "jb", n: "jb", tla: "IBUBd3Q1435K5EeyrpSYFKG6nCI"}
+        - {t: "=j", n: "=j", tla: "IBUBd0ecR1lJr0wRo3LDidLmKQQ"}
+        - {t: "sꜣq.〈n〉", n: "sꜣq.n", tla: "IBUBd2A5kE9kTk5tlwL8usQJ8O4"}
+        - {t: "=j", n: "=j", tla: "IBUBdyzWYx6ItEHep75cFqZZsxo"}
+      - tokens:   # B 24
+        - {t: "ḥꜥ(w).pl", n: "ḥꜥw", tla: "IBUBd0KpO1ZYQUJOiYnVaAyeAWg"}
+        - {t: "=j", n: "=j", tla: "IBUBd47fcBwdb0gsive9tuZzoy4"}
+        - {t: "sḏm.n", n: "sḏm.n", tla: "IBUBd5NgSlcG1EsZkKTypxgPxsA"}
+        - {t: "=j", n: "=j", tla: "IBUBdybdHREbqEwVrIAbCW08s6w"}
+        - {t: "ḫrw", n: "ḫrw", tla: "IBUBd5ZjAZqxj0hwrTy4ROydpKg"}
+        - {t: "nmj", n: "nmj", tla: "IBUBd3CMXtvQykrYoYUm4ciA9PU"}
+        - {t: "n", n: "n", tla: "IBUBd6lwf7m92UPwl91GKaWjbyw"}
+        - {t: "mnmn,t", n: "mnmn.t", tla: "IBUBdwmxyanuuUQFmixle60MHVc"}
+      - tokens:   # B 25
+        - {t: "gmḥ.n", n: "gmḥ.n", tla: "IBUBd3pWhdDLIURyoABQWN6zeI8"}
+        - {t: "〈w〉j", n: "wj", tla: "IBUBd20NM2WkBUtXu015akHcyf4"}
+        - {t: "St,tjw.pl", n: "St.tjw", tla: "IBUBd3RJFm3Dx01So4thBVg71q8"}
+        - {t: "{sꜣj}〈sjꜣ〉.n", n: "sjꜣ.n", tla: "IBUBd5kEr1pcxkKWpz6w9QZWnmY"}
+        - {t: "wj", n: "wj", tla: "IBUBdy8RUHcakkBCs9RyFm9vWY4"}
+      - tokens:   # B 26
+        - {t: "mꜥtn", n: "mꜥtn", tla: "IBUBdzWAkNsQE0jZveM7q3XGB1w"}
+        - {t: "jm", n: "jm", tla: "IBUBd101SvIgTUpipFqJE4O5QAU"}
+        - {t: "pꜣu̯", n: "pꜣw", tla: "IBUBdxDeDC1rt0GgrWpxlE7gDpg"}
+        - {t: "wnn", n: "wnn", tla: "IBUBd4860MUER0CWk7QdCQV72pI"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBd7xg2IptVks9vkiXow8ZGVk"}
+        - {t: "Km,t", n: "Kū́m.at", tla: "IBUBd8G4V4haIk4QgapnjLkWDb4"}
+        - {t: "ꜥḥꜥ.n", n: "ꜥḥꜥ.n", tla: "IBUBdW4hibgcQ0cKr4mkZhoHBEc"}
+      - tokens:   # B 27
+        - {t: "rdi̯.n", n: "rdj.n", tla: "IBUBd5a6jsCeIEJmh1lwRJZBvt4"}
+        - {t: "=f", n: "=f", tla: "IBUBd2axHe6Z2UR3ujltnkMFkWE"}
+        - {t: "n", n: "n", tla: "IBUBd29ibnSsIkx6lPyltfpLQcU"}
+        - {t: "=j", n: "=j", tla: "IBUBdzoQsPRDtkaPm7ZbqL37QmY"}
+        - {t: "mw", n: "máw", tla: "IBUBd4RGfICbxELHh62v3ntCvcE"}
+        - {t: "{pzf}〈psi̯.n〉", n: "psj.n", tla: "IBUBd1WQGkXN10mkimEO5PW3CLk"}
+        - {t: "=〈f〉", n: "=f", tla: "IBUBd1QvhcndQUWJtzOWIQUgMgI"}
+        - {t: "n", n: "n", tla: "IBUBd5yY5XdhK0fGtu0QIL77WN0"}
+        - {t: "=j", n: "=j", tla: "IBUBd6pAHZcfpkMNi3JuoQkUhsg"}
+        - {t: "jrt,t", n: "jarā́t.at", tla: "IBUBd4soOywGHUorqu7aaMsIAdE"}
+        - {t: "šmi̯.n", n: "šmj.n", tla: "IBUBdWkcqWQ7Y02wkjN3nQ2yPL8"}
+        - {t: "=j", n: "=j", tla: "IBUBdzEBnwQUvUcloiA1sRXpZFY"}
+      - tokens:   # B 28
+        - {t: "ḥnꜥ", n: "ḥnꜥ", tla: "IBUBdzleuMqkWkyhsUN6nlGwNG8"}
+        - {t: "=f", n: "=f", tla: "IBUBd6qMZ8E8hkdQqeVkWyIrR60"}
+        - {t: "n", n: "n", tla: "IBUBd09do4QgRUn1vOPGQTdSl8E"}
+        - {t: "wḥ{w}〈y,t〉", n: "wḥy.t", tla: "IBUBd48ayy7bwEChirGaQtJTJPY"}
+        - {t: "=f", n: "=f", tla: "IBUBd4ScCfTAt0f6pH9ZWA3pirU"}
+        - {t: "nfr", n: "nfr", tla: "IBUBd6hNJJkgJ0Qtkg3E6YQSEDs"}
+        - {t: "jr{r}i̯.t.n", n: "jrj.t.n", tla: "IBUBd9bvq8pY7kLzpi7NWJmuNK4"}
+        - {t: "=sn", n: "=sn", tla: "IBUBd0kQstOxVkzXkWzGjhoj4GQ"}
+        - {t: "〈n〉", n: "n", tla: "IBUBd4GetbjQQUAvqjwHNb6X5VA"}
+        - {t: "=〈j〉", n: "=j", tla: "IBUBdWLsHjpgsEoyuwGOgCi4XuI"}
+  - id: abroad
+    title: "In Retenu: the ruler takes him in and asks why he came"
+    first: 28
+    vocalization:
+      "ránp.at": "Coptic ⲣⲟⲙⲡⲉ rompe, 'year': a stressed short a in a closed syllable (Coptic o); the vowel of the ending, reduced to e in Coptic, is written a"
+      "gás": "Coptic ϭⲟⲥ čos, 'half': a stressed short a in a closed syllable (Coptic o)"
+      "ẖā́naw": "Coptic ϩⲟⲩⲛ houn, 'inside', the same word as the Residence, the king's 'inside': a long stressed ā; the first vowel and the ending follow the reconstruction çaːnaw given in Wikipedia, 'Egyptian language', revision 1393228701"
+      "ẖī́.t": "Coptic ϩⲏ hē, 'belly' (ϩⲏⲧ= before a suffix): a long stressed vowel; Coptic ē can go back to ū or, in some settings, to ī, and ī here is a choice, not a finding"
+      "ḥir": "Coptic ϩⲓ hi, 'on': the vowel i; unstressed, as a preposition"
+      "rín": "Coptic ⲣⲁⲛ ran, 'name' (ⲣⲓⲛ= before a suffix): Coptic a in a closed syllable from an earlier i"
+      "nā́ṯar": "Coptic ⲛⲟⲩⲧⲉ noute, 'god': a long stressed ā, the usual source of Coptic ou after n; the second vowel, reduced to e in Coptic, follows the reconstruction naːcar given in Wikipedia, 'Egyptian language', revision 1393228701"
+    lines:
+      - tokens:   # B 28
+        - {t: "rdi̯.n", n: "rdj.n", tla: "IBUBdw7QdmD4SUuDrz8s1w4bpRE"}
+        - {t: "wj", n: "wj", tla: "IBUBdzISEbuiWkWqi256QzHe7x0"}
+        - {t: "ḫꜣs,t", n: "ḫꜣs.t", tla: "IBUBdWcLjGuvk0OXkAc33e1Qrno"}
+        - {t: "n", n: "n", tla: "IBUBdzONsJalIEnQrn9AZuD2iWE"}
+      - tokens:   # B 29
+        - {t: "ḫꜣs,t", n: "ḫꜣs.t", tla: "IBUBd7I8WKfyR0JEu1G9KWnuyLU"}
+        - {t: "fḫ.n", n: "fḫ.n", tla: "IBUBd7RKSQcEX03XhJYNttbWiPo"}
+        - {t: "=j", n: "=j", tla: "IBUBdzWwtsLSxUyhkeMCQ7EHQaA"}
+        - {t: "r", n: "r", tla: "IBUBdWXEnVktyUJCgErWjTw34UE"}
+        - {t: "Kp〈ny〉", n: "Kpny", tla: "IBUBd7p1WCk6WUHsiGGXfmY1xkQ"}
+        - {t: "ḥzi̯.n", n: "ḥzj.n", tla: "IBUBd1BAWlPZW0Tjpin4T2bmjOs"}
+        - {t: "=j", n: "=j", tla: "IBUBd1oX7jcseE67t4oWdXFMQX0"}
+        - {t: "r", n: "r", tla: "IBUBd6wEV1Pzf087hzh1TLgZHWQ"}
+        - {t: "Q~d~nw~m", n: "qdnwm", tla: "IBUBd0LvIWEJikiYi8576XWSjQ4"}
+        - {t: "jri̯.n", n: "jrj.n", tla: "IBUBd6PETMmlu0yAtJMB28vteYI"}
+        - {t: "=j", n: "=j", tla: "IBUBd4tVDnsHL010tcGlcFY4c6Q"}
+      - tokens:   # B 30
+        - {t: "rnp,t", n: "ránp.at", tla: "IBUBd5LYS2nJw0MRsyZyepWj2lA"}
+        - {t: "1", n: "wꜥ.t", tla: "IBUBdxCL9NKiD0W1iElAhiUTteg"}
+        - {t: "gs", n: "gás", tla: "IBUBdwtayIoYWE0rpliWz2uGVec"}
+        - {t: "jm", n: "jm", tla: "IBUBdwsT6WB7Vkwmn2CdtOhwWWE"}
+        - {t: "jni̯.〈n〉", n: "jnj.n", tla: "IBUBd6G3liR3aktXjyFabP8Hjc0"}
+        - {t: "wj", n: "wj", tla: "IBUBdQqS0CIygUF6i2ji2v5Wg24"}
+        - {t: "ꜥ~m~mw{~zꜣ}~nn~šj", n: "ꜥmmw-nnšj", tla: "IBUBdzpDrJb7jEudpmWtzkSiRss"}
+        - {t: "ḥqꜣ", n: "ḥqꜣ", tla: "IBUBdWc6kKm6h0KTnZnNmDPBYeo"}
+        - {t: "pw", n: "pw", tla: "IBUBd7cNWvw87045qEH9EDMDQO8"}
+      - tokens:   # B 31
+        - {t: "n", n: "n", tla: "IBUBdQIeLia6r0LGikVyw8qhQhk"}
+        - {t: "〈R〉tnw-ḥr,(j)t", n: "Rtnw-ḥr.jt", tla: "IBUBdzGAmknKmEnEmpYvu6BiLqQ"}
+        - {t: "ḏd", n: "ḏd", tla: "IBUBd6VxB0bSZ0Q0jUEqoTdoT2I"}
+        - {t: "=f", n: "=f", tla: "IBUBdzdGD2h9nkIUkzgjZvGf9kc"}
+        - {t: "n", n: "n", tla: "IBUBdzsoFJHQBkVLpJOtW1zWsyw"}
+        - {t: "=j", n: "=j", tla: "IBUBd4Jueo6GD0ePj75ivuIvd8s"}
+        - {t: "nfr", n: "nfr", tla: "IBUBd01Um3wAAk4AhJzGw0r5vlA"}
+        - {t: "tw", n: "tw", tla: "IBUBdQOfcV0OY0Bav2XDWIBSs4M"}
+        - {t: "ḥnꜥ", n: "ḥnꜥ", tla: "IBUBd9EmFzQhZUMLjzC5WaZxWpM"}
+        - {t: "=j", n: "=j", tla: "IBUBdQJjg9O50kUkirksdMCeksE"}
+        - {t: "sḏm", n: "sḏm", tla: "IBUBdyAGndidLEDRkz6E3drnhwc"}
+        - {t: "=k", n: "=k", tla: "IBUBdzm47JZWsU8YsHWvkuT8JMI"}
+      - tokens:   # B 32
+        - {t: "rʾ-n-Km,t", n: "rʾ-n-Km.t", tla: "IBUBd7IxcFVbsUuVgkdYKDVMrlM"}
+        - {t: "ḏd.n", n: "ḏd.n", tla: "IBUBd3FxiDqOtUq6g3d4kI86lnE"}
+        - {t: "=f", n: "=f", tla: "IBUBdw2Vg6aAE0bsiTWG2y28ZGA"}
+        - {t: "nn", n: "nn", tla: "IBUBdxWxL3f9WUl2u1TCs8Dsvas"}
+        - {t: "rḫ.n", n: "rḫ.n", tla: "IBUBd137hgZ8lkUhtw9fSjNbw8I"}
+        - {t: "=f", n: "=f", tla: "IBUBd2FQHEywbULhlqb43MvU0Xs"}
+        - {t: "qd", n: "qd", tla: "IBUBd2GNbaJUGUG6sX5nxXQaaaQ"}
+        - {t: "=j", n: "=j", tla: "IBUBdyHidnO3aERwtbkEs3Qr31s"}
+        - {t: "sḏm.n", n: "sḏm.n", tla: "IBUBd6WDiNy1kkCGlDvweZYySYM"}
+        - {t: "=f", n: "=f", tla: "IBUBd01w6szyPEkjnaqZ7a9k5rQ"}
+      - tokens:   # B 33
+        - {t: "šsꜣ", n: "šsꜣ", tla: "IBUBd7Wr23mz9ENWoNUtAc5DSXI"}
+        - {t: "=j", n: "=j", tla: "IBUBd7Q2Q4rX1E6uoi09TJ2Aggw"}
+        - {t: "mt〈r〉.n", n: "mtr.n", tla: "IBUBd22pZagO7ECVt5FJx4IWmOo"}
+        - {t: "wj", n: "wj", tla: "IBUBd445bP5GsUQQr09G7mUXyfg"}
+        - {t: "r(m)ṯ.pl-Km,t", n: "rmṯ.w-Km.t", tla: "IBUBdxR0rAtrskuSjAQ31dFjpxc"}
+      - tokens:   # B 34
+        - {t: "n,tjw.pl", n: "n.tjw", tla: "IBUBdx1SHvqkfEHcuDjyRtoxglA"}
+        - {t: "jm", n: "jm", tla: "IBUBd6ACknuIq08wj2AgF66ltjY"}
+        - {t: "ḥnꜥ", n: "ḥnꜥ", tla: "IBUBd0pSWtr7wEy2kjIl6EUjdII"}
+        - {t: "=f", n: "=f", tla: "IBUBd2EHt6THPkf1v2ADygRT41U"}
+        - {t: "ꜥḥꜥ.n", n: "ꜥḥꜥ.n", tla: "IBUBdQiSldQgXUJWlrlIDldYvJc"}
+        - {t: "ḏd.n", n: "ḏd.n", tla: "IBUBd0j7lv2DiEvSihbAZ0rOVyA"}
+        - {t: "=f", n: "=f", tla: "IBUBd6wmTUrAm0wtlWzCo0ZPzxk"}
+        - {t: "n", n: "n", tla: "IBUBdWQylD9vnESBtgLZQ81Hios"}
+        - {t: "=j", n: "=j", tla: "IBUBd7rHpWM0W0KHnLVN1xxPZr8"}
+        - {t: "pḥ.n", n: "pḥ.n", tla: "IBUBd0VMv255QUQTsBeYd92daps"}
+        - {t: "=k", n: "=k", tla: "IBUBdWVJB1lanEvLvpg4ad8IFII"}
+        - {t: "nn", n: "nn", tla: "IBUBdz7X0tyQ80bfgSr4WKWgmYg"}
+      - tokens:   # B 35
+        - {t: "ḥr-{m}〈zj〉-jšst{pw}", n: "ḥr-zj-jšst", tla: "IBUBdxE8UWgt7EkQqbsPWpWPqhU"}
+        - {t: "jn-jw", n: "jn-jw", tla: "IBUBd3aJGYquDUjuj1ra0fIIOaY"}
+        - {t: "wn", n: "wn", tla: "IBUBd0aAC1F0ekrBmNzYqnJpnT8"}
+        - {t: "ḫpr,t", n: "ḫpr.t", tla: "IBUBdzHSW0xhXUlbk2xvL2nAqVM"}
+        - {t: "m", n: "m", tla: "IBUBd3wrbSRshEZsk8o9HulQsfM"}
+      - tokens:   # B 36
+        - {t: "ẖnw", n: "ẖā́naw", tla: "IBUBd3btcyIVWkOSnnXfXEkNNeo"}
+        - {t: "〈ꜥḥꜥ.n〉", n: "ꜥḥꜥ.n", tla: "IBUBd7AIpBepqUUKlii5BSa8na0"}
+        - {t: "〈ḏd.n〉", n: "ḏd.n", tla: "IBUBd0Gjx1spzEB1lEwNRw9O76A"}
+        - {t: "=〈j〉", n: "=j", tla: "IBUBd2CJSO27gUwiun2cxLwBXt0"}
+        - {t: "〈n〉", n: "n", tla: "IBUBd5w4jz3z3EoSqYWQKsQ6Vd0"}
+        - {t: "=〈f〉", n: "=f", tla: "IBUBd7lzXrfxzkGUuXlGGZGLO8Q"}
+        - {t: "n(j)swt-bj,tj", n: "njswt-bj.tj", tla: "IBUBd19UFmVKIEfWtn5mMnCEjOg"}
+        - {t: "Sḥtp-jb-rꜥw", n: "Sḥtp-jb-rꜥw", tla: "IBUBdxc0nfBrSEfcq9KECq5qnBk"}
+        - {t: "〈pw〉", n: "pw", tla: "IBUBd6jfWv2CUE5ckWCkNmPJrBM"}
+        - {t: "wḏꜣ.w", n: "wḏꜣ.w", tla: "IBUBdyB69QlPK0vkhY6A2hXUPpw"}
+        - {t: "r", n: "r", tla: "IBUBd44Tis5bAEK2vyQ0YGyBeko"}
+        - {t: "ꜣḫ,t", n: "ꜣḫ.t", tla: "IBUBdxjvYAh17Unqkcrxdr7N5HU"}
+      - tokens:   # B 37
+        - {t: "n", n: "n", tla: "IBUBd0HObonvo0ZgqUVzQ1p8r3U"}
+        - {t: "rḫ.n", n: "rḫ.n", tla: "IBUBd46vtN9SLkI6tD83Iq45Jbs"}
+        - {t: "=tw", n: "=tw", tla: "IBUBdyQpsoKbd0Q5k3UVmjTWOPE"}
+        - {t: "ḫpr.t.pl", n: "ḫpr.wt", tla: "IBUBdwjTPAjC1ktNpnW1cZdOWkE"}
+        - {t: "ḥr", n: "ḥr", tla: "IBUBd7cdoLHBjksOmNGEnjnBKSc"}
+        - {t: "=s", n: "=s", tla: "IBUBd8TOYNNQektjqjVIWyDulb8"}
+        - {t: "ḏd.n", n: "ḏd.n", tla: "IBUBd9BQeGXa0EM3vUAsdjaZtgg"}
+        - {t: "=j", n: "=j", tla: "IBUBd5BFPPved08rmOUMEi9vUxY"}
+        - {t: "swt", n: "swt", tla: "IBUBd3oXqhTpCUYQvxKHyKUWQss"}
+        - {t: "m", n: "m", tla: "IBUBdWCqswRQJ0JPlxIWEPbqeEM"}
+        - {t: "jwms", n: "jwms", tla: "IBUBdzqp7PFnXUBKvibMsZTWD9I"}
+      - tokens:   # B 38
+        - {t: "⸢jji̯⸣.n", n: "jjj.n", tla: "IBUBd2y9XSTIGUJYsOGQiLjuJ9A"}
+        - {t: "=j", n: "=j", tla: "IBUBdyTyRKMVskfotmeHRmeG3as"}
+        - {t: "m", n: "m", tla: "IBUBdwgUc62M0U3mocQZzxPYcyA"}
+        - {t: "mšꜥ", n: "mšꜥ", tla: "IBUBd3WIuavNO0fJqoFXjEUCSpo"}
+        - {t: "{tꜣ}〈n〉", n: "n", tla: "IBUBdwqG8NcEhEQ7oPL9elK0bJ8"}
+        - {t: "tꜣ", n: "tꜣ", tla: "IBUBd27vkQCRu0mkskWqUrq1CR0"}
+        - {t: "Tmḥ.pl", n: "Tmḥ.w", tla: "IBUBd0vHsDZElUnckpv8FSG5IAY"}
+        - {t: "wḥm", n: "wḥm", tla: "IBUBd7WFhfsmBE5ErNOqz0NvMQA"}
+        - {t: "=tw", n: "=tw", tla: "IBUBdxAnpQ1Ggk7PsJdQ4Lt182Q"}
+        - {t: "n", n: "n", tla: "IBUBd4rgMbZNSkBSqW42dVDrgN8"}
+        - {t: "=j", n: "=j", tla: "IBUBd8hooHOeMEXrtBQxfhtZKpE"}
+        - {t: "〈st〉", n: "st", tla: "IBUBd2atzqJQ4UNpmWY4bZh4YJY"}
+        - {t: "jb", n: "jb", tla: "IBUBdQss59Qmpkq7j8IQOTMAcV4"}
+        - {t: "=j", n: "=j", tla: "IBUBd4aSbaG0IUmpkPP3vqbKPos"}
+      - tokens:   # B 39
+        - {t: "ꜣd.w", n: "ꜣd.w", tla: "IBUBd8BsdgnYF04ikiOWqO7l160"}
+        - {t: "ḥꜣ,tj", n: "ḥꜣ.tj", tla: "IBUBd0RaHiC5GE3hji3v4SWEPz8"}
+        - {t: "=j", n: "=j", tla: "IBUBd1fGMKsLiEZRiYoZ5SaxDcY"}
+        - {t: "n", n: "n", tla: "IBUBdQCyFi5muEbcmV11A1sE118"}
+        - {t: "ntf", n: "ntf", tla: "IBUBd1etcPKHJkCqofZ6o91SVqM"}
+        - {t: "m", n: "m", tla: "IBUBd7vfxg8bNkv9l0fIDroTdTo"}
+        - {t: "ẖ,t", n: "ẖī́.t", tla: "IBUBd4gXhQkWOUWRgPderXhXnrg"}
+        - {t: "=j", n: "=j", tla: "IBUBd9AhKQUy9knJjOFMC7vSWIw"}
+        - {t: "⸢jni̯⸣.n", n: "jnj.n", tla: "IBUBd9yYVDy1XU70tl4CrwKs8QA"}
+        - {t: "=f", n: "=f", tla: "IBUBd93kVtqcWUdrsDbQTCycXqo"}
+      - tokens:   # B 40
+        - {t: "wj", n: "wj", tla: "IBUBd9qa4BYDykgOrMXp6pSPRcU"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBd7CTwFe8o0bVjggkm0KpsnM"}
+        - {t: "wꜣ,t{pl}", n: "wꜣ.t", tla: "IBUBdW7kYnRlFUxdkAdKf6MNYrs"}
+        - {t: "wꜥr,t", n: "wꜥr.t", tla: "IBUBd2bqqLVBaEoerA0upy91Ad4"}
+        - {t: "n", n: "n", tla: "IBUBdyQRnD1x90RFqMExDdHdRNM"}
+        - {t: "wfꜣ.t〈w〉", n: "wfꜣ.tw", tla: "IBUBd1ClteIZgk0PsoqgF2lScNw"}
+        - {t: "=j", n: "=j", tla: "IBUBdwbr6t59NEEYpePEw5zkUDk"}
+        - {t: "n", n: "n", tla: "IBUBdxmHSBMuaUKJujE41CYGjx8"}
+        - {t: "psg", n: "psg", tla: "IBUBdWweiTGfCklNrFnHqrlo7s0"}
+        - {t: "=[tw]", n: "=tw", tla: "IBUBdWQkzH9GUEdaiqeqtwijQOk"}
+      - tokens:   # B 41
+        - {t: "[r]", n: "r", tla: "IBUBd6Ll2ZDTD0SJrmbB3twgqPY"}
+        - {t: "[ḥr]", n: "ḥr", tla: "IBUBdQqwpD8oCU4Zk2jn9H4m2h0"}
+        - {t: "=j", n: "=j", tla: "IBUBd6Xfxwl3ZERDrmIABXt7pJ4"}
+        - {t: "n", n: "n", tla: "IBUBd3B3jlelCEFqhIRpuYrW8KE"}
+        - {t: "sḏm", n: "sḏm", tla: "IBUBdxF9KLh7GU0dobcrBDWeYNc"}
+        - {t: "=〈j〉", n: "=j", tla: "IBUBd1uEHH7rfkF4hUk0wYjeU7E"}
+        - {t: "ṯ(ꜣ)z-ḥwrw", n: "ṯꜣz-ḥwrw", tla: "IBUBdxcnVpOpO0ASjg8PenG74a8"}
+        - {t: "n", n: "n", tla: "IBUBd3n0qwQznEfJvbZdbTOs5W8"}
+        - {t: "sḏm", n: "sḏm", tla: "IBUBdWjx1y4hWkI5hqs8bhfN5ic"}
+        - {t: "=tw", n: "=tw", tla: "IBUBdwh7Q6aTVUmrotlAaa2Z6M0"}
+        - {t: "rn", n: "rín", tla: "IBUBd7aTocFlnUUavKDh1DdcFPk"}
+        - {t: "=j", n: "=j", tla: "IBUBd6CNYACNe0ghqYIhsqCRupI"}
+        - {t: "m", n: "m", tla: "IBUBd766SQv2nELUqApLDadzhKo"}
+        - {t: "rʾ", n: "rʾ", tla: "IBUBdwPxdLdTCkOwkUBtNGHiWME"}
+      - tokens:   # B 42
+        - {t: "wḥm,w", n: "wḥm.w", tla: "IBUBdW6YnBTWzE7LvaObkWSGwLU"}
+        - {t: "n", n: "n", tla: "IBUBdQ2z4I7QNk5ki4O0vw1O0uU"}
+        - {t: "rḫ", n: "rḫ", tla: "IBUBd0KAFcbQIkPqjKHq5XhTGwk"}
+        - {t: "=j", n: "=j", tla: "IBUBd8bRfUuTXE33vBMju6uB5sA"}
+        - {t: "jni̯", n: "jnj", tla: "IBUBd1I7HA24fEkTnD6WcVHtPlI"}
+        - {t: "wj", n: "wj", tla: "IBUBdzsKV9doWkjTmRQ0XB8gczs"}
+        - {t: "r", n: "r", tla: "IBUBd5kjctBCA0omh2AVlHSF4i4"}
+        - {t: "ḫꜣs,t", n: "ḫꜣs.t", tla: "IBUBd7Z1izsuI0Rdq1aMAEHMo7U"}
+        - {t: "tn", n: "tn", tla: "IBUBdQrTQSUIz0EQsYuWxqFguVA"}
+      - tokens:   # B 43
+        - {t: "jw", n: "jw", tla: "IBUBd0nVRijq7UvmjYTuYNAf7xs"}
+        - {t: "mj", n: "mj", tla: "IBUBd3Lo3otOK0r2pbPEXOhp1rM"}
+        - {t: "sḫr", n: "sḫr", tla: "IBUBd1Z33BUfQ0XngkvsiA1Rufg"}
+        - {t: "nṯr", n: "nā́ṯar", tla: "IBUBd3rpS3kiBkd1rQanKc6Hbwk"}
+  - id: prayer
+    title: "The prayer: to go home and be buried where he was born"
+    first: 147
+    vocalization:
+      "nā́ṯar": "Coptic ⲛⲟⲩⲧⲉ noute, 'god': a long stressed ā, the usual source of Coptic ou after n; the second vowel, reduced to e in Coptic, follows the reconstruction naːcar given in Wikipedia, 'Egyptian language', revision 1393228701"
+      "ẖā́naw": "Coptic ϩⲟⲩⲛ houn, 'inside', the same word as the Residence, the king's 'inside': a long stressed ā; the first vowel and the ending follow the reconstruction çaːnaw given in Wikipedia, 'Egyptian language', revision 1393228701"
+      "janák": "Coptic ⲁⲛⲟⲕ anok, 'I': stress on a short a in the second syllable (Coptic o)"
+      "níb": "Coptic ⲛⲓⲙ nim, 'every': the vowel i; the change of b to m is later. Wiktionary, 'nb', reconstructs a long ī (ˈniːbuw) and an early short form nib; the short form is used here"
+      "táꜣ": "Coptic ⲧⲟ to, 'land': a stressed a (Coptic o); the ꜣ, lost in Coptic, is kept as a consonant"
+      "ꜥā́naḫ": "Coptic ⲱⲛϩ ōnh, 'to live' (infinitive): a long stressed ā (Coptic ō); the second vowel follows the reconstruction ˈʕaːnaχ given in Wiktionary, 'ꜥnḫ'"
+      "ḥir": "Coptic ϩⲓ hi, 'on': the vowel i; unstressed, as a preposition"
+      "Kū́m.at": "Coptic ⲕⲏⲙⲉ kēme, 'Egypt': a long stressed vowel; ū, the usual source of Coptic ē, and the ending follow the reconstruction ˈkuːmat given in Wiktionary, 'kmt', after Loprieno"
+    lines:
+      - tokens:   # B 147
+        - {t: "ḫr", n: "ḫr", tla: "IBUBd5MWmokv2UWto39r807b4Jg"}
+        - {t: "jri̯.n", n: "jrj.n", tla: "IBUBd3qDXbOKpUhgrRAARdnRp9c"}
+      - tokens:   # B 148
+        - {t: "nṯr", n: "nā́ṯar", tla: "IBUBd1FYKws1aEOOuoW2y4WEk0o"}
+        - {t: "〈nn〉", n: "nn", tla: "IBUBdwlnv4VWckF3vb0ugzh9uNI"}
+        - {t: "r", n: "r", tla: "IBUBd16UEkyE7k3FhEO8QRTbcVA"}
+        - {t: "ḥtp", n: "ḥtp", tla: "IBUBd7WBMvgdAkNtqNv8DXiRYFw"}
+        - {t: "n", n: "n", tla: "IBUBdxnurpKSk0GXllm3XQRei18"}
+        - {t: "ṯzi̯.n", n: "ṯzj.n", tla: "IBUBdwyEbdqCWUFGlgCy0AWnlpI"}
+        - {t: "=f", n: "=f", tla: "IBUBd1Whv1YZPUpTlxdUicfC8A4"}
+        - {t: "jm", n: "jm", tla: "IBUBd6SLZoDbrEu5treH5pweq4c"}
+        - {t: "=f", n: "=f", tla: "IBUBdwlISBd0wEKYiNXMDrim71c"}
+        - {t: "thi̯.n", n: "thj.n", tla: "IBUBd9Q0IUk20kCIp4q05fidWOE"}
+        - {t: "=f", n: "=f", tla: "IBUBd17Sl6JRhUZ0jjOKPFVqhnk"}
+        - {t: "r", n: "r", tla: "IBUBdycah3v5tUYOhYWX2hzhU7g"}
+      - tokens:   # B 149
+        - {t: "k(y).t", n: "ky.t", tla: "IBUBd6r5kPaUzk2Tm9siliuh0n0"}
+        - {t: "ḫꜣs,t", n: "ḫꜣs.t", tla: "IBUBd3ST9bQyFELahMd1zohs85I"}
+        - {t: "jw", n: "jw", tla: "IBUBd85IFr5hyU3aiwW2cq7skO8"}
+        - {t: "mjn", n: "mjn", tla: "IBUBd3NZrNEpIkRXkNR5ywje5zI"}
+        - {t: "jb", n: "jb", tla: "IBUBd636a1WAWUJNuM3fZnWyQas"}
+        - {t: "=f", n: "=f", tla: "IBUBd2QAFQhIm0n4vXjf0QVdJVM"}
+        - {t: "jꜥi̯", n: "jꜥj", tla: "IBUBdWJV2RljK0W4l3OxiiNaLI8"}
+        - {t: "wꜥr", n: "wꜥr", tla: "IBUBd0tx9tQvo0OuseSlvwrA8ug"}
+        - {t: "wꜥr", n: "wꜥr", tla: "IBUBd3BX0IixWk1Fp7xNeAmm9Dw"}
+      - tokens:   # B 150
+        - {t: "n", n: "n", tla: "IBUBd0s1npo0rkdpulqCB3TYz7o"}
+        - {t: "hꜣw", n: "hꜣw", tla: "IBUBdxBEQEWEG0Qgu6ez8Nt9Rus"}
+        - {t: "=f", n: "=f", tla: "IBUBd1JvJAyagEganHCkz41ffZE"}
+        - {t: "jw", n: "jw", tla: "IBUBdxuNyQj1FEfSn5TYWhHM7oo"}
+        - {t: "mtr", n: "mtr", tla: "IBUBd48PMXPFMEmUjdzLIAUbfb8"}
+        - {t: "=j", n: "=j", tla: "IBUBd6zWmsOwXkipiiz1ul5RFWA"}
+        - {t: "m", n: "m", tla: "IBUBd2NdrxEpM0MRvhOrGU9dGy4"}
+        - {t: "ẖnw", n: "ẖā́naw", tla: "IBUBd96Nk9wFNUiqtqemb1BW4EU"}
+      - tokens:   # B 151
+        - {t: "zꜣꜣ", n: "zꜣꜣ", tla: "IBUBd62a5A5IIEFFlytcfmDcDfc"}
+        - {t: "zꜣꜣ,y", n: "zꜣꜣ.y", tla: "IBUBdQbQQrLjY0xvpCGbxRgzIiM"}
+        - {t: "n", n: "n", tla: "IBUBd8XD58kQcEW0tClvWFqCoHg"}
+        - {t: "ḥqr", n: "ḥqr", tla: "IBUBd5oeZ6Mwd0WgsseM4DDrDjI"}
+        - {t: "jw", n: "jw", tla: "IBUBdyNr6YmJWkpgn5GJFbTOCSc"}
+        - {t: "=j", n: "=j", tla: "IBUBd2jqKF9qH0FyimWlW6VFEmM"}
+        - {t: "((di̯))", n: "dj", tla: "IBUBd4w9tmRglk4zo1HRNnyQ174"}
+        - {t: "=((j))", n: "=j", tla: "IBUBd1eGQMsU1UuKre7Bq2AitmE"}
+        - {t: "tʾ", n: "tʾ", tla: "IBUBd3GXaINa2EMbrfAcvuDSZ0w"}
+        - {t: "n", n: "n", tla: "IBUBd6rpnwMNbkQvinbWQmePWDc"}
+        - {t: "gs,y", n: "gs.y", tla: "IBUBdxZyKYNIVkwtr2pmuZk1hFs"}
+      - tokens:   # B 152
+        - {t: "rww", n: "rww", tla: "IBUBd9avQlKmrEA8mcDaVPBWrj4"}
+        - {t: "z", n: "z", tla: "IBUBd7ldulfOfUGWjNEudX6fDcg"}
+        - {t: "tꜣ", n: "tꜣ", tla: "IBYAkUfS6Wji00oEjrBlOn7Hlcs"}
+        - {t: "=f", n: "=f", tla: "IBUBd4QMFn52L0ZimuKAnaxDJNo"}
+        - {t: "n", n: "n", tla: "IBUBd1wbb4qwU0fnuZ1xIcepWt0"}
+        - {t: "ḥꜣ,yt", n: "ḥꜣ.yt", tla: "IBUBd56prMmQ3kDFv2PvO58ksJg"}
+      - tokens:   # B 153
+        - {t: "jnk", n: "janák", tla: "IBUBdzgRsdmULkuWrRpMvUabp7M"}
+        - {t: "ḥḏ,t", n: "ḥḏ.t", tla: "IBUBd6jlGClUWkQji28bTlNXSsM"}
+        - {t: "pꜣq,t", n: "pꜣq.t", tla: "IBUBdyGjRFK0RUE6oepujBzbaM4"}
+      - tokens:   # B 154
+        - {t: "btꜣ", n: "btꜣ", tla: "IBUBdQ3fXwgQb0NFpFpSuwcd6dc"}
+        - {t: "z", n: "z", tla: "IBUBd5LzDCQRBUByjdz2j5dM3SU"}
+        - {t: "n", n: "n", tla: "IBUBd7vdPKa2r0JioOfXuNHvMzM"}
+        - {t: "gꜣ,w", n: "gꜣ.w", tla: "IBUBd6QeikUHU0tonRQqRF6VskE"}
+        - {t: "hꜣb", n: "hꜣb", tla: "IBUBd1JdxlbTY0MjgcbOfaaw1Tg"}
+        - {t: "=f", n: "=f", tla: "IBUBd9jrWESMI0p4hWW2jAuVpbY"}
+        - {t: "jnk", n: "janák", tla: "IBUBd6Hi0Hd9rkzHvHdLS3nbjME"}
+      - tokens:   # B 155
+        - {t: "ꜥšꜣ", n: "ꜥšꜣ", tla: "IBUBd3Sqz2I9DEoLlju1AmIxWXo"}
+        - {t: "mr,t.pl", n: "mr.wt", tla: "IBUBdwWTsLKChkuDrSW5WCKykMw"}
+        - {t: "nfr", n: "nfr", tla: "IBUBdWktQ7yf3UVgiMJBKwH5YuY"}
+        - {t: "pr(,w)", n: "pr.w", tla: "IBUBd9AkXZwslUDrpt8vWesb1CU"}
+        - {t: "=j", n: "=j", tla: "IBUBdWjScnzgAk2fkUWgag5WCzE"}
+        - {t: "wsḫ", n: "wsḫ", tla: "IBUBd5z9mtHmUElFhm48iDaeOhQ"}
+        - {t: "s,t", n: "s.t", tla: "IBUBdyXOGC37zUSGgbpIcwhW5Js"}
+        - {t: "=j", n: "=j", tla: "IBUBd3Dnjatf70Istaab0EgOWqI"}
+      - tokens:   # B 156
+        - {t: "sḫꜣ,w{y}", n: "sḫꜣ.w", tla: "IBUBd6DmaFD2dkaziLDhzdd87T4"}
+        - {t: "=j", n: "=j", tla: "IBUBd1C4P8C0ZExbqnuMWTuAizk"}
+        - {t: "m", n: "m", tla: "IBUBd4MF2Z1RX0QhlM9tXgi3nJk"}
+        - {t: "ꜥḥ", n: "ꜥḥ", tla: "IBUBd4jTJX3JJkp1pvPvWigHbKA"}
+        - {t: "nṯr{pl}", n: "nā́ṯar", tla: "IBUBd4OuBO2Q6kYxnXpzrSsHOho"}
+        - {t: "nb", n: "níb", tla: "IBUBd4YTtiP4D0SnkjX8rQjkgnU"}
+        - {t: "šꜣ", n: "šꜣ", tla: "IBUBdwEQtGUdZEoStNMVB6SJTag"}
+        - {t: "wꜥr,t", n: "wꜥr.t", tla: "IBUBd4FHQJsAy0PlmCNmdynzSPE"}
+      - tokens:   # B 157
+        - {t: "tn", n: "tn", tla: "IBUBdzByU6n34UjGkFvMIGX4J9o"}
+        - {t: "ḥtp", n: "ḥtp", tla: "IBUBdzVDULD8Ak2lqS3ypHCsDZk"}
+        - {t: "=k", n: "=k", tla: "IBUBd5PaFbmiskkPotHmKlOjlF4"}
+        - {t: "di̯", n: "dj", tla: "IBUBdxG4jD2efk5dpa6uYKf5eW8"}
+        - {t: "=k", n: "=k", tla: "IBUBd50hJez6D04nl5MIm6lRdxU"}
+        - {t: "wj", n: "wj", tla: "IBUBd5yWfGffW03DhSJjz01zDXc"}
+        - {t: "r", n: "r", tla: "IBUBdxTalUNvp020qxA9vNuISaI"}
+        - {t: "ẖnw", n: "ẖā́naw", tla: "IBUBd3HxfWdeVELsmgsKWRRuJts"}
+        - {t: "smwn", n: "smwn", tla: "IBUBd6MUYy0sa0TbiZmIv03IWtY"}
+        - {t: "=k", n: "=k", tla: "IBUBd3APes4RA0inpMdoFSGKisI"}
+      - tokens:   # B 158
+        - {t: "r", n: "r", tla: "IBUBd56myfbGg0EGqYhfwhTVcKk"}
+        - {t: "rdi̯.t", n: "rdj.t", tla: "IBUBdWWrfGEWKUeisA9bvIyRHQI"}
+        - {t: "mꜣ", n: "mꜣ", tla: "IBUBdxrcRG4ya0gFpJPaHL5DKdA"}
+        - {t: "=j", n: "=j", tla: "IBUBd2TGU7jOQUyIiTsTSmf4AB8"}
+        - {t: "bw", n: "bw", tla: "IBUBdyf8y0Vc50rhkGXh1RYwM00"}
+        - {t: "wršu̯.w", n: "wršw.w", tla: "IBUBd8gamQu9M0YphqUrIp1gPRI"}
+        - {t: "jb", n: "jb", tla: "IBUBd6ZC3kp6nULCp8FpoTKsRnc"}
+        - {t: "=j", n: "=j", tla: "IBUBdwqFcapCukc3uNHkYE0J6Js"}
+        - {t: "jm", n: "jm", tla: "IBUBd6pZZ7xK10dhg9gFmu4f4Rg"}
+      - tokens:   # B 159
+        - {t: "ptr", n: "ptr", tla: "IBUBdyWteqrSrU4CvkUo0Jrz5pY"}
+        - {t: "wr.t", n: "wr.t", tla: "IBUBd1E6IYxUQ0QhvLtpd8k0s5I"}
+        - {t: "r", n: "r", tla: "IBUBdyFCwAhP2UDXuF2wyGQuMD8"}
+        - {t: "ꜥb,t-ẖꜣ,t", n: "ꜥb.t-ẖꜣ.t", tla: "IBUBd5oqkg8yBUMgoKc2DnfCYos"}
+        - {t: "=j", n: "=j", tla: "IBUBd1Hs5Y3zLUhqoSow4CFQQ60"}
+        - {t: "m", n: "m", tla: "IBUBd8P03paackn3pnlEfiWvJZ8"}
+        - {t: "tꜣ", n: "táꜣ", tla: "IBUBd3BlPGKbnUyQncznu5FE3VQ"}
+        - {t: "msi̯.kw", n: "msj.kw", tla: "IBUBd6DzEEn4T0sBppBwDJg7DdU"}
+      - tokens:   # B 160
+        - {t: "jm", n: "jm", tla: "IBUBdQIdpQC1skHxsjGfpItGPQg"}
+        - {t: "=f", n: "=f", tla: "IBUBdyGkQsqxKkgmpPosPtkI1Xc"}
+        - {t: "mj-m-sꜣ", n: "mj-m-sꜣ", tla: "IBUBdQsOj9wsu0QImivOwtSm3d0"}
+        - {t: "pw", n: "pw", tla: "IBUBdz8AnRTdW0IpiPmVJkiWyxY"}
+        - {t: "ḫpr", n: "ḫpr", tla: "IBUBd8ql3uucKkIHrge00sOQPsM"}
+        - {t: "zp-nfr", n: "zp-nfr", tla: "IBUBdyvfR1X5EUjeneCNHyHf6z8"}
+        - {t: "di̯", n: "dj", tla: "IBUBd1RhnhzfuEE8hnZPv2jeNpE"}
+        - {t: "n", n: "n", tla: "IBUBdWDJ2nZvcUHWubLo1bGb6Pg"}
+        - {t: "=j", n: "=j", tla: "IBUBdyDuYhVj70sSmSVHPWQykSM"}
+      - tokens:   # B 161
+        - {t: "nṯr", n: "nā́ṯar", tla: "IBUBd4BKxcer5kSpnatv8faXb2I"}
+        - {t: "ḥtp", n: "ḥtp", tla: "IBUBd0wxj0DJtkDxr0RjKB4cGks"}
+        - {t: "jrr", n: "jrr", tla: "IBUBdQTRWlnRgEBApeyj300g30s"}
+        - {t: "=f", n: "=f", tla: "IBUBd3rJy674YUxsqQSeCxIraLo"}
+        - {t: "mj-(j)ḫ,t", n: "mj-jḫ.t", tla: "IBUBd7dej4KQxUIZhdzWXs8zxbU"}
+        - {t: "r", n: "r", tla: "IBUBd7ORpxEz10Wfmof2veNJrkA"}
+        - {t: "smnḫ", n: "smnḫ", tla: "IBUBd58trUmV2UqCuNTrvhcDX3I"}
+        - {t: "pḥ,wy", n: "pḥ.wy", tla: "IBUBd4MDaFSdE0TXqLSgBR7mRJg"}
+        - {t: "n", n: "n", tla: "IBUBdQqfB6z28EzAsEg5oWzAYLM"}
+        - {t: "sfn.n", n: "sfn.n", tla: "IBUBdyGvoWXWX07xrZ9jrDpkdE0"}
+        - {t: "=f", n: "=f", tla: "IBUBdwjAncJEb0Dlv2X9I7ViIN4"}
+      - tokens:   # B 162
+        - {t: "jb", n: "jb", tla: "IBUBd3m7JtQxB00Nv5RjABnjE0g"}
+        - {t: "=f", n: "=f", tla: "IBUBdxLQCi1HekJmn8tr1csIWrk"}
+        - {t: "mr", n: "mr", tla: "IBUBd9rt27OWo0jJjdQUpC5qa6E"}
+        - {t: "n", n: "n", tla: "IBUBdwDw7TfmXEMFiqfjQFM4RCw"}
+        - {t: "dqr.n", n: "dqr.n", tla: "IBUBd3WwIoCWz0sgtHWHWR3YbNM"}
+        - {t: "=f", n: "=f", tla: "IBUBdxgcJSPeS0FllYGJYfeg5UA"}
+        - {t: "r", n: "r", tla: "IBUBd5FO7A3XKEwKk7L7LcjbzH4"}
+        - {t: "ꜥnḫ", n: "ꜥā́naḫ", tla: "IBUBd6ZarAffUUHxpQIFoL4euX4"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBd1TcQ1OuGUcPlK3pIn23XZc"}
+        - {t: "ḫꜣs,t", n: "ḫꜣs.t", tla: "IBUBd2eEThNks0igkKKjDvgadEQ"}
+        - {t: "jn", n: "jn", tla: "IBUBd4OKvWTNXUuFnDyeRIj69bw"}
+        - {t: "mjn", n: "mjn", tla: "IBUBd16P1nD1IEEMpWMf1dcs6rY"}
+      - tokens:   # B 163
+        - {t: "rf", n: "rf", tla: "IBUBd7lOWhCvHED9g0cfshJQTyU"}
+        - {t: "n,tt", n: "n.tt", tla: "IBUBd1JKpBJm10IkjyyY945izQw"}
+        - {t: "=f", n: "=f", tla: "IBUBd08HLHVMIER6gKWfHgQ3odI"}
+        - {t: "ḥtp", n: "ḥtp", tla: "IBUBdxH4GJVXzkDcrIKUATvQcaU"}
+        - {t: "sḏm", n: "sḏm", tla: "IBUBdwGomNxHikFJnHNAkQIyCtg"}
+        - {t: "=f", n: "=f", tla: "IBUBd2oJ4BcaRETquXwgaTAzEvE"}
+        - {t: "nḥ", n: "nḥ", tla: "IBUBd6MWNooev01jnVQ4RUml3QQ"}
+        - {t: "n", n: "n", tla: "IBUBd5P1k0NfMUnJghcrad6u4ek"}
+        - {t: "wꜣi̯", n: "wꜣj", tla: "IBUBd5YPBhYaW0KttUQn9446WCU"}
+        - {t: "wdb", n: "wdb", tla: "IBUBdwAleRm600ULgPW7GKrIzX4"}
+        - {t: "=f", n: "=f", tla: "IBUBdyGmIei8xUKcgeI7mGAjJKE"}
+        - {t: "ꜥ", n: "ꜥ", tla: "IBUBd1yKEQiWcERxsCypl3qVHs8"}
+        - {t: "r", n: "r", tla: "IBUBdWrLgoorwk0GncGLvSo1PGo"}
+      - tokens:   # B 164
+        - {t: "ḥwi̯.n", n: "ḥwj.n", tla: "IBUBd3rS00obL0Qnl0Y3VIUGrNE"}
+        - {t: "=f", n: "=f", tla: "IBUBd4OQOmQp7kQWoyXgWKKy7lM"}
+        - {t: "tꜣ", n: "táꜣ", tla: "IBUBd4we85WDJ0ygmVfyj9hAOoA"}
+        - {t: "jm", n: "jm", tla: "IBUBdwGPkWCvb09PpHwwyjCq0ak"}
+        - {t: "=f", n: "=f", tla: "IBUBdQxeVS49DkQom73vigdfsNg"}
+        - {t: "r", n: "r", tla: "IBUBd21S4ooFIEOimTzt0brceX0"}
+        - {t: "bw", n: "bw", tla: "IBUBdwzlLZH5AEOBvQ66nBrIjTs"}
+        - {t: "jni̯.n", n: "jnj.n", tla: "IBUBd5ebqnDjLkehvQ4Uqi3PqFM"}
+        - {t: "=f", n: "=f", tla: "IBUBd0aDW1Fg1kI2s2KkmCzeWNQ"}
+        - {t: "sw", n: "sw", tla: "IBUBd1dQqQsqs0MjmiHd2DiOFTY"}
+        - {t: "jm", n: "jm", tla: "IBUBdylUEklTX0B0nul9bsLCg5o"}
+      - tokens:   # B 165
+        - {t: "ḥtp", n: "ḥtp", tla: "IBUBd6bWKoYRg0yzuSzrRGshSaY"}
+        - {t: "n", n: "n", tla: "IBUBdxHhnsF9akQVsnAgap1MXpI"}
+        - {t: "=j", n: "=j", tla: "IBUBdzDRIhCPMkQ8nA8QmuJtDc0"}
+        - {t: "n(j)swt", n: "njswt", tla: "IBUBd4p8DAHmdk24jZS6mD9Q3Lc"}
+        - {t: "n", n: "n", tla: "IBUBdzywnmHsOEUwoivoS3gcUU8"}
+        - {t: "Km,t", n: "Kū́m.at", tla: "IBUBd9NRsPpGmEzQtIiZN7mxV34"}
+        - {t: "ꜥnḫ", n: "ꜥnḫ", tla: "IBUBdywefh7h1EywhtWjSAvHjsU"}
+        - {t: "=j", n: "=j", tla: "IBUBd2YxAkUWQUSJsfWvxAQwGY8"}
+        - {t: "m", n: "m", tla: "IBUBd130B2OUJUAQrGezC6B4UjI"}
+        - {t: "ḥtp", n: "ḥtp", tla: "IBUBdyl9myLd1UW7iIQCFlASjJY"}
+        - {t: "=f", n: "=f", tla: "IBUBd0pACz4WJEL9v0ncWJS0sJM"}
+      - tokens:   # B 166
+        - {t: "nḏ", n: "nḏ", tla: "IBUBd4bd9XbRcU7kvItUyOqzQBI"}
+        - {t: "=j", n: "=j", tla: "IBUBdyFFSKSXp0Wlr5l18z2uI4k"}
+        - {t: "ḫr,t", n: "ḫr.t", tla: "IBUBdy1G2echSkvNrLQ5FZETSrU"}
+        - {t: "ḥn,wt-tꜣ", n: "ḥn.wt-tꜣ", tla: "IBUBdxR8h9OWK0GvjuxAQy4fEcQ"}
+        - {t: "n,t.t", n: "n.t.t", tla: "IBUBd6vZ0UYmrEMunMQ1RVkw1Xg"}
+        - {t: "m", n: "m", tla: "IBUBd57G2JnsgEoItRALXTEhibA"}
+        - {t: "ꜥḥ", n: "ꜥḥ", tla: "IBUBd7EEOQXCcEO5mbMJbRM04mk"}
+        - {t: "=f", n: "=f", tla: "IBUBdzYU5O9cD0mguShLizeAhrw"}
+        - {t: "sḏm", n: "sḏm", tla: "IBUBd3J4ICgFG0nbh4MfQEWDjrc"}
+        - {t: "=j", n: "=j", tla: "IBUBd0JpcN2lIEFNjkyG7FIJuTs"}
+      - tokens:   # B 167
+        - {t: "wp,wt.pl", n: "wp.wt", tla: "IBUBdW9Luv6juUTIkLv9fEfpRQk"}
+        - {t: "n,t", n: "n.t", tla: "IBUBdQ3RMqabhE2VpZeHhWaGPw8"}
+        - {t: "ẖrd.w.pl", n: "ẖrd.w", tla: "IBUBd9ixzYNzhUypggCty1UUdGQ"}
+        - {t: "=s", n: "=s", tla: "IBUBd0YPLmHZjkyzti6uAWh5QCE"}
+        - {t: "jḫ", n: "jḫ", tla: "IBUBd0p2I46MQ0FJqVqqJYIywzI"}
+        - {t: "rnpi̯.y", n: "rnpj.y", tla: "IBUBd3VSuVreiEl3rkKGa2ANzog"}
+      - tokens:   # B 168
+        - {t: "ḥꜥ.w.pl", n: "ḥꜥ.w", tla: "IBUBdxJUfPinBUZDnNbXPB3cQE8"}
+        - {t: "=j", n: "=j", tla: "IBUBdWXNtX87yEQ1teXBZpwbawo"}
+        - {t: "〈n〉-n,tt", n: "n-n.tt", tla: "IBUBd1hMRoA2ekLJsEKQVrz2XTQ"}
+        - {t: "〈r〉f", n: "rf", tla: "IBUBdzzrAL3Qxkp9sWeULeG5sxg"}
+        - {t: "jꜣw", n: "jꜣw", tla: "IBUBdQQQWQS6Q0JCidQ0nWcEDa4"}
+        - {t: "hꜣi̯.w", n: "hꜣj.w", tla: "IBUBdQCqWNOPAUNHrv96J4WLjBw"}
+        - {t: "wgg", n: "wgg", tla: "IBUBdQQWNwilTkLTguECGUZ89Mo"}
+      - tokens:   # B 169
+        - {t: "ꜣs.n", n: "ꜣs.n", tla: "IBUBdxBffpLYREn1hKBtb8vVYXo"}
+        - {t: "=f", n: "=f", tla: "IBUBd9xT3tGqAkkGrt6i8Wwcans"}
+        - {t: "wj", n: "wj", tla: "IBUBd7o6D4bWKU6GveXIrjQpQks"}
+        - {t: "jr,t.du", n: "jr.tj", tla: "IBUBdwrspj3Bk0erhW33lM1T174"}
+        - {t: "=j", n: "=j", tla: "IBUBd8u9Skwc7UlKnEfCRXGLOWg"}
+        - {t: "dns", n: "dns", tla: "IBUBd3OcWaalVEbLuWenl3O7I5k"}
+        - {t: "ꜥ,wj", n: "ꜥ.wj", tla: "IBUBd9JO0wTwSUyKnZqBHfUQ3aI"}
+        - {t: "=j", n: "=j", tla: "IBUBd6Y24WKsGEOet3hmWofULDI"}
+        - {t: "nw", n: "nw", tla: "IBUBd2oCag7OBEQxkBxYAl9LyKk"}
+      - tokens:   # B 170
+        - {t: "rd.du", n: "rd.wj", tla: "IBUBdQmtGGfjC05vu9VlSeEZaaU"}
+        - {t: "=j", n: "=j", tla: "IBUBdz7dC806cEHakJjVg7VZRmE"}
+        - {t: "fḫ.n", n: "fḫ.n", tla: "IBUBdwb1nNJikkMwiLf1A5pfJNY"}
+        - {t: "=sn", n: "=sn", tla: "IBUBdxIj2yr3F0NSkF6f2yWK3qE"}
+        - {t: "šms", n: "šms", tla: "IBUBdxrGpZbrDUE0p6We1QHISg0"}
+        - {t: "jb", n: "jb", tla: "IBUBd2B91WQaUkSAqKFwx7n0WK8"}
+        - {t: "wrd", n: "wrd", tla: "IBUBd1RnuGnjp0WCqt4Lvgd7f8Q"}
+        - {t: "tkn", n: "tkn", tla: "IBUBd9PbGXw8GkLRlYTvrYorQ08"}
+        - {t: "wj", n: "wj", tla: "IBUBdxg1saD3okJhk4jcQKfeJ4c"}
+      - tokens:   # B 171
+        - {t: "n", n: "n", tla: "IBUBd1tvYFteXEXEkyQaLARYOB0"}
+        - {t: "wḏꜣ", n: "wḏꜣ", tla: "IBUBd0vqW62U0UB0gPw2ZD5tdWI"}
+        - {t: "zbi̯", n: "zbj", tla: "IBUBdyQJn3lnx0OIjCn8HgUyba0"}
+        - {t: "=sn", n: "=sn", tla: "IBUBd8eY3GQDSEgjsApEizD7Lu0"}
+        - {t: "{n}wj", n: "wj", tla: "IBUBd3ASSK8q8U3WiJ45IBPIExg"}
+        - {t: "r", n: "r", tla: "IBUBdWrPz8pKikfYrdTq7kteicc"}
+        - {t: "nʾ,t{pl}-n,〈t〉-nḥḥ", n: "nʾ.t-n.t-nḥḥ", tla: "IBUBd93NTaY2c0VLkiqv8vJTO24"}
+        - {t: "šms", n: "šms", tla: "IBUBdykWQt2e4kzGky9cr0wcAuY"}
+        - {t: "=j", n: "=j", tla: "IBUBd2d6YGHZgEvnml3cjhbL5UM"}
+      - tokens:   # B 172
+        - {t: "nb,t-r-ḏr", n: "nb.t-r-ḏr", tla: "IBUBd3MvEju310jWkr62VJ5crZo"}
+        - {t: "jḫ", n: "jḫ", tla: "IBUBd9VCcSQ3YkYdh3Bjb0Hsz5E"}
+        - {t: "ḏd", n: "ḏd", tla: "IBUBdxa1a0xUckTmhTBIeKU9RQo"}
+        - {t: "=s", n: "=s", tla: "IBUBdWzQdtzRW0mYlK0PfKmlQaU"}
+        - {t: "n", n: "n", tla: "IBUBd8H0E9Wv5UhemFDqoWT7TGc"}
+        - {t: "=j", n: "=j", tla: "IBUBd69abjM43Uihvad04yryV5o"}
+        - {t: "nfr", n: "nfr", tla: "IBUBd3j4553oq0n0n1luPzBzmQ0"}
+        - {t: "n", n: "n", tla: "IBUBdQ3PdZTr407Ch2mieUBRII8"}
+        - {t: "ms,w.pl", n: "ms.w", tla: "IBUBd0Qx5HO0VUT4pCSBBolDALU"}
+        - {t: "=s", n: "=s", tla: "IBUBd6WOyIugSEsWl8CoaHVMynU"}
+        - {t: "zbi̯", n: "zbj", tla: "IBUBd1YE3FTc00LZq9qTTU11Q1U"}
+        - {t: "=s", n: "=s", tla: "IBUBd9H02DWawUNymZrQrMK8zTc"}
+      - tokens:   # B 173
+        - {t: "nḥḥ", n: "nḥḥ", tla: "IBUBdzi1jBmke0YCnC7oiUTBFbY"}
+        - {t: "ḥr", n: "ḥr", tla: "IBUBd6bnkh75ZE5xjDE9ifQ5lnU"}
+        - {t: "=j", n: "=j", tla: "IBUBdzhhwA3d6EKUuXzr4434Cdc"}
+  - id: letter
+    title: "The king's letter: come back, and you shall have a burial"
+    first: 173
+    vocalization:
+      "ḥir": "Coptic ϩⲓ hi, 'on': the vowel i; unstressed, as a preposition"
+      "ẖar": "Coptic ϩⲁ ha, 'under' (ϩⲁⲣⲟ= before a suffix): the vowel a; unstressed, as a preposition"
+      "Kū́m.at": "Coptic ⲕⲏⲙⲉ kēme, 'Egypt': a long stressed vowel; ū, the usual source of Coptic ē, and the ending follow the reconstruction ˈkuːmat given in Wiktionary, 'kmt', after Loprieno"
+      "táꜣ": "Coptic ⲧⲟ to, 'land': a stressed a (Coptic o); the ꜣ, lost in Coptic, is kept as a consonant"
+      "ẖā́naw": "Coptic ϩⲟⲩⲛ houn, 'inside', the same word as the Residence, the king's 'inside': a long stressed ā; the first vowel and the ending follow the reconstruction çaːnaw given in Wikipedia, 'Egyptian language', revision 1393228701"
+      "hárwu": "Coptic ϩⲟⲟⲩ hoou, 'day': a stressed short a (Coptic o), with the second o taken as the trace of the lost r; the second syllable is uncertain and follows the reconstruction ˈhaɾwuw given in Wiktionary, 'hrw', without its last w, which the script does not show"
+      "qā́ras": "Coptic ⲕⲱⲱⲥ kōōs, 'to bury' (infinitive): a long stressed ā (Coptic ō); the second vowel follows the reconstruction ˈqʼaːɾas given in Wiktionary, 'qrs'"
+      "nā́baw": "Coptic ⲛⲟⲩⲃ noub, 'gold': a long stressed ā, the usual source of Coptic ou after n; the second vowel, lost in Coptic, follows the reconstruction naːbaw given in Wikipedia, 'Egyptian language', revision 1393228701"
+    lines:
+      - tokens:   # B 173
+        - {t: "jst", n: "jst", tla: "IBUBdWTJUwH0MEjrqN3q4BM4SQw"}
+        - {t: "rf", n: "rf", tla: "IBUBd08W0m4MAk7omDwIAUkbtao"}
+        - {t: "ḏd", n: "ḏd", tla: "IBUBd2IbOkQfO0FQsfwNIL6fja0"}
+        - {t: "n", n: "n", tla: "IBUBd2XFWQD3R0IMunUSMU8VxVI"}
+        - {t: "ḥm", n: "ḥm", tla: "IBUBd3jnGVnwWEZjtb2ZHkYKUGY"}
+        - {t: "n(j)swt-bj,t(j)", n: "njswt-bj.tj", tla: "IBUBd3w1IX9k5EFIvfHCu2WD198"}
+        - {t: "Ḫpr-kꜣ{.pl}-Rꜥ(,w)", n: "Ḫpr-kꜣ-Rꜥ.w", tla: "IBUBd0mBPiEgFEoNlh27QKB3hQw"}
+        - {t: "mꜣꜥ-ḫrw", n: "mꜣꜥ-ḫrw", tla: "IBUBd3IbytWT50WFvcDLF9TMbmE"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBd1gxU9WuAUmpghbWQCg66Yw"}
+        - {t: "sšm", n: "sšm", tla: "IBUBdwZX3KpBEEk1u29WpBb1MVk"}
+      - tokens:   # B 174
+        - {t: "pn", n: "pn", tla: "IBUBd6q98uQiikYRnCkDSiZTBOw"}
+        - {t: "n,tj", n: "n.tj", tla: "IBUBd7uo8TfhhEVlgJRt2nrrW6A"}
+        - {t: "wj", n: "wj", tla: "IBUBd7QKqC7z7kmemdfpPWBwfe8"}
+        - {t: "ẖr", n: "ẖar", tla: "IBUBdx1pJ3ZVGkrvqrExTIPwsq0"}
+        - {t: "=f", n: "=f", tla: "IBUBdw2Grgec7EeMjFmcdpec3Vs"}
+        - {t: "wn.jn", n: "wn.jn", tla: "IBUBd3EppyFE7UgfmZwCkVW0mg8"}
+        - {t: "ḥm", n: "ḥm", tla: "IBUBd2EalvTQAkxasZYMU7DJwWQ"}
+        - {t: "=f", n: "=f", tla: "IBUBdxGjJgWAjE7brQYQYo08njo"}
+        - {t: "hꜣb", n: "hꜣb", tla: "IBUBdwW5iWc5jkRnn28IwZGONZo"}
+        - {t: "=f", n: "=f", tla: "IBUBd7MWBvDJWEmvi3Wf2hsH8dM"}
+      - tokens:   # B 175
+        - {t: "n", n: "n", tla: "IBUBd3jrJ0tlRUWQkuFXW0x5ZVw"}
+        - {t: "=j", n: "=j", tla: "IBUBd5FKuY4p2UJXqMHqsjXYKN0"}
+        - {t: "ẖr", n: "ẖar", tla: "IBUBd9SQEXAp0EhyjM4VIK1cyKQ"}
+        - {t: "ꜣw,t-ꜥ.pl", n: "ꜣw.t-ꜥ.w", tla: "IBUBd10YcYQ0D0g7iQvLJwuHGYo"}
+        - {t: "n,t", n: "n.t", tla: "IBUBd7sDK7BzV0tJn03dIliZX6E"}
+        - {t: "ḫr-n(j)swt", n: "ḫr-njswt", tla: "IBUBd7cQ9hLNBUpvrMpNRmxJKX0"}
+        - {t: "sꜣwi̯", n: "sꜣwj", tla: "IBUBdWy8ZNHbLEIzt1EP8YBMXWU"}
+        - {t: "=f", n: "=f", tla: "IBUBd0uHEDA4dkUIhQeQCyWGshw"}
+        - {t: "jb", n: "jb", tla: "IBUBdyzqBpmSSE2Ri2TA4N6VQKY"}
+        - {t: "n", n: "n", tla: "IBUBd7ckv6YoDEZqpCzPjNzBKwM"}
+        - {t: "bꜣk-jm", n: "bꜣk-jm", tla: "IBUBd5ZjWwxn2EnQoQzrkMjCro4"}
+        - {t: "mj", n: "mj", tla: "IBUBdQQTQdJQ20PBqzvnM3zV6f0"}
+      - tokens:   # B 176
+        - {t: "ḥqꜣ", n: "ḥqꜣ", tla: "IBUBdzcmNpqdhkd5rqeCp5awRps"}
+        - {t: "n", n: "n", tla: "IBUBdxD8KD2QtkCylOUoIycFGiU"}
+        - {t: "ḫꜣs,t", n: "ḫꜣs.t", tla: "IBUBd1WiCNQztkbyhz0AQxhMSz4"}
+        - {t: "nb.t", n: "nb.t", tla: "IBUBd4GJHjc71kzppFOf5l8Hb5A"}
+        - {t: "ms,w-n(j)swt.pl", n: "ms.w-njswt.w", tla: "IBUBd9UtatzlG0HrsFco8mkQyyg"}
+        - {t: "((n,tj))", n: "n.tj", tla: "IBUBdxndNRkzqUFMpz3KeiMQ1JU"}
+        - {t: "m", n: "m", tla: "IBUBd9YWsvWdzEw9oNTvcfSI5aM"}
+        - {t: "ꜥḥ", n: "ꜥḥ", tla: "IBUBd2lrgDwQN0R1r1cLlGsholc"}
+        - {t: "=((f))", n: "=f", tla: "IBUBdz6dDHJocEV5okmq8TeIEbk"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBdyXB8nzQSUDfmZQxjVWYmBw"}
+        - {t: "rdi̯.t", n: "rdj.t", tla: "IBUBd37QE44QxEhZmH2llQhxwVg"}
+      - tokens:   # B 177
+        - {t: "sḏm", n: "sḏm", tla: "IBUBd2DCUmXItks1jynLsLDfBf0"}
+        - {t: "=j", n: "=j", tla: "IBUBd0G6sWVPnE4ZiZ0jvGSEZwg"}
+        - {t: "wp,wt.〈pl〉", n: "wp.wt", tla: "IBUBd7F4uz9nPU3vnkEzYAt13pQ"}
+        - {t: "=sn", n: "=sn", tla: "IBUBdwkQ79uZDENApq5bJLBuNl8"}
+      - tokens:   # B 178
+        - {t: "mj,t(j)", n: "mj.tj", tla: "IBUBd6yvK0AHZkzAgG8U5DypSJI"}
+        - {t: "n", n: "n", tla: "IBUBd5toYQcSEUfunn43w2JGLFI"}
+        - {t: "wḏ,w", n: "wḏ.w", tla: "IBUBd19DVSkhb0QzqjojBpQ1xx0"}
+        - {t: "jni̯.y", n: "jnj.y", tla: "IBUBdWJjKTMACkA2rftEQMgYMu0"}
+        - {t: "n", n: "n", tla: "IBUBd4ZXAaqpmkIJjQGgK9sWG8E"}
+        - {t: "bꜣk-jm", n: "bꜣk-jm", tla: "IBUBdWqaB33SW024kF1EtoV5dWU"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBd3Tz8dxWREeal02pumFsWLo"}
+        - {t: "jni̯.t", n: "jnj.t", tla: "IBUBdylLf34IpUfHgd9AOpmWUxk"}
+        - {t: "=f", n: "=f", tla: "IBUBdyDeX4FRSUQpn5xgViU55W8"}
+        - {t: "r", n: "r", tla: "IBUBd3z2CBu7jkv3unJkQulFaco"}
+        - {t: "Km,t", n: "Kū́m.at", tla: "IBUBd5lTnofNE09Kv7hJyeQFfJc"}
+      - tokens:   # B 179
+        - {t: "Ḥr,w", n: "Ḥr.w", tla: "IBUBd77iogI32Uh9vXexQkC6FT4"}
+        - {t: "ꜥnḫ-ms,wt.pl", n: "ꜥnḫ-ms.wt", tla: "IBUBdxfzVPtJd0G8jMO5NoamTtg"}
+        - {t: "Nb,tj", n: "Nb.tj", tla: "IBUBdwcTU2mWYUIQkOHQUpWZqjY"}
+        - {t: "ꜥnḫ-ms,wt.pl", n: "ꜥnḫ-ms.wt", tla: "IBUBdwAykr1hWkWRrtUnaZSbbTw"}
+        - {t: "〈Ḥr,w-nbw〉", n: "Ḥr.w-nbw", tla: "IBUBdyVCjNiPVUbTkbFCUPNnsq8"}
+        - {t: "〈ꜥnḫ-ms,wt.pl〉", n: "ꜥnḫ-ms.wt", tla: "IBUBd2UGc6uIvElmmHVK6nDKZjA"}
+        - {t: "N(j)swt-bj,t(j)", n: "Njswt-bj.tj", tla: "IBUBdyGPwJJE7kM7iGxuwsLSiNg"}
+        - {t: "Ḫpr-kꜣ-Rꜥw", n: "Ḫpr-kꜣ-Rꜥw", tla: "IBUBdxqcNl73D0MtmWBAJ5ca3rE"}
+        - {t: "Zꜣ-Rꜥ,w", n: "Zꜣ-Rꜥ.w", tla: "IBUBd1m5hQ7qeEQHiWFv5cDlQyk"}
+      - tokens:   # B 180
+        - {t: "{Jmn-m-ḥꜣ,t}〈Z-n-wsr,t〉", n: "Z-n-wsr.t", tla: "IBUBdwEbaIzCBUVbg6a814za4gc"}
+        - {t: "ꜥnḫ", n: "ꜥnḫ", tla: "IBUBd9Wxpa2GGE2NtIvitwzxQrU"}
+        - {t: "ḏ,t", n: "ḏ.t", tla: "IBUBd0NSNhg3Gkcajc6hHWBfiXo"}
+        - {t: "r-nḥḥ", n: "r-nḥḥ", tla: "IBUBd6afDlPV1EsorZKm3RfMNrE"}
+        - {t: "wḏ,w-n(j)swt", n: "wḏ.w-njswt", tla: "IBUBdQWcouJDD0jpvRDobM92Lww"}
+        - {t: "n", n: "n", tla: "IBUBd1za9zsLFkVPoK7t8hcM45M"}
+        - {t: "šms,w", n: "šms.w", tla: "IBUBd4xwKv0l0kDkloYlh3JPdW0"}
+        - {t: "Zꜣ-nh,t", n: "Zꜣ-nh.t", tla: "IBUBdwQJVwydE0uvkaig3RtaMTI"}
+      - tokens:   # B 181
+        - {t: "mk", n: "mk", tla: "IBUBdzJvMD5uDk6foTLRJ1IDvZo"}
+        - {t: "jni̯", n: "jnj", tla: "IBUBdwPVeMrfAUuChQhqe4qrjvM"}
+        - {t: "=t(w)", n: "=tw", tla: "IBUBd6WJWQBZR0kDpXJBLQIO51g"}
+        - {t: "n", n: "n", tla: "IBUBd4JDC7xto0p6lTN0ki0snCI"}
+        - {t: "=k", n: "=k", tla: "IBUBdz7UoDc2QkVwqPqxGJFnYm8"}
+        - {t: "wḏ,w", n: "wḏ.w", tla: "IBUBd2M2cqzyRUBojqOBP3rUNto"}
+        - {t: "pn", n: "pn", tla: "IBUBd0KKPtOVnUZDgjMInqrzeG4"}
+        - {t: "n", n: "n", tla: "IBUBd3WoB08vjUVHl7PZPwbssIg"}
+        - {t: "n(j)swt", n: "njswt", tla: "IBUBdy7n2kRhx0Gxq0KLReyIkYA"}
+        - {t: "r", n: "r", tla: "IBUBd16eQiy9tEwzn1TJVZqrOMU"}
+        - {t: "rdi̯.t", n: "rdj.t", tla: "IBUBd6eK2u0KjELbpowfKHkQcXw"}
+        - {t: "rḫ", n: "rḫ", tla: "IBUBd5kWawcS70tZuSOH8QlZYCY"}
+        - {t: "=k", n: "=k", tla: "IBUBd82E1NZ6p0TqtOhIfg50G30"}
+        - {t: "n,tt", n: "n.tt", tla: "IBUBd3fJ5U2lcUOTm1sAVQ3EyLg"}
+        - {t: "dbn.n", n: "dbn.n", tla: "IBUBdQlzYxGTnULqo4T3qh5x0Rk"}
+        - {t: "=k", n: "=k", tla: "IBUBdWkzwrR17EZLqoQFPFiYQFw"}
+        - {t: "ḫꜣs,t.pl", n: "ḫꜣs.wt", tla: "IBUBd4wfqMVXF0Ufp8IMsOYUBX8"}
+      - tokens:   # B 182
+        - {t: "pri̯.t(j)", n: "prj.tj", tla: "IBUBd323XwHdE0lmjbqFDi4KsEE"}
+        - {t: "m", n: "m", tla: "IBUBd5FFjkDQzkWzqsXnpZvI11c"}
+        - {t: "Q~d~〈nw〉~m", n: "qdnwm", tla: "IBUBdxFQwVXpFElBqX6cZFLBgP4"}
+        - {t: "r", n: "r", tla: "IBUBdWvMoxjMO0iSjUKsWS1P9oU"}
+        - {t: "(R)tn,w", n: "Rtn.w", tla: "IBUBd70qoG8jOUWygEJCfqQConE"}
+        - {t: "dd", n: "dd", tla: "IBUBdxkrH9yF8ExJi4W3vDSF17o"}
+        - {t: "tw", n: "tw", tla: "IBUBd26xYTRaWkbbmjZojToPoiA"}
+        - {t: "ḫꜣs,t", n: "ḫꜣs.t", tla: "IBUBdz1NYNrmrUUnokDVNVJQvNU"}
+        - {t: "n", n: "n", tla: "IBUBd6ONcY2NOkZ9v464mYsyono"}
+        - {t: "ḫꜣs,t", n: "ḫꜣs.t", tla: "IBUBd1eU3fU2hUlJl02YESjuOgc"}
+        - {t: "ẖr", n: "ẖar", tla: "IBUBd9RmE0ZxD04zjYyBujAOP9o"}
+        - {t: "zḥ", n: "zḥ", tla: "IBUBdW6p2QbOLE7GiaVKuaOb5GQ"}
+      - tokens:   # B 183
+        - {t: "n", n: "n", tla: "IBUBd3nVTAUk8EEytQQHUHqxEFs"}
+        - {t: "jb", n: "jb", tla: "IBUBdy3HbzjQjkPZuUQtITvHfjY"}
+        - {t: "=k", n: "=k", tla: "IBUBdw8K02lBEEhXqgW4sTMJmo4"}
+        - {t: "n", n: "n", tla: "IBUBd0QCMQ7kW0PPuDeM6HdCiTE"}
+        - {t: "=k", n: "=k", tla: "IBUBdQD69yMlnEVyq2HTW504JAc"}
+        - {t: "ptr", n: "ptr", tla: "IBUBd8ZAhhVwhULkkJyF0cil2Cw"}
+        - {t: "jri̯.t.n", n: "jrj.t.n", tla: "IBUBdxVDjBJjG0ZlqSYfxz4YsNU"}
+        - {t: "=k", n: "=k", tla: "IBUBd21W3AVctUbNsguC0Chafng"}
+        - {t: "jri̯", n: "jrj", tla: "IBUBdyEa73Kj1UYMuyWtMZGRA9w"}
+        - {t: "=tw", n: "=tw", tla: "IBUBd52sxmDrHUiPnQgtUVSeDQo"}
+        - {t: "r", n: "r", tla: "IBUBd6nwexi5okrcjChQWmQ2Crg"}
+        - {t: "=k", n: "=k", tla: "IBUBd8mQTxdKdUX6sp1snQ6Z5rg"}
+        - {t: "n", n: "n", tla: "IBUBdw7fysawWkOFn9X8U8CW7ao"}
+        - {t: "wꜥꜣ", n: "wꜥꜣ", tla: "IBUBd6Kc3HMczUYtqbV0N2taWVM"}
+        - {t: "=k", n: "=k", tla: "IBUBdz8k8zplHkXak7Fsb4Eba3g"}
+        - {t: "ḫsf", n: "ḫsf", tla: "IBUBd8geXUCUDk2QiQ5HyPeN5aU"}
+        - {t: "=tw", n: "=tw", tla: "IBUBd4JnQ0kSJkNKvnYm4unfoJg"}
+        - {t: "mdw", n: "mdw", tla: "IBUBd4EJwLCiP06qvBbE5KkxmH8"}
+        - {t: "=k", n: "=k", tla: "IBUBdzf449cTrkFSrFbAMMAfqOM"}
+      - tokens:   # B 184
+        - {t: "n", n: "n", tla: "IBUBd8bVWVB38kqziIIxY7Qv6KE"}
+        - {t: "mdwi̯", n: "mdwj", tla: "IBUBd5RkkPclWUNNu2FHHbjApoo"}
+        - {t: "=k", n: "=k", tla: "IBUBd5H3o7W6ukAPuAJjtkS8q4k"}
+        - {t: "m", n: "m", tla: "IBUBd0blwyo3TUiHkrrlk82BltU"}
+        - {t: "sḥ", n: "sḥ", tla: "IBUBd5OlcB8wCEQSlzDDGUVSQdY"}
+        - {t: "n", n: "n", tla: "IBUBd3xKYGIHCUCPtIrzmeKK19M"}
+        - {t: "sr.w.pl", n: "sr.w", tla: "IBUBd5RKBeF0d0SrpoEdFrHdpag"}
+        - {t: "jtn", n: "jtn", tla: "IBUBd0PMJ61vmUtctQullKayqRM"}
+        - {t: "=tw", n: "=tw", tla: "IBUBd1DEtNIC1kFQkvRKhszEfII"}
+        - {t: "ṯz,w", n: "ṯz.w", tla: "IBUBdwcqI1flgUw4q3mlPt3CfIM"}
+        - {t: "=k", n: "=k", tla: "IBUBdQmZhSacKUQYg5s34Q7HN8s"}
+      - tokens:   # B 185
+        - {t: "sḫr", n: "sḫr", tla: "IBUBdwOdcpvwlkiHsmeJpKcs3fg"}
+        - {t: "=〈k〉", n: "=k", tla: "IBUBdylxWWy6Qk5KhQj43QUHOIE"}
+        - {t: "pn", n: "pn", tla: "IBUBd4KYPlambklJp5UWfDayYvY"}
+        - {t: "jni̯.n", n: "jnj.n", tla: "IBUBd2QbkgKDREYQhe3FwZUQXcQ"}
+        - {t: "=f", n: "=f", tla: "IBUBd8boFeyef01KhshUnAZjjZ8"}
+        - {t: "jb", n: "jb", tla: "IBUBd7YG7BBFwk5ulpYoWoH81gU"}
+        - {t: "=k", n: "=k", tla: "IBUBd2HQ6i2aTUpgqbh1qH6vhCU"}
+        - {t: "n", n: "n", tla: "IBUBd8XGwVrynE2qudZfSoOd00c"}
+        - {t: "ntf", n: "ntf", tla: "IBUBd3vYQhcUIETgoxDNEhM7PWQ"}
+        - {t: "m", n: "m", tla: "IBUBd5HMsO2xYkORgVSaXiGE4RU"}
+        - {t: "jb", n: "jb", tla: "IBUBd2kD0wwVXU6xi1e52Q8B9As"}
+        - {t: "=〈j〉", n: "=j", tla: "IBUBd4k6bRWiG0FzkKvjLy4MI00"}
+        - {t: "r", n: "r", tla: "IBUBd1deN2C8dUq0nAoekHQ9PdY"}
+        - {t: "=k", n: "=k", tla: "IBUBdWBTBvhTt0pUqnY414QG1gs"}
+        - {t: "p,t", n: "p.t", tla: "IBUBdWJjHf9K3kWMpXnVeB4dK2k"}
+        - {t: "=k", n: "=k", tla: "IBUBdw4alYrRUEQcia9ChMUewJs"}
+        - {t: "tn", n: "tn", tla: "IBUBdyCJ0fixEkqjnqltsfKYDg4"}
+        - {t: "n,t.t", n: "n.t.t", tla: "IBUBd0EtG5iG4UMLsPi7V4ua3zg"}
+        - {t: "m", n: "m", tla: "IBUBdWPEWhBz002ErcYVVr5FYvQ"}
+        - {t: "ꜥḥ", n: "ꜥḥ", tla: "IBUBdxeMo1Me9EXeqQBHUpEvHfk"}
+      - tokens:   # B 186
+        - {t: "mn", n: "mn", tla: "IBUBdQ9mSgffCExBk2GGoM7d8QI"}
+        - {t: "=s", n: "=s", tla: "IBUBd9KsCO0V10YCixMUfqqppkc"}
+        - {t: "rwḏ", n: "rwḏ", tla: "IBUBd6nHoe3ZKEA9hq9EeqmdEPE"}
+        - {t: "=s", n: "=s", tla: "IBUBd25T6rbeukMai1pb8aoHWPk"}
+        - {t: "m-mjn", n: "m-mjn", tla: "IBUBdzHGemtMG0Xit08InbU4HAk"}
+        - {t: "〈mj〉", n: "mj", tla: "IBUBdWgy3rNCMk1Iq5FfO0FqcLQ"}
+        - {t: "{dp}〈tp〉,t", n: "tp.t", tla: "IBUBd1iYzxDjBEf5l7wHjLr6QOs"}
+        - {t: "=s", n: "=s", tla: "IBUBd17fEEak3k0sjDi3EJ8ypPA"}
+        - {t: "〈ꜥ〉", n: "ꜥ", tla: "IBUBdwg3D2xAzkt7gufsY0uYQqY"}
+        - {t: "m", n: "m", tla: "IBUBdy2BbbfNm0YDkVEWfHNNiwk"}
+        - {t: "nsw,yt", n: "nsw.yt", tla: "IBUBd5RbHRhMEErli25Ht11osYw"}
+        - {t: "n,t", n: "n.t", tla: "IBUBd3Uaa7OXWE7Ev1uc44Q0XuY"}
+        - {t: "tꜣ", n: "táꜣ", tla: "IBUBdQpFxTsQdUwity8sRJiQedg"}
+        - {t: "ms,w.pl", n: "ms.w", tla: "IBUBdxMWyEC8PUbjprsEXGNNWMY"}
+        - {t: "=s", n: "=s", tla: "IBUBd5q5QZNXwknMvHXuLcALC9A"}
+      - tokens:   # B 187
+        - {t: "m", n: "m", tla: "IBUBd5ui2PRwW0Xij1Xljok2cLs"}
+        - {t: "ꜥ-ẖnw,tj", n: "ꜥ-ẖnw.tj", tla: "IBUBdwKROLGnEUwumsrrxXQajbo"}
+        - {t: "wꜣḥ", n: "wꜣḥ", tla: "IBUBd3MNfFgseUs2q5CGI9TrN8g"}
+        - {t: "=k", n: "=k", tla: "IBUBd0erIYW0mEyqme7PEZqy6kg"}
+        - {t: "špss.pl", n: "špss.w", tla: "IBUBd9tX14ueAUjQicH5aCbxxGc"}
+        - {t: "n", n: "n", tla: "IBUBd0PhReCfLkl4smIZSLXEU8o"}
+        - {t: "dd", n: "dd", tla: "IBUBd6aqaGSNgkJrtOInFgccKhA"}
+        - {t: "=sn", n: "=sn", tla: "IBUBd1WQPWyML0xDqgYY5NW1yLc"}
+        - {t: "n", n: "n", tla: "IBUBdQLoTSncPkmcjbGQ3L4fqmU"}
+        - {t: "=k", n: "=k", tla: "IBUBd03Wxh1dK03jh5jLZmitpQI"}
+        - {t: "ꜥnḫ", n: "ꜥnḫ", tla: "IBUBdz2TW2KMOECAkmETTJOFStg"}
+        - {t: "=k", n: "=k", tla: "IBUBd6jG1sxv4UOlsau8ytvcnJM"}
+        - {t: "m", n: "m", tla: "IBUBd4JynJNoE0THkAlyWJNEFfE"}
+        - {t: "ꜣw,t-〈ꜥ〉.pl", n: "ꜣw.t-ꜥ.w", tla: "IBUBd7DTRCiOOUKSqU79LeWFWiY"}
+        - {t: "=sn", n: "=sn", tla: "IBUBd1Z1m6zRxEZHpQdkRW5RKWs"}
+      - tokens:   # B 188
+        - {t: "jri̯", n: "jrj", tla: "IBUBd9IG3UCXXUC8k66gELEecWw"}
+        - {t: "n", n: "n", tla: "IBUBdy1aUmAqg0JWkUAFQmY6vxg"}
+        - {t: "=k", n: "=k", tla: "IBUBdWWLe9qOc0Uxivu1B4uQLrA"}
+        - {t: "jwi̯.t", n: "jwj.t", tla: "IBUBdQBUF5y88UGXpyQ0Iesh0mA"}
+        - {t: "r", n: "r", tla: "IBUBdWOYiv0yWk8RtN1BCkjVHKI"}
+        - {t: "Km,t", n: "Kū́m.at", tla: "IBUBd0R53NKPvUDZjI7djZTllYI"}
+        - {t: "mꜣ", n: "mꜣ", tla: "IBUBd1taEam1p0VamsspCbNoF38"}
+        - {t: "=k", n: "=k", tla: "IBUBd0TyPM02vUpSiaBwNOJ9rKk"}
+        - {t: "ẖnw", n: "ẖā́naw", tla: "IBUBd64hlidXY04Wj5ATc4Hm36A"}
+        - {t: "ḫpr.n", n: "ḫpr.n", tla: "IBUBd6dJQaWWSUN1jRSuJk4ZvcA"}
+        - {t: "=k", n: "=k", tla: "IBUBd4qi4tIiGkBImV8QQW48vgk"}
+        - {t: "jm", n: "jm", tla: "IBUBdyzBPPeGEkndinLGl0TQloU"}
+        - {t: "=f", n: "=f", tla: "IBUBdxDgpV8uS0qysIqHMQDWvkU"}
+        - {t: "sn", n: "sn", tla: "IBUBd5iHNqd7h0eYkgwzLaYDcec"}
+        - {t: "=k", n: "=k", tla: "IBUBd34d5KcyNk03jV3t6dz1tAY"}
+        - {t: "tꜣ", n: "táꜣ", tla: "IBUBd1hvRgYrXUBMlZBJNbc5XOg"}
+        - {t: "r", n: "r", tla: "IBUBd3vxtGXh5kZ7iekZizO9R3o"}
+      - tokens:   # B 189
+        - {t: "rw,tj-wr,tj", n: "rw.tj-wr.tj", tla: "IBUBd9wGRti1MUfsmWryYsvIhQU"}
+        - {t: "ẖnm", n: "ẖnm", tla: "IBUBd6BCLHd4R0gBkCIMMId0g4Y"}
+        - {t: "=k", n: "=k", tla: "IBUBdx3WWP7cjENZm0XQSJBrHnA"}
+        - {t: "m", n: "m", tla: "IBUBdxwQguZld0E4hrIt56yKngc"}
+        - {t: "smr.w.pl", n: "smr.w", tla: "IBUBdWNmwR9TdkAGiw3GAVHsOv0"}
+        - {t: "jw", n: "jw", tla: "IBUBd6QRlQKqUkPIjKoP8i00RhI"}
+        - {t: "mjn", n: "mjn", tla: "IBUBd9VCnlRUVkluoNDQvh6eNI8"}
+        - {t: "js", n: "js", tla: "IBUBd96e7NkvTUzGvYF9brvovwo"}
+      - tokens:   # B 190
+        - {t: "šꜣꜥ.n", n: "šꜣꜥ.n", tla: "IBUBdzr1AkKbWEtbipfiVl7vDsM"}
+        - {t: "=k", n: "=k", tla: "IBUBdyLsxyrQVU1XhjYcLLsNLJQ"}
+        - {t: "tnj", n: "tnj", tla: "IBUBdyJPP8wFI0HJuUe22XX885M"}
+        - {t: "fḫ.n", n: "fḫ.n", tla: "IBUBd7VYKwOE4kbEs3xvrDIn7yE"}
+        - {t: "=k", n: "=k", tla: "IBUBd3KaBloPqUVqppNQIQMYKkE"}
+        - {t: "bꜣꜣ,wt", n: "bꜣꜣ.wt", tla: "IBUBdxhFF1jKPkHjnILFQJVqzi4"}
+        - {t: "sḫꜣ.n", n: "sḫꜣ.n", tla: "IBUBd1Uc8ztKr0YXp2yd6DKB9ss"}
+        - {t: "=k", n: "=k", tla: "IBUBd5dGngzEX0uok6VxZGkKhD8"}
+        - {t: "hrw", n: "hárwu", tla: "IBUBd3XWiyyHsU5YoTymyyLeX9o"}
+      - tokens:   # B 191
+        - {t: "n", n: "n", tla: "IBUBdy4fkfmRH01MtVkDdzW5w78"}
+        - {t: "qrs", n: "qā́ras", tla: "IBUBdQKdrXLe6UOzoy6jWuLLlEg"}
+        - {t: "zbi̯.t", n: "zbj.t", tla: "IBUBd3EsrWPTdUjwqEYLR6fqIXU"}
+        - {t: "r", n: "r", tla: "IBUBdzyYiWfifUgvhyQrdMcczK0"}
+        - {t: "jmꜣḫ", n: "jmꜣḫ", tla: "IBUBd32ea8S1uElrg0laBiDJTes"}
+        - {t: "wḏꜥ", n: "wḏꜥ", tla: "IBUBd0OKOQ4I30fZs6D9zr2Hncg"}
+        - {t: "=tw", n: "=tw", tla: "IBUBdy60l7emxEqNjzqYUajv5Pk"}
+        - {t: "n", n: "n", tla: "IBUBd0CJxq4wYUbgg3lQrWQ0QJo"}
+        - {t: "=k", n: "=k", tla: "IBUBdy8dNaPFsEtbiKV5DxtJ00Q"}
+        - {t: "ḫꜣwy", n: "ḫꜣwy", tla: "IBUBdQw0BdhdYUKCnDs6VcPdqQQ"}
+        - {t: "m", n: "m", tla: "IBUBd2hgCq7aAkRDobYgKQVnhhE"}
+        - {t: "sft", n: "sft", tla: "IBUBdy3tcXx5DkkJtJi4WEnjJP0"}
+      - tokens:   # B 192
+        - {t: "wtꜣ.w.pl", n: "wtꜣ.w", tla: "IBUBd2eFBcYgaE6loga87GkLLrI"}
+        - {t: "m", n: "m", tla: "IBUBdymTjJymn0izt7B4tQnQNF0"}
+        - {t: "ꜥ.wj", n: "ꜥ.wj", tla: "IBUBd8Gbuq5K7kK0mP8jQfdSruo"}
+        - {t: "Tꜣy,t", n: "Tꜣy.t", tla: "IBUBd5W6ddus30FAmndKknwY6Wg"}
+        - {t: "jri̯", n: "jrj", tla: "IBUBd5uFT3KA0kW0mLU1sIzE0AI"}
+        - {t: "=tw", n: "=tw", tla: "IBUBd6iIcNkRQUlVoqcRp9Ef2IQ"}
+        - {t: "n", n: "n", tla: "IBUBdQ6yiiJu9UJAvP5A1cSOkSE"}
+        - {t: "=k", n: "=k", tla: "IBUBd4Gh5cyZfEYZi4b0veLr2dU"}
+        - {t: "šms-wḏꜣ", n: "šms-wḏꜣ", tla: "IBUBdQdIHKIRa0bqiunkWmQzbbw"}
+        - {t: "hrw", n: "hárwu", tla: "IBUBdQAskpmWgUCvusMyefuqUUw"}
+      - tokens:   # B 193
+        - {t: "zmꜣ-tꜣ", n: "zmꜣ-tꜣ", tla: "IBUBdwLQRlvdcEqatsNcHbXFd5c"}
+        - {t: "wj", n: "wj", tla: "IBUBd0E6uV6lP0BlidGmdHbYWGA"}
+        - {t: "m", n: "m", tla: "IBUBd0pPRMhuwEAdgQaIOZh00kk"}
+        - {t: "nbw", n: "nā́baw", tla: "IBUBd5Lk9VAypkdnhlgaRAVXPpU"}
+        - {t: "tp", n: "tp", tla: "IBUBd3L05eU8Y0ppiTSnN8sx2yU"}
+        - {t: "m", n: "m", tla: "IBUBdxTbksBubEnVsKhfJ1dcpok"}
+        - {t: "ḫsbd", n: "ḫsbd", tla: "IBUBdWWYxScxQkA4gq1vPGtyXUc"}
+        - {t: "p,t", n: "p.t", tla: "IBUBd9IdtxgXn0XCq3CPLhAWrJo"}
+        - {t: "ḥr", n: "ḥr", tla: "IBUBd5qB5WVJTU8DqUeku2lBEfg"}
+        - {t: "=k", n: "=k", tla: "IBUBd0neyXlnU0iHvsilA2XCbCU"}
+        - {t: "di̯.t(j)", n: "dj.tj", tla: "IBUBdQ0SVZmhjkh5jkcwlYQx3fY"}
+        - {t: "m", n: "m", tla: "IBUBdzyBxTC3ZUkihQf8GgmR8Gg"}
+      - tokens:   # B 194
+        - {t: "mstp,t", n: "mstp.t", tla: "IBUBd3d6PYTOBkJLkDAf46NGtB4"}
+        - {t: "jḥ.pl", n: "jḥ.w", tla: "IBUBd2cBbf9CSErDrpqu2IvCFM4"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBd6Sw2q7BzUWhhEw2iwamg30"}
+        - {t: "jtḥ", n: "jtḥ", tla: "IBUBd1kxfGC2A0fNgG4QZuLUPK4"}
+        - {t: "=k", n: "=k", tla: "IBUBd2g4o4TcJk0LttI36rJELsM"}
+        - {t: "šmꜥ,w.pl", n: "šmꜥ.w", tla: "IBUBdWn445fL5UVkmhM1hugtHpQ"}
+        - {t: "ẖr-ḥꜣ,t", n: "ẖr-ḥꜣ.t", tla: "IBUBdx7NrCxTt0LLoIgiRtDxmdI"}
+        - {t: "=k", n: "=k", tla: "IBUBdW4xQRW5FEB4nxT0LYkzWjg"}
+        - {t: "jri̯", n: "jrj", tla: "IBUBdQhVEcw23UaSvWsIfdfiRQQ"}
+        - {t: "=tw", n: "=tw", tla: "IBUBdyyn8jk2w0hFgF2LqzjcdMU"}
+        - {t: "ḫbb", n: "ḫbb", tla: "IBUBdWdknv75QEr3tZSAGDiLIxw"}
+      - tokens:   # B 195
+        - {t: "nn,yw.pl", n: "nn.yw", tla: "IBUBdzm05ovV1UN7gA0QoUXqf6M"}
+        - {t: "r-rʾ", n: "r-rʾ", tla: "IBUBd5PKrpJ54UCdvQYFEPBYg7w"}
+        - {t: "js", n: "js", tla: "IBUBd7c7QTASHkcQjQU0KnHp8UQ"}
+        - {t: "=k", n: "=k", tla: "IBUBdxNUChbJhk8rggQkvrDHNUs"}
+        - {t: "njs", n: "njs", tla: "IBUBdxRNZdsWvEeikfoGqxTs6t8"}
+        - {t: "=tw", n: "=tw", tla: "IBUBd17vaHnNDkEis6zElMvrlWg"}
+        - {t: "n", n: "n", tla: "IBUBd1mc42Rc4E4Wn6KfnQWqDfI"}
+        - {t: "=k", n: "=k", tla: "IBUBdQ7UQA1RUEScnWtQQ5rQQ60"}
+        - {t: "dbḥ,t.pl-ḥtp.pl", n: "dbḥ.wt-ḥtp.w", tla: "IBUBd4mknAwzlkmAkW6eQ9pQrAY"}
+        - {t: "sft", n: "sft", tla: "IBUBd8G8RcUum0TZoPCJcAaXY1g"}
+        - {t: "=tw", n: "=tw", tla: "IBUBdwP40anJlE7rsOq8wbL1LTY"}
+      - tokens:   # B 196
+        - {t: "r-rʾ", n: "r-rʾ", tla: "IBUBd3G4L0FgMECHkGWGk1dzD8Y"}
+        - {t: "ꜥbꜣ.w.pl", n: "ꜥbꜣ.w", tla: "IBUBd8RDHiPmVEUyhopucT7mRGM"}
+        - {t: "=k", n: "=k", tla: "IBUBdzW9YoIT2E9guvGx5I3r8fY"}
+        - {t: "jwn.pl", n: "jwn.w", tla: "IBUBd6qDehjCaEL0j7MHvPLEd0o"}
+        - {t: "=k", n: "=k", tla: "IBUBd6ycGOiQkE0Sr3xo5THQMQw"}
+        - {t: "ḫwzi̯.w", n: "ḫwzj.w", tla: "IBUBdWMYCWjsxkRsiQwJXhCwScI"}
+        - {t: "m", n: "m", tla: "IBUBd227dsW68EcfnrZ4BlK5AUY"}
+        - {t: "jnr-ḥḏ", n: "jnr-ḥḏ", tla: "IBUBd631Y0ActERHh4bfz7ZzIeU"}
+        - {t: "m-qꜣb", n: "m-qꜣb", tla: "IBUBdzvMcefdnUWCokxKKJTgOWM"}
+        - {t: "〈mr.w.pl〉", n: "mr.w", tla: "IBUBd567N4naiELquLXJbsZKNnw"}
+      - tokens:   # B 197
+        - {t: "ms,w-n(j)swt", n: "ms.w-njswt", tla: "IBUBdwYcr0BQ6kTEnOtJ7birDzk"}
+        - {t: "nn-wn", n: "nn-wn", tla: "IBUBdzKUVMwuQEoXlKz6sjws3OY"}
+        - {t: "m(w)t", n: "mwt", tla: "IBUBd24CH8gsAEuWgOg6R8VWsSo"}
+        - {t: "=k", n: "=k", tla: "IBUBd5LfBCvp2UEjjuCsPrw99Ig"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBdxmf07F71EikhuNkOmaX1WI"}
+        - {t: "ḫꜣs,t", n: "ḫꜣs.t", tla: "IBUBdzuu0qXoM0QjkmIsx6WGP7s"}
+        - {t: "nn", n: "nn", tla: "IBUBd2wJ2CwxGEwgqrU8jvs7X8o"}
+        - {t: "bsi̯", n: "bsj", tla: "IBUBd1KBGpCAvklpkd0A3nifgGc"}
+        - {t: "tw", n: "tw", tla: "IBUBdQcCoaiVekmCkjQ4NzLpvoY"}
+        - {t: "ꜥꜣm.w.pl", n: "ꜥꜣm.w", tla: "IBUBd39WzQdxckWjg8JbrPiOqlc"}
+        - {t: "nn", n: "nn", tla: "IBUBdx3wqqicg000irEFkLc5lTM"}
+      - tokens:   # B 198
+        - {t: "di̯.t(w)", n: "dj.tw", tla: "IBUBdy1OHlaBd0vOjpviXYzc7zE"}
+        - {t: "=k", n: "=k", tla: "IBUBd53WGMJDTEqThWYRBSD0Fnw"}
+        - {t: "m", n: "m", tla: "IBUBd1lxtHr1F0KempVQ44NKlIg"}
+        - {t: "jnm", n: "jnm", tla: "IBUBdxxwx2UUJkDtv6nF9oC898s"}
+        - {t: "n", n: "n", tla: "IBUBd2hQLSDfek46lOTcMsFlAmc"}
+        - {t: "zr", n: "zr", tla: "IBUBdynMexfNlEwJu4HxWkxX0vA"}
+        - {t: "〈nn〉", n: "nn", tla: "IBUBdyYhRUe11UuksXDDD2ddXKY"}
+        - {t: "jri̯", n: "jrj", tla: "IBUBd7pyMYmZHEYKlVV6GjghXVc"}
+        - {t: "=tw", n: "=tw", tla: "IBUBd0MJhsoDdEs4j5W6sjif0Eg"}
+        - {t: "ḏr(j)", n: "ḏrj", tla: "IBUBd6iaClyWDUJam7PTB230TBM"}
+        - {t: "=k", n: "=k", tla: "IBUBd3mKz5LcxUr3ig5zjb01ERw"}
+        - {t: "jw", n: "jw", tla: "IBUBdWm4tEeeV090lJmRHrNFtlM"}
+        - {t: "nꜣ", n: "nꜣ", tla: "IBUBd7WewzDegkWHukKo1WUsWtY"}
+        - {t: "〈r〉-ꜣw", n: "r-ꜣw", tla: "IBUBdxVwTGA5OE3Qr4YLQ6jSLQI"}
+        - {t: "〈wr〉", n: "wr", tla: "IBUBd3aJ9pXNXkf8vWk5gFWFUJU"}
+        - {t: "r", n: "r", tla: "IBUBdW9glZnR1EFQhckF950Vhec"}
+        - {t: "ḥwi̯.t", n: "ḥwj.t", tla: "IBUBdz3ChjnrBE6qiknSIOn7WJo"}
+      - tokens:   # B 199
+        - {t: "tꜣ", n: "táꜣ", tla: "IBUBd3jzhfdmlkTqmHbVwQp4jH4"}
+        - {t: "mḥi̯", n: "mḥj", tla: "IBUBd6XvGIGZt0L7lklW3kQX06E"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBdxMSJWB9fEX3gOB0FjWzWQw"}
+        - {t: "ḫꜣ,t", n: "ḫꜣ.t", tla: "IBUBd8V0nc5oukc6rUYcjduguJM"}
+        - {t: "=〈k〉", n: "=k", tla: "IBUBd7SdWB5fYUSeim1HfG0e3I8"}
+        - {t: "jwi̯.t", n: "jwj.t", tla: "IBUBdytcUnrJFEBIuczU30Y1cl0"}
+        - {t: "=k", n: "=k", tla: "IBUBd6HlKcT2KUMKvVJYJ13eCEE"}
+  - id: joy
+    title: "The letter arrives"
+    first: 199
+    vocalization:
+      "ḥir": "Coptic ϩⲓ hi, 'on': the vowel i; unstressed, as a preposition"
+      "ẖī́.t": "Coptic ϩⲏ hē, 'belly' (ϩⲏⲧ= before a suffix): a long stressed vowel; Coptic ē can go back to ū or, in some settings, to ī, and ī here is a choice, not a finding"
+      "mā́w.at": "Coptic ⲙⲟⲩ mou, 'death': a long stressed ā, the usual source of Coptic ou after m; the vowel of the ending is a guess"
+      "ẖā́naw": "Coptic ϩⲟⲩⲛ houn, 'inside', the same word as the Residence, the king's 'inside': a long stressed ā; the first vowel and the ending follow the reconstruction çaːnaw given in Wikipedia, 'Egyptian language', revision 1393228701"
+    lines:
+      - tokens:   # B 199
+        - {t: "spr.n", n: "spr.n", tla: "IBUBdzot49HWgUCHmhhBcX0QNrI"}
+        - {t: "wḏ,w", n: "wḏ.w", tla: "IBUBd8OYOaaHAEAIuu3TkFFLJRs"}
+        - {t: "pn", n: "pn", tla: "IBUBd9pQ1W1NWUQdv8f2GWeBWWA"}
+        - {t: "r", n: "r", tla: "IBUBdyWXNMAzFkt6k25bpi6WzFc"}
+        - {t: "=j", n: "=j", tla: "IBUBdzDxLkVqk0vfmhhbWUODpZ0"}
+        - {t: "ꜥḥꜥ.kw", n: "ꜥḥꜥ.kw", tla: "IBUBdyGeuFlFOkmeiAodHkztJJY"}
+        - {t: "m", n: "m", tla: "IBUBdy7R0FWkhU0NsDP3bolfMkQ"}
+      - tokens:   # B 200
+        - {t: "ḥr,j-jb", n: "ḥr.j-jb", tla: "IBUBd0WIlaI6IUmLmcLjAoI5HZ8"}
+        - {t: "wḥ{w}y,t", n: "wḥy.t", tla: "IBUBd0cmDBj4okTGvx8gqg53tSk"}
+        - {t: "=j", n: "=j", tla: "IBUBd88ytbj3W0AHt6jIHk9c22s"}
+        - {t: "šdi̯.n.tw", n: "šdj.n.tw", tla: "IBUBd46Wv1YAFEknvxFX3sCi69U"}
+        - {t: "=f", n: "=f", tla: "IBUBd8W0EGUus0MStHQI9oOUHoQ"}
+        - {t: "n", n: "n", tla: "IBUBd9F2fZ8A70X1sFdnmY4WIjY"}
+        - {t: "=j", n: "=j", tla: "IBUBd3GvfbAp9kv6oJsPFWh9LAI"}
+        - {t: "di̯.n", n: "dj.n", tla: "IBUBdzZiWlnLIkQhuufzPTGW3ZI"}
+        - {t: "=(j)", n: "=j", tla: "IBUBd5tRAqzUt0pQjFOkIWBDu5k"}
+        - {t: "wj", n: "wj", tla: "IBUBdw4ojvhkNUvpmz4eqFvs0fk"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBdyY0Ya6DxENkiZtT7ArWnZk"}
+        - {t: "ẖ,t", n: "ẖī́.t", tla: "IBUBd0mCexebWE7uqnQQuul6aNY"}
+        - {t: "=j", n: "=j", tla: "IBUBd99ElH5Zy0dtu0D5JkRHbWg"}
+        - {t: "dmj.n", n: "dmj.n", tla: "IBUBd4rxwRFwP0BaqnG9x9MRe1s"}
+        - {t: "=j", n: "=j", tla: "IBUBd1mkMUEOWkIor1Bb6Fy4s9Q"}
+        - {t: "zꜣt,w", n: "zꜣt.w", tla: "IBUBd6Hpc6759k1kn1OVjmqwKe8"}
+      - tokens:   # B 201
+        - {t: "di̯.n", n: "dj.n", tla: "IBUBd4ZS7q6g6UKvniStrr7AFus"}
+        - {t: "=j", n: "=j", tla: "IBUBdyhaHfySfUE1mKsa1QeU1I4"}
+        - {t: "sw", n: "sw", tla: "IBUBdys4lztWVEp1uLOSWcfEQfk"}
+        - {t: "zš", n: "zš", tla: "IBUBdQt2OaEGEkproN9djCuKDWo"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBd8puyrGvIkvAmrrEzPo69eM"}
+        - {t: "šnb,{y}〈t〉", n: "šnb.t", tla: "IBUBd0UrnVLcMkvgmlYRtWyNVCE"}
+        - {t: "=j", n: "=j", tla: "IBUBd3d15TlbPkFtjHdjnQUipoM"}
+        - {t: "dbn.n", n: "dbn.n", tla: "IBUBd3kdsmgCyUgKpQQtbFs3Zm4"}
+        - {t: "=j", n: "=j", tla: "IBUBdQt6eQOjUUK3lw60TcWVv3A"}
+        - {t: "ꜥfꜣ,y", n: "ꜥfꜣ.y", tla: "IBUBd4MIojoPcUYeuRrcSP8xUGI"}
+        - {t: "=j", n: "=j", tla: "IBUBd6bLvyCRQU7GrBcKjmlO8M8"}
+        - {t: "ḥr", n: "ḥir", tla: "IBUBd3CDDbYVHEdugfR16w3AVEI"}
+        - {t: "nhm", n: "nhm", tla: "IBUBd9c20NnC6Ue9sQ7JsoKgF8w"}
+      - tokens:   # B 202
+        - {t: "r-ḏd", n: "r-ḏd", tla: "IBUBd1hGJneql0RNr1Vl8qU2PXA"}
+        - {t: "jri̯", n: "jrj", tla: "IBUBd8xDSoHTXUOkoa1UQUrVGeE"}
+        - {t: "=tw", n: "=tw", tla: "IBUBdWGfZdjE4krNgnWAcBoTWhM"}
+        - {t: "nn", n: "nn", tla: "IBUBd1s2c2vmIUBgm7We5HsZaD0"}
+        - {t: "mj-m", n: "mj-m", tla: "IBUBd820biDps0evpiXM1lUAPp4"}
+        - {t: "n", n: "n", tla: "IBUBdQn4HYWfxEgHjM45fOfVEfw"}
+        - {t: "bꜣk-〈jm〉", n: "bꜣk-jm", tla: "IBUBd1uI1im8ikZ3hQu6d5buazI"}
+        - {t: "thi̯.n", n: "thj.n", tla: "IBUBdxiIrDeM40oCrlQF4gv7m74"}
+        - {t: "jb", n: "jb", tla: "IBUBd0g4ArjTMkEmslZifYMcfA4"}
+        - {t: "=f", n: "=f", tla: "IBUBd8cIo9R2TkuXihl9nqnYbdM"}
+        - {t: "r", n: "r", tla: "IBUBd8QHgYWtL0KpoP2Zg4JU2ew"}
+        - {t: "ḫꜣs,t.pl", n: "ḫꜣs.wt", tla: "IBUBd6ZghtfvD0KguH0VaKT7UFA"}
+        - {t: "ḏrḏr.yt.pl", n: "ḏrḏr.yt", tla: "IBUBd1dsEtCK3UDKp3iYQ6cZiZg"}
+        - {t: "ḫr", n: "ḫr", tla: "IBUBd3Xza5be40RNu27MfDZUFnE"}
+      - tokens:   # B 203
+        - {t: "ḥm", n: "ḥm", tla: "IBUBdwPyFbkDV0xSmLfv9k4R4JM"}
+        - {t: "nfr", n: "nfr", tla: "IBUBdWqNz3RaHUaEn5QI2ME8AFk"}
+        - {t: "wꜣḥ-jb", n: "wꜣḥ-jb", tla: "IBUBdQQzSJAlS0YAhiLhgL5pHZ8"}
+        - {t: "nḥm", n: "nḥm", tla: "IBUBd6kuiLIQDk8RrPSdQLsaREQ"}
+        - {t: "wj", n: "wj", tla: "IBUBd5QrXdCAaEzAsQkUJVvdNW0"}
+        - {t: "m-ꜥ", n: "m-ꜥ", tla: "IBUBd4ocdRJ4ckhJtibRvpTXMzs"}
+        - {t: "m(w)t", n: "mā́w.at", tla: "IBUBd1ILZQNSdkr1iLJFJQCXWQM"}
+        - {t: "jw", n: "jw", tla: "IBUBdzKuQo4FVUTWkqVFIQxzkBc"}
+        - {t: "kꜣ", n: "kꜣ", tla: "IBUBd5HDIHjUukpVsVjSSWXD0oM"}
+        - {t: "=k", n: "=k", tla: "IBUBdWgL1IFzUkKanSrzafLXfWM"}
+        - {t: "r", n: "r", tla: "IBUBd8EYuWTGSEYnqMeK4mnG2bY"}
+        - {t: "rdi̯.t", n: "rdj.t", tla: "IBUBd50todgZNEpypnOSmNGaufM"}
+        - {t: "jri̯.y", n: "jrj.y", tla: "IBUBd9pLB8QZ0UV2k2ifYuJfRPo"}
+        - {t: "=j", n: "=j", tla: "IBUBd7cuSf2djE4FnzUDDd6z5wY"}
+      - tokens:   # B 204
+        - {t: "pḥ,wj", n: "pḥ.wj", tla: "IBUBd2QcBvSJG0Zbj8aqfMcVwNY"}
+        - {t: "ḥꜥ,(w)", n: "ḥꜥ.w", tla: "IBUBdxiEM4j3w0sWmhz8YC65OHk"}
+        - {t: "=j", n: "=j", tla: "IBUBd1nQiq95103LkhTNBxDQQpU"}
+        - {t: "m", n: "m", tla: "IBUBdQQHuISS7Eq0vx9YwBbLNOY"}
+        - {t: "ẖnw", n: "ẖā́naw", tla: "IBUBd1aJMT2GQ0hbvJk4dqX6BMw"}

@@ -1,0 +1,80 @@
+run:
+  weft: 0.1.0
+  book: 10
+  lines: 1-574
+counts:
+  lines: 573
+  tokens: 4145
+failures:
+  line-missing-in-edition: 1
+  morph-empty-declinable: 18
+  tb-line-borrow: 4
+  form-mismatch: 24
+  metre-no-fit: 2
+  count-mismatch: 3
+  no-treebank-word: 22
+metre_licences:
+  metre-dichronon-long: 63
+  metre-lengthening-final-consonant: 17
+  metre-synizesis-assumed: 11
+  metre-lengthening: 5
+  metre-lengthening-before-liquid: 1
+  metre-internal-correption: 1
+quantity_sources:
+  unmarked: 1913
+  none-needed: 2023
+  lexicon: 201
+  table: 8
+phrase_links:
+  elision: 406
+  proclitic: 161
+  enclitic: 205
+  correption: 164
+samples:
+  line-missing-in-edition:
+  - '10.456'
+  morph-empty-declinable:
+  - 10.5 δώδεκα (m--------)
+  - 10.6 ἓξ (m--------)
+  - 10.6 ἓξ (m--------)
+  - 10.29 τῇ (l--------)
+  - 10.44 ὅττι (---------)
+  tb-line-borrow:
+  - 10.190 4 word(s) from line 191
+  - 10.457 1 word(s) from line 458
+  - 10.459 7 word(s) from line 460
+  - 10.460 7 word(s) from line 461
+  form-mismatch:
+  - 10.193 οὐκ|οὔκ
+  - 10.445 ἡγεμόνευʼ|ἡγεμόνεὐ
+  - 10.457 μηκέτι|ἠμὲν
+  - 10.457 νῦν|ὅσ̓
+  - 10.457 θαλερὸν|ἐν
+  metre-no-fit:
+  - 10.251 ἤιομεν, ὡς ἐκέλευες, ἀνὰ δρυμά, φαίδιμʼ Ὀδυσσεῦ·
+  - 10.281 πῇ δὴ αὖτʼ, ὦ δύστηνε, διʼ ἄκριας ἔρχεαι οἶος,
+  count-mismatch:
+  - 10.458 7vs6
+  - 10.461 8vs1
+  - 10.574 7vs0
+  no-treebank-word:
+  - 10.458 ἠμὲν
+  - 10.458 ὅσʼ
+  - 10.458 ἐν
+  - 10.458 πόντῳ
+  - 10.458 πάθετʼ
+failure_rate:
+  line-missing-in-edition: 0.0
+  morph-empty-declinable: 0.004
+  tb-line-borrow: 0.001
+  form-mismatch: 0.006
+  metre-no-fit: 0.0
+  count-mismatch: 0.001
+  no-treebank-word: 0.005
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology

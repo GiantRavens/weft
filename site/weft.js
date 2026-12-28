@@ -207,6 +207,7 @@
         const eq = line.equation, esnd = (eq.sound && eq.sound[S.scheme]) || {};
         strip.append(mathEl(eq.mathml), h("span", { class: "snd", text: esnd.respell || "" }), h("span", { class: "gls", text: eq.gloss || "" }));
       }
+      const scripted = line.tokens.some((t) => t.script);
       for (const t of line.tokens) {
         const snd = (t.sound && t.sound[S.scheme]) || {};
         const w = h("button", {
@@ -214,7 +215,7 @@
           "data-id": t.id, onclick: () => showWord(t, line),
           "aria-label": `${t.surface}${t.gloss ? ", " + t.gloss : ""}`,
         },
-          t.script ? h("span", { class: "scr", "aria-hidden": "true", text: t.script }) : null,
+          t.script || scripted ? h("span", { class: "scr", "aria-hidden": "true", text: t.script || "\u00a0" }) : null,   // an empty one keeps the row level
           h("span", { class: "src", lang: LANG }, t.lead ? h("span", { class: "p", text: t.lead }) : null, h("span", { class: "form", text: shown(t) }), t.punct ? h("span", { class: "p", text: t.punct }) : null),
           D.work.show_translit && t.norm ? h("span", { class: "tl", text: t.norm }) : null,
           h("span", { class: "snd" }, snd.respell || "", t.pause ? h("span", { class: "pause", title: `pause: ${t.pause.length} of 3`, text: " " + t.pause }) : null),
@@ -396,7 +397,9 @@
     const metreText = D.lines.some((l) => l.metre && /[a-z]/i.test(l.metre)), metreMarks = D.lines.some((l) => l.metre && !/[a-z]/i.test(l.metre));
     const items = [
       h("li", {}, h("strong", { text: `Each numbered block is one ${UNIT} of the text. ` }), "Click any word for its dictionary form, its grammar, and the notes on it."),
-      has((t) => t.script) ? h("li", {}, `The ${D.work.script_word || "script"} row above the text is generated from the transliteration beneath it.`) : null,
+      has((t) => t.script) ? h("li", {}, D.work.script_word === "hieroglyphs"
+        ? "The hieroglyphs above the text are set from the list of signs that the edition gives for each word. A word it adds, or gives no signs for, has none."
+        : `The ${D.work.script_word || "script"} row above the text is generated from the transliteration beneath it.`) : null,
       h("li", {}, "The large line is the text as the edition prints it; the colophon at the foot names the edition."),
       h("li", {}, sw("sound"), "The blue line under each word is a respelling in English letters of how the word is thought to have sounded when the text was written. ",
         "It is a reconstruction, and approximate where the evidence is thin. Sound key, above, says what its letters and marks stand for",

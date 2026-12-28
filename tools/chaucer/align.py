@@ -7,6 +7,9 @@ With --check: reads align/*.txt, whose rows say which pieces render which lines:
     863-869 = E2-E3
     1500 = none          the translation leaves this line out
 
+A sentence that jumps over lines the translators left out can be cut in two: name the words where the new piece begins under
+`cut` in tale.yaml.
+
 Every line must be covered once and in order, and every piece used once and in order.
 """
 import json
@@ -24,7 +27,9 @@ def pieces(cfg: dict, d) -> list[str]:
     out = []
     for para in re.split(r"\n\s*\n", s):
         para = re.sub(r"\s+", " ", para).strip()
-        for x in re.findall(r".+?(?:[.!?;:][”’)]*(?=\s)|--(?=\S)|$)", para):
+        for c in t.get("cut") or []:
+            para = para.replace(c, "\x00" + c)
+        for x in re.findall(r"[^\x00]+?(?:[.!?;:][”’)]*(?=\s)|--(?=\S)|(?=\x00)|$)", para):
             if not (x := x.strip()):
                 continue
             if out and re.search(r"\b(?:St|Sir|etc)\.$", out[-1]) and para.find(x):

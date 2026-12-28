@@ -37,11 +37,12 @@ prev = curated(work, skip_book=book)
 prev_lem = collections.defaultdict(collections.Counter)
 prev_pos, prev_form = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
 key = lambda tag: (tag[0], tag[3], tag[5])
+form = lambda w: re.sub(r"(?<=.{4}[ιε])ν$", "", bare(w))      # πραπίδεσσιν and πραπίδεσσι are one form (the ν that comes and goes)
 for n in published(work, but=book):
     for ln in gen(work, n):
         for t in ln["tokens"]:
             c = prev.get(t["id"], {}); pl, pt = c.get("lemma", t.get("lemma")) or "", c.get("morph", t.get("morph")) or "---------"
-            prev_lem[bare(t["surface"])][pl] += 1
+            prev_lem[form(t["surface"])][pl] += 1
             prev_pos[pl][pt[0]] += 1; prev_form[(bare(t["surface"]), pl)][key(pt)] += 1
 rows, notes = [], []
 for b in batches(work, book):
@@ -55,7 +56,7 @@ for b in batches(work, book):
                              tb=(t.get("lemma"), t.get("morph")), ptag=ptag, corrected=bool(lem or tag)))
 print("## S1 lemma-split")
 by = collections.defaultdict(collections.Counter)
-for r in rows: by[bare(r["s"])][r["lem"]] += 1
+for r in rows: by[form(r["s"])][r["lem"]] += 1
 for s, c in sorted(by.items()):
     if len(c) > 1: print(f"  {s}: {dict(c)}")
     elif s in prev_lem and next(iter(c)) not in prev_lem[s] and len(s) > 3:

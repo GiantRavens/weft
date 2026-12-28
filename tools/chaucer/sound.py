@@ -49,7 +49,7 @@ if __name__ == "__main__":
     a, cfg = tale.args(__doc__, ("--lines", dict(help="only these lines, as 859-1032")),
                        ("--try", dict(dest="attempt", type=Path, help="a file of marks to read on top of sound/fix*.txt")),
                        ("--all", dict(action="store_true", help="show the lines declared right as well")))
-    new, problems = sweep.new_entries(a.dir)
+    new, _, problems = sweep.new_entries(a.dir)
     me.lexicon().update({k: v for k, v in new.items() if k not in me.lexicon()})
     marks, ok, bad = tale.fixes(a.dir, a.attempt)
     problems += bad

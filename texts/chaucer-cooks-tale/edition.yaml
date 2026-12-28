@@ -1,0 +1,134 @@
+# Weft edition of Chaucer, The Canterbury Tales, the Cook's Prologue and Tale (Group A, lines 4325-4422), from Walter W. Skeat's text in
+# The Complete Works of Geoffrey Chaucer, volume 4 (Oxford: Clarendon Press, 1894), as transcribed on English Wikisource, revision
+# 9774333. Checked verbatim against that page (verify_in); verify_strip sets aside the page's markup: the line-number and anchor
+# templates and the wiki italics. The page writes every quotation mark as a straight one, and so does this edition.
+#
+# Sections. The prologue and the tale, as Skeat divides them. Each carries `first`, the number of its first line, so that line IDs keep the
+# standard numbers of Fragment A: ct.cop.4325 is the first line and ct.cot.4422 the last. The Reeve's Prologue and Tale (ct.rep and ct.ret, 3855-4324) go before,
+# and Fragment A ends here.
+#
+# The text. Every line was compared with Project Gutenberg eBook 22120, word and stop, and with the text layer of the Internet
+# Archive scan completeworksofg04chauuoft, letter by letter. No difference was found that is not misread type in the scan. None of
+# the corrections in Skeat's own lists (volumes 4 and 6) falls in these lines.
+#
+# Each token's t is the word as printed with any punctuation after it and any opening quotation
+# mark before it; `weft draft` moves both to their own fields (weft.middleenglish token_fields).
+#   e   (where present) "-" the word's final -e is silent here, "+" it is sounded here, against
+#       the rule (silent before a vowel or a weak h, sounded otherwise)
+#   n   (where present) the word's sound in this line, as IPA between slashes: syncope or
+#       elision the meter asks for, a shifted stress, or a spelling that is two words
+#   m   (where present) the syllables the word counts for in this line where it glides into the next
+#   weak   (where present) the line's last word is the weak syllable after the rhyme's stress
+#   extra  (where present) on the first word of a line that runs over the measure as written
+format: weft-edition
+joiner: " "
+verify_in: sources/ws-skeat-cook.txt
+verify_strip: "\\{\\{Line\\|[^{}]*\\}\\}|\\{\\{anchor\\|[^{}]*\\}\\}|'{2,3}"
+metre: {name: pentameter, rhyme: couplet}
+sections:
+  - id: "cop"
+    title: "The Cook's Prologue"
+    first: 4325
+    lines:
+      - tokens: [{t: "The"}, {t: "Cook"}, {t: "of"}, {t: "London,"}, {t: "whyl"}, {t: "the"}, {t: "Reve"}, {t: "spak,"}]
+      - tokens: [{t: "For"}, {t: "Ioye,"}, {t: "him"}, {t: "thoughte,"}, {t: "he"}, {t: "clawed", n: "/klaud/"}, {t: "him"}, {t: "on"}, {t: "the"}, {t: "bak,"}]
+      - tokens: [{t: "'Ha!"}, {t: "ha!'"}, {t: "quod"}, {t: "he,"}, {t: "'for"}, {t: "Cristes"}, {t: "passioun,"}]
+      - tokens: [{t: "This"}, {t: "miller"}, {t: "hadde"}, {t: "a"}, {t: "sharp"}, {t: "conclusioun"}]
+      - tokens: [{t: "Upon"}, {t: "his"}, {t: "argument"}, {t: "of"}, {t: "herbergage!"}]
+      - tokens: [{t: "Wel"}, {t: "seyde"}, {t: "Salomon"}, {t: "in"}, {t: "his"}, {t: "langage,"}]
+      - tokens: [{t: "\"Ne"}, {t: "bringe", e: "-"}, {t: "nat"}, {t: "every"}, {t: "man"}, {t: "in-to"}, {t: "thyn"}, {t: "hous;\""}]
+      - tokens: [{t: "For"}, {t: "herberwing"}, {t: "by"}, {t: "nighte"}, {t: "is"}, {t: "perilous."}]
+      - tokens: [{t: "Wel"}, {t: "oghte"}, {t: "a"}, {t: "man"}, {t: "avysed"}, {t: "for"}, {t: "to"}, {t: "be"}]
+      - tokens: [{t: "Whom"}, {t: "that"}, {t: "he"}, {t: "broghte"}, {t: "in-to"}, {t: "his"}, {t: "privetee."}]
+      - tokens: [{t: "I"}, {t: "pray"}, {t: "to"}, {t: "god,"}, {t: "so"}, {t: "yeve", e: "-"}, {t: "me"}, {t: "sorwe"}, {t: "and"}, {t: "care,"}]
+      - tokens: [{t: "If"}, {t: "ever,"}, {t: "sith"}, {t: "I"}, {t: "highte"}, {t: "Hogge"}, {t: "of"}, {t: "Ware,"}]
+      - tokens: [{t: "Herde"}, {t: "I"}, {t: "a"}, {t: "miller"}, {t: "bettre"}, {t: "y-set"}, {t: "a-werk."}]
+      - tokens: [{t: "He"}, {t: "hadde"}, {t: "a"}, {t: "Iape"}, {t: "of"}, {t: "malice"}, {t: "in"}, {t: "the"}, {t: "derk."}]
+      - tokens: [{t: "But"}, {t: "god"}, {t: "forbede"}, {t: "that"}, {t: "we"}, {t: "stinten"}, {t: "here;"}]
+      - tokens: [{t: "And"}, {t: "therfore,"}, {t: "if"}, {t: "ye"}, {t: "vouche-sauf"}, {t: "to"}, {t: "here"}]
+      - tokens: [{t: "A"}, {t: "tale"}, {t: "of"}, {t: "me,"}, {t: "that"}, {t: "am"}, {t: "a"}, {t: "povre"}, {t: "man,"}]
+      - tokens: [{t: "I"}, {t: "wol"}, {t: "yow"}, {t: "telle"}, {t: "as"}, {t: "wel"}, {t: "as"}, {t: "ever", m: 1}, {t: "I"}, {t: "can"}]
+      - tokens: [{t: "A"}, {t: "litel"}, {t: "Iape", e: "-"}, {t: "that"}, {t: "fil"}, {t: "in"}, {t: "our"}, {t: "citee.'", n: "/si.ˈteː/"}]
+      - tokens: [{t: "Our"}, {t: "host"}, {t: "answerde,"}, {t: "and"}, {t: "seide,"}, {t: "'I"}, {t: "graunte"}, {t: "it"}, {t: "thee;"}]
+      - tokens: [{t: "Now"}, {t: "telle"}, {t: "on,"}, {t: "Roger,"}, {t: "loke", e: "-"}, {t: "that"}, {t: "it"}, {t: "be"}, {t: "good;"}]
+      - tokens: [{t: "For"}, {t: "many", m: 1}, {t: "a"}, {t: "pastee"}, {t: "hastow"}, {t: "laten"}, {t: "blood,"}]
+      - tokens: [{t: "And"}, {t: "many", m: 1}, {t: "a"}, {t: "Iakke"}, {t: "of"}, {t: "Dover"}, {t: "hastow"}, {t: "sold"}]
+      - tokens: [{t: "That"}, {t: "hath"}, {t: "been"}, {t: "twyes"}, {t: "hoot"}, {t: "and"}, {t: "twyes"}, {t: "cold."}]
+      - tokens: [{t: "Of"}, {t: "many", m: 1}, {t: "a"}, {t: "pilgrim"}, {t: "hastow"}, {t: "Cristes"}, {t: "curs,"}]
+      - tokens: [{t: "For"}, {t: "of"}, {t: "thy"}, {t: "persly"}, {t: "yet"}, {t: "they"}, {t: "fare", e: "-"}, {t: "the"}, {t: "wors,"}]
+      - tokens: [{t: "That"}, {t: "they"}, {t: "han"}, {t: "eten"}, {t: "with"}, {t: "thy"}, {t: "stubbel-goos;"}]
+      - tokens: [{t: "For"}, {t: "in"}, {t: "thy"}, {t: "shoppe"}, {t: "is"}, {t: "many", m: 1}, {t: "a"}, {t: "flye"}, {t: "loos."}]
+      - tokens: [{t: "Now"}, {t: "telle"}, {t: "on,"}, {t: "gentil"}, {t: "Roger,"}, {t: "by"}, {t: "thy"}, {t: "name."}]
+      - tokens: [{t: "But"}, {t: "yet"}, {t: "I"}, {t: "pray"}, {t: "thee,"}, {t: "be"}, {t: "nat"}, {t: "wrooth"}, {t: "for"}, {t: "game,"}]
+      - tokens: [{t: "A"}, {t: "man"}, {t: "may"}, {t: "seye", e: "-"}, {t: "ful"}, {t: "sooth"}, {t: "in"}, {t: "game"}, {t: "and"}, {t: "pley.'"}]
+      - tokens: [{t: "'Thou"}, {t: "seist"}, {t: "ful"}, {t: "sooth,'"}, {t: "quod"}, {t: "Roger,"}, {t: "'by"}, {t: "my"}, {t: "fey,"}]
+      - tokens: [{t: "But"}, {t: "\"sooth"}, {t: "pley,"}, {t: "quaad"}, {t: "pley,\""}, {t: "as"}, {t: "the"}, {t: "Fleming"}, {t: "seith;"}]
+      - tokens: [{t: "And"}, {t: "ther-fore,", e: "-"}, {t: "Herry"}, {t: "Bailly,"}, {t: "by"}, {t: "thy"}, {t: "feith,"}]
+      - tokens: [{t: "Be"}, {t: "thou"}, {t: "nat"}, {t: "wrooth,"}, {t: "er"}, {t: "we"}, {t: "departen"}, {t: "heer,", n: "/heːr/"}]
+      - tokens: [{t: "Though"}, {t: "that"}, {t: "my"}, {t: "tale", e: "-"}, {t: "be"}, {t: "of"}, {t: "an"}, {t: "hostileer."}]
+      - tokens: [{t: "But"}, {t: "nathelees"}, {t: "I"}, {t: "wol"}, {t: "nat"}, {t: "telle"}, {t: "it"}, {t: "yit,"}]
+      - tokens: [{t: "But"}, {t: "er"}, {t: "we"}, {t: "parte,"}, {t: "y-wis,"}, {t: "thou"}, {t: "shalt"}, {t: "be"}, {t: "quit.'"}]
+      - tokens: [{t: "And"}, {t: "ther-with-al"}, {t: "he"}, {t: "lough"}, {t: "and"}, {t: "made"}, {t: "chere,"}]
+      - tokens: [{t: "And"}, {t: "seyde"}, {t: "his"}, {t: "tale,"}, {t: "as"}, {t: "ye"}, {t: "shul"}, {t: "after"}, {t: "here."}]
+  - id: "cot"
+    title: "The Cook's Tale"
+    first: 4365
+    lines:
+      - tokens: [{t: "A"}, {t: "prentis"}, {t: "whylom"}, {t: "dwelled", n: "/dwɛld/"}, {t: "in"}, {t: "our"}, {t: "citee,", n: "/si.ˈteː/"}]
+      - tokens: [{t: "And"}, {t: "of"}, {t: "a"}, {t: "craft"}, {t: "of"}, {t: "vitaillers"}, {t: "was"}, {t: "he;"}]
+      - tokens: [{t: "Gaillard"}, {t: "he"}, {t: "was"}, {t: "as"}, {t: "goldfinch"}, {t: "in"}, {t: "the"}, {t: "shawe,"}]
+      - tokens: [{t: "Broun"}, {t: "as"}, {t: "a"}, {t: "berie,", m: 1}, {t: "a"}, {t: "propre"}, {t: "short"}, {t: "felawe,", n: "/fɛ.ˈlau(ə)/"}]
+      - tokens: [{t: "With"}, {t: "lokkes"}, {t: "blake,"}, {t: "y-kempt"}, {t: "ful"}, {t: "fetisly."}]
+      - tokens: [{t: "Dauncen"}, {t: "he"}, {t: "coude", e: "-"}, {t: "so"}, {t: "wel"}, {t: "and"}, {t: "Iolily,"}]
+      - tokens: [{t: "That"}, {t: "he"}, {t: "was"}, {t: "cleped"}, {t: "Perkin"}, {t: "Revelour."}]
+      - tokens: [{t: "He"}, {t: "was"}, {t: "as"}, {t: "ful"}, {t: "of"}, {t: "love"}, {t: "and"}, {t: "paramour"}]
+      - tokens: [{t: "As"}, {t: "is"}, {t: "the"}, {t: "hyve"}, {t: "ful"}, {t: "of"}, {t: "hony"}, {t: "swete;"}]
+      - tokens: [{t: "Wel"}, {t: "was"}, {t: "the"}, {t: "wenche"}, {t: "with"}, {t: "him"}, {t: "mighte"}, {t: "mete.", n: "/ˈmeːt(ə)/"}]
+      - tokens: [{t: "At"}, {t: "every"}, {t: "brydale", e: "-"}, {t: "wolde"}, {t: "he"}, {t: "singe"}, {t: "and"}, {t: "hoppe,"}]
+      - tokens: [{t: "He"}, {t: "loved"}, {t: "bet"}, {t: "the"}, {t: "taverne", n: "/ˈta.vɛrn/"}, {t: "than"}, {t: "the"}, {t: "shoppe."}]
+      - tokens: [{t: "For"}, {t: "whan"}, {t: "ther"}, {t: "any"}, {t: "ryding"}, {t: "was"}, {t: "in"}, {t: "Chepe,"}]
+      - tokens: [{t: "Out"}, {t: "of"}, {t: "the"}, {t: "shoppe"}, {t: "thider"}, {t: "wolde"}, {t: "he"}, {t: "lepe."}]
+      - tokens: [{t: "Til"}, {t: "that"}, {t: "he"}, {t: "hadde", e: "+"}, {t: "al"}, {t: "the"}, {t: "sighte"}, {t: "y-seyn,"}]
+      - tokens: [{t: "And"}, {t: "daunced"}, {t: "wel,"}, {t: "he"}, {t: "wolde", e: "-"}, {t: "nat"}, {t: "come"}, {t: "ageyn."}]
+      - tokens: [{t: "And"}, {t: "gadered"}, {t: "him"}, {t: "a"}, {t: "meinee", n: "/ˈmai.neː/"}, {t: "of"}, {t: "his"}, {t: "sort"}]
+      - tokens: [{t: "To"}, {t: "hoppe"}, {t: "and"}, {t: "singe,"}, {t: "and"}, {t: "maken"}, {t: "swich"}, {t: "disport."}]
+      - tokens: [{t: "And"}, {t: "ther"}, {t: "they"}, {t: "setten"}, {t: "Steven"}, {t: "for"}, {t: "to"}, {t: "mete", n: "/ˈmeːt(ə)/"}]
+      - tokens: [{t: "To"}, {t: "pleyen"}, {t: "at"}, {t: "the"}, {t: "dys"}, {t: "in"}, {t: "swich"}, {t: "a"}, {t: "strete.", n: "/ˈstreːt(ə)/"}]
+      - tokens: [{t: "For"}, {t: "in"}, {t: "the"}, {t: "toune"}, {t: "nas"}, {t: "ther"}, {t: "no"}, {t: "prentys,"}]
+      - tokens: [{t: "That"}, {t: "fairer"}, {t: "coude"}, {t: "caste"}, {t: "a"}, {t: "paire"}, {t: "of"}, {t: "dys"}]
+      - tokens: [{t: "Than"}, {t: "Perkin"}, {t: "coude,"}, {t: "and"}, {t: "ther-to", n: "/ˈðɛːr.toː/"}, {t: "he"}, {t: "was"}, {t: "free"}]
+      - tokens: [{t: "Of"}, {t: "his"}, {t: "dispense,"}, {t: "in"}, {t: "place"}, {t: "of"}, {t: "privetee."}]
+      - tokens: [{t: "That"}, {t: "fond"}, {t: "his"}, {t: "maister"}, {t: "wel"}, {t: "in"}, {t: "his"}, {t: "chaffare;"}]
+      - tokens: [{t: "For"}, {t: "often"}, {t: "tyme"}, {t: "he"}, {t: "fond"}, {t: "his"}, {t: "box"}, {t: "ful"}, {t: "bare."}]
+      - tokens: [{t: "For"}, {t: "sikerly"}, {t: "a"}, {t: "prentis"}, {t: "revelour,"}]
+      - tokens: [{t: "That"}, {t: "haunteth"}, {t: "dys,"}, {t: "riot,", n: "/riː.ˈɔt/"}, {t: "or"}, {t: "paramour,"}]
+      - tokens: [{t: "His"}, {t: "maister"}, {t: "shal"}, {t: "it"}, {t: "in"}, {t: "his"}, {t: "shoppe"}, {t: "abye,"}]
+      - tokens: [{t: "Al"}, {t: "have"}, {t: "he"}, {t: "no"}, {t: "part"}, {t: "of"}, {t: "the"}, {t: "minstralcye;"}]
+      - tokens: [{t: "For"}, {t: "thefte"}, {t: "and"}, {t: "riot,"}, {t: "they"}, {t: "ben"}, {t: "convertible,"}]
+      - tokens: [{t: "Al"}, {t: "conne"}, {t: "he"}, {t: "pleye"}, {t: "on"}, {t: "giterne", n: "/ˈgi.tɛrn/"}, {t: "or"}, {t: "ribible."}]
+      - tokens: [{t: "Revel"}, {t: "and"}, {t: "trouthe,"}, {t: "as"}, {t: "in"}, {t: "a"}, {t: "low"}, {t: "degree,"}]
+      - tokens: [{t: "They"}, {t: "been"}, {t: "ful"}, {t: "wrothe"}, {t: "al"}, {t: "day,"}, {t: "as"}, {t: "men"}, {t: "may"}, {t: "see.", n: "/seː/"}]
+      - tokens: [{t: "This"}, {t: "Ioly"}, {t: "prentis"}, {t: "with"}, {t: "his"}, {t: "maister"}, {t: "bood,"}]
+      - tokens: [{t: "Til"}, {t: "he"}, {t: "were"}, {t: "ny"}, {t: "out"}, {t: "of"}, {t: "his"}, {t: "prentishood,"}]
+      - tokens: [{t: "Al"}, {t: "were"}, {t: "he"}, {t: "snibbed"}, {t: "bothe", e: "-"}, {t: "erly", n: "/ɛːr.ˈli/"}, {t: "and"}, {t: "late,"}]
+      - tokens: [{t: "And"}, {t: "somtyme", n: "/ˈsum.tiːm/"}, {t: "lad"}, {t: "with"}, {t: "revel"}, {t: "to"}, {t: "Newgate;"}]
+      - tokens: [{t: "But"}, {t: "atte"}, {t: "laste"}, {t: "his"}, {t: "maister"}, {t: "him"}, {t: "bithoghte,"}]
+      - tokens: [{t: "Up-on"}, {t: "a"}, {t: "day,"}, {t: "whan"}, {t: "he"}, {t: "his"}, {t: "paper"}, {t: "soghte,"}]
+      - tokens: [{t: "Of"}, {t: "a"}, {t: "proverbe", e: "-"}, {t: "that"}, {t: "seith"}, {t: "this"}, {t: "same"}, {t: "word,", n: "/wɔːrd/"}]
+      - tokens: [{t: "'Wel"}, {t: "bet"}, {t: "is"}, {t: "roten"}, {t: "appel"}, {t: "out"}, {t: "of"}, {t: "hord"}]
+      - tokens: [{t: "Than"}, {t: "that"}, {t: "it"}, {t: "rotie"}, {t: "al"}, {t: "the"}, {t: "remenaunt.'"}]
+      - tokens: [{t: "So"}, {t: "fareth", n: "/faːrθ/"}, {t: "it"}, {t: "by"}, {t: "a"}, {t: "riotous"}, {t: "servaunt;", n: "/sɛr.ˈvaunt/"}]
+      - tokens: [{t: "It"}, {t: "is"}, {t: "wel"}, {t: "lasse"}, {t: "harm"}, {t: "to"}, {t: "lete"}, {t: "him"}, {t: "pace,"}]
+      - tokens: [{t: "Than"}, {t: "he"}, {t: "shende"}, {t: "alle", e: "-"}, {t: "the"}, {t: "servants"}, {t: "in"}, {t: "the"}, {t: "place."}]
+      - tokens: [{t: "Therfore"}, {t: "his"}, {t: "maister"}, {t: "yaf"}, {t: "him"}, {t: "acquitance,"}]
+      - tokens: [{t: "And"}, {t: "bad"}, {t: "him"}, {t: "go"}, {t: "with"}, {t: "sorwe"}, {t: "and"}, {t: "with"}, {t: "meschance;"}]
+      - tokens: [{t: "And"}, {t: "thus"}, {t: "this"}, {t: "Ioly"}, {t: "prentis"}, {t: "hadde"}, {t: "his"}, {t: "leve.", n: "/ˈlɛːv(ə)/"}]
+      - tokens: [{t: "Now"}, {t: "lat"}, {t: "him"}, {t: "riote"}, {t: "al"}, {t: "the"}, {t: "night"}, {t: "or"}, {t: "leve.", n: "/ˈlɛːv(ə)/"}]
+      - tokens: [{t: "And"}, {t: "for"}, {t: "ther"}, {t: "is"}, {t: "no"}, {t: "theef"}, {t: "with-oute"}, {t: "a"}, {t: "louke,"}]
+      - tokens: [{t: "That"}, {t: "helpeth"}, {t: "him"}, {t: "to"}, {t: "wasten"}, {t: "and"}, {t: "to"}, {t: "souke"}]
+      - tokens: [{t: "Of"}, {t: "that"}, {t: "he"}, {t: "brybe"}, {t: "can"}, {t: "or"}, {t: "borwe"}, {t: "may,"}]
+      - tokens: [{t: "Anon"}, {t: "he"}, {t: "sente"}, {t: "his"}, {t: "bed"}, {t: "and"}, {t: "his"}, {t: "array"}]
+      - tokens: [{t: "Un-to"}, {t: "a"}, {t: "compeer", n: "/ˈkum.peːr/"}, {t: "of"}, {t: "his"}, {t: "owne"}, {t: "sort,"}]
+      - tokens: [{t: "That"}, {t: "lovede"}, {t: "dys"}, {t: "and"}, {t: "revel"}, {t: "and"}, {t: "disport,"}]
+      - tokens: [{t: "And"}, {t: "hadde"}, {t: "a"}, {t: "wyf"}, {t: "that"}, {t: "heeld"}, {t: "for"}, {t: "countenance"}]
+      - tokens: [{t: "A"}, {t: "shoppe,"}, {t: "and"}, {t: "swyved"}, {t: "for"}, {t: "hir"}, {t: "sustenance."}]

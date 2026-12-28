@@ -373,7 +373,8 @@ files elsewhere or lacks, add it to `pipeline/weft/data/grc_lemma_ok.yaml` with 
 - The AGDT writes elision with a combining psili (δ̓, ἄλγἐ, ἄῤ) and splits οὐδʼ into οὐ + δ̓. The
   reconciler reads a psili on a word-final vowel after a consonant, or on a final rho, as elision, and
   rejoins a split pair; where the treebank cites a few words to the neighboring line (Iliad 1.154,
-  1.526) it borrows them and reports `tb-line-borrow`.
+  1.526) it borrows them and reports `tb-line-borrow`. Where the treebank lacks part of a line altogether, borrowing would
+  shift every line after it: name the line under `treebank: incomplete:` in the manifest (Iliad 18.604 and 18.605).
 - The Latin module reads ngu before a vowel as gw (sanguis, lingua) and eu as one syllable only in seu,
   neu, ceu, heu and leuca; in deus, meus and eum it stays two.
 - A Wikisource transcription of an inscription can carry stray marks (tildes in the Res Gestae) and

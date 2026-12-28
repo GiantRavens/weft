@@ -1,0 +1,102 @@
+# A passage from the diary of Murasaki Shikibu, author of The Tale of Genji.
+work: murasaki-diary
+title: "The Diary of Murasaki Shikibu (紫式部日記): on three women writers, and on herself"
+short_title: Diary of Murasaki Shikibu
+author: Murasaki Shikibu, a lady at the court of Empress Shōshi; her personal name is not known
+language: ja
+lang_name: Early Middle Japanese (Heian court prose)
+kind: correspondence
+wikipedia: {title: "The Diary of Lady Murasaki", match: work}
+prefix: mn                       # mn.<section>.<line>[.<token>]
+urn: urn:weft:ja:murasaki-shikibu.nikki   # Weft-local identifier
+unit: section
+section_noun: section
+written: {year: 1010, display: "c. 1010", label: "written in Kyoto about 1008 to 1010, in the service of Empress Shōshi; this part, which has no date of its own, reads like a letter"}
+status: phase-0
+extent: {is: excerpt, of: "the judgment of three women writers and the account of herself that follows, with one cut; a small part of the diary"}
+pilot: {sections: []}
+edition:
+  id: shibuya
+  name: "紫式部日記, edited by Shibuya Eiichi (渋谷栄一校訂) from the Kurokawa manuscript, as Japanese Wikisource carries it (revision 161026). Weft's edition is based on Shibuya's site, http://www.sainet.or.jp/~eshibuya/"
+  format: weft-edition
+  file: edition.yaml
+  license: "text of about 1010 public domain; Shibuya's edited text is free to download and adapt, with credit to his site, by the terms on its front page, and is CC BY-SA 3.0 on Wikisource; Weft word division, readings and lines CC BY-SA 4.0"
+  license_url: http://www.sainet.or.jp/~eshibuya/
+treebank: null                   # none exists for this text; annotation by model with independent model review, draft
+schemes: [heian-1008, hepburn]   # default = the Kyoto court of her time (approximate); then the modern reading
+scheme_labels:
+  heian-1008: "Kyoto, c. 1008: as a lady of her court may have read it aloud (approximate)"
+  hepburn: "Modern reading (Hepburn romanization)"
+sound_confidence: low
+sources_extra:
+- id: shibuya-wikisource
+  name: 紫式部日記, text edited by Shibuya Eiichi (渋谷栄一校訂), Japanese Wikisource, revision 161026
+  file: sources/shibuya-wikisource.txt
+  url: https://ja.wikisource.org/w/index.php?oldid=161026&action=raw
+  sha256: d1d4d02d85be30ed916bf56fbe20c63bd332381aadfe5bf861218e90e6453641
+  license: text of about 1010 public domain; edited text free to copy and adapt with credit by its editor's terms, and CC BY-SA 3.0
+    on Wikisource
+  license_url: http://www.sainet.or.jp/~eshibuya/
+- id: gunsho18-p82
+  name: 紫式部日記 in Gunsho ruijū (群書類従), volume 18, scan page 82, Japanese Wikisource
+  file: sources/gunsho18-p82.txt
+  url: https://ja.wikisource.org/w/index.php?oldid=116655&action=raw
+  sha256: cc9ac9fa28374ef63ed68946ded83e4570be858716591a219cad2bf3c5d18fe2
+  license: public domain (PD-old)
+  license_url: https://ja.wikisource.org/wiki/Page:Gunshoruiju18.djvu/82
+- id: gunsho18-p83
+  name: 紫式部日記 in Gunsho ruijū (群書類従), volume 18, scan page 83, Japanese Wikisource
+  file: sources/gunsho18-p83.txt
+  url: https://ja.wikisource.org/w/index.php?oldid=116656&action=raw
+  sha256: be711594871f22a0300038272edb698773829448d34d667cb214e825d69c13ab
+  license: public domain (PD-old)
+  license_url: https://ja.wikisource.org/wiki/Page:Gunshoruiju18.djvu/83
+- id: gunsho18-p84
+  name: 紫式部日記 in Gunsho ruijū (群書類従), volume 18, scan page 84, Japanese Wikisource
+  file: sources/gunsho18-p84.txt
+  url: https://ja.wikisource.org/w/index.php?oldid=116657&action=raw
+  sha256: 180cf25d07aae4cc0be85f25728391b980acd0a7d9f79799909228eac4cc35bb
+  license: public domain (PD-old)
+  license_url: https://ja.wikisource.org/wiki/Page:Gunshoruiju18.djvu/84
+- id: gunsho18-p86
+  name: 紫式部日記 in Gunsho ruijū (群書類従), volume 18, scan page 86, Japanese Wikisource
+  file: sources/gunsho18-p86.txt
+  url: https://ja.wikisource.org/w/index.php?oldid=116663&action=raw
+  sha256: 6b10a786fbf3629171c1b25242182d0fc6e1a31f2a769f74033629491954599a
+  license: public domain (PD-old)
+  license_url: https://ja.wikisource.org/wiki/Page:Gunshoruiju18.djvu/86
+- id: gunsho18-p87
+  name: 紫式部日記 in Gunsho ruijū (群書類従), volume 18, scan page 87, Japanese Wikisource
+  file: sources/gunsho18-p87.txt
+  url: https://ja.wikisource.org/w/index.php?oldid=116664&action=raw
+  sha256: dedc8f06347d08b206fb1eb23257c95450fd5d8b3f26d03fe5854c93bde5928a
+  license: public domain (PD-old)
+  license_url: https://ja.wikisource.org/wiki/Page:Gunshoruiju18.djvu/87
+- id: omori-doi1920-ocr
+  name: Omori and Doi, Diaries of Court Ladies of Old Japan (1920), Internet Archive OCR
+  file: sources/omori-doi1920-ocr.txt
+  url: https://archive.org/download/diariesofcourtla00omoruoft/diariesofcourtla00omoruoft_djvu.txt
+  sha256: 3bd882ff3c565d965f75572809b4e558b595b7d037198bac6b4b30018d8d9fe3
+  license: public domain in the United States (published 1920)
+  license_url: https://archive.org/details/diariesofcourtla00omoruoft
+translations:
+- id: omori-doi1920
+  translator: Annie Shepley Omori and Kochi Doi
+  year: 1920
+  form: "prose, Diaries of Court Ladies of Old Japan (Houghton Mifflin, 1920), pp. 130 to 136; free, and shorter than the Japanese in places"
+  partial: "nothing in it answers a few lines, among them the last sentence on Izumi Shikibu; the notes say where"
+  license: "public domain in the United States (published 1920)"
+  license_url: https://archive.org/details/diariesofcourtla00omoruoft
+- id: weft-editorial
+  kind: editorial
+  translator: Weft editorial translation
+  year: 2026
+  form: prose, line by line, close to the Japanese; draft, for review
+  license: CC BY-SA 4.0
+predicted_gaps:
+- "an excerpt: between sections 6 and 7 the diary has a long stretch on how people behave (よろづのこと to 見えはべるかし) that is left out; the 1920 translation has it"
+- "the text is one editor's: Shibuya corrects the Kurokawa manuscript in about ten places of this passage. The text printed in Gunsho ruijū, pinned here as a second witness, differs in some words; the notes name the differences that change the sense"
+- "the readings in kana are Weft's, made with Shibuya's romanized text beside them; the manuscripts leave the reading of many characters open (文集 may be bunshū or monjū)"
+- "the sound of about 1008 is reconstructed from indirect evidence, and the values of s and z are a guess; the merging of お with を and the change of f to w inside a word may have been under way by 1008, and some histories date them that early; pitch accent and the nasals that kana leaves out (なめり, ざめれ) are not shown"
+- "the 1920 translation cuts, softens and in places misreads; it is given as printed, and a Weft editorial translation covers every line"
+- "no treebank; lemma, grammar and gloss were made by a model and reviewed by an independent model pass, draft"

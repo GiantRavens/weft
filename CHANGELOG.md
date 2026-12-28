@@ -9,6 +9,125 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Iliad book 18, the shield of Achilles
+
+The Iliad now has a seventh whole book: book 18, all 617 lines, beside books 1, 6, 9, 16, 22 and 24. Achilles learns
+that his friend Patroclus is dead. He decides to go back to the war and kill Hector, though his mother tells him that his own
+death will follow. He has no armor, so she goes to Hephaestus, the smith of the gods, who makes him a new set in one night. The
+poet spends 130 lines on the shield alone, and on it he puts a picture of the world: the sky, a wedding, a trial, a siege, plowing,
+harvest and a dance. Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation
+of 1898 and the one by Lang, Leaf and Myers of 1883 stand under the lines.
+
+Seventy notes explain what a first reading trips on: why Antilochus holds Achilles by the hands, why the sea nymphs mourn a
+man who is still alive, what mistake Hector makes when Polydamas gives him good advice, what the two men in the trial are
+arguing about, and whether such a shield could be made. They also say which lines ancient critics doubted. A note that states a fact
+from outside the passage names its source.
+
+Book 18 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text
+leads from one book to the next. The picture at the top is from an Athenian cup of about 490 to 480 BC: Hephaestus hands
+Thetis the armor.
+
+The electronic file we use for Lang, Leaf and Myers had lost six passages of this book, about a fifth of it. We put them back
+from page images of the 1911 printing, and mended four misprints there and two in the file for Butler.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 191 of its 4,420 readings corrected or supplied in this
+book and the reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an
+independent reviewer pass, and no person has yet read it through. To try it, open the Iliad, choose Book 18, and go to line 22
+for the news, line 203 for the shout at the trench, or line 478 for the shield.
+
+### The whole of Odyssey book 10, Circe and the bag of winds
+
+The Odyssey page now has a fourth whole book: book 10, beside books 1, 9 and 11, so books 9 to 11 can be read in a row.
+Aeolus gives Odysseus the winds tied up in a bag, and his men open it in sight of home. The Laestrygonians destroy
+eleven of his twelve ships. Then he comes to the island of Circe, who turns men into pigs, and he stays a year.
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one
+by Butcher and Lang of 1879 stand under the lines.
+
+Fifty-eight notes explain what a first reading trips on: how the paths of day and night can lie close together, what the plant
+moly may have been, why a goddess is made to swear an oath before Odysseus goes to her bed, and what the poem
+says and does not say about the two of them. They point to the places in books 9 and 11 that this book leads from and to. A
+note that states a fact from outside the passage names its source.
+
+The numbers run to 574, but there are 573 lines: the edition we use leaves out line 456, and a note there says why. Book 10 has
+its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one book to
+the next. We compared both translation files with scans of the printed books. No passage was missing, and ten small slips are mended.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 295 of its 4,145 readings corrected or supplied in this book
+and the reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an
+independent reviewer pass, and no person has yet read it through. To try it, open the Odyssey, choose Book 10, and go to
+line 47 for the bag of winds, line 305 for moly, or line 552 for the fall of Elpenor.
+
+### Murasaki Shikibu on her rivals, and on herself
+
+The library now has a passage from the diary of Murasaki Shikibu, who wrote The Tale of Genji and served at the
+court of Kyoto about the year 1008. She judges three women who wrote, Izumi Shikibu, Akazome Emon and Sei Shōnagon,
+and then turns to herself. She tells how she learned Chinese by listening to her brother's lessons, how she hid it, and
+how she came to teach it to the Empress in secret.
+
+There are eleven paragraphs, 976 words, each with its sound, a gloss, its dictionary form and its grammar. Old
+Japanese prose often leaves out who is acting, and the verbs show it through respect, so the gloss says who is being
+honored. Annie Shepley Omori and Kochi Doi's translation of 1920 stands under the lines as they published it. It cuts and
+softens in places, so a new, close translation by Weft stands beside it, and the notes say where the two part. One stretch
+in the middle of the passage, on how people behave, is left out.
+
+The first sound row is new. It gives the speech of the court about 1008, when 思ふ, "think", was still o-mo-fu and the long
+vowels of today's Japanese had not formed. It is a reconstruction and approximate. The second row is the modern reading.
+
+The Japanese text was edited by Shibuya Eiichi, who lets others copy and adapt it with credit to his site. The
+annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has yet
+read it through. To try it, open the diary and go to section 3 for Sei Shōnagon, or to section 8 for the lessons.
+
+### The Tale of Sinuhe, from Egypt about 1900 BC
+
+The library now has five passages of the Tale of Sinuhe, a story written in Egypt almost four thousand years ago. Sinuhe, a
+servant of the royal household, overhears that the king is dead. He panics, runs, and nearly dies of thirst in the
+desert before herdsmen save him. Years later he is rich and old in a foreign country, and he prays to go home and be buried
+where he was born. Then a letter comes from the new king. Every word has its sound, a gloss, its dictionary form and its
+grammar, and nearly every word has its hieroglyphs.
+
+The passages make 104 lines, and they keep the line numbers of the papyrus in Berlin, one of the oldest copies. The
+transliteration and grammar come from the Thesaurus Linguae Aegyptiae, an open scholarly database. The hieroglyphs are a
+modern transcription, since the papyrus is in hieratic, the quick handwriting of scribes. Where the scribe left a word out or made
+a slip, the page says so.
+
+Alan Gardiner's English translation of 1916 stands beside the text, with the German translation from the database. Notes
+explain why the story is told like a tomb inscription, why Sinuhe himself cannot say why he ran, what burial
+at home meant, and how pupils copied the tale for centuries. The picture shows the king's letter as the scribe laid it
+out. Egyptian writing leaves out the vowels, so the sound row is mostly conjecture and marks which words have
+evidence behind them.
+
+The gloss and the corrections to the grammar are a draft: they were made by one model pass and checked by an independent
+reviewer pass, and no person has yet read them through. To try it, open the Tale of Sinuhe and go to the king's letter.
+
+In the Pyramid Texts of Unas, the word for god, nṯr, is now sounded nā́ṯar, as in Sinuhe. The second vowel is a guess
+in both; before, the two pages would have guessed differently.
+
+### Chaucer: the Reeve's Tale and the Cook's Tale
+
+The library now has two more of the Canterbury Tales, the Reeve's and the Cook's, and with them the whole of the first part of
+the poem, 4,422 lines from the opening to the place where the Cook's Tale breaks off. In the Reeve's Tale a proud miller steals
+flour from two Cambridge students, and they take their revenge in the night. The Cook begins a story about an apprentice who loves
+dice and dancing better than work, and it stops after 58 lines. Every word has its sound, a gloss, its dictionary form and its
+grammar.
+
+The two students come from the far north of England, and Chaucer wrote their speech as it sounded to a Londoner. They say "ham" for
+home and "banes" for bones, and "I is" for I am. The sound row gives them their northern vowels, and everyone else keeps the
+speech of London. Notes explain the main forms.
+
+The Reeve's Tale is coarse. The students have sex with the miller's daughter and his wife, and neither woman has agreed to it. The
+glosses say plainly what the words mean, and a note says what happens. The prose translation of 1912 beside the text leaves out many of
+these lines, and notes say where. Other notes explain how a miller stole, where the mill stood, the French and Italian stories of
+the same trick, why the Reeve is angry with the Miller, and what the manuscripts put after the Cook's unfinished tale.
+
+The text is Walter Skeat's of 1894, and two slips in the copy we used were put right from the printed pages. The annotation is a
+draft: it was made by one model pass and checked by an independent reviewer pass, and no person has yet read it through. To try it,
+open the Reeve's Tale at line 4022, where the students greet the miller.
+
+### Chaucer: one word in the Miller's Tale now has its right sound
+
+In line 3269 of the Miller's Tale, "leggen" means to lay, and Chaucer said it with the g of "edge". The page gave it the hard g of "leg".
+That is now corrected in the sound row.
+
 ### The whole of Iliad book 16, the death of Patroclus
 
 The Iliad now has a sixth whole book: book 16, all 867 lines, beside books 1, 6, 9, 22 and 24. It is the turn of

@@ -80,7 +80,7 @@ def test_a_page_shows_its_own_picture_or_the_works(tmp_path):
     art = tmp_path / "art" / "works"
     art.mkdir(parents=True)
     rec = {}
-    for key in ("homer-odyssey", "homer-odyssey-9", "homer-odyssey-7"):
+    for key in ("homer-odyssey", "homer-odyssey-9", "homer-odyssey-99"):
         (art / f"{key}.jpg").write_bytes(key.encode())
         (art / f"{key}-thumb.jpg").write_bytes(f"{key} thumb".encode())
         rec[key] = {"image": f"art/works/{key}.jpg", "thumb": f"art/works/{key}-thumb.jpg", "caption": f"Caption of {key}.", "alt": key}
@@ -92,9 +92,9 @@ def test_a_page_shows_its_own_picture_or_the_works(tmp_path):
         html = (out / f"{page}.html").read_text()
         assert src(key) in html and f"Caption of {key}.<" in html, page
     assert src("homer-odyssey thumb") in (out / "index.html").read_text()
-    assert not (out / "homer-odyssey-7.html").exists()
-    pages = [{"file": "homer-odyssey.html"}, {"file": "homer-odyssey-9.html"}, {"file": "homer-odyssey-11.html"}]
-    assert check.stray_pictures(tmp_path, "homer-odyssey", pages) == ["homer-odyssey-7"]
+    assert not (out / "homer-odyssey-99.html").exists()
+    pages = [{"file": f.name} for f in out.glob("homer-odyssey*.html")]          # the books grow; book 99 will not come
+    assert check.stray_pictures(tmp_path, "homer-odyssey", pages) == ["homer-odyssey-99"]
     assert check.stray_pictures(REPO, "homer-odyssey", pages) == []
 
 

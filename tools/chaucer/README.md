@@ -44,10 +44,12 @@ pin the page and the translation by revision and hash (`docs/building.md`, steps
 
 Give `compare.py` a second transcription, such as Project Gutenberg eBook 22120, and the text layer of a scan from the Internet
 Archive. Most of what the scan reports is misread type. For the rest, open the image of the printed page and read it: the page
-decides, not the number of copies that agree. Two transcriptions can share a slip.
+decides, not the number of copies that agree. Two transcriptions can share a slip, in a letter or in a stop: the Reeve's Tale had
+one of each. So look at the stops in the scan as well, line by line, which `letters: true` passes over.
 
 Skeat printed lists of corrections to his own volume 4, one at the front of that volume and a longer one in volume 6. Look for
-the lines of your tale in both, and put what you find under `corrections` in `tale.yaml`.
+the lines of your tale in both, and put what you find under `corrections` in `tale.yaml`. If no correction falls in your lines,
+say so in the manifest. Run `extract.py` again after every change to `corrections`.
 
 ## 3. The words
 
@@ -66,7 +68,9 @@ The gloss is one modern word, or a few joined by hyphens, for what the word mean
 glossary heads it: verbs in -en, nouns in the singular, names in their modern form. The grammar is Universal Dependencies.
 `check.py` finds what is missing or malformed. `check.py --spread` lists words that have been given two lemmas.
 
-If the lines are shared among several people, let each take whole worksheets, and settle the names and the common words first.
+If the lines are shared among several people, let each take whole worksheets, and settle the names and the common words first. In
+the Reeve's Tale that was the miller (`miller` in the tale, `Miller` on the road) and the coarse words, which are glossed as they
+were in the Miller's Tale. When all are done, run `check.py --spread` over the whole.
 
 Then someone else reads it all again, against the text, and writes corrections in the same form in `review/01.txt`. Those are
 applied last.
@@ -84,6 +88,11 @@ render which lines:
 Keep the spans short, one to four lines where you can, and true: the English under a span renders those lines and no others.
 `none` is for a line the translators left out. The translation of 1912 leaves out or softens what it finds coarse, and each such
 place gets a note. `align.py --check` finds gaps and overlaps.
+
+A sentence that runs on over lines left out, with its first words before the gap and its last words after, can be cut in two: name
+the words where the second piece begins under `cut` in `tale.yaml`. Headings such as "Here beginneth the Reeve's Tale" are pieces
+too, and `rubric` sets them aside. If any line has `none`, put `partial: true` on the translation in the manifest, or `weft check`
+reports a gap. A row of asterisks in the book is a piece, and stands under the lines it replaces.
 
 ## 5. The notes
 
@@ -103,7 +112,8 @@ leave out. If `tale.yaml` names a commentary, `ws/01.notes.txt` holds its notes 
 
 lists in `lex/missing.txt` the spellings that the shared lexicon (`pipeline/weft/data/enm_lexicon.yaml`) does not have, with
 known spellings that look the same. Give each its sound in `lex/new.txt`: the spelling, a tab, the sound. A new spelling of a
-known word takes the sound that word already has. The notation is explained at the top of `pipeline/weft/middleenglish.py`. Then:
+known word takes the sound that word already has. A third column, after another tab, is kept as a comment in the lexicon: use it to
+mark a dialect form, with the word it stands for (`swa`, tab, `swaː`, tab, `northern, so`). The notation is explained at the top of `pipeline/weft/middleenglish.py`. Then:
 
     uv run python tools/chaucer/sweep.py --dir DIR --homographs
     uv run python tools/chaucer/sound.py --dir DIR

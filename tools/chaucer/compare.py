@@ -18,6 +18,13 @@ def norm(s: str) -> str:
     return NOISE.sub("", s.lower())
 
 
+def letters(s: str) -> str:
+    """The letters alone, for the text layer of a scan: no stops, no margin number, and the letters that a scan reads for
+    one another (i, l, j and I; ë and e) taken as one."""
+    s = re.sub(r"\s{2,}\(?[\dliIo^.'O]{1,5}\)?\s*$|\s+\([^()\s]{1,5}\)?\s*$", "", s.strip())
+    return re.sub(r"[^a-zæœ]", "", norm(s).replace("ë", "e")).replace("j", "i").replace("l", "i")
+
+
 def other_lines(text: str, first: str, last: str) -> list[str]:
     """The rows of the other text from the one that looks most like the tale's first line to the most like its last."""
     raw = [r for r in text.split("\n") if r.strip()]
@@ -55,7 +62,7 @@ if __name__ == "__main__":
     print("== words with a mark inside them, to be looked at on the page:", *(marks or ["none"]), sep="\n")
     for c in cfg["compare"]:
         rows = match(L, other_lines(tale.path(a.dir, c["file"]).read_text(encoding="utf-8", errors="replace"), L[0]["t"], L[-1]["t"]))
-        same = (lambda s: re.sub(r"[^a-zëæœ]", "", norm(s))) if a.letters or c.get("letters") else norm
+        same = letters if a.letters or c.get("letters") else norm
         diff = [(l, o) for l, o in rows if o is None or same(o) != same(l["t"])]
         print(f"== {c['name']}: {len(diff)} of {len(L)} lines differ")
         for l, o in diff:
