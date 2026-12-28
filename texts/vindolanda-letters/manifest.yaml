@@ -1,0 +1,95 @@
+work: vindolanda-letters
+title: "Letters from Vindolanda"
+short_title: Vindolanda letters
+author: "Claudia Severa, Chrauttius, Sollemnis and others whose names are lost"
+language: lat
+lang_name: Latin of the Roman army in Britain, about 100
+kind: correspondence
+wikipedia: {title: "Vindolanda tablets", match: parent}
+prefix: vin                      # vin.<tablet number>.<line>[.<token>]
+urn: urn:weft:lat:vindolanda-letters
+unit: section
+section_noun: tablet
+written: {year: 100, display: "about 100", label: "ink on thin wooden leaves, found at the fort of Vindolanda in northern Britain; the editors date tablets 291, 292, 310 and 311 to AD 97-105, 164 probably to the same years, 344 to AD 104-120 and 346 probably so"}
+status: phase-0
+extent: {is: excerpt, of: "7 of the nearly 780 texts in the publisher's collection of tablets from Vindolanda, each given as far as it can be read"}
+pilot: {sections: ["291", "292", "310", "311", "344", "164", "346"]}
+edition:
+  id: tabvindol-rib
+  name: "A. K. Bowman and J. D. Thomas, Tabulae Vindolandenses II (1994), with the changed readings of volume III (2003), as published by Roman Inscriptions of Britain online. Square brackets hold letters the editors restored; a dot under a letter means that only part of it can be read"
+  format: weft-edition
+  file: edition.yaml
+  license: text CC BY 4.0 (Roman Inscriptions of Britain online); Weft line choices and normalized forms CC BY-SA 4.0
+treebank: null                   # none covers these texts; annotation by model, draft
+schemes: [classical]
+scheme_labels:
+  classical: "The restored pronunciation of Rome, the nearest scheme to about AD 100 (approximate for soldiers from the Low Countries serving in Britain)"
+sound_confidence: medium
+quantities:
+  - pipeline/weft/data/lat_quantities_vindolanda.yaml
+sources_extra:
+  - id: tabvindol-291
+    name: "Tab. Vindol. 291, Roman Inscriptions of Britain online, page as archived 2026-12-06"
+    file: sources/tabvindol-291.html
+    url: "https://web.archive.org/web/20261206155119id_/https://romaninscriptionsofbritain.org/inscriptions/TabVindol291"
+    sha256: c3292c6e67257066a9580e9b05b994a6ed91ac35b4224bf6bcd39de68ce9e4bf
+    license: text CC BY 4.0
+    license_url: https://romaninscriptionsofbritain.org/about/terms-of-use
+  - id: tabvindol-292
+    name: "Tab. Vindol. 292, Roman Inscriptions of Britain online, page as archived 2026-12-06"
+    file: sources/tabvindol-292.html
+    url: "https://web.archive.org/web/20261206155333id_/https://romaninscriptionsofbritain.org/inscriptions/TabVindol292"
+    sha256: ad00bcae166e393d99bf5aeafc671af5cd5a2483aa0bf8647af4253295ed663c
+    license: text CC BY 4.0
+    license_url: https://romaninscriptionsofbritain.org/about/terms-of-use
+  - id: tabvindol-310
+    name: "Tab. Vindol. 310, Roman Inscriptions of Britain online, page as archived 2026-12-06"
+    file: sources/tabvindol-310.html
+    url: "https://web.archive.org/web/20261206144431id_/https://romaninscriptionsofbritain.org/inscriptions/TabVindol310"
+    sha256: 5bfd21556f091823508d2c80cbb266bd6a2a81872b02355b4c05f717a95c3556
+    license: text CC BY 4.0
+    license_url: https://romaninscriptionsofbritain.org/about/terms-of-use
+  - id: tabvindol-311
+    name: "Tab. Vindol. 311, Roman Inscriptions of Britain online, page as archived 2026-12-06"
+    file: sources/tabvindol-311.html
+    url: "https://web.archive.org/web/20261206160400id_/https://romaninscriptionsofbritain.org/inscriptions/TabVindol311"
+    sha256: da3fb7e948d61853966a829da5973037e19c7969727b2fed9ec19f1e13c61664
+    license: text CC BY 4.0
+    license_url: https://romaninscriptionsofbritain.org/about/terms-of-use
+  - id: tabvindol-344
+    name: "Tab. Vindol. 344, Roman Inscriptions of Britain online, page as archived 2026-12-09"
+    file: sources/tabvindol-344.html
+    url: "https://web.archive.org/web/20261209141457id_/https://romaninscriptionsofbritain.org/inscriptions/TabVindol344"
+    sha256: 0624f12dd85452a42ce93457dd06550bb29029061c3bd09530b66cca6a48c517
+    license: text CC BY 4.0
+    license_url: https://romaninscriptionsofbritain.org/about/terms-of-use
+  - id: tabvindol-164
+    name: "Tab. Vindol. 164, Roman Inscriptions of Britain online, page as archived 2026-12-06"
+    file: sources/tabvindol-164.html
+    url: "https://web.archive.org/web/20261206144023id_/https://romaninscriptionsofbritain.org/inscriptions/TabVindol164"
+    sha256: 405bbb6d847b1e198ef744757fc52060ae27f33f062b9d09c450d77c9e337626
+    license: text CC BY 4.0
+    license_url: https://romaninscriptionsofbritain.org/about/terms-of-use
+  - id: tabvindol-346
+    name: "Tab. Vindol. 346, Roman Inscriptions of Britain online, page as archived 2026-12-11"
+    file: sources/tabvindol-346.html
+    url: "https://web.archive.org/web/20261211150112id_/https://romaninscriptionsofbritain.org/inscriptions/TabVindol346"
+    sha256: c54b57bc1347e8579fa246321d29013228b15952f46bfc16a6601f6040042e71
+    license: text CC BY 4.0
+    license_url: https://romaninscriptionsofbritain.org/about/terms-of-use
+translations:
+  - id: weft-editorial
+    translator: "Weft translation (a model's draft)"
+    year: 2026
+    form: "plain prose, made from the Latin for this page; ... marks lost text, square brackets hold words supplied where the tablet is broken, and (?) marks a doubtful reading"
+    kind: editorial              # Weft's own words, not a published translation
+    license: CC BY-SA 4.0
+predicted_gaps:
+  - "the publisher says that its texts and the TEI XML behind them are CC BY 4.0, but the site offers no address for the XML files (checked 2026-12-27), so the pinned source is each tablet's page, in a dated Internet Archive copy, and the edition is checked against the text printed there"
+  - "the licence names the texts, not the English translations or the photographs; neither is used. The English is Weft's own, a model's draft that no person has yet checked"
+  - "annotation is by model, one pass, with an independent model review; there is no treebank for these texts and no person has yet read the page through"
+  - "lines of which only traces survive are left out, and so is the empty space the edition marks as vacat; the headings say where a leaf is broken. The rest of each text is whole as published"
+  - "restored letters are sounded and glossed like the rest; the brackets and dots in the text show which they are. A word too broken to know is glossed damaged, a gap of whole words lost, and one word the editors cannot make out (cori., 292) unread"
+  - "the sound follows the normalized form of each word, not the writer's spelling: trasmarinum is sounded with its n, inpientissime with m. The contracted forms peti, gladis, rescripsti and ma are sounded as contracted, and valetudini keeps its i, where grammar expects valetudine"
+  - "the scheme is the educated speech of Rome. The spellings show some of what it does not: n lost before s (trasmarinum), t for d in at te. Celtic and Germanic names (Veldeius, Velbuteius, Chrauttius, Thuttena) are read by Latin rules, and their vowel lengths are guesses"
+  - "the doubled consonantal i of eius, cuius and maiestatem is not modeled, and each word is sounded alone"

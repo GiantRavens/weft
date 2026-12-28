@@ -1,0 +1,68 @@
+work: herodotus-thermopylae
+title: "Thermopylae: Histories, book 7, chapters 101 to 105 and 201 to 233"
+short_title: Herodotus, Thermopylae
+author: "Herodotus of Halicarnassus (about 484 to 425 BC)"
+language: grc
+lang_name: "Ancient Greek (Ionic prose, about 430 BC)"
+kind: correspondence
+wikipedia: {title: "Battle of Thermopylae", match: work}
+prefix: hdt                        # hdt.7.<chapter>.<line>[.<token>]
+urn: urn:cts:greekLit:tlg0016.tlg001
+unit: section
+section_noun: chapter
+written: {year: -430, display: "c. 430 BC", label: "written about 430 BC, some fifty years after the battle of 480 BC; the date is approximate"}
+status: phase-0
+extent: {is: section, of: "a section of a longer work, the Histories: book 7, chapters 101 to 105 and 201 to 233. The nine books are far longer: this is about 4,000 of some 185,000 words. Chapters 106 to 200, the march and the storms at sea between the two parts, are left out"}
+pilot: {sections: ["7.101", "7.102", "7.103", "7.104", "7.105", "7.201", "7.202", "7.203", "7.204", "7.205", "7.206", "7.207", "7.208", "7.209", "7.210", "7.211", "7.212", "7.213", "7.214", "7.215", "7.216", "7.217", "7.218", "7.219", "7.220", "7.221", "7.222", "7.223", "7.224", "7.225", "7.226", "7.227", "7.228", "7.229", "7.230", "7.231", "7.232", "7.233"]}
+edition:
+  id: godley1922
+  name: "Herodotus, with an English translation by A. D. Godley, volume 3 (Loeb Classical Library; London and New York, 1922), Greek text as encoded by the Perseus Digital Library (perseus-grc2), read against the page images of the Internet Archive scan"
+  format: weft-edition
+  file: edition.yaml
+  license: "CC BY-SA 4.0 (Perseus encoding of a book printed in 1922); Weft line records CC BY-SA 4.0"
+treebank: null                     # see predicted_gaps: no treebank of these chapters is under a licence the library accepts
+schemes: [restored, erasmian]
+scheme_labels:
+  restored: "Restored: the sounds of classical Attic of the 5th century BC with its pitch accent, applied to Herodotus' Ionic spelling and without the h, which the Ionic of his region had lost (approximate)"
+  erasmian: "Erasmian: traditional classroom stress, with the h as printed"
+quantity_dialect: ionic            # no length that LSJ or the endings give for Attic, tragedy or epic alone is taken
+psilosis: true                     # restored reading: the printed rough breathing is not sounded
+quantities:
+  - pipeline/weft/data/grc_quantities.yaml
+  - pipeline/weft/data/grc_quantities_herodotus.yaml
+sources_extra:
+  - id: perseus-grc2
+    name: "Perseus canonical-greekLit TEI edition of the Histories, all nine books, after Godley's Loeb text (1920 to 1925)"
+    file: sources/perseus-grc2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/bcc5df0602f3b3fe6fefe1e1d575602a25ab1db6/data/tlg0016/tlg001/tlg0016.tlg001.perseus-grc2.xml
+    sha256: 1bc02351cc9f615d3e19f483da14167e77ed6c2cb7fae9c7ada8722bf05f0bfd
+    license: CC BY-SA 4.0
+    license_url: https://github.com/PerseusDL/canonical-greekLit#license
+  - id: loeb1922-ocr
+    name: "Herodotus, trans. A. D. Godley, volume 3 (1922), OCR text of the Internet Archive scan historiesvolumei00hero_574; the page images were the proof for every entry in verify_corrections, and Godley's footnotes were read for the notes"
+    file: sources/loeb1922-ocr.txt
+    url: https://archive.org/download/historiesvolumei00hero_574/historiesvolumei00hero_574_djvu.txt
+    sha256: 48080f9bc7e234603f0cc461e94c8ed703b6b45bc483cbd2925f51c6e9ee0fbc
+    license: public-domain
+    license_url: https://archive.org/details/historiesvolumei00hero_574
+translations:
+  - id: macaulay1890
+    translator: G. C. Macaulay
+    year: 1890
+    form: "prose, The History of Herodotus, two volumes (London and New York: Macmillan, 1890); volume 2, from Project Gutenberg"
+    license: public-domain
+    license_url: https://www.gutenberg.org/policy/license.html
+    file: sources/macaulay1890.txt
+    url: https://www.gutenberg.org/cache/epub/2456/pg2456.txt
+    sha256: 7b28f25dbed0064cd8f66c662eaa776cccd535cdeb6e3ff94c37dd1cc2a752db
+sound_confidence: medium
+predicted_gaps:
+  - "a section of a longer work: book 7 has 239 chapters. The passage starts with the talk between Xerxes and Demaratus (101 to 105) and then goes straight to the two camps at the pass (201 to 233)"
+  - "no treebank was used. The PROIEL treebank of Herodotus, and the GLAUx files that take it over, are for non-commercial use only; the Perseus treebank and Gorman's trees reach only book 1. Dictionary form, grammar and gloss were made by one model pass and checked by an independent reviewer pass; no person has read them through"
+  - "Ionic is sounded as it is spelled: long e where Attic has long a (χώρη), k where Attic has p (κῶς), and vowels side by side that Attic runs together (ποιέειν). The text prints the rough breathing, as all editions do, but the Greeks of the Asian coast no longer said h; the restored reading leaves it out and the Erasmian reading keeps it"
+  - "the spelling of Herodotus in our manuscripts, and so in every edition, was partly tidied by later copyists; the sound rows follow the printed spelling"
+  - "lengths of unmarked alpha, iota and upsilon come from LSJ, from the endings and from the tables; a vowel none of them covers is read short"
+  - "the Perseus file differs from the printed Loeb page in fourteen places; each is listed in edition.yaml with the page that proves it, and the line follows the print. At 7.220 the print itself has τὴν βασιλέα, a misprint for τὸν βασιλέα, which the Perseus file corrects and this text keeps corrected"
+  - "the Perseus file begins each chapter with a small letter and drops the quotation marks of the print; both are left as fetched. Line numbers are Weft's own, within the chapter; they are not the section numbers of printed editions"
+  - "the meter rows are only on the verse: the oracle in 7.220 and the three epitaphs in 7.228. The second line of the oracle has a syllable too many for a hexameter as printed, so it has no meter row (see the note there)"
+  - "Macaulay (1890) translated a slightly different Greek text; where his English shows another reading, a note says so when it matters"

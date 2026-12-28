@@ -49,6 +49,28 @@ ru       The text read aloud by a reader of Russian today, as it is read in a un
          as the first scheme, and modern Russian vowel reduction (unstressed о and а as [ɐ] or
          [ə], unstressed е and я as [ɪ] after a soft consonant), final devoicing and voicing
          assimilation. A convention of reading, not a reconstruction.
+novgorod The speech of Novgorod in its birchbark letters, about 1100 to 1400; approximate. It is the
+         first scheme with the differences that A. A. Zaliznyak draws from the letters themselves
+         (Древненовгородский диалект, 2nd ed., Moscow, 2004, chapters 1-3, read on gramoty.ru):
+         - ц and ч are one sound, a soft ts [tsʲ] (tsokanye, § 2.3), and щ has it too: [ʃtsʲ];
+         - г is a stop [ɡ] (§ 2.4); ѣ is a close e [e] (§ 2.15). In later letters it moves toward i
+           (§ 2.31), which is not shown. After a vowel it has a glide, [je], as е does. в is [v]; it may still have been a [w] (§ 2.16);
+         - the jers go by date (§§ 2.19, 2.25 and 2.26), which the section gives as dialect: early or late.
+           early (to about 1125): every jer is sounded, as in orv1100, though those at the end of a
+           word were already falling. late (from about 1200): a weak jer is silent, ь leaving the
+           consonant before it soft, and a strong one is a full о or е. A jer is weak at the end of a
+           word and before a syllable with a full vowel, and strong before a syllable with a weak jer
+           (Havlík's rule). No section dated between the two is handled.
+         The rest of the dialect is in the spelling and needs no rule: the ending -е of the nominative
+         singular masculine (игѹмене), and к, г, х kept before ѣ and и. The scheme does not show
+         the devoicing and assimilation of consonants that followed the fall of the jers.
+
+Everyday spelling
+-----------------
+Most birchbark letters write о for ъ and е for ь, or the reverse, and е or ь for ѣ (§ 1.8): поклоно
+is поклонъ, тьбе is тебе. The reading form n undoes this, and an edition that declares
+everyday_spelling: true has the spelling sensor fold ъ with о and ь, ѣ with е. Its token field
+slip: true marks a word the writer misspelled, which the sensor skips.
 """
 from __future__ import annotations
 
@@ -71,7 +93,7 @@ V1100 = {"а": "a", "е": "ɛ", "и": "i", "о": "o", "у": "u", "ы": "ɨ", "ъ
 R1100 = {"a": "ah", "ɛ": "eh", "i": "ee", "o": "oh", "u": "oo", "ɨ": "ih", "ŭ": "ŭ", "ĭ": "ĭ", "e": "ay",
          "b": "b", "v": "v", "ɡ": "g", "d": "d", "ʒ": "zh", "z": "z", "j": "y", "k": "k", "l": "l",
          "m": "m", "n": "n", "p": "p", "r": "r", "s": "s", "t": "t", "f": "f", "x": "kh", "ts": "ts",
-         "tʃ": "ch", "ʃ": "sh", "ʃtʃ": "shch", "ʲ": "y"}
+         "tʃ": "ch", "ʃ": "sh", "ʃtʃ": "shch", "ʃts": "shts", "ʲ": "y"}
 RRU = {"a": "ah", "e": "eh", "ɛ": "eh", "i": "ee", "o": "oh", "u": "oo", "ɨ": "ih", "ɐ": "uh", "ə": "uh",
        "ɪ": "i", "b": "b", "v": "v", "ɡ": "g", "d": "d", "ʐ": "zh", "z": "z", "j": "y", "k": "k",
        "l": "l", "m": "m", "n": "n", "p": "p", "r": "r", "s": "s", "t": "t", "f": "f", "x": "kh",
@@ -94,6 +116,67 @@ def reading_letters(n: str) -> list[tuple[str, bool]]:
         elif ud.category(ch).startswith("L"):
             out.append((ud.normalize("NFC", ch), False))
     return out
+
+
+def _havlik(letters):
+    """The jers after their fall: a weak one is left as it is (the callers keep it silent), a strong one
+    becomes о or е. From the end of the word, a jer is strong when the next syllable has a weak jer.
+    Two groups are always strong: a jer before р or л and a consonant, whether or not the writer put a
+    second jer after the р or л (мълви, вытьрьгъ), and a jer before гд (вьсьгда; Zaliznyak 2004, p. 271)."""
+    out, next_weak = list(letters), False
+    word = "".join(ch for ch, _ in letters)
+    for i in range(len(out) - 1, -1, -1):
+        ch, st = out[i]
+        if ch in "ъь":
+            liquid = re.match(r"[рл][ъь]?[бвгджзйкмнпстфхцчшщ]", word[i + 1:])
+            if i and re.fullmatch(r"[ъь][рл]", word[max(0, i - 2):i]) and word[i + 1:i + 2] in CONS:
+                continue                          # the second jer of such a group: silent, and not counted
+            if liquid or word[i + 1:].startswith("гд"):
+                out[i], next_weak = ("о" if ch == "ъ" else "е", st), False
+                continue
+            if next_weak:
+                out[i] = ("о" if ch == "ъ" else "е", st)
+            next_weak = not next_weak
+        elif ch in VOWELS:
+            next_weak = False
+    return out
+
+
+def _segments_novgorod(letters, dialect):
+    """Novgorod speech: the 1100 values with one soft ts for ц and ч, and the jers by date."""
+    if dialect == "late":
+        letters = _havlik(letters)
+        segs, prev_vowel = [], True
+        for k, (ch, st) in enumerate(letters):
+            if ch in "ъь":
+                if ch == "ь" and segs and segs[-1][1] == "C":
+                    if segs[-1][0] not in ("ʒ", "ʃ", "ʃtsʲ", "tsʲ") and not segs[-1][0].endswith("ʲ"):
+                        segs[-1][0] += "ʲ"
+                    prev_vowel = k + 1 < len(letters) and letters[k + 1][0] in "еиѣяю"     # братьи: tʲ + ji
+                    if prev_vowel and letters[k + 1][0] == "и":
+                        segs.append(["j", "C", False])
+            elif ch in VOWELS:
+                if ch in "яюеѣ" and prev_vowel:
+                    segs.append(["j", "C", False])
+                elif ch in "яю" and segs[-1][0] not in ("ʒ", "ʃ", "ʃtsʲ", "tsʲ") and not segs[-1][0].endswith("ʲ"):
+                    segs[-1][0] += "ʲ"
+                segs.append([V1100[ch], "V", st])
+                prev_vowel = True
+            elif ch in CONS:
+                segs.append([{"ц": "tsʲ", "ч": "tsʲ", "щ": "ʃtsʲ"}.get(ch, CONS[ch]), "C", False])
+                prev_vowel = False
+        sylls, stress = _syllabify(segs)
+        return _split_soft(sylls), stress
+    sylls, stress = _segments_1100([("ц" if ch == "ч" else ch, st) for ch, st in letters])
+    out = []
+    for s in sylls:
+        t = ["j"] if s[0] == "e" else []            # ѣ at the start of a syllable: Исухиѣ
+        for k, seg in enumerate(s):
+            t += ["ʃ", "ts"] if seg == "ʃtʃ" else [seg]
+            if seg in ("ts", "ʃtʃ") and s[k + 1:k + 2] != ["ʲ"]:
+                t.append("ʲ")
+        out.append(t)
+    return out, stress
 
 
 def _segments_1100(letters):
@@ -148,7 +231,8 @@ def _respell(sylls, stress, table) -> str:
 
 
 def _segments_ru(letters):
-    """Modern Russian reading: segments with vowel reduction, devoicing and assimilation."""
+    """Modern Russian reading: segments with vowel reduction, devoicing and assimilation. о and а are [ɐ]
+    just before the stress and at the start of a word, and [ə] elsewhere without stress (помози)."""
     segs: list[list] = []        # [ipa, kind, stressed]  kind: V or C
     prev_vowel = True
     nvow = sum(1 for ch, _ in letters if ch in "аеиоуыѣяю")
@@ -188,7 +272,7 @@ def _segments_ru(letters):
                         base = "ɪ"
                     else:
                         pretonic = stressed_idx is not None and vi == stressed_idx - 1
-                        base = "ɐ" if ((pretonic or vi == 0) and not (after_soft and last)) else "ə"
+                        base = "ɐ" if ((pretonic or len(segs) == 0) and not (after_soft and last)) else "ə"
                 elif base in ("e", "ɛ"):
                     base = "ɪ" if after_soft else "ɨ" if after_hard_sib else "ɪ"
             segs.append([base, "V", stressed])
@@ -217,7 +301,11 @@ def _segments_ru(letters):
                 segs[i][0] = VOICED[base] + ("ʲ" if soft else "")
             elif nb in VOICED and nb != "v" and base in UNVOICED:
                 segs[i][0] = UNVOICED[base] + ("ʲ" if soft else "")
-    # syllables: split a cluster before its last consonant, except stop + liquid
+    return _syllabify(segs)
+
+
+def _syllabify(segs):
+    """Syllables: split a cluster before its last consonant, except stop + liquid."""
     vidx = [i for i, s in enumerate(segs) if s[1] == "V"]
     if not vidx:
         return [[s[0] for s in segs]], None
@@ -256,14 +344,26 @@ def _split_soft(sylls):
     return out
 
 
-def phonemize(word: str, scheme: str = "orv1100", quantities=None, **_) -> dict:
+def phonemize(word: str, scheme: str = "orv1100", quantities=None, dialect=None, **_) -> dict:
     w = word.strip("[]·:")
     if re.fullmatch(r"\d+", w):              # a letter numeral, given in n as its value
         return {"ipa": "—", "respell": f"({w})", "syllables": 0}
     letters = reading_letters(w)
     if not letters:
         return {"ipa": "—", "respell": "—", "syllables": 0}
+    if len(letters) == 1 and letters[0][0] in "ъь" and dialect:     # a jer in an alphabet: no sound of its own
+        return {"ipa": "—", "respell": "—", "syllables": 0}
+    if len(letters) == 1 and letters[0][0] in CONS and dialect and scheme == "ru":    # a letter of an alphabet
+        ipa = _segments_ru([letters[0], ("а", False)])[0][0][0].rstrip("ʲ")
+        return {"ipa": ipa, "respell": RRU.get(ipa, ipa), "syllables": 0}
+    if scheme == "novgorod":
+        if dialect not in ("early", "late"):
+            raise ValueError(f"the novgorod scheme needs dialect: early or late, not {dialect!r}")
+        sylls, stress = _segments_novgorod(letters, dialect)
+        return {"ipa": _ipa(sylls, stress), "respell": _respell(sylls, stress, R1100), "syllables": len(sylls)}
     if scheme == "ru":
+        if dialect:                              # birchbark letters: strong jers read as о and е, as in Russian
+            letters = _havlik(letters)
         if w.lower().replace(ACUTE, "") == "его":    # read with v, as in Russian
             return {"ipa": "jɪ.ˈvo", "respell": "yi-VOH", "syllables": 2}
         sylls, stress = _segments_ru(letters)
@@ -276,7 +376,10 @@ def phonemize(word: str, scheme: str = "orv1100", quantities=None, **_) -> dict:
 # ---------------------------------------------------------------- sensors
 # letter forms folded together (the OCR reads ѧ, ꙗ and я as а or д, ѡ as ш or о) before comparing an edition word with its reading form, or an
 # edition line with the OCR of its printed source
-FOLD = str.maketrans({"ѧ": "а", "ꙗ": "а", "я": "а", "ѡ": "о", "і": "и", "ї": "и", "ѳ": "ф", "ѕ": "з", "ѵ": "и", "ꙋ": "у"})
+FOLD = str.maketrans({"ѧ": "а", "ꙗ": "а", "я": "а", "ѡ": "о", "і": "и", "ї": "и", "ѳ": "ф", "ѕ": "з", "ѵ": "и", "ꙋ": "у",
+                      # letters of the birchbark treebank
+                      "ѻ": "о", "ꙩ": "о", "ѹ": "у", "ѫ": "у", "ѥ": "е", "ꙑ": "ы", "ӏ": "и", "ꙅ": "з"})
+EVERYDAY = str.maketrans({"ъ": "о", "ь": "е", "ѣ": "е"})      # everyday spelling: these pairs are interchangeable
 
 
 def letters_of(s: str, inline_superscripts: bool = True) -> str:
@@ -303,6 +406,33 @@ def letters_of(s: str, inline_superscripts: bool = True) -> str:
             out.append(ch)
     s2 = ud.normalize("NFC", "".join(out)).replace("ѿ", "от").replace("оу", "у")
     return s2.translate(FOLD)
+
+
+# the treebank's file carries three characters of the Novgorod web font in the private use area; each is
+# read from the font's drawing of it and shown by its Unicode letter or mark
+PRIVATE_USE = str.maketrans({"\uf48e": "ꙩ", "\uf080": "ѫ", "\uf2db": "\u0487"})
+
+
+def load_treebank(path, spec: dict) -> dict:
+    """The UD Old East Slavic Birchbark treebank (CoNLL-U), keyed by sentence and word: '752-7/3'. The
+    treebank is split into three files; spec may name the others under `also`, beside the first. The form
+    drops the line-break marks (<lbr/>); the postag is the UD part of speech and features. A gap or a slip
+    (X) has no lemma in the treebank; the overlay fills it in."""
+    from pathlib import Path
+    out: dict = {}
+    for p in [Path(path)] + [Path(path).parent / a for a in spec.get("also") or []]:
+        sent = None
+        for ln in p.read_text(encoding="utf-8").splitlines():
+            if ln.startswith("# sent_id = "):
+                sent = ln[12:].strip()
+            elif ln and not ln.startswith("#"):
+                c = ln.split("\t")
+                if not c[0].isdigit():
+                    continue
+                key = f"{sent}/{c[0]}"
+                out[key] = {"form": c[1].replace("<lbr/>", "").translate(PRIVATE_USE), "lemma": c[2], "ref": key,
+                            "postag": c[3] if c[5] == "_" else f"{c[3]}|{c[5]}", "lemma_missing": c[2] in ("", "_") and c[3] != "X"}
+    return out
 
 
 def _subseq(a: str, b: str) -> bool:
@@ -352,9 +482,12 @@ def line_checks(text: str, etoks: list[dict], edition: dict) -> list[tuple[str, 
         if not t.get("n"):
             out.append(("reading-missing", t["t"]))
             continue
-        if t.get("num") or re.fullmatch(r"\d+", t["n"]):
+        if t.get("num") or t.get("slip") or re.fullmatch(r"\d+", t["n"]):
             continue                      # a letter numeral: its reading is a number word, not its letters
-        if not _subseq(letters_of(t["t"]), letters_of(t["n"])):
+        a, b = letters_of(t["t"]), letters_of(t["n"])
+        if edition.get("everyday_spelling"):
+            a, b = a.translate(EVERYDAY), b.translate(EVERYDAY)
+        if not _subseq(a, b):
             out.append(("reading-not-spelling", f"{t['t']} / {t['n']}"))
     spec = edition.get("ocr_verify")
     if spec:
@@ -388,6 +521,21 @@ KEY = {
         ("g", "г as a stop; in the south, Kiev included, a fricative (as in Ukrainian) is likely"),
         ("(6367)", "a date written in letter numerals (҂ѕ҃ = 6000, т = 300, ѯ = 60, з = 7); the number word read aloud is not reconstructed"),
     ],
+    "novgorod": [
+        ("", "The speech of Novgorod about 1100 to 1400, after A. A. Zaliznyak's study of the birchbark letters; approximate. It is read from the reading form, which undoes the everyday spelling of the letters (о for ъ, е for ь, and the reverse). The letters do not mark stress; it is hand-entered, mostly from Russian."),
+        ("", "Hyphens divide syllables; CAPS mark the stressed syllable."),
+        ("ŭ ĭ", "the jers ъ and ь, very short vowels, in the letters of about 1100 to 1120. Those at the end of a word were already being lost"),
+        ("", "In the letters from 1200 on, the weak jers are silent and the strong ones are a full о or е"),
+        ("ts", "ц and ч alike: Novgorod had one sound where Kiev had two, a soft ts"),
+        ("ay", "ѣ (yat): a close e, as in say without the glide. By the 14th century it was close to ee, which is not shown"),
+        ("eh", "е: an open e, as in bed"),
+        ("ih", "ы: an i said with the tongue drawn back"),
+        ("y", "after a consonant: the consonant is soft (palatalized)"),
+        ("g", "г, a stop as in go"),
+        ("kh", "х, as in Scottish loch"),
+        ("zh sh shts", "ж, ш, щ"),
+        ("(4)", "a number written with a letter; the number word is not reconstructed"),
+    ],
     "ru": [
         ("", "The text as a reader of Russian reads it aloud today, in a class on the history of the language: a convention, not a reconstruction. Same stress as the first scheme."),
         ("", "Hyphens divide syllables; CAPS mark the stressed syllable."),
@@ -400,4 +548,5 @@ KEY = {
     ],
 }
 SCHEME_LABELS = {"orv1100": "Old East Slavic about 1100 (approximate)",
+                 "novgorod": "Old Novgorod, about 1100 to 1400 (approximate)",
                  "ru": "Read as Russian today (a convention)"}

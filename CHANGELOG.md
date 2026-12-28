@@ -9,6 +9,117 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Letters on birch bark from medieval Novgorod
+
+Nine documents that people in Novgorod scratched on birch bark between about 1100 and 1420 are in the library.
+A monk answers a fellow monk who is angry with him. A woman asks a man why he did not come to her. Anna asks her brother to defend
+her in a dispute over a debt. The boy Onfim practices his letters and draws a beast that says "I am a beast".
+Mikita proposes marriage, and Nastasya, a widow, asks her brothers for help.
+
+Each letter is given whole, as far as it survives, and the gaps in the bark are marked. Every word has its sound,
+a gloss, its dictionary form and its grammar. The notes tell how the letters lasted in the wet clay under the city,
+who could read and write, what a torn love letter still says, and why Anna's quarrel was a matter for the law. Each
+outside fact was looked up, and the note's source line says where.
+
+The letters are in the dialect of Novgorod, which has its own sound row. In the oldest letters the very short vowels
+ъ and ь are spoken. In the letters from 1200 on the weak ones are silent. A second row reads the text as Russian is read today.
+
+The text and grammar come from a treebank under an open license. No English translation could be shown to be free,
+so the one on the page is Weft's own, a model's draft. The annotation is a draft: it was made by one model pass and
+checked by an independent reviewer pass, and no person has yet read it through. To try it, open the library and
+search for birchbark, then go to letter 752 for the love letter or 199 for Onfim's beast.
+
+### The Primary Chronicle: nine words in the Russian reading
+
+In the Primary Chronicle, nine words of the modern Russian reading now have the right weak vowel. Russian о and а
+two or more syllables before the stress are a short "uh", as in володети; the row gave them the fuller vowel that
+belongs just before the stress. The reading for about 1100, which the page opens with, is unchanged. To see it,
+open the page and choose the Russian reading in Loom.
+
+### The whole of Iliad book 24, Priam and Achilles
+
+The Iliad now has a fifth whole book: book 24, all 804 lines, beside books 1, 6, 9 and 22. It is the last book of
+the poem. Priam, the old king of Troy, goes by night to the hut of Achilles to buy back the body of his son Hector,
+and the poem ends with Hector's burial. Every word has its sound, a gloss, its dictionary form and its grammar.
+Samuel Butler's translation of 1898 and the one by Lang, Leaf and Myers of 1883 stand under the lines.
+
+122 notes explain what a first reading trips on: why the gods quarrel over the body, why ancient critics doubted the
+lines on the judgment of Paris, how this ransom answers the one refused in book 1, what the two jars of Zeus are, and
+why Achilles tells the story of Niobe. They set the lament of Andromache here beside her words in books 6 and 22. A
+note that states a fact from outside the passage names its source.
+
+Book 24 has its own page. Books 1, 6, 9 and 22 keep their addresses and their text is unchanged; the bar above the
+text leads from one book to the next.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 273 of its 5,989 readings corrected in this book
+and the reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an
+independent reviewer pass, and no person has yet read it through. The Lang, Leaf and Myers file we use has lost a few
+words at lines 421 and 422, and they are left out here too. To try it, open the Iliad, choose Book 24, and go to line
+477, where Priam kisses the hands of Achilles, line 527 for the two jars, or line 725 for the first of the three
+laments.
+
+### Five private letters from Roman Egypt
+
+The library now has five letters that ordinary people wrote in Greek on papyrus between 1 BC and the 3rd
+century AD. A boy named Theon is angry with his father for leaving him behind. Apion, a new recruit in the
+Roman navy, tells his father that he is safe. Antonius Longus, in debt, asks his mother to forgive him.
+Hilarion writes to his wife Alis while he is away at work. Irene writes to two friends in mourning. Each
+letter is given whole, as far as the papyrus survives.
+
+Hilarion's letter tells his wife to abandon the child she is expecting if it is a girl. The notes explain
+what that meant at the time.
+
+Some of the writers spell badly. The page keeps their spelling and gives the usual one with it. The slips are
+useful, because people who spell by ear show how Greek was spoken: in 33 words the writer's spelling and
+the usual one sound the same in the page's Koine pronunciation.
+
+The text and the English are George Milligan's, from his book of 1910. The Greek was read from the page
+images and then compared with them again by an independent pass. The glosses, dictionary forms and
+grammar are a draft: they were made by one model pass and checked by an independent reviewer pass, and no
+person has yet read them through. To try it, open "Letters on Papyrus" in the library and tap a word.
+
+### Letters from Vindolanda
+
+Seven ink tablets from Vindolanda, a Roman fort in northern Britain, are now in the library. They were written
+about AD 100 on thin leaves of wood. In one, an officer's wife named Claudia Severa invites her friend
+Sulpicia Lepidina to a birthday, and the last lines are in a second handwriting, taken to be her own. Every word
+has its approximate sound, a gloss, its dictionary form and its grammar, and a new Weft translation stands
+under the lines.
+
+The others are a second letter from Severa, Chrauttius's chatty letter to an old messmate, a complaint from
+Sollemnis that his friend never writes, a plea from a man from overseas who was beaten with rods, a note on how
+the Britons fight, and part of a letter about socks and underpants. The page follows the lines
+on the wood, but prints a word split between two lines whole and leaves out lines of which only traces remain. Square brackets hold letters the editors restored, and a dot under a letter means that only
+part of it can be read. Headings say where the handwriting changes and where a leaf is broken off.
+
+20 notes explain who the women were as far as the tablets show, why Severa's lines are often called the oldest
+known Latin written by a woman and how sure that is, how the wood survived, and what is uncertain in each
+text. The Latin is the edition of A. K. Bowman and J. D. Thomas as published by Roman Inscriptions of Britain
+online. No treebank covers these letters. The annotation is a draft: it was made by one model pass and checked by
+an independent reviewer pass, and no person has yet read it through. The translation is a model's draft too. To
+try it, open Letters from Vindolanda and go to tablet 291, line 11, where the second handwriting begins.
+
+### Herodotus: the battle of Thermopylae
+
+Herodotus' account of Thermopylae is in the library: how a few
+thousand Greeks under Leonidas of Sparta held a narrow pass against the army of Xerxes in 480 BC, and how his
+Spartans and the men of Thespiae died there. The page is a section of a longer work. It has chapters 201 to 233
+of book 7 whole, and before them chapters 101 to 105, in which the exiled king Demaratus tells Xerxes what the
+Spartans are like. That is 420 numbered lines and 3,987 words. Every word has its sound, a gloss, its dictionary
+form and its grammar, and G. C. Macaulay's translation of 1890 stands under the lines.
+
+Forty notes explain what a reader today may miss: why the Spartans combed their hair, what the Carneia was, why
+Leonidas chose men with sons, how large the army of Xerxes can have been, and which of the epitaphs Herodotus
+gives to the poet Simonides. Each outside fact was looked up, and the note's source line says where.
+
+Herodotus wrote in Ionic Greek. The Greeks of the Asian coast no longer said the h that editions print, so the
+restored reading leaves it out, and the Erasmian classroom reading keeps it. The oracle and the epitaphs, which
+are verse, carry a meter row; one line of the oracle does not fit the meter as printed, and a note says so.
+
+No treebank covers these chapters under a license the library can use. The annotation is a draft: it was made by
+one model pass and checked by an independent reviewer pass, and no person has yet read it through. To try it, go
+to 7.208 for the Persian spy, 7.226 for the arrows that hid the sun, or 7.228 for the epitaphs.
+
 ### The whole of Odyssey book 11, the visit to the dead
 
 The Odyssey page now has a third whole book: book 11, all 640 lines, beside books 1 and 9. In this book

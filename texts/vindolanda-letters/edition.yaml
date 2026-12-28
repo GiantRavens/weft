@@ -1,0 +1,545 @@
+# Weft edition of seven ink tablets from Vindolanda. The text is that of A. K. Bowman and J. D. Thomas,
+# Tabulae Vindolandenses II (1994), with the changed readings of volume III (2003), as published by Roman
+# Inscriptions of Britain online (the "Edition" view of each tablet's page). `weft draft` checks every
+# line against the pinned page. One Weft line is one line of ink on the tablet.
+#
+#   t    the word as the edition prints it: [ ] letters lost and restored by the editors; a dot under a letter,
+#        a letter only partly legible; a plain dot on the line, a letter seen but not read; ( ) the rest of a word the
+#        scribe shortened; < > a letter the scribe left out; the double square bracket, a letter the scribe
+#        cancelled; [c.8] about eight letters lost. An accent is the scribe's own mark (the apex)
+#   n    Weft's normalized form, with v for the edition's consonantal u, and long vowels marked. A broken word ends
+#        or begins with … where it breaks off. Contracted forms (peti, gladis, rescripsti, ma) stay contracted
+#   src  the source's spelling where t differs: a word the scribe broke over two lines is printed whole on the
+#        line where it begins
+#   p    a mark after the word: ‣ a point the scribe set, ´ a stroke the editors cannot explain, [ a break
+#
+# Left out, because nothing can be read: the lines the source gives only as "traces" or as three dots. The heading
+# above a group of lines says where a leaf is broken. The source's "vacat" (space left blank) is left out too, and
+# its m1 and m2 (first and second hand) are given in words in those headings (curated/letters.yaml).
+verify_strip: '<em>\s*vacat\s*</em>|<[^>]+>'
+sections:
+  - id: "291"
+    title: "Tablet 291: Claudia Severa invites Sulpicia Lepidina to her birthday"
+    verify_in: sources/tabvindol-291.html
+    lines:
+      - tokens:
+          - {t: "Cl(audia)", n: "Claudia", p: "‣"}
+          - {t: "Seuerá", n: "Sevēra"}
+          - {t: "Lepidinae", n: "Lepidīnae"}
+          - {t: "[suae]", n: "suae"}
+      - tokens:
+          - {t: "[sa]ḷ[u]ṭẹm", n: "salūtem"}
+      - tokens:
+          - {t: "iii", n: "tertium"}
+          - {t: "Idus", n: "Īdūs"}
+          - {t: "Septembṛ[e]ṣ", n: "Septembrēs"}
+          - {t: "soror", n: "soror"}
+          - {t: "ad", n: "ad"}
+          - {t: "dieṃ", n: "diem", p: "´"}
+      - tokens:
+          - {t: "sollemnem", n: "sollemnem"}
+          - {t: "nạtalem", n: "nātālem"}
+          - {t: "meum", n: "meum"}
+          - {t: "rogó", n: "rogō"}
+      - tokens:
+          - {t: "libenter", n: "libenter"}
+          - {t: "f̣aciás", n: "faciās"}
+          - {t: "ut", n: "ut"}
+          - {t: "uenias", n: "veniās"}
+      - tokens:
+          - {t: "ad", n: "ad"}
+          - {t: "nos", n: "nōs"}
+          - {t: "iụcundiorem", n: "iūcundiōrem"}
+          - {t: "mihi", n: "mihi"}
+      - tokens:
+          - {t: "[diem]", n: "diem"}
+          - {t: "interuentú", n: "interventū"}
+          - {t: "tuo", n: "tuō"}
+          - {t: "facturá", n: "factūra"}
+          - {t: "si", n: "sī"}
+      - tokens:
+          - {t: "[.].[c.3]ṣ", n: "…s"}
+      - tokens:
+          - {t: "Cerial[em", n: "Ceriālem"}
+          - {t: "t]ụum", n: "tuum"}
+          - {t: "salutá", n: "salūtā"}
+          - {t: "Aelius", n: "Aelius"}
+          - {t: "meus", n: "meus"}
+          - {t: "[te]", n: "tē"}
+      - tokens:
+          - {t: "et", n: "et"}
+          - {t: "filioḷụs", n: "fīliolus"}
+          - {t: "ṣalutant", n: "salūtant"}
+      - tokens:
+          - {t: "sperabo", n: "spērābō"}
+          - {t: "te", n: "tē"}
+          - {t: "soror", n: "soror"}
+      - tokens:
+          - {t: "uale", n: "valē"}
+          - {t: "soroṛ", n: "soror"}
+          - {t: "anima", n: "anima"}
+      - tokens:
+          - {t: "mea", n: "mea"}
+          - {t: "ita", n: "ita"}
+          - {t: "ụạḷeam", n: "valeam"}
+      - tokens:
+          - {t: "karissima", n: "cārissima"}
+          - {t: "ẹt", n: "et"}
+          - {t: "haue", n: "havē"}
+      - tokens:
+          - {t: "Sulpiciae", n: "Sulpiciae"}
+          - {t: "Lep̣idinaẹ", n: "Lepidīnae"}
+      - tokens:
+          - {t: "Ceriaḷịṣ", n: "Ceriālis"}
+      - tokens:
+          - {t: "a", n: "ā"}
+          - {t: "Cl(audia)", n: "Claudiā", p: "‣"}
+          - {t: "Ṣẹuerá", n: "Sevērā"}
+  - id: "292"
+    title: "Tablet 292: Claudia Severa has asked Brocchus if she may come"
+    verify_in: sources/tabvindol-292.html
+    lines:
+      - tokens:
+          - {t: "ṣạḷụṭẹṃ", n: "salūtem"}
+      - tokens:
+          - {t: "ẹgo", n: "ego"}
+          - {t: "soror", n: "soror"}
+          - {t: "sicut", n: "sīcut"}
+          - {t: "tecum", n: "tēcum"}
+          - {t: "locuta", n: "locūta"}
+          - {t: "fueram", n: "fueram"}
+          - {t: "et", n: "et"}
+          - {t: "promiseraṃ", n: "prōmīseram"}
+      - tokens:
+          - {t: "ut", n: "ut"}
+          - {t: "peterem", n: "peterem"}
+          - {t: "a", n: "ā"}
+          - {t: "Brocc̣hó", n: "Brocchō"}
+          - {t: "et", n: "et"}
+          - {t: "uenirem", n: "venīrem"}
+          - {t: "at", n: "at"}
+          - {t: "te", n: "tē"}
+          - {t: "peti", n: "petī"}
+      - tokens:
+          - {t: "et", n: "et"}
+          - {t: "rẹṣ[po]ṇdit", n: "respondit"}
+          - {t: "mihi", n: "mihi"}
+          - {t: "<i>tạ", n: "ita", src: "&lt;i&gt;tạ"}
+          - {t: "cori.", n: "cori…"}
+          - {t: "semp̣[er", n: "semper"}
+          - {t: "li]c̣ịtum", n: "licitum"}
+          - {t: "unạ́", n: "ūnā"}
+      - tokens:
+          - {t: "quomodocumque", n: "quōmodocumque"}
+          - {t: "possim", n: "possim"}
+      - tokens:
+          - {t: "at", n: "at"}
+          - {t: "te", n: "tē"}
+          - {t: "peruenire", n: "pervenīre"}
+          - {t: "sunt", n: "sunt"}
+          - {t: "enim", n: "enim"}
+      - tokens:
+          - {t: "necessariá", n: "necessāria"}
+          - {t: "quaedam", n: "quaedam"}
+          - {t: "qua[e]", n: "quae"}
+      - tokens:
+          - {t: "rem", n: "…rem"}
+          - {t: "meum", n: "meum"}
+          - {t: "epistuḷas", n: "epistulās"}
+          - {t: "ṃẹaṣ", n: "meās"}
+      - tokens:
+          - {t: "accipies", n: "accipiēs"}
+          - {t: "quibus", n: "quibus"}
+          - {t: "scies", n: "sciēs"}
+          - {t: "quiḍ", n: "quid"}
+      - tokens:
+          - {t: "sim", n: "sim"}
+          - {t: "actura", n: "āctūra"}
+          - {t: "haec", n: "haec"}
+          - {t: "tibi", n: "tibi"}
+      - tokens:
+          - {t: "ṛạ", n: "…ra"}
+          - {t: "eram", n: "eram"}
+          - {t: "et", n: "et"}
+          - {t: "Brigạe", n: "Brigae"}
+          - {t: "ṃansụṛạ", n: "mānsūra"}
+      - tokens:
+          - {t: "C̣erialem", n: "Ceriālem"}
+          - {t: "tuum", n: "tuum"}
+          - {t: "a", n: "ā"}
+          - {t: "me", n: "mē"}
+          - {t: "saluta", n: "salūtā"}
+      - tokens:
+          - {t: "[ual]e", n: "valē"}
+          - {t: "mị", n: "mī"}
+          - {t: "soror", n: "soror"}
+      - tokens:
+          - {t: "ḳạrissima", n: "cārissima"}
+          - {t: "et", n: "et"}
+          - {t: "aṇịṃạ", n: "anima"}
+      - tokens:
+          - {t: "ma", n: "ma"}
+          - {t: "desideraṭissima", n: "dēsīderātissima"}
+      - tokens:
+          - {t: "Sulpic̣iaẹ", n: "Sulpiciae"}
+          - {t: "Ḷẹpidịnae", n: "Lepidīnae", src: "Ḷẹpidị-nae"}
+      - tokens:
+          - {t: "Ceriạ[li]ṣ", n: "Ceriālis"}
+      - tokens:
+          - {t: "a", n: "ā"}
+          - {t: "Seueṛạ", n: "Sevērā"}
+          - {t: "Ḅ[rocchi]", n: "Brocchī"}
+  - id: "310"
+    title: "Tablet 310: Chrauttius writes to his old messmate Veldeius"
+    verify_in: sources/tabvindol-310.html
+    lines:
+      - tokens:
+          - {t: "Chrauttius", n: "Chrauttius"}
+          - {t: "Veldeio", n: "Veldēiō"}
+          - {t: "suó", n: "suō"}
+          - {t: "fratri", n: "frātrī"}
+      - tokens:
+          - {t: "contubernali", n: "contubernālī"}
+          - {t: "antiquo", n: "antīquō"}
+          - {t: "plurimam", n: "plūrimam", src: "pluri-mam"}
+      - tokens:
+          - {t: "salutem", n: "salūtem"}
+      - tokens:
+          - {t: "et", n: "et"}
+          - {t: "rogo", n: "rogō"}
+          - {t: "te", n: "tē"}
+          - {t: "Veldei", n: "Veldēī"}
+          - {t: "frater", n: "frāter"}
+          - {t: "miror", n: "mīror"}
+      - tokens:
+          - {t: "quod", n: "quod"}
+          - {t: "ṃihi", n: "mihi"}
+          - {t: "tot", n: "tot"}
+          - {t: "tempus", n: "tempus"}
+          - {t: "nihil", n: "nihil"}
+      - tokens:
+          - {t: "rescripsti", n: "rescrīpstī"}
+          - {t: "a", n: "ā"}
+          - {t: "parentibus", n: "parentibus"}
+          - {t: "nostris", n: "nostrīs", src: "nos-tris"}
+      - tokens:
+          - {t: "si", n: "sī"}
+          - {t: "quid", n: "quid"}
+          - {t: "audieris", n: "audierīs"}
+          - {t: "aut", n: "aut"}
+      - tokens:
+          - {t: "Quoṭ.m", n: "Quot…m"}
+          - {t: "in", n: "in"}
+          - {t: "quo", n: "quō"}
+          - {t: "numero", n: "numerō"}
+      - tokens:
+          - {t: "sit", n: "sit"}
+          - {t: "et", n: "et"}
+          - {t: "illum", n: "illum"}
+          - {t: "a", n: "ā"}
+          - {t: "me", n: "mē"}
+          - {t: "salutabis", n: "salūtābis"}
+      - tokens:
+          - {t: "⟦s⟧uerbis", n: "verbīs", src: "⟦s⟧ uerbis"}
+          - {t: "meis", n: "meīs"}
+          - {t: "et", n: "et"}
+          - {t: "Virilem", n: "Virīlem"}
+      - tokens:
+          - {t: "ueteriṇarium", n: "veterīnārium"}
+          - {t: "rogabis", n: "rogābis"}
+      - tokens:
+          - {t: "illum", n: "illum"}
+          - {t: "ut", n: "ut"}
+          - {t: "forficem", n: "forficem"}
+      - tokens:
+          - {t: "quam", n: "quam"}
+          - {t: "mihi", n: "mihi"}
+          - {t: "promisṣịt", n: "prōmīsit"}
+          - {t: "pretio", n: "pretiō"}
+      - tokens:
+          - {t: "mittas", n: "mittās"}
+          - {t: "per", n: "per"}
+          - {t: "aliquem", n: "aliquem"}
+          - {t: "de", n: "dē"}
+          - {t: "nosṭṛịṣ", n: "nostrīs"}
+      - tokens:
+          - {t: "et", n: "et"}
+          - {t: "rogo", n: "rogō"}
+          - {t: "te", n: "tē"}
+          - {t: "frater", n: "frāter"}
+          - {t: "Virilis", n: "Virīlis"}
+      - tokens:
+          - {t: "salutẹs", n: "salūtēs"}
+          - {t: "a", n: "ā"}
+          - {t: "me", n: "mē"}
+          - {t: "Ṭhuṭteṇam", n: "Thuttenam"}
+      - tokens:
+          - {t: "sororem", n: "sorōrem"}
+          - {t: "Velbuteịụm", n: "Velbutēium"}
+      - tokens:
+          - {t: "rescribas", n: "rescrībās"}
+          - {t: "nobis", n: "nōbīs"}
+          - {t: "cụṃ...", n: "cum…"}
+      - tokens:
+          - {t: "se", n: "sē"}
+          - {t: "habeat", n: "habeat"}
+      - tokens:
+          - {t: "opt<o>", n: "optō", src: "opt&lt;o&gt;"}
+          - {t: "sis", n: "sīs"}
+          - {t: "felicissimus", n: "fēlīcissimus"}
+      - tokens:
+          - {t: "uale", n: "valē"}
+      - tokens:
+          - {t: "Londini", n: "Londīnī"}
+      - tokens:
+          - {t: "Veldedeio", n: "Veldedēiō"}
+      - tokens:
+          - {t: "equisioni", n: "equīsiōnī"}
+          - {t: "co(n)s(ularis)", n: "cōnsulāris"}
+      - tokens:
+          - {t: "a", n: "ā"}
+          - {t: "Chrauttio", n: "Chrauttiō"}
+      - tokens:
+          - {t: "fṛạtre", n: "frātre"}
+  - id: "311"
+    title: "Tablet 311: Sollemnis scolds Paris for not writing"
+    verify_in: sources/tabvindol-311.html
+    lines:
+      - tokens:
+          - {t: "Sollemnis", n: "Sollemnis"}
+          - {t: "Paridi", n: "Paridī"}
+          - {t: "fratri", n: "frātrī"}
+          - {t: "plurimam", n: "plūrimam", src: "pluri-mam"}
+      - tokens:
+          - {t: "salutẹ[m]", n: "salūtem"}
+      - tokens:
+          - {t: "ut", n: "ut"}
+          - {t: "scias", n: "sciās"}
+          - {t: "me", n: "mē"}
+          - {t: "recte", n: "rēctē"}
+          - {t: "ualere", n: "valēre"}
+      - tokens:
+          - {t: "quod", n: "quod"}
+          - {t: "te", n: "tē"}
+          - {t: "inuicem", n: "invicem"}
+          - {t: "fecisse", n: "fēcisse"}
+      - tokens:
+          - {t: "cupió", n: "cupiō", p: "‣"}
+          - {t: "homo", n: "homō"}
+          - {t: "inpientissime", n: "impientissime", src: "inpientissi-me"}
+      - tokens:
+          - {t: "qui", n: "quī"}
+          - {t: "mihi", n: "mihi"}
+          - {t: "ne", n: "nē"}
+          - {t: "unam", n: "ūnam"}
+          - {t: "epistulam", n: "epistulam", src: "e-pistulam"}
+      - tokens:
+          - {t: "misisti", n: "mīsistī"}
+          - {t: "sed", n: "sed"}
+      - tokens:
+          - {t: "putó", n: "putō"}
+          - {t: "me", n: "mē"}
+          - {t: "humanius", n: "hūmānius"}
+      - tokens:
+          - {t: "facere", n: "facere"}
+          - {t: "qui", n: "quī"}
+          - {t: "tibi", n: "tibi"}
+          - {t: "scribó", n: "scrībō"}
+      - tokens:
+          - {t: "ṭibi", n: "tibi"}
+          - {t: "f̣ṛaṭẹṛ", n: "frāter"}
+          - {t: "[..]..[", n: "…"}
+      - tokens:
+          - {t: "contubernalem", n: "contubernālem"}
+          - {t: "meum", n: "meum"}
+      - tokens:
+          - {t: "salutabis", n: "salūtābis"}
+          - {t: "a", n: "ā"}
+          - {t: "me", n: "mē"}
+          - {t: "Diligentem", n: "Dīligentem", src: "Diligen-tem"}
+      - tokens:
+          - {t: "et", n: "et"}
+          - {t: "Cogitatum", n: "Cōgitātum"}
+          - {t: "et", n: "et"}
+      - tokens:
+          - {t: "Corinthum", n: "Corinthum"}
+          - {t: "et", n: "et"}
+          - {t: "rogó", n: "rogō"}
+      - tokens:
+          - {t: "mittas", n: "mittās"}
+          - {t: "mihi", n: "mihi"}
+          - {t: "nómina", n: "nōmina"}
+      - tokens:
+          - {t: "]m.", n: "…m…"}
+      - tokens:
+          - {t: "[ter", n: "…ter"}
+      - tokens:
+          - {t: "]mẹ", n: "…me"}
+      - tokens:
+          - {t: "P̣ạṛịḍị", n: "Paridī"}
+          - {t: "..ḷục̣..ọṛ.[", n: "…luc…or…"}
+      - tokens:
+          - {t: "[coh]ọrtis", n: "cohortis"}
+          - {t: "iii", n: "tertiae"}
+          - {t: "Batauorum", n: "Batāvōrum", src: "Batauo-rum"}
+      - tokens:
+          - {t: "a", n: "ā"}
+          - {t: "Solleṃṇị", n: "Sollemnī"}
+      - tokens:
+          - {t: "]....o", n: "…o"}
+  - id: "344"
+    title: "Tablet 344: a man from overseas has been beaten with rods"
+    verify_in: sources/tabvindol-344.html
+    lines:
+      - tokens:
+          - {t: "eo", n: "eō"}
+          - {t: "ṃagis", n: "magis"}
+          - {t: "me", n: "mē"}
+          - {t: "ca[c.12]", n: "ca…"}
+      - tokens:
+          - {t: "d...[.]em", n: "d…em"}
+          - {t: "mercem", n: "mercem"}
+          - {t: "[c.8]", n: "…"}
+      - tokens:
+          - {t: "r[.]", n: "r…"}
+          - {t: "uel", n: "vel"}
+          - {t: "effunder", n: "effunder…"}
+          - {t: "[c.3]ṛ[", n: "…r…"}
+      - tokens:
+          - {t: "[..]ṃine", n: "…mine"}
+          - {t: "p̣robo", n: "probō"}
+          - {t: "tuam", n: "tuam"}
+          - {t: "maies[t]atem", n: "māiestātem", src: "maies-[t]atem"}
+      - tokens:
+          - {t: "imploro", n: "implōrō"}
+          - {t: "ne", n: "nē"}
+          - {t: "patiaris", n: "patiāris"}
+          - {t: "me", n: "mē"}
+      - tokens:
+          - {t: "[i]nnocentem", n: "innocentem"}
+          - {t: "uirgis", n: "virgīs"}
+          - {t: "caṣ[t]igatum", n: "castīgātum"}
+      - tokens:
+          - {t: "esse", n: "esse"}
+          - {t: "et", n: "et"}
+          - {t: "domine", n: "domine"}
+          - {t: "Procḷẹ", n: "Procle"}
+          - {t: "prae[fe]c̣ṭo", n: "praefectō", src: "prae-[fe]c̣ṭo"}
+      - tokens:
+          - {t: "non", n: "nōn"}
+          - {t: "potui", n: "potuī"}
+          - {t: "queri", n: "querī"}
+          - {t: "quia", n: "quia"}
+          - {t: "ua[let]udini", n: "valētūdinī", src: "ua-[let]udini"}
+      - tokens:
+          - {t: "detinebatur", n: "dētinēbātur"}
+      - tokens:
+          - {t: "quẹṣ[tu]s", n: "questus"}
+          - {t: "sum", n: "sum"}
+          - {t: "beneficiario", n: "beneficiāriō"}
+      - tokens:
+          - {t: "[c.8", n: "…"}
+          - {t: "cen]turionibụ[s]", n: "centuriōnibus"}
+      - tokens:
+          - {t: "[c.7]", n: "…"}
+          - {t: "ṇụmeri", n: "numerī"}
+          - {t: "eius", n: "eius", p: "["}
+      - tokens:
+          - {t: "[c.3", n: "…"}
+          - {t: "tu]ạm", n: "tuam"}
+          - {t: "misericord[ia]m", n: "misericordiam"}
+      - tokens:
+          - {t: "imp̣ḷoro", n: "implōrō"}
+          - {t: "ne", n: "nē"}
+          - {t: "patiaris", n: "patiāris"}
+          - {t: "me", n: "mē"}
+      - tokens:
+          - {t: "hominem", n: "hominem"}
+          - {t: "trasmarinum", n: "trānsmarīnum"}
+      - tokens:
+          - {t: "et", n: "et"}
+          - {t: "innocentem", n: "innocentem"}
+          - {t: "de", n: "dē"}
+          - {t: "cuius", n: "cuius"}
+          - {t: "f[ide]", n: "fidē"}
+      - tokens:
+          - {t: "inquiras", n: "inquīrās"}
+          - {t: "uirgis", n: "virgīs"}
+          - {t: "cruenṭ[at]u[m]", n: "cruentātum"}
+      - tokens:
+          - {t: "esse", n: "esse"}
+          - {t: "ac", n: "ac"}
+          - {t: "si", n: "sī"}
+          - {t: "aliquid", n: "aliquid"}
+          - {t: "sceler[i]ṣ", n: "sceleris"}
+      - tokens:
+          - {t: "commississem", n: "commīsissem"}
+  - id: "164"
+    title: "Tablet 164: a note on how the Britons fight"
+    verify_in: sources/tabvindol-164.html
+    lines:
+      - tokens:
+          - {t: "nenụ", n: "nenu…"}
+          - {t: "...[.]n.", n: "…n…"}
+          - {t: "Brittoneṣ", n: "Brittonēs"}
+      - tokens:
+          - {t: "nimium", n: "nimium"}
+          - {t: "multi", n: "multī", p: "‣"}
+          - {t: "equites", n: "equitēs"}
+      - tokens:
+          - {t: "gladis", n: "gladīs", p: "‣"}
+          - {t: "non", n: "nōn"}
+          - {t: "ụtụṇtur", n: "ūtuntur"}
+          - {t: "equites", n: "equitēs", src: "equi-tes", p: "‣"}
+      - tokens:
+          - {t: "nec", n: "nec"}
+          - {t: "residunt", n: "resīdunt"}
+      - tokens:
+          - {t: "Brittunculi", n: "Brittunculī", p: "‣"}
+          - {t: "ụt", n: "ut", p: "‣"}
+          - {t: "iaculos", n: "iaculōs"}
+      - tokens:
+          - {t: "mittant", n: "mittant"}
+  - id: "346"
+    title: "Tablet 346: socks, sandals and underpants"
+    verify_in: sources/tabvindol-346.html
+    lines:
+      - tokens:
+          - {t: "rạm", n: "…ram"}
+          - {t: "tibi", n: "tibi"}
+          - {t: "paria", n: "paria"}
+          - {t: "udoṇ[um]", n: "ūdōnum"}
+      - tokens:
+          - {t: "ṭ.", n: "t…"}
+          - {t: "ab", n: "ab"}
+          - {t: "Sattua", n: "Sattuā"}
+          - {t: "solearuṃ", n: "soleārum", p: "["}
+      - tokens:
+          - {t: "duo", n: "duo", p: "‣"}
+          - {t: "et", n: "et"}
+          - {t: "subligarioruṃ", n: "subligāriōrum", p: "["}
+      - tokens:
+          - {t: "duo", n: "duo"}
+          - {t: "solearum", n: "soleārum"}
+          - {t: "paria", n: "paria"}
+          - {t: "dụ[o]", n: "duo"}
+      - tokens:
+          - {t: "]um", n: "…um"}
+          - {t: "ṣaluṭa...[", n: "salūtā…"}
+      - tokens:
+          - {t: "]ṇdem", n: "…ndem"}
+          - {t: "Elpidem", n: "Elpidem"}
+          - {t: "Ịụ[", n: "Iu…"}
+      - tokens:
+          - {t: "].enum(?)", n: "…enum"}
+          - {t: "Tetrịcum", n: "Tetricum"}
+          - {t: "et", n: "et"}
+          - {t: "omṇ[es]", n: "omnēs"}
+      - tokens:
+          - {t: "[c]ontibernales", n: "contubernālēs"}
+          - {t: "cum", n: "cum"}
+          - {t: "quibus", n: "quibus"}
+      - tokens:
+          - {t: "[o]p̣to", n: "optō"}
+          - {t: "felicissimus", n: "fēlīcissimus"}
+          - {t: "uiuas", n: "vīvās", p: "["}

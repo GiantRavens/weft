@@ -313,12 +313,12 @@ def _cons_ipa(cs: list[Letter], scheme: str, after: list[Letter] | None = None, 
     return "".join(out)
 
 
-def syllable_ipa(syls: list[Syllable], scheme: str) -> list[str]:
+def syllable_ipa(syls: list[Syllable], scheme: str, psilosis: bool = False) -> list[str]:
     parts = []
     for n, s in enumerate(syls):
         nxt_onset = syls[n + 1].onset if n + 1 < len(syls) else []
         onset = _cons_ipa(s.onset, scheme, s.nucleus, initial_rho=(n == 0))
-        if s.rough and scheme in ("restored", "erasmian"):
+        if s.rough and scheme in ("restored", "erasmian") and not (psilosis and scheme == "restored"):
             onset = "h" + onset
         coda = _cons_ipa(s.coda, scheme, nxt_onset)
         parts.append(onset + _nucleus_ipa(s, scheme) + coda)
@@ -357,8 +357,10 @@ def apply_quantity(word: str, table: dict[str, str]) -> tuple[str, bool]:
     return word, False
 
 
-def phonemize(word: str, scheme: str, quantities: dict[str, str] | None = None) -> dict:
-    """-> {'ipa': str, 'respell': str, 'syllables': int} for one token."""
+def phonemize(word: str, scheme: str, quantities: dict[str, str] | None = None, psilosis: bool = False) -> dict:
+    """-> {'ipa': str, 'respell': str, 'syllables': int} for one token. With `psilosis` (a manifest's
+    `psilosis: true`, for the Ionic of Asia Minor) the restored reading drops the h of a printed rough
+    breathing; the Erasmian classroom reading keeps it, and an opening ῥ is left as it is."""
     w = normalize_elision(word)
     for p in PUNCT:
         w = w.replace(p, "")
@@ -370,7 +372,7 @@ def phonemize(word: str, scheme: str, quantities: dict[str, str] | None = None) 
     if not syls:  # consonant-only token (an elided particle like δ’ with its vowel gone)
         cons = "".join(CONS[scheme].get(l.base, l.base) for l in letters(w))
         return {"ipa": cons, "respell": _respell_one(cons, scheme) + "’", "syllables": 0}
-    ipas = syllable_ipa(syls, scheme)
+    ipas = syllable_ipa(syls, scheme, psilosis)
     spells = []
     for s, ip in zip(syls, ipas):
         r = _respell_one(ip, scheme)

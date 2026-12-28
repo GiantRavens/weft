@@ -499,7 +499,7 @@ def test_hexameter_scanner_matches_hand_scansion():
             for cs in yaml.safe_load(f.read_text()) or []:
                 for k, v in (cs.get("set") or {}).items():
                     # a line the scanner cannot fit (synecphonesis at Iliad 1.277) is scanned by hand and
-                    # marked scanner: no-fit; a line it scans wrongly would be marked scanner: wrong (none is now).
+                    # marked scanner: no-fit; a line it scans wrongly (Iliad 24.762) is marked scanner: wrong.
                     # They are its open cases, not regressions
                     if isinstance(v, dict) and "metre" in v and v.get("scanner") not in ("no-fit", "wrong"):
                         hand[k] = v["metre"]
@@ -724,13 +724,19 @@ def test_no_shadowed_tests():
     assert [n for n, k in collections.Counter(names).items() if k > 1] == []
 
 
-def test_every_built_work_passes_check():
+BUILT_WORKS = sorted({p.parent.parent.name for p in (REPO / "texts").glob("*/gen/*.yaml") if not p.name.endswith(".run.yaml")})
+
+
+def test_the_built_works_are_found():
+    assert len(BUILT_WORKS) >= 57
+
+
+@pytest.mark.parametrize("work", BUILT_WORKS)
+def test_every_built_work_passes_check(work):
     """Every work with generated layers passes `weft check`, whether or not a test above names it.
-    `weft build` does not run check, so this is the gate between a broken layer and a deployed page."""
-    works = sorted(p.parent.parent.name for p in (REPO / "texts").glob("*/gen/*.yaml") if not p.name.endswith(".run.yaml"))
-    assert len(works) >= 57
-    bad = {w: check.run(REPO, w)["problems"] for w in works}
-    assert {w: p for w, p in bad.items() if p} == {}
+    `weft build` does not run check, so this is the gate between a broken layer and a deployed page.
+    One test a work: each is checked once however many books it has, and the suite can be split."""
+    assert check.run(REPO, work)["problems"] == {}
 
 
 def test_render_confines_data_to_data(tmp_path):
@@ -1638,6 +1644,30 @@ def test_sappho_and_tyrtaeus():
     assert all(l.get("metre") for l in tyr.values())
     assert sum("‖" in l["metre"] for l in tyr.values()) == 72                    # the pentameters
     assert tyr["tyrt.10.31"]["text"].split()[1:] == tyr["tyrt.11.21"]["text"].split()[1:]   # the repeated couplet
+
+
+def test_herodotus_thermopylae():
+    """Book 7.101-105 and 201-233: line count, the epitaph, meter on the verse only, and Ionic without h."""
+    r = check.run(REPO, "herodotus-thermopylae")
+    assert r["ok"], r["problems"]
+    lines = yaml.safe_load((REPO / "texts/herodotus-thermopylae/gen/sections.yaml").read_text())["lines"]
+    by = {l["id"]: l for l in lines}
+    assert len(lines) == 420 and sum(len(l["tokens"]) for l in lines) == 3987
+    assert by["hdt.7.228.7"]["text"].startswith("ὦ ξεῖνʼ, ἀγγέλλειν Λακεδαιμονίοις")
+    metred = [l["id"] for l in lines if l.get("metre")]
+    assert len(metred) == 14 and {i.split(".")[2] for i in metred} == {"220", "228"}
+    assert "hdt.7.220.13" not in metred                                          # does not scan as printed
+    sounds = [t["sound"] for l in lines for t in l["tokens"]]
+    assert not any("h" in s["restored"]["ipa"] for s in sounds) and any("h" in s["erasmian"]["ipa"] for s in sounds)
+
+
+def test_psilosis_drops_h_in_the_restored_reading_only():
+    ipa = lambda w, scheme, **k: greek.phonemize(w, scheme, **k)["ipa"]
+    assert ipa("ὁδός", "restored").startswith("h") and not ipa("ὁδός", "restored", psilosis=True).startswith("h")
+    assert ipa("ὁδός", "erasmian", psilosis=True) == ipa("ὁδός", "erasmian")
+    assert ipa("ῥήμασι", "restored", psilosis=True) == ipa("ῥήμασι", "restored")
+
+
 def test_trimeter_scanner():
     """Sophocles' spoken verse: one line for each thing the iambic trimeter scanner has to know. A place is
     marked by its syllable, × only where the spelling leaves an anceps open (and at the line's end)."""
@@ -1760,15 +1790,15 @@ def test_sophocles_antigone():
     assert scanned == 912                                                        # all but the two cries, 323 and 1048
 
 
-def test_iliad_books_one_six_nine_and_twenty_two():
-    """The Iliad holds four whole books, each on its own page: book 1 as it was, and books 6 (529 lines), 9 (709)
-    and 22 (515) with every word glossed, their translations in files of their own, and the lines the scanner leaves open settled."""
+def test_iliad_books_one_six_nine_twenty_two_and_twenty_four():
+    """The Iliad holds five whole books, each on its own page: book 1 as it was, and books 6 (529 lines), 9 (709),
+    22 (515) and 24 (804) with every word glossed, their translations in files of their own, and the lines the scanner leaves open settled."""
     from weft.build import assemble, pages_of
     wd = REPO / "texts" / "homer-iliad"
     m = yaml.safe_load((wd / "manifest.yaml").read_text())
     assert m["pilot"]["book"] == 1
     assert m["pilot"]["also"] == [{"book": 6, "first": 1, "last": 529}, {"book": 9, "first": 1, "last": 713},
-                                  {"book": 22, "first": 1, "last": 515}]
+                                  {"book": 22, "first": 1, "last": 515}, {"book": 24, "first": 1, "last": 804}]
     r = check.run(REPO, "homer-iliad")
     assert r["ok"], r["problems"]
     b1 = yaml.safe_load((wd / "gen" / "book01.yaml").read_text())["lines"]
@@ -1782,13 +1812,16 @@ def test_iliad_books_one_six_nine_and_twenty_two():
     b22 = yaml.safe_load((wd / "gen" / "book22.yaml").read_text())["lines"]
     assert [l["id"] for l in b22] == [f"il.22.{n}" for n in range(1, 516)]
     assert b22[360]["text"] == "ὣς ἄρα μιν εἰπόντα τέλος θανάτοιο κάλυψε,"      # the end of death covered him: Hector dies
+    b24 = yaml.safe_load((wd / "gen" / "book24.yaml").read_text())["lines"]
+    assert [l["id"] for l in b24] == [f"il.24.{n}" for n in range(1, 805)]
+    assert b24[-1]["text"] == "ὣς οἵ γʼ ἀμφίεπον τάφον Ἕκτορος ἱπποδάμοιο."      # the last line of the poem
     data = assemble(wd)
-    assert len(data["lines"]) == 1140 + 709 + 515 and r["tokens"] == 4519 + 3755 + 5093 + 3789
+    assert len(data["lines"]) == 1140 + 709 + 515 + 804 and r["tokens"] == 4519 + 3755 + 5093 + 3789 + 5989
     by = {l["id"]: l for l in data["lines"]}
     for l in data["lines"]:                           # φάτο is the imperfect of φημί, as ἔφατʼ is, in every book
         for t in l["tokens"]:
             assert t["surface"] != "φάτο" or (t["lemma"], t["morph"]) == ("φημί", "v3siie---"), t["id"]
-    # every word of books 6, 9 and 22 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
+    # every word of books 6, 9, 22 and 24 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
     for l in data["lines"][611:]:
         for t in l["tokens"]:
             assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
@@ -1805,22 +1838,26 @@ def test_iliad_books_one_six_nine_and_twenty_two():
     # Ἴλιον has a long first ι (22.17); δινήεντος, with a long ι, ends the line in two spondees (22.148)
     assert by["il.22.17"]["metre"] == "—◡◡|——|——|—◡◡|—◡◡|—×"
     assert by["il.22.148"]["metre"] == "—◡◡|——|—◡◡|——|——|—×"
+    # δαέρων, "of husband's brothers", is said as two syllables in Helen's lament (24.762, 24.769)
+    assert by["il.24.762"]["metre"] == "—◡◡|——|——|—◡◡|—◡◡|—×"
+    assert by["il.24.769"]["metre"] == "——|—◡◡|——|—◡◡|——|—×"
     # one page per book: a book is a section, read from the line id; book 1 keeps the work's address
     pages, fails = pages_of(m, data["lines"])
     assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
         ("Book 1", "homer-iliad.html", ["1"]), ("Book 6", "homer-iliad-6.html", ["6"]),
-        ("Book 9", "homer-iliad-9.html", ["9"]), ("Book 22", "homer-iliad-22.html", ["22"])]
+        ("Book 9", "homer-iliad-9.html", ["9"]), ("Book 22", "homer-iliad-22.html", ["22"]),
+        ("Book 24", "homer-iliad-24.html", ["24"])]
     # a translation's spans lie in one file per book and are read as one alignment, in the order of the text
     assert sorted(s["tr"] for s in data["sense"]) == ["butler1898", "lang-leaf-myers1883"]
     for s in data["sense"]:
         firsts = [sp["lines"][0] for sp in s["spans"]]
         books = [f.split(".")[1] for f in firsts]
-        assert firsts[0] == "il.1.1" and {"il.6.1", "il.9.1", "il.22.1"} <= set(firsts) and books == sorted(books, key=int)
+        assert firsts[0] == "il.1.1" and {"il.6.1", "il.9.1", "il.22.1", "il.24.1"} <= set(firsts) and books == sorted(books, key=int)
         assert not any(a.split(".")[1] != b.split(".")[1] for a, b in (sp["lines"] for sp in s["spans"]))
         # both translations print the lines the edition leaves out; they stand under 9.457, the line before the gap
         gap = next(sp for sp in s["spans"] if sp["lines"][1] == "il.9.457")
         assert "to kill him" in gap["text"] or "to slay him" in gap["text"]
-    for b in ("6", "9", "22"):
+    for b in ("6", "9", "22", "24"):
         notes = [n for n in data["notes"] if n["attach"].startswith(f"il.{b}.")]
         assert len(notes) >= 50 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
         assert not any("kirk" in n["id"] for n in notes)    # Kirk's and Hainsworth's commentaries are in copyright and were not used
@@ -1924,6 +1961,75 @@ def test_passio_perpetuae_checks():
     # one spelling, two forms: "non in nostra esse potestate" is ablative, "libertas nostra" nominative
     say = lambda line, word: [t["sound"]["classical"]["ipa"] for t in by[line]["tokens"] if t["surface"] == word]
     assert say("perp.5.6", "nostra") == ["ˈnɔs.traː"] and say("perp.18.5", "nostra") == ["ˈnɔs.tra"]
+
+
+def test_vindolanda_letters():
+    """Seven ink tablets: the lines on the wood, the editors' brackets and dots kept in the text, the change of
+    hand named above Severa's own lines, a word broken over two lines whole on the first, gaps not guessed."""
+    r = check.run(REPO, "vindolanda-letters")
+    assert r["ok"], r["problems"]
+    lines = yaml.safe_load((REPO / "texts/vindolanda-letters/gen/sections.yaml").read_text())["lines"]
+    assert len(lines) == 117 and sum(len(l["tokens"]) for l in lines) == 380
+    by = {l["id"]: l for l in lines}
+    assert by["vin.291.11"]["text"] == "sperabo te soror"
+    assert by["vin.291.2"]["text"].startswith("[sa]") and by["vin.291.2"]["tokens"][0]["norm"] == "salūtem"
+    assert by["vin.310.2"]["tokens"][2]["surface"] == "plurimam"
+    cur = yaml.safe_load((REPO / "texts/vindolanda-letters/curated/letters.yaml").read_text())[0]["set"]
+    assert "Severa's own hand" in cur["vin.291.11"]["speaker"]
+    assert cur["vin.291.8.1"]["gloss"] == "damaged" and cur["vin.164.5.1"]["lemma"] == "Brittunculus"
+
+
+def test_papyri_letters():
+    """Five private letters from Roman Egypt: the counts, the writers' own spelling kept beside the usual one,
+    and the sound read from the usual one, which in the badly spelt letters is mostly the same sound."""
+    r = check.run(REPO, "papyri-letters")
+    assert r["ok"], r["problems"]
+    lines = yaml.safe_load((REPO / "texts/papyri-letters/gen/sections.yaml").read_text())["lines"]
+    by = {l["id"]: l for l in lines}
+    assert len(lines) == 75 and sum(len(l["tokens"]) for l in lines) == 555
+    assert by["pap.theon.14"]["text"] == "ἂμ μὴ πέμψῃς, οὐ μὴ φάγω, οὐ μὴ πείνω. ταῦτα."
+    assert by["pap.hilarion.6"]["text"].endswith("ἐὰν ἦν θήλεα, ἔκβαλε.")
+    slips = [t for l in lines for t in l["tokens"] if t.get("norm")]
+    ipa = lambda w: greek.phonemize(w, "koine")["ipa"]
+    assert all(t["sound"]["koine"]["ipa"] == ipa(t["norm"]) for t in slips)
+    assert len(slips) == 74 and sum(ipa(t["surface"]) == ipa(t["norm"]) for t in slips) == 33
+    # vowel length, too, comes from the usual spelling: ἡμαίραν is said as ἡμέραν
+    day = by["pap.longus.3"]["tokens"][6]
+    assert (day["surface"], day["norm"]) == ("ἡμαίραν", "ἡμέραν") and "ai" not in day["sound"]["erasmian"]["ipa"]
+
+
+def test_birchbark_letters_and_novgorod_sounds():
+    """Nine Novgorod birchbark documents: the text and grammar of the treebank word for word, the gaps
+    marked, and the novgorod scheme (one ts for ц and ч; the jers sounded about 1100, silent after 1200)."""
+    from weft import oldeastslavic as orv
+    say = lambda n, d, s="novgorod": orv.phonemize(n, s, dialect=d)["ipa"]
+    assert say("посъла́лъ", "early") == "po.sŭ.ˈla.lŭ" and say("посъла́лъ", "late") == "pos.ˈlal"
+    assert say("чему́", "early") == "tsʲɛ.ˈmu" and say("до́церь", "late") == "ˈdo.tsʲɛrʲ"
+    assert say("възъмъ́лъви", "late") == "voz.ˈmol.vi"             # strong jers before a weak one and before л
+    assert say("мълви́", "early", "ru") == "mɐl.ˈvʲi" and say("помози́", "late", "ru") == "pə.mɐ.ˈzʲi"
+    with pytest.raises(ValueError):
+        say("покло́нъ", None)
+    # the spelling sensor lets о stand for ъ only where the edition declares the everyday spelling
+    tok = [{"t": "поклоно", "n": "покло́нъ"}]
+    assert orv.line_checks("", tok, {"everyday_spelling": True}) == []
+    assert orv.line_checks("", tok, {}) == [("reading-not-spelling", "поклоно / покло́нъ")]
+    work = REPO / "texts" / "birchbark-letters"
+    lines = yaml.safe_load((work / "gen" / "sections.yaml").read_text())["lines"]
+    assert len(lines) == 68 and sum(len(l["tokens"]) for l in lines) == 475
+    by = {l["id"]: l for l in lines}
+    assert by["bbl.199.10"]["text"] == "ѧ звѣре" and by["bbl.605.12"]["text"] == "тꙑ еси мои а ѧ твои"
+    assert by["bbl.752.8"]["text"].startswith("… …") and by["bbl.752.1"]["text"].startswith("--------------")
+    r = check.run(REPO, "birchbark-letters")
+    assert r["ok"], r["problems"]
+    if not sources_present(work):
+        pytest.skip("sources not acquired")
+    # every word the treebank gives for the nine letters stands in the edition once, in its order
+    spec = yaml.safe_load((work / "manifest.yaml").read_text())["treebank"]
+    tb = orv.load_treebank(work / spec["file"], spec)
+    for num in ("605", "752", "531", "199", "200", "202", "203", "377", "49"):
+        want = [k for k, w in tb.items() if k.split("-")[0] == num.zfill(3) and (w["postag"] != "PUNCT")]
+        got = [t["tb"] for l in lines if l["id"].split(".")[1] == num for t in l["tokens"] if t["surface"] != "…"]
+        assert got == want, num
 
 
 def test_readme_counts_the_works():

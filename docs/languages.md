@@ -69,9 +69,10 @@ shows no invitation.
 | Sumerian | `sumerian` | Enheduanna, Temple Hymn 5 | recon-2300 (first), classroom | low |
 | Akkadian | `akkadian` | Hammurabi, prologue | ob-1750 (first), classroom | low |
 | Vedic Sanskrit | `sanskrit` | Rigveda 1.1 | vedic (first), modern | medium |
-| Ancient Greek | `greek` | Iliad, Odyssey, Tyrtaeus, Sappho, Sophocles, Plato, Aristotle | restored (first), erasmian | medium |
+| Ancient Greek | `greek` | Iliad, Odyssey, Tyrtaeus, Sappho, Sophocles, Herodotus, Plato, Aristotle | restored (first), erasmian | medium |
 | | | Nicene Creed (381) | koine (first), erasmian | medium |
 | | | John, Beatitudes, 1 Corinthians 13 | koine (first), erasmian | medium |
+| | | Private letters on papyrus (Roman Egypt) | koine (first), erasmian | medium |
 | | | Epictetus, Marcus Aurelius | koine (first), restored, erasmian | medium |
 | Biblical Hebrew | `hebrew` | Genesis | tiberian (first), modern-israeli | medium |
 | | | The Shema (Deuteronomy 6:4-9) | tiberian (first), modern-israeli | medium |
@@ -81,6 +82,7 @@ shows no invitation.
 | | | Li Bai | tang (first), mandarin, cantonese | medium |
 | Sahidic Coptic | `coptic` | Gospel of Mark 1 | sahidic (first), bohairic | medium |
 | Latin | `latin` | Ovid, Res Gestae | classical (first), ecclesiastical | medium |
+| | | Letters from Vindolanda (about 100) | classical (approximate for soldiers from the Low Countries in Britain) | medium |
 | | | Passion of Perpetua and Felicity (about 203) | classical (first, as the nearest to Carthage), ecclesiastical | medium |
 | | | Bede, Ecclesiastical History I.15 (731) | classical (first, as Northumbrian book Latin), ecclesiastical | medium |
 | | | Bayeux Tapestry | anglo-norman (first), classical | medium |
@@ -103,6 +105,7 @@ shows no invitation.
 | Old Norse | `norse` | Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða, Grettis saga | old-norse (first), modern-icelandic | medium |
 | | | Snorri, Gylfaginning | old-norse (first), modern-icelandic | medium |
 | Old East Slavic | `oldeastslavic` | Primary Chronicle, 859-862 | orv1100 (first), ru | low |
+| | | Birchbark letters from Novgorod | novgorod (first), ru | low |
 | Persian | `persian` | Rubaiyat | early (first), modern | medium |
 | Middle Mongolian | `mongolian` | Secret History of the Mongols, 1-10 | mm-1250 (only) | low |
 | Japanese | `japanese` | Bashō | edo-1686 (first), modern | medium |
@@ -261,7 +264,7 @@ does not yet count.
   as stress; θ φ χ as fricatives.
 
 Homer and Aristotle open in `restored`; the New Testament books, Epictetus and Marcus Aurelius open
-in `koine`. There is no separate Homeric or archaic scheme. The Iliad and Odyssey manifests relabel
+in `koine`. The private letters on papyrus do too, and their respelled words are sounded from the usual spelling (`n:`). There is no separate Homeric or archaic scheme. The Iliad and Odyssey manifests relabel
 `restored` for their pages: "classical Attic of the 5th century BC with its pitch accent; for Homer,
 the nearest well-studied stage, not the poet's own (approximate)".
 
@@ -278,9 +281,10 @@ dactyls or spondees plus a final foot, with a cost for each rule it leans on (ep
 cum liquida, metrical lengthening, an unlisted long α ι υ, synizesis, neglected digamma), and
 reports each costed choice as a failure class. `test_hexameter_scanner_matches_hand_scansion` in
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
-62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the seven lines marked
-`scanner: no-fit` (Iliad 1.277 and 9.537, Odyssey 1.226, 1.298, 9.311, 9.344 and 11.249), where two words
-share a syllable, which the scanner does not model. A genitive in -εω, told by an accent that stands before
+62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the eight lines marked
+`scanner: no-fit` (Iliad 1.277, 9.537 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344 and 11.249), where two words
+share a syllable, or, in δαέρων at 24.769, two vowels inside one word, which the scanner does not model; and one line
+marked `scanner: wrong` (Iliad 24.762, the same word, whose long α it shortens). A genitive in -εω, told by an accent that stands before
 the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
 (ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
 digamma beyond a short list of stems, and lengthening before initial liquids except as a costed option.
@@ -295,6 +299,14 @@ Not modeled: glyconics, Alcaics and the other Aeolic measures.
 
 **Aeolic.** Sappho's page reads her spelling as printed, with Attic values: no h, the accent drawn
 back, digamma (ϝ) as w. There is no separate Aeolic scheme.
+
+**Ionic.** Herodotus is read as spelled: η where Attic has ᾱ (χώρη), κ where it has π (κῶς), and neighboring
+vowels kept apart (ποιέειν). His manifest sets `quantity_dialect: ionic`, which leaves out the lengths that LSJ
+limits to other kinds of Greek, and `psilosis: true`. The Greeks of the Asian coast had lost the h that the rough
+breathing marks, although every edition prints it, so with that option the restored scheme leaves the h out (οἱ,
+[oi]) and the Erasmian scheme keeps it. An opening ῥ is not changed. The option is off unless a manifest
+sets it. A few lengths of his own are in `grc_quantities_herodotus.yaml`. Three words of verse are Doric or epic
+and are read as printed (Πελοποννάσου, τέτορες, Μεγιστία).
 
 **The trimeter scanner.** `greek.scan_trimeter` (version 0.1) reads the spoken verse of tragedy, twelve
 places in three metra (× — ◡ —). It tries every division of the syllables and takes the cheapest: a long
@@ -470,7 +482,7 @@ ending, and a reviewer adds the endings.
 
 | Id | Label | Used by | What it represents |
 |---|---|---|---|
-| `classical` | Classical: restored pronunciation of Cicero's and Ovid's Rome | first for Ovid, the Res Gestae, the Passion of Perpetua (relabeled for Carthage about 203; its manifest says what the scheme does not capture) and Bede (relabeled for Northumbria about 731); third for Luther; second elsewhere | after W. S. Allen, *Vox Latina*: c and g hard, v as w, ae as ai, length audible |
+| `classical` | Classical: restored pronunciation of Cicero's and Ovid's Rome | first for Ovid, the Res Gestae, the Vindolanda letters (relabeled for the garrison in Britain about 100), the Passion of Perpetua (relabeled for Carthage about 203; its manifest says what the scheme does not capture) and Bede (relabeled for Northumbria about 731); third for Luther; second elsewhere | after W. S. Allen, *Vox Latina*: c and g hard, v as w, ae as ai, length audible |
 | `ecclesiastical` | Ecclesiastical: Italianate church Latin | second for Ovid and the Res Gestae; second of three for Luther | soft c and g before front vowels, v as v, ae as e, length heard only in stress |
 | `anglo-norman` | As first read: Latin in Normandy and Norman England around 1070 (approximate) | Bayeux Tapestry | c before front vowels ts, g and j dʒ, h silent, u as French u, s between vowels z |
 | `danish-medieval` | As first read: Latin in Denmark around 1200 (approximate) | Saxo, Gesta Danorum (Holder 1886) | c before front vowels s, ti before a vowel s (Holder writes ci), g hard, consonantal u and w v, qu kv, h sounded but k in michi, th t, length heard only in stress |
@@ -754,9 +766,18 @@ later date (about 1300) as a separate scheme; old forms for Grettis saga.
   the manuscript spelling.
 - `ru`, "Read as Russian today (a convention)": the text as a reader of Russian reads it aloud in a
   class on the history of the language: ъ silent, ь a soft consonant, ѣ as е, modern vowel
-  reduction, final devoicing. A convention of reading, not a reconstruction.
+  reduction, final devoicing. A convention of reading, not a reconstruction. In the birchbark letters
+  the strong jers are first read as о and е, as they are in Russian.
+- `novgorod`, "Old Novgorod, about 1100 to 1400 (approximate)": the birchbark letters. It is
+  `orv1100` with two differences. ц and ч are one sound, a soft ts. The jers go by the date of the
+  letter: in the letters of about 1100 every jer is sounded, and in those from 1200 on the weak ones
+  are silent and the strong ones are о and е. A section says which with `dialect: early` or `late`.
+  The rest of the dialect, such as the ending -е in игѹмене, is in the spelling. The reading form `n`
+  undoes the everyday spelling, which wrote о for ъ and е for ь or ѣ.
 
-**What it rests on.** The handbooks of Russian historical phonology, which rest on the spelling of
+**What it rests on.** For `novgorod`: A. A. Zaliznyak, *Древненовгородский диалект* (2nd ed., 2004),
+chapters 1 to 3, and the text and grammar of UD Old East Slavic Birchbark (CC BY-SA 4.0). For
+`orv1100`: the handbooks of Russian historical phonology, which rest on the spelling of
 dated manuscripts and birchbark letters: Shakhmatov; Kuznetsov; Shevelov, *A Prehistory of Slavic*
 (1964); Schenker, *The Dawn of Slavic* (1995) (module). The text is Weft's transcription of the
 Laurentian copy of 1377 as printed by Karsky in *Полное собрание русских летописей*, vol. 1 (1926),
@@ -769,9 +790,13 @@ its weakest point. The value of ѣ varied by region, and г in Kiev was probably
 not shown. The manuscript does not mark stress; it is hand-entered in `n` from the stress of the
 same words in Russian and Ukrainian and from the accent paradigms of the handbooks (module and
 manifest). Softening before е, ѣ and и is assumed and not marked. The years, written in letter
-numerals, are read as numbers; the number words are not reconstructed (manifest).
+numerals, are read as numbers; the number words are not reconstructed (manifest). In `novgorod` the
+change of the jers was gradual, and the two dates are a simplification; the later move of ѣ toward i
+and the assimilation of consonants after the jers fell are not shown; the stress is mostly that of
+modern Russian.
 
-**What a specialist could improve.** The stress marks in `texts/primary-chronicle-varangians/edition.yaml`;
+**What a specialist could improve.** The stress marks in `texts/primary-chronicle-varangians/edition.yaml`
+and `texts/birchbark-letters/edition.yaml`;
 the jer rule and a southern variant with fricative г in `oldeastslavic.py`; the regional value of ѣ.
 
 ## Persian

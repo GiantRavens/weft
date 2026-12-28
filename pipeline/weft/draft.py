@@ -756,6 +756,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     extra = {}
     if m.get("stress_prefixes"):
         extra["prefixes"] = yaml.safe_load((repo / m["stress_prefixes"]).read_text()) or {}
+    if m.get("psilosis"):
+        extra["psilosis"] = True            # Ionic Greek: no h in the restored reading (weft.greek.phonemize)
 
     if m.get("readings"):
         # Chinese: one reading table for exactly the characters the passage uses
@@ -1019,8 +1021,9 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             snd = {}
             lexq = None
             if lang == "grc":
-                bare_s = greek.normalize_elision(s).rstrip("’")
-                cut = greek.normalize_elision(s).endswith("’")       # elided: its ending is not in the word
+                said = tok.get("norm", s)        # a respelled word (a papyrus letter) takes its lengths from the usual spelling
+                bare_s = greek.normalize_elision(said).rstrip("’")
+                cut = greek.normalize_elision(said).endswith("’")    # elided: its ending is not in the word
                 _, qhit = greek.apply_quantity(bare_s, quantities)
                 # a long α, ι, υ the spelling does not show: the hand table first, then the lemma's LSJ
                 # headword, then the length its declension gives the ending (pin 17); what none knows stays short
@@ -1036,7 +1039,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 qsrc["table" if qhit else "lexicon" if lexq else "unmarked" if greek.unmarked_dichrona(bare_s) else "none-needed"] += 1
             say = tok.get("norm", s)          # runic: sound comes from the normalized form
             if lexq:
-                say = s.replace(bare_s, lexq) if bare_s in s else lexq
+                say = said.replace(bare_s, lexq) if bare_s in said else lexq
             if ed_fmt == "weft-edition" and groups[book].get("dialect"):
                 extra["dialect"] = groups[book]["dialect"]
             # pointed Hebrew or Aramaic without cantillation (a prayer book): the stress is declared, the
