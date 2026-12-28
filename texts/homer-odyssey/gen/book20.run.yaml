@@ -1,0 +1,66 @@
+run:
+  weft: 0.1.0
+  book: 20
+  lines: 1-394
+counts:
+  lines: 394
+  tokens: 2805
+failures:
+  morph-empty-declinable: 16
+  phrase-words-differ-from-tokens: 1
+  form-mismatch: 2
+  metre-no-fit: 1
+  count-mismatch: 1
+  no-treebank-word: 5
+metre_licences:
+  metre-dichronon-long: 38
+  metre-lengthening-final-consonant: 11
+  metre-synizesis-assumed: 5
+  metre-internal-correption: 2
+  metre-lengthening-before-liquid: 2
+quantity_sources:
+  unmarked: 1324
+  none-needed: 1357
+  lexicon: 117
+  table: 7
+phrase_links:
+  proclitic: 105
+  elision: 260
+  enclitic: 144
+  correption: 113
+samples:
+  morph-empty-declinable:
+  - 20.25 πολέος (---------)
+  - 20.33 τίπτʼ (p--------)
+  - 20.43 πῆ (p--------)
+  - 20.49 πεντήκοντα (m--------)
+  - 20.52 τὸ (l--------)
+  phrase-words-differ-from-tokens:
+  - 20.85 8 words, 9 tokens
+  form-mismatch:
+  - 20.148 Εὐρύκλειʼ|Εὐρύκλεἰ
+  - 20.174 μετέπρεπον|μετέρεπον
+  metre-no-fit:
+  - 20.227 βουκόλʼ, ἐπεὶ οὔτε κακῷ οὔτʼ ἄφρονι φωτὶ ἔοικας,
+  count-mismatch:
+  - 20.394 5vs0
+  no-treebank-word:
+  - 20.394 θησέμεναι
+  - 20.394 πρότεροι
+  - 20.394 γὰρ
+  - 20.394 ἀεικέα
+  - 20.394 μηχανόωντο
+failure_rate:
+  morph-empty-declinable: 0.006
+  phrase-words-differ-from-tokens: 0.0
+  form-mismatch: 0.001
+  metre-no-fit: 0.0
+  count-mismatch: 0.0
+  no-treebank-word: 0.002
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology

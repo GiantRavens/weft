@@ -223,7 +223,9 @@ other books are unchanged, and saves the questions in `audit/sensors.txt`. It st
     uv run python tools/homer/finish.py N
 
 An entry in a quantity table reaches every book that has the word, and `unchanged.py` stops the build when it changes a published
-one. If the other books must stay as they are, leave the table alone: mark the line `scanner: wrong`, and give the sound of the
+one. If the other books must stay as they are, put in `grc_quantities_iliad.yaml` (or a table of your work's own, named under
+`quantities` in its manifest) only the forms that no other published book of the work has. For a form that they do have, leave the
+table alone: mark the line `scanner: wrong`, and give the sound of the
 word in this book only. `sound.yaml` in the book's folder holds it by word, and `phrase.yaml` holds the row "Spoken whole" by line,
 which does not follow the first by itself (ἐνίκα at *Iliad* 23.680, with a long final α):
 

@@ -1,0 +1,636 @@
+# Ashoka, Rock Edict 13, the copy at Shahbazgarhi, as E. Hultzsch prints it in transliteration in Inscriptions of Asoka
+# (Corpus Inscriptionum Indicarum I, 1925), pages 67-68. The Roman text was read from the page images twice, by two
+# independent model passes, and once more from his Devanagari text on pages 66-67; the three readings agree letter for
+# letter. It is set beside a machine reading of the same pages (gen/ocr, made by weft ocr with Tesseract), and weft draft
+# checks each line against that reading.
+#
+#   t      the word as Hultzsch prints it. ch, chh are c and c with breath, sh is the retroflex s, ś the palatal one,
+#          ṁ the nasal sign. A hyphen joins the members of a compound; each member is a word here.
+#          [ ]  letters that are damaged on the rock. Where one pair of brackets spans several words in the print, each
+#          word here has a pair of its own.
+#   n      Weft's fuller form for the sound: long vowels, doubled consonants and nasals that the script leaves out,
+#          each on the ground named under `vocalization`
+#   src    the machine's reading, where it differs from the print
+#   glue   the next word is the next member of the same compound
+#   ref    the line of the rock that begins in this line. One Weft line is one of Hultzsch's lettered sentences, or a
+#          clause of a long one.
+#
+# Hultzsch corrects four slips of the engraver in his notes: siho, read sineho; apaghratho, read apagratho; anunijapeti,
+# read anunijhapeti; vija, read vijayaṁ. The text keeps what is on the rock.
+work: ashoka-rock-edict-13
+joiner: " "
+verify_strip: '(?m)\([A-Z]{1,2}\)|^[ ]*(?:[.\x27][ ]?)+|(?:[ ]+[|.:`-]+)+[ ]*$|[ ]_(?=[ ])'
+sections:
+  - id: war
+    title: "The war and the dead"
+    first: 1
+    verify_in: [gen/ocr/p067.txt, gen/ocr/p068.txt]
+    vocalization:
+      "aṭṭha": "Sanskrit aṣṭa; ṣṭ became ṭṭh"
+      "vashsha": "Sanskrit varṣa; rsh became shsh"
+      "abhisittassa": "Sanskrit abhiṣikta; kt became tt, and the ending -sya became -ssa"
+      "Devānaṁpriassa": "Sanskrit devānāṁpriya; written with the nasal sign in line 3 of the rock; the ending -sya became -ssa"
+      "Priadraśissa": "Sanskrit priyadarśin; the ending became -issa"
+      "rāñño": "Sanskrit rājan; genitive rājñaḥ; jñ became ññ"
+      "Kaliṁgā": "Sanskrit kaliṅga; the nasal is not written; plural ending -ā"
+      "vijitā": "Sanskrit vijita; plural ending -ā"
+      "diaḍḍha": "Sanskrit dvyardha; rdh became ḍḍh; Hultzsch starts from *dvikārdha"
+      "mātre": "Sanskrit mātra"
+      "prāṇa": "Sanskrit prāṇa"
+      "apavūḍhe": "Sanskrit apoḍha; apa and ūḍha, the participle of vah, 'carry'"
+      "tāvatake": "Sanskrit tāvat; with the suffix -ka"
+      "vā": "Sanskrit vā"
+    lines:
+      - ref: "rock line 1"
+        tokens:
+          - {t: "[aṭha]-", n: "aṭṭha", src: "[atha]-", glue: true}
+          - {t: "vasha-", n: "vashsha", glue: true}
+          - {t: "a[bhis]ita[sa]", n: "abhisittassa", src: "a[bhis]ita[sa'"}
+          - {t: "[Devana]pri[a]sa", n: "Devānaṁpriassa", src: "Devanajpri[a]sa"}
+          - {t: "Pri[a]draśisa", n: "Priadraśissa", src: "Pri[a]drašisa"}
+          - {t: "ra[ño]", n: "rāñño"}
+          - {t: "Ka[liga]", n: "Kaliṁgā"}
+          - {t: "vi[j]ita", n: "vijitā"}
+      - tokens:
+          - {t: "diaḍha-", n: "diaḍḍha", src: "diadha-", glue: true}
+          - {t: "mat[r]e", n: "mātre", src: "mat[r]e?"}
+          - {t: "praṇa-", n: "prāṇa", src: "prana-", glue: true}
+          - {t: "śata-", glue: true}
+          - {t: "[saha]sre", src: "[saha]ste"}
+          - {t: "y[e]"}
+          - {t: "tato"}
+          - {t: "apavuḍhe", n: "apavūḍhe", src: "apavudhe"}
+      - tokens:
+          - {t: "śata-", src: "śata- ", glue: true}
+          - {t: "sahasra-", glue: true}
+          - {t: "matre", n: "mātre"}
+          - {t: "tatra"}
+          - {t: "hate"}
+          - {t: "bahu-", glue: true}
+          - {t: "tavata[ke]", n: "tāvatake", src: "tavata[ke"}
+          - {t: "[va]", n: "vā", src: "va]?"}
+          - {t: "m[uṭe]", src: "m[ute]"}
+  - id: regret
+    title: "What the king regrets"
+    first: 4
+    verify_in: [gen/ocr/p067.txt, gen/ocr/p068.txt]
+    vocalization:
+      "pachchā": "Sanskrit paścāt; śch became chch"
+      "adhunā": "Sanskrit adhunā"
+      "laddheshu": "Sanskrit labdha; bdh became ddh"
+      "Kaliṁgeshu": "Sanskrit kaliṅga; the nasal is not written"
+      "tīvre": "Sanskrit tīvra"
+      "śīlana": "Sanskrit śīlana; the last nasal is not written and not supplied"
+      "kāmatā": "Sanskrit kāmatā"
+      "dhramānuśasti": "Sanskrit dharmānuśasti; dharma and anuśasti join with a long ā"
+      "Devānaṁpriyassa": "Sanskrit devānāṁpriya; the nasal is written in line 3 of the rock; the ending -sya became -ssa"
+      "Devānaṁpriassa": "Sanskrit devānāṁpriya; the nasal is written in line 3 of the rock; the ending -sya became -ssa"
+      "Kaliṁgāni": "Sanskrit kaliṅga; the nasal is not written; ending -āni"
+      "vijinamāno": "Sanskrit vijayamāna; participle ending -māna"
+      "vā": "Sanskrit vā"
+      "apavāho": "Sanskrit apavāha"
+      "janassa": "Sanskrit jana; the ending -sya became -ssa"
+      "bāḍhaṁ": "Sanskrit bāḍham"
+      "vedanīya": "Sanskrit vedanīya"
+    lines:
+      - ref: "rock line 2"
+        tokens:
+          - {t: "tato", src: "tato."}
+          - {t: "[pa]cha", n: "pachchā", src: "[pa]cha*"}
+          - {t: "a[dhu]na", n: "adhunā"}
+          - {t: "ladh[e]shu", n: "laddheshu", src: "ladhfejshu"}
+          - {t: "[Kaligeshu]", n: "Kaliṁgeshu", src: "[Kaligeshu’"}
+      - tokens:
+          - {t: "[tivre]", n: "tīvre", src: "tivre"}
+          - {t: "[dhrama]-", src: "dhrama-", glue: true}
+          - {t: "[śilana]", n: "śīlana", src: "śilana]‘*"}
+          - {t: "dhra[ma]-", src: "dhra[{ma-", glue: true}
+          - {t: "[ka]mata", n: "kāmatā", src: "ka]mata"}
+          - {t: "dhramanuśasti", n: "dhramānuśasti"}
+          - {t: "cha"}
+          - {t: "Devanapriyasa", n: "Devānaṁpriyassa"}
+      - tokens:
+          - {t: "so"}
+          - {t: "[a]sti"}
+          - {t: "anusochana", src: "anusochana \""}
+          - {t: "Devanap[ria]sa", n: "Devānaṁpriassa"}
+          - {t: "vijiniti"}
+          - {t: "Kaliga[ni]", n: "Kaliṁgāni", src: "Kaliga[ni]*"}
+      - ref: "rock line 3"
+        tokens:
+          - {t: "avijitaṁ", src: "avijitari"}
+          - {t: "[hi]", src: "[hi"}
+          - {t: "[vi]jinamano", n: "vijinamāno", src: "vi]jinamano"}
+          - {t: "yo", src: "yo’"}
+          - {t: "tat[r]a"}
+          - {t: "vadha", src: "vadha1!?"}
+          - {t: "va", n: "vā"}
+          - {t: "maraṇaṁ", src: "maraņam"}
+          - {t: "va", n: "vā"}
+          - {t: "apavaho", n: "apavāho"}
+          - {t: "va", n: "vā"}
+          - {t: "janasa", n: "janassa"}
+      - tokens:
+          - {t: "taṁ", src: "tarn"}
+          - {t: "baḍhaṁ", n: "bāḍhaṁ", src: "badhar"}
+          - {t: "v[e]dani[ya]-", n: "vedanīya", src: "v[e|dani[ya]-", glue: true}
+          - {t: "ma[taṁ]", src: "ma[tar]"}
+          - {t: "guru-", glue: true}
+          - {t: "mata[ṁ]", src: "mata[1i]"}
+          - {t: "cha"}
+          - {t: "Devanaṁpriyasa", n: "Devānaṁpriyassa", src: "Devanarhpriyasa"}
+      - tokens:
+          - {t: "idaṁ", src: "idari !"}
+          - {t: "pi"}
+          - {t: "chu"}
+          - {t: "[tato]"}
+          - {t: "guru-", glue: true}
+          - {t: "matataraṁ", src: "matatararh"}
+          - {t: "[Devanaṁ]priyasa", n: "Devānaṁpriyassa", src: "[Devanarh]priyasa"}
+  - id: losses
+    title: "Those who lived there"
+    first: 10
+    verify_in: [gen/ocr/p067.txt, gen/ocr/p068.txt]
+    vocalization:
+      "vasaṁti": "Sanskrit vasanti; the plural -anti; the nasal is not written"
+      "brāmaṇā": "Sanskrit brāhmaṇa; hm became m; plural ending -ā"
+      "vā": "Sanskrit vā"
+      "śramaṇā": "Sanskrit śramaṇa; plural ending -ā"
+      "prāshaṁḍā": "Sanskrit pāṣaṇḍa; the ā is written in the Girnar copy, pāsaṁḍa; Hultzsch starts from *pārṣaṇḍa; plural ending -ā"
+      "grahatthā": "Sanskrit gṛhastha; sth became tth; plural ending -ā"
+      "vihitā": "Sanskrit vihita; feminine ending -ā"
+      "eshā": "Sanskrit etad; feminine ending -ā"
+      "suśrūshā": "Sanskrit śuśrūṣā"
+      "mātā": "Sanskrit mātṛ; the Kalsi copy writes mātā-piti; the Sanskrit pair is mātāpitarau"
+      "gurūna": "Sanskrit guru; genitive plural gurūṇām; the last nasal is not written and not supplied"
+      "sahāya": "Sanskrit sahāya"
+      "ñātikeshu": "Sanskrit jñātika"
+      "dāsa": "Sanskrit dāsa"
+      "bhaṭakānaṁ": "Sanskrit bhṛtaka"
+      "pratipatti": "Sanskrit pratipatti"
+      "bhattitā": "Sanskrit bhaktitā; kt became tt"
+      "abhiratāna": "Sanskrit abhirata; genitive plural -ānām; the last nasal is not written and not supplied"
+      "nikkramaṇaṁ": "Sanskrit niṣkramaṇa; ṣkr became kkr"
+      "suvihitānaṁ": "Sanskrit suvihita"
+      "aviprahīno": "Sanskrit aviprahīṇa"
+      "ñātikā": "Sanskrit jñātika; plural ending -ā"
+      "prāpuṇaṁti": "Sanskrit prāpnuvanti; pra and āp join with a long ā; the plural -anti; the nasal is not written"
+      "pratibhāgaṁ": "Sanskrit pratibhāga"
+      "manuśśānaṁ": "Sanskrit manuṣya; shy became śś"
+      "Devānaṁpriyassa": "Sanskrit devānāṁpriya; the ending -sya became -ssa"
+      "nāsti": "Sanskrit nāsti; na and asti join with a long ā"
+      "prāshaṁḍaspi": "Sanskrit pāṣaṇḍa; the nasal is written in line 4 of the rock; the ā is written in the Girnar copy, pāsaṁḍa; Hultzsch starts from *pārṣaṇḍa"
+      "nāma": "Sanskrit nāma"
+      "prasādo": "Sanskrit prasāda"
+      "yammātro": "Sanskrit yanmātra; nm became mm"
+      "tadā": "Sanskrit tadā"
+      "Kaliṁge": "Sanskrit kaliṅga; the nasal is not written"
+      "apavūḍha": "Sanskrit apoḍha; apa and ūḍha, the participle of vah, 'carry'"
+      "bhāge": "Sanskrit bhāga"
+      "bhāgaṁ": "Sanskrit bhāga"
+      "ajja": "Sanskrit adya; dy became jj"
+    lines:
+      - ref: "rock line 4"
+        tokens:
+          - {t: "ye"}
+          - {t: "tatra", src: "tatra 1?"}
+          - {t: "vasati", n: "vasaṁti", src: "vasati 1"}
+          - {t: "bramaṇa", n: "brāmaṇā", src: "bramaņa"}
+          - {t: "va", n: "vā"}
+          - {t: "śrama[ṇa]", n: "śramaṇā", src: "śrama[ņa]"}
+          - {t: "va", n: "vā"}
+          - {t: "a[ṁ]ñe", src: "a[rnļñe"}
+          - {t: "va", n: "vā"}
+          - {t: "prashaṁḍa", n: "prāshaṁḍā", src: "prasharida"}
+          - {t: "gra[ha]tha", n: "grahatthā"}
+          - {t: "va", n: "vā"}
+      - tokens:
+          - {t: "yesu"}
+          - {t: "vihita", n: "vihitā"}
+          - {t: "esha", n: "eshā"}
+          - {t: "agrabhuṭi-", src: "agrabhutți-", glue: true}
+          - {t: "suśrusha", n: "suśrūshā"}
+          - {t: "mata-", n: "mātā", glue: true}
+          - {t: "pitushu"}
+          - {t: "suśrusha", n: "suśrūshā"}
+          - {t: "guruna", n: "gurūna", src: "guruna!"}
+          - {t: "suśrusha", n: "suśrūshā"}
+      - ref: "rock line 5"
+        tokens:
+          - {t: "mitra-", src: "mitra- ", glue: true}
+          - {t: "saṁstuta-", src: "saristuta-", glue: true}
+          - {t: "sahaya-", n: "sahāya", src: "sahaya- ", glue: true}
+          - {t: "ñatikeshu", n: "ñātikeshu"}
+          - {t: "dasa-", n: "dāsa", glue: true}
+          - {t: "bhaṭakanaṁ", n: "bhaṭakānaṁ", src: "bhatakanarn"}
+          - {t: "samma-", glue: true}
+          - {t: "pratipa[ti]", n: "pratipatti"}
+          - {t: "driḍha-", src: "dridha-", glue: true}
+          - {t: "bhatita", n: "bhattitā", src: "bhatita1"}
+      - tokens:
+          - {t: "tesha", src: "tesha!"}
+          - {t: "tatra"}
+          - {t: "bhoti"}
+          - {t: "[a]pag[r]atho"}
+          - {t: "va", n: "vā"}
+          - {t: "vadho"}
+          - {t: "va", n: "vā"}
+          - {t: "abhiratana", n: "abhiratāna"}
+          - {t: "va", n: "vā"}
+          - {t: "nikramaṇaṁ", n: "nikkramaṇaṁ", src: "nikramaņarn"}
+      - tokens:
+          - {t: "yesha"}
+          - {t: "va", n: "vā"}
+          - {t: "pi"}
+          - {t: "suvihitanaṁ", n: "suvihitānaṁ", src: "suvihitanari3\""}
+          - {t: "[si]ho", src: "[si]ho’"}
+          - {t: "aviprahino", n: "aviprahīno"}
+      - ref: "rock line 6"
+        tokens:
+          - {t: "[e]", src: "[e"}
+          - {t: "[te]sha", src: "te]sha"}
+          - {t: "mitra-", glue: true}
+          - {t: "saṁstuta-", src: "sarhnstuta-", glue: true}
+          - {t: "sahaya-", n: "sahāya", glue: true}
+          - {t: "ñatika", n: "ñātikā"}
+          - {t: "vasana"}
+          - {t: "prapuṇati", n: "prāpuṇaṁti", src: "prapuņati"}
+      - tokens:
+          - {t: "[ta]tra"}
+          - {t: "taṁ", src: "tarn"}
+          - {t: "pi"}
+          - {t: "tesha"}
+          - {t: "vo"}
+          - {t: "apaghratho"}
+          - {t: "bhoti"}
+      - tokens:
+          - {t: "pratibhagaṁ", n: "pratibhāgaṁ", src: "pratibhagarn"}
+          - {t: "cha"}
+          - {t: "[e]taṁ", src: "[e]tari"}
+          - {t: "savra-", src: "sayra-", glue: true}
+          - {t: "manuśanaṁ", n: "manuśśānaṁ", src: "manuśanammn"}
+          - {t: "guru-", glue: true}
+          - {t: "mataṁ", src: "matań"}
+          - {t: "cha"}
+          - {t: "Devanaṁpriya[sa]", n: "Devānaṁpriyassa", src: "Devanarmmpriya[sa]"}
+      - tokens:
+          - {t: "nasti", n: "nāsti"}
+          - {t: "cha"}
+          - {t: "ekatare", src: "ekatáre!"}
+          - {t: "pi"}
+          - {t: "prashaḍaspi", n: "prāshaṁḍaspi", src: "prashadaspi®"}
+          - {t: "na"}
+          - {t: "nama", n: "nāma"}
+          - {t: "prasado", n: "prasādo"}
+      - tokens:
+          - {t: "so"}
+          - {t: "yamatro", n: "yammātro"}
+          - {t: "[ja]no"}
+          - {t: "tada", n: "tadā"}
+          - {t: "Kalige", n: "Kaliṁge"}
+          - {t: "[ha]to"}
+          - {t: "cha"}
+          - {t: "muṭ[o]", src: "mut[o]"}
+          - {t: "cha"}
+          - {t: "apav[uḍha]", n: "apavūḍha", src: "apav[udha]*"}
+          - {t: "cha"}
+      - ref: "rock line 7"
+        tokens:
+          - {t: "tato"}
+          - {t: "śata-", glue: true}
+          - {t: "bhage", n: "bhāge"}
+          - {t: "va", n: "vā"}
+          - {t: "sahasra-", glue: true}
+          - {t: "bhagaṁ", n: "bhāgaṁ", src: "bhagarh"}
+          - {t: "va", n: "vā"}
+          - {t: "[a]ja", n: "ajja"}
+          - {t: "guru-", glue: true}
+          - {t: "mataṁ", src: "matarn"}
+          - {t: "v[o]"}
+          - {t: "Devanaṁpriyasa", n: "Devānaṁpriyassa", src: "Devanarpriyasa"}
+  - id: mercy
+    title: "What can be forgiven, and a warning"
+    first: 21
+    verify_in: [gen/ocr/p067.txt, gen/ocr/p068.txt]
+    vocalization:
+      "Devānaṁpriyassa": "Sanskrit devānāṁpriya; the ending -sya became -ssa"
+      "śakko": "Sanskrit śakya; ky became kk"
+      "kshamanāye": "Sanskrit kṣamaṇa; dative ending -āya, here -āye"
+      "yā": "Sanskrit yad; feminine plural ending -ā"
+      "aṭavī": "Sanskrit aṭavī"
+      "bhoṁti": "Sanskrit bhavanti; the plural -nti; the nasal is not written"
+      "tā": "Sanskrit tad; feminine plural ending -ā"
+      "anunijjāpeti": "Sanskrit anunidhyāpayati; dhy became jjh, here written j; the causative ending is -āpeti"
+      "anutāpe": "Sanskrit anutāpa"
+      "prabhāve": "Sanskrit prabhāva"
+      "vuchchati": "Sanskrit ucyate; chy became chch"
+      "kiṁti": "Sanskrit kim iti; the Girnar copy of Edict 14 writes kiṁti"
+      "ichchhati": "Sanskrit icchati"
+      "Devānaṁpriyo": "Sanskrit devānāṁpriya"
+      "bhūtāna": "Sanskrit bhūta; genitive plural -ānām; the last nasal is not written and not supplied"
+      "rābhasiye": "Sanskrit rābhasya"
+    lines:
+      - tokens:
+          - {t: "yo"}
+          - {t: "pi"}
+          - {t: "cha"}
+          - {t: "apakareyati"}
+          - {t: "kshamitaviya-", glue: true}
+          - {t: "mate"}
+          - {t: "va"}
+          - {t: "Devanaṁp[r]iyasa", n: "Devānaṁpriyassa", src: "Devanarhp[r]iyasa"}
+          - {t: "yaṁ", src: "yamm"}
+          - {t: "śako", n: "śakko"}
+          - {t: "kshamanaye", n: "kshamanāye"}
+      - tokens:
+          - {t: "ya", n: "yā"}
+          - {t: "pi"}
+          - {t: "cha"}
+          - {t: "aṭavi", n: "aṭavī", src: "ațtavi"}
+          - {t: "Devanaṁpriyasa", n: "Devānaṁpriyassa", src: "Devanarhıpriyasa"}
+          - {t: "vijite"}
+          - {t: "bhoti", n: "bhoṁti"}
+          - {t: "ta", n: "tā"}
+          - {t: "pi"}
+          - {t: "anuneti"}
+          - {t: "anunijapeti", n: "anunijjāpeti", src: "anunijapeti °%"}
+      - ref: "rock line 8"
+        tokens:
+          - {t: "anutape", n: "anutāpe"}
+          - {t: "pi"}
+          - {t: "cha"}
+          - {t: "prabhave", n: "prabhāve"}
+          - {t: "Devanaṁpriyasa", n: "Devānaṁpriyassa", src: "Dèvanarmpriyasa"}
+          - {t: "vuchati", n: "vuchchati"}
+          - {t: "tesha"}
+          - {t: "kiti", n: "kiṁti"}
+          - {t: "avatrapeyu"}
+          - {t: "na"}
+          - {t: "cha"}
+          - {t: "[ha]ṁñeyasu", src: "[ha]mmñeyasu"}
+      - tokens:
+          - {t: "ichhati", n: "ichchhati"}
+          - {t: "hi"}
+          - {t: "D[e]vanaṁpriyo", n: "Devānaṁpriyo", src: "D[e]vanarapriyo"}
+          - {t: "savra-", glue: true}
+          - {t: "bhutana", n: "bhūtāna"}
+          - {t: "akshati"}
+          - {t: "sa[ṁ]yamaṁ", src: "safriļyamarn"}
+          - {t: "sama[cha]riyaṁ", src: "sama[cha]riyarn"}
+          - {t: "rabhasiye", n: "rābhasiye"}
+  - id: conquest
+    title: "The conquest by dhamma"
+    first: 25
+    verify_in: [gen/ocr/p067.txt, gen/ocr/p068.txt]
+    vocalization:
+      "mukkha": "Sanskrit mukhya; khy became kkh"
+      "Devānaṁpriyassa": "Sanskrit devānāṁpriya; the ending -sya became -ssa"
+      "laddho": "Sanskrit labdha; bdh became ddh"
+      "savveshu": "Sanskrit sarva; rv became vv"
+      "ā": "Sanskrit ā"
+      "nāma": "Sanskrit nāma"
+      "rājā": "Sanskrit rājan"
+      "Aṁtiyokena": "Greek Antiochos; the nasal is written in the name just before"
+      "rājāni": "Sanskrit rājan"
+      "chature": "the numeral is read as the word before it, chature"
+      "Makā": "Greek Magas; the final ā is written in the Girnar and Kalsi copies, Magā and Makā"
+      "Alikasuṁdaro": "Greek Alexandros; the n of the Greek name is not written"
+      "nīcha": "Sanskrit nīcam"
+      "Pāṁḍā": "Sanskrit pāṇḍya; the first ā is written in the Girnar copy of Edict 2, Pāḍā; plural ending -ā"
+      "āva": "Sanskrit yāvat"
+      "Taṁbapaṁṇiyā": "Sanskrit tāmraparṇī; the ablative ending -iyā; the first vowel is short, as in the Girnar and Kalsi copies"
+      "rāja": "Sanskrit rājan"
+      "Nābhaka": "no secure counterpart; the Kalsi copy has Nābhaka"
+      "Nābhitīna": "no secure counterpart; the Kalsi copy has Nābhapaṁti; genitive plural -īnām; the last nasal is not written and not supplied"
+      "Pālideshu": "no secure counterpart; the Girnar copy has Pāriṁda, the Kalsi copy Pālada"
+      "savvatra": "Sanskrit sarvatra; rv became vv"
+      "dhramānuśasti": "Sanskrit dharmānuśasti; dharma and anuśasti join with a long ā"
+      "anuvaṭṭaṁti": "Sanskrit anuvartante; rt became ṭṭ"
+      "dūtā": "Sanskrit dūta; plural ending -ā"
+      "vrachchaṁti": "Sanskrit vrajanti; Hultzsch compares the later Prakrit vachchaï, 'goes'"
+      "vuṭṭaṁ": "Sanskrit vṛtta; tt after ri became ṭṭ"
+      "vidhānaṁ": "Sanskrit vidhāna"
+      "anuvidhīyaṁti": "Sanskrit anuvidhīyante"
+      "anuvidhīyiśśaṁti": "Sanskrit anuvidhāsyante; the ī of the passive anuvidhīyante; the future sign -śś-, from -ṣy-"
+      "laddhe": "Sanskrit labdha; bdh became ddh"
+      "prīti": "Sanskrit prīti"
+    lines:
+      - tokens:
+          - {t: "ayi", src: "ayi’"}
+          - {t: "cha"}
+          - {t: "mukha-", n: "mukkha", glue: true}
+          - {t: "mut[a]", src: "mut[a]?"}
+          - {t: "vijaye"}
+          - {t: "Devanaṁpriya[sa]", n: "Devānaṁpriyassa", src: "Devanarıpriya[sa]"}
+          - {t: "yo"}
+          - {t: "dhrama-", glue: true}
+          - {t: "vijayo"}
+      - tokens:
+          - {t: "so"}
+          - {t: "cha"}
+          - {t: "puna"}
+          - {t: "ladho", n: "laddho"}
+          - {t: "Devanaṁpriyasa", n: "Devānaṁpriyassa", src: "Devanarpriyasa"}
+          - {t: "iha"}
+          - {t: "cha"}
+          - {t: "saveshu", n: "savveshu", src: "saveshu*?"}
+          - {t: "cha"}
+          - {t: "aṁteshu", src: "ariteshu"}
+      - ref: "rock line 9"
+        tokens:
+          - {t: "[a]", n: "ā"}
+          - {t: "shashu"}
+          - {t: "pi"}
+          - {t: "yojana-", glue: true}
+          - {t: "śa[t]eshu"}
+          - {t: "yatra"}
+          - {t: "Aṁtiyoko", src: "Arhtiyoko"}
+          - {t: "nama", n: "nāma"}
+          - {t: "Y[o]na-", src: "Y[o|na-", glue: true}
+          - {t: "raja", n: "rājā"}
+      - tokens:
+          - {t: "paraṁ", src: "parari"}
+          - {t: "cha"}
+          - {t: "tena"}
+          - {t: "Atiyok[e]na", n: "Aṁtiyokena", src: "Atiyok[e]na*"}
+          - {t: "chature"}
+          - {t: "4", n: "chature"}
+          - {t: "rajani", n: "rājāni"}
+      - tokens:
+          - {t: "Turamaye"}
+          - {t: "nama", n: "nāma"}
+          - {t: "Aṁtikini", src: "Arhtikini"}
+          - {t: "nama", n: "nāma"}
+          - {t: "Maka", n: "Makā"}
+          - {t: "nama", n: "nāma"}
+          - {t: "Alikasudaro", n: "Alikasuṁdaro"}
+          - {t: "nama", n: "nāma"}
+      - tokens:
+          - {t: "nicha", n: "nīcha"}
+          - {t: "Choḍa-", src: "Choda-", glue: true}
+          - {t: "Paṁḍa", n: "Pāṁḍā", src: "Parhda"}
+          - {t: "ava", n: "āva"}
+          - {t: "Ta[ṁ]bapaṁ[ṇi]ya", n: "Taṁbapaṁṇiyā", src: "Ta[ınjbaparh[ni]ya’"}
+      - tokens:
+          - {t: "[e]vameva"}
+          - {t: "[hi]da"}
+          - {t: "raja-", n: "rāja", glue: true}
+          - {t: "vishavaspi", src: "vishavaspi *"}
+          - {t: "Yona-", glue: true}
+          - {t: "Ka[ṁ]boyeshu", src: "Ka[1h|boyeshu"}
+          - {t: "Nabhaka-", n: "Nābhaka", glue: true}
+          - {t: "Nabhitina", n: "Nābhitīna", src: "Nabhitina*"}
+      - ref: "rock line 10"
+        tokens:
+          - {t: "Bhoja-", glue: true}
+          - {t: "Pitinikeshu"}
+          - {t: "Aṁdhra-", src: "Axndhra-", glue: true}
+          - {t: "Palideshu", n: "Pālideshu", src: "Palideshu *"}
+          - {t: "savatra", n: "savvatra"}
+          - {t: "Devanaṁpriyasa", n: "Devānaṁpriyassa", src: "Devanampriyasa"}
+          - {t: "dhramanuśasti", n: "dhramānuśasti"}
+          - {t: "anuvaṭaṁti", n: "anuvaṭṭaṁti", src: "anuvațarıti"}
+      - tokens:
+          - {t: "yatra"}
+          - {t: "pi"}
+          - {t: "Devanaṁpriyasa", n: "Devānaṁpriyassa", src: "Devanarnpriyasa"}
+          - {t: "duta", n: "dūtā"}
+          - {t: "na"}
+          - {t: "vrachaṁti", n: "vrachchaṁti", src: "vracharhti"}
+      - tokens:
+          - {t: "te"}
+          - {t: "pi"}
+          - {t: "śrutu"}
+          - {t: "Devanaṁpriyasa", n: "Devānaṁpriyassa", src: "Devanarpriyasa"}
+          - {t: "dhrama-", glue: true}
+          - {t: "vuṭaṁ", n: "vuṭṭaṁ", src: "vuțam"}
+          - {t: "vidh[a]naṁ", n: "vidhānaṁ", src: "vidh[a]namn?’"}
+          - {t: "dhramanuśasti", n: "dhramānuśasti", src: "dhramanuśastií"}
+      - tokens:
+          - {t: "dhramaṁ", src: "dhramari"}
+          - {t: "[a]nuvidhiyaṁti", n: "anuvidhīyaṁti", src: "[ajnuvidhiyarti"}
+          - {t: "anuvidhiyiśaṁ[ti]", n: "anuvidhīyiśśaṁti", src: "anuvidhiyiśarh[ti]"}
+          - {t: "cha"}
+      - ref: "rock line 11"
+        tokens:
+          - {t: "yo"}
+          - {t: "[sa]", src: "[sa]!"}
+          - {t: "ladhe", n: "laddhe"}
+          - {t: "etakena"}
+          - {t: "bho[ti]"}
+          - {t: "savatra", n: "savvatra"}
+          - {t: "vijayo"}
+          - {t: "sava[tra]", n: "savvatra"}
+          - {t: "pu[na]"}
+          - {t: "vijayo"}
+          - {t: "priti-", n: "prīti", glue: true}
+          - {t: "raso"}
+          - {t: "so"}
+  - id: sons
+    title: "For the sons and great-grandsons"
+    first: 37
+    verify_in: [gen/ocr/p067.txt, gen/ocr/p068.txt]
+    vocalization:
+      "laddhā": "Sanskrit labdha; bdh became ddh; feminine ending -ā"
+      "prīti": "Sanskrit prīti"
+      "lahukā": "Sanskrit laghuka; feminine ending -ā"
+      "sā": "Sanskrit tad; feminine ending -ā"
+      "pāratrikameva": "Sanskrit pāratrikam eva"
+      "mahā": "Sanskrit mahat; mahā in compounds"
+      "phalā": "Sanskrit phala; read as a plural, with Hultzsch's translation; the Kalsi copy writes maha-phalā"
+      "meññati": "Sanskrit manyate; ny became ññ"
+      "Devānaṁpriyo": "Sanskrit devānāṁpriya"
+      "etāye": "Sanskrit etad; dative ending -āya, here -āye"
+      "aṭṭhāye": "Sanskrit artha; rth became ṭṭh; dative ending -āya, here -āye"
+      "nipistā": "Old Persian nipišta; feminine ending -ā"
+      "kiṁti": "Sanskrit kim iti; the Girnar copy of Edict 14 writes kiṁti"
+      "putrā": "Sanskrit putra; plural ending -ā"
+      "papotrā": "Sanskrit prapautra; plural ending -ā"
+      "assu": "Sanskrit syuḥ; sy became ss; Hultzsch compares Pali assu"
+      "mā": "Sanskrit mā"
+      "maññishu": "Sanskrit manyate; ny became ññ"
+      "kshāṁti": "Sanskrit kṣānti; the ā is written in the Girnar copy, chhāti"
+      "daṁḍatā": "Sanskrit daṇḍatā; feminine ending -ā"
+      "rocheṁtu": "Sanskrit rocayantu; the plural -ntu; the nasal is not written"
+      "maññaṁtu": "Sanskrit manyantām; ny became ññ; the plural -ntu; the nasal is not written"
+      "pāralokiko": "Sanskrit pāralaukika"
+      "savva": "Sanskrit sarva; rv became vv"
+      "chatti": "Sanskrit *tyakti; Hultzsch's reading as *tyakti; kt became tt"
+      "yā": "Sanskrit yad; feminine ending -ā"
+      "hidalokikā": "Sanskrit aihalaukika; feminine ending -ā"
+      "pāralokikā": "Sanskrit pāralaukika; feminine ending -ā"
+    lines:
+      - tokens:
+          - {t: "ladha", n: "laddhā"}
+          - {t: "bh[oti]"}
+          - {t: "priti", n: "prīti"}
+          - {t: "dhrama-", glue: true}
+          - {t: "vijayaspi"}
+      - tokens:
+          - {t: "lahuka", n: "lahukā"}
+          - {t: "tu"}
+          - {t: "kho"}
+          - {t: "sa", n: "sā"}
+          - {t: "priti", n: "prīti"}
+      - tokens:
+          - {t: "paratri[ka]meva", n: "pāratrikameva"}
+          - {t: "maha-", n: "mahā", glue: true}
+          - {t: "phala", n: "phalā"}
+          - {t: "meñati", n: "meññati"}
+          - {t: "Devana[ṁ]priyo", n: "Devānaṁpriyo", src: "Devana[rh]priyo"}
+      - tokens:
+          - {t: "etaye", n: "etāye"}
+          - {t: "cha"}
+          - {t: "aṭhaye", n: "aṭṭhāye", src: "ațthaye"}
+          - {t: "ayi", src: "ayi 3"}
+          - {t: "dhrama-", glue: true}
+          - {t: "dipi"}
+          - {t: "nipi[sta]", n: "nipistā", src: "nipi[sta]!"}
+          - {t: "kiti", n: "kiṁti"}
+          - {t: "putra", n: "putrā"}
+          - {t: "papotra", n: "papotrā"}
+          - {t: "me"}
+          - {t: "asu", n: "assu"}
+      - tokens:
+          - {t: "navaṁ", src: "navarh"}
+          - {t: "vijayaṁ", src: "vijayarh"}
+          - {t: "ma", n: "mā"}
+          - {t: "vijetav[i]a", src: "vijetav[i]a1®"}
+          - {t: "mañishu", n: "maññishu"}
+      - tokens:
+          - {t: "spa[kaspi]"}
+          - {t: "yo"}
+          - {t: "vijay[e]", src: "vijay[e"}
+          - {t: "[kshaṁ]ti", n: "kshāṁti", src: "ksharhn]ti"}
+          - {t: "cha"}
+          - {t: "lahu-", glue: true}
+          - {t: "da[ṁ]ḍata", n: "daṁḍatā", src: "da[rn]|data**"}
+          - {t: "cha"}
+          - {t: "rochetu", n: "rocheṁtu"}
+      - ref: "rock line 12"
+        tokens:
+          - {t: "taṁ", src: "tari"}
+          - {t: "cha"}
+          - {t: "yo"}
+          - {t: "vija"}
+          - {t: "maña[tu]", n: "maññaṁtu"}
+          - {t: "yo"}
+          - {t: "dhrama-", glue: true}
+          - {t: "vijayo"}
+      - tokens:
+          - {t: "so", src: "so-"}
+          - {t: "hidalokiko", src: "hidalokiko:"}
+          - {t: "paralokiko", n: "pāralokiko"}
+      - tokens:
+          - {t: "sava-", n: "savva", glue: true}
+          - {t: "chati-", n: "chatti", glue: true}
+          - {t: "rati", src: "rati \""}
+          - {t: "bhotu"}
+          - {t: "ya", n: "yā"}
+          - {t: "[dh]raṁma-", src: "[dh]rarma-", glue: true}
+          - {t: "rati", src: "rati 1"}
+      - tokens:
+          - {t: "sa", n: "sā"}
+          - {t: "hi"}
+          - {t: "hidalokika", n: "hidalokikā"}
+          - {t: "paralokika", n: "pāralokikā"}

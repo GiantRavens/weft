@@ -32,7 +32,7 @@ that use it. Where the repository names no source, this page says so.
   (pin 79, 2026-10-30). The rule: `low` where the sounds of the period are inferred indirectly and
   specialists disagree, as the page's notice says (Old and Middle Egyptian, Sumerian, Akkadian, runic, Old East
   Slavic, Middle Mongolian, the Cherokee of 1827, the Kaddish's Aramaic, the
-  Official Aramaic of Elephantine); `none` where the pronunciation is
+  Official Aramaic of Elephantine, Ashokan Prakrit); `none` where the pronunciation is
   documented by the author (Esperanto, and Tolkien's languages); `medium`, the default, for every
   other reconstruction. At `low` the page opens with "The pronunciation here is a reconstruction";
   at `medium`, "Parts of the pronunciation here are reconstructed". Both link to the Pronunciation
@@ -71,6 +71,7 @@ shows no invitation.
 | Sumerian | `sumerian` | Enheduanna, Temple Hymn 5 | recon-2300 (first), classroom | low |
 | Akkadian | `akkadian` | Hammurabi, prologue | ob-1750 (first), classroom | low |
 | Vedic Sanskrit | `sanskrit` | Rigveda 1.1 | vedic (first), modern | medium |
+| Ashokan Prakrit (north-west) | `ashokan` | Ashoka, Rock Edict 13 | gandhara-256bc (only) | low |
 | Ancient Greek | `greek` | Iliad, Odyssey, Tyrtaeus, Sappho, Aeschylus, Sophocles, Herodotus, Thucydides, Plato, Aristotle | restored (first), erasmian | medium |
 | | | Nicene Creed (381) | koine (first), erasmian | medium |
 | | | John, Beatitudes, 1 Corinthians 13 | koine (first), erasmian | medium |
@@ -281,6 +282,51 @@ alone.
 forms in `texts/rigveda-1-1/edition.yaml`; a rule for the restored syllables, which the meter row
 does not yet count.
 
+## Ashokan Prakrit
+
+**Scheme.** `gandhara-256bc`, the only one: north-western Prakrit of about 256 BC, reconstructed. It is used for Ashoka's
+Rock Edict 13 in the copy at Shahbazgarhi. Ashoka's edicts are in several Prakrits, and this scheme covers one of them, the
+dialect of Shahbazgarhi and Mansehra, an early form of Gandhari. The copies in Brahmi script would need schemes of their own.
+
+**What the script leaves out.** The text is in Kharoshthi. Three things that a reader needs for the sound are missing from it.
+
+- *Long vowels.* Hultzsch notes that every a, i and u on this rock may stand for the short or the long vowel.
+- *Doubled consonants.* They are written once: ladha for laddha, "won".
+- *Many nasals.* Kaliga is written for Kaliṁga, and vasati for vasaṁti, "they live".
+
+Weft supplies these in a fuller form (`n` on a token) and may add nothing else. Each fuller form has its ground in the
+edition's `vocalization` map, and the word panel shows it with a confidence of 0.3. A word that needs nothing is sounded as
+written, at 0.5. `weft draft` reports a fuller form without a ground, and one that changes a written letter.
+
+**What it rests on.** E. Hultzsch, *Inscriptions of Asoka* (1925), pages lxxxiv to xcvii, for the spelling, the sound
+changes and the endings. A long vowel comes from the related Sanskrit word, and in a few words from the copies at Girnar
+and Kalsi. Their script, Brahmi, has signs for long vowels, though the Kalsi copy often leaves them out. A doubled consonant is supplied where a Sanskrit group of two became one, as Hultzsch
+sets out. Richard Salomon ("Gāndhārī language", *Encyclopaedia Iranica*) says that single consonants between vowels were
+mostly kept at this stage, so t, d and k are sounded there, and that a single letter can stand for a double one.
+
+**Rules.** e and o are long, and short before two consonants. ṁ before a stop is the nasal made at the same place in the
+mouth; elsewhere it makes the vowel nasal. The other letters have the values of the Sanskrit ones, but ch and j are read as
+[tɕ] and [dʑ]. The stress is not known, and none is marked.
+
+**The Kharoshthi row** is generated from the transliteration, letter by letter, and set in Noto Sans Kharoshthi (SIL Open
+Font License). Damaged letters are not marked in it. The numeral 4 is four strokes, as on the rubbing. Each word runs from
+right to left, but the words on the page follow each other from left to right.
+
+**Where it is weakest.**
+
+- *The place of r.* The rock writes dhrama and savra where Sanskrit has dharma and sarva. Hultzsch took this for a habit of
+  spelling and thought that dharma was said. Salomon counts the moved r as a feature of the language. The scheme sounds r
+  where it is written.
+- *Vowels at the end of a word.* Later Gandhari texts mix -o, -e, -u and -a there, and Salomon explains this by vowels that
+  had lost their difference. The scheme keeps the full vowels, long ones too.
+- *Feminines in -i.* Words such as priti are left with a short -i at the end, though Girnar has pītī with a long one.
+- *ksh* is one sign on the rock. It is sounded as k and ṣ, although its value then is not certain.
+- *Foreign names.* The Greek kings' names are sounded as the rock writes them, with a nasal supplied in two
+  and one long vowel in Maka, from the other copies. The other lengths are left open.
+
+**What a specialist could improve.** The supplied lengths and doublings in `texts/ashoka-rock-edict-13/edition.yaml`, first
+of all in the endings; the values in `ashokan.py`; and a scheme for the Brahmi copies.
+
 ## Ancient Greek
 
 **Schemes.**
@@ -311,11 +357,11 @@ dactyls or spondees plus a final foot, with a cost for each rule it leans on (ep
 cum liquida, metrical lengthening, an unlisted long α ι υ, synizesis, neglected digamma), and
 reports each costed choice as a failure class. `test_hexameter_scanner_matches_hand_scansion` in
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
-62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the sixteen lines marked
-`scanner: no-fit` (Iliad 1.277, 9.537, 18.458, 23.670 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116, 12.399, 19.314 and 24.115), where two words
-share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and thirteen
-lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 3.168, 16.60, 16.98, 18.112, 18.282 and 23.480 and Odyssey 10.349, 19.135, 19.345, 23.21 and 24.343,
-where it runs together the εα of ἐάσομεν, ἔασι and ἐάσει; and Iliad 23.680, where it reads the long final α of ἐνίκα short). A genitive in -εω, told by an accent that stands before
+62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the eighteen lines marked
+`scanner: no-fit` (Iliad 1.277, 9.537, 18.458, 21.396, 23.670 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116, 12.399, 19.314, 20.227 and 24.115), where two words
+share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and fifteen
+lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 3.168, 16.60, 16.98, 18.112, 18.282, 21.221, 21.556 and 23.480 and Odyssey 10.349, 19.135, 19.345, 23.21 and 24.343,
+where it runs together the εα of ἐάσομεν, ἔασι, ἐάσει, ἔασον and ἐάσω; and Iliad 23.680, where it reads the long final α of ἐνίκα short). A genitive in -εω, told by an accent that stands before
 the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
 (ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
 digamma beyond a short list of stems, and lengthening before initial liquids except as a costed option.

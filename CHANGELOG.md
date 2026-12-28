@@ -9,6 +9,71 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Ashoka's Rock Edict 13: a king regrets the war he won, about 256 BC
+
+About 256 BC the Indian emperor Ashoka had a statement cut into rocks around his empire. In it he gives the numbers of
+those killed and carried off when he conquered Kalinga, says that many more died, and says that he regrets it. The edict is now in the library, whole.
+It is the first text here in a Prakrit, one of the everyday languages of ancient India beside Sanskrit.
+
+The king does not speak of giving the land back, and he warns the forest peoples that he can still punish them. But he now calls conquest by
+dhamma, right conduct, the best conquest, and he claims to have won it even among the Greeks. He names five Greek kings, and their
+names date the edict. The notes tell who they were, how the edicts were read again in 1837, and what is not known. They also
+say what was put up in Kalinga itself, where this edict was left out.
+
+The text follows one copy, the one on the rock at Shahbazgarhi in Pakistan. The script is Kharoshthi, and a row of it, generated from
+the Roman letters, stands above the text. It does not write long vowels or doubled consonants. They are supplied for the sound, mostly
+from Sanskrit, and the panel for each word says what they rest on. Every word also has a gloss, its dictionary form with the Sanskrit
+counterpart, and its grammar, and E. Hultzsch's translation of 1925 stands under the lines. The annotation was made by one model pass
+and checked by an independent reviewer pass, and no person has yet read it through. To try it, open the library and search for Ashoka,
+or go to line 29, where the Greek kings are named.
+
+### The whole of Odyssey book 20, the night before the killing
+
+The Odyssey now has an eleventh whole book: book 20, all 394 lines, so books 19 to 24 can be read without a gap, from the night when
+Penelope talks with the beggar to the end of the poem. Odysseus lies awake on the floor of his own house, his heart barking in him like a
+dog, and wonders how one man can kill so many. In the morning the suitors gather for a feast, throw an ox foot at him, and laugh with jaws that
+are not their own, while a seer among them sees the walls run with blood. Every word has its sound, a gloss, its dictionary form and its
+grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of 1879 stand under the lines.
+
+Forty-six notes explain what a first reading trips on. They tell who the woman at the mill is and what her prayer says about the house, why Plato
+quoted "bear up, my heart", who the daughters of Pandareus were, and what readers have made of the seer's vision. The seer says that the sun is
+gone from the sky. Some have looked for a real eclipse in these words and others see a picture of death, and the note gives both. A note that
+states a fact from outside the passage names its source.
+
+Book 20 has its own page. The text of the other books is unchanged, and the bar above the text leads from one book to the next. The picture at
+the top is John Flaxman's outline drawing of the storm winds coming for the daughters of Pandareus. The caption says what the artist added to the poem.
+
+We compared both translation files with scans of the printed books. No passage was missing, and three small slips are mended, one in Butler
+and two in Butcher and Lang, among them "fair-stressed Artemis" where the book has "fair-tressed Artemis".
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 175 of its 2,805 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 20, and go to line 9 for the barking heart, line 61 for Penelope's
+prayer, line 98 for the thunder and the woman at the mill, or line 345 for the laughter and the vision.
+
+### The whole of Iliad book 21, the fight with the river
+
+The Iliad now has a tenth whole book: book 21, all 611 lines. Books 21 to 24 now stand together, so the end of the poem can be read
+without a gap, from the fight at the river to the funeral of Hector. In book 21 Achilles drives the Trojans into the river Scamander
+and kills them in the water. Lycaon, a son of Priam, begs for his life and is refused. Then the river, who is also a god, rises
+against Achilles and nearly drowns him, until Hephaestus drives the water back with fire. After that the gods fight one another.
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf
+and Myers of 1883 stand under the lines.
+
+Seventy-one notes explain what a first reading trips on. They say why the river has two names, what it means to beg for your life by
+holding a man's knees, and what ancient readers made of gods who brawl. The killings are described as the poem
+describes them. A note that states a fact from outside the passage names its source.
+
+Book 21 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one
+book to the next. The picture at the top is Auguste Couder's painting of Achilles and the rivers, made in 1819 for a ceiling of the
+Louvre.
+
+We compared both translation files with scans of the printed books and mended 24 small slips, 18 in Lang, Leaf and Myers and 6 in
+Butler. The grammar starts from the Ancient Greek Dependency Treebank, with 208 of its 4,426 readings corrected in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass,
+and no person has yet read it through. To try it, open the Iliad, choose Book 21, and go to line 34 for Lycaon, line 212 for the
+river's first words to Achilles, or line 385 for the battle of the gods.
+
 ### Chaucer: the Summoner's Tale, and the whole of Fragment III
 
 The library now has the Summoner's Tale, whole, with its prologue: 630 lines. It is the answer to the Friar's Tale. A friar in Yorkshire

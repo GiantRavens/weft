@@ -1,0 +1,86 @@
+# Ashoka's thirteenth rock edict, from the copy cut in the rock at Shahbazgarhi in Kharoshthi script. See edition.yaml for
+# the signs used in the text, and pipeline/weft/ashokan.py for the script row and the sound.
+work: ashoka-rock-edict-13
+title: "Ashoka's Rock Edict 13: a king regrets the war he won, about 256 BC"
+short_title: Ashoka, Rock Edict 13
+author: "Ashoka, king of Magadha"
+language: pra
+lang_name: Ashokan Prakrit of the north-west (early Gandhari)
+kind: law
+wikipedia: {title: "Major Rock Edicts", match: parent}
+prefix: re13                     # re13.<section>.<line>[.<token>]
+urn: urn:weft:pra:ashoka-rock-edict-13
+unit: section
+section_noun: part
+written: {year: -256, display: "about 256 BC", label: "dated by the five Greek kings it names; scholars put it a few years earlier or later, and Hultzsch himself argues for 252 or 251 BC"}
+status: phase-0
+extent: {is: whole, of: "the thirteenth rock edict as it stands on the rock at Shahbazgarhi (12 lines on the rock, sections A to AA in Hultzsch); the engraver left most of one sentence out, and Hultzsch marks it"}
+pilot: {sections: [war, regret, losses, mercy, conquest, sons]}
+edition:
+  id: hultzsch1925
+  name: "E. Hultzsch, Inscriptions of Asoka, new edition (Corpus Inscriptionum Indicarum, vol. I; Oxford, Clarendon Press, for the Government of India, 1925), pages 67-68, the transliteration of the Shahbazgarhi copy; read from page images of the Internet Archive scan and compared with a machine reading of them"
+  format: weft-edition
+  file: edition.yaml
+  license: public domain (Hultzsch died in 1927; published 1925); Weft segmentation, supplied lengths, annotation and notes CC BY-SA 4.0
+treebank: null                   # none covers this copy; annotation by model, draft
+schemes: [gandhara-256bc]
+sound_confidence: low
+sources_extra:
+  - id: scan-p066
+    name: "E. Hultzsch, Inscriptions of Asoka (1925), page 66 (the text in Devanagari, lines 1-9), page image from the Internet Archive scan InscriptionsOfAsoka.NewEditionByE.Hultzsch"
+    file: sources/n209.jpg
+    url: "https://archive.org/download/InscriptionsOfAsoka.NewEditionByE.Hultzsch/page/n209_w1600.jpg"
+    sha256: 8c0c4f2eef7fd00173a1f6098b64cdaffd4881a8f2cd8f30f3a2a9b5c7982cad
+    license: public domain (Hultzsch died in 1927; published 1925)
+    license_url: https://archive.org/details/InscriptionsOfAsoka.NewEditionByE.Hultzsch
+  - id: scan-p067
+    name: "E. Hultzsch, Inscriptions of Asoka (1925), page 67 (Devanagari lines 10-12, transliteration lines 1-7), page image from the same scan"
+    file: sources/n210.jpg
+    url: "https://archive.org/download/InscriptionsOfAsoka.NewEditionByE.Hultzsch/page/n210_w1600.jpg"
+    sha256: 7e7ff7707032365949743d28c8f74203bb7c4ccf5fa91f29f6e527e14e7b1120
+    license: public domain (Hultzsch died in 1927; published 1925)
+    license_url: https://archive.org/details/InscriptionsOfAsoka.NewEditionByE.Hultzsch
+  - id: scan-p068
+    name: "E. Hultzsch, Inscriptions of Asoka (1925), page 68 (transliteration lines 8-12, translation A-F), page image from the same scan"
+    file: sources/n211.jpg
+    url: "https://archive.org/download/InscriptionsOfAsoka.NewEditionByE.Hultzsch/page/n211_w1600.jpg"
+    sha256: 07cd04f6c01a028fdb39539a8e19e59805aa11978b3d535aa78c027f37c02a75
+    license: public domain (Hultzsch died in 1927; published 1925)
+    license_url: https://archive.org/details/InscriptionsOfAsoka.NewEditionByE.Hultzsch
+  - id: scan-p069
+    name: "E. Hultzsch, Inscriptions of Asoka (1925), page 69 (translation G-P and its notes), page image from the same scan"
+    file: sources/n214.jpg
+    url: "https://archive.org/download/InscriptionsOfAsoka.NewEditionByE.Hultzsch/page/n214_w1600.jpg"
+    sha256: 940061e10d95d02a744aa25e2d4df9cd5b37a35cea6955ee770a7e900d1097c1
+    license: public domain (Hultzsch died in 1927; published 1925)
+    license_url: https://archive.org/details/InscriptionsOfAsoka.NewEditionByE.Hultzsch
+  - id: scan-p070
+    name: "E. Hultzsch, Inscriptions of Asoka (1925), page 70 (translation Q-AA and its notes), page image from the same scan"
+    file: sources/n215.jpg
+    url: "https://archive.org/download/InscriptionsOfAsoka.NewEditionByE.Hultzsch/page/n215_w1600.jpg"
+    sha256: d167c07161adb73442f1c781cdf291e5a021295bf145a8ec43af7895c4e4a3d1
+    license: public domain (Hultzsch died in 1927; published 1925)
+    license_url: https://archive.org/details/InscriptionsOfAsoka.NewEditionByE.Hultzsch
+ocr:
+  model:
+    lang: Latin
+    url: https://github.com/tesseract-ocr/tessdata_best/raw/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Latin.traineddata
+    sha256: cf7216998bf7f363f18e3def04cc6b28ae954d2a5a3bdad09f743c9d3538ef35
+    license: Apache-2.0
+  pages:
+    - {id: p067, source: scan-p067, crop: [595, 1283, 1815, 1475], psm: 6, sections: [war, regret, losses, mercy]}
+    - {id: p068, source: scan-p068, crop: [612, 395, 1825, 1345], psm: 6, sections: [mercy, conquest, sons]}
+translations:
+  - id: hultzsch1925
+    translator: E. Hultzsch
+    year: 1925
+    form: "prose, by his lettered sentences; from the same book, pages 68-70. Words in round brackets are his additions"
+    license: public-domain
+    license_url: https://archive.org/details/InscriptionsOfAsoka.NewEditionByE.Hultzsch
+predicted_gaps:
+  - "Kharoshthi does not write long vowels or doubled consonants, and often leaves out the nasal sign; Weft supplies them, mostly from the Sanskrit counterpart, and each word's panel names its ground. The confidence is low throughout, and the stress is not known"
+  - "no treebank covers this copy: lemma, grammar and gloss were made by one model pass and checked by an independent reviewer pass, draft; no person has yet read them through"
+  - "Hultzsch wrote in 1925. Later editors and translators read or understand some words differently, and nothing is taken here from work still in copyright"
+  - "the other copies of the edict are not given; the notes say where they matter, and no word here is taken from them"
+  - "the engraver left out most of section J; what stands on the rock is given"
+  - "the Kharoshthi row is generated from the transliteration; it does not show which letters are damaged, and a line on the page runs left to right, where the rock runs right to left"
