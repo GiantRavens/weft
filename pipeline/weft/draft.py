@@ -597,7 +597,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     line_marks: dict[str, str | None] = {}  # Greek: one line's vowel lengths from the lexicon, form -> marked form
     phrase_links: Counter[str] = Counter()  # Greek: the links the connected-speech row made (pin 18)
     samples: dict[str, list[str]] = {}
-    own_lengths: dict[str, str] = {}        # Latin: token id -> its vowel lengths, where a form alone does not settle them
+    own_lengths: dict[str, str] = {}        # Latin, Greek: token id -> its vowel lengths, where a form alone does not settle them
     lat_overlay = None                      # Latin hexameter: lemma and morph from curated/, read once
 
     def fail(cls: str, sample: str):
@@ -1203,18 +1203,24 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 bare_s = greek.normalize_elision(said).rstrip("’")
                 cut = greek.normalize_elision(said).endswith("’")    # elided: its ending is not in the word
                 _, qhit = greek.apply_quantity(bare_s, quantities)
+                # one spelling with two lengths (epic ἵκοντο, long by its augment or without one): a table may give
+                # this word's own lengths under its id, before the form's
+                own = quantities.get(tok["id"])
                 # a long α, ι, υ the spelling does not show: the hand table first, then the lemma's LSJ
                 # headword, then the length its declension gives the ending (pin 17); what none knows stays short
                 q_lemma = grc_lemmas.get(tok["id"], {}).get("lemma") or tok.get("lemma")
-                if not qhit and q_lemma:
-                    q_morph = None if cut else grc_lemmas.get(tok["id"], {}).get("morph") or tok.get("morph")
+                if own:
+                    lexq = own_lengths[tok["id"]] = unicodedata.normalize("NFC", own)
+                elif not qhit and q_lemma:
+                    q_morph = grc_lemmas.get(tok["id"], {}).get("morph") or tok.get("morph")
+                    q_morph = greek.elided_tag(q_morph) if cut else q_morph
                     lexq = greek.quantity_from_lexicon(bare_s, q_lemma, quantity_dialect, tok.get("lemma"), q_morph)
                     from_ending = bool(lexq and greek.ending_quantity(bare_s, q_lemma, q_morph, quantity_dialect))
-                if not qhit:
+                if own or not qhit:
                     mk_key = unicodedata.normalize("NFC", bare_s.lower())
                     mk = lexq.lower() if lexq else None
                     line_marks[mk_key] = mk if line_marks.get(mk_key, mk) == mk else None
-                qsrc["table" if qhit else "lexicon" if lexq else "unmarked" if greek.unmarked_dichrona(bare_s) else "none-needed"] += 1
+                qsrc["table" if own or qhit else "lexicon" if lexq else "unmarked" if greek.unmarked_dichrona(bare_s) else "none-needed"] += 1
             table = quantities
             say = tok.get("norm", s)          # runic: sound comes from the normalized form
             if lang == "lat" and tok["id"] in quantities:
@@ -1223,6 +1229,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 table = {unicodedata.normalize("NFC", say.lower()): say}      # and not the form's
             if lexq:
                 say = said.replace(bare_s, lexq) if bare_s in said else lexq
+                if own:
+                    table = {}                                       # and not the form's
             if ed_fmt == "weft-edition" and groups[book].get("dialect"):
                 extra["dialect"] = groups[book]["dialect"]
             # pointed Hebrew or Aramaic without cantillation (a prayer book): the stress is declared, the
@@ -1244,7 +1252,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             if lang == "ja":
                 tok["morae"] = first_syllables
             tok["sound"] = snd
-            if lang == "grc" and qhit:
+            if lang == "grc" and (own or qhit):
                 tok["prov"] = {"sound": f"weft.greek {greek.VERSION} + quantity table"}
             elif lang == "grc" and lexq:
                 # agreement with the hand tables, measured 2026-10-30: 36 of 38 forms (the two misses are
@@ -1488,7 +1496,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         "lines": lines,
     }
     if hasattr(phon, "LAYERS"):
-        gen["layers"].update(phon.LAYERS)
+        gen["layers"].update(getattr(phon, "KEYED_LAYERS", phon.LAYERS) if tb_fmt == "keyed" else phon.LAYERS)
     if lang == "grc" and m.get("metre") == "hexameter":
         gen["layers"]["metre"] = {"src": f"weft.greek hexameter scanner {greek.SCANNER_VERSION}"}
     if lang == "grc" and metre_kinds:

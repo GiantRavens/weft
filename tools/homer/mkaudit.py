@@ -5,7 +5,7 @@ Writes in the book's audit/ folder:
                                           (line n goes to sample n mod 3): rows as published
   notes-A.txt, notes-B.txt                the notes, alternately, each with its line
   align-<short>.txt                       every 3rd span of each translation with a line of context either side
-Give each file to a reader who did not make or review the annotation; README.md, step 7, says how to report."""
+Give each file to a reader who did not make or review the annotation; README.md, step 8, says how to report."""
 from hlib import *
 from tr_units import SHORT
 from weft.build import assemble

@@ -1,0 +1,62 @@
+run:
+  weft: 0.1.0
+  book: 5
+  lines: 1-493
+counts:
+  lines: 493
+  tokens: 3624
+failures:
+  morph-empty-declinable: 13
+  form-mismatch: 3
+  count-mismatch: 2
+  no-treebank-word: 12
+metre_licences:
+  metre-lengthening-final-consonant: 17
+  metre-dichronon-long: 19
+  metre-lengthening-before-liquid: 8
+  metre-synizesis-assumed: 2
+  metre-lengthening: 2
+  metre-position-ignored: 1
+  metre-internal-correption: 1
+quantity_sources:
+  none-needed: 1802
+  unmarked: 1601
+  lexicon: 182
+  table: 39
+phrase_links:
+  elision: 352
+  proclitic: 127
+  correption: 159
+  enclitic: 213
+samples:
+  morph-empty-declinable:
+  - 5.29 τά (l--------)
+  - 5.126 ᾧ (---------)
+  - 5.183 τὸν (l--------)
+  - 5.224 τοῖσι (l--------)
+  - 5.244 εἴκοσι (m--------)
+  form-mismatch:
+  - 5.129 ὣς|ὥς
+  - 5.150 ἤιʼ|ἤἰ
+  - 5.243 ἤνυτο|ᾔνυτο
+  count-mismatch:
+  - 5.312 7vs6
+  - 5.493 5vs0
+  no-treebank-word:
+  - 5.312 νῦν
+  - 5.312 δέ
+  - 5.312 με
+  - 5.312 λευγαλέῳ
+  - 5.312 θανάτῳ
+failure_rate:
+  morph-empty-declinable: 0.004
+  form-mismatch: 0.001
+  count-mismatch: 0.001
+  no-treebank-word: 0.003
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology

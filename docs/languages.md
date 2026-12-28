@@ -69,7 +69,8 @@ shows no invitation.
 | Old Egyptian | `egyptian` | Pyramid Texts of Unas | old-egyptian (first), egyptological | low |
 | Middle Egyptian | `egyptian` | Tale of Sinuhe, Man Weary of Life | middle-egyptian (first), egyptological | low |
 | Sumerian | `sumerian` | Enheduanna, Temple Hymn 5 | recon-2300 (first), classroom | low |
-| Akkadian | `akkadian` | Hammurabi, prologue | ob-1750 (first), classroom | low |
+| Akkadian (Old Babylonian) | `akkadian` | Hammurabi, prologue | ob-1750 (first), classroom | low |
+| Akkadian (Late Babylonian) | `akkadian` | The Cyrus Cylinder | bab-540 (first), classroom | low |
 | Vedic Sanskrit | `sanskrit` | Rigveda 1.1 | vedic (first), modern | medium |
 | Ashokan Prakrit (north-west) | `ashokan` | Ashoka, Rock Edict 13 | gandhara-256bc (only) | low |
 | Ancient Greek | `greek` | Iliad, Odyssey, Tyrtaeus, Sappho, Aeschylus, Sophocles, Herodotus, Thucydides, Plato, Aristotle | restored (first), erasmian | medium |
@@ -257,6 +258,47 @@ since it reads `n`.
 rule in `akkadian.py`; a second reconstruction that keeps š as sh, which the notes name as the
 competing view.
 
+### Late Babylonian: the Cyrus Cylinder
+
+**Schemes.** `bab-540`, "Babylonian of the 6th century BC (approximate)", and the same `classroom` as Hammurabi. The
+cylinder was written about twelve hundred years after Hammurabi. Its scribes kept much of the old spelling, but the
+language they spoke had changed, so the Old Babylonian scheme is not used for it.
+
+**The rules, and what each rests on.** Two studies carry most of it. Streck is M. P. Streck, "Late Babylonian in Aramaic
+Epigraphs on Cuneiform Tablets", in *Wandering Arameans* (2017). The epigraphs are short notes in Aramaic letters on clay
+tablets, some of them from the reign of Cyrus. Hueter is G. Hueter, *Grammatical Studies in the Akkadian Dialects of Babylon
+and Uruk, 556-500 B.C.* (Oxford thesis, 1996). For the shape of words she uses the Graeco-Babyloniaca, school tablets some
+centuries later that spell Babylonian words in Greek letters.
+
+| Rule | Example | Source |
+|---|---|---|
+| A short vowel at the end of a word is written and not said; so is the -im, -um or -am of old case endings, after t and in two marked words | šarru: shar; šalimtim: sha-limt | Streck, p. 187; Hueter, pp. 198-204 |
+| A doubled consonant left at the end is single | libbi: lib | Hueter, p. 200 |
+| Two different consonants left at the end are parted by the vowel before them, unless the second is t | qabli: ka-bal | Hueter, pp. 200-201 and 226-227 |
+| A single m between vowels is w; at the start of a word, and doubled, it is m | šamê: sha-way | Streck, pp. 182-184; Hueter, pp. 227-228 |
+| š is sh and s is s | šar: shar | Streck, pp. 184-185 |
+| A word written with a vowel first begins with a glottal stop (shown in the IPA only) | ina | Streck, pp. 185-186 |
+| The stress stays on the syllable that has it in the full form | qabli: KA-bal | an inference; Hueter, p. 204, supports it for words like this one |
+
+**How it works.** `_word_late` in `akkadian.py` applies the rules to the written normalization (`n`), so the page shows the
+spelling and the sound side by side. Four things are choices of this edition, for which no direct source was found: a long
+vowel at the end stays; a last -ma stays, particle or not; the suffix -ya, "my", stays; and the names Shuanna, Umman-manda and
+Akkade keep their last vowel (`end: kept` in the edition). Two words lose the m of an old ending by the mark `end: mimation`. A gap or an unread sign has no sound and shows "…".
+
+**Where it is weakest.** How a solemn royal text was read aloud is not known. A learned reader may have said more of the old
+endings than a clerk did in speech. The Greek-letter tablets are centuries later than the cylinder. The -a of the verb
+ending called the ventive is dropped here like any short vowel, but the evidence on it is divided (Hueter, pp. 136-140; Streck,
+p. 188). The long ending of plural verbs, kept here, may have gone too (Hueter, p. 193). The m between vowels may have been
+lost next to u. A glottal stop inside a word is kept as it is spelled, though Hueter (p. 196) thinks it was limited to the start. The emphatics ṭ, q and ṣ are given as ejectives, by inference,
+and the place of the stress is inferred too.
+
+**The rows.** Text and lemma come from Oracc (ARIo, Q006653, CC0). `akkadian.load_treebank` reads the lemma, and
+`oracc_cuneiform` turns the transliteration into signs with its brackets kept, so a lost sign shows as lost in the
+cuneiform too.
+
+**What a specialist could improve.** The normalizations in `texts/cyrus-cylinder/edition.yaml`; the ventive; the added vowel
+in words like qabli; and the reading of the broken lines 1 to 8 and 36 to 46.
+
 ## Vedic Sanskrit
 
 **Schemes.**
@@ -350,7 +392,9 @@ History of the Language and its Speakers* (2nd edition, 2010), chapter 5. The le
 which the spelling does not show, comes from quantity tables: `grc_quantities.yaml` (shared),
 `grc_quantities_iliad.yaml` and `grc_quantities_marcus.yaml`, each entry from the LSJ headword and,
 for verse, the foot where the hexameter shows it. `grc_quantities_lemma.yaml` (shared) is keyed by
-lemma, not by form, and holds the lengths LSJ prints in brackets, at a principal part or in a closing note.
+lemma, not by form, and holds the lengths LSJ prints in brackets, at a principal part or in a closing note. Where LSJ is silent on
+a word of Homer, the length comes from R. J. Cunliffe's *Lexicon of the Homeric Dialect* (1924) or Georg Autenrieth's *Homeric
+Dictionary* (1891). The entry says which.
 
 **The hexameter scanner.** `greek.scan_hexameter` (version 0.2) scores every arrangement of five
 dactyls or spondees plus a final foot, with a cost for each rule it leans on (epic correption, muta
@@ -361,7 +405,8 @@ reports each costed choice as a failure class. `test_hexameter_scanner_matches_h
 `scanner: no-fit` (Iliad 1.277, 9.537, 18.458, 20.188, 21.396, 23.670 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116, 12.399, 19.314, 20.227 and 24.115), where two words
 share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and seventeen
 lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 3.168, 16.60, 16.98, 18.112, 18.282, 19.65, 21.221, 21.556 and 23.480 and Odyssey 10.349, 19.135, 19.345, 23.21 and 24.343,
-where it runs together the εα of ἐάσομεν, ἔασι, ἐάσει, ἔασον and ἐάσω; Iliad 23.680, where it reads the long final α of ἐνίκα short; and Iliad 20.74, where it says θεοί as one syllable). A genitive in -εω, told by an accent that stands before
+where it runs together the εα of ἐάσομεν, ἔασι, ἐάσει, ἔασον and ἐάσω; Iliad 23.680, where it reads the long final α of ἐνίκα short; and Iliad 20.74, where it says θεοί as one syllable). Those marks are for the scanner with the hand tables alone. The draft also gives it
+the lengths by lemma and ending, and then it reads fifteen of the seventeen `wrong` lines rightly, all but Iliad 20.74 and 24.762. A genitive in -εω, told by an accent that stands before
 the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
 (ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
 digamma beyond a short list of stems, and lengthening before initial liquids except as a costed option.
@@ -432,10 +477,21 @@ manifest under `edition.metres`. All 114 tetrameters and all 429 trimeters of th
   -ίᾱς, the old genitives in -ᾱο and -ᾱ́ων, the dual in -ᾱ, βασιλέᾱ and βασιλέᾱς outside Homer, and participles in
   -ᾱς, -ᾱσα, -ᾱσι and -ῡς. The rule reads both kinds of tag in use (Perseus and Universal Dependencies). It takes the
   tag corrected in `curated/` where there is one, so a corrected tag also calls for a new draft. An α under a lemma
-  in -η is the Doric one, long, in verse only. The two short Doric plurals in Tyrtaeus are in his own table. An
-  elided word is left alone, since its ending is not there.
-  Still read short: ἐπειδάν, which LSJ calls only probably long, the endings of finite verbs (ἴᾱσι, ὅρᾱ), the third
-  declension's accusative plural in -ῡς, and words LSJ gives with both lengths.
+  in -η is the Doric one, long, in verse only. The two short Doric plurals in Tyrtaeus are in his own table.
+  Since 2026-12-28 finite verbs have their endings too (`finite_endings`): -ᾱσι of the third plural (ἴᾱσι, ἔᾱσι) and the ᾱ
+  contracted in verbs in -άω (ὅρᾱ, προσηύδᾱ). An elided word is read with the ending it lost when the rest of that ending is
+  there (φωνήσᾱσʼ). The crasis of καί is long, like that of the article (κᾱ̓γώ).
+  The verse is used as a check: `tools/homer/meter_sound.py` lays the sound of each syllable beside the long or short place it
+  fills. It showed 924 places in 21 books of Homer where the two did not agree. The dictionaries, not the verse, decided whether each vowel is long.
+  Vowels that are short by nature and only lengthened for the verse stay short in the sound (Ἀπόλλωνα), and are listed with the reason in
+  `tools/homer/meter_sound_known.yaml`. A few words LSJ calls lengthened for the verse in every place in Homer were marked long before this and
+  still are (ἀθάνατος, κυανοχαίτης, ὑπεροπλίη, φυταλιή). A spelling Homer has with both lengths (πρίν, ἵκετο, ὀΐω) is settled for each place by the word's
+  id in the poem's table. The tool now finds nothing unexplained in Homer, the spoken verse of Sophocles and the Persians, Tyrtaeus, or the
+  poems of Sappho that have a meter row.
+  An independent model pass checked 80 of the changed words of Homer, drawn at random, and every changed word elsewhere. It
+  found one length wrong (ὀπωρινός) and one missing (πιείρᾱς), both corrected. No person has read them.
+  Still read short: ἐπειδάν, which LSJ calls only probably long, the third declension's accusative plural in -ῡς, and vowels the
+  verse cannot show, in a syllable that is heavy anyway, where no dictionary marks them.
 - Koine: the New Testament manifests note that scholars differ on how far η and υ had moved by the
   first century. The scheme models the first century; the Epictetus (early second century) and
   Marcus Aurelius (late second century) pages relabel it to say their texts are later.

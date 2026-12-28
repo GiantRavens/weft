@@ -9,6 +9,51 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The Cyrus Cylinder: a conqueror explains himself
+
+The Cyrus Cylinder is now in the library, in Babylonian, with every surviving line. It is a barrel of clay that was made to be buried in a wall
+of Babylon, soon after Cyrus of Persia took the city in 539 BC. It says that the last king of Babylon was wicked, that the god Marduk went
+looking for a better one, and that he took Cyrus by the hand. Then Cyrus speaks for himself: he came in peace, and he sent the gods and people
+of other cities home.
+
+Every word that can be read has its cuneiform signs, its sound, a gloss, its dictionary form and its grammar. Parts of the clay are broken. The
+page shows which signs are there, which are damaged and which an editor supplied, in the cuneiform as well as in the letters. There are two
+translations. Robert William Rogers' of 1912 stops in line 36, because a piece of the cylinder was recognized only later. Jamie Novotny's,
+from the open Oracc edition, covers every line.
+
+The 22 notes say what the cylinder is and who wrote it, and that we hear only the winner. They say which places are named, and that Jerusalem and
+the Jews are not, and they set the text beside Ezra and Isaiah. They also look at the modern claim that this is the first charter of human
+rights, and at what historians say about it. A note that states a fact from outside the text names its source.
+
+The library already had Babylonian, in the Laws of Hammurabi. The cylinder is about twelve hundred years later, so it has a sound guide of
+its own, in which the short vowels at the ends of words are no longer said. It is an approximation, and the languages page gives the reason
+for each rule. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has yet read
+it through. To try it, open The Cyrus Cylinder and go to line 20, where Cyrus says who he is.
+
+### The whole of Odyssey book 5, Calypso and the raft
+
+The Odyssey now has book 5, all 493 lines, on its own page. It is the book in which we first meet Odysseus. He sits on the shore of
+Calypso's island and weeps for home. Hermes flies over the sea with an order from Zeus to let him go, Odysseus builds a raft, and
+Poseidon breaks it in a storm. Book 6, where Nausicaa finds him, was already here, so his way from Calypso to the Phaeacians can now be
+read without a gap. Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the
+one by Butcher and Lang of 1879 stand under the lines.
+
+Sixty-nine notes explain what a first reading trips on: why the gods meet a second time and the poem seems to begin again, what the oath by
+Styx is, why Odysseus wants to go home to a wife who, he says himself, is less beautiful than the goddess, what is known and not known
+about the parts of the raft, and how he steers by the stars. A note that states a fact from outside the passage names its source.
+
+The picture at the top is a Greek drinking cup of about 400 BC. Its painter puts Odysseus on a raft of two wine jars, with the North
+Wind blowing behind him. The caption says where the painter departs from the poem. The text of the other books is unchanged, and books 2
+to 4, 7, 8 and 13 to 18 are not in the library yet.
+
+We compared both translation files with scans of the printed books. No passage was missing, and nine small slips are mended, five in
+Butler's and four in Butcher and Lang's.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 224 of its 3,624 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 5, and go to line 151 for Odysseus on the shore, line 215
+for his answer to Calypso, or line 234 for the raft.
+
 ### Aeneid book 6: the world of the dead
 
 The sixth book of Virgil's Aeneid is now in the library, all 901 lines, on a page of its own. Aeneas lands in Italy and finds the Sibyl, a
@@ -118,6 +163,25 @@ The open treebank that gave book 1 its grammar has 209 lines of this book. The g
 annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has yet read it through. We compared
 the Williams translation with a scan of the printed book of 1908 and mended 60 small slips in our file. The picture is a page of a Roman book of Virgil, made about 400 AD,
 with the death of Dido above the very lines that tell of it. To try it, open the Aeneid, choose Book 4, and go to line 305, where Dido begins to speak to Aeneas.
+
+### Long vowels put right in 1,250 Greek words
+
+Greek spelling does not show whether the vowels alpha, iota and upsilon are long or short, and in 1,250 words of the library the sound
+row had them short where they are long. They are now sounded long. Poseidon's name in Homer was written po-say-DA-awn and is now
+po-say-DAA-awn, as the verse needs.
+
+Of these words, 545 are in the *Iliad* and 471 in the *Odyssey*. The plays of Sophocles have 132, 79 of them in the *Ajax*, 32 in the
+*Philoctetes* and 21 in the *Antigone*. The *Persians* of Aeschylus has 16, Sappho 3, Marcus Aurelius 41, Herodotus 11, Plato
+12, Thucydides 7, Epictetus 7 and Aristotle 5. Marcus Aurelius and Epictetus open in the later Greek pronunciation, which has
+no long vowels, so their change is heard only in the restored one.
+
+The mistakes in Homer were found by laying the sound of each syllable beside the meter of its line. The meter showed where to look. A dictionary, or for some names
+the verse itself, decided whether the vowel is long. Some vowels are short and only stretched to fit the verse, as in Apollo's name, and those still sound short.
+The meter row changed too in a few places. *Odyssey* 19, line 177 and *Antigone* 95 were divided wrongly and are now right, and in
+37 other lines of tragedy a syllable whose length had been left open is now shown long.
+
+The lengths were looked up by model passes, and an independent one checked every changed word outside Homer and a sample of 80 inside it. No person
+has yet read them through. To hear the difference, open *Iliad* 1, line 400, and tap Poseidon's name.
 
 ### Ashoka's Rock Edict 13: a king regrets the war he won, about 256 BC
 

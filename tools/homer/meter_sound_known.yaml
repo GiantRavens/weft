@@ -1,0 +1,95 @@
+# Syllables that the verse has long and the page sounds short (or the other way about), and that are right as they are.
+# tools/homer/meter_sound.py leaves these out, so that what it prints has still to be looked up.
+#
+# Key: the lemma, or "*" for any. Each row:
+#   heard      short or long: what the page sounds
+#   syllable   the syllable, a pattern on its IPA without ː; left out: any syllable of the word
+#   form       a pattern on the word without accents, where the row is for some forms only
+#   why        what the lexicon says. Sources: LSJ; Cunliffe, A Lexicon of the Homeric Dialect (1924); Autenrieth
+# A word goes here only when a lexicon shows the vowel short, or the syllable heavy without it. A word with a long vowel
+# goes into the tables of pipeline/weft/data instead.
+
+# ---- short by nature, lengthened by the poet: most often the first of three short syllables, which could not stand otherwise
+ὕδωρ: [{heard: short, syllable: hy, why: "LSJ: ῠ by nature, long in the verse where the poet needs it"}]
+ἀνήρ: [{heard: short, syllable: a, why: "LSJ: ᾱ always in ἀνέρ-, which the rules have; ἀνήρ itself has ᾰ, long at the rise of the foot"}]
+Ἀπόλλων: [{heard: short, syllable: a, why: "LSJ: ᾰ, long in the cases of four syllables for the meter"}]
+Ἀΐδης: [{heard: short, syllable: a, why: "LSJ: ᾰ in Homer; Ἄϊδος long at the start of a foot"}]
+Ἄρης: [{heard: short, syllable: a, why: "LSJ: ᾰ and ᾱ both in Homer, ᾱ where the foot begins with it"}]
+ἀκάματος: [{heard: short, syllable: a, why: "LSJ: the first syllable is long in dactylic verse, by the meter alone"}]
+ἀπονέομαι: [{heard: short, syllable: a, why: "LSJ and Cunliffe: ἀπο- with ᾰ, lengthened for the meter"}]
+ἐξαπονέομαι: [{heard: short, syllable: ksa, why: "as ἀπονέομαι"}]
+ἀποπίπτω: [{heard: short, syllable: a, why: "ἀπο- with ᾰ, lengthened for the meter"}]
+Πριαμίδης: [{heard: short, syllable: pri, why: "from Πρῐ́αμος; the first of three shorts, lengthened for the meter"}]
+δύναμαι: [{heard: short, syllable: dy, form: δυναμενοιο, why: "LSJ: δῠ́ναμαι; Autenrieth marks δῡναμένοιο only in this form, for the meter"}]
+Δυναμένη: [{heard: short, syllable: dy, why: "from δῠ́ναμαι, lengthened for the meter"}]
+ἱερός: [{heard: short, syllable: hi, why: "LSJ: ῐ by nature, sometimes ῑ in epic; always ῑ only in ἱρός"}]
+ἱερόν: [{heard: short, syllable: hi, why: "LSJ s.v. ἱερός: ῐ by nature, sometimes ῑ in epic"}]
+ἱμάς: [{heard: short, syllable: hi, why: "LSJ: ῐ usually, ῑ at times in epic"}]
+ἄορ: [{heard: short, syllable: a, form: αορι, why: "LSJ: ᾰ in ἄορ; in the forms of three syllables both, by the meter"}]
+διά: [{heard: short, syllable: di, why: "LSJ: Homer has ῑ at the beginning of a line"}]
+ἐπεί: [{heard: short, syllable: e, why: "Cunliffe: the first syllable is lengthened at the beginning of a line; ε is short"}]
+ἐπίτονος: [{heard: short, syllable: e, why: "ἐπι-, lengthened at the beginning of a line; ε is short"}]
+ἐπαίσσω: [{heard: short, syllable: e, form: επαιξαι, why: "ἐπαῖξαι, Od. 10.295, is printed as three syllables and the verse has four, ἐπᾱΐξαι"}]
+εἶμι: [{heard: short, syllable: i, form: ιομεν, why: "Cunliffe: ῐ̓́ομεν, lengthened at the beginning of a line"},
+       {heard: short, syllable: i, form: ιμεναι, why: "LSJ: ῐ in all tenses; ῑ in ἴμεναι at Il. 20.365 only"}]
+εἶδον: [{heard: short, syllable: i, why: "ῐ̓δών; long once, Od. 21.396"}]
+φίλος: [{heard: short, syllable: pʰi, form: φιλε, why: "LSJ: ῐ, but the vocative φίλε has ῑ at the beginning of a line"}]
+φάος: [{heard: short, syllable: pʰa, form: φαεα, why: "LSJ: ᾱ for the meter in φάεα"}]
+πίνω: [{heard: short, syllable: pi, form: πιεμεν, why: "LSJ: the aorist has ῐ; πιέμεν long in Il. 16.825 and Od. 18.3, short in Od. 15.378"}]
+πιφαύσκω: [{heard: short, syllable: pi, why: "LSJ: πῑ- for the meter in the first half of the line"}]
+ὀπωρινός: [{heard: short, syllable: ri, why: "LSJ: ῐ, long in Homer for the meter where the last syllable is long; Autenrieth and Cunliffe print ῑ"}]
+πύελος: [{heard: short, syllable: py, why: "LSJ: ῡ Od. 19.553, perhaps for the meter; ῠ in Attic. Doubtful"}]
+κακουργία: [{heard: short, syllable: ɡi, why: "LSJ: κακοεργίη with ῑ for the meter"}]
+ἄγριος: [{heard: short, syllable: ɡri, form: αγριου, why: "the genitive was -οο, ἀγρίοο: the syllable stands before two shorts"}]
+Ἴλιος: [{heard: short, syllable: li, form: ιλιου, why: "the genitive was -οο, Ἰλίοο: the syllable stands before two shorts"}]
+Αἴολος: [{heard: short, syllable: o, form: αιολου, why: "the genitive was -οο, Αἰόλοο; ο is short"}]
+ὁμοίιος: [{heard: short, syllable: i, why: "LSJ: ὁμοιΐοο is to be restored for ὁμοιΐου, with ῐ"}]
+ὄις: [{heard: short, syllable: o, why: "ὄϊες, once at the beginning of a line; ο is short"}]
+μέμαα: [{heard: short, syllable: ma, why: "μεμᾰώς; long once, Il. 16.754"}]
+ἐπιτέλλω: [{heard: short, syllable: pi, why: "ἐπῐ-; long once, Od. 23.361"}]
+καταλοφάδεια: [{heard: short, syllable: ta, why: "κατα- with ᾰ, LSJ; Autenrieth marks this one place long, for the meter"}]
+ἰαίνω: [{heard: short, syllable: i, form: ιανθη, why: "LSJ: ῐ without the augment; ῑ at the beginning of the line, Od. 22.59"}]
+ἄω: [{heard: short, syllable: a, form: αεσα, why: "LSJ s.v. ἀέσκω: ᾱ for the meter or by contraction, ᾰ otherwise"}]
+ἀέσκω: [{heard: short, syllable: a, form: αεσα, why: "LSJ: ᾱ for the meter or by contraction, ᾰ otherwise"}]
+Ἄσιος: [{heard: short, syllable: a, why: "the man, Ἀσίῳ, Il. 16.717; LSJ marks ᾱ only in the adjective, Il. 2.461. Doubtful: the name begins three shorts"}]
+Ἄξυλος: [{heard: short, syllable: ksy, why: "LSJ: ξῠ́λον; one place, Il. 6.12, at the beginning of a line. Doubtful"}]
+φοινικόεις:
+  - {heard: short, syllable: ko, why: "Autenrieth: -όεσσαν is to be spoken with contraction, -οῦσσαν"}
+  - {heard: long, syllable: ni, why: "Autenrieth: ῑ by nature; the poet shortens it, or contracts -όεσσα"}
+
+# ---- heavy without a long vowel: a lost consonant, or one the poet sounds double
+δείδω: [{heard: short, why: "*δϝ-: ἔδεισε stands for ἔδδεισε, Cunliffe δέδϝοικα"}]
+ὑποδείδω: [{heard: short, why: "*δϝ-, as δείδω"}]
+περιδείδω: [{heard: short, why: "*δϝ-, as δείδω; Autenrieth περίδϝεισα"}]
+ἀδεής: [{heard: short, syllable: a, why: "LSJ: ἀδϝεές"}]
+λίσσομαι: [{heard: short, syllable: e, form: ελισσετο, why: "Cunliffe: ἐλλίσσετο, the λ sounded double"}]
+μεταλήγω: [{heard: short, syllable: ta, why: "LSJ: epic μεταλλήγω, the λ sounded double"}]
+ἄληκτος: [{heard: short, syllable: a, why: "as μεταλλήγω: ἄλληκτος"}]
+φιλομμειδής: [{heard: short, syllable: lo, why: "LSJ: φιλομμειδής, the μ sounded double"}]
+παρέχω: [{heard: short, syllable: pa, form: παρεχη, why: "Cunliffe: παρσέχῃ, Od. 19.113"}]
+ἀπόερσε: [{heard: short, syllable: po, why: "ἀπόϝερσε, the ϝ of the root; ο is short"}]
+
+# ---- the other way: a diphthong or a long vowel cut short before the next vowel inside the word
+δάιος: [{heard: long, syllable: dɛ, why: "LSJ: a word of two syllables in Homer where its last is long; before a short last syllable η is cut short"}]
+υἱός: [{heard: long, syllable: hyi, why: "υι cut short before a vowel; ὑός is written so in inscriptions"}]
+οἷος: [{heard: long, syllable: hoi, why: "οι cut short before a vowel"}]
+ἔμπαιος: [{heard: long, syllable: pai, why: "αι cut short before a vowel, Od. 20.379"}]
+χαμαιευνάς: [{heard: long, syllable: mai, why: "αι cut short before a vowel"}]
+χαμαιεύνης: [{heard: long, syllable: mai, why: "αι cut short before a vowel"}]
+ὦμος: [{heard: long, syllable: moi, why: "ὤμοιϊν: οι cut short before a vowel, Od. 21.118"}]
+τοιοῦτος: [{heard: long, syllable: toi, why: "οι cut short before a vowel, as in ποιέω: common in the spoken lines of tragedy"}]
+τοιόσδε: [{heard: long, syllable: toi, why: "οι cut short before a vowel, as in τοιοῦτος"}]
+ποιέω: [{heard: long, syllable: poi, why: "LSJ: οι is often short in the spoken lines of tragedy, and ποῶ is written"}]
+Ποίας: [{heard: long, syllable: poi, why: "οι cut short before a vowel, as in ποιέω"}]
+γεραιός: [{heard: long, syllable: rai, why: "αι cut short before a vowel, Tyrt. 10.20"}]
+δήϊος: [{heard: long, syllable: dɛ, why: "as δάιος: η cut short before the next vowel"}]
+
+# ---- books 5, 6, 19 and 20
+μενοινάω: [{heard: short, syllable: na, form: μενοιναα, why: "ᾰ of the verb stem; the poet's drawn-out form, Il. 19.164"}]
+ἀναμαιμάω: [{heard: short, syllable: ma, form: αναμαιμαει, why: "ᾰ of the verb stem, lengthened for the verse, Il. 20.490"}]
+ἀπεῖπον: [{heard: short, syllable: po, form: αποειπων, why: "heavy by the lost digamma of εἰπών; ο is short, Il. 19.35"}]
+ἀνέφελος: [{heard: short, syllable: a, why: "the ἀ- of negation is short; the first of three shorts, lengthened for the meter, Od. 6.45"}]
+ἄγαμαι: [{heard: short, syllable: ɡa, form: ηγαασθε, why: "LSJ: ᾰ; long in ἠγάασθε for the sake of the meter, Od. 5.122"}]
+Ἰασίων: [{heard: short, syllable: i, why: "no lexicon marks it long; the first of three shorts, lengthened for the meter, Od. 5.125"}]
+ἤια: [{heard: long, syllable: ɛ, form: ηιων, why: "η, a long vowel cut short before the next vowel inside the word, Od. 5.368"}]
+ἥρως: [{heard: long, syllable: rɔ, form: ηρωοσ, why: "ω, a long vowel cut short before the next vowel inside the word, Od. 6.303"}]

@@ -1,0 +1,774 @@
+# Weft edition of the Cyrus Cylinder (British Museum BM 90920, with the Yale piece NBC 2504 that P.-R. Berger
+# joined to it), all 46 lines of the text in ARIo, Oracc's Achaemenid Royal Inscriptions online (Q006653).
+#
+# One Weft line is one line of the clay, with its own number: cyr.cyrus.20 is line 20.
+#
+#   t     the transliteration of ARIo, verbatim. [ ] stand round signs that are lost and that the editors
+#         supplied; ⸢ ⸣ round signs that are damaged; x is a sign that is there and cannot be read; ... is a gap
+#         of unknown size. A bracket opens in one word and may close in a later one.
+#   p     signs that stand on the clay and that the editors take for a slip of the scribe: << >>
+#   n     the word as it is written out in Akkadian (the normalization), entered for this edition from ARIo's own
+#         and corrected. It drives the sound. … stands where there is no word to read
+#   ref   the Oracc word, through which weft.akkadian reads ARIo's lemma
+#   end   kept: a name whose last short vowel is not dropped in the sound; mimation: a word whose last m is only the
+#         old case ending and is not said
+#
+# The cuneiform row is generated from t, with the brackets of t in it, so lost signs show as lost there too.
+# Six doubts that ARIo's web page marks with a query are missing from the word forms in its data file, and so from t:
+# 1.2 UTU?, 2.2 áš?, 2.8 ḫa-a-a-iṭ?, 23.20 ku?, 36.6 ib?, 40.15 i-na?. A note names them.
+work: cyrus-cylinder
+joiner: " "
+verify_in: sources/Q006653.json
+verify_strip: '(?m)^(?!\s*"frag": ").*$|^\s*"frag": "|",?$'
+sections:
+  - id: wrongs
+    title: "Lines 1-8: the misdeeds of Nabonidus"
+    first: 1
+    lines:
+      - tokens:   # line 1
+          - {t: "[i-nu", n: "inu", ref: Q006653.1.1}
+          - {t: "{d}AMAR].⸢UTU⸣", n: "Marduk", ref: Q006653.1.2}
+          - {t: "LUGAL", n: "šar", ref: Q006653.1.3}
+          - {t: "kiš-šat", n: "kiššat", ref: Q006653.1.4}
+          - {t: "AN-e", n: "šamê", ref: Q006653.1.5}
+          - {t: "u", n: "u", ref: Q006653.1.6}
+          - {t: "KI-tim", n: "erṣetim", ref: Q006653.1.7}
+          - {t: "x", n: "…", ref: Q006653.1.8}
+          - {t: "[...", n: "…", ref: Q006653.1.9}
+          - {t: "ša₂", n: "ša", ref: Q006653.1.10}
+          - {t: "ina]", n: "ina", ref: Q006653.1.11}
+          - {t: "x-si-šu₂", n: "…", ref: Q006653.1.12}
+          - {t: "u₂-nam-mu-[u₂", n: "unammû", ref: Q006653.1.13}
+          - {t: "...]", n: "…", ref: Q006653.1.14}
+          - {t: "x-ni-šu₂", n: "…", ref: Q006653.1.15}
+      - tokens:   # line 2
+          - {t: "[...", n: "…", ref: Q006653.2.1}
+          - {t: "ra-pa]-aš₂", n: "rapaš", ref: Q006653.2.2}
+          - {t: "uz-nam", n: "uznam", ref: Q006653.2.3, end: mimation}
+          - {t: "x", n: "…", ref: Q006653.2.4}
+          - {t: "x", n: "…", ref: Q006653.2.5}
+          - {t: "x", n: "…", ref: Q006653.2.6}
+          - {t: "[...", n: "…", ref: Q006653.2.7}
+          - {t: "ha-a-a-iṭ", n: "ḫāyiṭ", ref: Q006653.2.8}
+          - {t: "ki]-ib-ra-a-tim", n: "kibrātim", ref: Q006653.2.9}
+      - tokens:   # line 3
+          - {t: "[...", n: "…", ref: Q006653.3.1}
+          - {t: "ṣi-it]", n: "ṣīt", ref: Q006653.3.2}
+          - {t: "⸢lib₃-bi-šu⸣", n: "libbišu", ref: Q006653.3.3}
+          - {t: "GAL", n: "rabû", ref: Q006653.3.4}
+          - {t: "ma-ṭu-u₂", n: "maṭû", ref: Q006653.3.5}
+          - {t: "iš-šak-na", n: "iššakna", ref: Q006653.3.6}
+          - {t: "a-na", n: "ana", ref: Q006653.3.7}
+          - {t: "e-nu-tu", n: "enūtu", ref: Q006653.3.8}
+          - {t: "ma-ti-šu₂", n: "mātišu", ref: Q006653.3.9}
+      - tokens:   # line 4
+          - {t: "x", n: "…", ref: Q006653.4.1}
+          - {t: "[...]", n: "…", ref: Q006653.4.2}
+          - {t: "⸢tam-ši⸣-li", n: "tamšīli", ref: Q006653.4.3}
+          - {t: "u₂-ša-aš₂-ki-na", n: "ušaškina", ref: Q006653.4.4}
+          - {t: "ṣe-ru-šu-un", n: "ṣēruššun", ref: Q006653.4.5}
+      - tokens:   # line 5
+          - {t: "ta-am-ši-li", n: "tamšīli", ref: Q006653.5.1}
+          - {t: "e₂-sag-il₂", n: "Esagil", ref: Q006653.5.2}
+          - {t: "i-te-[pu-uš-ma", n: "ītepušma", ref: Q006653.5.3}
+          - {t: "...]-⸢tim⸣", n: "…", ref: Q006653.5.4}
+          - {t: "a-na", n: "ana", ref: Q006653.5.5}
+          - {t: "uri₂{ki}", n: "Uri", ref: Q006653.5.6}
+          - {t: "u₃", n: "u", ref: Q006653.5.7}
+          - {t: "si-it-ta-ti₃", n: "sittāti", ref: Q006653.5.8}
+          - {t: "ma-ha-za", n: "māḫāza", ref: Q006653.5.9}
+      - tokens:   # line 6
+          - {t: "pa-ra-aṣ", n: "paraṣ", ref: Q006653.6.1}
+          - {t: "la", n: "lā", ref: Q006653.6.2}
+          - {t: "si-ma-ti-šu-nu", n: "simātišunu", ref: Q006653.6.3}
+          - {t: "ta-[ak-li-im", n: "taklīm", ref: Q006653.6.4}
+          - {t: "la", n: "lā", ref: Q006653.6.5}
+          - {t: "me-si", n: "mesî", ref: Q006653.6.6}
+          - {t: "...", n: "…", ref: Q006653.6.7}
+          - {t: "la]", n: "lā", ref: Q006653.6.8}
+          - {t: "pa-lih", n: "pāliḫ", ref: Q006653.6.9}
+          - {t: "u₂-mi-ša-am-ma", n: "ūmišamma", ref: Q006653.6.10}
+          - {t: "id-de-ne₂-eb-bu-ub", n: "iddenebbub", ref: Q006653.6.11}
+          - {t: "u₃", n: "u", ref: Q006653.6.12}
+          - {t: "⸢a-na", n: "ana", ref: Q006653.6.13}
+          - {t: "ma-ag⸣-ri-tim", n: "magrītim", ref: Q006653.6.14}
+      - tokens:   # line 7
+          - {t: "sat-tuk-ku", n: "sattukku", ref: Q006653.7.1}
+          - {t: "u₂-šab-ṭi-li", n: "ušabṭili", ref: Q006653.7.2}
+          - {t: "u₂-⸢la⸣-[ap-pi-it", n: "ulappit", ref: Q006653.7.3}
+          - {t: "pel₂-lu-de-e", n: "pelludê", ref: Q006653.7.4}
+          - {t: "...", n: "…", ref: Q006653.7.5}
+          - {t: "iš]-tak-ka-an", n: "ištakkan", ref: Q006653.7.6}
+          - {t: "qe₂-reb", n: "qereb", ref: Q006653.7.7}
+          - {t: "ma-ha-zi", n: "māḫāzī", ref: Q006653.7.8}
+          - {t: "pa-la-ha", n: "palāḫa", ref: Q006653.7.9}
+          - {t: "{d}AMAR.UTU", n: "Marduk", ref: Q006653.7.10}
+          - {t: "LUGAL", n: "šar", ref: Q006653.7.11}
+          - {t: "DINGIR.MEŠ", n: "ilī", ref: Q006653.7.12}
+          - {t: "⸢ig-mur⸣", n: "igmur", ref: Q006653.7.13}
+          - {t: "kar-šu-uš-šu", n: "karšuššu", ref: Q006653.7.14}
+      - tokens:   # line 8
+          - {t: "le-mu-ut-ti", n: "lemutti", ref: Q006653.8.1}
+          - {t: "URU-šu", n: "ālišu", ref: Q006653.8.2}
+          - {t: "[i]-⸢te⸣-ne₂-ep-pu-⸢uš⸣", n: "īteneppuš", ref: Q006653.8.3}
+          - {t: "u₄-mi-ša-am-⸢ma⸣", n: "ūmišamma", ref: Q006653.8.4}
+          - {t: "x", n: "…", ref: Q006653.8.5}
+          - {t: "x", n: "…", ref: Q006653.8.6}
+          - {t: "[...]", n: "…", ref: Q006653.8.7}
+          - {t: "⸢UN⸣.MEŠ-šu₂", n: "nišīšu", ref: Q006653.8.8}
+          - {t: "i-na", n: "ina", ref: Q006653.8.9}
+          - {t: "ab-ša-a-ni", n: "abšāni", ref: Q006653.8.10}
+          - {t: "la", n: "lā", ref: Q006653.8.11}
+          - {t: "ta-ap-šu-uh₂-tim", n: "tapšuḫtim", ref: Q006653.8.12}
+          - {t: "u₂-hal-li-iq", n: "uḫalliq", ref: Q006653.8.13}
+          - {t: "kul-lat-si-in", n: "kullatsin", ref: Q006653.8.14}
+  - id: choice
+    title: "Lines 9-19: Marduk looks for a just king and finds Cyrus"
+    first: 9
+    lines:
+      - tokens:   # line 9
+          - {t: "a-na", n: "ana", ref: Q006653.9.1}
+          - {t: "ta-zi-im-ti-ši-na", n: "tazzimtišina", ref: Q006653.9.2}
+          - {t: "{d}EN.LIL₂", n: "Ellil", ref: Q006653.9.3}
+          - {t: "DINGIR.MEŠ", n: "ilī", ref: Q006653.9.4}
+          - {t: "ez-zi-iš", n: "ezziš", ref: Q006653.9.5}
+          - {t: "i-gu-ug-⸢ma⸣", n: "īgugma", ref: Q006653.9.6}
+          - {t: "[...]", n: "…", ref: Q006653.9.7}
+          - {t: "ki-su-ur₂-šu-un", n: "kisuršun", ref: Q006653.9.8}
+          - {t: "DINGIR.MEŠ", n: "ilū", ref: Q006653.9.9}
+          - {t: "a-ši-ib", n: "āšib", ref: Q006653.9.10}
+          - {t: "lib₃-bi-šu-nu", n: "libbišunu", ref: Q006653.9.11}
+          - {t: "i-zi-bu", n: "īzibū", ref: Q006653.9.12}
+          - {t: "at-⸢ma⸣-an-šu-un", n: "atmanšun", ref: Q006653.9.13}
+      - tokens:   # line 10
+          - {t: "i-na", n: "ina", ref: Q006653.10.1}
+          - {t: "ug-ga-ti-ša", n: "uggati ša", ref: Q006653.10.2}
+          - {t: "u₂-še-ri-bi", n: "ušēribi", ref: Q006653.10.3}
+          - {t: "a-na", n: "ana", ref: Q006653.10.4}
+          - {t: "qe₂-reb", n: "qereb", ref: Q006653.10.5}
+          - {t: "šu-an-na{ki}", n: "Šuanna", ref: Q006653.10.6, end: kept}
+          - {t: "{d}AMAR.UTU", n: "Marduk", ref: Q006653.10.7}
+          - {t: "⸢ti⸣-[iz-qa-ru", n: "tizqāru", ref: Q006653.10.8}
+          - {t: "{d}EN.LIL₂", n: "Ellil", ref: Q006653.10.9}
+          - {t: "DINGIR].⸢MEŠ⸣", n: "ilī", ref: Q006653.10.10}
+          - {t: "us-sa-ah-ra", n: "ussaḫra", ref: Q006653.10.11}
+          - {t: "a-na", n: "ana", ref: Q006653.10.12}
+          - {t: "nap-har", n: "napḫar", ref: Q006653.10.13}
+          - {t: "da-ad₂-mi", n: "dadmī", ref: Q006653.10.14}
+          - {t: "ša", n: "ša", ref: Q006653.10.15}
+          - {t: "in-na-du-u₂", n: "innadû", ref: Q006653.10.16}
+          - {t: "šu-bat-su-un", n: "šubatsun", ref: Q006653.10.17}
+      - tokens:   # line 11
+          - {t: "u₃", n: "u", ref: Q006653.11.1}
+          - {t: "UN.MEŠ", n: "nišī", ref: Q006653.11.2}
+          - {t: "KUR-šu-me-ri", n: "māt Šumeri", ref: Q006653.11.3}
+          - {t: "u₃", n: "u", ref: Q006653.11.4}
+          - {t: "URI{ki}", n: "Akkadî", ref: Q006653.11.5}
+          - {t: "ša", n: "ša", ref: Q006653.11.6}
+          - {t: "i-mu-u₂", n: "īmû", ref: Q006653.11.7}
+          - {t: "ša-lam-ta-aš₂", n: "šalamtaš", ref: Q006653.11.8}
+          - {t: "u₂-sa-⸢ah⸣-hi-ir", n: "usaḫḫir", ref: Q006653.11.9}
+          - {t: "ka-⸢bat⸣-[ta-aš₂]", n: "kabattaš", ref: Q006653.11.10}
+          - {t: "ir-ta-ši", n: "irtaši", ref: Q006653.11.11}
+          - {t: "ta-a-a-ra", n: "tayyāra", ref: Q006653.11.12}
+          - {t: "kul-lat", n: "kullat", ref: Q006653.11.13}
+          - {t: "ma-ta-a-ta", n: "mātāta", ref: Q006653.11.14}
+          - {t: "ka-li-ši-na", n: "kalîšina", ref: Q006653.11.15}
+          - {t: "i-hi-iṭ", n: "iḫīṭ", ref: Q006653.11.16}
+          - {t: "ib-re-e-ma", n: "ibrēma", ref: Q006653.11.17}
+      - tokens:   # line 12
+          - {t: "iš-te-eʾ-e-ma", n: "išteʾʾēma", ref: Q006653.12.1}
+          - {t: "ma-al-ki", n: "malki", ref: Q006653.12.2}
+          - {t: "i-ša₂-ru", n: "išaru", ref: Q006653.12.3}
+          - {t: "bi-bil", n: "bibil", ref: Q006653.12.4}
+          - {t: "lib₃-bi-ša", n: "libbiša", ref: Q006653.12.5}
+          - {t: "it-ta-ma-ah", n: "ittamaḫ", ref: Q006653.12.6}
+          - {t: "qa-tu-uš-šu", n: "qātuššu", ref: Q006653.12.7}
+          - {t: "{m}ku-ra-aš₂", n: "Kuraš", ref: Q006653.12.8}
+          - {t: "LUGAL", n: "šar", ref: Q006653.12.9}
+          - {t: "{uru}an-ša-an", n: "Anšan", ref: Q006653.12.10}
+          - {t: "it-ta-bi", n: "ittabi", ref: Q006653.12.11}
+          - {t: "ni-bi-it-su", n: "nibītsu", ref: Q006653.12.12}
+          - {t: "a-na", n: "ana", ref: Q006653.12.13}
+          - {t: "ma-li-ku-tim", n: "malikūtim", ref: Q006653.12.14}
+          - {t: "kul-la-ta", n: "kullata", ref: Q006653.12.15}
+          - {t: "nap-har", n: "napḫar", ref: Q006653.12.16}
+          - {t: "iz-zak-ra", n: "izzakra", ref: Q006653.12.17}
+          - {t: "šu-⸢um-šu₂⸣", n: "šumšu", ref: Q006653.12.18}
+      - tokens:   # line 13
+          - {t: "{kur}qu-ti-i", n: "Qutî", ref: Q006653.13.1}
+          - {t: "gi-mir", n: "gimir", ref: Q006653.13.2}
+          - {t: "um-man-man-da", n: "Umman-manda", ref: Q006653.13.3, end: kept}
+          - {t: "u₂-ka-an-ni-ša", n: "ukanniša", ref: Q006653.13.4}
+          - {t: "a-na", n: "ana", ref: Q006653.13.5}
+          - {t: "še-pi-šu", n: "šēpīšu", ref: Q006653.13.6}
+          - {t: "UN.MEŠ", n: "nišī", ref: Q006653.13.7}
+          - {t: "ṣal-mat", n: "ṣalmāt", ref: Q006653.13.8}
+          - {t: "SAG.DU", n: "qaqqadi", ref: Q006653.13.9}
+          - {t: "ša", n: "ša", ref: Q006653.13.10}
+          - {t: "u₂-ša-ak-ši-du", n: "ušakšidu", ref: Q006653.13.11}
+          - {t: "qa-ta-a-šu₂", n: "qātāšu", ref: Q006653.13.12}
+      - tokens:   # line 14
+          - {t: "i-na", n: "ina", ref: Q006653.14.1}
+          - {t: "ki-it-tim", n: "kittim", ref: Q006653.14.2}
+          - {t: "u₃", n: "u", ref: Q006653.14.3}
+          - {t: "mi-ša₂-ru", n: "mīšaru", ref: Q006653.14.4}
+          - {t: "iš-te-ne₂-eʾ-e-ši-na-a-tim", n: "išteneʾʾešinātim", ref: Q006653.14.5}
+          - {t: "{d}AMAR.UTU", n: "Marduk", ref: Q006653.14.6}
+          - {t: "EN", n: "bēlu", ref: Q006653.14.7}
+          - {t: "GAL", n: "rabû", ref: Q006653.14.8}
+          - {t: "ta-ru-u₂", n: "tārû", ref: Q006653.14.9}
+          - {t: "UN.MEŠ-šu₂", n: "nišīšu", ref: Q006653.14.10}
+          - {t: "ep-še-e-ti-ša", n: "epšētiša", ref: Q006653.14.11}
+          - {t: "dam-qa-a-ta", n: "damqāta", ref: Q006653.14.12}
+          - {t: "u₃", n: "u", ref: Q006653.14.13}
+          - {t: "lib₃-ba-šu", n: "libbašu", ref: Q006653.14.14}
+          - {t: "i-ša-ra", n: "išara", ref: Q006653.14.15}
+          - {t: "ha-di-iš", n: "ḫadîš", ref: Q006653.14.16}
+          - {t: "ip-pa-li-⸢is⸣", n: "ippalis", ref: Q006653.14.17}
+      - tokens:   # line 15
+          - {t: "a-na", n: "ana", ref: Q006653.15.1}
+          - {t: "URU-šu", n: "ālišu", ref: Q006653.15.2}
+          - {t: "KA₂.DINGIR.MEŠ{ki}", n: "Bābili", ref: Q006653.15.3}
+          - {t: "a-la-ak-šu", n: "alākšu", ref: Q006653.15.4}
+          - {t: "iq-bi", n: "iqbi", ref: Q006653.15.5}
+          - {t: "u₂-ša-aṣ-bi-it-su-ma", n: "ušaṣbitsuma", ref: Q006653.15.6}
+          - {t: "har-ra-nu", n: "ḫarrānu", ref: Q006653.15.7}
+          - {t: "TIN.TIR{ki}", n: "Bābili", ref: Q006653.15.8}
+          - {t: "ki-ma", n: "kīma", ref: Q006653.15.9}
+          - {t: "ib-ri", n: "ibri", ref: Q006653.15.10}
+          - {t: "u₃", n: "u", ref: Q006653.15.11}
+          - {t: "tap-pe-e", n: "tappê", ref: Q006653.15.12}
+          - {t: "it-tal-la-ka", n: "ittallaka", ref: Q006653.15.13}
+          - {t: "i-da-a-šu", n: "idāšu", ref: Q006653.15.14}
+      - tokens:   # line 16
+          - {t: "um-ma-ni-šu", n: "ummānīšu", ref: Q006653.16.1}
+          - {t: "rap-ša-a-tim", n: "rapšātim", ref: Q006653.16.2}
+          - {t: "ša", n: "ša", ref: Q006653.16.3}
+          - {t: "ki-ma", n: "kīma", ref: Q006653.16.4}
+          - {t: "me-e", n: "mê", ref: Q006653.16.5}
+          - {t: "ID₂", n: "nāri", ref: Q006653.16.6}
+          - {t: "la", n: "lā", ref: Q006653.16.7}
+          - {t: "u₂-ta-ad-du-u₂", n: "ūtaddû", ref: Q006653.16.8}
+          - {t: "ni-ba-šu-un", n: "nībašun", ref: Q006653.16.9}
+          - {t: "{giš}TUKUL.MEŠ-šu-nu", n: "kakkīšunu", ref: Q006653.16.10}
+          - {t: "ṣa-an-du-ma", n: "ṣandūma", ref: Q006653.16.11}
+          - {t: "i-ša-ad-di-ha", n: "išaddiḫā", ref: Q006653.16.12}
+          - {t: "i-da-a-šu", n: "idāšu", ref: Q006653.16.13}
+      - tokens:   # line 17
+          - {t: "ba-lu", n: "balu", ref: Q006653.17.1}
+          - {t: "qab-li", n: "qabli", ref: Q006653.17.2}
+          - {t: "u₃", n: "u", ref: Q006653.17.3}
+          - {t: "ta-ha-zi", n: "tāḫāzi", ref: Q006653.17.4}
+          - {t: "u₂-še-ri-ba-aš₂", n: "ušēribaš", ref: Q006653.17.5}
+          - {t: "qe₂-reb", n: "qereb", ref: Q006653.17.6}
+          - {t: "šu-an-na{ki}", n: "Šuanna", ref: Q006653.17.7, end: kept}
+          - {t: "URU-šu", n: "ālšu", ref: Q006653.17.8}
+          - {t: "KA₂.DINGIR.MEŠ{ki}", n: "Bābili", ref: Q006653.17.9}
+          - {t: "i-ṭi-ir", n: "īṭir", ref: Q006653.17.10}
+          - {t: "i-na", n: "ina", ref: Q006653.17.11}
+          - {t: "šap-ša-qi₂", n: "šapšāqi", ref: Q006653.17.12}
+          - {t: "{m}{d}AG-NI₂.TUKU", n: "Nabû-naʾid", ref: Q006653.17.13}
+          - {t: "LUGAL", n: "šarra", ref: Q006653.17.14}
+          - {t: "la", n: "lā", ref: Q006653.17.15}
+          - {t: "pa-li-hi-šu", n: "pāliḫišu", ref: Q006653.17.16}
+          - {t: "u₂-ma-al-la-a", n: "umallâ", ref: Q006653.17.17}
+          - {t: "qa-tu-uš-šu₂", n: "qātuššu", ref: Q006653.17.18}
+      - tokens:   # line 18
+          - {t: "UN.MEŠ", n: "nišū", ref: Q006653.18.1}
+          - {t: "TIN.TIR{ki}", n: "Bābili", ref: Q006653.18.2}
+          - {t: "ka-li-šu-nu", n: "kalîšunu", ref: Q006653.18.3}
+          - {t: "nap-har", n: "napḫar", ref: Q006653.18.4}
+          - {t: "KUR-šu-me-ri", n: "māt Šumeri", ref: Q006653.18.5}
+          - {t: "u", n: "u", ref: Q006653.18.6}
+          - {t: "URI{ki}", n: "Akkadî", ref: Q006653.18.7}
+          - {t: "ru-be₂-e", n: "rubê", ref: Q006653.18.8}
+          - {t: "u₃", n: "u", ref: Q006653.18.9}
+          - {t: "šak-ka-nak-ka", n: "šakkanakka", ref: Q006653.18.10}
+          - {t: "ša-pal-šu", n: "šapalšu", ref: Q006653.18.11}
+          - {t: "ik-mi-sa", n: "ikmisā", ref: Q006653.18.12}
+          - {t: "u₂-na-aš₂-ši-qu", n: "unaššiqū", ref: Q006653.18.13}
+          - {t: "še-pu-uš-šu", n: "šēpuššu", ref: Q006653.18.14}
+          - {t: "ih-du-u₂", n: "iḫdû", ref: Q006653.18.15}
+          - {t: "a-na", n: "ana", ref: Q006653.18.16}
+          - {t: "LUGAL-u₂-ti-šu₂", n: "šarrūtišu", ref: Q006653.18.17}
+          - {t: "im-mi-ru", n: "immirū", ref: Q006653.18.18}
+          - {t: "pa-nu-uš-šu₂-un", n: "pānuššun", ref: Q006653.18.19}
+      - tokens:   # line 19
+          - {t: "be-lu", n: "bēlu", ref: Q006653.19.1}
+          - {t: "ša", n: "ša", ref: Q006653.19.2}
+          - {t: "i-na", n: "ina", ref: Q006653.19.3}
+          - {t: "tu-kul-ti-ša", n: "tukultiša", ref: Q006653.19.4}
+          - {t: "u₂-bal-li-ṭu", n: "uballiṭu", ref: Q006653.19.5}
+          - {t: "mi-tu-ta-an", n: "mītūtān", ref: Q006653.19.6}
+          - {t: "i-na", n: "ina", ref: Q006653.19.7}
+          - {t: "pu-uš-qu", n: "pušqu", ref: Q006653.19.8}
+          - {t: "u₃", n: "u", ref: Q006653.19.9}
+          - {t: "u₂-de-e", n: "ūdê", ref: Q006653.19.10}
+          - {t: "ig-mi-lu", n: "igmilu", ref: Q006653.19.11}
+          - {t: "kul-la-ta-an", n: "kullatān", ref: Q006653.19.12}
+          - {t: "ṭa-bi-iš", n: "ṭābiš", ref: Q006653.19.13}
+          - {t: "ik-ta-ar-ra-bu-šu", n: "iktarrabūšu", ref: Q006653.19.14}
+          - {t: "iš-tam-ma-ru", n: "ištammarū", ref: Q006653.19.15}
+          - {t: "zi-ki-ir-šu", n: "zikiršu", ref: Q006653.19.16}
+  - id: cyrus
+    title: "Lines 20-28: Cyrus speaks; he enters Babylon in peace"
+    first: 20
+    lines:
+      - tokens:   # line 20
+          - {t: "a-na-ku", n: "anāku", ref: Q006653.20.1}
+          - {t: "{m}ku-ra-aš₂", n: "Kuraš", ref: Q006653.20.2}
+          - {t: "LUGAL", n: "šar", ref: Q006653.20.3}
+          - {t: "kiš-šat", n: "kiššat", ref: Q006653.20.4}
+          - {t: "LUGAL", n: "šarru", ref: Q006653.20.5}
+          - {t: "GAL", n: "rabû", ref: Q006653.20.6}
+          - {t: "LUGAL", n: "šarru", ref: Q006653.20.7}
+          - {t: "dan-nu", n: "dannu", ref: Q006653.20.8}
+          - {t: "LUGAL", n: "šar", ref: Q006653.20.9}
+          - {t: "TIN.TIR{ki}", n: "Bābili", ref: Q006653.20.10}
+          - {t: "LUGAL", n: "šar", ref: Q006653.20.11}
+          - {t: "KUR-šu-me-ri", n: "māt Šumeri", ref: Q006653.20.12}
+          - {t: "u₃", n: "u", ref: Q006653.20.13}
+          - {t: "ak-ka-di-i", n: "Akkadî", ref: Q006653.20.14}
+          - {t: "LUGAL", n: "šar", ref: Q006653.20.15}
+          - {t: "kib-ra-a-ti", n: "kibrāti", ref: Q006653.20.16}
+          - {t: "er-be₂-et-tim", n: "erbettim", ref: Q006653.20.17}
+      - tokens:   # line 21
+          - {t: "DUMU", n: "mār", ref: Q006653.21.1}
+          - {t: "{m}ka-am-bu-zi-ia", n: "Kambuziya", ref: Q006653.21.2}
+          - {t: "LUGAL", n: "šarri", ref: Q006653.21.3}
+          - {t: "GAL", n: "rabî", ref: Q006653.21.4}
+          - {t: "LUGAL", n: "šar", ref: Q006653.21.5}
+          - {t: "{uru}an-ša-an", n: "Anšan", ref: Q006653.21.6}
+          - {t: "DUMU", n: "mār", ref: Q006653.21.7}
+          - {t: "DUMU", n: "mār", ref: Q006653.21.8}
+          - {t: "{m}ku-ra-aš₂", n: "Kuraš", ref: Q006653.21.9}
+          - {t: "LUGAL", n: "šarri", ref: Q006653.21.10}
+          - {t: "GAL", n: "rabî", ref: Q006653.21.11}
+          - {t: "⸢LUGAL", n: "šar", ref: Q006653.21.12}
+          - {t: "{uru⸣}an-ša-an", n: "Anšan", ref: Q006653.21.13}
+          - {t: "ŠA₃.BAL.BAL", n: "līplīp", ref: Q006653.21.14}
+          - {t: "{m}ši-iš-pi-iš", n: "Šišpiš", ref: Q006653.21.15}
+          - {t: "LUGAL", n: "šarri", ref: Q006653.21.16}
+          - {t: "GAL", n: "rabî", ref: Q006653.21.17}
+          - {t: "LUGAL", n: "šar", ref: Q006653.21.18}
+          - {t: "{uru}an-ša₂-an", n: "Anšan", ref: Q006653.21.19}
+      - tokens:   # line 22
+          - {t: "NUMUN", n: "zēru", ref: Q006653.22.1}
+          - {t: "da-ru-u₂", n: "dārû", ref: Q006653.22.2}
+          - {t: "ša", n: "ša", ref: Q006653.22.3}
+          - {t: "LUGAL-u₂-tu", n: "šarrūtu", ref: Q006653.22.4}
+          - {t: "ša", n: "ša", ref: Q006653.22.5}
+          - {t: "{d}EN", n: "Bēl", ref: Q006653.22.6}
+          - {t: "u", n: "u", ref: Q006653.22.7}
+          - {t: "{d}AG", n: "Nabû", ref: Q006653.22.8}
+          - {t: "ir-a-mu", n: "irāmū", ref: Q006653.22.9}
+          - {t: "pa-la-a-šu", n: "palâšu", ref: Q006653.22.10}
+          - {t: "a-na", n: "ana", ref: Q006653.22.11}
+          - {t: "ṭu-ub", n: "ṭūb", ref: Q006653.22.12}
+          - {t: "lib₃-bi-šu₂-nu", n: "libbišunu", ref: Q006653.22.13}
+          - {t: "ih-ši-ha", n: "iḫšiḫā", ref: Q006653.22.14}
+          - {t: "⸢LUGAL⸣-ut-su", n: "šarrūtsu", ref: Q006653.22.15}
+          - {t: "e-nu-ma", n: "enūma", ref: Q006653.22.16}
+          - {t: "a-⸢na", n: "ana", ref: Q006653.22.17}
+          - {t: "qe₂⸣-reb", n: "qereb", ref: Q006653.22.18}
+          - {t: "TIN.TIR{ki}", n: "Bābili", ref: Q006653.22.19}
+          - {t: "e-ru-bu", n: "ērubu", ref: Q006653.22.20}
+          - {t: "sa-li-mi-iš", n: "salīmiš", ref: Q006653.22.21}
+      - tokens:   # line 23
+          - {t: "i-na", n: "ina", ref: Q006653.23.1}
+          - {t: "ul-ṣi", n: "ulṣi", ref: Q006653.23.2}
+          - {t: "u₃", n: "u", ref: Q006653.23.3}
+          - {t: "ri-ša-a-tim", n: "rīšātim", ref: Q006653.23.4}
+          - {t: "i-na", n: "ina", ref: Q006653.23.5}
+          - {t: "E₂.GAL", n: "ēkal", ref: Q006653.23.6}
+          - {t: "ma-al-ki", n: "malki", ref: Q006653.23.7}
+          - {t: "ar-ma-a", n: "armâ", ref: Q006653.23.8}
+          - {t: "šu-bat", n: "šubat", ref: Q006653.23.9}
+          - {t: "be-lu-tu₂", n: "bēlūtu", ref: Q006653.23.10}
+          - {t: "{d}AMAR.UTU", n: "Marduk", ref: Q006653.23.11}
+          - {t: "EN", n: "bēlu", ref: Q006653.23.12}
+          - {t: "GAL", n: "rabû", ref: Q006653.23.13}
+          - {t: "lib₃-bi", n: "libbi", ref: Q006653.23.14}
+          - {t: "ri-it-pa-šu", n: "ritpāšu", ref: Q006653.23.15}
+          - {t: "ša", n: "ša", ref: Q006653.23.16}
+          - {t: "ra-⸢im⸣", n: "rāʾim", ref: Q006653.23.17}
+          - {t: "TIN.TIR{ki}", n: "Bābili", ref: Q006653.23.18}
+          - {t: "ši-⸢ma-a-tiš", n: "šīmātiš", ref: Q006653.23.19}
+          - {t: "iš-ku-na⸣-an-ni-ma", n: "iškunannima", ref: Q006653.23.20}
+          - {t: "u₄-mi-šam", n: "ūmišam", ref: Q006653.23.21}
+          - {t: "a-še-eʾ-a", n: "ašeʾʾa", ref: Q006653.23.22}
+          - {t: "pa-la-⸢ah⸣-šu₂", n: "palāḫšu", ref: Q006653.23.23}
+      - tokens:   # line 24
+          - {t: "um-ma-ni-ia", n: "ummānīya", ref: Q006653.24.1}
+          - {t: "rap-ša-tim", n: "rapšātim", ref: Q006653.24.2}
+          - {t: "i-na", n: "ina", ref: Q006653.24.3}
+          - {t: "qe₂-reb", n: "qereb", ref: Q006653.24.4}
+          - {t: "TIN.TIR{ki}", n: "Bābili", ref: Q006653.24.5}
+          - {t: "i-ša-ad-di-ha", n: "išaddiḫā", ref: Q006653.24.6}
+          - {t: "šu-ul-ma-niš", n: "šulmāniš", ref: Q006653.24.7}
+          - {t: "nap-har", n: "napḫar", ref: Q006653.24.8}
+          - {t: "⸢KUR⸣-[šu-me-ri]", n: "māt Šumeri", ref: Q006653.24.9}
+          - {t: "⸢u₃⸣", n: "u", ref: Q006653.24.10}
+          - {t: "URI{ki}", n: "Akkadî", ref: Q006653.24.11}
+          - {t: "mu-gal-⸢li⸣-tim", n: "mugallitim", ref: Q006653.24.12}
+          - {t: "ul", n: "ul", ref: Q006653.24.13}
+          - {t: "u₂-šar-ši", n: "ušarši", ref: Q006653.24.14}
+      - tokens:   # line 25
+          - {t: "⸢URU{ki⸣}", n: "āl", ref: Q006653.25.1}
+          - {t: "KA₂.DINGIR.RA{ki}", n: "Bābili", ref: Q006653.25.2}
+          - {t: "u₃", n: "u", ref: Q006653.25.3}
+          - {t: "kul-lat", n: "kullat", ref: Q006653.25.4}
+          - {t: "ma-ha-zi-šu", n: "māḫāzīšu", ref: Q006653.25.5}
+          - {t: "i-na", n: "ina", ref: Q006653.25.6}
+          - {t: "ša-li-im-tim", n: "šalimtim", ref: Q006653.25.7}
+          - {t: "aš₂-te-eʾ-e", n: "ašteʾʾe", ref: Q006653.25.8}
+          - {t: "DUMU.MEŠ", n: "mārī", ref: Q006653.25.9}
+          - {t: "TIN.TIR{[ki}", n: "Bābili", ref: Q006653.25.10}
+          - {t: "...]", n: "…", ref: Q006653.25.11}
+          - {t: "⸢ša⸣", n: "ša", ref: Q006653.25.12}
+          - {t: "ki-ma", n: "kīma", ref: Q006653.25.13}
+          - {t: "la", n: "lā", ref: Q006653.25.14}
+          - {t: "lib₃-[bi]", n: "libbi", ref: Q006653.25.15}
+          - {t: "⸢DINGIR⸣-ma", n: "ilima", ref: Q006653.25.16}
+          - {t: "ab-ša₂-a-ni", n: "abšāni", ref: Q006653.25.17}
+          - {t: "la", n: "lā", ref: Q006653.25.18}
+          - {t: "si-ma-ti-šu₂-nu", n: "simātišunu", ref: Q006653.25.19}
+          - {t: "šu-ziz-⸢zu⸣", n: "šuzizzū", ref: Q006653.25.20}
+      - tokens:   # line 26
+          - {t: "an-hu-ut-su-un", n: "anḫūtsun", ref: Q006653.26.1}
+          - {t: "u₂-pa-aš₂-ši-ha", n: "upaššiḫa", ref: Q006653.26.2}
+          - {t: "u₂-ša-ap-ṭi-ir", n: "ušapṭir", ref: Q006653.26.3}
+          - {t: "sa-ar-ma-šu-nu", n: "sarmāšunu", ref: Q006653.26.4}
+          - {t: "a-na", n: "ana", ref: Q006653.26.5}
+          - {t: "ep-še-e-ti-[ia", n: "epšētiya", ref: Q006653.26.6}
+          - {t: "dam-qa-a-ti]", n: "damqāti", ref: Q006653.26.7}
+          - {t: "{d}AMAR.UTU", n: "Marduk", ref: Q006653.26.8}
+          - {t: "EN", n: "bēlu", ref: Q006653.26.9}
+          - {t: "⸢GAL⸣-u₂", n: "rabû", ref: Q006653.26.10}
+          - {t: "ih-de-e-ma", n: "iḫdēma", ref: Q006653.26.11}
+      - tokens:   # line 27
+          - {t: "a-na", n: "ana", ref: Q006653.27.1}
+          - {t: "ia-a-ti", n: "yâti", ref: Q006653.27.2}
+          - {t: "{m}ku-ra-aš₂", n: "Kuraš", ref: Q006653.27.3}
+          - {t: "LUGAL", n: "šarri", ref: Q006653.27.4}
+          - {t: "pa-li-ih-šu", n: "pāliḫšu", ref: Q006653.27.5}
+          - {t: "u₃", n: "u", ref: Q006653.27.6}
+          - {t: "{m}ka-am-bu-zi-ia", n: "Kambuziya", ref: Q006653.27.7}
+          - {t: "DUMU", n: "māri", ref: Q006653.27.8}
+          - {t: "ṣi-it", n: "ṣīt", ref: Q006653.27.9}
+          - {t: "lib₃-bi-[ia", n: "libbiya", ref: Q006653.27.10}
+          - {t: "u₃", n: "u", ref: Q006653.27.11}
+          - {t: "a]-⸢na⸣", n: "ana", ref: Q006653.27.12}
+          - {t: "nap-⸢har⸣", n: "napḫar", ref: Q006653.27.13}
+          - {t: "um-ma-ni-ia", n: "ummānīya", ref: Q006653.27.14}
+      - tokens:   # line 28
+          - {t: "da-am-qi₂-iš", n: "damqiš", ref: Q006653.28.1}
+          - {t: "ik-ru-ub-ma", n: "ikrubma", ref: Q006653.28.2}
+          - {t: "i-na", n: "ina", ref: Q006653.28.3}
+          - {t: "ša₂-lim-tim", n: "šalimtim", ref: Q006653.28.4}
+          - {t: "ma-har-ša", n: "maḫarša", ref: Q006653.28.5}
+          - {t: "ṭa-bi-iš", n: "ṭābiš", ref: Q006653.28.6}
+          - {t: "ni-it-⸢ta⸣-[al-la-ak", n: "nittallak", ref: Q006653.28.7}
+          - {t: "i-na", n: "ina", ref: Q006653.28.8}
+          - {t: "qi₂-bi-ti-šu₂]", n: "qibītišu", ref: Q006653.28.9}
+          - {t: "ṣir-ti", n: "ṣīrti", ref: Q006653.28.10}
+          - {t: "nap-har", n: "napḫar", ref: Q006653.28.11}
+          - {t: "LUGAL", n: "šarrī", ref: Q006653.28.12}
+          - {t: "a-ši-ib", n: "āšib", ref: Q006653.28.13}
+          - {t: "BARA₂.MEŠ", n: "parakkī", ref: Q006653.28.14}
+  - id: gods
+    title: "Lines 29-36: tribute, and the gods and people sent home"
+    first: 29
+    lines:
+      - tokens:   # line 29
+          - {t: "ša", n: "ša", ref: Q006653.29.1}
+          - {t: "ka-li-iš", n: "kalîš", ref: Q006653.29.2}
+          - {t: "kib-ra-a-ta", n: "kibrāta", ref: Q006653.29.3}
+          - {t: "iš-tu", n: "ištu", ref: Q006653.29.4}
+          - {t: "tam-tim", n: "tâmtim", ref: Q006653.29.5}
+          - {t: "e-li-tim", n: "elītim", ref: Q006653.29.6}
+          - {t: "a-di", n: "adi", ref: Q006653.29.7}
+          - {t: "tam-tim", n: "tâmtim", ref: Q006653.29.8}
+          - {t: "šap-li-tim", n: "šaplītim", ref: Q006653.29.9}
+          - {t: "a-ši-ib", n: "āšib", ref: Q006653.29.10}
+          - {t: "⸢na⸣-[gi-i", n: "nagî", ref: Q006653.29.11}
+          - {t: "ne₂-su-tim]", n: "nesûtim", ref: Q006653.29.12}
+          - {t: "LUGAL.MEŠ", n: "šarrū", ref: Q006653.29.13}
+          - {t: "KUR", n: "māt", ref: Q006653.29.14}
+          - {t: "a-mur-ri-i", n: "Amurrî", ref: Q006653.29.15}
+          - {t: "a-ši-ib", n: "āšib", ref: Q006653.29.16}
+          - {t: "kuš-ta-ri", n: "kuštārī", ref: Q006653.29.17}
+          - {t: "ka-li-šu₂-un", n: "kalîšun", ref: Q006653.29.18}
+      - tokens:   # line 30
+          - {t: "bi-lat-su-nu", n: "bilatsunu", ref: Q006653.30.1}
+          - {t: "ka-bi-it-tim", n: "kabittim", ref: Q006653.30.2}
+          - {t: "u₂-bi-lu-nim-ma", n: "ūbilūnimma", ref: Q006653.30.3}
+          - {t: "qe₂-er-ba", n: "qerba", ref: Q006653.30.4}
+          - {t: "šu-an-na{ki}", n: "Šuanna", ref: Q006653.30.5, end: kept}
+          - {t: "u₂-na-aš₂-ši-qu", n: "unaššiqū", ref: Q006653.30.6}
+          - {t: "še-pu-u₂-a", n: "šēpūya", ref: Q006653.30.7}
+          - {t: "iš-tu", n: "ištu", ref: Q006653.30.8}
+          - {t: "[šu-an-na]{⸢ki⸣}", n: "Šuanna", ref: Q006653.30.9, end: kept}
+          - {t: "a-di", n: "adi", ref: Q006653.30.10}
+          - {t: "{uru}aš-šur{ki}", n: "Aššur", ref: Q006653.30.11}
+          - {t: "u₃", n: "u", ref: Q006653.30.12}
+          - {t: "MUŠ₃.EREN{ki}", n: "Šušan", ref: Q006653.30.13}
+      - tokens:   # line 31
+          - {t: "a-ka₃-de₃{ki}", n: "Akkade", ref: Q006653.31.1, end: kept}
+          - {t: "{kur}eš₃-nu-nak", n: "Ešnunnak", ref: Q006653.31.2}
+          - {t: "{uru}za-am-ba-an", n: "Zamban", ref: Q006653.31.3}
+          - {t: "{uru}me-tur₂-nu", n: "Mê-Turnu", ref: Q006653.31.4}
+          - {t: "BAD₃.DINGIR{ki}", n: "Dēri", ref: Q006653.31.5}
+          - {t: "a-di", n: "adi", ref: Q006653.31.6}
+          - {t: "pa-aṭ", n: "pāṭ", ref: Q006653.31.7}
+          - {t: "{kur}qu-ti-i", n: "Qutî", ref: Q006653.31.8}
+          - {t: "ma-ha-⸢za⸣", n: "māḫāza", ref: Q006653.31.9}
+          - {t: "[e]-⸢ber⸣-ti", n: "eberti", ref: Q006653.31.10}
+          - {t: "{id₂}IDIGNA", n: "Idiqlat", ref: Q006653.31.11}
+          - {t: "ša", n: "ša", ref: Q006653.31.12}
+          - {t: "iš-tu", n: "ištu", ref: Q006653.31.13}
+          - {t: "pa-na-ma", n: "pānāma", ref: Q006653.31.14}
+          - {t: "na-du-u₂", n: "nadû", ref: Q006653.31.15}
+          - {t: "šu-bat-su-un", n: "šubatsun", ref: Q006653.31.16}
+      - tokens:   # line 32
+          - {t: "DINGIR.MEŠ", n: "ilī", ref: Q006653.32.1}
+          - {t: "a-ši-ib", n: "āšib", ref: Q006653.32.2}
+          - {t: "lib₃-bi-šu₂-nu", n: "libbišunu", ref: Q006653.32.3}
+          - {t: "a-na", n: "ana", ref: Q006653.32.4}
+          - {t: "aš₂-ri-šu-nu", n: "ašrišunu", ref: Q006653.32.5}
+          - {t: "u₂-ter-ma", n: "utērma", ref: Q006653.32.6}
+          - {t: "u₂-šar-ma-a", n: "ušarmâ", ref: Q006653.32.7}
+          - {t: "šu-bat", n: "šubat", ref: Q006653.32.8}
+          - {t: "da-ri₂-a-ta", n: "dāriāta", ref: Q006653.32.9}
+          - {t: "kul-lat", n: "kullat", ref: Q006653.32.10}
+          - {t: "UN.MEŠ-šu₂-nu", n: "nišīšunu", ref: Q006653.32.11}
+          - {t: "u₂-pa-ah-hi-ra-am-ma", n: "upaḫḫiramma", ref: Q006653.32.12}
+          - {t: "u₂-te-er", n: "utēr", ref: Q006653.32.13}
+          - {t: "da-ad₂-mi-šu₂-un", n: "dadmīšun", ref: Q006653.32.14}
+      - tokens:   # line 33
+          - {t: "u₃", n: "u", ref: Q006653.33.1}
+          - {t: "DINGIR.MEŠ", n: "ilī", ref: Q006653.33.2}
+          - {t: "KUR-šu-me-ri", n: "māt Šumeri", ref: Q006653.33.3}
+          - {t: "u₃", n: "u", ref: Q006653.33.4}
+          - {t: "URI{ki}", n: "Akkadî", ref: Q006653.33.5}
+          - {t: "ša", n: "ša", ref: Q006653.33.6}
+          - {t: "{m}{d}AG-NI₂.TUKU", n: "Nabû-naʾid", ref: Q006653.33.7}
+          - {t: "a-na", n: "ana", ref: Q006653.33.8}
+          - {t: "ug-ga-ti₃", n: "uggati", ref: Q006653.33.9}
+          - {t: "EN", n: "bēl", ref: Q006653.33.10}
+          - {t: "DINGIR.MEŠ", n: "ilī", ref: Q006653.33.11}
+          - {t: "u₂-še-ri-bi", n: "ušēribi", ref: Q006653.33.12}
+          - {t: "a-na", n: "ana", ref: Q006653.33.13}
+          - {t: "qe₂-reb", n: "qereb", ref: Q006653.33.14}
+          - {t: "šu-an-na{ki}", n: "Šuanna", ref: Q006653.33.15, end: kept}
+          - {t: "i-na", n: "ina", ref: Q006653.33.16}
+          - {t: "qi₂-bi-ti", n: "qibīti", ref: Q006653.33.17}
+          - {t: "{d}AMAR.UTU", n: "Marduk", ref: Q006653.33.18}
+          - {t: "EN", n: "bēli", ref: Q006653.33.19}
+          - {t: "GAL", n: "rabî", ref: Q006653.33.20}
+          - {t: "i-na", n: "ina", ref: Q006653.33.21}
+          - {t: "ša-li-im-tim", n: "šalimtim", ref: Q006653.33.22}
+      - tokens:   # line 34
+          - {t: "i-na", n: "ina", ref: Q006653.34.1}
+          - {t: "maš-ta-ki-šu-nu", n: "maštakišunu", ref: Q006653.34.2}
+          - {t: "u₂-še-ši-ib", n: "ušēšib", ref: Q006653.34.3}
+          - {t: "šu-ba-at", n: "šubat", ref: Q006653.34.4}
+          - {t: "ṭu-ub", n: "ṭūb", ref: Q006653.34.5}
+          - {t: "lib₃-bi", n: "libbi", ref: Q006653.34.6, p: "<<ut>>"}
+          - {t: "kul-la-ta", n: "kullata", ref: Q006653.34.7}
+          - {t: "DINGIR.MEŠ", n: "ilī", ref: Q006653.34.8}
+          - {t: "ša", n: "ša", ref: Q006653.34.9}
+          - {t: "u₂-še-ri-bi", n: "ušēribi", ref: Q006653.34.10}
+          - {t: "a-na", n: "ana", ref: Q006653.34.11}
+          - {t: "qe₂-er-bi", n: "qerbi", ref: Q006653.34.12}
+          - {t: "ma-ha-zi-šu-un", n: "māḫāzīšun", ref: Q006653.34.13}
+      - tokens:   # line 35
+          - {t: "u₄-mi-ša-am", n: "ūmišam", ref: Q006653.35.1}
+          - {t: "ma-har", n: "maḫar", ref: Q006653.35.2}
+          - {t: "{d}EN", n: "Bēl", ref: Q006653.35.3}
+          - {t: "u₃", n: "u", ref: Q006653.35.4}
+          - {t: "{d}AG", n: "Nabû", ref: Q006653.35.5}
+          - {t: "ša", n: "ša", ref: Q006653.35.6}
+          - {t: "a-ra-ku", n: "arāku", ref: Q006653.35.7}
+          - {t: "UD.MEŠ-ia", n: "ūmēya", ref: Q006653.35.8}
+          - {t: "li-ta-mu-u₂", n: "lītamû", ref: Q006653.35.9}
+          - {t: "lit-taz-ka-ru", n: "littazkarū", ref: Q006653.35.10}
+          - {t: "a-ma-a-ta", n: "amâta", ref: Q006653.35.11}
+          - {t: "du-un-qi₂-ia", n: "dunqiya", ref: Q006653.35.12}
+          - {t: "u₃", n: "u", ref: Q006653.35.13}
+          - {t: "a-na", n: "ana", ref: Q006653.35.14}
+          - {t: "{d}AMAR.UTU", n: "Marduk", ref: Q006653.35.15}
+          - {t: "EN-ia", n: "bēliya", ref: Q006653.35.16}
+          - {t: "li-iq-bu-u₂", n: "liqbû", ref: Q006653.35.17}
+          - {t: "ša", n: "ša", ref: Q006653.35.18}
+          - {t: "{m}ku-ra-aš₂", n: "Kuraš", ref: Q006653.35.19, p: "<<aš₂>>"}
+          - {t: "LUGAL", n: "šarri", ref: Q006653.35.20}
+          - {t: "pa-li-hi-ka", n: "pāliḫika", ref: Q006653.35.21}
+          - {t: "u", n: "u", ref: Q006653.35.22}
+          - {t: "{m}ka-am-bu-zi-ia", n: "Kambuziya", ref: Q006653.35.23}
+          - {t: "DUMU-šu₂", n: "mārišu", ref: Q006653.35.24}
+      - tokens:   # line 36
+          - {t: "ku", n: "…", ref: Q006653.36.1}
+          - {t: "x", n: "…", ref: Q006653.36.2}
+          - {t: "[x", n: "…", ref: Q006653.36.3}
+          - {t: "x", n: "…", ref: Q006653.36.4}
+          - {t: "x]", n: "…", ref: Q006653.36.5}
+          - {t: "⸢ib⸣", n: "…", ref: Q006653.36.6}
+          - {t: "šu-nu", n: "šunu", ref: Q006653.36.7}
+          - {t: "lu-u₂", n: "lū", ref: Q006653.36.8}
+          - {t: "za-ni-ni", n: "zāninī", ref: Q006653.36.9}
+          - {t: "BARA₂-i-ni", n: "parakkīni", ref: Q006653.36.10}
+          - {t: "a-na", n: "ana", ref: Q006653.36.11}
+          - {t: "UD.MEŠ", n: "ūmē", ref: Q006653.36.12}
+          - {t: "⸢SU₃⸣.[MEŠ", n: "rūqūti", ref: Q006653.36.13}
+          - {t: "...]", n: "…", ref: Q006653.36.14}
+          - {t: "⸢u₃⸣", n: "u", ref: Q006653.36.15}
+          - {t: "UN.MEŠ", n: "nišū", ref: Q006653.36.16}
+          - {t: "TIN.TIR{ki}", n: "Bābili", ref: Q006653.36.17}
+          - {t: "⸢ik-tar-ra-bu⸣", n: "iktarrabū", ref: Q006653.36.18}
+          - {t: "LUGAL-u₂-tu", n: "šarrūtu", ref: Q006653.36.19}
+          - {t: "KUR.KUR", n: "mātāti", ref: Q006653.36.20}
+          - {t: "ka-li-ši-na", n: "kalîšina", ref: Q006653.36.21}
+          - {t: "šu-ub-ti", n: "šubti", ref: Q006653.36.22}
+          - {t: "ne₂-eh-tim", n: "nēḫtim", ref: Q006653.36.23}
+          - {t: "u₂-še-ši-ib", n: "ušēšib", ref: Q006653.36.24}
+  - id: walls
+    title: "Lines 37-43: offerings, the walls of Babylon, and an inscription of Ashurbanipal"
+    first: 37
+    lines:
+      - tokens:   # line 37
+          - {t: "[...", n: "…", ref: Q006653.37.1}
+          - {t: "KUR].GI{mušen}", n: "kurkî", ref: Q006653.37.2}
+          - {t: "2", n: "šinā", ref: Q006653.37.3}
+          - {t: "UZ.TUR{mušen}", n: "paspasī", ref: Q006653.37.4}
+          - {t: "u₃", n: "u", ref: Q006653.37.5}
+          - {t: "10", n: "ešeret", ref: Q006653.37.6}
+          - {t: "TU.GUR₄{mušen.}MEŠ", n: "sukannīnī", ref: Q006653.37.7}
+          - {t: "e-li", n: "eli", ref: Q006653.37.8}
+          - {t: "KUR.GI{mušen}", n: "kurkî", ref: Q006653.37.9}
+          - {t: "UZ.TUR{mušen.}MEŠ", n: "paspasī", ref: Q006653.37.10}
+          - {t: "u₃", n: "u", ref: Q006653.37.11}
+          - {t: "TU.GUR₄{mušen.}MEŠ", n: "sukannīnī", ref: Q006653.37.12}
+      - tokens:   # line 38
+          - {t: "[...", n: "…", ref: Q006653.38.1}
+          - {t: "u₄]-⸢mi⸣-šam", n: "ūmišam", ref: Q006653.38.2}
+          - {t: "u₂-ṭa-ah-hi-id", n: "uṭaḫḫid", ref: Q006653.38.3}
+          - {t: "{bad₃}im-gur-{d}EN.LIL₂", n: "Imgur-Ellil", ref: Q006653.38.4}
+          - {t: "BAD₃", n: "dūru", ref: Q006653.38.5}
+          - {t: "GAL-a", n: "rabâ", ref: Q006653.38.6}
+          - {t: "ša", n: "ša", ref: Q006653.38.7}
+          - {t: "TIN.TIR{⸢ki⸣}", n: "Bābili", ref: Q006653.38.8}
+          - {t: "[ma-aṣ]-⸢ṣar-ta⸣-šu₂", n: "maṣṣartašu", ref: Q006653.38.9}
+          - {t: "du-un-nu-num", n: "dunnunum", ref: Q006653.38.10, end: mimation}
+          - {t: "aš₂-te-eʾ-e-ma", n: "ašteʾʾēma", ref: Q006653.38.11}
+      - tokens:   # line 39
+          - {t: "[...]", n: "…", ref: Q006653.39.1}
+          - {t: "ka-a-ri", n: "kāri", ref: Q006653.39.2}
+          - {t: "a-gur-ru", n: "agurru", ref: Q006653.39.3}
+          - {t: "ša₂", n: "ša", ref: Q006653.39.4}
+          - {t: "GU₂", n: "kišād", ref: Q006653.39.5}
+          - {t: "ha-ri-ṣi", n: "ḫarīṣi", ref: Q006653.39.6}
+          - {t: "ša", n: "ša", ref: Q006653.39.7}
+          - {t: "LUGAL", n: "šar", ref: Q006653.39.8}
+          - {t: "mah-ri", n: "maḫri", ref: Q006653.39.9}
+          - {t: "i-⸢pu⸣-[šu-ma", n: "īpušuma", ref: Q006653.39.10}
+          - {t: "la", n: "lā", ref: Q006653.39.11}
+          - {t: "u₂]-⸢šak-li-lu⸣", n: "ušaklilu", ref: Q006653.39.12}
+          - {t: "ši-pi-ir-šu", n: "šipiršu", ref: Q006653.39.13}
+      - tokens:   # line 40
+          - {t: "[...", n: "…", ref: Q006653.40.1}
+          - {t: "la", n: "lā", ref: Q006653.40.2}
+          - {t: "u₂-ša-as-hi-ru", n: "ušasḫiru", ref: Q006653.40.3}
+          - {t: "URU]", n: "ālu", ref: Q006653.40.4}
+          - {t: "⸢a⸣-na", n: "ana", ref: Q006653.40.5}
+          - {t: "ki-da-a-ni", n: "kīdāni", ref: Q006653.40.6}
+          - {t: "ša", n: "ša", ref: Q006653.40.7}
+          - {t: "LUGAL", n: "šar", ref: Q006653.40.8}
+          - {t: "ma-ah-ra", n: "maḫra", ref: Q006653.40.9}
+          - {t: "la", n: "lā", ref: Q006653.40.10}
+          - {t: "i-pu-šu", n: "īpušu", ref: Q006653.40.11}
+          - {t: "um-man-ni-šu", n: "ummānīšu", ref: Q006653.40.12}
+          - {t: "di-ku-⸢ut⸣", n: "dikût", ref: Q006653.40.13}
+          - {t: "[ma-ti-šu", n: "mātišu", ref: Q006653.40.14}
+          - {t: "i-na]", n: "ina", ref: Q006653.40.15}
+          - {t: "⸢qe₂-reb⸣", n: "qereb", ref: Q006653.40.16}
+          - {t: "šu-an-na{ki}", n: "Šuanna", ref: Q006653.40.17, end: kept}
+      - tokens:   # line 41
+          - {t: "[...", n: "…", ref: Q006653.41.1}
+          - {t: "i-na", n: "ina", ref: Q006653.41.2}
+          - {t: "ESIR.UD.DU].⸢A⸣", n: "kupri", ref: Q006653.41.3}
+          - {t: "u₃", n: "u", ref: Q006653.41.4}
+          - {t: "SIG₄.AL.UR₃.RA", n: "agurri", ref: Q006653.41.5}
+          - {t: "eš-ši-iš", n: "eššiš", ref: Q006653.41.6}
+          - {t: "e-pu-uš-ma", n: "ēpušma", ref: Q006653.41.7}
+          - {t: "[u₂-šak-lil", n: "ušaklil", ref: Q006653.41.8}
+          - {t: "ši-pir-ši]-in", n: "šipiršin", ref: Q006653.41.9}
+      - tokens:   # line 42
+          - {t: "[...", n: "…", ref: Q006653.42.1}
+          - {t: "{giš}IG.MEŠ", n: "dalāt", ref: Q006653.42.2}
+          - {t: "{giš}EREN", n: "erēnī", ref: Q006653.42.3}
+          - {t: "MAH].MEŠ", n: "ṣīrūti", ref: Q006653.42.4}
+          - {t: "ta-ah-lu-up-ti₃", n: "taḫlupti", ref: Q006653.42.5}
+          - {t: "ZABAR", n: "siparri", ref: Q006653.42.6}
+          - {t: "as-ku-up-pu", n: "askuppu", ref: Q006653.42.7}
+          - {t: "u₃", n: "u", ref: Q006653.42.8}
+          - {t: "nu-ku-⸢še⸣-[e", n: "nukuššê", ref: Q006653.42.9}
+          - {t: "pi-ti-iq", n: "pitiq", ref: Q006653.42.10}
+          - {t: "e-ri-i", n: "erî", ref: Q006653.42.11}
+          - {t: "e-ma", n: "ēma", ref: Q006653.42.12}
+          - {t: "KA₂.MEŠ]-⸢ši⸣-na", n: "bābātišina", ref: Q006653.42.13}
+      - tokens:   # line 43
+          - {t: "[u₂-rat-ta-a", n: "urattâ", ref: Q006653.43.1}
+          - {t: "...]", n: "…", ref: Q006653.43.2}
+          - {t: "⸢ši⸣-ṭi-ir", n: "šiṭir", ref: Q006653.43.3}
+          - {t: "šu-mu", n: "šumu", ref: Q006653.43.4}
+          - {t: "ša₂", n: "ša", ref: Q006653.43.5}
+          - {t: "{d}AN.ŠAR₂-DU₃-IBILA", n: "Aššur-bāni-apli", ref: Q006653.43.6}
+          - {t: "LUGAL", n: "šarri", ref: Q006653.43.7}
+          - {t: "a-lik", n: "ālik", ref: Q006653.43.8}
+          - {t: "mah-ri-[ia", n: "maḫriya", ref: Q006653.43.9}
+          - {t: "ša₂", n: "ša", ref: Q006653.43.10}
+          - {t: "qer-ba-šu", n: "qerbašu", ref: Q006653.43.11}
+          - {t: "ap-pa]-⸢al⸣-sa", n: "appalsa", ref: Q006653.43.12}
+  - id: prayer
+    title: "Lines 44-46: the prayer to Marduk, and a scribe's note from the copy"
+    first: 44
+    lines:
+      - tokens:   # line 44
+          - {t: "[...", n: "…", ref: Q006653.44.1}
+          - {t: "a-na", n: "ana", ref: Q006653.44.2}
+          - {t: "aš₂]-⸢ri-šu₂⸣", n: "ašrišu", ref: Q006653.44.3}
+          - {t: "{d}AMAR.UTU", n: "Marduk", ref: Q006653.44.4}
+          - {t: "EN", n: "bēlu", ref: Q006653.44.5}
+          - {t: "GAL", n: "rabû", ref: Q006653.44.6}
+          - {t: "ba-⸢laṭ⸣", n: "balāṭ", ref: Q006653.44.7}
+          - {t: "[UD.MEŠ", n: "ūmē", ref: Q006653.44.8}
+          - {t: "SU₃.MEŠ]", n: "rūqūti", ref: Q006653.44.9}
+      - tokens:   # line 45
+          - {t: "[še-be₂-e", n: "šebê", ref: Q006653.45.1}
+          - {t: "li-it-tu-u₂-ti", n: "littūti", ref: Q006653.45.2}
+          - {t: "ku-un", n: "kūn", ref: Q006653.45.3}
+          - {t: "{giš}GU.ZA", n: "kussî", ref: Q006653.45.4}
+          - {t: "u₃", n: "u", ref: Q006653.45.5}
+          - {t: "la-bar", n: "labār", ref: Q006653.45.6}
+          - {t: "pa-le]-⸢e⸣", n: "palê", ref: Q006653.45.7}
+          - {t: "a-na", n: "ana", ref: Q006653.45.8}
+          - {t: "ši-ri-ik-⸢tim⸣", n: "širiktim", ref: Q006653.45.9}
+          - {t: "[šu-ur₂-kam", n: "šurkam", ref: Q006653.45.10}
+          - {t: "u₃", n: "u", ref: Q006653.45.11}
+          - {t: "a-na-ku-ma", n: "anākuma", ref: Q006653.45.12}
+          - {t: "...]", n: "…", ref: Q006653.45.13}
+          - {t: "⸢lib₃⸣-bi-ka", n: "libbika", ref: Q006653.45.14}
+          - {t: "a-na", n: "ana", ref: Q006653.45.15}
+          - {t: "da-ri₂-a-tim", n: "dāriātim", ref: Q006653.45.16}
+      - tokens:   # line 46
+          - {t: "[ki", n: "kī", ref: Q006653.46.1}
+          - {t: "KA", n: "pî", ref: Q006653.46.2}
+          - {t: "...", n: "…", ref: Q006653.46.3}
+          - {t: "ša₂-ṭir]", n: "šaṭir", ref: Q006653.46.4}
+          - {t: "⸢ba⸣-ar", n: "bar", ref: Q006653.46.5}
+          - {t: "IM", n: "ṭuppi", ref: Q006653.46.6}
+          - {t: "{m}NIG₂.BA-{d}AMAR.UTU", n: "Qīšti-Marduk", ref: Q006653.46.7}
+          - {t: "A", n: "mār", ref: Q006653.46.8}
+          - {t: "[...]", n: "…", ref: Q006653.46.9}

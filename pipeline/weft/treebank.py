@@ -47,6 +47,7 @@ UD_VAL = {"Sing": "singular", "Plur": "plural", "Dual": "dual", "Pres": "present
           "Ins": "instrumental", "Loc": "locative", "Gdv": "gerundive",
           # Akkadian verb stems and the stative
           "G": "G-stem (basic)", "D": "D-stem (doubled)", "Š": "Š-stem (causative)", "N": "N-stem (passive)",
+          "Gtn": "Gtn-stem (repeated)", "Dt": "Dt-stem (passive of the D-stem)", "Precative": "precative (a wish)",
           "Stative": "stative", "Cnd": "conditional",
           # Biblical Hebrew (OSHB)
           "Qal": "qal stem", "Niphal": "niphal stem", "Piel": "piel stem", "Pual": "pual stem",

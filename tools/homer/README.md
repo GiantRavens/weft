@@ -107,7 +107,7 @@ name: the person or model who annotated
 annotated: "one annotator pass and one independent reviewer pass per batch, by ..."
 aligned: "Aligned by ... and checked by ..."
 notes: "Written by ... and checked by ...; no person has yet read them through."
-after: "What was changed after the audits, and by whom."     # optional, added in step 7
+after: "What was changed after the audits, and by whom."     # optional, added in step 8
 ```
 
 Put the books your notes will lean on in `src/` in the book's folder, or in `private/homer/sources/` if every book can use
@@ -227,27 +227,62 @@ other books are unchanged, and saves the questions in `audit/sensors.txt`. It st
     uv run python tools/homer/finish.py N
 
 An entry in a quantity table reaches every book that has the word, and `unchanged.py` stops the build when it changes a published
-one. If the other books must stay as they are, put in `grc_quantities_iliad.yaml` (or a table of your work's own, named under
-`quantities` in its manifest) only the forms that no other published book of the work has. For a form that they do have, leave the
-table alone: mark the line `scanner: wrong`, and give the sound of the
-word in this book only. `sound.yaml` in the book's folder holds it by word, and `phrase.yaml` holds the row "Spoken whole" by line,
-which does not follow the first by itself (ἐνίκα at *Iliad* 23.680, with a long final α):
+one. When the entry is right, the other books were wrong: draft them again too, and look at each word that changed. If one spelling
+has two lengths, give the length by the word's id (see step 7). `sound.yaml` and `phrase.yaml` in the book's folder can still set the
+sound of one word and the row "Spoken whole" of one line by themselves. Use them only for what no table can say, because nothing
+draws them up again when the tables get better.
 
-```yaml
-il.23.680.6: {why: "...", restored: {ipa: "e.níː.kaː", respell: "e-NEE-kaa"}, erasmian: {ipa: "e.ˈniː.kaː", respell: "e-NEE-kaa"}}
-```
+A row whose value is the word as printed, with no macron, keeps every vowel of it short. Use it when the dictionary's long vowel is
+not in this form: LSJ prints a long α in τραχύς, and the draft gave it to the last syllable of τρηχεῖαν (*Odyssey* 5.425).
+
+Do not change the text under `predicted_gaps` in the manifest for a new book. It is copied into the run report of every book, and
+`unchanged.py` then stops the build. Write about the new book in the comments of the manifest.
 
 Do not correct a vowel length by hand first. The draft takes lengths from the dictionary by lemma, and endings from case and
 number. When you correct a lemma or a tag, the next draft uses it.
 
-After the build, list the vowels that the sound line gives as short where the verse needs a long one:
+## Step 7. Lay the sound beside the meter
 
-    uv run python tools/homer/meter_sound.py homer-iliad | grep "il\.N\."
+Do this for every book, before the audit:
 
-Look each word up in LSJ. If the dictionary marks the vowel long, enter it as said above. If the poet lengthened it only for the
-meter (ἔδεισεν, Ἄρηα), leave it. The answer for a word is often already in the table or in an earlier book.
+    uv run python tools/homer/meter_sound.py homer-iliad --book 20 --where 3
 
-## Step 7. Audit
+Greek spelling does not show whether α, ι or υ is long, so a missing length is silent: the word is sounded, only wrongly. The
+verse shows it. The tool takes each line's scansion and looks at every open syllable, one that ends in its vowel. It lists the words
+that are sounded short where the verse has a long syllable, and the words that are sounded long where the verse has a short one.
+Final vowels before a vowel are left out of the second list (epic correption). With `--ends` it also lists final syllables, where
+most rows are only verse.
+
+The first run, in December 2026, was made on 21 finished books. The lists had 311 rows and 924 words, and most were real mistakes, among
+them names as common as Poseidon and Tydides. The audits of those books had not found them.
+
+Rule on every row until both lists are empty.
+
+1. Look the word up: `lookup.py` for LSJ, then Cunliffe's *Lexicon of the Homeric Dialect* or Autenrieth. **The dictionary decides
+   whether a vowel is long. The verse only shows where to look.** For a name the dictionaries do not mark, the verse is enough if
+   the name stands so in every place, or the way it is formed is. Say in the entry which it was.
+2. If the vowel is long, add it with its source. Lengths of a word go in `pipeline/weft/data/grc_quantities_lemma.yaml`. Write only the
+   letters that are long, `not:` for forms that are short, and `for: epic` when it holds only in Homer. Lengths of one form go in
+   the poem's own table, `grc_quantities_iliad.yaml` or `grc_quantities_odyssey.yaml`.
+3. If one spelling has both lengths, use the word's id as the key in the poem's table: `"il.1.362.8": "ῑ̔́κετο"`. ἵκετο is long
+   there because the augment is in it, and short where there is no augment. Such an entry is the whole word with all its lengths,
+   and wins over every other table.
+4. If the vowel is short by nature and only lengthened for the verse (the first of Ἀπόλλωνα), leave the sound alone and write the
+   lemma in `tools/homer/meter_sound_known.yaml` with the reason. The same file takes words that are heavy for another reason, such
+   as a lost digamma, and diphthongs cut short inside a word. The tool then leaves them out and counts them.
+
+What the first run taught:
+
+- Most mistakes come in families. A rule for the ending (-ᾱσι in ἔᾱσι, -ᾱ in προσηύδᾱ) or for a word and its compounds mends many
+  rows at once, and mends the words in the unpublished books that no one has looked at yet.
+- LSJ often gives the length in a note at the end of the entry or beside one form, not at the headword, and it can hold for one tense only.
+  Read the note to its end.
+- A rule by lemma reaches every Greek work. LSJ says when a length belongs to Homer only (ῑ in ἰάομαι). After a
+  change, draft the other Greek works too, and check every word that changed.
+- Pay attention to words that look alike: πῡρός, wheat, and πῠρός, of fire.
+- The tool also reads other Greek verse whose lines have a meter: `meter_sound.py sophocles-ajax`.
+
+## Step 8. Audit
 
     uv run python tools/homer/mkaudit.py N
 
@@ -259,7 +294,7 @@ For each finding, ask what kind of mistake it is and look for the others of its 
 words with `setrows.py` and notes with `notefix.py`. Have someone else check your corrections. Add the `after` line to `by.yaml`, and run
 `finish.py` again.
 
-## Step 8. Finish
+## Step 9. Finish
 
 - Extend the book's test in `tests/test_golden.py`: number of lines and words, one known line, the list of pages.
 - Add the book's lines and words to the poem's totals in `test_draft_is_deterministic_and_matches_committed_gen`, and run
@@ -280,6 +315,7 @@ words with `setrows.py` and notes with `notefix.py`. Have someone else check you
 | `rows.py` | shows a word wherever it stands in a book |
 | `build_curated.py`, `build_sense.py` | write the published files |
 | `sensors.py` | lists questions about the whole book |
+| `meter_sound.py` | lists words whose sound does not agree with the meter (step 7); `meter_sound_known.yaml` holds those explained |
 | `finish.py` | runs every build and check |
 | `unchanged.py` | compares the published books with the fingerprint |
 | `mkaudit.py` | writes the audit samples |

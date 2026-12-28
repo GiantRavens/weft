@@ -1,0 +1,66 @@
+# The Cyrus Cylinder. See edition.yaml for the signs used in the text, and pipeline/weft/akkadian.py (bab-540) for the sound.
+# Extent: the whole surviving text, lines 1 to 45, and the scribe note that ARIo prints as line 46, rather than lines 20
+# to 36 alone. Rogers 1912 stops in line 36, but ARIo has an openly licensed translation of every line, so nothing is
+# left without English; and the first nineteen lines carry the case against Nabonidus on which the king builds his speech.
+work: cyrus-cylinder
+title: The Cyrus Cylinder
+author: "written in the name of Cyrus II, king of Persia; the scribes are not named"
+language: akk
+lang_name: "Late Babylonian Akkadian"
+kind: correspondence             # the kind that holds chronicles and inscriptions (docs/schema.md)
+wikipedia: {title: "Cyrus Cylinder", match: work}
+prefix: cyr                      # cyr.<section>.<line of the cylinder>[.<token>]
+urn: urn:weft:akk:cyrus-cylinder # Weft-local identifier
+unit: section
+section_noun: part
+written: {year: -539, display: "soon after 539 BC", label: "written in Babylon after Cyrus took the city in October 539 BC; the exact year is not stated"}
+status: phase-0
+extent: {is: whole, of: "all that survives of the cylinder, lines 1 to 45, with a scribe note from a copy on a tablet (line 46)"}
+pilot: {sections: [wrongs, choice, cyrus, gods, walls, prayer]}
+edition:
+  id: ario-q006653
+  name: "ARIo, Achaemenid Royal Inscriptions online (Oracc, Munich Open-access Cuneiform Corpus Initiative), Q006653, Cyrus II 01: adapted from I. Finkel, The Cyrus Cylinder (2013), by Alexa Bartelmus and Jamie Novotny; checked verbatim against the Oracc JSON by `weft draft`"
+  format: weft-edition
+  file: edition.yaml
+  license: "Oracc ARIo data CC0 1.0 (stated in the JSON), the annotated edition CC BY-SA 3.0 (stated on its page): based on data prepared by Alexa Bartelmus, Jamie Novotny and Bastian Still for the Humboldt-funded MOCCI; Weft normalization, sign reading and sound CC BY-SA 4.0"
+treebank:
+  id: oracc-ario
+  name: "Oracc ARIo, Q006653: lemmatization by Alexa Bartelmus and Bastian Still (citation form, guide word, sense, POS), read by weft.akkadian"
+  format: keyed                  # each edition token names its word by the corpus identifier in `ref`
+  key: ref
+  file: sources/Q006653.json
+  url: "https://web.archive.org/web/20220921060637id_/http://oracc.museum.upenn.edu/json/ario.zip"   # Internet Archive capture of Oracc JSON export
+  extract: "ario/corpusjson/Q006653.json$"
+  sha256: 136b2386f653b4406e8bd9a91f5cf2e64e9118ad98cb4adeb582a54177fa8d5d
+  license: "CC0 1.0 (the JSON states: This data is released under the CC0 license); the project page states CC BY-SA 3.0 for the annotated edition"
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+treebank_note: "ARIo gives a lemma, a sense and a part of speech for 640 of the 681 entries, and no case, number or person. The grammar row was annotated for this edition."
+schemes: [bab-540, classroom]    # default = Babylonian of the 6th century BC (approximate)
+sound_confidence: low            # the page invites specialists to correct the sound guide or record it
+translations:
+  - id: rogers1912
+    translator: Robert William Rogers
+    year: 1912
+    form: "prose, Cuneiform Parallels to the Old Testament (New York, Eaton and Mains, 1912), pp. 380-384; read from the page images; his line numbers left out"
+    partial: "Rogers translates lines 1 to 36 with gaps and a few words after them. He did not have the piece now at Yale, which fills parts of lines 36 to 45"
+    license: public domain in the US (published 1912)
+    license_url: https://archive.org/details/cuneiformparalle00rogeuoft
+    file: sources/rogers1912.txt
+    url: "https://archive.org/download/cuneiformparalle00rogeuoft/cuneiformparalle00rogeuoft_djvu.txt"
+    sha256: 2291d85f53f457c83b3d8da0cd7855788c466af8825bbbc9eda23c8f12041c48
+  - id: novotny-ario
+    translator: Jamie Novotny
+    year: 2018                   # ARIo went online in late 2018; the page itself bears no date
+    form: "prose, in ARIo (Oracc, Munich Open-access Cuneiform Corpus Initiative), Q006653; based on data prepared by Alexa Bartelmus, Jamie Novotny and Bastian Still for the Humboldt-funded MOCCI"
+    license: CC BY-SA 3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    file: sources/Q006653.html.gz
+    url: "https://web.archive.org/web/20261116012757id_/https://oracc.museum.upenn.edu/ario/Q006653/"
+    sha256: 6270d17337f943c3d56fc8c58ca2d5718dc64a6d245f6e307cff4b361b792fb1
+predicted_gaps:
+  - "Rogers 1912 follows the text as it was known before the Yale piece (NBC 2504) was joined; from line 36 on he has only scattered words. Before that he read or restored the text differently in several places, among them lines 6, 7, 19, 23, 25, 26 and 28; the notes give the main ones"
+  - "ARIo web page marks six signs with a query that the word forms in its data file leave out: 1.2 UTU?, 2.2 áš?, 2.8 ḫa-a-a-iṭ?, 23.20 ku?, 36.6 ib?, 40.15 i-na?. The edition reproduces the word forms; a note names them"
+  - "39 entries are gaps or signs that cannot be read; they have no lemma and no form, and their gloss is […] or [?]"
+  - "restored words are read as the editors restore them, with the brackets kept in the transliteration and the cuneiform; a wholly restored word has its gloss in brackets"
+  - "the sound is an approximation: which short vowels were lost, and when, is inferred from Aramaic notes on tablets and from much later tablets in Greek letters; the emphatics and the stress are inferred"
+  - "the case in the grammar row is the one the sentence asks for; the endings on the clay often differ, because they were no longer spoken"

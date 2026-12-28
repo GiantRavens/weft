@@ -51,9 +51,9 @@ def test_draft_is_deterministic_and_matches_committed_gen():
         report = draft.run(WORK)
         after = (WORK / "gen/book01.yaml").read_text()
         assert before == after, "draft output changed: review the diff, then commit the new gen"
-        # books 1, 6, 9 to 12 and 19 to 24
-        assert report["counts"] == {"lines": 444 + 331 + 566 + 573 + 640 + 453 + 604 + 394 + 434 + 501 + 371 + 548,
-                                    "tokens": 3175 + 2418 + 4041 + 4145 + 4533 + 3256 + 4368 + 2805 + 3117 + 3555 + 2683 + 3906}
+        # books 1, 5, 6, 9 to 12 and 19 to 24, whole
+        assert report["counts"] == {"lines": 444 + 493 + 331 + 566 + 573 + 640 + 453 + 604 + 394 + 434 + 501 + 371 + 548,
+                                    "tokens": 3175 + 3624 + 2418 + 4041 + 4145 + 4533 + 3256 + 4368 + 2805 + 3117 + 3555 + 2683 + 3906}
         assert report["shift_left"] == []
 
 
@@ -978,6 +978,33 @@ def test_elephantine_petition_supplied_vowels():
     assert r["ok"], r["problems"]
 
 
+def test_cyrus_cylinder_breaks_and_late_sound():
+    """The cylinder keeps the brackets of Oracc in both rows, reads its lemma through the Oracc word, and has a sound
+    of its own: final short vowels gone, m between vowels said w. The Old Babylonian scheme is unchanged."""
+    from weft import akkadian as ak
+    say = lambda w, **k: ak.phonemize(w, "bab-540", etok=k)["respell"]
+    assert [say(w) for w in ("šarru", "libbi", "qabli", "šalimtim")] == ["shar", "lib", "K'A-bal", "sha-LIMT"]
+    assert say("šamê") == "sha-WAY" and say("īgugma") == "ee-GUG-ma" and say("ummānīya") == "um-maa-NEE-ya"
+    assert say("uznam", end="mimation") == "U-zun" and say("uznam") == "UZ-nam"
+    assert say("Šuanna") != say("Šuanna", end="kept") and say("…") == "…"
+    assert ak.phonemize("šarrum", "ob-1750")["ipa"] == "ˈsar.rum"
+    # brackets, the wedge before a man's name, a number, a gap, and a reading the sign list does not know
+    assert ak.oracc_cuneiform("⸢KUR⸣-[šu-me-ri]")[0].startswith("⸢𒆳⸣[") and ak.oracc_cuneiform("[...") == ("[…", [])
+    assert ak.oracc_cuneiform("{m}ku")[0] == "𒁹𒆪" and ak.oracc_cuneiform("10")[0] == "𒌋"
+    assert ak.token_fields("qqq", {}, {}, {})[1][0][0] == "sign-unmapped"
+    lines = yaml.safe_load((REPO / "texts/cyrus-cylinder/gen/sections.yaml").read_text())["lines"]
+    by = {l["id"]: l for l in lines}
+    toks = [t for l in lines for t in l["tokens"]]
+    assert len(lines) == 46 and len(toks) == 681
+    assert [t["norm"] for t in by["cyr.cyrus.20"]["tokens"]][:4] == ["anāku", "Kuraš", "šar", "kiššat"]
+    # brackets balance over the whole text, in the transliteration and in the cuneiform
+    for row in ("surface", "script"):
+        s = "".join(t[row] for t in toks)
+        assert s.count("[") == s.count("]") and s.count("⸢") == s.count("⸣"), row
+    r = check.run(REPO, "cyrus-cylinder")
+    assert r["ok"], r["problems"]
+
+
 def test_index_newest_strip():
     """The library's 'newest texts' strip: every committed work has an arrival date from git, the strip
     lists the newest first, and a work git does not know still gets a date (from its manifest's mtime)."""
@@ -1464,7 +1491,7 @@ def test_greek_endings_take_their_length_from_the_declension():
             ("οὔσας", "εἰμί", "v-pppafa-", "οὔσᾱς"), ("ἑαυτὰς", "ἑαυτοῦ", "p-p---fa-", "ἑαυτᾱ̀ς"),
             ("πολίτας", "πολίτης", "n-p---ma-", "πολίτᾱς"), ("νεανίας", "νεανίας", "n-s---mn-", "νεανίᾱς"),  # 222
             ("Ἀτρεΐδαο", "Ἀτρείδης", "n-s---mg-", "Ἀτρεΐδᾱο"), ("θεάων", "θεά", "n-p---fg-", "θεᾱ́ων"),    # 214 D.
-            ("Ἀτρεΐδα", "Ἀτρείδης", "n-d---mn-", "Ἀτρεΐδᾱ"),                                              # the dual
+            ("πιείρας", "πίων", "a-p---fa-", "πιείρᾱς"), ("Ἀτρεΐδα", "Ἀτρείδης", "n-d---mn-", "Ἀτρεΐδᾱ"),                                              # the dual
             ("βασιλέα", "βασιλεύς", "n-s---ma-", "βασιλέᾱ"), ("βασιλέας", "βασιλεύς", "n-p---ma-", "βασιλέᾱς"),  # 275
             ("λύσας", "λύω", "v-sapamn-", "λύσᾱς"), ("λύσασα", "λύω", "v-sapafn-", "λύσᾱσα"),             # 306
             ("λύσασιν", "λύω", "v-papamd-", "λύσᾱσιν"), ("δεικνὺς", "δείκνυμι", "v-sppamn-", "δεικνῡ̀ς"),  # 306, 308
@@ -1500,6 +1527,79 @@ def test_greek_perfect_participle_vowel_before_ui():
     from weft import greek as G
     assert unicodedata.normalize("NFC", G.phonemize("μεμαυῖαν", "restored")["ipa"]) == unicodedata.normalize("NFC", "me.ma.ŷi.an")
     assert unicodedata.normalize("NFC", G.phonemize("ταῦτα", "restored")["ipa"]) == unicodedata.normalize("NFC", "tâu.ta") and G.phonemize("Ὀκταυία", "restored")["ipa"].count(".") == 3
+
+
+def test_greek_finite_endings_and_cut_off_ones():
+    """A verb's own endings: -ᾱσι of the third plural, the α contracted from α and ε in verbs in -άω (Smyth 59), and
+    the same endings when elision has cut their last vowel off. The crasis of καί is long like that of the article (68)."""
+    import unicodedata
+    from weft import greek as G
+    same = lambda x: unicodedata.normalize("NFC", x)
+    q = lambda form, lemma, tag, kind="epic": same(G.quantity_from_lexicon(form, lemma, kind, None, tag) or form)
+    for form, lemma, tag, want in (
+            ("ἔασι", "εἰμί", "v3ppia---", "ἔᾱσι"), ("προσηύδα", "προσαυδάω", "v3siia---", "προσηύδᾱ"),
+            ("ὅρα", "ὁράω", "v2spma---", "ὅρᾱ"), ("ἑώρα", "ὁράω", "v3siia---", "ἑώρᾱ"),
+            ("φωνήσασʼ", "φωνέω", G.elided_tag("v-sapafn-"), "φωνήσᾱσʼ")):
+        assert q(form.rstrip("ʼ"), lemma, tag).rstrip("ʼ") == same(want).rstrip("ʼ"), form
+    # not a contracted verb: the -α of the aorist is short
+    assert q("ἔλυσα", "λύω", "v1saia---").endswith("σα") and q("ἔπεμψα", "πέμπω", "v1saia---") == "ἔπεμψα"
+    for form in ("κἀγὼ", "κἀπὶ", "κἀκεῖνα", "τἀνδρὸς"):
+        assert "\u0304" in unicodedata.normalize("NFD", G.quantity_from_lexicon(form, "x", "prose") or form), form
+    # κακός has a smooth breathing nowhere: no crasis, no length
+    assert "\u0304" not in unicodedata.normalize("NFD", G.quantity_from_lexicon("κακὰ", "κακός") or "κακὰ")
+
+
+def test_greek_lengths_the_meter_of_homer_showed():
+    """Lengths the lexicon gives and the sound of Homer lacked, found by laying the sound beside the meter
+    (tools/homer/meter_sound.py)."""
+    import unicodedata
+    from weft import greek as G
+    same = lambda x: unicodedata.normalize("NFC", x)
+    q = lambda form, lemma, kind="epic": same(G.lemma_quantity(form, lemma, kind) or form)
+    for form, lemma, want in (
+            ("Ποσειδάων", "Ποσειδῶν", "Ποσειδᾱ́ων"), ("Ἀγέλαος", "Ἀγέλαος", "Ἀγέλᾱος"), ("Τυδεΐδης", "Τυδείδης", "Τῡδεΐδης"),
+            ("ἱερεύς", "ἱερεύς", "ἱερεύς"), ("μάστιγας", "μάστιξ", "μάστῑγας"), ("ἰητῆρα", "ἰητήρ", "ῑ̓ητῆρα"),
+            ("πυροφόρον", "πυροφόρος", "πῡροφόρον"), ("κληίδεσσιν", "κλείς", "κληῑ́δεσσιν")):
+        assert q(form, lemma) == same(want), form
+    # one kind of Greek only: ἰατρός has a long ι in tragedy, and no mark is made for prose
+    assert unicodedata.normalize("NFD", q("ἰατροῦ", "ἰατρός", "tragic")).startswith("ι\u0304")
+    assert "\u0304" not in unicodedata.normalize("NFD", q("ἰατροῦ", "ἰατρός", "prose"))
+
+
+def test_greek_length_of_one_word_by_its_id():
+    """A spelling Homer has with two lengths is settled word by word, by the word's id, in the poem's own table: ἵκοντο
+    is long with the augment and short without it."""
+    import unicodedata
+    gen = {}
+    for f in (REPO / "texts/homer-iliad/gen").glob("*.yaml"):
+        if ".run." in f.name:
+            continue
+        d = yaml.load(f.read_text(), getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        for ln in (d if isinstance(d, list) else d["lines"]):
+            gen.update({t["id"]: t for t in ln["tokens"]})
+    table = yaml.safe_load((REPO / "pipeline/weft/data/grc_quantities_iliad.yaml").read_text())
+    ids = {k: v for k, v in table.items() if k.startswith("il.")}
+    assert ids["il.1.484.4"] and gen["il.1.484.4"]["surface"] == "ἵκοντο"
+    ipa = lambda t: unicodedata.normalize("NFC", t["sound"]["restored"]["ipa"])
+    assert ipa(gen["il.1.484.4"]) == unicodedata.normalize("NFC", "híː.kon.to")
+    short = [t for i, t in gen.items() if t["surface"] == "ἵκοντο" and i not in ids]
+    assert short and all(ipa(t) == unicodedata.normalize("NFC", "hí.kon.to") for t in short)
+    # every entry is for a word of the poem, and is that word with nothing but lengths added
+    bare = lambda x: "".join(c for c in unicodedata.normalize("NFD", x.lower()) if unicodedata.category(c) == "Ll")
+    for i, v in ids.items():
+        if i in gen:                              # an entry may wait for a book that is not in the edition yet
+            assert bare(v) == bare(gen[i]["surface"]), i
+
+
+@pytest.mark.parametrize("works", [("homer-iliad", "homer-odyssey"), ("sophocles-ajax", "sophocles-antigone", "sophocles-philoctetes"),
+                                   ("aeschylus-persians", "sappho-poems", "tyrtaeus-elegies")])
+def test_the_sound_of_greek_verse_agrees_with_its_meter(works):
+    """No open syllable is sounded short where the meter has a long one, or long where it has a short one, but the
+    words listed with a reason in tools/homer/meter_sound_known.yaml."""
+    import subprocess, sys
+    out = subprocess.run([sys.executable, str(REPO / "tools/homer/meter_sound.py"), *works], capture_output=True, text=True, cwd=REPO)
+    assert out.returncode == 0, out.stderr[-800:]
+    assert "SHORT, VERSE LONG: 0 rows" in out.stdout and "LONG, VERSE SHORT: 0 rows" in out.stdout, out.stdout[:3000]
 
 
 def test_vowel_lengths_from_the_lexicon_never_break_a_verse():
@@ -2458,8 +2558,8 @@ def test_odyssey_books_one_and_nine():
     assert len(b1) == 444 and len(b9) == 566 and b9[365]["id"] == "od.9.366"
     assert b9[365]["text"] == "Οὖτις ἐμοί γʼ ὄνομα· Οὖτιν δέ με κικλήσκουσι"        # Nobody is my name
     data = assemble(WORK)
-    assert len(data["lines"]) == 444 + 331 + 566 + 573 + 640 + 453 + 604 + 394 + 434 + 501 + 371 + 548
-    assert r["tokens"] == 3175 + 2418 + 4041 + 4145 + 4533 + 3256 + 4368 + 2805 + 3117 + 3555 + 2683 + 3906
+    assert len(data["lines"]) == 444 + 493 + 331 + 566 + 573 + 640 + 453 + 604 + 394 + 434 + 501 + 371 + 548
+    assert r["tokens"] == 3175 + 3624 + 2418 + 4041 + 4145 + 4533 + 3256 + 4368 + 2805 + 3117 + 3555 + 2683 + 3906
     by = {l["id"]: l for l in data["lines"]}
     # every word of book 9 has a gloss, a lemma and a whole tag, also in 9.521-535 and 9.566, which the treebank lacks
     for l in data["lines"][444:]:
@@ -2478,7 +2578,8 @@ def test_odyssey_books_one_and_nine():
     # one page per book; book 1 keeps the work's address, and book 9's is fixed by its number
     pages, fails = pages_of(m, data["lines"])
     assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
-        ("Book 1", "homer-odyssey.html", ["1"]), ("Book 6", "homer-odyssey-6.html", ["6"]),
+        ("Book 1", "homer-odyssey.html", ["1"]), ("Book 5", "homer-odyssey-5.html", ["5"]),
+        ("Book 6", "homer-odyssey-6.html", ["6"]),
         ("Book 9", "homer-odyssey-9.html", ["9"]),
         ("Book 10", "homer-odyssey-10.html", ["10"]), ("Book 11", "homer-odyssey-11.html", ["11"]),
         ("Book 12", "homer-odyssey-12.html", ["12"]), ("Book 19", "homer-odyssey-19.html", ["19"]),
@@ -2494,6 +2595,37 @@ def test_odyssey_books_one_and_nine():
     assert not [sp["text"] for s in data["sense"] for sp in s["spans"] if any(c.isdigit() for c in sp["text"])]
     notes9 = [n for n in data["notes"] if n["attach"].startswith("od.9.")]
     assert len(notes9) >= 50 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes9)
+
+
+def test_odyssey_book_five():
+    """Odyssey 5, Calypso and the raft, whole on its own page (493 lines): every word glossed and parsed (also 312 and 493, where
+    the treebank lacks words), both translations under every line, and the nine slips of the two files mended."""
+    from weft.build import assemble
+    m = yaml.safe_load((WORK / "manifest.yaml").read_text())
+    assert {"book": 5, "first": 1, "last": 493} in m["pilot"]["also"]
+    data = assemble(WORK)
+    b5 = [l for l in data["lines"] if l["id"].startswith("od.5.")]
+    assert [l["id"] for l in b5] == [f"od.5.{n}" for n in range(1, 494)]
+    by = {l["id"]: l for l in b5}
+    assert by["od.5.151"]["text"].startswith("τὸν δʼ ἄρʼ ἐπʼ ἀκτῆς")      # Calypso finds Odysseus weeping on the shore
+    for l in b5:
+        for t in l["tokens"]:
+            assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
+    # the enslaved women of the house are called so
+    slaves = [t["gloss"] for l in b5 for t in l["tokens"] if t["lemma"] in ("δμώς", "δμωή", "δμῳή")]
+    assert slaves and all("slave" in g for g in slaves)
+    # Ino has a long first vowel; the last vowel of τρηχεῖαν is short, as its accent shows
+    sound = lambda i, form: next(t for t in by[i]["tokens"] if t["surface"] == form)["sound"]["restored"]["ipa"]
+    assert sound("od.5.333", "Ἰνώ").startswith("iː") and sound("od.5.425", "τρηχεῖαν").endswith(".an")
+    for s in data["sense"]:
+        spans = [sp for sp in s["spans"] if sp["lines"][0].startswith("od.5.")]
+        n = [i for sp in spans for i in range(int(sp["lines"][0].split(".")[2]), int(sp["lines"][1].split(".")[2]) + 1)]
+        assert n == list(range(1, 494)), s["tr"]
+        assert not any(c.isdigit() for sp in spans for c in sp["text"])        # no printed footnote numbers
+    text = {s["tr"]: " ".join(sp["text"] for sp in s["spans"] if sp["lines"][0].startswith("od.5.")) for s in data["sense"]}
+    assert "all my troubles" in text["butler1900"] and "watch in the river bed" in text["butcher-lang1879"]
+    notes = [n for n in data["notes"] if n["attach"].startswith("od.5.")]
+    assert len(notes) >= 36 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
 
 
 def test_odyssey_book_six():
