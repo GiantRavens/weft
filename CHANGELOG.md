@@ -9,6 +9,116 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Aeneid book 6: the world of the dead
+
+The sixth book of Virgil's Aeneid is now in the library, all 901 lines, on a page of its own. Aeneas lands in Italy and finds the Sibyl, a
+prophetess, in her cave. With a golden bough in his hand he goes down alive into the world of the dead. He meets his lost helmsman, and Dido,
+who will not speak to him. At the end his father shows him the souls of the Romans who are still to be born.
+
+Every word has its sound, a gloss, its dictionary form and its grammar, and every line shows its meter. The translations are the two that
+books 1, 2 and 4 have, by J. W. Mackail (1885) and Theodore C. Williams (1910). The book has 169 notes. They say who each of the Romans in the
+parade is, which philosophers stand behind the speech about rebirth, and where Virgil answers the visit to the dead in Homer's Odyssey, which is
+also in this library. Some questions about this book are still open. Where did Virgil find the golden bough? Why does Aeneas leave by the gate
+of false dreams? The notes give the different answers and say who gave them. A note that states a fact from outside the poem names its source.
+
+Books 3 and 5 are not in the library yet, so the page follows book 4. Two lines of the book stop short, because Virgil died before he had
+finished the poem. Five lines stand in brackets, as in the printed edition, because editors have doubted that they belong here.
+
+The open treebank that gave book 1 its grammar has 162 lines of this book. The grammar of the other 739 was made for this edition. The
+annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has yet read it through. We compared
+the Williams translation with a scan of the printed book and mended 113 small slips in our file. The picture is a Greek mixing bowl of about 330 BC,
+with the palace of the king of the dead and the people around it. To try it, open the Aeneid, choose Book 6, and go to line 450, where Aeneas sees Dido.
+
+### The whole of Iliad book 20, Achilles returns to the fight
+
+The Iliad now has an eleventh whole book: book 20, all 503 lines. Books 20 to 24 now stand together, so the end of the poem can be read
+without a gap, from the day Achilles goes back to the war to the funeral of Hector. In book 20 Zeus lets the gods come down and take
+sides, and the earth shakes so hard that Hades is afraid it will break open. Achilles meets Aeneas, who tells him the history of his
+family. Poseidon is no friend of Troy, but he saves Aeneas, whose line is to rule the Trojans. Then Achilles begins to kill, and Hector
+comes out to face him. Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation
+of 1898 and the one by Lang, Leaf and Myers of 1883 stand under the lines.
+
+Fifty-eight notes explain what a first reading trips on. They say why some ancient readers took the battle of the gods as an allegory, what is
+wrong with the five layers of the shield, and what the Romans made of the promise to Aeneas. A note that states a fact from outside the
+passage names its source.
+
+Book 20 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one book
+to the next. The picture at the top is an Athenian jar of about 560-550 BC on which Achilles faces Hector and Aeneas, with their
+names written beside them. It shows them in another fight, over the body of Troilus, and the caption says so.
+
+We compared both translation files with scans of the printed books and mended 21 places, 17 in Lang, Leaf and Myers and 4 in Butler. In
+two of them the file had lost a passage: the women who quarrel in the street, and part of the boast over the first man killed. The
+grammar starts from the Ancient Greek Dependency Treebank, with 184 of its 3,577 readings corrected in this book and the reason recorded
+beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has
+yet read it through. To try it, open the Iliad, choose Book 20, and go to line 54 for the gods taking sides, line 200 for the answer
+of Aeneas, line 307 for the prophecy, or line 407 for the death of Polydorus.
+
+### The whole of Iliad book 19, the end of the quarrel
+
+The Iliad now has an eleventh whole book: book 19, all 424 lines. It follows directly on book 18, which was already here. In book 1 Achilles
+left the war because Agamemnon took the captive woman Briseis from him. In book 19 his friend Patroclus is dead, and he gives up his anger before the whole
+army. Agamemnon blames Zeus and the goddess of blindness, Ate, and hands over the gifts he had offered. Briseis comes back and weeps
+over Patroclus. Then Achilles puts on the armor that the god Hephaestus made for him, and one of his horses speaks and tells him that his death is near.
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf
+and Myers of 1883 stand under the lines.
+
+Fifty-two notes explain what a first reading trips on. They say what an oath over a boar was, why the other captive women weep with
+Briseis, whose lament is the only speech she has in the poem, and why some ancient readers doubted the line that names the son of Achilles. A note
+that states a fact from outside the passage names its source.
+
+Book 19 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one
+book to the next. The picture at the top is a Greek water jar of about 575 to 550 BC, now in the Louvre, on which Thetis hands
+Achilles his arms.
+
+We compared both translation files with scans of the printed books and mended 27 small slips, 22 in Lang, Leaf and Myers and 5 in
+Butler. The grammar starts from the Ancient Greek Dependency Treebank, with 129 of its 3,047 readings corrected in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass,
+and no person has yet read it through. To try it, open the Iliad, choose Book 19, and go to line 56 for the end of the quarrel, line 287
+for the lament of Briseis, or line 404 for the horse that speaks.
+
+### The whole of Odyssey book 6, Nausicaa
+
+The Odyssey now has an eleventh whole book: book 6, all 331 lines. Odysseus lies asleep under two bushes on an unknown shore. Nausicaa,
+the king's daughter, is sent by a dream to wash the family's clothes at the river, and the ball she plays with afterwards falls into the
+water and wakes him. He comes out naked, holding a branch, and has to talk to her. Every word has its sound, a gloss, its dictionary form
+and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of 1879 stand under the lines.
+
+Forty notes explain what a first reading trips on: who the Phaeacians are and where readers have put their island, why the clothes matter,
+what the lion and the branch are doing there, what Odysseus wishes for the girl, and why Athena helps him but does not show herself.
+Butler believed that a young woman wrote the Odyssey and put herself into it as Nausicaa. A note tells his idea as his own. A note
+that states a fact from outside the passage names its source.
+
+Book 6 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one book to the
+next. The picture at the top is a drawing of an Athenian jar of about 440 BC, with Odysseus, Athena and the women at their washing. The
+caption says where the painter departs from the poem.
+
+We compared both translation files with scans of the printed books. No passage was missing, and two small slips in Butler's are mended.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 124 of its 2,418 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 6, and go to line 127 for the meeting, line 149 for the speech, or
+line 273 for what people would say.
+
+### Aeneid book 4: Dido
+
+The fourth book of Virgil's Aeneid is now in the library, all 705 lines, on a page of its own. Dido, queen of Carthage, has sworn never to
+marry again, and falls in love with Aeneas. A storm drives the two of them into a cave, and rumor carries the news through Africa. Then
+Jupiter orders Aeneas to sail for Italy. Dido begs him to stay, curses him and his descendants, and dies on a pyre by his sword.
+
+Every word has its sound, a gloss, its dictionary form and its grammar, and every line shows its meter. The translations are the two that
+books 1 and 2 have, by J. W. Mackail (1885) and Theodore C. Williams (1910). The book has 132 notes. They tell the older story of Dido, in
+which she never meets Aeneas, and they show where Virgil follows the Medea of the Greek poet Apollonius. Some questions about this book have been
+argued for centuries. Was it a marriage? Is the answer of Aeneas cold or full of pain? Whose tears fall in line 449? The notes give the
+different answers and say who gave them. A note that states a fact from outside the poem names its source.
+
+Book 3 is not in the library yet, so the page leads from book 2 to book 4. Five lines of the book stop short, because Virgil died before he had finished the
+poem. Three lines stand in brackets, as in the printed edition, because editors doubt that they belong here.
+
+The open treebank that gave book 1 its grammar has 209 lines of this book. The grammar of the other 496 was made for this edition. The
+annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has yet read it through. We compared
+the Williams translation with a scan of the printed book of 1908 and mended 60 small slips in our file. The picture is a page of a Roman book of Virgil, made about 400 AD,
+with the death of Dido above the very lines that tell of it. To try it, open the Aeneid, choose Book 4, and go to line 305, where Dido begins to speak to Aeneas.
+
 ### Ashoka's Rock Edict 13: a king regrets the war he won, about 256 BC
 
 About 256 BC the Indian emperor Ashoka had a statement cut into rocks around his empire. In it he gives the numbers of
@@ -122,6 +232,10 @@ each spelling had been given one sound, so that *unda*, "a wave", and *undā*, "
 vain", also has its long u. One word changed its meaning a little: at Metamorphoses 1.232 the short u of *fugit* shows that Lycaon
 "flees" in the present tense, where the page said "fled". A new check compares each noun, adjective and participle ending with the
 word's grammar before a book is published. To see the change, read the respelling under the last word of the Aeneid's first line.
+
+A second round corrected the vowels before *nct*, *ns* and *nf*, which are always long in classical Latin, as in *mōns*, "mountain", and
+*sānctus*, "holy". The page on Ovid had most of them short. A few words in Virgil, the Res Gestae, Erasmus, Saxo, the Bayeux Tapestry and Luther's
+theses changed too, and a test now keeps the rule for every Latin text.
 
 ### The Man Weary of Life: four songs from Egypt, about 1850 BC
 

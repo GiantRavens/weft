@@ -108,3 +108,7 @@ for m in re.finditer(r'<(entryFree|div2)\b[^>]*?\bkey="([^"]+?)\d*"', LS):
         if not ln or any(sp(r["lem"]) == k for r in ln): continue
         hit = [r for r in ln if sp(r["s"])[:3] == k[:3] and sp(r["s"]) in [sp(w) for w in re.findall(r"\w+", q)]]
         if hit: show(hit[0], f"entry {m[2]} | {' '.join(q.split())[-90:]}")
+head("S16", "a spondee in the fifth foot is rare: is the last word measured right? (Iarbas has three syllables)")
+for ln in lines:
+    m, f = scan(ln[0]["text"], [(r["s"], r["q"], r["lem"], r["tag"]) for r in ln], lid=ln[0]["id"].rsplit(".", 1)[0], man=man)
+    if any("spondaic-fifth" in x[0] for x in f): print(f"  {ln[0]['id'].rsplit('.', 1)[0]} {ln[0]['text']} | {m}")

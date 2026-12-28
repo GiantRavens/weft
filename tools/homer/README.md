@@ -91,6 +91,10 @@ with the electronic file.
 A scan can lack pages too (the pinned scan of Lang, Leaf and Myers lacks pp. 466-467, *Iliad* 23.519-592): `trdiff.py` then says
 that words are missing from the scan. Look at the page numbers, and read those pages in another copy on archive.org.
 
+To see one page of a book on archive.org, ask for it by leaf, counted from 0, and not by the printed page number:
+`https://archive.org/download/<item>/page/n<leaf>_w1000.jpg`. The leaf is the page number plus a fixed number for each scan, which you
+find by looking at one page: 13 for `iliadofhomerdone00home` (Lang, Leaf and Myers) and 19 for `cu31924026468417` (Butler).
+
 The published file lists each passage that was put back. Do this before anyone aligns the translation. Name the scan you used
 under `sources_extra` in the manifest.
 
@@ -235,6 +239,13 @@ il.23.680.6: {why: "...", restored: {ipa: "e.níː.kaː", respell: "e-NEE-kaa"},
 
 Do not correct a vowel length by hand first. The draft takes lengths from the dictionary by lemma, and endings from case and
 number. When you correct a lemma or a tag, the next draft uses it.
+
+After the build, list the vowels that the sound line gives as short where the verse needs a long one:
+
+    uv run python tools/homer/meter_sound.py homer-iliad | grep "il\.N\."
+
+Look each word up in LSJ. If the dictionary marks the vowel long, enter it as said above. If the poet lengthened it only for the
+meter (ἔδεισεν, Ἄρηα), leave it. The answer for a word is often already in the table or in an earlier book.
 
 ## Step 7. Audit
 

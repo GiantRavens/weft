@@ -91,7 +91,7 @@ if __name__ == "__main__":
         z = next(last[tuple(g[i:i + 5])] + len(g) - i for i in range(len(g) - 5, 0, -1) if tuple(g[i:i + 5]) in last)
         P, p = P[max(0, a):z], p[max(0, a):z]; df = []
         for op, i, j, k, l in difflib.SequenceMatcher(None, p, g, autojunk=False).get_opcodes():
-            if op != "equal" and (op != "delete" or re.search("[a-z]", re.sub("digitized|by|google", "", "".join(p[i:j])))): df.append(f"after “{' '.join(G[max(0, k - 5):k])}” | print: {' '.join(P[i:j]) or '-'} | file: {' '.join(G[k:l]) or '-'}")
+            if op != "equal" and (op != "delete" or re.search("[a-z]", re.sub("digitized(by)?(google)?|google", "", "".join(p[i:j])))): df.append(f"after “{' '.join(G[max(0, k - 5):k])}” | print: {' '.join(P[i:j]) or '-'} | file: {' '.join(G[k:l]) or '-'}")
             if op == "equal": df += [f"after “{' '.join(G[max(0, y - 5):y])}” | print: {P[x]} {P[x + 1] if x + 1 < len(P) else ''} | file: {G[y]} | an apostrophe" for x, y in zip(range(i, j), range(k, l)) if re.search(r"s[’'‘]$", P[x]) and not re.search(r"s[’'‘]\W*$", G[y])]
         (d / "tr" / f"{n}.diff.txt").write_text("\n".join(df) + "\n")
         print(f"{n}: {len(us)} units, {len(G)} words; {len(rows)} fixes; {len(df)} places differ from the scan text")

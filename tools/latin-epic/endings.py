@@ -1,4 +1,4 @@
-"""Latin endings whose vowel length follows from case and number, checked against the classical sound line. Read only.
+"""Latin endings whose vowel length follows from case and number, and the passive infinitive, checked against the classical sound line. Read only.
 Usage, from the repo: uv run python tools/latin-epic/endings.py <work> [<work> ...]
 A finding is a wrong length, a wrong tag, or a word outside the rule: a Greek accusative in -ăs (Troas, hyadas), a satis that is
 the adverb, or an ending the verse runs into one syllable (aureis). Rule on each one."""
@@ -26,10 +26,15 @@ for w in sys.argv[1:]:
                 if t.get("enclitic") or C.get(t["id"],{}).get("enclitic"):      # ipsāque: the ending before -que
                     if not s.endswith("que"): continue
                     s,ipa=s[:-3],re.sub("kʷɛ$","",ipa)
+                if re.match(r"v--.np",m) and ipa and s.endswith("i"):          # the passive infinitive: rumpī
+                    n+=1
+                    if not ipa.endswith("ː"): bad.setdefault((s,m,ipa),[]).append(t["id"])
+                    continue
                 if len(m)<9 or not ipa or m[0] not in "napv" or m[7] not in "nvagdb": continue
                 num,cas=m[2],m[7]
                 want=None
                 if s.endswith("is") and cas in "db" and num=="p" and s not in("vobis","nobis"): want="ː"
+                elif s.endswith("is") and cas=="a" and num=="p": want="ː"          # omnīs, tālīs
                 elif s.endswith("is") and cas=="g" and num=="s" and not s.endswith(("ius",)): want=""
                 elif s.endswith("os") and cas=="a" and num=="p": want="ː"
                 elif s.endswith("as") and cas=="a" and num=="p" and m[6]=="f": want="ː"

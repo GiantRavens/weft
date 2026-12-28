@@ -9,11 +9,12 @@ urn: urn:cts:greekLit:tlg0012.tlg002
 unit: line
 written: {year: -700, display: "725–675 BC", label: "composed about 725–675 BC"}   # composition date; the library sorts by year
 status: phase-0
-extent: {is: section, of: "books 1, 9 to 12 and 19 to 24, whole: 5,528 of the poem's 12,107 lines in this edition; the Odyssey has 24 books"}
+extent: {is: section, of: "books 1, 6, 9 to 12 and 19 to 24, whole: 5,859 of the poem's 12,107 lines in this edition; the Odyssey has 24 books"}
 # the books built: the first under pilot, each further one under also; `weft draft homer-odyssey` drafts them all
-pilot: {book: 1, first: 1, last: 444, also: [{book: 9, first: 1, last: 566}, {book: 10, first: 1, last: 574}, {book: 11, first: 1, last: 640}, {book: 12, first: 1, last: 453}, {book: 19, first: 1, last: 604}, {book: 20, first: 1, last: 394}, {book: 21, first: 1, last: 434}, {book: 22, first: 1, last: 501}, {book: 23, first: 1, last: 372}, {book: 24, first: 1, last: 548}]}
+pilot: {book: 1, first: 1, last: 444, also: [{book: 6, first: 1, last: 331}, {book: 9, first: 1, last: 566}, {book: 10, first: 1, last: 574}, {book: 11, first: 1, last: 640}, {book: 12, first: 1, last: 453}, {book: 19, first: 1, last: 604}, {book: 20, first: 1, last: 394}, {book: 21, first: 1, last: 434}, {book: 22, first: 1, last: 501}, {book: 23, first: 1, last: 372}, {book: 24, first: 1, last: 548}]}
 pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
 - {label: "Book 1", first: '1', last: '1'}
+- {label: "Book 6", first: '6', last: '6', number: 6}
 - {label: "Book 9", first: '9', last: '9', number: 9}
 - {label: "Book 10", first: '10', last: '10', number: 10}
 - {label: "Book 11", first: '11', last: '11', number: 11}
@@ -67,7 +68,7 @@ translations:
     file: sources/butcher-lang1879.txt
     url: https://www.gutenberg.org/cache/epub/1728/pg1728.txt
     sha256: 5a2a08a8ff28cf500e8196c9e95a83af146792b4948bdc635c3db46bef922b41
-sources_extra:                   # the printed books, read where the files above have slips in books 10, 12 and 19 to 24 (see the comments on those books)
+sources_extra:                   # the printed books, read where the files above have slips in books 6, 10, 12 and 19 to 24 (see the comments on those books)
 - id: butler1900-scan
   name: The Odyssey Rendered into English Prose (Butler, first edition, 1900), scan text, Internet Archive
   file: sources/butler1900-scan.txt
@@ -99,6 +100,12 @@ commentaries:
     source: "Clarendon Press print, scan at archive.org"
     url: https://archive.org/details/homersodysseyedi01home
 sound_confidence: medium
+# Book 6, in the same way as the books after it. The text matches the pinned source, with no gaps or repeats in the line numbers.
+# The draft reports morph-empty-declinable 5, form-mismatch 1 (6.245), count-mismatch 1 and no-treebank-word 6 (6.331, whose words the
+# treebank lacks) and vowel-length-against-metre 1 (6.57 πάππα, whose short last vowel is set for the word and the line).
+# curated/book06.yaml corrects or supplies 124 of the 2,418 parses. The scanner fits every line; its reading of the lines with a
+# synizesis (among them 6.6, 33, 119, 297) was read through and agreed. Both translation files were compared with scans of the printed books: no
+# passage is missing, and two slips of the Butler file are put right from the page images (6.170 "had" for "have", 6.330-331 the spelling "endeavours").
 # Book 9, beside the gaps below (kept here as comments: predicted_gaps is copied into each book's run report, and
 # book 1's report stays as published). The text matches the pinned source; the draft reports morph-empty-declinable
 # 25, form-mismatch 3 (9.88, 9.197, 9.483), metre-no-fit 2 (9.311, 9.344), count-mismatch

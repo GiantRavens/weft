@@ -95,8 +95,9 @@ def edition_lines(xml_path: Path, book: int, first: int, last: int, spec: dict |
                             else:
                                 end.tail = (end.tail or "").rstrip() + right
             if spec.get("show_deleted"):
-                ls = [(l, [x for x in l if x.tag == f"{TEI}del"]) for l in div.iter(f"{TEI}l")]
-                whole = [len(ds) == 1 and len(l) == 1 and not (l.text or "").strip() and not (ds[0].tail or "").strip() for l, ds in ls]
+                bare = lambda x: "".join("".join(x.itertext()).split()).strip("“”‘’")        # a deletion may stand inside the tag of a speech
+                ls = [(l, list(l.iter(f"{TEI}del"))) for l in div.iter(f"{TEI}l")]
+                whole = [len(ds) == 1 and bare(l) == bare(ds[0]) for l, ds in ls]
                 for k, (l, ds) in enumerate(ls):
                     for d in ds:
                         if not (whole[k] and k and whole[k - 1]):              # a passage of several lines has one pair of brackets

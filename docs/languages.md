@@ -357,11 +357,11 @@ dactyls or spondees plus a final foot, with a cost for each rule it leans on (ep
 cum liquida, metrical lengthening, an unlisted long α ι υ, synizesis, neglected digamma), and
 reports each costed choice as a failure class. `test_hexameter_scanner_matches_hand_scansion` in
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
-62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the eighteen lines marked
-`scanner: no-fit` (Iliad 1.277, 9.537, 18.458, 21.396, 23.670 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116, 12.399, 19.314, 20.227 and 24.115), where two words
-share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and fifteen
-lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 3.168, 16.60, 16.98, 18.112, 18.282, 21.221, 21.556 and 23.480 and Odyssey 10.349, 19.135, 19.345, 23.21 and 24.343,
-where it runs together the εα of ἐάσομεν, ἔασι, ἐάσει, ἔασον and ἐάσω; and Iliad 23.680, where it reads the long final α of ἐνίκα short). A genitive in -εω, told by an accent that stands before
+62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the nineteen lines marked
+`scanner: no-fit` (Iliad 1.277, 9.537, 18.458, 20.188, 21.396, 23.670 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116, 12.399, 19.314, 20.227 and 24.115), where two words
+share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and seventeen
+lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 3.168, 16.60, 16.98, 18.112, 18.282, 19.65, 21.221, 21.556 and 23.480 and Odyssey 10.349, 19.135, 19.345, 23.21 and 24.343,
+where it runs together the εα of ἐάσομεν, ἔασι, ἐάσει, ἔασον and ἐάσω; Iliad 23.680, where it reads the long final α of ἐνίκα short; and Iliad 20.74, where it says θεοί as one syllable). A genitive in -εω, told by an accent that stands before
 the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
 (ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
 digamma beyond a short list of stems, and lengthening before initial liquids except as a costed option.
@@ -583,14 +583,14 @@ quantity table existed, 24 were right; the miss (1.193, Ovid's lengthened -que) 
 through the table and kept as a hand scansion. Not modeled: lengthening in the arsis as a rule, and Greek
 names absent from Lewis and Short (32 tokens in book 1 stay `quantity-unknown`).
 
-**The Aeneid.** Each book has a table of its own (`lat_quantities_aeneid-1.yaml`, `-2.yaml`) that holds every form in it, and each line is
+**The Aeneid.** Each book has a table of its own (`lat_quantities_aeneid-1.yaml`, `-2.yaml`, `-4.yaml`, `-6.yaml`) that holds every form in it, and each line is
 scanned from the lengths printed there. Where one form has two sets of lengths (*rēgīna* and *rēgīnā*), the commoner stands under
 the form and the other under the word's id. `line_metres` in the manifest names the lines that are not one whole hexameter:
-`hexameter-part` for a line Virgil left unfinished (three in book 1, ten in book 2), and `hexameter~` for one whose last vowel is elided
-before the next line (1.332, 1.448, 2.745). A tie, U+0361, joins two vowels that the verse runs into one syllable, as in *aure͡is*
-(1.726; also 1.41 and 1.698), and a diaeresis, U+0308, keeps two apart, as in *danaüm* or *iǖlus*, which has three syllables. All 1,560 lines of books 1 and 2 fit. Seven in book 1 need
+`hexameter-part` for a line Virgil left unfinished (three in book 1, ten in book 2, five in book 4, two in book 6), and `hexameter~` for one whose last vowel is elided
+before the next line (1.332, 1.448, 2.745, 4.558, 4.629, 6.602). A tie, U+0361, joins two vowels that the verse runs into one syllable, as in *aure͡is*
+(1.726; also 1.41, 1.698, 6.33, 6.280 and 6.412), and a diaeresis, U+0308, keeps two apart, as in *danaüm* or *iǖlus*, which has three syllables. All 3,166 lines of books 1, 2, 4 and 6 fit. Seven in book 1 need
 a licence that a note on the line explains: a vowel left standing before another (1.16, 1.405, 1.617) and a short ending lengthened under the beat (1.308, 1.478,
-1.651, 1.668). Three in book 2 need one, a short ending lengthened in the same way (2.369, 2.411, 2.563). 1.617 has a spondee in the fifth foot.
+1.651, 1.668). Three in book 2 need one, a short ending lengthened in the same way (2.369, 2.411, 2.563). Five in book 4 need one: a short ending lengthened (4.64, 4.146, 4.222) or a vowel left standing before another (4.235, 4.667). Two in book 6 need one: a short ending lengthened (6.768) and a long vowel left standing and shortened (6.507). 1.617 has a spondee in the fifth foot.
 A consonantal *i* is written `j`, as in *abjete* (2.16; also 2.442 and 2.492), and `cc` makes *hic* and *hoc* heavy before a vowel (*hicc*, 2.554). A later book is made with `tools/latin-epic`.
 
 **Elegiac couplets in Latin.** `latin.scan_line(words, "pentameter", ...)` runs the same search against the

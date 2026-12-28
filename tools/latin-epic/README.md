@@ -12,7 +12,7 @@ place. Run every script from this folder with `uv run --project ../.. python SCR
 
 **Treebank.** Book 1 has a whole treebank, in four files of the Harrington Trees (CC BY-SA 4.0). For other books that
 collection has only selections, seen on 2026-12-28 in the same commit: 2.40-56 (file 4577), 201-249 (4578), 268-297 (4600) and 559-620 (4601);
-4.160-218, 259-361 and 659-705; 6.295-332, 384-425, 450-476 and 847-901. Name each file under `treebank.parts` with its lines, and open it to
+4.160-218 (4793, a later copy of 4778), 259-361 (4779) and 659-705 (4780); 6.295-332 (4808), 384-425 (4809), 450-476 (4810) and 847-901 (4824, a later copy of 4811). Name each file under `treebank.parts` with its lines, and open it to
 see that it holds them. The run file counts the lines that no part covers (`lines_without_treebank`). They are not failures, but every word in
 them needs a lemma and a tag from the annotator, and one without them is reported as `no-treebank-word`. The worksheet offers a first guess
 for such a word, from the same form elsewhere in the library, marked `GUESS`. A guess takes the commonest reading of the form and is often wrong
@@ -23,7 +23,7 @@ Greenough's edition (Internet Archive, `bucolicaaeneisge00virguoft`) must be rea
 `edition.corrections`. In book 1 that gave seventeen, in book 2 eleven. `text_diff.py 2` lists where the file differs from the scan texts of Greenough and
 Hirtzel, in words and in stops. Most rows are misreadings of the scan, so look at the page: its image is
 `https://archive.org/download/bucolicaaeneisge00virguoft/page/nLEAF_w1200.jpg`, where the leaf is the printed page and 21 (page 59, where book 2
-begins, is n80). The file may hold what book 1 did not: a `<note>` inside a line, which is left out, a `<choice>` of two spellings, of which the
+begins, is n80; book 4 begins on page 106, book 6 on page 155). The leaves of pages 156 to 159 are bound in another order (156, 158, 157, 159), so go by the printed page number. The file may hold what book 1 did not: a `<note>` inside a line, which is left out, a `<choice>` of two spellings, of which the
 printed one is taken, and a passage of several lines in brackets, which gets one pair (2.567-588).
 
 **Vowel lengths.** Each book has its own table. A form that an earlier book has with the same lengths is left out of the new one, so
@@ -46,14 +46,16 @@ the manifest lists the tables in order.
 6. **Translations.** `tr_units.py 2` cuts Mackail and Williams into units and compares each with a scan of the printed book. Look at each difference in
    `tr/*.diff.txt` on the page and put slips right in `tr/<name>.fix.yaml`. The Williams file had 37 in book 2: a capital I for l, a word
    misread, a first word of a line lost, a comma where the page has an apostrophe (*Pallas, grace*). Do this before the alignment: a comma ends a unit, so a later
-   fix renumbers the units. Its page images are at `neidofvirgil00virg_0`, where the leaf is the page and 35. Mackail prints three
-   points where Virgil left a line unfinished; they stay. His italics are `_marks_` in the file, and the script drops them. Write `al/<name>.all.txt` (`1-4 = E1-E5`), have a second pass review
-   it, and check it with `build_sense.py 2 --check`.
+   fix renumbers the units. The diff files list words only. `stops.py 2` lists the places where a stop differs, or where a sentence of the file opens with a
+   small letter. In book 4 nearly half of the 60 slips in Williams were of that kind. Its page images are at `neidofvirgil00virg_0`, where the leaf is the page and 35. Mackail prints three
+   points where Virgil left a line unfinished; they stay. His italics are `_marks_` in the file, and the script drops them. Write `al/<name>.all.txt` (`1-4 = E1-E5`; a file called only `<name>.txt` is not read), have a second pass review
+   it, and check it with `build_sense.py 2 --check`. The page images of Mackail are at `bub_gb_XooOAAAAQAAJ`, where the leaf is the page and 8. In book 6 the Williams file had 113 slips, 42 of
+   them the figure 0 for the word O.
 7. **Notes.** Write `notes/*.txt` by `notes.md`, with the source open. A second pass checks each fact against its source.
 8. **Build.** `finish.py 2` writes `curated/`, `notes/`, `sense/` and the table, then drafts, checks and builds the work, and runs `sensors.py`. Read every row of
    `audit/sensors.txt` and settle it. S13 lists each form that an earlier book reads otherwise: keep the difference only where the sense differs, and if
    the earlier book is the one that is wrong, put that right in a commit of its own. `rows.py 2 WORD` shows a word wherever it stands, and `setrows.py 2 FILE` applies a list of fixes.
-9. **Audit.** `mkaudit.py 2` writes samples for readers who correct nothing and only count what is wrong and what is doubtful. When two errors are of one
+9. **Audit.** `mkaudit.py 2` writes samples for readers who correct nothing and only count what is wrong and what is doubtful; `--whole` gives them the whole book, in runs of lines. When two errors are of one
    kind, look for that kind in the whole book, and add a sensor for it.
 10. **The rest.** The picture, `weft about`, the README row, `docs/languages.md`, a test and the changelog, as for any work.
 
@@ -82,6 +84,25 @@ the manifest lists the tables in order.
 - **One phrase, one treatment.** The audit's doubtful rows were mostly a word glossed in two ways in different batches. Read S6 and S13 with that in mind.
 - **Lines the treebank leaves out** had no more wrong words than the lines it covers, once each guess was read as if it were empty.
 
+## What book 4 taught
+
+- **A name can hide a false length.** *Iarbas* was measured with two syllables. The scanner accepted it, because a spondee in the fifth foot is
+  allowed, though rare. S16 lists such lines: there was one in book 1 and one in book 2, and both are sound. Greek names with *i* before a vowel need U+0308 (`iärbās`).
+- **Endings that the meter hides.** `endings.py` now also looks at accusative plurals in *-īs* and at passive infinitives. Nothing else in the build tests them.
+- **A line in brackets inside a speech.** The file writes some deletions inside the tag of the speech (4.126, 4.273). They are now shown in brackets like the others.
+  Compare the brackets of the page with `<del>` in the file.
+- **Notes that name a commentator.** The audit's findings in the notes were of one kind: Servius, Conington or Greenough made to say a little more than he does. Open the
+  passage again for every sentence with a name in it.
+
+## What book 6 taught
+
+- **Read every licence as a question.** Line 684 ends in *videt* in the file and in the printed book. The first pass kept it and called its short syllable a licence. It is
+  a misprint for *vidit*, which Conington, Hirtzel and Butler print. A licence that no commentary mentions is probably an error.
+- **The scanner can hide a wrong foot.** It takes the cheapest way through a line. At 507 the real reading keeps *te* before *amice* and shortens it, which costs more than a
+  false one, so the feet came out wrong and nothing failed. `metre_licences` in the run file counts such lines: compare the feet of each with its commentary. A scansion the
+  scanner misses goes into `curated/zz-metre.yaml`, under the line's id.
+- **Editions differ from commentaries.** Butler's text is not Greenough's. A note must hang on the word this text has (383, 806), and say what the other reading is.
+
 ## The scripts
 
 | Script | What it does |
@@ -96,7 +117,9 @@ the manifest lists the tables in order.
 | `build_curated.py BOOK` | words, notes and the length table, checked and written |
 | `finish.py BOOK` | all of it, with draft, check and build |
 | `sensors.py BOOK` | lists that show a class of error across the book |
+| `stops.py BOOK` | stops and capitals of the translations against the scans |
+| `endings.py WORK` | lengths of endings against case, number and voice (run it from the repository) |
 | `rows.py`, `setrows.py` | find words, and apply fixes |
-| `mkaudit.py BOOK` | samples for an audit |
+| `mkaudit.py BOOK [--whole]` | samples for an audit, or the whole book |
 
 A quick start for the lookups: `uv run weft lexica` fetches Lewis and Short once.
