@@ -1,0 +1,67 @@
+work: pompeii-graffiti
+title: "Writing on the walls of Pompeii"
+short_title: Graffiti of Pompeii
+author: "Hirtia Psacas, Aemilius Celer, Romula, Pyrrhus and many others, most of them unnamed"
+language: lat
+lang_name: everyday Latin of Pompeii, to AD 79
+kind: correspondence
+wikipedia: {title: "Roman graffiti", match: parent}
+prefix: pom                      # pom.<CIL IV number>.<line>[.<token>]
+urn: urn:weft:lat:pompeii-graffiti
+unit: section
+section_noun: text
+written: {year: 79, display: "from 78 BC to AD 79", label: "scratched or painted on the plaster of Pompeii before the eruption of Vesuvius in AD 79; the oldest dated text here is of 78 BC"}
+status: phase-0
+extent: {is: excerpt, of: "60 of the more than 6,000 inscriptions known from Pompeii by 1902, each one whole as far as it can be read"}
+pilot: {sections: ["1904", "1842", "1852", "2060", "2146", "1234", "2457", "3905", "2059", "1824", "4091", "1520", "1928", "5092", "1837", "5296", "3117", "4498", "1864", "1820", "4764", "1881", "7038", "2145", "3678", "171", "576", "581", "429", "275", "787", "3775", "1679", "3948", "1819", "3494", "4592", "5380", "4957", "1190", "3884", "4342", "4345", "1293", "2183", "2119", "5214", "1507", "4528", "138", "1136", "64", "3864", "4208", "2258a", "1877", "1950", "2361", "4976", "2311"]}
+edition:
+  id: cil4-diehl
+  name: "Corpus Inscriptionum Latinarum IV (K. Zangemeister and R. Schoene, 1871; supplement, part 2, by A. Mau, 1909), in the ordinary letters of E. Diehl, Pompeianische Wandinschriften (1910). Square brackets hold letters the editors restored; round brackets hold the rest of a shortened word"
+  format: weft-edition
+  file: edition.yaml
+  license: text public domain (CIL IV 1871 and 1909, Diehl 1910); Weft choices, line divisions and sounded forms CC BY-SA 4.0
+treebank: null                   # none covers these texts; annotation by model, draft
+schemes: [classical]
+scheme_labels:
+  classical: "The restored pronunciation of Rome, applied to the writers' own spellings (approximate for the everyday speech of Pompeii)"
+sound_confidence: medium
+quantities:
+  - pipeline/weft/data/lat_quantities_pompeii.yaml
+sources_extra:
+  - id: diehl-1910
+    name: "Ernst Diehl, Pompeianische Wandinschriften und Verwandtes (Bonn: Marcus und Weber, 1910), machine-read text of the Internet Archive scan"
+    file: sources/diehl-1910-djvu.txt
+    url: https://archive.org/download/pompeianischewan00diehuoft/pompeianischewan00diehuoft_djvu.txt
+    sha256: b4c715799a8d26ba4231876c2cae57559be548f156699490ea1a2df34e5ad229
+    license: public-domain
+    license_url: https://archive.org/details/pompeianischewan00diehuoft
+  - id: cil4-1871
+    name: "Corpus Inscriptionum Latinarum IV, Inscriptiones parietariae Pompeianae Herculanenses Stabianae, ed. K. Zangemeister and R. Schoene (Berlin: Reimer, 1871), machine-read text of the Internet Archive scan"
+    file: sources/cil4-1871-djvu.txt
+    url: https://archive.org/download/inscriptionespari00zang/inscriptionespari00zang_djvu.txt
+    sha256: 956be21dd4a0a5d4d3a0da40b8764d5a403ccdd632f4aa5c5c50afea34afa4b4
+    license: public-domain
+    license_url: https://archive.org/details/inscriptionespari00zang
+  - id: cil4-suppl2-1909
+    name: "Corpus Inscriptionum Latinarum IV, supplement, part 2, ed. A. Mau (Berlin: Reimer, 1909), machine-read text of the Internet Archive scan"
+    file: sources/cil4-suppl2-1909-djvu.txt
+    url: https://archive.org/download/inscriptionespar42zang/inscriptionespar42zang_djvu.txt
+    sha256: 353f8d8c5726d633c9688ca63afe20abf2740cf897ccd659c86e0e87a3a66db7
+    license: public-domain
+    license_url: https://archive.org/details/inscriptionespar42zang
+translations:
+  - id: weft-editorial
+    translator: "Weft translation (a model's draft)"
+    year: 2026
+    form: "plain prose, made from the Latin for this page; ... marks lost text, square brackets hold words supplied, and (?) marks a doubtful reading or sense"
+    kind: editorial              # Weft's own words, not a published translation
+    license: CC BY-SA 4.0
+predicted_gaps:
+  - "no complete public-domain translation of these texts was found, so the English is Weft's own, a model's draft that no person has yet checked"
+  - "the readings are those of editors who worked before 1910. Later readings, in the newer supplements of CIL IV and in the online databases, were not consulted, because the volumes are in copyright or the database texts are under a licence that Weft cannot use"
+  - "famous texts found after 1909, or read only in volumes still in copyright, are left out. For the same reason nothing from Herculaneum is here"
+  - "annotation is by model, one pass, with an independent model review; there is no treebank for these texts and no person has yet read the page through"
+  - "the sound row follows the writer's spelling, so bela has one l, medacia no n and cu no m. It cannot show every feature of speech: whether a written h or final m was still heard is not known for each writer, and the scheme is the educated speech of Rome"
+  - "numbers are sounded in full. A price is read as the amount paid (duōbus, for two asses), which is a choice; the wall has only the figure"
+  - "rough iambic verse (5092, 1820.1, 1837.6) is not marked, because the scanner has no iambic line; verses that break the rules of their meter are left unmarked too"
+  - "vowel lengths of names without a literary record (Pumidius, Cominia) are guesses, and each word is sounded alone"

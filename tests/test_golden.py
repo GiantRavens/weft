@@ -51,7 +51,7 @@ def test_draft_is_deterministic_and_matches_committed_gen():
         report = draft.run(WORK)
         after = (WORK / "gen/book01.yaml").read_text()
         assert before == after, "draft output changed: review the diff, then commit the new gen"
-        assert report["counts"] == {"lines": 444 + 566 + 573 + 640 + 453, "tokens": 3175 + 4041 + 4145 + 4533 + 3256}   # books 1 and 9 to 12, whole
+        assert report["counts"] == {"lines": 444 + 566 + 573 + 640 + 453 + 501, "tokens": 3175 + 4041 + 4145 + 4533 + 3256 + 3555}   # books 1, 9 to 12 and 22, whole
         assert report["shift_left"] == []
 
 
@@ -1815,6 +1815,23 @@ def test_plato_apology():
     assert judges == ["26b", "39e", "40c", "40c", "41c"]                         # Meletus once, Socrates only at the end
 
 
+def test_thucydides_history():
+    """2.34-46 and 5.84-116: line count, the printed section numbers, and the speakers of the Melian Dialogue."""
+    r = check.run(REPO, "thucydides-history")
+    assert r["ok"], r["problems"]
+    lines = yaml.safe_load((REPO / "texts/thucydides-history/gen/sections.yaml").read_text())["lines"]
+    by = {l["id"]: l for l in lines}
+    assert len(lines) == 531 and sum(len(l["tokens"]) for l in lines) == 4227
+    assert by["thuc.5.89.9"]["text"] == "δυνατὰ δὲ οἱ προύχοντες πράσσουσι"
+    refs = [x for l in lines if l.get("ref") for x in l["ref"].split()]
+    assert len(refs) == len(set(refs)) and {"2.37.1", "2.46.2", "5.89", "5.116.4"} <= set(refs)
+    chapters = [f"2.{n}" for n in range(34, 47)] + [f"5.{n}" for n in range(84, 117)]
+    assert list(dict.fromkeys(l["id"][5:].rsplit(".", 1)[0] for l in lines)) == chapters
+    spoken = {l["id"].split(".")[2] for l in lines if l.get("speaker")}
+    assert spoken == {str(n) for n in range(87, 112)}                            # named only where the print names them
+    assert {l["speaker"] for l in lines if l.get("speaker")} == {"Athenians", "Melians"}
+
+
 def test_psilosis_drops_h_in_the_restored_reading_only():
     ipa = lambda w, scheme, **k: greek.phonemize(w, scheme, **k)["ipa"]
     assert ipa("ὁδός", "restored").startswith("h") and not ipa("ὁδός", "restored", psilosis=True).startswith("h")
@@ -2103,7 +2120,7 @@ def test_odyssey_books_one_and_nine():
     assert len(b1) == 444 and len(b9) == 566 and b9[365]["id"] == "od.9.366"
     assert b9[365]["text"] == "Οὖτις ἐμοί γʼ ὄνομα· Οὖτιν δέ με κικλήσκουσι"        # Nobody is my name
     data = assemble(WORK)
-    assert len(data["lines"]) == 444 + 566 + 573 + 640 + 453 and r["tokens"] == 3175 + 4041 + 4145 + 4533 + 3256
+    assert len(data["lines"]) == 444 + 566 + 573 + 640 + 453 + 501 and r["tokens"] == 3175 + 4041 + 4145 + 4533 + 3256 + 3555
     by = {l["id"]: l for l in data["lines"]}
     # every word of book 9 has a gloss, a lemma and a whole tag, also in 9.521-535 and 9.566, which the treebank lacks
     for l in data["lines"][444:]:
@@ -2124,7 +2141,7 @@ def test_odyssey_books_one_and_nine():
     assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
         ("Book 1", "homer-odyssey.html", ["1"]), ("Book 9", "homer-odyssey-9.html", ["9"]),
         ("Book 10", "homer-odyssey-10.html", ["10"]), ("Book 11", "homer-odyssey-11.html", ["11"]),
-        ("Book 12", "homer-odyssey-12.html", ["12"])]
+        ("Book 12", "homer-odyssey-12.html", ["12"]), ("Book 22", "homer-odyssey-22.html", ["22"])]
     assert sorted(s["tr"] for s in data["sense"]) == ["butcher-lang1879", "butler1900"]
     for s in data["sense"]:
         books = [sp["lines"][0].split(".")[1] for sp in s["spans"]]
@@ -2230,6 +2247,37 @@ def test_odyssey_book_twelve():
     assert len(notes) >= 30 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
 
 
+def test_odyssey_book_twenty_two():
+    """Odyssey 22, the killing of the suitors, whole on its own page (501 lines): every word glossed and parsed, one word
+    for the enslaved women throughout, both translations under every line, and the slips of Butler's file mended."""
+    from weft.build import assemble
+    m = yaml.safe_load((WORK / "manifest.yaml").read_text())
+    assert {"book": 22, "first": 1, "last": 501} in m["pilot"]["also"]
+    data = assemble(WORK)
+    b22 = [l for l in data["lines"] if l["id"].startswith("od.22.")]
+    assert [l["id"] for l in b22] == [f"od.22.{n}" for n in range(1, 502)]
+    by = {l["id"]: l for l in b22}
+    assert by["od.22.1"]["text"] == "αὐτὰρ ὁ γυμνώθη ῥακέων πολύμητις Ὀδυσσεύς,"       # he throws off his rags
+    for l in b22:
+        for t in l["tokens"]:
+            assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
+    # the treebank lacks the word μή in 22.349 and the whole of 22.501; their words are supplied, and 22.350 stands in place
+    assert [t["surface"] for t in by["od.22.349"]["tokens"] if t["lemma"] == "μή"] == ["μή"]
+    assert by["od.22.350"]["tokens"][2]["lemma"] == "Τηλέμαχος" and by["od.22.501"]["tokens"][0]["lemma"] == "κλαυθμός"
+    # the women who are hanged are slaves of the house, and the gloss says so
+    slaves = [t["gloss"] for l in b22 for t in l["tokens"] if t["lemma"] in ("δμωή", "δμῳή")]
+    assert len(slaves) == 8 and all("slave" in g for g in slaves)
+    for s in data["sense"]:
+        spans = [sp for sp in s["spans"] if sp["lines"][0].startswith("od.22.")]
+        n = [i for sp in spans for i in range(int(sp["lines"][0].split(".")[2]), int(sp["lines"][1].split(".")[2]) + 1)]
+        assert n == list(range(1, 502)), s["tr"]
+        assert not any(c.isdigit() for sp in spans for c in sp["text"])        # no printed footnote numbers
+    text = {s["tr"]: " ".join(sp["text"] for sp in s["spans"]) for s in data["sense"]}
+    assert "he has only lately grown up, and his mother" in text["butler1900"]  # the file lacked "up"
+    notes = [n for n in data["notes"] if n["attach"].startswith("od.22.")]
+    assert len(notes) >= 30 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
+
+
 def test_treebank_lines_read_past_a_sentence_with_no_citation(tmp_path):
     """The AGDT's Odyssey 9 holds a sentence that is only a stray mark (after 9.408) and sentences whose words cite
     no line (9.521-535). The reader passes over them; it once stopped there and lost the rest of the book."""
@@ -2273,6 +2321,28 @@ def test_vindolanda_letters():
     cur = yaml.safe_load((REPO / "texts/vindolanda-letters/curated/letters.yaml").read_text())[0]["set"]
     assert "Severa's own hand" in cur["vin.291.11"]["speaker"]
     assert cur["vin.291.8.1"]["gloss"] == "damaged" and cur["vin.164.5.1"]["lemma"] == "Brittunculus"
+
+
+def test_pompeii_graffiti():
+    """Sixty graffiti and painted notices: the counts, the writers' own spellings kept and sounded, abbreviations
+    and prices sounded in full, a change of hand named, and meter only where a verse scans."""
+    r = check.run(REPO, "pompeii-graffiti")
+    assert r["ok"], r["problems"]
+    work = REPO / "texts" / "pompeii-graffiti"
+    lines = yaml.safe_load((work / "gen" / "sections.yaml").read_text())["lines"]
+    by = {l["id"]: l for l in lines}
+    assert len({l["id"].split(".")[1] for l in lines}) == 60
+    assert len(lines) == 279 and sum(len(l["tokens"]) for l in lines) == 1066
+    assert by["pom.1234.1"]["text"] == "pupa que bela is, tibi"
+    bela = by["pom.1234.1"]["tokens"][2]
+    assert bela["surface"] == "bela" and bela["sound"]["classical"]["ipa"].count("l") == 1
+    aed = next(t for t in by["pom.576.1"]["tokens"] if t["surface"] == "aed(ilem)")
+    assert aed["norm"] == "aedīlem" and by["pom.4592.2"]["tokens"][2]["norm"] == "duōbus"
+    cur = yaml.safe_load((work / "curated" / "graffiti.yaml").read_text())[0]["set"]
+    assert cur["pom.1234.1.3"]["lemma"] == "bellus"
+    assert cur["pom.1842.1"]["speaker"] == "CIL IV 1842. In the basilica" and "second hand" in cur["pom.1837.6"]["speaker"]
+    ed = {s["id"]: s for s in yaml.safe_load((work / "edition.yaml").read_text())["sections"]}
+    assert ed["1904"]["metre"] == "elegiac" and ed["3948"]["metre"] == ["hexameter", None] and "metre" not in ed["5092"]
 
 
 def test_papyri_letters():

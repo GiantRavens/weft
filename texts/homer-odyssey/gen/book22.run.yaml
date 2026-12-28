@@ -1,0 +1,68 @@
+run:
+  weft: 0.1.0
+  book: 22
+  lines: 1-501
+counts:
+  lines: 501
+  tokens: 3555
+failures:
+  morph-empty-declinable: 11
+  tb-line-borrow: 2
+  phrase-words-differ-from-tokens: 2
+  count-mismatch: 2
+  no-treebank-word: 16
+  form-mismatch: 2
+metre_licences:
+  metre-dichronon-long: 61
+  metre-lengthening-final-consonant: 16
+  metre-synizesis-assumed: 9
+  metre-lengthening-before-liquid: 2
+quantity_sources:
+  unmarked: 1685
+  none-needed: 1721
+  lexicon: 146
+  table: 3
+phrase_links:
+  proclitic: 111
+  elision: 351
+  correption: 145
+  enclitic: 168
+samples:
+  morph-empty-declinable:
+  - 22.101 δύο (m--------)
+  - 22.104 τῷ (l--------)
+  - 22.110 ὀκτὼ (m--------)
+  - 22.125 δύω (m--------)
+  - 22.144 δώδεκα (m--------)
+  tb-line-borrow:
+  - 22.154 4 word(s) from line 155
+  - 22.222 3 word(s) from line 223
+  phrase-words-differ-from-tokens:
+  - 22.154 9 words, 10 tokens
+  - 22.155 5 words, 6 tokens
+  count-mismatch:
+  - 22.349 8vs7
+  - 22.501 8vs0
+  no-treebank-word:
+  - 22.349 ὥς
+  - 22.349 τε
+  - 22.349 θεῷ
+  - 22.349 τῷ
+  - 22.349 μή
+  form-mismatch:
+  - 22.454 συβώτης|συβώτῃς
+  - 22.499 ἀγαπαζόμεναι|ἀγαπαξόμεναι
+failure_rate:
+  morph-empty-declinable: 0.003
+  tb-line-borrow: 0.001
+  phrase-words-differ-from-tokens: 0.001
+  count-mismatch: 0.001
+  no-treebank-word: 0.005
+  form-mismatch: 0.001
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology

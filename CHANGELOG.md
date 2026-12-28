@@ -9,6 +9,85 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Writing on the walls of Pompeii
+
+Sixty graffiti and painted notices from Pompeii are now in the library. They were written on the plaster of the town before
+Vesuvius buried it in AD 79, and most are only a few lines long. People leave greetings, fall in love, insult each other, ask for
+votes, advertise rooms and gladiators, and complain about the wine. Every word has its sound, a gloss, its dictionary form and
+its grammar, and a new Weft translation stands under the lines.
+
+The texts are grouped under plain headings: greetings and names, love, quarrels and insults, elections, inns and prices, games
+and gladiators, work and money, school and poetry, and the last days. Women, slaves, freed people, a soldier, a sign painter and
+schoolboys are among the people who speak or are named. A few texts are coarse, and they are translated plainly. One gives the
+price of a woman's body, and its note says what that tells us about slavery.
+
+The writers spelled as they spoke. The page keeps their spelling, sounds it as written, and gives the standard form as the
+dictionary form. The heading over each text gives its number in the *Corpus Inscriptionum Latinarum*, volume IV, the standard
+collection, and says where in the town it was found. Square brackets hold letters that the editors restored, and round brackets
+hold the rest of a shortened word.
+
+Fifty-four notes explain how the writing survived, how an election notice worked, why women who could not vote signed them, what a
+bronze coin bought, what the riot in the amphitheater was, and how far we can trust the date of the eruption. Each fact from
+outside the text names its source.
+
+The readings were checked on the page images of the volumes of 1871 and 1909. Later readings are in copyright or under licenses
+that Weft cannot use, so they were not consulted, and well-known texts found after 1909 are missing. The annotation is a draft: it
+was made by one model pass and checked by an independent reviewer pass, and no person has yet read it through. To try it, open
+"Writing on the walls of Pompeii" and start with the wall that has not yet fallen down, or with the four painted scenes from a
+tavern.
+
+### The whole of Odyssey book 22, the killing of the suitors
+
+The Odyssey now has a sixth whole book: book 22, all 501 lines, beside books 1 and 9 to 12. Odysseus, home after twenty years
+and dressed as a beggar, turns his bow on the men who have been living in his house and courting his wife. With his son and
+two herdsmen he kills them all. Then twelve of the slave women are hanged. Every word has its sound, a gloss, its dictionary
+form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of 1879 stand under the lines.
+
+Fifty-five notes explain what a first reading trips on. The first one tells shortly what happens in books 13 to 21, which the library
+does not have yet. Others say why an offer to pay for everything is refused, who left the storeroom open, why the singer and the
+herald are spared and the suitors' diviner is not, and why Odysseus forbids his old nurse to cry out over the dead. The women
+who are hanged are slaves of the house. Wherever the poem uses its word for a slave woman, the gloss says so, and the notes say what
+the poem accuses them of and what it leaves unsaid. A note that states a fact from outside the passage names its source.
+
+Book 22 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one
+book to the next. The picture at the top is an Athenian cup of about 440 BC on which Odysseus draws his bow, and the caption
+says where the painter departs from the poem.
+
+We compared both translation files with scans of the printed books. No passage was missing, and four small slips in Butler's are
+mended.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 161 of its 3,555 readings corrected or supplied in this
+book and the reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an
+independent reviewer pass, and no person has yet read it through. To try it, open the Odyssey, choose Book 22, and go to line 8
+for the first arrow, line 35 for the moment Odysseus lets them know who he is, or line 383 for the suitors lying like fish on the sand.
+
+### Thucydides: Pericles' Funeral Oration and the Melian Dialogue
+
+Two famous parts of Thucydides' History of the Peloponnesian War are in the library, each of them whole, about 4,200 words
+of Greek. In the first, Pericles speaks at the public burial of the Athenians who died in the first year of the war with
+Sparta, and praises the city they died for. In the second, about fifteen years later, Athenian envoys tell the leaders of the
+small island of Melos to submit or be destroyed. Every word has its sound, a gloss, its dictionary form and its grammar. Two
+English translations stand under the lines, by C. F. Smith (1919 and 1921) and Benjamin Jowett (1900).
+
+The book, chapter and section numbers of the printed editions stand beside the lines, so a citation such as 2.37.1 or
+5.89 can be found here. Thucydides writes very long sentences, and the lines break at the clauses so that each can be read a
+piece at a time. In the Melian Dialogue the page names the speakers, as the printed text does.
+
+Thirty-four notes explain what a reader needs: how the city buried its war dead, what Thucydides says about how he wrote
+speeches, what the word democracy meant, what the Greek says in the sentence known as "the strong do what they can", what was done to the
+people of Melos, and how Athens feared the same fate when it lost the war. Where scholars read a sentence in
+different ways, the note says who reads it how. A note that states a fact from outside the passage names its source.
+
+We compared the Greek file and both English files with scans of the printed books. The grammar was made for this page, because no
+open grammar file covers these chapters. The annotation is a draft: it was made by one model pass and checked by an
+independent reviewer pass, and no person has yet read it through. To try it, open the History and go to 2.37 for democracy,
+2.43 for the whole earth as a tomb, or 5.89 for the strong and the weak.
+
+### Chapter numbers in the heading of Herodotus
+
+The heading of the Thermopylae page now names the chapters it holds, 7.101 to 7.105 and 7.201 to 7.233. It had the word
+"chapters" with no numbers after it, because the page did not understand numbers that begin with a book.
+
 ### Plato's Apology: Socrates on trial
 
 The whole of Plato's Apology of Socrates is in the library, about 8,700 words of Greek. In 399 BC Socrates, seventy years

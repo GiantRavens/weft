@@ -70,7 +70,7 @@ shows no invitation.
 | Sumerian | `sumerian` | Enheduanna, Temple Hymn 5 | recon-2300 (first), classroom | low |
 | Akkadian | `akkadian` | Hammurabi, prologue | ob-1750 (first), classroom | low |
 | Vedic Sanskrit | `sanskrit` | Rigveda 1.1 | vedic (first), modern | medium |
-| Ancient Greek | `greek` | Iliad, Odyssey, Tyrtaeus, Sappho, Aeschylus, Sophocles, Herodotus, Plato, Aristotle | restored (first), erasmian | medium |
+| Ancient Greek | `greek` | Iliad, Odyssey, Tyrtaeus, Sappho, Aeschylus, Sophocles, Herodotus, Thucydides, Plato, Aristotle | restored (first), erasmian | medium |
 | | | Nicene Creed (381) | koine (first), erasmian | medium |
 | | | John, Beatitudes, 1 Corinthians 13 | koine (first), erasmian | medium |
 | | | Private letters on papyrus (Roman Egypt) | koine (first), erasmian | medium |
@@ -85,6 +85,7 @@ shows no invitation.
 | Latin | `latin` | Ovid, Res Gestae | classical (first), ecclesiastical | medium |
 | | | Catullus, Poems (about 60-54 BC) | classical (first), ecclesiastical | medium |
 | | | Sulpicia, Elegies (about 20 BC) | classical (first), ecclesiastical | medium |
+| | | Writing on the walls of Pompeii (to AD 79) | classical (approximate for the everyday speech of Pompeii) | medium |
 | | | Letters from Vindolanda (about 100) | classical (approximate for soldiers from the Low Countries in Britain) | medium |
 | | | Passion of Perpetua and Felicity (about 203) | classical (first, as the nearest to Carthage), ecclesiastical | medium |
 | | | Bede, Ecclesiastical History I.15 (731) | classical (first, as Northumbrian book Latin), ecclesiastical | medium |
@@ -533,7 +534,7 @@ ending, and a reviewer adds the endings.
 
 | Id | Label | Used by | What it represents |
 |---|---|---|---|
-| `classical` | Classical: restored pronunciation of Cicero's and Ovid's Rome | first for Catullus, Ovid, Sulpicia, the Res Gestae, the Vindolanda letters (relabeled for the garrison in Britain about 100), the Passion of Perpetua (relabeled for Carthage about 203; its manifest says what the scheme does not capture) and Bede (relabeled for Northumbria about 731); third for Luther; second elsewhere | after W. S. Allen, *Vox Latina*: c and g hard, v as w, ae as ai, length audible |
+| `classical` | Classical: restored pronunciation of Cicero's and Ovid's Rome | first for Catullus, Ovid, Sulpicia, the Res Gestae, the graffiti of Pompeii (relabeled for everyday speech, and applied to the writers' own spellings), the Vindolanda letters (relabeled for the garrison in Britain about 100), the Passion of Perpetua (relabeled for Carthage about 203; its manifest says what the scheme does not capture) and Bede (relabeled for Northumbria about 731); third for Luther; second elsewhere | after W. S. Allen, *Vox Latina*: c and g hard, v as w, ae as ai, length audible |
 | `ecclesiastical` | Ecclesiastical: Italianate church Latin | second for Catullus, Ovid, Sulpicia and the Res Gestae; second of three for Luther | soft c and g before front vowels, v as v, ae as e, length heard only in stress |
 | `anglo-norman` | As first read: Latin in Normandy and Norman England around 1070 (approximate) | Bayeux Tapestry | c before front vowels ts, g and j dʒ, h silent, u as French u, s between vowels z |
 | `danish-medieval` | As first read: Latin in Denmark around 1200 (approximate) | Saxo, Gesta Danorum (Holder 1886) | c before front vowels s, ti before a vowel s (Holder writes ci), g hard, consonantal u and w v, qu kv, h sounded but k in michi, th t, length heard only in stress |

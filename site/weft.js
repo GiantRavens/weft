@@ -116,10 +116,16 @@
     : D.work.unit === "section"
     ? (D.work.section_noun === "chapter"
         ? (() => { // numbered chapters only; a named section such as a heading ("praef") shows on the page
-                   const cs = [...new Set(D.lines.map((l) => l.stanza))].filter((c) => /^\d+$/.test(c)).map(Number);
+                   const all = [...new Set(D.lines.map((l) => l.stanza))], cs = all.filter((c) => /^\d+$/.test(c)).map(Number);
+                   const runs = []; // chapters numbered inside books (2.34): each run of them, first to last
+                   for (const [b, c] of all.filter((c) => /^\d+\.\d+$/.test(c)).map((c) => c.split(".").map(Number))) {
+                     const r = runs[runs.length - 1];
+                     if (r && r.b === b && r.to === c - 1) r.to = c; else runs.push({ b, from: c, to: c });
+                   }
+                   if (runs.length) return `${D.work.author} · chapter${runs.length === 1 && runs[0].from === runs[0].to ? "" : "s"} ${runs.map((r) => `${r.b}.${r.from}` + (r.to > r.from ? `–${r.b}.${r.to}` : "")).join(", ")}`;
                    return `${D.work.author} · chapter${cs.length === 1 ? "" : "s"} ${ranges(cs)}`; })()
-        : (() => { // count numbered sections only: prose links (p0, p22) and headings are not stanzas
-                   const all = D.page ? D.page.sections.map((x) => String(x[0])) : [...new Set(D.lines.map((l) => l.stanza))], num = all.filter((c) => /^\d+$/.test(c));
+        : (() => { // count numbered sections only (2258a is one): prose links (p0, p22) and headings are not stanzas
+                   const all = D.page ? D.page.sections.map((x) => String(x[0])) : [...new Set(D.lines.map((l) => l.stanza))], num = all.filter((c) => /^\d+[a-z]?$/.test(c));
                    const n = num.length || all.length, noun = D.work.section_noun || "section";
                    return `${D.work.author} · ${n} ${n === 1 ? noun : plural(noun)}`; })())
     : STANZAS

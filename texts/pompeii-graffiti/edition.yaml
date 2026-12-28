@@ -1,0 +1,1655 @@
+# Weft edition of sixty graffiti and painted notices from Pompeii, each one whole as far as the plaster preserves it. A section is one
+# text, numbered as in the Corpus Inscriptionum Latinarum, volume IV (CIL IV): the volume of 1871 and part 2 of its
+# supplement (1909). Every reading was checked on the page images of those two volumes at the Internet Archive.
+#
+# The words are given in the ordinary letters of Ernst Diehl, Pompeianische Wandinschriften (Bonn, 1910), who prints 55
+# of the 60 from CIL IV, and `weft draft` checks every line against the archive's machine-read text of that book.
+# 171, 576, 787, 2361 and 4208 are not in Diehl. They are taken from CIL IV and checked against the machine-read text of it.
+# verify_corrections lists each place where the machine misread the page, and one comma of Diehl's that is left out (5296).
+#
+#   t    the word: [ ] letters lost and restored by the editors; ( ) the rest of a shortened word, or a letter the writer
+#        left out; […] a gap; (?) a doubt. The writers' own spellings stay as they are. The punctuation is Diehl's
+#   n    the form that is sounded: the writer's spelling with long vowels marked, v for the consonant, and shortened words and
+#        numbers in full. Spellings that show speech stay (bela, es for est, medacia); a slip that shows none is
+#        read as the word meant (pariens as pariēs, pueris as fueris, eco as ego)
+#   src  the printed source's form where t differs: a shortened word, or the capitals of CIL IV
+#
+# One Weft line is one line on the wall, except that verses are set as verses, and in 1190, 5380 and a few others a word broken
+# over two lines stands whole on the first. The heading over each text gives the CIL number and where it was found; a new heading
+# marks another hand, column or speaker. metre: is named only for lines that scan by the rules; null marks the others.
+# Left out: the damaged signature and the two stray words beside 1190; the loose letters DO, S, O in 4208.
+work: pompeii-graffiti
+joiner: " "
+verify_strip: '(?<=\s)(?:\|\|?|\[(?!\s\.)|j|J|!|/|\|j)(?=\s)|(?<=\s)(?:5|10|15|20|25)(?=\s)'
+verify_corrections:
+  - {ocr: "manu- ductori", print: "manuductori", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "Fortunajto", print: "Fortunato", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "quid, ama", print: "quid ama", in: sources/diehl-1910-djvu.txt}   # Diehl puts the comma; the letters are uncertain
+  - {ocr: "Comelio", print: "Cornelio", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "Saturni- nus", print: "Saturninus", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "deles, ] ae[g]rotes", print: "deles, ae[g]rotes", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "itle(m)", print: "ite(m)", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "Falema", print: "Falerna", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "vi- num III,", print: "vinum III,", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "pul- io tarium I,", print: "pultarium I,", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "tridi- cum X I bubella", print: "tridicum X I bubella", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "inlty- nium", print: "inltynium", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "cquare'", print: "‘quare’", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "Va- lentis", print: "Valentis", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "i|dus Apr.", print: "idus Apr.", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "sing. ) ad luna", print: "sing. ad luna", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "lo- cantur", print: "locantur", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "c[e]- nacula", print: "c[e]nacula", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "serfvunij", print: "ser[vum]", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "s. q. d. 1. e. n. c.", print: "s. q. d. l. e. n. c.", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "da- buntur", print: "dabuntur", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "JLXV", print: "LXV", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "[p]o[s- simus,", print: "[p]o[ssimus,", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "Q. 1. Hilarum", print: "Q. l. Hilarum", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "L. 1. [Amp]hionem", print: "L. l. [Amp]hionem", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "A • V E T T I V M FIRM Wl", print: "A VETTIVM FIRMVM", in: sources/cil4-1871-djvu.txt}
+  - {ocr: "AED-O-V-F-DIGN-EST Caprasia • CvM • nYmphio -Rog", print: "AED O V F DIGN EST CAPRASIA CVM NYMPHIO ROG", in: sources/cil4-1871-djvu.txt}
+  - {ocr: "VNA-ET • VlCINl • OT 0", print: "VNA ET VICINI O V F", in: sources/cil4-1871-djvu.txt}
+  - {ocr: "VATIAM • AE D FVRVNCVLI-ROG", print: "VATIAM AED FVRVNCVLI ROG", in: sources/cil4-1871-djvu.txt}
+  - {ocr: "CN • HELVIVM on. 14 SABINVJVl • /0 • ISIACI on. VNIVERSI • ROG", print: "CN HELVIVM SABINVM AED ISIACI VNIVERSI ROG", in: sources/cil4-1871-djvu.txt}
+  - {ocr: "A R M A • VIRVMQVE", print: "ARMA VIRVMQVE", in: sources/cil4-1871-djvu.txt}
+  - {ocr: "ShTl • CICIIRO ■ VAPLA DO 0,02S BIS S O", print: "SI TI CICERO VAPLA DO BIS S O", in: sources/cil4-suppl2-1909-djvu.txt}
+  - {ocr: "acuam et I bibes", print: "acuam et bibes", in: sources/diehl-1910-djvu.txt}
+  - {ocr: "3oou.u,og 7T£pTooaa", print: "δουμμος περτουσα", in: sources/diehl-1910-djvu.txt}
+sections:
+  - id: "1904"
+    title: "Greetings and names: to a wall that has not yet fallen down"
+    verify_in: sources/diehl-1910-djvu.txt
+    metre: elegiac
+    lines:
+      - tokens:
+          - {t: "admiror,", n: "admīror"}
+          - {t: "pariens,", n: "pariēs"}
+          - {t: "te", n: "tē"}
+          - {t: "non", n: "nōn"}
+          - {t: "cecidisse", n: "cecidisse"}
+          - {t: "ruinis,", n: "ruīnīs"}
+      - tokens:
+          - {t: "qui", n: "quī"}
+          - {t: "tot", n: "tot"}
+          - {t: "scriptorum", n: "scrīptōrum"}
+          - {t: "taedia", n: "taedia"}
+          - {t: "sustineas", n: "sustineās"}
+  - id: "1842"
+    title: "Greetings and names: Gaius Pumidius Dipilus was here"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "C.", n: "Gāius"}
+          - {t: "Pumidius", n: "Pumidius"}
+          - {t: "Dipilus", n: "Dīpilus"}
+          - {t: "heic", n: "hīc"}
+          - {t: "fuit", n: "fuit"}
+      - tokens:
+          - {t: "a.", n: "ante"}
+          - {t: "d.", n: "diem"}
+          - {t: "V", n: "quīntum"}
+          - {t: "nonas", n: "Nōnās"}
+          - {t: "Octobreis", n: "Octōbrīs"}
+          - {t: "M.", n: "Mārcō"}
+          - {t: "Lepid(o)", n: "Lepidō", src: "Lepid."}
+          - {t: "Q.", n: "Quīntō"}
+          - {t: "Catul(o)", n: "Catulō", src: "Catul."}
+          - {t: "co(n)s(ulibus)", n: "cōnsulibus", src: "cos."}
+      - tokens:
+          - {t: "cum […]", n: "cum", src: "cum (...)"}
+  - id: "1852"
+    title: "Greetings and names: Pyrrhus to a dead friend"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Pyrrhus", n: "Pyrrhus"}
+          - {t: "Chio", n: "Chīō"}
+          - {t: "conlegae", n: "conlēgae"}
+          - {t: "sal(utem)", n: "salūtem", src: "sal."}
+      - tokens:
+          - {t: "moleste", n: "molestē"}
+          - {t: "fero,", n: "ferō", src: "fero"}
+          - {t: "quod", n: "quod"}
+          - {t: "audivi", n: "audīvī"}
+      - tokens:
+          - {t: "te", n: "tē"}
+          - {t: "mortuom,", n: "mortuom", src: "mortuom ."}
+          - {t: "itaq(ue)", n: "itaque", src: "itaq="}
+          - {t: "val(e)", n: "valē", src: "val."}
+  - id: "2060"
+    title: "Greetings and names: Romula and Staphylus"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Romula", n: "Rōmula"}
+      - tokens:
+          - {t: "hic", n: "hīc"}
+          - {t: "cum", n: "cum"}
+      - tokens:
+          - {t: "Staphylo", n: "Staphylō"}
+      - tokens:
+          - {t: "moratur", n: "morātur"}
+  - id: "2146"
+    title: "Greetings and names: Restitutus slept here alone"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Vibius", n: "Vībius"}
+          - {t: "Restitutus", n: "Restitūtus"}
+          - {t: "hic", n: "hīc"}
+      - tokens:
+          - {t: "solus", n: "sōlus"}
+          - {t: "dormivit", n: "dormīvit"}
+          - {t: "et", n: "et"}
+          - {t: "Urbanam", n: "Urbānam"}
+      - tokens:
+          - {t: "suam", n: "suam"}
+          - {t: "desiderabat", n: "dēsīderābat"}
+  - id: "1234"
+    title: "Greetings and names: to a pretty girl"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "pupa", n: "pūpa"}
+          - {t: "que", n: "quē"}
+          - {t: "bela", n: "bela"}
+          - {t: "is,", n: "is"}
+          - {t: "tibi", n: "tibi"}
+      - tokens:
+          - {t: "me", n: "mē"}
+          - {t: "misit", n: "mīsit"}
+          - {t: "qui", n: "quī"}
+          - {t: "tuus", n: "tuus"}
+          - {t: "es(t).", n: "es", src: "es(t) :"}
+          - {t: "val(e)", n: "valē"}
+  - id: "2457"
+    title: "Greetings and names: Methe loves Chrestus"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Methe", n: "Methē"}
+          - {t: "Cominiaes", n: "Cominiaes"}
+          - {t: "Atellana", n: "Atellāna"}
+          - {t: "amat", n: "amat"}
+          - {t: "Chrestum.", n: "Chrēstum"}
+          - {t: "corde", n: "corde"}
+      - tokens:
+          - {t: "[si]t", n: "sit"}
+          - {t: "utreisque", n: "utrīsque"}
+          - {t: "Venus", n: "Venus"}
+          - {t: "Pompeiana", n: "Pompēiāna"}
+          - {t: "propitia", n: "propitia"}
+      - tokens:
+          - {t: "et", n: "et"}
+          - {t: "sem[per]", n: "semper"}
+          - {t: "concordes", n: "concordēs"}
+          - {t: "veivant", n: "vīvant"}
+  - id: "3905"
+    title: "Greetings and names: Hirtia Psacas greets her family"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Hirtia", n: "Hirtia"}
+          - {t: "Psacas", n: "Psacas"}
+          - {t: "C.", n: "Gāiō"}
+          - {t: "Hostilio", n: "Hostīliō"}
+      - tokens:
+          - {t: "coniugi", n: "coniugī"}
+          - {t: "suo,", n: "suō"}
+          - {t: "Conopi", n: "Cōnōpī"}
+          - {t: "manuductori", n: "manūductōrī"}
+          - {t: "et", n: "et"}
+      - tokens:
+          - {t: "Clementi", n: "Clēmentī"}
+          - {t: "monitori", n: "monitōrī"}
+          - {t: "fratri", n: "frātrī"}
+      - tokens:
+          - {t: "et", n: "et"}
+          - {t: "Diodote", n: "Diodotē"}
+          - {t: "sorori", n: "sorōrī"}
+          - {t: "et", n: "et"}
+          - {t: "Fortunato", n: "Fortūnātō"}
+          - {t: "fratri", n: "frātrī"}
+          - {t: "et", n: "et"}
+          - {t: "Celeri", n: "Celerī"}
+          - {t: "suis", n: "suīs"}
+      - tokens:
+          - {t: "salutem", n: "salūtem"}
+          - {t: "semper", n: "semper"}
+          - {t: "ubique", n: "ubīque"}
+      - tokens:
+          - {t: "plurima,", n: "plūrima"}
+          - {t: "et", n: "et"}
+          - {t: "Primigeniae", n: "Prīmigeniae"}
+      - tokens:
+          - {t: "suae", n: "suae"}
+          - {t: "salutem", n: "salūtem"}
+  - id: "2059"
+    title: "Greetings and names: a happy new year"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Ianuarias", n: "Iānuāriās"}
+          - {t: "nobis", n: "nōbīs"}
+          - {t: "felices", n: "fēlīcēs"}
+          - {t: "multis", n: "multīs"}
+          - {t: "annis", n: "annīs"}
+  - id: "1824"
+    title: "Love: a lover threatens Venus"
+    verify_in: sources/diehl-1910-djvu.txt
+    metre: [hexameter, pentameter, null, null]
+    lines:
+      - tokens:
+          - {t: "quisquis", n: "quisquis"}
+          - {t: "amat,", n: "amat"}
+          - {t: "veniat.", n: "veniat"}
+          - {t: "Veneri", n: "Venerī"}
+          - {t: "volo", n: "volō"}
+          - {t: "frangere", n: "frangere"}
+          - {t: "costas", n: "costās"}
+      - tokens:
+          - {t: "fustibus", n: "fūstibus"}
+          - {t: "et", n: "et"}
+          - {t: "lumbos", n: "lumbōs"}
+          - {t: "debilitare", n: "dēbilitāre"}
+          - {t: "deae.", n: "deae"}
+      - tokens:
+          - {t: "si", n: "sī"}
+          - {t: "potest", n: "potest"}
+          - {t: "illa", n: "illa"}
+          - {t: "mihi", n: "mihi"}
+          - {t: "tenerum", n: "tenerum"}
+          - {t: "pertundere", n: "pertundere"}
+          - {t: "pectus,", n: "pectus"}
+      - tokens:
+          - {t: "quit", n: "quit"}
+          - {t: "ego", n: "ego"}
+          - {t: "non", n: "nōn"}
+          - {t: "possim", n: "possim"}
+          - {t: "caput", n: "caput"}
+          - {t: "i[ll]ae", n: "illae"}
+          - {t: "frangere", n: "frangere"}
+          - {t: "fuste?", n: "fūste"}
+  - id: "4091"
+    title: "Love: good health to whoever loves"
+    verify_in: sources/diehl-1910-djvu.txt
+    metre: elegiac
+    lines:
+      - tokens:
+          - {t: "(quis)quis", n: "quisquis"}
+          - {t: "amat", n: "amat"}
+          - {t: "valeat,", n: "valeat"}
+          - {t: "pereat", n: "pereat"}
+          - {t: "qui", n: "quī"}
+          - {t: "nescit", n: "nescit"}
+          - {t: "amare,", n: "amāre"}
+      - tokens:
+          - {t: "bis", n: "bis"}
+          - {t: "tanto", n: "tantō"}
+          - {t: "pereat,", n: "pereat"}
+          - {t: "quisquis", n: "quisquis"}
+          - {t: "amare", n: "amāre"}
+          - {t: "vetat", n: "vetat"}
+  - id: "1520"
+    title: "Love: signed by Venus of Pompeii"
+    verify_in: sources/diehl-1910-djvu.txt
+    metre: [hexameter, hexameter, null]
+    lines:
+      - tokens:
+          - {t: "candida", n: "candida"}
+          - {t: "me", n: "mē"}
+          - {t: "docuit", n: "docuit"}
+          - {t: "nigras", n: "nigrās"}
+          - {t: "odisse", n: "ōdisse"}
+          - {t: "puellas.", n: "puellās"}
+      - tokens:
+          - {t: "odero", n: "ōdero"}
+          - {t: "se", n: "sē"}
+          - {t: "potero,", n: "poterō"}
+          - {t: "se", n: "sē"}
+          - {t: "non,", n: "nōn"}
+          - {t: "invitus", n: "invītus"}
+          - {t: "amabo.", n: "amābō"}
+      - tokens:
+          - {t: "scripsit", n: "scrīpsit"}
+          - {t: "Venus", n: "Venus"}
+          - {t: "fisica", n: "fisica"}
+          - {t: "Pompeiana", n: "Pompēiāna"}
+  - id: "1928"
+    title: "Love: Love tells me what to write"
+    verify_in: sources/diehl-1910-djvu.txt
+    metre: elegiac
+    lines:
+      - tokens:
+          - {t: "scribenti", n: "scrībentī"}
+          - {t: "mi", n: "mī"}
+          - {t: "dictat", n: "dictat"}
+          - {t: "Amor", n: "Amor"}
+          - {t: "mostratque", n: "mōstratque"}
+          - {t: "Cupido:", n: "Cupīdō"}
+      - tokens:
+          - {t: "a", n: "ā"}
+          - {t: "peream,", n: "peream"}
+          - {t: "sine", n: "sine"}
+          - {t: "te", n: "tē"}
+          - {t: "si", n: "sī"}
+          - {t: "deus", n: "deus"}
+          - {t: "esse", n: "esse"}
+          - {t: "velim", n: "velim"}
+  - id: "5092"
+    title: "Love: hurry up, mule driver"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "amoris", n: "amōris"}
+          - {t: "ignes", n: "ignēs"}
+          - {t: "si", n: "sī"}
+          - {t: "sentires,", n: "sentīrēs"}
+          - {t: "mulio,", n: "mūliō"}
+      - tokens:
+          - {t: "magi", n: "magi"}
+          - {t: "properares,", n: "properārēs"}
+          - {t: "ut", n: "ut"}
+          - {t: "videres", n: "vidērēs"}
+          - {t: "Venerem.", n: "Venerem"}
+      - tokens:
+          - {t: "diligo", n: "dīligō"}
+          - {t: "iuvenem", n: "iuvenem"}
+          - {t: "venustum.", n: "venustum"}
+          - {t: "rogo,", n: "rogō"}
+          - {t: "punge,", n: "punge"}
+          - {t: "iamus.", n: "iāmus"}
+      - tokens:
+          - {t: "bibisti:", n: "bibistī", src: "bibisti :"}
+          - {t: "iamus.", n: "iāmus"}
+          - {t: "prende", n: "prende"}
+          - {t: "lora", n: "lōra"}
+          - {t: "et", n: "et"}
+          - {t: "excute,", n: "excute"}
+      - tokens:
+          - {t: "Pompeios", n: "Pompēiōs"}
+          - {t: "defer,", n: "dēfer"}
+          - {t: "ubi", n: "ubi"}
+          - {t: "dulcis", n: "dulcis"}
+          - {t: "est", n: "est"}
+          - {t: "amor.", n: "amor"}
+      - tokens:
+          - {t: "meus", n: "meus"}
+          - {t: "es […]", n: "es", src: "es (. . .)"}
+  - id: "1837"
+    title: "Love: if you can and will not"
+    verify_in: sources/diehl-1910-djvu.txt
+    metre: [null, pentameter, null, pentameter, hexameter, null, null, null, null]
+    lines:
+      - tokens:
+          - {t: "si", n: "sī"}
+          - {t: "potes", n: "potes"}
+          - {t: "et", n: "et"}
+          - {t: "non", n: "nōn"}
+          - {t: "vis,", n: "vīs"}
+          - {t: "cur", n: "cūr"}
+          - {t: "gaudia", n: "gaudia"}
+          - {t: "differs", n: "differs"}
+      - tokens:
+          - {t: "spemque", n: "spemque"}
+          - {t: "foves", n: "fovēs"}
+          - {t: "et", n: "et"}
+          - {t: "cras", n: "crās"}
+          - {t: "usque", n: "ūsque"}
+          - {t: "redire", n: "redīre"}
+          - {t: "iubes?", n: "iubēs", src: "iubes ?"}
+      - tokens:
+          - {t: "[er]go", n: "ergō"}
+          - {t: "coge", n: "cōge"}
+          - {t: "mori,", n: "morī"}
+          - {t: "quem", n: "quem"}
+          - {t: "sine", n: "sine"}
+          - {t: "te", n: "tē"}
+          - {t: "vivere", n: "vīvere"}
+          - {t: "cogis:", n: "cōgis", src: "cogis :"}
+      - tokens:
+          - {t: "munus", n: "mūnus"}
+          - {t: "erit,", n: "erit"}
+          - {t: "certe", n: "certē"}
+          - {t: "non", n: "nōn"}
+          - {t: "cruciasse", n: "cruciāsse"}
+          - {t: "boni.", n: "bonī"}
+      - tokens:
+          - {t: "quod", n: "quod"}
+          - {t: "spes", n: "spēs"}
+          - {t: "eripuit,", n: "ēripuit"}
+          - {t: "spes", n: "spēs"}
+          - {t: "certe", n: "certē"}
+          - {t: "redd[i]t", n: "reddit"}
+          - {t: "amanti", n: "amantī"}
+      - tokens:
+          - {t: "qui", n: "quī"}
+          - {t: "hoc", n: "hoc"}
+          - {t: "leget,", n: "leget"}
+          - {t: "nuncquam", n: "numquam"}
+          - {t: "posteac", n: "posteāc"}
+          - {t: "aliid", n: "aliid"}
+          - {t: "legat", n: "legat"}
+      - tokens:
+          - {t: "nunquam", n: "numquam"}
+          - {t: "sit", n: "sit"}
+          - {t: "salvos", n: "salvos"}
+          - {t: "qui", n: "quī"}
+          - {t: "supra", n: "suprā"}
+          - {t: "scripsit", n: "scrīpsit"}
+      - tokens:
+          - {t: "vere", n: "vērē"}
+          - {t: "dicis", n: "dīcis"}
+      - tokens:
+          - {t: "Hedysto", n: "Hēdystō"}
+          - {t: "f[e]licit[e]r", n: "fēlīciter"}
+  - id: "5296"
+    title: "Love: a woman to a woman"
+    verify_in: sources/diehl-1910-djvu.txt
+    metre: [null, null, null, null, null, null, null, hexameter, null]
+    lines:
+      - tokens:
+          - {t: "o", n: "ō"}
+          - {t: "utinam", n: "utinam"}
+          - {t: "liceat", n: "liceat"}
+          - {t: "collo", n: "collō"}
+          - {t: "complexa", n: "complexa"}
+          - {t: "tenere", n: "tenēre"}
+      - tokens:
+          - {t: "braciola", n: "brāciola"}
+          - {t: "et", n: "et"}
+          - {t: "teneris", n: "tenerīs"}
+          - {t: "oscula", n: "ōscula"}
+          - {t: "ferre", n: "ferre"}
+          - {t: "labellis.", n: "labellīs"}
+      - tokens:
+          - {t: "i", n: "ī"}
+          - {t: "nunc,", n: "nunc"}
+          - {t: "ventis", n: "ventīs"}
+          - {t: "tua", n: "tua"}
+          - {t: "gaudia,", n: "gaudia"}
+          - {t: "pupula,", n: "pūpula"}
+          - {t: "crede.", n: "crēde"}
+      - tokens:
+          - {t: "crede", n: "crēde"}
+          - {t: "mihi,", n: "mihi"}
+          - {t: "levis", n: "levis"}
+          - {t: "est", n: "est"}
+          - {t: "natura", n: "nātūra"}
+          - {t: "virorum.", n: "virōrum"}
+      - tokens:
+          - {t: "saepe", n: "saepe"}
+          - {t: "ego", n: "ego"}
+          - {t: "cu", n: "cū"}
+          - {t: "media", n: "mediā"}
+          - {t: "vigilare", n: "vigilāre"}
+          - {t: "perdita", n: "perdita"}
+          - {t: "nocte", n: "nocte"}
+      - tokens:
+          - {t: "haec", n: "haec"}
+          - {t: "mecum", n: "mēcum"}
+          - {t: "meditas:", n: "meditās"}
+          - {t: "multos", n: "multōs"}
+          - {t: "Fortuna", n: "Fortūna"}
+          - {t: "quos", n: "quōs"}
+          - {t: "supstulit", n: "supstulit"}
+          - {t: "alte,", n: "altē"}
+      - tokens:
+          - {t: "hos", n: "hōs"}
+          - {t: "modo", n: "modo"}
+          - {t: "proiectos", n: "prōiectōs"}
+          - {t: "subito", n: "subitō"}
+          - {t: "praecipitesque", n: "praecipitēsque"}
+          - {t: "premit.", n: "premit"}
+      - tokens:
+          - {t: "sic", n: "sīc"}
+          - {t: "Venus", n: "Venus"}
+          - {t: "ut", n: "ut"}
+          - {t: "subito", n: "subitō"}
+          - {t: "coiunxit", n: "coiūnxit"}
+          - {t: "corpora", n: "corpora"}
+          - {t: "amantum,", n: "amantum"}
+      - tokens:
+          - {t: "dividit", n: "dīvidit"}
+          - {t: "lux,", n: "lūx"}
+          - {t: "et", n: "et"}
+          - {t: "se", n: "sē"}
+          - {t: "paries", n: "pariēs"}
+          - {t: "quid", n: "quid"}
+          - {t: "ama", n: "ama"}
+  - id: "3117"
+    title: "Love: Serena is tired of Isidorus"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Serena", n: "Serēna"}
+      - tokens:
+          - {t: "Isidoru", n: "Īsidōru"}
+      - tokens:
+          - {t: "fastidit", n: "fastīdit"}
+  - id: "4498"
+    title: "Love: a warning to Thyas"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Thyas", n: "Thyas"}
+      - tokens:
+          - {t: "noli", n: "nōlī"}
+          - {t: "amare", n: "amāre"}
+      - tokens:
+          - {t: "Fortunatu.", n: "Fortūnātu", src: "Fortunatu,"}
+      - tokens:
+          - {t: "vale", n: "valē", src: "ein phallus vale"}
+  - id: "1864"
+    title: "Quarrels and insults: Samius to Cornelius"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Samius", n: "Samius"}
+      - tokens:
+          - {t: "Cornelio:", n: "Cornēliō", src: "Cornelio"}
+      - tokens:
+          - {t: "suspendre", n: "suspendre"}
+  - id: "1820"
+    title: "Quarrels and insults: a wish for Chius"
+    verify_in: sources/diehl-1910-djvu.txt
+    metre: [null, choliambic]
+    lines:
+      - tokens:
+          - {t: "Chie,", n: "Chīe"}
+          - {t: "opto", n: "optō"}
+          - {t: "tibi", n: "tibi"}
+          - {t: "ut", n: "ut"}
+          - {t: "refricent", n: "refricent"}
+          - {t: "se", n: "sē"}
+          - {t: "ficus", n: "fīcūs"}
+          - {t: "tuae,", n: "tuae"}
+      - tokens:
+          - {t: "ut", n: "ut"}
+          - {t: "peius", n: "pēius"}
+          - {t: "ustulentur", n: "ustulentur"}
+          - {t: "quam", n: "quam"}
+          - {t: "ustulatae", n: "ustulātae"}
+          - {t: "sunt", n: "sunt"}
+  - id: "4764"
+    title: "Quarrels and insults: to a thief"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Perari,", n: "Perārī"}
+          - {t: "fur", n: "fūr"}
+          - {t: "es", n: "es"}
+  - id: "1881"
+    title: "Quarrels and insults: Virgula to her Tertius"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Virgula", n: "Virgula"}
+          - {t: "Tertio", n: "Tertiō"}
+          - {t: "suo.", n: "suō"}
+          - {t: "indecens", n: "indecēns"}
+          - {t: "es", n: "es"}
+  - id: "7038"
+    title: "Quarrels and insults: no toilet here"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "stercorari,", n: "stercorārī"}
+      - tokens:
+          - {t: "ad", n: "ad"}
+          - {t: "murum", n: "mūrum"}
+      - tokens:
+          - {t: "progredere,", n: "prōgredere"}
+          - {t: "si", n: "sī"}
+      - tokens:
+          - {t: "presus", n: "prēsus"}
+          - {t: "pueris,", n: "fueris"}
+          - {t: "poena", n: "poena"}
+          - {t: "patiare", n: "patiāre"}
+          - {t: "necese", n: "necese"}
+      - tokens:
+          - {t: "est.", n: "est", src: "est"}
+          - {t: "cave", n: "cavē"}
+  - id: "2145"
+    title: "Quarrels and insults: a soldier of the guard boasts"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "C.", n: "Gāius"}
+          - {t: "Valerius", n: "Valerius"}
+          - {t: "Venustus", n: "Venustus"}
+          - {t: "m(iles)", n: "mīles", src: "m."}
+          - {t: "c(o)h(ortis)", n: "cohortis", src: "ch."}
+          - {t: "I", n: "prīmae"}
+          - {t: "pr(aetoriae),", n: "praetōriae", src: "pr."}
+      - tokens:
+          - {t: "(centuria)", n: "centuriā"}
+          - {t: "Rufi,", n: "Rūfī", src: "Rufi"}
+          - {t: "fututor", n: "futūtor", src: "futut[[ul]]or"}
+          - {t: "maximum", n: "maximum"}
+  - id: "3678"
+    title: "Elections: Statia and Petronia ask for your vote"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "M.", n: "Mārcum"}
+          - {t: "Casellium", n: "Casellium"}
+          - {t: "et", n: "et"}
+          - {t: "L.", n: "Lūcium"}
+          - {t: "Albucium", n: "Albūcium"}
+          - {t: "aed(iles)", n: "aedīlēs", src: "aed."}
+          - {t: "o(ro)", n: "ōrō", src: "o."}
+          - {t: "v(os)", n: "vōs", src: "v."}
+          - {t: "f(aciatis).", n: "faciātis", src: "f."}
+      - tokens:
+          - {t: "Statia", n: "Stātia"}
+          - {t: "et", n: "et"}
+          - {t: "Petronia", n: "Petrōnia"}
+          - {t: "rog(ant).", n: "rogant", src: "rog."}
+          - {t: "tales", n: "tālēs"}
+          - {t: "cives", n: "cīvēs"}
+          - {t: "in", n: "in"}
+          - {t: "colonia", n: "colōniā"}
+          - {t: "in", n: "in"}
+          - {t: "perpetuo", n: "perpetuō"}
+  - id: "171"
+    title: "Elections: Caprasia, Nymphius and the neighbors"
+    verify_in: sources/cil4-1871-djvu.txt
+    lines:
+      - tokens:
+          - {t: "A.", n: "Aulum", src: "A"}
+          - {t: "Vettium", n: "Vettium", src: "VETTIVM"}
+          - {t: "Firmum", n: "Firmum", src: "FIRMVM"}
+      - tokens:
+          - {t: "aed(ilem)", n: "aedīlem", src: "AED"}
+          - {t: "o(ro)", n: "ōrō", src: "O"}
+          - {t: "v(os)", n: "vōs", src: "V"}
+          - {t: "f(aciatis),", n: "faciātis", src: "F"}
+          - {t: "dign(us)", n: "dignus", src: "DIGN"}
+          - {t: "est.", n: "est", src: "EST"}
+      - tokens:
+          - {t: "Caprasia", n: "Caprāsia", src: "CAPRASIA"}
+          - {t: "cum", n: "cum", src: "CVM"}
+          - {t: "Nymphio", n: "Nymphiō", src: "NYMPHIO"}
+          - {t: "rog(at),", n: "rogat", src: "ROG"}
+      - tokens:
+          - {t: "una", n: "ūnā", src: "VNA"}
+          - {t: "et", n: "et", src: "ET"}
+          - {t: "vicini;", n: "vīcīnī", src: "VICINI"}
+          - {t: "o(ro)", n: "ōrō", src: "O"}
+          - {t: "v(os)", n: "vōs", src: "V"}
+          - {t: "f(aciatis)", n: "faciātis", src: "F"}
+  - id: "576"
+    title: "Elections: the petty thieves want Vatia"
+    verify_in: sources/cil4-1871-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Vatiam", n: "Vatiam", src: "VATIAM"}
+          - {t: "aed(ilem)", n: "aedīlem", src: "AED"}
+      - tokens:
+          - {t: "furunculi", n: "fūrunculī", src: "FVRVNCVLI"}
+          - {t: "rog(ant)", n: "rogant", src: "ROG"}
+  - id: "581"
+    title: "Elections: the late drinkers want Vatia"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "M.", n: "Mārcum"}
+          - {t: "Cerrinium", n: "Cerrīnium"}
+      - tokens:
+          - {t: "Vatiam", n: "Vatiam"}
+          - {t: "aed(ilem)", n: "aedīlem", src: "aed."}
+          - {t: "o(ro)", n: "ōrō", src: "o."}
+          - {t: "v(os)", n: "vōs", src: "v."}
+          - {t: "f(aciatis),", n: "faciātis", src: "f.,"}
+          - {t: "seribibi", n: "sēribibī"}
+      - tokens:
+          - {t: "universi", n: "ūniversī"}
+          - {t: "rogant.", n: "rogant"}
+      - tokens:
+          - {t: "scr(ipsit)", n: "scrīpsit", src: "scr."}
+          - {t: "Florus", n: "Flōrus"}
+          - {t: "cum", n: "cum"}
+          - {t: "Fructo […]", n: "Frūctō", src: "Fructo [ . . . ]"}
+  - id: "429"
+    title: "Elections: the candidate with good bread"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "C.", n: "Gāium"}
+          - {t: "Iulium", n: "Iūlium"}
+          - {t: "Polybium", n: "Polybium"}
+      - tokens:
+          - {t: "aed(ilem)", n: "aedīlem", src: "aed."}
+          - {t: "o(ro)", n: "ōrō", src: "o."}
+          - {t: "v(os)", n: "vōs", src: "v."}
+          - {t: "f(aciatis),", n: "faciātis", src: "f.,"}
+          - {t: "panem", n: "pānem"}
+          - {t: "bonum", n: "bonum"}
+          - {t: "fert", n: "fert"}
+  - id: "275"
+    title: "Elections: a teacher and his pupils"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "C.", n: "Gāium"}
+          - {t: "Cuspium", n: "Cuspium"}
+          - {t: "Pansam", n: "Pānsam"}
+      - tokens:
+          - {t: "aed(ilem)", n: "aedīlem", src: "aed."}
+          - {t: "d(ignum)", n: "dignum", src: "d."}
+          - {t: "r(e)", n: "rē", src: "r."}
+          - {t: "p(ublica)", n: "pūblicā", src: "[p.]"}
+          - {t: "o(ro)", n: "ōrō", src: "o."}
+          - {t: "v(os)", n: "vōs", src: "v."}
+          - {t: "f(aciatis),", n: "faciātis", src: "f.,"}
+          - {t: "Saturninus", n: "Sāturnīnus"}
+      - tokens:
+          - {t: "cum", n: "cum"}
+          - {t: "discentes", n: "discentēs"}
+          - {t: "rog(at)", n: "rogat", src: "rog."}
+  - id: "787"
+    title: "Elections: all the worshipers of Isis"
+    verify_in: sources/cil4-1871-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Cn.", n: "Gnaeum", src: "CN"}
+          - {t: "Helvium", n: "Helvium", src: "HELVIVM"}
+      - tokens:
+          - {t: "Sabinum", n: "Sabīnum", src: "SABINVM"}
+          - {t: "aed(ilem)", n: "aedīlem", src: "AED"}
+          - {t: "Isiaci", n: "Īsiacī", src: "ISIACI"}
+      - tokens:
+          - {t: "universi", n: "ūniversī", src: "VNIVERSI"}
+          - {t: "rog(ant)", n: "rogant", src: "ROG"}
+  - id: "3775"
+    title: "Elections: the sign painter curses anyone who wipes this out"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "L.", n: "Lūcium"}
+          - {t: "Statium", n: "Stātium"}
+          - {t: "Receptum", n: "Receptum"}
+      - tokens:
+          - {t: "II", n: "duum"}
+          - {t: "vir(um)", n: "virum", src: "vir."}
+          - {t: "i(ure)", n: "iūre", src: "i."}
+          - {t: "d(icundo)", n: "dīcundō", src: "d."}
+          - {t: "o(ro)", n: "ōrō", src: "o."}
+          - {t: "v(os)", n: "vōs", src: "v."}
+          - {t: "f(aciatis),", n: "faciātis", src: "f."}
+          - {t: "vicini,", n: "vīcīnī"}
+          - {t: "dig(num).", n: "dignum", src: "dig."}
+      - tokens:
+          - {t: "scr(ipsit)", n: "scrīpsit", src: "scr."}
+          - {t: "Aemilius", n: "Aemilius"}
+          - {t: "Celer", n: "Celer"}
+          - {t: "vic(inus).", n: "vīcīnus"}
+      - tokens:
+          - {t: "invidiose", n: "invidiōse"}
+      - tokens:
+          - {t: "qui", n: "quī"}
+          - {t: "deles,", n: "dēlēs"}
+          - {t: "ae[g]rotes", n: "aegrōtēs"}
+  - id: "1679"
+    title: "Inns and prices: Hedone names her prices"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "invicte", n: "invicte"}
+          - {t: "Castrese,", n: "Castrēse"}
+      - tokens:
+          - {t: "habeas", n: "habeās"}
+          - {t: "propiteos", n: "propiteōs"}
+      - tokens:
+          - {t: "deos", n: "deōs"}
+          - {t: "tuos", n: "tuōs"}
+          - {t: "tres,", n: "trēs"}
+          - {t: "ite(m)", n: "item"}
+          - {t: "et", n: "et"}
+          - {t: "qui", n: "quī"}
+          - {t: "leges.", n: "legēs"}
+      - tokens:
+          - {t: "calos", n: "calos"}
+          - {t: "Edone,", n: "Ēdonē"}
+      - tokens:
+          - {t: "valeat,", n: "valeat"}
+          - {t: "qui", n: "quī"}
+          - {t: "legerit", n: "lēgerit"}
+      - tokens:
+          - {t: "Edone", n: "Ēdonē"}
+          - {t: "dicit:", n: "dīcit"}
+      - tokens:
+          - {t: "assibus", n: "assibus"}
+          - {t: "hic", n: "hīc"}
+      - tokens:
+          - {t: "bibitur,", n: "bibitur"}
+          - {t: "dipundium", n: "dipundium"}
+      - tokens:
+          - {t: "si", n: "sī"}
+          - {t: "dederis,", n: "dederis"}
+          - {t: "meliora", n: "meliōra"}
+      - tokens:
+          - {t: "bibes,", n: "bibēs"}
+          - {t: "quattus", n: "quattus"}
+      - tokens:
+          - {t: "si", n: "sī"}
+          - {t: "dederis,", n: "dederis"}
+          - {t: "vina", n: "vīna"}
+      - tokens:
+          - {t: "Falerna", n: "Falerna"}
+          - {t: "bib(es).", n: "bibēs"}
+          - {t: "calos", n: "calos"}
+          - {t: "Castresi[…]", n: "Castrēsi…", src: "Castresi [ . . . ]"}
+  - id: "3948"
+    title: "Inns and prices: water in the wine"
+    verify_in: sources/diehl-1910-djvu.txt
+    metre: [hexameter, null]
+    lines:
+      - tokens:
+          - {t: "talia", n: "tālia"}
+          - {t: "te", n: "tē"}
+          - {t: "fallant", n: "fallant"}
+          - {t: "utinam", n: "utinam"}
+          - {t: "medacia,", n: "mēdācia"}
+          - {t: "copo:", n: "cōpō", src: "copo :"}
+      - tokens:
+          - {t: "tu", n: "tū"}
+          - {t: "vedes", n: "vēdes"}
+          - {t: "acuam", n: "acuam"}
+          - {t: "et", n: "et"}
+          - {t: "bibes", n: "bibes"}
+          - {t: "ipse", n: "ipse"}
+          - {t: "merum", n: "merum"}
+  - id: "1819"
+    title: "Inns and prices: Suavis is thirsty"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Suavis", n: "Suāvis"}
+          - {t: "vinaria", n: "vīnāria"}
+          - {t: "sitit,", n: "sitit"}
+      - tokens:
+          - {t: "rogo", n: "rogō"}
+          - {t: "vos", n: "vōs"}
+          - {t: "et", n: "et"}
+          - {t: "valde", n: "valdē"}
+          - {t: "sitit.", n: "sitit"}
+      - tokens:
+          - {t: "Calpurnia", n: "Calpurnia"}
+          - {t: "tibi", n: "tibi"}
+          - {t: "dicit", n: "dīcit"}
+          - {t: "val(e)", n: "valē", src: "val."}
+  - id: "3494"
+    title: "Inns and prices: a picture story on a tavern wall"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "nolo", n: "nōlō"}
+      - tokens:
+          - {t: "cum", n: "cum"}
+          - {t: "Murta[le …]", n: "Myrtalē", src: "Murta[le . . . ]so"}
+      - tokens:
+          - {t: "hoc", n: "hōc"}
+      - tokens:
+          - {t: "non", n: "nōn"}
+      - tokens:
+          - {t: "mia", n: "mia"}
+          - {t: "est", n: "est"}
+      - tokens:
+          - {t: "qui", n: "quī"}
+          - {t: "vol(t)", n: "volt", src: "vol."}
+      - tokens:
+          - {t: "sumat.", n: "sūmat"}
+      - tokens:
+          - {t: "Oceane,", n: "Ōceane"}
+      - tokens:
+          - {t: "veni", n: "venī"}
+          - {t: "bibe", n: "bibe"}
+      - tokens:
+          - {t: "exsi", n: "exsī"}
+      - tokens:
+          - {t: "non", n: "nōn"}
+      - tokens:
+          - {t: "tria,", n: "tria"}
+          - {t: "duas", n: "duās"}
+      - tokens:
+          - {t: "est", n: "est"}
+      - tokens:
+          - {t: "Noxsi,", n: "noxsī"}
+      - tokens:
+          - {t: "a", n: "ā"}
+          - {t: "me", n: "mē"}
+      - tokens:
+          - {t: "tria,", n: "tria"}
+      - tokens:
+          - {t: "eco", n: "ego"}
+      - tokens:
+          - {t: "fui", n: "fuī"}
+      - tokens:
+          - {t: "Orte", n: "orte"}
+          - {t: "fellator,", n: "fellātor"}
+      - tokens:
+          - {t: "eco", n: "ego"}
+          - {t: "fui", n: "fuī"}
+      - tokens:
+          - {t: "itis,", n: "ītis"}
+      - tokens:
+          - {t: "foras", n: "forās"}
+      - tokens:
+          - {t: "rixsatis", n: "rixsātis"}
+  - id: "4592"
+    title: "Inns and prices: Eutychis, two asses"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Eutychis", n: "Eutychis"}
+      - tokens:
+          - {t: "Graeca", n: "Graeca"}
+          - {t: "a(ssibus)", n: "assibus", src: "a."}
+          - {t: "II", n: "duōbus"}
+      - tokens:
+          - {t: "moribus", n: "mōribus"}
+          - {t: "bellis", n: "bellīs"}
+  - id: "5380"
+    title: "Inns and prices: eight days of shopping"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "VIII", n: "octāvum"}
+          - {t: "idus:", n: "Īdūs", src: "idus :"}
+          - {t: "casium", n: "cāsium"}
+          - {t: "I,", n: "ūnō"}
+      - tokens:
+          - {t: "pane", n: "pāne"}
+          - {t: "VIII,", n: "octō"}
+      - tokens:
+          - {t: "oleum", n: "oleum"}
+          - {t: "III,", n: "tribus"}
+      - tokens:
+          - {t: "vinum", n: "vīnum"}
+          - {t: "III,", n: "tribus"}
+      - tokens:
+          - {t: "VII", n: "septimum"}
+          - {t: "idus:", n: "Īdūs", src: "idus :"}
+      - tokens:
+          - {t: "pane", n: "pāne"}
+          - {t: "VIII,", n: "octō"}
+      - tokens:
+          - {t: "oleum", n: "oleum"}
+          - {t: "V,", n: "quīnque"}
+      - tokens:
+          - {t: "cepas", n: "cēpās"}
+          - {t: "V,", n: "quīnque"}
+      - tokens:
+          - {t: "pultarium", n: "pultārium"}
+          - {t: "I,", n: "ūnō"}
+      - tokens:
+          - {t: "pane", n: "pāne"}
+          - {t: "puero", n: "puerō"}
+          - {t: "II,", n: "duōbus"}
+      - tokens:
+          - {t: "vinum", n: "vīnum"}
+          - {t: "II,", n: "duōbus"}
+      - tokens:
+          - {t: "VI", n: "sextum"}
+          - {t: "idus:", n: "Īdūs"}
+          - {t: "pane", n: "pāne"}
+          - {t: "VIII,", n: "octō"}
+      - tokens:
+          - {t: "puero", n: "puerō"}
+          - {t: "pane", n: "pāne"}
+          - {t: "IV,", n: "quattuor"}
+      - tokens:
+          - {t: "halica", n: "halica"}
+          - {t: "III,", n: "tribus"}
+      - tokens:
+          - {t: "V", n: "quīntum"}
+          - {t: "idus:", n: "Īdūs"}
+          - {t: "vinum", n: "vīnum"}
+          - {t: "domatori", n: "domatōrī"}
+          - {t: "X,", n: "dēnāriō"}
+      - tokens:
+          - {t: "pane", n: "pāne"}
+          - {t: "VIII,", n: "octō"}
+          - {t: "vinum", n: "vīnum"}
+          - {t: "II,", n: "duōbus"}
+          - {t: "casium", n: "cāsium"}
+          - {t: "II,", n: "duōbus"}
+      - tokens:
+          - {t: "IV", n: "quārtum"}
+          - {t: "idus:", n: "Īdūs", src: "idus :"}
+          - {t: "hxeres", n: "hxeres"}
+          - {t: "X,", n: "dēnāriō"}
+          - {t: "pane", n: "pāne"}
+          - {t: "II,", n: "duōbus"}
+      - tokens:
+          - {t: "femininum", n: "fēminīnum"}
+          - {t: "VIII,", n: "octō"}
+      - tokens:
+          - {t: "tridicum", n: "trīdicum"}
+          - {t: "X", n: "dēnāriō"}
+          - {t: "I", n: "ūnō"}
+      - tokens:
+          - {t: "bubella", n: "būbella"}
+          - {t: "I,", n: "ūnō"}
+          - {t: "palmas", n: "palmās"}
+          - {t: "I", n: "ūnō"}
+      - tokens:
+          - {t: "thus", n: "thūs"}
+          - {t: "I,", n: "ūnō"}
+          - {t: "casium", n: "cāsium"}
+          - {t: "II,", n: "duōbus"}
+      - tokens:
+          - {t: "botellum", n: "botellum"}
+          - {t: "I,", n: "ūnō"}
+      - tokens:
+          - {t: "casium", n: "cāsium"}
+          - {t: "molle", n: "molle"}
+          - {t: "IV,", n: "quattuor"}
+      - tokens:
+          - {t: "oleum", n: "oleum"}
+          - {t: "VII", n: "septem"}
+      - tokens:
+          - {t: "Servato", n: "Servātō"}
+      - tokens:
+          - {t: "montana", n: "montāna"}
+          - {t: "X", n: "dēnāriō"}
+          - {t: "I,", n: "ūnō"}
+      - tokens:
+          - {t: "oleum", n: "oleum"}
+          - {t: "X", n: "dēnāriō"}
+          - {t: "I", n: "ūnō"}
+          - {t: "VIIII,", n: "novem"}
+      - tokens:
+          - {t: "pane", n: "pāne"}
+          - {t: "IV,", n: "quattuor"}
+          - {t: "casium", n: "cāsium"}
+          - {t: "IV,", n: "quattuor"}
+      - tokens:
+          - {t: "porrum", n: "porrum"}
+          - {t: "I,", n: "ūnō"}
+          - {t: "pro", n: "prō"}
+          - {t: "patella", n: "patellā"}
+          - {t: "I,", n: "ūnō"}
+      - tokens:
+          - {t: "sittuae", n: "sittuae"}
+          - {t: "VIIII,", n: "novem"}
+          - {t: "inltynium", n: "inltynium"}
+          - {t: "I,", n: "ūnō"}
+      - tokens:
+          - {t: "III", n: "tertium"}
+          - {t: "idus:", n: "Īdūs"}
+          - {t: "pane", n: "pāne"}
+          - {t: "II,", n: "duōbus"}
+      - tokens:
+          - {t: "pane", n: "pāne"}
+          - {t: "puero", n: "puerō"}
+          - {t: "II,", n: "duōbus"}
+      - tokens:
+          - {t: "pri(die)", n: "prīdiē", src: "pri."}
+          - {t: "idus:", n: "Īdūs"}
+          - {t: "puero", n: "puerō"}
+          - {t: "pane", n: "pāne"}
+          - {t: "II,", n: "duōbus"}
+      - tokens:
+          - {t: "pane", n: "pāne"}
+          - {t: "cibar(em)", n: "cibārem", src: "cibar."}
+          - {t: "II", n: "duōbus"}
+      - tokens:
+          - {t: "porrum", n: "porrum"}
+          - {t: "I", n: "ūnō"}
+      - tokens:
+          - {t: "idubus:", n: "Īdubus", src: "III idubus :"}
+          - {t: "pane", n: "pāne"}
+          - {t: "II,", n: "duōbus"}
+      - tokens:
+          - {t: "pane", n: "pāne"}
+          - {t: "cibar(em)", n: "cibārem", src: "cibar."}
+          - {t: "II,", n: "duōbus"}
+      - tokens:
+          - {t: "oleum", n: "oleum"}
+          - {t: "V,", n: "quīnque"}
+      - tokens:
+          - {t: "halica", n: "halica"}
+          - {t: "III,", n: "tribus"}
+      - tokens:
+          - {t: "domato[ri]", n: "domatōrī"}
+          - {t: "pisciculum", n: "pisciculum"}
+          - {t: "II", n: "duōbus"}
+  - id: "4957"
+    title: "Inns and prices: a guest without a chamber pot"
+    verify_in: sources/diehl-1910-djvu.txt
+    metre: [hexameter, pentameter]
+    lines:
+      - tokens:
+          - {t: "miximus", n: "mīximus"}
+          - {t: "in", n: "in"}
+          - {t: "lecto.", n: "lectō"}
+          - {t: "fateor,", n: "fateor"}
+          - {t: "peccavimus,", n: "peccāvimus"}
+          - {t: "hospes,", n: "hospes"}
+      - tokens:
+          - {t: "si", n: "sī"}
+          - {t: "dices", n: "dīcēs"}
+          - {t: "‘quare’?", n: "quārē", src: "‘quare’ ?"}
+          - {t: "nulla", n: "nūlla"}
+          - {t: "matella", n: "matella"}
+          - {t: "fuit", n: "fuit"}
+  - id: "1190"
+    title: "Games and gladiators: a show with awnings"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "A.", n: "Aulī"}
+          - {t: "Suetti", n: "Suettī"}
+          - {t: "Certi", n: "Certī"}
+      - tokens:
+          - {t: "aedilis", n: "aedīlis"}
+          - {t: "familia", n: "familia"}
+          - {t: "gladiatoria", n: "gladiātōria"}
+          - {t: "pugnabit", n: "pūgnābit"}
+          - {t: "Pompeis", n: "Pompēīs"}
+      - tokens:
+          - {t: "pr(idie)", n: "prīdiē", src: "pr."}
+          - {t: "k(alendas)", n: "Kalendās", src: "k."}
+          - {t: "Iunias.", n: "Iūniās"}
+          - {t: "venatio", n: "vēnātiō"}
+          - {t: "et", n: "et"}
+          - {t: "vela", n: "vēla"}
+          - {t: "erunt.", n: "erunt"}
+      - tokens:
+          - {t: "omnibus", n: "omnibus"}
+          - {t: "Nero[n(ianis)", n: "Nerōniānīs", src: "Nero[n."}
+          - {t: "mun]eribus", n: "mūneribus"}
+          - {t: "feliciter", n: "fēlīciter"}
+  - id: "3884"
+    title: "Games and gladiators: written by moonlight"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "D.", n: "Decimī"}
+          - {t: "Lucreti", n: "Lucrētī"}
+      - tokens:
+          - {t: "Satri", n: "Satrī"}
+          - {t: "Valentis", n: "Valentis"}
+          - {t: "flaminis", n: "flāminis"}
+          - {t: "Neronis", n: "Nerōnis"}
+          - {t: "Caesaris", n: "Caesaris"}
+          - {t: "Aug(usti)", n: "Augustī", src: "Aug."}
+          - {t: "fili", n: "fīlī"}
+      - tokens:
+          - {t: "perpetui", n: "perpetuī"}
+          - {t: "gladiatorum", n: "gladiātōrum"}
+          - {t: "paria", n: "paria"}
+          - {t: "XX,", n: "vīgintī"}
+          - {t: "et", n: "et"}
+          - {t: "D.", n: "Decimī"}
+          - {t: "Lucretio", n: "Lucrētiō"}
+          - {t: "Valentis", n: "Valentis"}
+          - {t: "fili", n: "fīlī"}
+      - tokens:
+          - {t: "glad(iatorum)", n: "gladiātōrum", src: "glad."}
+          - {t: "paria", n: "paria"}
+          - {t: "X,", n: "decem"}
+          - {t: "pug(nabunt)", n: "pūgnābunt", src: "pug."}
+          - {t: "Pompeis", n: "Pompēīs"}
+          - {t: "VI", n: "sextum"}
+          - {t: "V", n: "quīntum"}
+          - {t: "IV", n: "quārtum"}
+          - {t: "III", n: "tertium"}
+          - {t: "pr(idie)", n: "prīdiē", src: "pr."}
+          - {t: "idus", n: "Īdūs"}
+          - {t: "Apr(iles).", n: "Aprīlēs", src: "Apr."}
+          - {t: "venatio", n: "vēnātiō"}
+          - {t: "legitima", n: "lēgitima"}
+      - tokens:
+          - {t: "et", n: "et"}
+          - {t: "vela", n: "vēla"}
+          - {t: "erunt.", n: "erunt"}
+      - tokens:
+          - {t: "scr(ipsit)", n: "scrīpsit", src: "daneben scr."}
+          - {t: "Aemilius", n: "Aemilius"}
+      - tokens:
+          - {t: "Celer", n: "Celer"}
+          - {t: "sing(ulus)", n: "singulus", src: "sing."}
+          - {t: "ad", n: "ad"}
+          - {t: "luna(m)", n: "lūna", src: "luna"}
+  - id: "4342"
+    title: "Games and gladiators: Celadus, the girls' sigh"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "suspirium", n: "suspīrium"}
+          - {t: "puellarum.", n: "puellārum"}
+      - tokens:
+          - {t: "Tr(aex)", n: "Thraex", src: "Tr."}
+      - tokens:
+          - {t: "Celadus", n: "Celadus"}
+          - {t: "Oct(avii),", n: "Octāviī", src: "Oct."}
+          - {t: "III,", n: "tria"}
+          - {t: "Ɔ(oronae)", n: "corōnae", src: "3"}
+          - {t: "III", n: "trēs"}
+  - id: "4345"
+    title: "Games and gladiators: Celadus, the girls' glory"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "puellarum", n: "puellārum"}
+          - {t: "decus", n: "decus"}
+      - tokens:
+          - {t: "Celadus", n: "Celadus"}
+          - {t: "Tr(aex)", n: "Thraex", src: "Tr."}
+  - id: "1293"
+    title: "Games and gladiators: a taunt after the riot"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Campani,", n: "Campānī"}
+          - {t: "victoria", n: "victōriā"}
+          - {t: "una", n: "ūnā"}
+      - tokens:
+          - {t: "cum", n: "cum"}
+          - {t: "Nucerinis", n: "Nūcerīnīs"}
+          - {t: "peristis", n: "perīstis"}
+  - id: "2183"
+    title: "Games and gladiators: good luck to Nuceria, the hook for Pompeii"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Puteolanis", n: "Puteolānīs"}
+          - {t: "feliciter,", n: "fēlīciter"}
+      - tokens:
+          - {t: "omnibus", n: "omnibus"}
+          - {t: "Nucherinis", n: "Nūcherīnīs"}
+      - tokens:
+          - {t: "felicia,", n: "fēlīcia"}
+          - {t: "et", n: "et"}
+          - {t: "uncu", n: "uncu"}
+          - {t: "Pompeianis,", n: "Pompēiānīs"}
+      - tokens:
+          - {t: "Petecusanis", n: "Petēcūsānīs"}
+  - id: "2119"
+    title: "Games and gladiators: an honest win at dice"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "vici", n: "vīcī"}
+          - {t: "Nuceriae", n: "Nūceriae"}
+      - tokens:
+          - {t: "in", n: "in"}
+          - {t: "alia", n: "āliā"}
+          - {t: "X", n: "dēnāriōs"}
+          - {t: "DCCC", n: "octingentōs", glue: true}
+          - {t: "L", n: "quīnquāgintā", glue: true}
+          - {t: "V", n: "quīnque", glue: true}
+          - {t: "S", n: "sēmis"}
+      - tokens:
+          - {t: "fide", n: "fidē"}
+          - {t: "bona", n: "bonā"}
+  - id: "5214"
+    title: "Games and gladiators: Officiosus ran away"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Officiosus", n: "Officiōsus"}
+          - {t: "fugit", n: "fūgit"}
+          - {t: "VIII", n: "octāvum"}
+          - {t: "idus", n: "Īdūs"}
+          - {t: "Nov(embres)", n: "Novembrēs", src: "Nov."}
+      - tokens:
+          - {t: "Druso", n: "Drūsō"}
+          - {t: "Caesare", n: "Caesare"}
+          - {t: "M.", n: "Mārcō"}
+          - {t: "Iunio", n: "Iūniō"}
+          - {t: "Silano", n: "Sīlānō"}
+          - {t: "co(n)s(ulibus)", n: "cōnsulibus", src: "cos."}
+  - id: "1507"
+    title: "Work and money: wool for the weaving women"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Vitalis", n: "Vītālis"}
+          - {t: "trama,", n: "trāma"}
+          - {t: "pesu,", n: "pēsu"}
+      - tokens:
+          - {t: "Florentina", n: "Flōrentīna"}
+          - {t: "pesa", n: "pēsa"}
+          - {t: "III,", n: "tria"}
+      - tokens:
+          - {t: "Amaryllis", n: "Amaryllis"}
+          - {t: "pesu,", n: "pēsu"}
+          - {t: "trama", n: "trāma"}
+          - {t: "et", n: "et"}
+          - {t: "stamen,", n: "stāmen"}
+      - tokens:
+          - {t: "Ianuaria", n: "Iānuāria"}
+          - {t: "supte(men),", n: "suptēmen"}
+          - {t: "pesa", n: "pēsa"}
+          - {t: "II", n: "duo"}
+          - {t: "et", n: "et"}
+          - {t: "sta(men),", n: "stāmen", src: "sta."}
+          - {t: "pes(a)", n: "pēsa", src: "pes."}
+          - {t: "dua", n: "dua"}
+          - {t: "s(emis),", n: "sēmis", src: "s(emis)"}
+      - tokens:
+          - {t: "Heracla", n: "Hēracla"}
+          - {t: "p(esa)", n: "pēsa", src: "p."}
+          - {t: "II,", n: "duo"}
+          - {t: "suptemen,", n: "suptēmen"}
+      - tokens:
+          - {t: "Maria", n: "Maria"}
+          - {t: "p(esa)", n: "pēsa", src: "p."}
+          - {t: "III,", n: "tria"}
+          - {t: "stamen,", n: "stāmen"}
+      - tokens:
+          - {t: "Lalage", n: "Lalagē"}
+          - {t: "p(esa)", n: "pēsa", src: "p."}
+          - {t: "III,", n: "tria"}
+          - {t: "stamen,", n: "stāmen"}
+      - tokens:
+          - {t: "Ianuaria", n: "Iānuāria"}
+          - {t: "p(esa)", n: "pēsa", src: "p."}
+          - {t: "II,", n: "duo"}
+          - {t: "trama,", n: "trāma"}
+      - tokens:
+          - {t: "Florentina", n: "Flōrentīna"}
+          - {t: "pesu,", n: "pēsu"}
+          - {t: "trama,", n: "trāma"}
+      - tokens:
+          - {t: "Damalis", n: "Damalis"}
+          - {t: "trama,", n: "trāma"}
+          - {t: "pesu,", n: "pēsu"}
+      - tokens:
+          - {t: "S[…]rusa", n: "…rūsa", src: "S[. . .]rusa"}
+          - {t: "trama,", n: "trāma"}
+          - {t: "pesu,", n: "pēsu"}
+      - tokens:
+          - {t: "Baptis", n: "Baptis"}
+          - {t: "pesu,", n: "pēsu"}
+          - {t: "trama,", n: "trāma"}
+      - tokens:
+          - {t: "Doris", n: "Dōris"}
+          - {t: "pesu,", n: "pēsu"}
+          - {t: "stamen", n: "stāmen"}
+  - id: "4528"
+    title: "Work and money: what Vettia and Faustilla owe"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "IV", n: "quārtum"}
+          - {t: "idus", n: "Īdūs"}
+          - {t: "Feb(ruarias).", n: "Februāriās", src: "Feb."}
+          - {t: "Vettia", n: "Vettia"}
+      - tokens:
+          - {t: "X", n: "dēnāriī"}
+          - {t: "XX,", n: "vīgintī"}
+          - {t: "usu(ra)", n: "ūsūra"}
+          - {t: "a(sses)", n: "assēs", src: "a."}
+          - {t: "XII.", n: "duodecim"}
+      - tokens:
+          - {t: "non(is)", n: "Nōnīs", src: "non."}
+          - {t: "Febra(riis).", n: "Febrāriīs", src: "Febra."}
+          - {t: "Faustilla", n: "Faustilla"}
+      - tokens:
+          - {t: "X", n: "dēnāriī"}
+          - {t: "XV,", n: "quīndecim"}
+          - {t: "usu(ra)", n: "ūsūra"}
+          - {t: "a(sses)", n: "assēs", src: "a."}
+          - {t: "VIIII", n: "novem"}
+  - id: "138"
+    title: "Work and money: a whole block to let"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "insula", n: "īnsula"}
+          - {t: "Arriana", n: "Arriāna"}
+      - tokens:
+          - {t: "Polliana", n: "Polliāna"}
+          - {t: "[C]n.", n: "Gnaeī"}
+          - {t: "Al[le]i", n: "Allēī"}
+          - {t: "Nigidi", n: "Nigidī"}
+          - {t: "Mai", n: "Māī"}
+      - tokens:
+          - {t: "locantur", n: "locantur"}
+          - {t: "ex", n: "ex"}
+          - {t: "i(dibus)", n: "īdibus", src: "i."}
+          - {t: "Iulis", n: "Iūlīs"}
+          - {t: "primis", n: "prīmīs"}
+          - {t: "tabernae", n: "tabernae"}
+      - tokens:
+          - {t: "cum", n: "cum"}
+          - {t: "pergulis", n: "pergulīs"}
+          - {t: "suis", n: "suīs"}
+          - {t: "et", n: "et"}
+          - {t: "c[e]nacula", n: "cēnācula"}
+      - tokens:
+          - {t: "equestria", n: "equestria"}
+          - {t: "et", n: "et"}
+          - {t: "domus.", n: "domus"}
+          - {t: "conductor", n: "conductor"}
+      - tokens:
+          - {t: "convenito", n: "convenītō"}
+          - {t: "Primum,", n: "Prīmum", src: "Primum"}
+          - {t: "[C]n.", n: "Gnaeī"}
+          - {t: "Al[le]i", n: "Allēī"}
+      - tokens:
+          - {t: "Nigidi", n: "Nigidī"}
+          - {t: "Mai", n: "Māī"}
+          - {t: "ser[vum]", n: "servum"}
+  - id: "1136"
+    title: "Work and money: Julia Felix rents out her property"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "in", n: "in"}
+          - {t: "praedis", n: "praedīs"}
+          - {t: "Iuliae", n: "Iūliae"}
+          - {t: "Sp(uri)", n: "Spurī", src: "Sp."}
+          - {t: "f(iliae)", n: "fīliae", src: "f."}
+          - {t: "Felicis", n: "Fēlīcis"}
+      - tokens:
+          - {t: "locantur", n: "locantur"}
+      - tokens:
+          - {t: "balneum", n: "balneum"}
+          - {t: "Venerium", n: "Venerium"}
+          - {t: "et", n: "et"}
+          - {t: "nongentum,", n: "nōngentum"}
+          - {t: "tabernae,", n: "tabernae"}
+          - {t: "pergulae,", n: "pergulae"}
+      - tokens:
+          - {t: "cenacula", n: "cēnācula"}
+          - {t: "ex", n: "ex"}
+          - {t: "idibus", n: "īdibus"}
+          - {t: "Aug(ustis)", n: "Augustīs", src: "Aug."}
+          - {t: "primis,", n: "prīmīs"}
+          - {t: "in", n: "in"}
+          - {t: "idus", n: "Īdūs"}
+          - {t: "Aug(ustas)", n: "Augustās", src: "Aug."}
+          - {t: "sextas", n: "sextās"}
+          - {t: "annos", n: "annōs"}
+          - {t: "continuos", n: "continuōs"}
+          - {t: "quinque.", n: "quīnque"}
+      - tokens:
+          - {t: "s(i)", n: "sī", src: "s."}
+          - {t: "q(uis)", n: "quis", src: "q."}
+          - {t: "d(esiderabit)", n: "dēsīderābit", src: "d."}
+          - {t: "l(ocatricem)", n: "locātrīcem", src: "l."}
+          - {t: "e(o)", n: "eō", src: "e."}
+          - {t: "n(omine)", n: "nōmine", src: "n."}
+          - {t: "c(onvenito)", n: "convenītō", src: "c."}
+  - id: "64"
+    title: "Work and money: a bronze pot is missing"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "urna", n: "urna"}
+          - {t: "aenia", n: "aēnia"}
+          - {t: "pereit", n: "perīt"}
+          - {t: "de", n: "dē"}
+          - {t: "taberna.", n: "tabernā", src: "taberna ."}
+      - tokens:
+          - {t: "seiquis", n: "sīquis"}
+          - {t: "rettulerit", n: "rettulerit"}
+          - {t: "dabuntur", n: "dabuntur"}
+      - tokens:
+          - {t: "HS", n: "sēstertiī"}
+          - {t: "LX", n: "sexāgintā", glue: true}
+          - {t: "V.", n: "quīnque", src: "V ."}
+          - {t: "sei", n: "sī"}
+          - {t: "furem", n: "fūrem"}
+      - tokens:
+          - {t: "dabit,", n: "dabit"}
+          - {t: "unde", n: "unde"}
+          - {t: "r[e]m", n: "rem"}
+      - tokens:
+          - {t: "servare", n: "servāre"}
+          - {t: "[p]o[ssimus,", n: "possīmus"}
+          - {t: "HS]", n: "sēstertiī"}
+      - tokens:
+          - {t: "XX […]", n: "vīgintī", src: "XX [ . . . ]"}
+  - id: "3864"
+    title: "Work and money: a mare found"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "equa", n: "equa", src: "equa e(?)"}
+          - {t: "siquei", n: "sīquī"}
+          - {t: "aberavit", n: "aberāvit"}
+          - {t: "cum", n: "cum"}
+          - {t: "semuncis", n: "sēmuncīs"}
+          - {t: "honerata", n: "honerāta"}
+          - {t: "a(nte)", n: "ante", src: "a."}
+          - {t: "d(iem)", n: "diem", src: "d."}
+          - {t: "VII", n: "septimum"}
+          - {t: "k[a]l(endas)", n: "Kalendās", src: "k[a]l."}
+          - {t: "S[ept]embres", n: "Septembrēs"}
+      - tokens:
+          - {t: "convenito", n: "convenītō"}
+          - {t: "Q.", n: "Quīntum"}
+          - {t: "Deciu(m)", n: "Deciu", src: "Deciu."}
+          - {t: "Q(uinti)", n: "Quīntī", src: "Q."}
+          - {t: "l(ibertum)", n: "lībertum", src: "l."}
+          - {t: "Hilarum", n: "Hilarum"}
+          - {t: "[au]t", n: "aut"}
+      - tokens:
+          - {t: "L.", n: "Lūcium"}
+          - {t: "[Deci]um", n: "Decium"}
+          - {t: "L(uci)", n: "Lūcī", src: "L."}
+          - {t: "l(ibertum)", n: "lībertum", src: "l."}
+          - {t: "[Amp]hionem", n: "Amphīonem"}
+          - {t: "citra", n: "citrā"}
+          - {t: "pontem", n: "pontem"}
+      - tokens:
+          - {t: "Sarni", n: "Sarnī"}
+          - {t: "fundo", n: "fundō"}
+          - {t: "Mamiano", n: "Mamiānō"}
+  - id: "4208"
+    title: "School and poetry: Cicero and a beating"
+    verify_in: sources/cil4-suppl2-1909-djvu.txt
+    lines:
+      - tokens:
+          - {t: "si", n: "sī", src: "SI"}
+          - {t: "ti", n: "tī", src: "TI"}
+          - {t: "Cicero", n: "Cicerō", src: "CICERO"}
+      - tokens:
+          - {t: "vaplabis […]", n: "vāplābis", src: "VAPLA DO BIS S O"}
+  - id: "2258a"
+    title: "School and poetry: Africanus is dying"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Africanus", n: "Āfricānus"}
+          - {t: "moritur,", n: "moritur"}
+      - tokens:
+          - {t: "scribet", n: "scrībet"}
+          - {t: "puer", n: "puer"}
+          - {t: "Rusticus", n: "Rūsticus"}
+      - tokens:
+          - {t: "condisces,", n: "condiscēs"}
+          - {t: "cui", n: "cui"}
+          - {t: "dolet", n: "dolet"}
+          - {t: "pro", n: "prō"}
+          - {t: "Africano", n: "Āfricānō"}
+  - id: "1877"
+    title: "School and poetry: a riddle"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "zetema.", n: "zētēma"}
+      - tokens:
+          - {t: "mulier", n: "mulier"}
+          - {t: "ferebat", n: "ferēbat"}
+          - {t: "filium", n: "fīlium"}
+          - {t: "similem", n: "similem"}
+          - {t: "sui.", n: "suī"}
+      - tokens:
+          - {t: "nec", n: "nec"}
+          - {t: "meus", n: "meus"}
+          - {t: "est", n: "est"}
+          - {t: "nec", n: "nec"}
+          - {t: "mi", n: "mī"}
+          - {t: "similat,", n: "similat"}
+          - {t: "sed", n: "sed"}
+      - tokens:
+          - {t: "vellem", n: "vellem"}
+          - {t: "esset", n: "esset"}
+          - {t: "meus.", n: "meus"}
+      - tokens:
+          - {t: "et", n: "et"}
+          - {t: "ego", n: "ego"}
+          - {t: "voleba(m)", n: "volēba"}
+          - {t: "ut", n: "ut"}
+          - {t: "meus", n: "meus"}
+          - {t: "esset", n: "esset"}
+  - id: "1950"
+    title: "School and poetry: a couplet of Propertius"
+    verify_in: sources/diehl-1910-djvu.txt
+    metre: elegiac
+    lines:
+      - tokens:
+          - {t: "quisquis", n: "quisquis"}
+          - {t: "amator", n: "amātor"}
+          - {t: "erit", n: "erit"}
+          - {t: "Scythiae", n: "Scythiae"}
+          - {t: "licet", n: "licet"}
+          - {t: "ambulet", n: "ambulet"}
+          - {t: "oris", n: "ōrīs"}
+      - tokens:
+          - {t: "nemo", n: "nēmō"}
+          - {t: "adeo", n: "adeō"}
+          - {t: "ut", n: "ut"}
+          - {t: "feriat", n: "feriat"}
+          - {t: "barbarus", n: "barbarus"}
+          - {t: "esse", n: "esse"}
+          - {t: "volet", n: "volet"}
+  - id: "2361"
+    title: "School and poetry: the first line of the Aeneid"
+    verify_in: sources/cil4-1871-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Carmina", n: "carmina"}
+      - tokens:
+          - {t: "communemne", n: "commūnemne", src: "COMMVNEMNE"}
+      - tokens:
+          - {t: "arma", n: "arma", src: "ARMA"}
+          - {t: "virumque", n: "virumque", src: "VIRVMQVE"}
+          - {t: "cano", n: "canō", src: "CANO"}
+          - {t: "Tro[iae]", n: "Trōiae", src: "TRO"}
+  - id: "4976"
+    title: "The last days: Sodom and Gomorrah"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "Sodom[a]", n: "Sodoma", src: "Sodoma"}
+      - tokens:
+          - {t: "Gomor[a]", n: "Gomora", src: "Gomora"}
+  - id: "2311"
+    title: "The last days: a house broken through"
+    verify_in: sources/diehl-1910-djvu.txt
+    lines:
+      - tokens:
+          - {t: "δουμμος", n: "dummos"}
+      - tokens:
+          - {t: "περτουσα", n: "pertūsa"}
