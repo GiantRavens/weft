@@ -1,0 +1,578 @@
+# Weft edition of twenty-five poems of Catullus, whole, in the order of the manuscripts and with the numbers of the editions, in the text of
+# Elmer Truesdell Merrill, Catullus (Boston: Ginn, 1893). The words are checked line by line against the Perseus Digital
+# Library's transcription of that edition, pinned in the manifest, and every line was read on the page images of the Internet
+# Archive scan catulluseditedby00catuuoft; verify_corrections lists the places where the transcription does not give the
+# page ({ocr: as the file has it, print: as the page has it}).
+# Spelling follows the transcription, not the page, in two things: Merrill prints u for both the vowel and the consonant
+# (uiuamus) and a capital at the head of every line, and the transcription prints v for the consonant (vivamus) and lower
+# case. Nothing else is changed: adpetenti, adspexi, mavult and the full ending -us est are Merrill's.
+# metre: names the measure of each poem, or of each line; sapphic+2 / adonic-2 is a word that runs over the line end
+# (ultimosque), sapphic~ a line whose last vowel is elided before the next line, and null the line that is lost (51.8).
+# n gives a word its own vowel lengths where the same spelling stands for two forms, or the meter shows the other length
+# (tibī beside tibi); vehemens is read vēmēns (50.21) and solvit as three syllables, soluit (2.13), as the meter asks.
+work: catullus-poems
+joiner: " "
+verify_in: sources/merrill1893-perseus.xml
+verify_strip: '<note[^>]*>.*?</note>|<(?!gap)[^>]+>'
+verify_corrections:
+  - {ocr: "o factum male! o miselle passer!", print: "o factum male! io miselle passer!"}   # 3.16, page 8
+  - {ocr: "attuleris, venuste noster", print: "attuleris, venuste noster,"}   # 13.6, page 30
+  - {ocr: "mea, inquit, Acme,", print: "‘mea’ inquit, ‘Acme,"}   # 45.2, page 77: the quotation marks, which the file gives as tags
+  - {ocr: "caesio veniam obvius leoni.", print: "caesio veniam obvius leoni.’"}   # 45.7, page 78
+  - {ocr: "sic, inquit, mea vita, Septimille,", print: "‘sic’ inquit, ‘mea vita, Septimille,"}   # 45.13, page 78
+  - {ocr: "ignis mollibus ardet in medullis.", print: "ignis mollibus ardet in medullis.’"}   # 45.16, page 79
+  - {ocr: "hoc ut dixit, Arnor, sinistra ut ante,", print: "hoc ut dixit, Amor, sinistra ut ante,"}   # 45.17, page 79
+  - {ocr: "Quam modo qui me unum atque", print: "quam modo qui me unum atque"}   # 73.6: the file's capital, which the other lines do not have
+  - {ocr: "si quando commode vellet", print: "si quando commoda vellet"}   # 84.1, page 204
+  - {ocr: "sic maternus avus dixerat atque avia", print: "sic maternus avus dixerat atque avia."}   # 84.6, page 204
+  - {ocr: "quare id faciam fortasse requiris", print: "quare id faciam fortasse requiris."}   # 85.1, page 205
+  - {ocr: "horribile aequor, ulti-", print: "horribile aequor, ultimosque"}   # 11.11: the word runs over the line end
+  - {ocr: "mosque Britannos,", print: "Britannos,"}   # 11.12
+  - {ocr: "<gap reason=\"lost\" rend=\" . . . .\"/>", print: "...."}   # 51.8, page 85: the dots the page prints for a lost line
+sections:
+  - id: "1"
+    title: "1: A little new book"
+    metre: hendecasyllabic
+    lines:
+      - "Cui dono lepidum novum libellum"
+      - "arido modo pumice expolitum?"
+      - "Corneli, tibi; namque tu solebas"
+      - "meas esse aliquid putare nugas,"
+      - "iam tum cum ausus es unus Italorum"
+      - "omne aevum tribus explicare chartis,"
+      - "doctis, Iuppiter, et laboriosis!"
+      - "quare habe tibi quidquid hoc libelli"
+      - "qualecumque, quod, o patrona virgo,"
+      - "plus uno maneat perenne saeclo."
+  - id: "2"
+    title: "2: My girl's sparrow"
+    metre: hendecasyllabic
+    lines:
+      - "Passer, deliciae meae puellae,"
+      - "quicum ludere, quem in sinu tenere,"
+      - "cui primum digitum dare adpetenti"
+      - "et acris solet incitare morsus,"
+      - "cum desiderio meo nitenti"
+      - "carum nescio quid libet iocari"
+      - "(et solaciolum sui doloris,"
+      - "credo, ut tum gravis adquiescat ardor),"
+      - "tecum ludere sicut ipsa possem"
+      - "et tristis animi levare curas!"
+      - "Tam gratum est mihi quam ferunt puellae"
+      - "pernici aureolum fuisse malum,"
+      - "quod zonam solvit diu ligatam."
+  - id: "3"
+    title: "3: The sparrow is dead"
+    metre: hendecasyllabic
+    lines:
+      - "Lugete, o Veneres Cupidinesque"
+      - "et quantum est hominum venustiorum!"
+      - "passer mortuus est meae puellae,"
+      - "passer, deliciae meae puellae,"
+      - "quem plus illa oculis suis amabat;"
+      - "nam mellitus erat, suamque norat"
+      - "ipsa tam bene quam puella matrem,"
+      - "nec sese a gremio illius movebat,"
+      - "sed circumsiliens modo huc modo illuc"
+      - "ad solam dominam usque pipiabat."
+      - "qui nunc it per iter tenebricosum"
+      - "illuc unde negant redire quemquam."
+      - "at vobis male sit, malae tenebrae"
+      - "Orci, quae omnia bella devoratis;"
+      - "tam bellum mihi passerem abstulistis."
+      - "o factum male! io miselle passer!"
+      - "tua nunc opera meae puellae"
+      - "flendo turgiduli rubent ocelli."
+  - id: "5"
+    title: "5: Let us live and love"
+    metre: hendecasyllabic
+    lines:
+      - "Vivamus, mea Lesbia, atque amemus,"
+      - "rumoresque senum severiorum"
+      - "omnes unius aestimemus assis."
+      - "soles occidere et redire possunt:"
+      - "nobis, cum semel occidit brevis lux,"
+      - "nox est perpetua una dormienda."
+      - "da mi basia mille, deinde centum,"
+      - "dein mille altera, dein secunda centum,"
+      - "deinde usque altera mille, deinde centum,"
+      - "dein, cum milia multa fecerimus,"
+      - "conturbabimus illa, ne sciamus,"
+      - "aut ne quis malus invidere possit,"
+      - "cum tantum sciat esse basiorum."
+  - id: "7"
+    title: "7: How many kisses"
+    metre: hendecasyllabic
+    lines:
+      - "Quaeris quot mihi basiationes"
+      - "tuae, Lesbia, sint satis superque."
+      - "quam magnus numerus Libyssae harenae"
+      - "laserpiciferis iacet Cyrenis,"
+      - "oraclum Iovis inter aestuosi"
+      - "et Batti veteris sacrum sepulcrum,"
+      - "aut quam sidera multa, cum tacet nox,"
+      - "furtivos hominum vident amores,"
+      - "tam te basia multa basiare"
+      - "vesano satis et super Catullo est,"
+      - "quae nec pernumerare curiosi"
+      - "possint nec mala fascinare lingua."
+  - id: "8"
+    title: "8: Wretched Catullus, be hard"
+    metre: choliambic
+    lines:
+      - "Miser Catulle, desinas ineptire,"
+      - "et quod vides perisse perditum ducas."
+      - tokens:
+          - {t: "fulsere"}
+          - {t: "quondam"}
+          - {t: "candidi"}
+          - {t: "tibi", n: "tibī"}
+          - {t: "soles,"}
+      - "cum ventitabas quo puella ducebat"
+      - "amata nobis quantum amabitur nulla."
+      - "ibi illa multa tum iocosa fiebant,"
+      - "quae tu volebas nec puella nolebat."
+      - tokens:
+          - {t: "fulsere"}
+          - {t: "vere"}
+          - {t: "candidi"}
+          - {t: "tibi", n: "tibī"}
+          - {t: "soles."}
+      - "nunc iam illa non vult: tu quoque, impotens, noli,"
+      - "nec quae fugit sectare, nec miser vive,"
+      - "sed obstinata mente perfer, obdura."
+      - "vale, puella! iam Catullus obdurat,"
+      - "nec te requiret nec rogabit invitam:"
+      - "at tu dolebis, cum rogaberis nulla."
+      - tokens:
+          - {t: "scelesta,"}
+          - {t: "vae"}
+          - {t: "te!"}
+          - {t: "quae"}
+          - {t: "tibi", n: "tibī"}
+          - {t: "manet"}
+          - {t: "vita!"}
+      - "quis nunc te adibit? cui videberis bella?"
+      - "quem nunc amabis? cuius esse diceris?"
+      - "quem basiabis? cui labella mordebis?"
+      - "at tu, Catulle, destinatus obdura."
+  - id: "11"
+    title: "11: A message for my girl"
+    metre: [sapphic, sapphic, sapphic, adonic, sapphic, sapphic, sapphic, adonic, sapphic, sapphic, sapphic+2, adonic-2, sapphic, sapphic, sapphic, adonic, sapphic, sapphic, sapphic~, adonic, sapphic, sapphic~, sapphic, adonic]
+    lines:
+      - "Furi et Aureli, comites Catulli,"
+      - "sive in extremos penetrabit Indos,"
+      - "litus ut longe resonante Eoa"
+      - "tunditur unda,"
+      - "sive in Hyrcanos Arabasve molles,"
+      - "seu Sacas sagittiferosve Parthos,"
+      - "sive quae septemgeminus colorat"
+      - "aequora Nilus,"
+      - "sive trans altas gradietur Alpes"
+      - "Caesaris visens monimenta magni,"
+      - "Gallicum Rhenum, horribile aequor, ultimosque"
+      - "Britannos,"
+      - "omnia haec, quaecumque feret voluntas"
+      - "caelitum, temptare simul parati,"
+      - "pauca nuntiate meae puellae"
+      - "non bona dicta."
+      - "cum suis vivat valeatque moechis,"
+      - "quos simul complexa tenet trecentos,"
+      - "nullum amans vere, sed identidem omnium"
+      - "ilia rumpens;"
+      - "nec meum respectet, ut ante, amorem,"
+      - "qui illius culpa cecidit velut prati"
+      - "ultimi flos, praetereunte postquam"
+      - "tactus aratro est."
+  - id: "12"
+    title: "12: The napkin thief"
+    metre: hendecasyllabic
+    lines:
+      - "Marrucine Asini, manu sinistra"
+      - "non belle uteris in ioco atque vino:"
+      - "tollis lintea neglegentiorum."
+      - "hoc salsum esse putas? fugit te, inepte!"
+      - "quamvis sordida res et invenusta est"
+      - "non credis mihi? crede Pollioni"
+      - tokens:
+          - {t: "fratri,"}
+          - {t: "qui"}
+          - {t: "tua", n: "tua"}
+          - {t: "furta"}
+          - {t: "vel"}
+          - {t: "talento"}
+      - "mutari velit; est enim leporum"
+      - "disertus puer ac facetiarum."
+      - "quare aut hendecasyllabos trecentos"
+      - "exspecta, aut mihi linteum remitte,"
+      - "quod me non movet aestimatione,"
+      - "verum est mnemosynum mei sodalis."
+      - "nam sudaria Saetaba ex Hiberis"
+      - "miserunt mihi muneri Fabullus"
+      - "et Veranius: haec amem necesse est"
+      - "et Veraniolum meum et Fabullum."
+  - id: "13"
+    title: "13: Dinner at my house"
+    metre: hendecasyllabic
+    lines:
+      - "Cenabis bene, mi Fabulle, apud me"
+      - "paucis, si tibi di favent, diebus,"
+      - "si tecum attuleris bonam atque magnam"
+      - tokens:
+          - {t: "cenam,"}
+          - {t: "non"}
+          - {t: "sine"}
+          - {t: "candida"}
+          - {t: "puella", n: "puellā"}
+      - "et vino et sale et omnibus cachinnis."
+      - "haec si, inquam, attuleris, venuste noster,"
+      - "cenabis bene; nam tui Catulli"
+      - "plenus sacculus est aranearum."
+      - "sed contra accipies meros amores"
+      - "seu quid suavius elegantiusve est:"
+      - "nam unguentum dabo, quod meae puellae"
+      - "donarunt Veneres Cupidinesque,"
+      - "quod tu cum olfacies, deos rogabis"
+      - "totum ut te faciant, Fabulle, nasum."
+  - id: "16"
+    title: "16: To Aurelius and Furius"
+    metre: hendecasyllabic
+    lines:
+      - "Pedicabo ego vos et irrumabo,"
+      - "Aureli pathice et cinaede Furi,"
+      - "qui me ex versiculis meis putastis,"
+      - "quod sunt molliculi, parum pudicum."
+      - "nam castum esse decet pium poetam"
+      - "ipsum, versiculos nihil necesse est,"
+      - "qui tum denique habent salem ac leporem,"
+      - "si sunt molliculi ac parum pudici"
+      - "et quod pruriat incitare possunt,"
+      - "non dico pueris, sed his pilosis,"
+      - "qui duros nequeunt movere lumbos."
+      - "vos quod milia multa basiorum"
+      - "legistis, male me marem putatis?"
+      - "pedicabo ego vos et irrumabo."
+  - id: "31"
+    title: "31: Home to Sirmio"
+    metre: choliambic
+    lines:
+      - "Paene insularum, Sirmio, insularumque"
+      - "ocelle, quascumque in liquentibus stagnis"
+      - "marique vasto fert uterque Neptunus,"
+      - "quam te libenter quamque laetus inviso,"
+      - "vix mi ipse credens Thyniam atque Bithynos"
+      - "liquisse campos et videre te in tuto!"
+      - "o quid solutis est beatius curis,"
+      - "cum mens onus reponit, ac peregrino"
+      - "labore fessi venimus larem ad nostrum"
+      - "desideratoque adquiescimus lecto?"
+      - tokens:
+          - {t: "hoc", n: "hŏcc"}
+          - {t: "est"}
+          - {t: "quod"}
+          - {t: "unum"}
+          - {t: "est"}
+          - {t: "pro"}
+          - {t: "laboribus"}
+          - {t: "tantis."}
+      - "salve, o venusta Sirmio, atque ero gaude;"
+      - "gaudete vosque, o Lydiae lacus undae;"
+      - "ridete, quidquid est domi cachinnorum."
+  - id: "45"
+    title: "45: Acme and Septimius"
+    metre: hendecasyllabic
+    lines:
+      - "Acmen Septimius suos amores"
+      - "tenens in gremio ‘mea’ inquit, ‘Acme,"
+      - "ni te perdite amo atque amare porro"
+      - "omnes sum adsidue paratus annos"
+      - "quantum qui pote plurimum perire,"
+      - "solus in Libya Indiaque tosta"
+      - "caesio veniam obvius leoni.’"
+      - tokens:
+          - {t: "hoc", n: "hŏcc"}
+          - {t: "ut"}
+          - {t: "dixit,"}
+          - {t: "Amor,"}
+          - {t: "sinistra"}
+          - {t: "ut"}
+          - {t: "ante,"}
+      - "dextra sternuit adprobationem."
+      - "at Acme leviter caput reflectens"
+      - "et dulcis pueri ebrios ocellos"
+      - "illo purpureo ore saviata"
+      - "‘sic’ inquit, ‘mea vita, Septimille,"
+      - "huic uni domino usque serviamus,"
+      - "ut multo mihi maior acriorque"
+      - "ignis mollibus ardet in medullis.’"
+      - tokens:
+          - {t: "hoc", n: "hŏcc"}
+          - {t: "ut"}
+          - {t: "dixit,"}
+          - {t: "Amor,"}
+          - {t: "sinistra"}
+          - {t: "ut"}
+          - {t: "ante,"}
+      - "dextra sternuit adprobationem."
+      - "nunc ab auspicio bono profecti"
+      - "mutuis animis amant amantur."
+      - "unam Septimius misellus Acmen"
+      - "mavult quam Syrias Britanniasque:"
+      - "uno in Septimio fidelis Acme"
+      - "facit delicias libidinesque."
+      - "quis ullos homines beatiores"
+      - "vidit, quis Venerem auspicatiorem?"
+  - id: "46"
+    title: "46: Spring, and the road home"
+    metre: hendecasyllabic
+    lines:
+      - "Iam ver egelidos refert tepores,"
+      - "iam caeli furor aequinoctialis"
+      - "iucundis Zephyri silescit auris."
+      - "linquantur Phrygii, Catulle, campi"
+      - "Nicaeaeque ager uber aestuosae:"
+      - "ad claras Asiae volemus urbes."
+      - "iam mens praetrepidans avet vagari,"
+      - "iam laeti studio pedes vigescunt."
+      - "o dulces comitum valete coetus,"
+      - "longe quos simul a domo profectos"
+      - "diversae variae viae reportant."
+  - id: "49"
+    title: "49: Thanks to Cicero"
+    metre: hendecasyllabic
+    lines:
+      - "Disertissime Romuli nepotum,"
+      - "quot sunt quotque fuere, Marce Tulli,"
+      - "quotque post aliis erunt in annis,"
+      - "gratias tibi maximas Catullus"
+      - "agit pessimus omnium poeta,"
+      - "tanto pessimus omnium poeta"
+      - "quanto tu optimus omnium patronus."
+  - id: "50"
+    title: "50: To Calvus, the day after"
+    metre: hendecasyllabic
+    lines:
+      - "Hesterno, Licini, die otiosi"
+      - "multum lusimus in meis tabellis,"
+      - "ut convenerat esse delicatos."
+      - "scribens versiculos uterque nostrum"
+      - tokens:
+          - {t: "ludebat"}
+          - {t: "numero"}
+          - {t: "modo"}
+          - {t: "hoc", n: "hōc"}
+          - {t: "modo"}
+          - {t: "illoc,"}
+      - "reddens mutua per iocum atque vinum."
+      - "atque illinc abii tuo lepore"
+      - "incensus, Licini, facetiisque,"
+      - "ut nec me miserum cibus iuvaret,"
+      - "nec somnus tegeret quiete ocellos,"
+      - "sed toto indomitus furore lecto"
+      - "versarer cupiens videre lucem,"
+      - "ut tecum loquerer simulque ut essem."
+      - "at defessa labore membra postquam"
+      - "semimortua lectulo iacebant,"
+      - tokens:
+          - {t: "hoc,"}
+          - {t: "iucunde,"}
+          - {t: "tibi", n: "tibī"}
+          - {t: "poema"}
+          - {t: "feci,"}
+      - "ex quo perspiceres meum dolorem."
+      - "nunc audax cave sis, precesque nostras,"
+      - "oramus, cave despuas, ocelle,"
+      - "ne poenas Nemesis reposcat a te."
+      - tokens:
+          - {t: "est"}
+          - {t: "vehemens", n: "vēmēns"}
+          - {t: "dea:"}
+          - {t: "laedere"}
+          - {t: "hanc"}
+          - {t: "caveto."}
+  - id: "51"
+    title: "51: Sappho in Latin"
+    metre: [sapphic, sapphic, sapphic, adonic, sapphic, sapphic, sapphic, null, sapphic, sapphic, sapphic, adonic, sapphic, sapphic, sapphic, adonic]
+    lines:
+      - "Ille mi par esse deo videtur,"
+      - "ille, si fas est, superare divos"
+      - "qui sedens adversus identidem te"
+      - "spectat et audit"
+      - "dulce ridentem, misero quod omnis"
+      - "eripit sensus mihi: nam simul te,"
+      - "Lesbia, adspexi, nihil est super mi"
+      - tokens:
+          - {t: "...."}
+      - "lingua sed torpet, tenuis sub artus"
+      - "flamma demanat, sonitu suopte"
+      - "tintinant aures, gemina teguntur"
+      - "lumina nocte."
+      - tokens:
+          - {t: "otium,"}
+          - {t: "Catulle,"}
+          - {t: "tibi", n: "tibī"}
+          - {t: "molestum"}
+          - {t: "est:"}
+      - "otio exsultas nimiumque gestis."
+      - "otium et reges prius et beatas"
+      - "perdidit urbes."
+  - id: "58"
+    title: "58: Lesbia in the alleys"
+    metre: hendecasyllabic
+    lines:
+      - "Caeli, Lesbia nostra, Lesbia illa,"
+      - "illa Lesbia, quam Catullus unam"
+      - "plus quam se atque suos amavit omnes,"
+      - "nunc in quadriviis et angiportis"
+      - "glubit magnanimi Remi nepotes."
+  - id: "70"
+    title: "70: What a woman says to a lover"
+    metre: elegiac
+    lines:
+      - "Nulli se dicit mulier mea nubere malle"
+      - "quam mihi, non si se Iuppiter ipse petat."
+      - "dicit: sed mulier cupido quod dicit amanti"
+      - "in vento et rapida scribere oportet aqua."
+  - id: "72"
+    title: "72: I burn more and like you less"
+    metre: elegiac
+    lines:
+      - "Dicebas quondam solum te nosse Catullum,"
+      - "Lesbia, nec prae me velle tenere Iovem."
+      - "dilexi tum te non tantum ut vulgus amicam,"
+      - "sed pater ut gnatos diligit et generos."
+      - "nunc te cognovi: quare etsi impensius uror,"
+      - "multo mi tamen es vilior et levior."
+      - "qui potis est? inquis. quod amantem iniuria talis"
+      - "cogit amare magis, sed bene velle minus."
+  - id: "73"
+    title: "73: A friend's ingratitude"
+    metre: elegiac
+    lines:
+      - "Desine de quoquam quicquam bene velle mereri"
+      - "aut aliquem fieri posse putare pium."
+      - "omnia sunt ingrata, nihil fecisse benigne:"
+      - "immo etiam taedet, taedet obestque magis:"
+      - "ut mihi, quem nemo gravius nec acerbius urget"
+      - "quam modo qui me unum atque unicum amicum habuit."
+  - id: "76"
+    title: "76: A prayer to be cured"
+    metre: elegiac
+    lines:
+      - "Si qua recordanti benefacta priora voluptas"
+      - "est homini, cum se cogitat esse pium,"
+      - "nec sanctam violasse fidem, nec foedere in ullo"
+      - "divum ad fallendos numine abusum homines,"
+      - "multa parata manent in longa aetate, Catulle,"
+      - tokens:
+          - {t: "ex"}
+          - {t: "hoc", n: "hōc"}
+          - {t: "ingrato"}
+          - {t: "gaudia"}
+          - {t: "amore"}
+          - {t: "tibi."}
+      - "nam quaecumque homines bene cuiquam aut dicere possunt"
+      - "aut facere, haec a te dictaque factaque sunt:"
+      - "omnia quae ingratae perierunt credita menti."
+      - "quare cur tu te iam amplius excrucies?"
+      - "quin tu animo offirmas atque istinc teque reducis"
+      - "et dis invitis desinis esse miser?"
+      - "difficile est longum subito deponere amorem;"
+      - tokens:
+          - {t: "difficile"}
+          - {t: "est,"}
+          - {t: "verum"}
+          - {t: "hoc"}
+          - {t: "qua", n: "quā"}
+          - {t: "libet"}
+          - {t: "efficias."}
+      - tokens:
+          - {t: "una"}
+          - {t: "salus"}
+          - {t: "haec"}
+          - {t: "est,"}
+          - {t: "hoc", n: "hŏcc"}
+          - {t: "est"}
+          - {t: "tibi"}
+          - {t: "pervincendum;"}
+      - "hoc facias, sive id non pote sive pote."
+      - "o di, si vestrum est misereri, aut si quibus unquam"
+      - tokens:
+          - {t: "extremam"}
+          - {t: "iam"}
+          - {t: "ipsa", n: "ipsā"}
+          - {t: "in"}
+          - {t: "morte"}
+          - {t: "tulistis"}
+          - {t: "opem,"}
+      - "me miserum adspicite et, si vitam puriter egi,"
+      - "eripite hanc pestem perniciemque mihi!"
+      - "hei mihi subrepens imos ut torpor in artus"
+      - "expulit ex omni pectore laetitias."
+      - "non iam illud quaero, contra ut me diligat illa,"
+      - "aut, quod non potis est, esse pudica velit:"
+      - "ipse valere opto et taetrum hunc deponere morbum."
+      - tokens:
+          - {t: "o"}
+          - {t: "di,"}
+          - {t: "reddite"}
+          - {t: "mi"}
+          - {t: "hoc"}
+          - {t: "pro"}
+          - {t: "pietate"}
+          - {t: "mea.", n: "meā"}
+  - id: "84"
+    title: "84: Arrius and his aitches"
+    metre: elegiac
+    lines:
+      - "Chommoda dicebat, si quando commoda vellet"
+      - "dicere, et insidias Arrius hinsidias,"
+      - "et tum mirifice sperabat se esse locutum"
+      - "cum quantum poterat dixerat hinsidias."
+      - "credo, sic mater, sic liber avunculus eius,"
+      - "sic maternus avus dixerat atque avia."
+      - tokens:
+          - {t: "hoc", n: "hōc"}
+          - {t: "misso"}
+          - {t: "in"}
+          - {t: "Syriam"}
+          - {t: "requierant"}
+          - {t: "omnibus"}
+          - {t: "aures:"}
+      - "audibant eadem haec leniter et leviter,"
+      - "nec sibi postilla metuebant talia verba,"
+      - "cum subito adfertur nuntius horribilis"
+      - "Ionios fluctus, postquam illuc Arrius isset,"
+      - "iam non Ionios esse, sed Hionios."
+  - id: "85"
+    title: "85: I hate and I love"
+    metre: elegiac
+    lines:
+      - "Odi et amo. quare id faciam fortasse requiris."
+      - "nescio, sed fieri sentio et excrucior."
+  - id: "93"
+    title: "93: To Caesar"
+    metre: elegiac
+    lines:
+      - "Nil nimium studeo, Caesar, tibi velle placere,"
+      - "nec scire utrum sis albus an ater homo."
+  - id: "101"
+    title: "101: At his brother's grave"
+    metre: elegiac
+    lines:
+      - "Multas per gentes et multa per aequora vectus"
+      - "advenio has miseras, frater, ad inferias,"
+      - "ut te postremo donarem munere mortis"
+      - "et mutam nequiquam adloquerer cinerem,"
+      - tokens:
+          - {t: "quandoquidem"}
+          - {t: "fortuna"}
+          - {t: "mihi", n: "mihī"}
+          - {t: "tete"}
+          - {t: "abstulit"}
+          - {t: "ipsum,"}
+      - "heu miser indigne frater adempte mihi."
+      - "nunc tamen interea haec, prisco quae more parentum"
+      - "tradita sunt tristi munere ad inferias,"
+      - "accipe fraterno multum manantia fletu"
+      - "atque in perpetuum, frater, ave atque vale."

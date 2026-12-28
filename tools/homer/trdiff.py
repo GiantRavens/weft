@@ -1,8 +1,8 @@
 """trdiff.py BOOK SHORT [WORDS] [--scan FILE] [--work W]: where the electronic translation differs from the printed one.
 
 SHORT is `butler` or `lang`. Reads tr/<short>.txt (the electronic text of the book, with any passages already restored) and the
-scan text of the printed book: --scan FILE, or the source in the manifest's `sources_extra` whose id begins with SHORT and
-ends in `-scan`. Prints every place where one of the two has more than WORDS words that the other lacks (4 unless given;
+scan text of the printed book: --scan FILE, or the source in the manifest's `sources_extra` whose id has SHORT in it
+and ends in `-scan`. Prints every place where one of the two has more than WORDS words that the other lacks (4 unless given;
 0 shows single words too, most of them misreadings of the scan). A scan text is read by a machine: before you change
 anything, look at the page image."""
 import difflib, re
@@ -33,7 +33,7 @@ if __name__ == "__main__":
     work, book, rest = args(1, "butler|lang [WORDS] [--scan FILE]")
     short, least = rest[0], int(rest[1]) if len(rest) > 1 else 4
     if scan is None:
-        row = next((s for s in manifest(work).get("sources_extra") or [] if s["id"].startswith(short) and s["id"].endswith("-scan")), None)
+        row = next((s for s in manifest(work).get("sources_extra") or [] if short in s["id"] and s["id"].endswith("-scan")), None)
         if row is None: sys.exit(f"no scan of {short} in the manifest's sources_extra; give one with --scan FILE")
         scan = wdir(work) / row["file"]
     G = (bdir(work, book) / "tr" / f"{short}.txt").read_text().split()

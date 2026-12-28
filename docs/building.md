@@ -203,7 +203,7 @@ query, and for Old English an inner quotation's single marks (`'Meaht`, `sceolde
 `Wēn'` keeps its mark. A token of dots alone is a printed gap: it has no sound, and the overlay codes it
 `lacuna`, `X`, `damaged`. The caesura (a run of three or more spaces) is counted after these merges.
 
-### A Greek play (Sophocles, Ajax)
+### A Greek play (Sophocles, Ajax and Antigone; Aeschylus, Persians)
 
 `format: tei-drama` reads a play in Perseus TEI. Each `<l>` is one line, under its printed number, which may
 carry a letter (591b, the second half of a verse divided between two speakers). The manifest supplies what
@@ -221,6 +221,8 @@ fields are in `docs/schema.md`.
 - `metre: trimeter` scans the spoken verses. Read every resolution and every rarer licence the draft
   counts: a name whose long alpha the spelling hides (Μενέλᾱος, Λᾱομέδων) scans as a false resolution
   until the quantity table lists it. Porson's law, which the scanner does not use, is a free check on it.
+- `edition.metres` names the runs of spoken lines that are trochaic tetrameters. In the Persians the Queen and
+  Darius change from one measure to the other, so read where each run begins and ends.
 - Speeches are the natural unit for aligning a prose translation: match speech to speech first, then
   sentence to line inside each.
 

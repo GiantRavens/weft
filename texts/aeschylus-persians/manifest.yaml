@@ -1,0 +1,160 @@
+work: aeschylus-persians
+title: "Persians"
+author: Aeschylus (c. 525–456 BC)
+language: grc
+kind: poetry
+wikipedia: {title: "The Persians", match: work}
+prefix: pers                     # pers.<line>[.<token>]: the line number is the one every edition cites, as Smyth prints it
+urn: urn:cts:greekLit:tlg0085.tlg002
+unit: section
+section_noun: part
+written: {year: -471, display: "472 BC", label: "first played at Athens in the spring of 472 BC, eight years after the battle of Salamis; the ancient introduction to the play names the magistrate of that year, Menon"}
+status: phase-0
+extent: {is: whole, of: "the whole play, 1,076 lines in the standard numbering"}
+edition:
+  id: perseus-grc2
+  name: "Perseus perseus-grc2, the Greek text of Herbert Weir Smyth's Loeb edition (Aeschylus, vol. 1, London and New York, 1922)"
+  format: tei-drama
+  file: sources/perseus-grc2.xml
+  url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0085/tlg002/tlg0085.tlg002.perseus-grc2.xml
+  sha256: 8e528d9aeeab17a95749570e26ad649c24ee0e36b06adc24be1caed0097d613a
+  license: "Smyth's text (1922) is public domain; the Perseus transcription CC BY-SA 4.0"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  terms: https://github.com/PerseusDL/canonical-greekLit#license
+  show_supplied: true            # Smyth prints his supplements in angle brackets; so does the page
+  speaker_once: true             # the file repeats the speaker at each stanza; the book does not
+  parts:
+    - {id: parodos, first: 1, title: "Parodos (1–154): the entry of the Chorus"}
+    - {id: episode-1, first: 155, title: "First episode (155–531): the Queen, her dream, the Messenger"}
+    - {id: stasimon-1, first: 532, title: "First stasimon (532–597): the lament for the fleet"}
+    - {id: episode-2, first: 598, title: "Second episode (598–622): the offerings"}
+    - {id: stasimon-2, first: 623, title: "Second stasimon (623–680): the calling of Darius"}
+    - {id: episode-3, first: 681, title: "Third episode (681–851): the ghost of Darius"}
+    - {id: stasimon-3, first: 852, title: "Third stasimon (852–908): the empire of Darius"}
+    - {id: exodos, first: 909, title: "Exodos (909–1076): Xerxes and the Chorus"}
+  # Places where the transcription departs from the printed page. It was compared word by word with a second
+  # transcription, the Greek Wikisource's of the 1927 printing, and every place where the two differ was read
+  # on the page image of that printing (Wikimedia Commons, Aeschylus (Smyth 1927) v1.djvu).
+  corrections:
+    - {at: "224", file: "παρῄνεσα.", print: "παρῄνεσα·", page: 126}
+    - {at: "257", file: "δάιʼ·.", print: "δάιʼ.", page: 130}
+    - {at: "279", file: "ἐμβολαῖς", print: "ἐμβολαῖς.", page: 134}
+    - {at: "284", file: "κλύειν.", print: "κλύειν·", page: 134}
+    - {at: "308", file: "κἈργήστης", print: "κἀργήστης", page: 136}
+    - {at: "310", file: "ʼκύρισσον", print: "κύρισσον", page: 136}
+    - {at: "328", file: "παρασχών", print: "παρασχών,", page: 138}
+    - {at: "395", file: "ἀϋτῇ", print: "ἀυτῇ", page: 142}
+    - {at: "402", file: "ὦ παῖδες", print: "“ὦ παῖδες", page: 142}
+    - {at: "404", file: "τέ", print: "τε", page: 144}
+    - {at: "405", file: "ἀγών.", print: "ἀγών.”", page: 144}
+    - {at: "414", file: "ἤθροιστʼ", print: "ἤθροιστʼ,", page: 144}
+    - {at: "461", file: "προσπίτνοντές", print: "προσπίτνοντες", page: 148}
+    - {at: "490", file: "ʼθάνον", print: "θάνον", page: 150}
+    - {at: "505", file: "φλογί.", print: "φλογί·", page: 150}
+    - {at: "580", file: "θείς", print: "θείς,", page: 156}
+    - {at: "618", file: "τέκνα,", print: "τέκνα.", page: 160}
+    - {at: "656", file: "ἔσκεν,ἐπεὶ", print: "ἔσκεν, ἐπεὶ", page: 162}
+    - {at: "675", file: "τί τάδε", print: "†τί τάδε", page: 164}
+    - {at: "676", file: "[ διαγόεν ] ἁμάρτια;", print: "διαγόεν ἁμάρτια;†", page: 164}
+    - {at: "692", file: "ἥκω. τάχυνε δʼ ὡς", print: "ἥκω· τάχυνε δʼ, ὡς", page: 164}
+    - {at: "693", file: "κακόν·", print: "κακόν;", page: 164}
+    - {at: "706", file: "λέξον·", print: "λέξον.", page: 166}
+    - {at: "708", file: "ταθῇ,", print: "ταθῇ", page: 166}
+    - {at: "709", file: "πότμῳ", print: "πότμῳ,", page: 166}
+    - {at: "713", file: "Δαρεῖʼ ἀκούσῃ μῦθον ἐν βραχεῖ χρόνῳ.", print: "Δαρεῖʼ, ἀκούσῃ μῦθον ἐν βραχεῖ χρόνῳ·", page: 166}
+    - {at: "723", file: "μέγαν·", print: "μέγαν;", page: 168}
+    - {at: "791", file: "πλεῖον", print: "πλεῖον ᾖ", page: 176}
+    - {at: "815", file: "ἀπέσβηκʼ", print: "ἀπέσβηκʼ,", page: 180}
+    - {at: "886", file: "Ἀνδρος", print: "Ἄνδρος", page: 184}
+    - {at: "924", file: "Περσᾶν.", print: "Περσᾶν·", page: 188}
+    - {at: "1001", file: "[δʼ·]", print: "[δʼ]", page: 194}
+    - {at: "1037", file: "ποντίαισιν·", print: "ποντίαισιν.", page: 200}
+  delivery:
+    - {first: 155, last: 255, as: spoken}
+    - {first: 260, last: 261, as: spoken}
+    - {first: 266, last: 267, as: spoken}
+    - {first: 272, last: 273, as: spoken}
+    - {first: 278, last: 279, as: spoken}
+    - {first: 284, last: 285, as: spoken}
+    - {first: 681, last: 693, as: spoken}
+    - {first: 697, last: 699, as: spoken}
+    - {first: 909, last: 931, as: chanted}
+    - {first: 932, last: 1076, as: lyric}
+  # the longer spoken verse of this play; every other spoken verse is an iambic trimeter
+  metres:
+    - {first: 155, last: 175, as: tetrameter}
+    - {first: 215, last: 248, as: tetrameter}
+    - {first: 697, last: 699, as: tetrameter}
+    - {first: 703, last: 758, as: tetrameter}
+  # the speaker labels of the edition, and the English name the page shows for each
+  speakers:
+    Χορός: Chorus
+    Ἄτοσσα: Queen (Atossa)
+    Ἄγγελος: Messenger
+    Εἴδωλον Δαρείου: Ghost of Darius
+    Δαρεῖος: Darius
+    Ξέρξης: Xerxes
+treebank:
+  id: agdt-2.1
+  name: Ancient Greek Dependency Treebank 2.1 (on perseus-grc2)
+  format: agdt-stream
+  file: sources/agdt-persians.tb.xml
+  url: https://raw.githubusercontent.com/PerseusDL/treebank_data/58190cd0dcd787599e94a623a85357befdc39f77/v2.1/Greek/texts/tlg0085.tlg002.perseus-grc2.tb.xml
+  sha256: 9f1647d94b84656dd36f6c60cab6ac68efdacac3f3eefa573ce8e7ac0c208f54
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+  terms: https://github.com/PerseusDL/treebank_data#license
+  differences:
+    - {at: pers.128.4, treebank: "μελις", take: false, why: "one word, divided at the end of the line in the print; the treebank parses the two halves as two words"}
+    - {at: pers.257.3, treebank: "δάἰ", why: "the treebank writes the elision mark over the last vowel; the same word"}
+    - {at: pers.395.3, treebank: "ἀϋτῇ", why: "the file's spelling; the same word"}
+    - {at: pers.404.4, treebank: "τέ", why: "the file's accent; the same word"}
+    - {at: pers.461.3, treebank: "προσπίτνοντές", why: "the file's accent; the same word"}
+    - {at: pers.735.7, treebank: "", take: false, why: "the treebank leaves out the end of the line"}
+    - {at: pers.735.8, treebank: "", take: false, why: "the treebank leaves out the end of the line"}
+    - {at: pers.735.9, treebank: "", take: false, why: "the treebank leaves out the end of the line"}
+    - {at: pers.780.4, treebank: "", take: false, why: "the treebank leaves out the end of the line"}
+    - {at: pers.780.5, treebank: "", take: false, why: "the treebank leaves out the end of the line"}
+    - {at: pers.791.5, treebank: "", take: false, why: "the file leaves the verb out, and the treebank with it; the page has it"}
+    - {at: pers.886.1, treebank: "ἀνδρος", why: "the file drops the accent; the same word"}
+    - {at: pers.981b.1, treebank: "", take: false, why: "the dots of a lost line, not a word"}
+    - {at: pers.1001.3, treebank: "", take: false, why: "the treebank leaves out the bracketed word"}
+    - {at: pers.1071.1, treebank: "", take: false, why: "the treebank leaves out this line"}
+    - {at: pers.1071.2, treebank: "", take: false, why: "the treebank leaves out this line"}
+    - {at: pers.1071.3, treebank: "", take: false, why: "the treebank leaves out this line"}
+    - {at: pers.1071.4, treebank: "", take: false, why: "the treebank leaves out this line"}
+    - {at: pers.1072.1, treebank: "", take: false, why: "the treebank leaves out this line"}
+    - {at: pers.1072.2, treebank: "", take: false, why: "the treebank leaves out this line"}
+    - {at: pers.1072.3, treebank: "", take: false, why: "the treebank leaves out this line"}
+    - {at: pers.1072.4, treebank: "", take: false, why: "the treebank leaves out this line"}
+    - {at: pers.1073.1, treebank: "", take: false, why: "the treebank leaves out this line"}
+    - {at: pers.1073.2, treebank: "", take: false, why: "the treebank leaves out this line"}
+  extra:
+    - {before: pers.129, words: "σᾶν"}
+metre: trimeter                  # spoken verses only: trimeters, and tetrameters where edition.metres says so
+schemes: [restored, erasmian]
+quantities:
+  - pipeline/weft/data/grc_quantities.yaml
+  - pipeline/weft/data/grc_quantities_ajax.yaml
+  - pipeline/weft/data/grc_quantities_antigone.yaml
+  - pipeline/weft/data/grc_quantities_persians.yaml
+translations:
+  - id: smyth1922
+    translator: Herbert Weir Smyth
+    year: 1922
+    form: "prose; Aeschylus, with an English translation, vol. 1 (Loeb Classical Library, London and New York, 1922), in the printing of 1927, pages 111 to 207 of the English Wikisource scan, each page proofread there and pinned by revision"
+    license: public-domain
+    license_url: https://en.wikisource.org/wiki/Aeschylus_(Smyth_1927)_v1/The_Persians
+    file: sources/smyth1927.json
+    url: "https://en.wikisource.org/w/api.php?action=query&prop=revisions&revids=15763350|15730209|15730214|15730216|15903576|15763424|15763425|15730234|15763426|15730239|15763428|15763437|15763438|15763432|15763433|15763434|15629342|15629347|15629396|15629401|15629404|15629408|15629411|15629925|15629907|15629911|15629913|15629917|15630083|15669381|15630091|15630095|15630101|15631417|15631418|15631419|15631425|15631437|15632270|15632272|15632277|15632279|15632282|15662599|15632288|15632292|15632296|15632297|15626232&rvprop=ids|content&rvslots=main&format=json&formatversion=2"
+    sha256: 56598caa5c99d89f038c51e3299568f8bd7a08fe3415c4a75a17197b1d4e2aa0
+    note: "public domain by the translator's death (1937) plus seventy years, and by publication before 1931 in the United States; the Wikisource transcription is CC BY-SA 4.0"
+sound_confidence: medium
+predicted_gaps:
+  - "lemma and grammar are the Perseus treebank's, made by hand by its annotator, with 479 of 5,192 words corrected or supplied in curated/ after every word was read; gloss, corrections and notes were made by one model pass and checked by an independent reviewer model pass, draft"
+  - "the text was compared word by word with a second transcription, of the printing of 1927, and the places where the two differ were read on images of its pages: 33 slips of the file are set right under edition.corrections. A slip that both transcriptions share would remain"
+  - "in line 482 the 1927 page prints χθονι without its accent and in line 724 it drops the ὧδʼ at the start; both are kept as the file, made from the printing of 1922, has them"
+  - "the play is damaged in the songs, above all in the closing lament: Smyth prints many conjectures, marks lines 675 to 676 with daggers and a lost line after 981 (981b here). Line 1012 stands before 1011, as he prints it. The notes name the main doubtful places, and his apparatus names more"
+  - "the spoken verses are scanned, the trimeters by weft.greek.scan_trimeter and the 114 tetrameters marked under edition.metres by weft.greek.scan_tetrameter, and every one fits. Chanted and sung verses have no meter row"
+  - "an anceps is marked × where the length of its vowel is known neither from the spelling nor from the quantity tables; the length of alpha, iota and upsilon is read short in the sound row where no source marks it, and many Persian names are of this kind"
+  - "the songs keep the edition's Doric alpha and its line division; line numbers skip where Smyth prints two old lines as one, so 1,065 lines carry the numbers 1 to 1076"

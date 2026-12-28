@@ -1,0 +1,67 @@
+work: catullus-poems
+title: "Catullus: Twenty-five Poems"
+short_title: Catullus, Poems
+author: "Gaius Valerius Catullus (c. 84-54 BC)"
+language: lat
+lang_name: "Latin of the late Roman Republic"
+kind: poetry
+wikipedia: {title: "Catullus", match: author}
+prefix: cat                        # cat.<poem>.<line>[.<token>]: the poem number is the one every edition uses
+urn: urn:weft:lat:catullus.poems
+unit: section
+section_noun: poem
+written: {year: -56, display: "c. 60-54 BC", label: "Rome, Verona and Bithynia, in the last years of the Republic; the poems that can be dated fall between about 57 and 54 BC"}
+status: phase-0
+extent: {is: section, of: "25 whole poems, 324 lines, of the roughly 113 that survive"}
+pilot: {sections: ["1", "2", "3", "5", "7", "8", "11", "12", "13", "16", "31", "45", "46", "49", "50", "51", "58", "70", "72", "73", "76", "84", "85", "93", "101"]}
+edition:
+  id: merrill1893
+  name: "Elmer Truesdell Merrill, Catullus (Boston: Ginn and Company, 1893), in the transcription of the Perseus Digital Library, every line read against the page images of the Internet Archive scan catulluseditedby00catuuoft"
+  format: weft-edition
+  file: edition.yaml
+  license: "public domain (published in the United States in 1893; Merrill died in 1936); the Perseus transcription is CC BY-SA 4.0; Weft line records CC BY-SA 4.0"
+treebank: null                     # no treebank under an open license was found that covers Catullus
+schemes: [classical, ecclesiastical]   # default: the restored pronunciation of Rome in Catullus' time
+scheme_labels:
+  classical: "As first written: the restored pronunciation of Rome in the time of Cicero and Caesar"
+quantities:
+  - pipeline/weft/data/lat_quantities_catullus.yaml
+sources_extra:
+- id: merrill1893-perseus
+  name: "Catullus, Carmina, ed. E. T. Merrill (Boston, 1893): the Perseus Digital Library's TEI transcription, phi0472.phi001.perseus-lat2, pinned by commit"
+  file: sources/merrill1893-perseus.xml
+  url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/68c7a9517436881a0a30c998b94b4a120aa877d9/data/phi0472/phi001/phi0472.phi001.perseus-lat2.xml
+  sha256: d99482d01c8395c6c70df933e2117337473a9966975838cf3995b40436178dc4
+  license: CC-BY-SA-4.0
+  license_url: https://github.com/PerseusDL/canonical-latinLit
+- id: loeb1921-ocr
+  name: Catullus, Tibullus and Pervigilium Veneris (Loeb Classical Library, 1921 printing), OCR text of the Internet Archive scan catullustibullus00catu
+  file: sources/loeb1921-ocr.txt
+  url: https://archive.org/download/catullustibullus00catu/catullustibullus00catu_djvu.txt
+  sha256: ce00ff8bc3c8c7ca93838f51c0509e3fccfc28b0c1d37452d83830adce68e3af
+  license: public-domain
+  license_url: https://archive.org/details/catullustibullus00catu
+translations:
+  - id: cornish1913
+    translator: Francis Warre Cornish
+    year: 1913
+    form: "prose, in Catullus, Tibullus and Pervigilium Veneris (Loeb Classical Library, 1921 printing); typed from the OCR of the Internet Archive scan and read against the page images"
+    partial: "he translates only lines 3 to 6 of poem 16"
+    license: public-domain
+    license_url: https://archive.org/details/catullustibullus00catu
+  - id: weft2026
+    kind: editorial
+    translator: "Weft editorial translation, a model's draft"
+    year: 2026
+    form: "plain prose, for the two poems the published version cuts or softens"
+    partial: "poems 16 and 58 only"
+    license: CC-BY-SA-4.0
+sound_confidence: medium
+predicted_gaps:
+  - "no treebank under an open license was found that covers Catullus (the LASLA corpus does, under a license that bars commercial use, and was not used): the gloss, lemma and grammar of every word were annotated by one model pass and checked by an independent reviewer pass; no person has read them through; draft"
+  - "a choice of 25 poems. The long poems (61 to 68) and most of the invective are not here"
+  - "one edition is shown, Merrill's of 1893. All the manuscripts go back to one bad copy, and editors mend it differently; the notes name the places where that changes the sense"
+  - "Cornish translated a text of his own, close to Postgate's, so his English does not always answer Merrill's Latin; the notes say where. He cuts poem 16 to four lines and softens 58, so Weft gives both whole in a plain draft"
+  - "vowel lengths follow Lewis and Short's headwords and the grammar of each ending; the meter confirms the open syllables, and it cannot test a vowel before two consonants"
+  - "the sound rows give each word on its own, so they do not show the endings the verse runs together (elision); the meter row counts them that way"
+  - "the ecclesiastical reading is the later Italianate church tradition, offered for comparison; it is not how Catullus' Latin sounded"

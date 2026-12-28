@@ -57,7 +57,7 @@ EU_WORDS = {"seu", "neu", "ceu", "heu", "heus", "leuca", "leucae", "leucam", "le
 # Greek words whose initial i before a vowel is a vowel, not the consonant of iam (Allen, Vox Latina, ch. 2):
 # the forms of iambus, Iōnia and Iōnes, iōta. Latin words in ii- (iīs, iīdem) are handled by the rule itself
 VOCALIC_I = {"iambus", "iambi", "iambo", "iambum", "iambe", "iambos", "iota", "ionia", "ioniae", "ioniam",
-             "iones", "ionum", "ionibus", "ionas", "ionius", "ionium", "ionio", "ionii", "ionicus", "ionica", "ionicum"}
+             "iones", "ionum", "ionibus", "ionas", "ionius", "ionium", "ionio", "ionii", "ionicus", "ionica", "ionicum", "ionios"}
 ENCLITICS = ("que", "ne", "ve")
 STOPS = set("pbtdcgk") | {"ph", "th", "ch"}
 LIQUIDS = set("lr")
@@ -142,8 +142,8 @@ def syllabify(word: str) -> list[Syl]:
 
 def stress_index(syls: list[Syl], host_len: int | None = None) -> int:
     n = len(syls)
-    if host_len is not None and host_len < n:
-        return host_len - 1              # enclitic: stress the host's last syllable
+    if host_len is not None and host_len <= n:
+        return host_len - 1              # enclitic, or one that has lost its vowel (illūc+ from illūce): stress the host's last syllable
     if n <= 2:
         return 0
     return n - 2 if syls[n - 2].heavy else n - 3
@@ -189,6 +189,8 @@ def _cons_ipa(c: Seg, nxt: Seg | None, prev: Seg | None, scheme: str) -> str:
         return "ɲ"
     if t == "s" and nxt and nxt.text == "c":
         return "s"
+    if t == "h" and prev and nxt and prev.text[:1] in "iī" and nxt.text[:1] in "iī":
+        return "k"                        # mihi, nihil and their compounds: MEE-kee, NEE-keel
     return {"k": "k", "qu": "kw", "gu": "ɡw", "v": "v", "j": "j", "ch": "k", "ph": "f", "th": "t",
             "h": "", "z": "dz", "x": "ks"}.get(t, "ŋ" if t == "n" and nxt and nxt.text in ("c", "g", "qu", "gu", "k") else t)
 
@@ -256,6 +258,7 @@ KEY = {
         ("j", "g before e, i, ae, oe: as in gem"),
         ("sh", "sc before e, i"),
         ("ny", "gn, as in canyon"),
+        ("(silent)", "h, except in mihi and nihil, where it is k: MEE-kee, NEE-keel"),
         ("v", "v as in English"),
         ("y", "consonantal i, as in yes"),
         ("CAPS", "stressed syllable, same position as classical"),
@@ -1747,15 +1750,44 @@ def scan_hexameter(words: list[str], quantities: dict | None = None, lemmas: lis
     return (metre, flags, elided) if detail else (metre, flags)
 
 
+# Catullus' other measures, each as the weights of its lines (L long, S short, X either). The foot that opens a
+# hendecasyllable is free, but never two shorts; the limping iambic (choliambic) is an iambic trimeter whose
+# last foot drags, long for short, and its first and fifth places are free. Resolution (two shorts for a long)
+# is not modeled in either: no line of the poems built so far needs it.
+_HENDECASYLLABLE, _CHOLIAMBIC = ("LL", "LS", "SL"), ("LL", "LS", "SL", "SS")
+_MEASURES = {"hexameter", "pentameter", "sapphic", "adonic", "hendecasyllabic", "choliambic"}
+
+
+def measure_templates(name: str):
+    """The templates of a declared measure other than the hexameter, or None. The pentameter and the lines of
+    the Sapphic stanza are the Greek scanner's (greek.metre_templates), with its `sapphic+2` and `adonic-2`
+    for a word that runs over the verse end. `sapphic~` is a Sapphic line whose last vowel is elided before
+    the first word of the next line (omnium / ilia): it has a twelfth syllable, which the row leaves out."""
+    from .greek import metre_templates
+    sign = {"L": "—", "S": "◡", "X": "×", "|": "|"}
+    show = lambda t: "".join(sign[c] for c in t)
+    weights = lambda t: [c for c in t if c != "|"]
+    if name == "hendecasyllabic":
+        return [(weights(b + "LSSLSLSLX"), show(b + "LSSLSLSLX")) for b in _HENDECASYLLABLE]
+    if name == "choliambic":
+        return [(weights(t), show(t)) for a, b in _CHOLIAMBIC for t in (f"{a}LSL|{b}LSL|SLLX",)]
+    if name.endswith("~"):
+        return [(t + ["X"], shown) for t, shown in metre_templates(name[:-1]) or []] or None
+    return metre_templates(name)
+
+
 def scan_line(words: list[str], name: str, quantities: dict | None = None, lemmas: list | None = None,
               morphs: list | None = None, enclitics: list | None = None, detail: bool = False):
-    """Scan one Latin line in a declared measure: hexameter, or the pentameter of the elegiac couplet. The
-    pentameter takes the hexameter scanner's syllable weights and costs against the templates the Greek
-    scanner uses (greek.metre_templates): two feet, dactyl or spondee, and a long; a word end; then two
-    dactyls and a last syllable of either length. Returns what scan_hexameter returns; any other measure
-    is metre-unknown."""
-    from .greek import _template_fits, metre_templates
-    if name not in ("hexameter", "pentameter"):
+    """Scan one Latin line in a declared measure: hexameter, pentameter, hendecasyllabic, choliambic, or a line
+    of the Sapphic stanza (sapphic, adonic). All but the hexameter take the hexameter scanner's syllable weights
+    and costs against the measure's templates (measure_templates). Returns what scan_hexameter returns; any
+    other measure is metre-unknown."""
+    from .greek import _template_fits
+    base = re.split(r"[-+~]", name)[0]
+    templates = measure_templates(name) if base in _MEASURES and name != "hexameter" else None
+    if templates is None and name != "hexameter":
         return (None, [("metre-unknown", name)]) + (([],) if detail else ())
-    fits = _template_fits(metre_templates(name)) if name == "pentameter" else None
+    if name.endswith("~") and words and not re.search(r"[aeiouy]m?$", words[-1].strip(PUNCT).lower()):
+        return (None, [("metre-no-fit", " ".join(words))]) + (([],) if detail else ())     # nothing to elide
+    fits = _template_fits(templates) if templates else None
     return scan_hexameter(words, quantities, lemmas, morphs, enclitics, detail, fits)

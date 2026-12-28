@@ -27,8 +27,8 @@ PHON = {"grc": greek, "lat": latin, "non": norse, "ang": oldenglish, "hbo": hebr
         "pt": portuguese, "dum": middledutch, "odt": middledutch,   # Middle and Old Dutch share one module
         "af": afrikaans, "enm": middleenglish}
 NORMALIZE = {"heyne-to-macron": oldenglish.heyne_to_macron}
-LEAD = re.compile(r"^([(\[“«‹⟨\"]+|[-–—]+\u00a0)")
-TRAIL = re.compile(r"((?:[,.·;:!?)\]”»›⟩\"\u0387\u037e]|\u00a0[-–—]+|(?<=[,.;:!?])[-–—]{2,}|\u00a0\(\?\))+)$")   # "eorðan.--": the edition's dash after a stop
+LEAD = re.compile(r"^([(\[“«‹⟨\"]+|†(?=\w)|[-–—]+\u00a0)")      # †: the obelus an editor prints against a corrupt word
+TRAIL = re.compile(r"((?:(?<=[^\s†])†|[,.·;:!?)\]”»›⟩\"\u0387\u037e]|\u00a0[-–—]+|(?<=[,.;:!?])[-–—]{2,}|\u00a0\(\?\))+)$")   # "eorðan.--": the edition's dash after a stop
 
 
 def split_greek_words(raw: list[str]) -> list[str]:
@@ -91,7 +91,13 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
     spoken verse of the singer inside a song), `edition.delivery` states the delivery of a run of lines:
     {first, last, as}, where last may be left out for a single line. Where the transcription departs from the
     printed page it was made from, `edition.corrections` states it: {at, file, print, page}. The words `file`
-    must stand once in the line `at`, and `print` takes their place."""
+    must stand once in the line `at`, and `print` takes their place.
+
+    `edition.metres` names the measure of a run of spoken lines that is not the work's own: {first, last, as:
+    tetrameter}. `edition.speaker_once` names a speaker only where the voice changes, for a file that repeats the
+    name at each stanza or card where the page does not. `edition.show_supplied` prints an editor's supplement
+    (<add>) in the angle brackets of the page. A line that is only a marked loss is printed as an ellipsis. A word the
+    edition divides between two lines of a song (ἀν- / τίπορον) is given whole on the line where it begins."""
     root = ET.parse(xml_path).getroot()
     body = root.find(f".//{TEI}body")
     starts = {str(p["first"]): p for p in spec.get("parts") or []}
@@ -102,6 +108,7 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
     fixes: dict = {}
     for fix in spec.get("corrections") or []:
         fixes.setdefault(str(fix["at"]), []).append(fix)
+    supplied, once, last_voice = bool(spec.get("show_supplied")), bool(spec.get("speaker_once")), None
     stated = [{"first": str(d["first"]), "last": str(d.get("last", d["first"])), "as": d["as"]} for d in spec.get("delivery") or []]
 
     def verse_text(el) -> str:
@@ -116,7 +123,7 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
         return out
 
     def walk(el, delivery, speaker, song=None):
-        nonlocal part
+        nonlocal part, last_voice
         for c in el:
             tag = c.tag.replace(TEI, "")
             if tag == "div":
@@ -138,7 +145,11 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
                     continue
                 for d in c.iter(f"{TEI}del"):
                     d.text, d.tail = "[" + (d.text or ""), "]" + (d.tail or "")
+                for a in c.iter(f"{TEI}add") if supplied else ():
+                    a.text, a.tail = "⟨" + (a.text or ""), "⟩" + (a.tail or "")
                 text = " ".join(verse_text(c).split())
+                if not text and c.find(f".//{TEI}gap") is not None:
+                    text = "…"
                 for fix in fixes.pop(n, []):
                     if text.count(fix["file"]) != 1:
                         probs.append(f"edition-correction-not-found:{n} {fix['file']}")
@@ -149,12 +160,17 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
                     probs.append(f"line-before-first-part:{n}")
                     continue
                 rec = {"stanza": str(part["id"]), "stanza_title": part["title"], "delivery": delivery,
-                       "bracketed": c.find(f".//{TEI}del") is not None, "gap": c.find(f".//{TEI}gap") is not None}
+                       "bracketed": c.find(f".//{TEI}del") is not None and "[" in text, "gap": c.find(f".//{TEI}gap") is not None}
                 if song is not None and speaker and speaker[2] != song["voice"]:
                     rec["other_voice"] = True
                 if speaker and speaker[0]:
-                    rec["speaker"], rec["speaker_printed"] = speaker[:2]
+                    if not (once and speaker[1] == last_voice):
+                        rec["speaker"], rec["speaker_printed"] = speaker[:2]
+                    last_voice = speaker[1]
                     speaker[0] = None            # named once, on the first line of the speech
+                if lines and re.search(r"[^\W\d_]-$", lines[-1][1]) and " " in text:
+                    head, text = text.split(" ", 1)
+                    lines[-1] = (lines[-1][0], lines[-1][1][:-1] + head)
                 lines.append((n, text))
                 meta[n] = rec
     walk(body, "spoken", None)
@@ -170,6 +186,13 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
         for n in order[order.index(d["first"]):order.index(d["last"]) + 1]:
             meta[n]["delivery"] = d["as"]
             meta[n].pop("other_voice", None)
+    for d in spec.get("metres") or []:
+        a, b = str(d["first"]), str(d.get("last", d["first"]))
+        if a not in meta or b not in meta or d["as"] != "tetrameter":
+            probs.append(f"metre-not-a-run-of-lines:{a}-{b} {d['as']}")
+            continue
+        for n in order[order.index(a):order.index(b) + 1]:
+            meta[n]["measure"] = d["as"]
     return lines, meta, probs
 
 
@@ -189,6 +212,19 @@ def with_line_marks(quantities: dict, marks: dict[str, str | None]) -> dict:
     """The work's quantity table with one line's vowel lengths from the lexicon beside it, for its scan. A form
     that stands twice in the line with two lengths (marks None) is left as the table has it."""
     return {**quantities, **{k: v for k, v in marks.items() if v}}
+
+
+def line_measure(metre, n: int) -> str | None:
+    """The measure of line n (from 1) of a section, from the edition's `metre`: a list gives one name per line
+    (null for a line with no meter row); `elegiac` is hexameter and pentameter by turns; `sapphic` is three
+    Sapphic lines and an adonic; any other name holds for every line."""
+    if isinstance(metre, list):
+        return metre[n - 1] if n - 1 < len(metre) else None
+    if metre == "elegiac":
+        return "hexameter" if n % 2 else "pentameter"
+    if metre == "sapphic":
+        return "adonic" if n % 4 == 0 else "sapphic"
+    return metre
 
 
 def scan_marked(scan, quantities: dict, marks: dict[str, str | None]):
@@ -447,6 +483,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     verse_ids: set = set()       # lines set into a treebank edition by hand (insert_verses)
     verse_say: dict = {}         # their normalized spoken forms, word for word, where given
     more: list = []          # further chapters to draft after this one (pilot.also), set below
+    line_marks_ed: dict = {}  # (section, line) -> speaker and ref, from a weft-edition line
     speakers: dict = {}      # stanza -> speaker, for dialogue poems in stanza-text
     if ed_fmt in ("stanza-text", "weft-edition", "tei-drama"):
         book = first = last = None
@@ -527,6 +564,11 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 if isinstance(ln, dict) and "v" in ln:
                     g["lines"][i - _first(g)] = ln["v"]
                     verse_ids.add((str(g["id"]), i))
+                # {text, speaker, ref}: plain text that names who begins to speak here (a dialogue inside a
+                # prose work) or the place in the standard citation (Stephanus 17b) that begins in the line
+                elif isinstance(ln, dict) and "text" in ln:
+                    g["lines"][i - _first(g)] = ln["text"]
+                    line_marks_ed[(str(g["id"]), i)] = {k: str(ln[k]) for k in ("speaker", "ref") if ln.get(k)}
         groups = {str(g["id"]): g for g in glist}
         # a line is either plain text (tokenized normally) or explicit tokens (runic inscriptions)
         # token lines join with the edition's joiner: a space for runes, nothing for Japanese
@@ -658,6 +700,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             # In a lyric passage a line of the second voice that scans without doubt is a spoken trimeter.
             # A cry outside the verse (ἰώ μοί μοι), under six syllables, has no meter and is counted, not failed.
             texts = dict(d_lines)
+            measures = {n: rec.pop("measure") for n, rec in drama.items() if "measure" in rec}
             order = [n for n, _ in d_lines]
             done: set = set()
             for k, n in enumerate(order):
@@ -666,7 +709,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 if n in done or not (rec["delivery"] == "spoken" or inside):
                     continue
                 words = texts[n].split()
-                mx, mflags, mstarts = greek.scan_trimeter(words, quantities, detail=True)
+                mx, mflags, mstarts = greek.scan_trimeter(words, quantities, detail=True, measure=measures.get(n, "trimeter"))
                 nb = order[k + 1] if k + 1 < len(order) else None
                 if mx is None and nb == f"{n}b" and drama[nb]["delivery"] == rec["delivery"]:
                     mx, mflags, mstarts = greek.scan_trimeter(words + texts[nb].split(), quantities, detail=True)
@@ -1082,7 +1125,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                     fail("reading-from-variant", f"{n} {s}->{tr['via']}")
                 if tr["respell"] == "?":
                     fail("reading-missing", f"{n} {s}")
-            if lang == "lat" and not r["known"]:
+            if lang == "lat" and not r["known"] and re.search(r"\w", s):     # a printed gap has no vowels to know
                 # stress depends on vowel length: a word missing from the table is a guess
                 tok["prov"] = {"sound": f"weft.latin {latin.VERSION}, quantity unknown"}
                 fail("quantity-unknown", f"{book}.{n} {s}")
@@ -1097,6 +1140,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             # a play: the part it stands in, the speaker on the first line of each speech, and how the
             # line is delivered (spoken, chanted or sung)
             **({k: v for k, v in drama[n].items() if v not in (False, None)} if ed_fmt == "tei-drama" else {}),
+            **line_marks_ed.get((str(book), n), {}),
             **({"stanza": ed_sect[n][0], "stanza_title": f"{ed_sect[n][0]}. {heading_case(ed_sect[n][1])}"}
                if ed_fmt == "verse-text" and ed_sect.get(n, ("", ""))[0] else {}),
             # a section may carry an image of its own (a tapestry scene, a manuscript page), shown above it
@@ -1141,16 +1185,9 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             # per line, for a fragment that begins inside a couplet or a stanza; a null entry is a line with no
             # meter row. The scan is weft.greek.scan_line; a declared line that does not fit is a failure.
             gm = groups[book]["metre"]
-            if isinstance(gm, list):
-                if n == 1 and len(gm) != len(groups[book]["lines"]):
-                    fail("metre-list-length", f"{book}: {len(gm)} measures, {len(groups[book]['lines'])} lines")
-                kind = gm[n - 1] if n - 1 < len(gm) else None
-            elif gm == "elegiac":
-                kind = "hexameter" if n % 2 else "pentameter"
-            elif gm == "sapphic":
-                kind = "adonic" if n % 4 == 0 else "sapphic"
-            else:
-                kind = gm
+            if n == 1 and isinstance(gm, list) and len(gm) != len(groups[book]["lines"]):
+                fail("metre-list-length", f"{book}: {len(gm)} measures, {len(groups[book]['lines'])} lines")
+            kind = line_measure(gm, n)
             correption = set()
             if kind:
                 (hx, hflags, corr), against = scan_marked(
@@ -1170,12 +1207,13 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         else:
             correption = set()
         # Latin: the whole work in hexameters (manifest), or a section of a Weft edition with its own measure,
-        # `elegiac` (hexameter and pentameter by turns), `hexameter` or `pentameter`
+        # as for Greek: one name, or a list with one name per line (latin.scan_line names the measures)
         lat_kind = m.get("metre") if lang == "lat" and m.get("metre") == "hexameter" else None
         if lang == "lat" and ed_fmt == "weft-edition" and groups[book].get("metre"):
-            lat_kind = groups[book]["metre"]
-            if lat_kind == "elegiac":
-                lat_kind = "hexameter" if n % 2 else "pentameter"
+            gm = groups[book]["metre"]
+            if n == 1 and isinstance(gm, list) and len(gm) != len(groups[book]["lines"]):
+                fail("metre-list-length", f"{book}: {len(gm)} measures, {len(groups[book]['lines'])} lines")
+            lat_kind = line_measure(gm, n)
         if lat_kind and toks:
             # the scan reads each token's lemma and morphology, from the treebank or, where the overlay sets
             # them, from curated/; the licenses it used are telemetry, as for Greek
@@ -1195,7 +1233,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             if lx:
                 line_rec["metre"] = lx
                 if ed_fmt == "weft-edition":
-                    metre_kinds[lat_kind] += 1
+                    metre_kinds[re.split(r"[-+~]", lat_kind)[0]] += 1
             for cls, sample in lflags:
                 if cls in ("metre-no-fit", "metre-ambiguous", "metre-unknown"):
                     fail(cls, f"{book}.{n} {sample}")
@@ -1278,7 +1316,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         marks = dict(verse_marks.get(n, {}))
         for k, v in (verse_marks.get(half, {}) if half else {}).items():
             marks[k] = v if marks.get(k, v) == v else None
-        (mx, mflags, mstarts), against = scan_marked(lambda q: greek.scan_trimeter(both, q, detail=True), quantities, marks)
+        (mx, mflags, mstarts), against = scan_marked(lambda q: greek.scan_trimeter(
+            both, q, detail=True, measure=measures.get(n, "trimeter")), quantities, marks)
         if against:
             fail("vowel-length-against-metre", f"{n} {against}")
         if half:
@@ -1317,7 +1356,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         gen["layers"]["metre"] = {"src": f"weft.greek scanner {greek.SCANNER_VERSION}, the measure declared line by line in the edition ("
                                          + ", ".join(sorted(metre_kinds)) + ")"}
     if lang == "grc" and m.get("metre") == "trimeter":
-        gen["layers"]["metre"] = {"src": f"weft.greek trimeter scanner {greek.TRIMETER_VERSION}: spoken verses only"}
+        gen["layers"]["metre"] = {"src": f"weft.greek trimeter scanner {greek.TRIMETER_VERSION}"
+                                         + (f" and tetrameter scanner {greek.TETRAMETER_VERSION}" if m["edition"].get("metres") else "") + ": spoken verses only"}
     if lang == "lat" and m.get("metre") == "hexameter":
         gen["layers"]["metre"] = {"src": f"weft.latin hexameter scanner {latin.SCANNER_VERSION}"}
     if lang == "lat" and metre_kinds:

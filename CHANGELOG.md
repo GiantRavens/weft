@@ -9,6 +9,105 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Plato's Apology: Socrates on trial
+
+The whole of Plato's Apology of Socrates is in the library, about 8,700 words of Greek. In 399 BC Socrates, seventy years
+old, was tried in Athens for not believing in the city's gods and for corrupting the young. Plato gives him three
+speeches: the defense, the speech on the penalty after the court finds him guilty, and the last words to the court after it
+sentences him to death. Every word has its sound, a gloss, its dictionary form and its grammar. Two English translations stand under
+the lines, by H. N. Fowler (1914) and Benjamin Jowett (1892).
+
+The numbers that scholars use to cite Plato, such as 38a, stand beside the lines, so a citation from any book can be found
+here. Where Socrates questions his accuser Meletus, the page names the speaker. The text is divided into 31 sections
+with plain titles, and each of the three speeches has its own part of the page.
+
+Thirty-seven notes explain what a first reading trips on: who the accusers were, what the comic poet Aristophanes had done to
+Socrates' name, what the oracle said about him, how an Athenian court voted, and why he asks for free meals as his
+punishment. They also say how far we can know that these are his own words. A note that states a fact from outside the
+speech names its source.
+
+We compared the Greek file with scans of Burnet's Oxford edition and corrected seven places. The grammar was made for this
+page, because the only open grammar file for the Apology may not be used commercially. The annotation is a draft: it was made
+by one model pass and checked by an independent reviewer pass, and no person has yet read it through. To try it, open the Apology and
+go to 21d for what Socrates knows, 30e for the gadfly, or 38a for the unexamined life.
+
+### The whole of Odyssey book 12, the Sirens, Scylla and the cattle of the Sun
+
+The Odyssey page now has a fifth whole book: book 12, all 453 lines, beside books 1, 9, 10 and 11. With it, the library has
+all of the story that Odysseus tells about his own travels, books 9 to 12. He hears the Sirens while tied to the mast.
+He loses six men to Scylla. His last ship and all his companions are lost after they eat the cattle of the Sun. Every word has
+its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of 1879
+stand under the lines.
+
+Fifty-four notes explain what a first reading trips on: what the poem says about the Sirens and what later writers added,
+why Circe describes two routes, what Odysseus keeps from his men about Scylla, and how he can know what the gods said to
+each other. They point to the places in books 1, 10 and 11 that prepare for this one. A note that states a fact from outside
+the passage names its source.
+
+Book 12 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one
+book to the next. The picture at the top is Scylla on a Greek bowl of about 450 to 425 BC, and the caption says where the
+painter's Scylla is not Homer's.
+
+We compared both translation files with scans of the printed books. No passage was missing, and ten small slips are mended.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 219 of its 3,256 readings corrected or supplied in this
+book and the reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an
+independent reviewer pass, and no person has yet read it through. To try it, open the Odyssey, choose Book 12, and go to line 184
+for the song of the Sirens, line 245 for Scylla, or line 395 for the hides that crawl and the meat that lows.
+
+### Aeschylus: the Persians, whole
+
+Aeschylus' Persians is in the library, complete. It is the oldest Greek play that survives. It was first played in Athens
+in 472 BC, eight years after the Greek fleet beat the Persians at Salamis, and every character in it is Persian. A
+messenger brings the news of the battle to the Queen, the ghost of King Darius rises from his tomb, and Xerxes comes
+home in torn clothes. Every word has its sound in Attic Greek of the 5th century BC, a gloss, its dictionary
+form and its grammar.
+
+Herbert Weir Smyth's prose translation of 1922 stands beside the Greek. 130 notes explain the people, the places, the staging
+and the damaged lines. The longer ones set the messenger's battle and the ghost's advice beside what Herodotus wrote, and say
+fairly what in the play sounds like mourning and what sounds like triumph. A note that states a fact from outside the
+play names its source.
+
+Under each spoken line is its meter. Most speech is in the iambic trimeter. The Queen, the chorus leader and Darius also use a
+longer line, the trochaic tetrameter, which the library can now scan. The songs and chants have no meter row. The Greek is
+damaged in places, above all in the last lament. Editors' additions stand in angle brackets, two lines beyond repair stand
+between daggers, and a lost line is shown as a gap.
+
+The Greek is Smyth's text of 1922. In 33 places the electronic file differed from the printed page, and the page is
+followed. Dictionary form and grammar come from the Perseus treebank, with 479 of the 5,192 words corrected or
+supplied. The glosses, corrections and notes were made by one model pass and checked by an independent reviewer pass, and
+no person has yet read them through. To try it, open the library and search for Persians, or go to line 353 for the battle.
+
+### Twenty-five poems of Catullus
+
+The library now has twenty-five whole poems by Catullus, who wrote in Rome in the last years of the Republic, about 60 to
+54 BC. They include the sparrow, the kisses, the farewell to Lesbia, the thanks to Cicero, the prayer to be cured of love, the
+two lines that begin "I hate and I love", and the visit to his brother's grave. Every word has its sound, a gloss, its
+dictionary form and its grammar.
+
+The poems make 324 lines and stand in the order of the manuscripts. Two of the coarse ones, 16 and 58, are here as he wrote
+them, and the notes say what the insults meant in Rome. Francis Warre Cornish's translation of 1913 stands under the lines.
+It gives only four lines of poem 16 and softens the end of 58, so Weft adds a plain translation of both. It is
+a model's draft.
+
+The notes tell who Lesbia may have been and why that is not certain, how the poems came down through one lost copy that
+turned up in the early 1300s, and what Catullus kept and changed when he turned a poem of Sappho into Latin. That Greek poem is
+in the library too, in Sappho's fragments, as Fragment 2.
+
+The meter row now covers three more kinds of Latin verse: the line of eleven syllables, the limping iambic and the Sapphic
+stanza. It shows the pattern of every line except one that is lost.
+
+The Latin is Elmer Truesdell Merrill's edition of 1893, read against the printed pages. No open grammar database covers
+Catullus, so the glosses, dictionary forms and grammar were made by one model pass and checked by an independent reviewer pass. No
+person has yet read them through. To try it, open Catullus and go to poem 85, which is two lines long, and then to
+51, with Sappho beside it.
+
+### *Mihi* and *nihil* in church Latin
+
+In the church reading of Latin, the words *mihi* (to me) and *nihil* (nothing) are now sounded with a k, MEE-kee and NEE-keel,
+as singers and clergy say them. The h had been left silent, as it is in other words. The change shows in Catullus, Ovid,
+Perpetua, Augustus, Sulpicia, Saxo and Luther when the church reading is chosen in Loom.
+
 ### The whole of Iliad book 18, the shield of Achilles
 
 The Iliad now has a seventh whole book: book 18, all 617 lines, beside books 1, 6, 9, 16, 22 and 24. Achilles learns

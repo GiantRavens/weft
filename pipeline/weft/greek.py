@@ -717,10 +717,17 @@ TRIMETER_COST = {
     "resolution": 1.0, "resolution-tenth": 1.6, "resolution-split": 1.0,
     "anapaest-first-foot": 1.2, "anapaest-name": 2.2,
     "synizesis-assumed": 1.5, "synecphonesis": 0.5, "internal-correption": 1.5,
-    "dichronon-long": 0.05, "mcl-initial-long": 2.5, "mcl-inside-long": 0.1, "before-rho-long": 0.05,
+    "no-median-break": 0.5, "dichronon-long": 0.05, "mcl-initial-long": 2.5, "mcl-inside-long": 0.1, "before-rho-long": 0.05,
 }
 TRIMETER_FLAGGED = {"internal-correption", "mcl-initial-long"}
 _VOICED, _NASAL_L = set("βγδ"), set("λμν")
+
+# The trochaic tetrameter (catalectic) is the other spoken verse of early tragedy, the longer line of the Queen
+# and Darius in the Persians: four metra of the shape — ◡ — ×, the last one place short, fifteen places. From
+# its fourth place on it is a trimeter, so the same weights, licences and costs serve. A word usually ends after
+# the eighth place; a line without that break is allowed, at a cost, and reported.
+_SHAPES = {"trimeter": "ALSLALSLALSF", "tetrameter": "LSLALSLALSLALSF"}
+TETRAMETER_VERSION = "0.1"
 
 
 def _trimeter_options(n: dict, last: bool) -> dict:
@@ -760,23 +767,22 @@ def _trimeter_options(n: dict, last: bool) -> dict:
     return {"S": (0, None)}
 
 
-def trimeter_fits(opts: list[dict], word_of: list[int], capital: list[bool], start: float = 0.0):
-    """Every way the syllables fill the twelve places. ``opts`` as in hexameter_fits; ``word_of`` gives each
+def trimeter_fits(opts: list[dict], word_of: list[int], capital: list[bool], start: float = 0.0, shape: str = "ALSLALSLALSF"):
+    """Every way the syllables fill the places of the verse, twelve in a trimeter. ``opts`` as in hexameter_fits; ``word_of`` gives each
     syllable's word, ``capital`` whether that word begins with a capital. Yields (cost, places, reasons):
     places is a list of twelve strings, each the weights that fill the place ("L", "S", "SS", or "X" for an
     anceps or final syllable that could be either)."""
-    shape = "ALSLALSLALSF"
-    n = len(opts)
+    n, size = len(opts), len(shape)
 
     def one(k, w):
         return opts[k].get(w) if k < n else None
 
     def go(e, k, cost, places, why):
-        if e == 12:
+        if e == size:
             if k == n:
                 yield cost, places, why
             return
-        if n - k < 12 - e or n - k > 2 * (12 - e):
+        if n - k < size - e or n - k > 2 * (size - e):
             return
         t = shape[e]
         if t == "F":
@@ -797,7 +803,7 @@ def trimeter_fits(opts: list[dict], word_of: list[int], capital: list[bool], sta
             a, b = one(k, "S"), one(k + 1, "S")
             if a and b:
                 if t == "L":
-                    c, r = (TRIMETER_COST["resolution-tenth"], "resolution-tenth") if e == 9 else (TRIMETER_COST["resolution"], "resolution")
+                    c, r = (TRIMETER_COST["resolution-tenth"], "resolution-tenth") if e == size - 3 else (TRIMETER_COST["resolution"], "resolution")
                     if word_of[k] != word_of[k + 1]:
                         c += TRIMETER_COST["resolution-split"]
                 elif e == 0:
@@ -814,19 +820,21 @@ def trimeter_fits(opts: list[dict], word_of: list[int], capital: list[bool], sta
 
 def _trimeter_string(places: list[str]) -> str:
     sym = {"L": "—", "S": "◡", "SS": "◡◡", "X": "×"}
-    return "|".join("".join(sym[p] for p in places[i:i + 4]) for i in (0, 4, 8))
+    return "|".join("".join(sym[p] for p in places[i:i + 4]) for i in range(0, len(places), 4))
 
 
 _SYNECPHONESIS = {"μη", "η", "επει", "εγω"}      # μὴ οὐ, ἢ οὐ, ἐπεὶ οὐ, ἐγὼ οὐ: two words, one long syllable
 
 
-def scan_trimeter(words: list[str], quantities: dict | None = None, detail: bool = False):
+def scan_trimeter(words: list[str], quantities: dict | None = None, detail: bool = False, measure: str = "trimeter"):
     """Scan one iambic trimeter. ``words`` are the line's surfaces as printed. Returns (meter string or
     None, [(class, sample)]): the classes are the licenses the reading used (metre-resolution,
     metre-anapaest-first-foot, metre-synizesis-assumed, metre-synecphonesis ...) and the two failures
     metre-no-fit and metre-ambiguous (a second reading with another pattern costs nearly the same). With
     ``detail``, a third item: for each of the twelve places, the index of the word its first syllable
-    belongs to (so a verse divided between speakers can be divided too)."""
+    belongs to (so a verse divided between speakers can be divided too). ``measure`` "tetrameter" scans the
+    trochaic tetrameter instead, with fifteen places, and adds the class metre-no-median-break."""
+    shape = _SHAPES[measure]
     words = [w.lstrip(ELISION_MARKS) or w for w in words]          # prodelision: ʼστι
     # a long final vowel run into the next word's οὐ, or μή into an εἰ- (synecphonesis), is tried as one fused word
     variants = [(words, list(range(len(words))), set())]
@@ -844,13 +852,13 @@ def scan_trimeter(words: list[str], quantities: dict | None = None, detail: bool
         for m in range(1 << len(optional)):
             use = {optional[k] for k in range(len(optional)) if m >> k & 1}
             nuclei = _scan_units(ws, quantities, use | fuse)
-            if not 12 <= len(nuclei) <= 18:
+            if not len(shape) <= len(nuclei) <= len(shape) + 6:
                 continue
             opts = [_trimeter_options(n, k == len(nuclei) - 1) for k, n in enumerate(nuclei)]
             word_of = [n["wi"] for n in nuclei]
             capital = [ws[wi].lstrip("[(“\"")[:1].isupper() for wi in word_of]
             base = TRIMETER_COST["synizesis-assumed"] * len(use) + TRIMETER_COST["synecphonesis"] * len(fuse)
-            for cost, places, why in trimeter_fits(opts, word_of, capital, base):
+            for cost, places, why in trimeter_fits(opts, word_of, capital, base, shape):
                 flags = [("metre-synizesis-assumed", ws[wi]) for wi, _ in sorted(use)] \
                     + [("metre-synecphonesis", ws[wi]) for wi, _ in sorted(fuse)]
                 for k, r in why:
@@ -859,6 +867,11 @@ def scan_trimeter(words: list[str], quantities: dict | None = None, detail: bool
                 starts, k = [], 0
                 for p in places:
                     starts.append(orig[word_of[k]]); k += 2 if p == "SS" else 1
+                if measure == "tetrameter":
+                    k8 = sum(2 if p == "SS" else 1 for p in places[:8])
+                    if word_of[k8] == word_of[k8 - 1]:
+                        cost += TRIMETER_COST["no-median-break"]
+                        flags.append(("metre-no-median-break", ws[word_of[k8]]))
                 best.append((round(cost, 3), _trimeter_string(places), flags, starts))
     if not best:
         return (None, [("metre-no-fit", " ".join(words))]) + (([],) if detail else ())
@@ -868,6 +881,12 @@ def scan_trimeter(words: list[str], quantities: dict | None = None, detail: bool
     if ties:
         flags = flags + [("metre-ambiguous", f"{metre} or {ties[0][1]}")]
     return (metre, flags, starts) if detail else (metre, flags)
+
+
+def scan_tetrameter(words: list[str], quantities: dict | None = None, detail: bool = False):
+    """Scan one trochaic tetrameter of tragedy (— ◡ — ×, four times, the last a place short). Returns what
+    scan_trimeter returns."""
+    return scan_trimeter(words, quantities, detail, measure="tetrameter")
 
 
 def split_trimeter(metre: str, starts: list[int], first_words: int) -> tuple[str, str]:

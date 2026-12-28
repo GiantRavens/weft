@@ -346,6 +346,14 @@ Two manifest fields handle a treebank whose units do not match the passage.
   passage begins or ends inside one of GLAUx's `subdoc` citations (which follow the Perseus page
   divisions, not the printed page breaks).
 
+## A speaker or a citation mark on a prose line
+
+A plain line of a `weft-edition` file may be written `{text: "...", speaker: Meletus, ref: 24d}`. `text` is the
+line, checked against the source like any other. `speaker` is the English name of the person who begins to speak
+there, and the page sets it above the line, as it does in a play; it is given only where the speaker changes.
+`ref` is the place in the work's standard citation that begins in the line (Stephanus 24d), and the page prints it
+under the line number. Both are optional (plato-apology).
+
 ## Keyed treebanks
 
 A corpus that names each word by an identifier (Oracc's word references, the TLA's token ids) is read as
@@ -443,6 +451,10 @@ edition:
   speakers: {Ἀθήνα: Athena}    # the edition's label: the name the page shows
   delivery:                    # optional: where the file's divisions give the wrong delivery for a run of lines
     - {first: 531, last: 581, as: spoken}
+  metres:                      # optional: runs of spoken lines in the trochaic tetrameter, the rest being trimeters
+    - {first: 155, last: 175, as: tetrameter}
+  speaker_once: true           # optional: name a speaker only where the voice changes
+  show_supplied: true          # optional: print an editor's supplement (<add>) in angle brackets
   corrections:                 # optional: where the transcription departs from the page it was made from
     - {at: "125", file: "ἀντιπάλῳ", print: "ἀντιπάλου", page: 324}
 treebank:
@@ -460,7 +472,9 @@ A line in `gen/lines.yaml` then carries `stanza` and `stanza_title` (its part), 
 for sung verses), `bracketed: true` for a verse the editor brackets, and `gap: true` for a marked loss. The page names the
 speaker above the speech and sets chanted and sung lines in from the margin. An unnamed speaker, a missing or
 repeated line number and a part that begins at no line are reported by the draft, and so is a correction, a
-delivery or a treebank entry that matches nothing.
+delivery, a measure or a treebank entry that matches nothing. The daggers an editor prints around corrupt words (†)
+are kept as marks beside the word and take no part in its sound. A line that is only a marked loss is printed as `…`.
+A word the edition divides between two lines of a song is given whole on the first of them.
 
 ## Meter
 

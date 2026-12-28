@@ -233,6 +233,9 @@ def load_agdt_stream(tb_path: Path) -> list[dict]:
             if (w.get("postag") or "").startswith("u") or not w.get("form") or w.get("insertion_id") \
                     or re.fullmatch(r"\[\d+\]", w.get("form")):
                 continue
+            # a mark cut off its word (the apostrophe of 'δόκουν) and left without a parse
+            if not re.search(r"[^\W\d_]", w.get("form")) and not (w.get("postag") or "").strip("-"):
+                continue
             words.append({"sentence": el.get("id"), "word": w.get("id"), "form": comparable(w.get("form")),
                           "printed": w.get("form"), "lemma": w.get("lemma"), "postag": w.get("postag"),
                           "relation": w.get("relation"), "head": w.get("head"),
@@ -341,6 +344,14 @@ def reconcile_stream(tokens: list[str], stream: list[dict], cursor: int) -> tupl
             continue
         if w0 and w1:
             a, b = _norm(w0["form"]), _norm(w1["form"])
+            blank = [not (x["postag"] or "").strip("-") and not (x["lemma"] or "").strip() for x in (w0, w1)]
+            if a + b == t and blank[0] != blank[1]:
+                # one word its edition divides at the end of a line (ἀν- / τίπορον): the treebank parses one
+                # part and leaves the other blank, so the parse is the whole word's and nothing is an enclitic
+                host = w1 if blank[0] else w0
+                pairs.append(dict(host, lemma=_bare(host["lemma"]), ref=f"{w0['sentence']}/{w0['word']}+{w1['word']}"))
+                cursor += 2
+                continue
             for x, y in ((w0, w1), (w1, w0)):
                 if _norm(x["form"]) + _norm(y["form"]) == t:
                     # host = the part that is not a -que/-ve enclitic; `nec` (c + ne) keeps ne

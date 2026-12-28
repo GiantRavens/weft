@@ -1,0 +1,68 @@
+work: plato-apology
+title: "Apology of Socrates"
+short_title: Plato, Apology
+author: "Plato (about 427 to 347 BC)"
+language: grc
+lang_name: "Ancient Greek (Attic prose, 4th century BC)"
+kind: philosophy
+wikipedia: {title: "Apology (Plato)", match: work}
+prefix: apol                       # apol.<section>.<line>[.<token>]; a section is named by the Stephanus place it begins in
+urn: urn:cts:greekLit:tlg0059.tlg002
+unit: section
+section_noun: section
+written: {year: -390, display: "after 399 BC", label: "written by Plato some time after the trial of Socrates in 399 BC; the year is not known"}
+status: phase-0
+extent: {is: whole, of: "the whole work, Stephanus 17a to 42a: the defense, the speech on the penalty and the last words to the court"}
+pilot: {sections: ['17a', '18a', '19a', '19d', '20c', '21b', '21e', '22c', '22e', '23c', '24b', '24c', '25c', '26b', '26e', '28a', '29b', '30c', '31c', '32a', '32e', '33b', '34b', '35e', '36b', '37a', '37e', '38c', '39e', '40c', '41c']}
+pages:
+- {label: "The defense", first: '17a', last: '34b'}
+- {label: "The penalty", first: '35e', last: '37e'}
+- {label: "After the sentence", first: '38c', last: '41c'}
+edition:
+  id: burnet1905
+  name: "Platonis Opera, edited by John Burnet, volume 1 (Oxford Classical Texts; Oxford: Clarendon Press, 1905, as the Perseus file dates it), as encoded by the Perseus Digital Library (perseus-grc2), read against the page images of the Internet Archive scan"
+  format: weft-edition
+  file: edition.yaml
+  license: "CC BY-SA 4.0 (Perseus encoding of a public-domain book); Weft line records CC BY-SA 4.0"
+treebank: null                     # see predicted_gaps: the only treebank of the Apology is for non-commercial use
+schemes: [restored, erasmian]
+quantities:
+  - pipeline/weft/data/grc_quantities.yaml
+  - pipeline/weft/data/grc_quantities_apology.yaml
+sources_extra:
+  - id: perseus-grc2
+    name: "Perseus canonical-greekLit TEI edition of the Apology (Burnet)"
+    file: sources/perseus-grc2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/bcc5df0602f3b3fe6fefe1e1d575602a25ab1db6/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml
+    sha256: 6077e9014cf806d7d70e22133946125dc222e9ff8c6207ca6c324993ee95a8a9
+    license: CC BY-SA 4.0
+    license_url: https://github.com/PerseusDL/canonical-greekLit#license
+translations:
+  - id: fowler1914
+    translator: Harold North Fowler
+    year: 1914
+    form: "prose, Plato I, Loeb Classical Library (London: Heinemann; New York: Macmillan, 1914), as encoded by Perseus with American spelling; it keeps close to the Greek"
+    license: public-domain
+    license_url: https://github.com/PerseusDL/canonical-greekLit#license
+    file: sources/fowler1914.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/bcc5df0602f3b3fe6fefe1e1d575602a25ab1db6/data/tlg0059/tlg002/tlg0059.tlg002.perseus-eng2.xml
+    sha256: 09ae91e79022297d5bc98d032d3e2834f908aab25652f3489425743eacee840a
+  - id: jowett1892
+    translator: Benjamin Jowett
+    year: 1892
+    form: "prose, The Dialogues of Plato, third edition, volume 2 (Oxford: Clarendon Press, 1892), from Project Gutenberg; the best known English version, and a free one"
+    license: public-domain
+    license_url: https://www.gutenberg.org/policy/license.html
+    file: sources/jowett1892.txt
+    url: https://www.gutenberg.org/cache/epub/1656/pg1656.txt
+    sha256: f4cc548bd8c8b59e14effdbaab9df97f29bd48f317a466fe8c3c63ad288b964c
+sound_confidence: medium
+predicted_gaps:
+  - "no treebank was used. The one that covers the Apology, GLAUx, and the trees it draws on are for non-commercial use only. Dictionary form, grammar and gloss were made by one model pass and checked by an independent reviewer pass; no person has read them through"
+  - "the Perseus file differs from Burnet's printed page in seven places; each is listed in edition.yaml with the place, and the line follows the print. The dagger that Burnet sets at a doubtful word in 23a is missing from the file and is described in a note"
+  - "the Perseus file begins each paragraph with a small letter and drops the quotation marks of the print; both are left as fetched, so the reader has to notice where Socrates quotes someone else"
+  - "a line is a clause cut for this page and its number is Weft's own, within the section. A citation goes by the Stephanus number shown beside the line in which that part begins; the lines of Burnet's page (17a1, 17a2) are not marked"
+  - "the sections and their titles were made for this page; editions divide the speech into 33 chapters, which are not marked"
+  - "Fowler's translation follows a slightly different Greek text: he leaves out 'and I voted against it' at 32b and names Aristobulus for Apollodorus at 38b. Jowett is free and often shortens or changes the order, so some of his spans cover several lines"
+  - "lengths of unmarked alpha, iota and upsilon come from LSJ, from the endings and from the tables; a vowel none of them covers is read short"
+  - "how far the work gives Socrates' own words is an open question; the notes say so and take no side"

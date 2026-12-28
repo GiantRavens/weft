@@ -200,6 +200,7 @@
     for (const line of D.lines) {
       const lnotes = notesByAttach[line.id] || [];
       const gutter = h("div", { class: "lnum" }, lineNo(line.id),
+        line.ref ? h("span", { class: "lref", title: `${line.ref} begins in this ${UNIT}`, text: line.ref }) : null,
         lnotes.length ? h("button", { class: "lnote", type: "button", title: `Notes on this ${UNIT}`, "aria-label": `Notes on ${UNIT} ${lineNo(line.id)}`, onclick: () => showLine(line) }, "¶") : null);
       const strip = h("div", { class: "strip" + (line.equation ? " eq" : ""), role: "group", "aria-label": `${Unit} ${lineNo(line.id)}` });
       if (line.equation) {

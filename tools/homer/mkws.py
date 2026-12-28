@@ -77,8 +77,9 @@ def flags(line, i, t, puncts):
         # two mechanical classes are prefilled: a stray breathing sign before the lemma, and a name's lemma in lower case
         clean = re.sub(r"[^\u0370-\u03ff\u1f00-\u1fff]", "", lem)
         clean = re.sub(r"^[\u1fbd\u1fbf\u1ffe\u1fcd-\u1fcf\u1fdd-\u1fdf\u02bd]+", "", clean)
-        if t["surface"][0].isupper() and clean and not clean[0].isupper():
-            clean = clean[0].upper() + clean[1:]
+        if t["surface"][0].isupper() and clean and not (clean[0].isupper() or clean[0].istitle()):
+            clean = clean[0].title() + clean[1:]        # title(): upper() would make two letters of ᾅ
+        if clean in ("ᾍδης", "ᾅδης"): clean = "Ἀΐδης"       # one headword for Hades, as in the published books
         if clean != lem and not pref and tag not in ("", "---------"):
             pref = (clean, "", f"lemma tidied (stray breathing sign or lower-case name); was {lem}")
     want = RULED(b, lem, tag)

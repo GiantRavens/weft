@@ -1,0 +1,64 @@
+run:
+  weft: 0.1.0
+  book: 12
+  lines: 1-453
+counts:
+  lines: 453
+  tokens: 3256
+failures:
+  morph-empty-declinable: 18
+  tb-line-borrow: 4
+  metre-no-fit: 2
+  count-mismatch: 1
+  no-treebank-word: 4
+metre_licences:
+  metre-dichronon-long: 41
+  metre-lengthening-final-consonant: 14
+  metre-lengthening-before-liquid: 4
+  metre-synizesis-assumed: 4
+  metre-lengthening: 1
+quantity_sources:
+  unmarked: 1457
+  none-needed: 1661
+  lexicon: 136
+  table: 2
+phrase_links:
+  elision: 329
+  enclitic: 177
+  correption: 118
+  proclitic: 117
+samples:
+  morph-empty-declinable:
+  - 12.16 τὰ (l--------)
+  - 12.73 δύω (m--------)
+  - 12.78 ἐείκοσι (m--------)
+  - 12.89 δυώδεκα (m--------)
+  - 12.90 ἓξ (m--------)
+  tb-line-borrow:
+  - 12.76 8 word(s) from line 77
+  - 12.77 3 word(s) from line 78
+  - 12.119 3 word(s) from line 120
+  - 12.433 4 word(s) from line 434
+  metre-no-fit:
+  - 12.116 σχέτλιε, καὶ δὴ αὖ τοι πολεμήια ἔργα μέμηλε
+  - 12.399 ἀλλʼ ὅτε δὴ ἕβδομον ἦμαρ ἐπὶ Ζεὺς θῆκε Κρονίων,
+  count-mismatch:
+  - 12.453 4vs0
+  no-treebank-word:
+  - 12.453 αὖτις
+  - 12.453 ἀριζήλως
+  - 12.453 εἰρημένα
+  - 12.453 μυθολογεύειν
+failure_rate:
+  morph-empty-declinable: 0.006
+  tb-line-borrow: 0.001
+  metre-no-fit: 0.001
+  count-mismatch: 0.0
+  no-treebank-word: 0.001
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology
