@@ -25,6 +25,11 @@ def letters(s: str) -> str:
     return re.sub(r"[^a-zæœ]", "", norm(s).replace("ë", "e")).replace("j", "i").replace("l", "i")
 
 
+def division(s: str) -> str:
+    """The words with the spaces kept, hyphens and stops aside: "convey en" and "conveyen" are the same letters."""
+    return " ".join(w for w in (NOISE.sub("", x).strip(",.;:!?'()-") for x in re.sub(r"\[\d+:[^\]]*\]|_|\s+\(?\d+[\dl]*\)?\W*$", "", s.strip().replace("’", "'").replace("--", " ")).lower().replace("-", " ").split()) if w)
+
+
 def other_lines(text: str, first: str, last: str) -> list[str]:
     """The rows of the other text from the one that looks most like the tale's first line to the most like its last."""
     raw = [r for r in text.split("\n") if r.strip()]
@@ -66,6 +71,9 @@ if __name__ == "__main__":
         rows = match(L, other_lines(tale.path(a.dir, c["file"]).read_text(encoding="utf-8", errors="replace"), L[0]["t"], L[-1]["t"]))
         same = letters if a.letters or c.get("letters") else norm
         diff = [(l, o) for l, o in rows if o is None or same(o) != same(l["t"])]
+        if same is norm:
+            cut = [(l, o) for l, o in rows if o and norm(o) == norm(l["t"]) and division(o) != division(l["t"])]
+            print("== lines with the same letters and other spaces:", *([f"{l['n']}\n   {l['t']}\n   {o.strip()}" for l, o in cut] or ["none"]), sep="\n")
         print(f"== {c['name']}: {len(diff)} of {len(L)} lines differ")
         for l, o in diff:
             print(f"{l['n']}\n   {l['t']}\n   {(o or '(not found)').strip()}")

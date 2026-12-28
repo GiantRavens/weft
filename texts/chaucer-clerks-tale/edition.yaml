@@ -1,0 +1,1930 @@
+# Weft edition of Chaucer, The Canterbury Tales, the Clerk's Prologue and Tale (Group E, lines 1-1212, and the stanza of the Host's words
+# that follows them), from Walter W. Skeat's text in The Complete Works of Geoffrey Chaucer, volume 4 (Oxford: Clarendon Press, 1894), as
+# transcribed on English Wikisource, revision 9461273. Checked verbatim against that page (verify_in); verify_strip sets aside the
+# page's markup: the line-number and gap templates, the word "Auctor" and the wiki italics.
+#
+# Sections. The Prologue is one section, clp. Every stanza after it is a section of its own, numbered from 1 to 167: 1 to 160 are the Tale,
+# in stanzas of seven lines rhymed ABABBCC; 161 to 166 are the Envoy, in stanzas of six lines on three rhymes that run through all six;
+# 167 is the stanza of the Host's words, rhymed as the Tale is. Each section carries `first`, the number of its first line, so that line
+# IDs keep the standard numbers of Fragment E: ctcl.clp.1 is the first line, ctcl.1.57 opens the Tale and ctcl.166.1212 ends the
+# Envoy. The Host's stanza, which Skeat prints in a footnote, has no number in Fragment E, whose line 1213 is the first of the Merchant's Prologue, so its lines are numbered 1 to 7.
+#
+# The text. Every line was compared with Project Gutenberg eBook 22120, word, stop and space, and with the text layer of the Internet
+# Archive scan completeworksofg04chauuoft, letter by letter; where they differed the page images were read. Six corrections are declared
+# under verify_corrections, where `ocr` is the transcription. Four are slips of the transcription: 55 "convey en" for "conveyen" (p. 390),
+# 318 no stop after "stood" (p. 399), 766 "boom" for "hoom" (p. 412) and 1160 "bom" for "born" (p. 423). Two come from Skeat's own list
+# of corrections in volume 6: 290 "set" for "sette", and 656 "Lefte" for "Left".
+#
+# Each token's t is the word as printed with any punctuation after it and any opening quotation
+# mark before it; `weft draft` moves both to their own fields (weft.middleenglish token_fields).
+#   e   (where present) "-" the word's final -e is silent here, "+" it is sounded here, against
+#       the rule (silent before a vowel or a weak h, sounded otherwise)
+#   n   (where present) the word's sound in this line, as IPA between slashes: syncope or
+#       elision the meter asks for, a shifted stress, or a spelling that is two words
+#   m   (where present) the syllables the word counts for in this line where it glides into the next
+#   weak   (where present) the line's last word is the weak syllable after the rhyme's stress
+#   extra  (where present) on the first word of a line that runs over the measure as written
+format: weft-edition
+joiner: " "
+verify_in: sources/ws-skeat-clerk.txt
+verify_strip: "\\{\\{Line\\|[^{}]*\\}\\}|\\{\\{gap\\|8em\\}\\}5|''Auctor''\\. |'{2,3}"
+verify_corrections:
+  - {ocr: "convey en his", print: "conveyen his"}
+  - {ocr: "He stood unnethes", print: "He stood; unnethes"}
+  - {ocr: "boom", print: "hoom"}
+  - {ocr: "bom", print: "born"}
+  - {ocr: "she sette doun", print: "she set doun"}
+  - {ocr: "Left I my wil", print: "Lefte I my wil"}
+metre: {name: pentameter, rhyme: "couplets in the Prologue, ABABBCC in the Tale and the words of the Host, ABABCB in the Envoy"}
+sections:
+  - id: "clp"
+    title: "The Clerk's Prologue"
+    first: 1
+    lines:
+      - tokens: [{t: "'Sir"}, {t: "clerk"}, {t: "of"}, {t: "Oxenford,'"}, {t: "our"}, {t: "hoste"}, {t: "sayde,"}]
+      - tokens: [{t: "'Ye"}, {t: "ryde"}, {t: "as"}, {t: "coy"}, {t: "and"}, {t: "stille"}, {t: "as"}, {t: "dooth"}, {t: "a"}, {t: "mayde,"}]
+      - tokens: [{t: "Were"}, {t: "newe"}, {t: "spoused,"}, {t: "sitting"}, {t: "at"}, {t: "the"}, {t: "bord;", n: "/bɔrd/"}]
+      - tokens: [{t: "This"}, {t: "day"}, {t: "ne"}, {t: "herde"}, {t: "I"}, {t: "of"}, {t: "your"}, {t: "tonge"}, {t: "a"}, {t: "word."}]
+      - tokens: [{t: "I"}, {t: "trowe", e: "-"}, {t: "ye"}, {t: "studie", m: 1}, {t: "aboute"}, {t: "som"}, {t: "sophyme,"}]
+      - tokens: [{t: "But"}, {t: "Salomon"}, {t: "seith,"}, {t: "\"every"}, {t: "thing"}, {t: "hath"}, {t: "tyme.\""}]
+      - tokens: [{t: "For"}, {t: "goddes"}, {t: "sake,"}, {t: "as"}, {t: "beth"}, {t: "of"}, {t: "bettre"}, {t: "chere,"}]
+      - tokens: [{t: "It"}, {t: "is"}, {t: "no"}, {t: "tyme"}, {t: "for"}, {t: "to"}, {t: "studien"}, {t: "here."}]
+      - tokens: [{t: "Telle"}, {t: "us"}, {t: "som"}, {t: "mery"}, {t: "tale,"}, {t: "by"}, {t: "your"}, {t: "fey;"}]
+      - tokens: [{t: "For"}, {t: "what"}, {t: "man"}, {t: "that"}, {t: "is"}, {t: "entred"}, {t: "in"}, {t: "a"}, {t: "pley,"}]
+      - tokens: [{t: "He"}, {t: "nedes"}, {t: "moot"}, {t: "unto"}, {t: "the"}, {t: "pley"}, {t: "assente."}]
+      - tokens: [{t: "But"}, {t: "precheth"}, {t: "nat,"}, {t: "as"}, {t: "freres"}, {t: "doon"}, {t: "in"}, {t: "Lente,"}]
+      - tokens: [{t: "To"}, {t: "make"}, {t: "us"}, {t: "for"}, {t: "our"}, {t: "olde"}, {t: "sinnes"}, {t: "wepe,"}]
+      - tokens: [{t: "Ne"}, {t: "that"}, {t: "thy"}, {t: "tale"}, {t: "make"}, {t: "us"}, {t: "nat"}, {t: "to"}, {t: "slepe."}]
+      - tokens: [{t: "Telle"}, {t: "us"}, {t: "som"}, {t: "mery"}, {t: "thing"}, {t: "of"}, {t: "aventures;—"}]
+      - tokens: [{t: "Your"}, {t: "termes,"}, {t: "your"}, {t: "colours,"}, {t: "and"}, {t: "your"}, {t: "figures,"}]
+      - tokens: [{t: "Kepe"}, {t: "hem"}, {t: "in"}, {t: "stoor"}, {t: "til"}, {t: "so"}, {t: "be"}, {t: "ye"}, {t: "endyte"}]
+      - tokens: [{t: "Heigh"}, {t: "style,"}, {t: "as"}, {t: "whan"}, {t: "that"}, {t: "men"}, {t: "to"}, {t: "kinges"}, {t: "wryte."}]
+      - tokens: [{t: "Speketh"}, {t: "so"}, {t: "pleyn"}, {t: "at"}, {t: "this"}, {t: "tyme,"}, {t: "I"}, {t: "yow"}, {t: "preye,"}]
+      - tokens: [{t: "That"}, {t: "we"}, {t: "may"}, {t: "understonde"}, {t: "what"}, {t: "ye"}, {t: "seye.'"}]
+      - tokens: [{t: "This"}, {t: "worthy"}, {t: "clerk"}, {t: "benignely"}, {t: "answerde,"}]
+      - tokens: [{t: "'Hoste,'"}, {t: "quod"}, {t: "he,"}, {t: "'I"}, {t: "am"}, {t: "under"}, {t: "your"}, {t: "yerde;"}]
+      - tokens: [{t: "Ye"}, {t: "han"}, {t: "of"}, {t: "us"}, {t: "as"}, {t: "now"}, {t: "the"}, {t: "governaunce,"}]
+      - tokens: [{t: "And"}, {t: "therfor"}, {t: "wol"}, {t: "I"}, {t: "do"}, {t: "yow"}, {t: "obeisaunce,"}]
+      - tokens: [{t: "As"}, {t: "fer"}, {t: "as"}, {t: "reson"}, {t: "axeth,"}, {t: "hardily.", n: "/har.di.ˈliː/"}]
+      - tokens: [{t: "I"}, {t: "wol"}, {t: "yow"}, {t: "telle"}, {t: "a"}, {t: "tale"}, {t: "which"}, {t: "that"}, {t: "I"}]
+      - tokens: [{t: "Lerned"}, {t: "at"}, {t: "Padowe"}, {t: "of"}, {t: "a"}, {t: "worthy"}, {t: "clerk,"}]
+      - tokens: [{t: "As"}, {t: "preved"}, {t: "by"}, {t: "his"}, {t: "wordes"}, {t: "and"}, {t: "his"}, {t: "werk."}]
+      - tokens: [{t: "He"}, {t: "is"}, {t: "now"}, {t: "deed"}, {t: "and"}, {t: "nayled"}, {t: "in"}, {t: "his"}, {t: "cheste,"}]
+      - tokens: [{t: "I"}, {t: "prey"}, {t: "to"}, {t: "god"}, {t: "so"}, {t: "yeve"}, {t: "his"}, {t: "soule"}, {t: "reste!"}]
+      - tokens: [{t: "Fraunceys"}, {t: "Petrark,", n: "/pɛ.ˈtrark/"}, {t: "the"}, {t: "laureat"}, {t: "poete,", n: "/pɔ.ˈeːt(ə)/"}]
+      - tokens: [{t: "Highte"}, {t: "this"}, {t: "clerk,"}, {t: "whos"}, {t: "rethoryke"}, {t: "sweete"}]
+      - tokens: [{t: "Enlumined", n: "/ɛn.ˈliu.mind/"}, {t: "al"}, {t: "Itaille"}, {t: "of"}, {t: "poetrye,"}]
+      - tokens: [{t: "As"}, {t: "Linian"}, {t: "dide"}, {t: "of"}, {t: "philosophye"}]
+      - tokens: [{t: "Or"}, {t: "lawe,"}, {t: "or"}, {t: "other"}, {t: "art"}, {t: "particuler;", n: "/par.ti.kiu.ˈleːr/"}]
+      - tokens: [{t: "But"}, {t: "deeth,"}, {t: "that"}, {t: "wol"}, {t: "nat"}, {t: "suffre"}, {t: "us"}, {t: "dwellen"}, {t: "heer", n: "/heːr/"}]
+      - tokens: [{t: "But"}, {t: "as"}, {t: "it"}, {t: "were"}, {t: "a"}, {t: "twinkling"}, {t: "of"}, {t: "an"}, {t: "yë,"}]
+      - tokens: [{t: "Hem"}, {t: "bothe"}, {t: "hath"}, {t: "slayn,"}, {t: "and"}, {t: "alle"}, {t: "shul"}, {t: "we"}, {t: "dyë."}]
+      - tokens: [{t: "But"}, {t: "forth"}, {t: "to"}, {t: "tellen"}, {t: "of"}, {t: "this"}, {t: "worthy"}, {t: "man,"}]
+      - tokens: [{t: "That"}, {t: "taughte"}, {t: "me"}, {t: "this"}, {t: "tale,"}, {t: "as"}, {t: "I"}, {t: "bigan,"}]
+      - tokens: [{t: "I"}, {t: "seye", e: "-"}, {t: "that"}, {t: "first"}, {t: "with"}, {t: "heigh"}, {t: "style"}, {t: "he"}, {t: "endyteth,"}]
+      - tokens: [{t: "Er"}, {t: "he"}, {t: "the"}, {t: "body"}, {t: "of"}, {t: "his"}, {t: "tale"}, {t: "wryteth,"}]
+      - tokens: [{t: "A"}, {t: "proheme,"}, {t: "in"}, {t: "the"}, {t: "which"}, {t: "discryveth"}, {t: "he"}]
+      - tokens: [{t: "Pemond,"}, {t: "and"}, {t: "of"}, {t: "Saluces"}, {t: "the"}, {t: "contree,"}]
+      - tokens: [{t: "And"}, {t: "speketh", n: "/spɛːkθ/"}, {t: "of"}, {t: "Apennyn,"}, {t: "the"}, {t: "hilles"}, {t: "hye,"}]
+      - tokens: [{t: "That"}, {t: "been"}, {t: "the"}, {t: "boundes"}, {t: "of"}, {t: "West"}, {t: "Lumbardye,"}]
+      - tokens: [{t: "And"}, {t: "of"}, {t: "Mount"}, {t: "Vesulus"}, {t: "in"}, {t: "special,"}]
+      - tokens: [{t: "Where"}, {t: "as"}, {t: "the"}, {t: "Poo,"}, {t: "out"}, {t: "of"}, {t: "a"}, {t: "welle"}, {t: "smal,"}]
+      - tokens: [{t: "Taketh"}, {t: "his"}, {t: "firste"}, {t: "springing"}, {t: "and"}, {t: "his"}, {t: "sours,"}]
+      - tokens: [{t: "That"}, {t: "estward"}, {t: "ay"}, {t: "encresseth"}, {t: "in"}, {t: "his"}, {t: "cours"}]
+      - tokens: [{t: "To"}, {t: "Emelward,"}, {t: "to"}, {t: "Ferrare,"}, {t: "and"}, {t: "Venyse:"}]
+      - tokens: [{t: "The"}, {t: "which"}, {t: "a"}, {t: "long"}, {t: "thing"}, {t: "were", n: "/ˈwɛːr(ə)/"}, {t: "to"}, {t: "devyse."}]
+      - tokens: [{t: "And"}, {t: "trewely,", n: "/ˈtriu.ə.li/"}, {t: "as"}, {t: "to"}, {t: "my"}, {t: "Iugement,"}]
+      - tokens: [{t: "Me"}, {t: "thinketh"}, {t: "it"}, {t: "a"}, {t: "thing"}, {t: "impertinent,"}]
+      - tokens: [{t: "Save", e: "-"}, {t: "that"}, {t: "he"}, {t: "wol"}, {t: "conveyen"}, {t: "his"}, {t: "matere:", n: "/ma.ˈteːr(ə)/"}]
+      - tokens: [{t: "But"}, {t: "this"}, {t: "his"}, {t: "tale,"}, {t: "which"}, {t: "that"}, {t: "ye"}, {t: "may"}, {t: "here.'"}]
+  - id: "1"
+    title: "Part 1 · stanza 1"
+    first: 57
+    lines:
+      - tokens: [{t: "Ther"}, {t: "is,"}, {t: "at"}, {t: "the"}, {t: "west"}, {t: "syde", e: "+"}, {t: "of"}, {t: "Itaille,"}]
+      - tokens: [{t: "Doun"}, {t: "at"}, {t: "the"}, {t: "rote"}, {t: "of"}, {t: "Vesulus"}, {t: "the"}, {t: "colde,"}]
+      - tokens: [{t: "A"}, {t: "lusty"}, {t: "playne,", e: "-"}, {t: "habundant"}, {t: "of"}, {t: "vitaille,"}]
+      - tokens: [{t: "Wher"}, {t: "many", m: 1}, {t: "a"}, {t: "tour"}, {t: "and"}, {t: "toun"}, {t: "thou"}, {t: "mayst"}, {t: "biholde,"}]
+      - tokens: [{t: "That"}, {t: "founded"}, {t: "were"}, {t: "in"}, {t: "tyme"}, {t: "of"}, {t: "fadres"}, {t: "olde,"}]
+      - tokens: [{t: "And"}, {t: "many", m: 1}, {t: "another"}, {t: "delitable"}, {t: "sighte,"}]
+      - tokens: [{t: "And"}, {t: "Saluces", n: "/ˈsa.liu.səs/"}, {t: "this"}, {t: "noble"}, {t: "contree", n: "/ˈkun.treː/"}, {t: "highte."}]
+  - id: "2"
+    title: "Part 1 · stanza 2"
+    first: 64
+    lines:
+      - tokens: [{t: "A"}, {t: "markis"}, {t: "whylom"}, {t: "lord"}, {t: "was"}, {t: "of"}, {t: "that"}, {t: "londe,"}]
+      - tokens: [{t: "As"}, {t: "were"}, {t: "his"}, {t: "worthy"}, {t: "eldres"}, {t: "him"}, {t: "bifore;"}]
+      - tokens: [{t: "And"}, {t: "obeisant"}, {t: "and"}, {t: "redy"}, {t: "to"}, {t: "his"}, {t: "honde"}]
+      - tokens: [{t: "Were"}, {t: "alle"}, {t: "his"}, {t: "liges,"}, {t: "bothe"}, {t: "lasse"}, {t: "and"}, {t: "more."}]
+      - tokens: [{t: "Thus"}, {t: "in"}, {t: "delyt"}, {t: "he"}, {t: "liveth,", n: "/livθ/"}, {t: "and"}, {t: "hath"}, {t: "don"}, {t: "yore,"}]
+      - tokens: [{t: "Biloved", n: "/bi.ˈluvd/"}, {t: "and"}, {t: "drad,"}, {t: "thurgh"}, {t: "favour", n: "/ˈfa.vuːr/"}, {t: "of"}, {t: "fortune,"}]
+      - tokens: [{t: "Bothe"}, {t: "of"}, {t: "his"}, {t: "lordes"}, {t: "and"}, {t: "of"}, {t: "his"}, {t: "commune."}]
+  - id: "3"
+    title: "Part 1 · stanza 3"
+    first: 71
+    lines:
+      - tokens: [{t: "Therwith"}, {t: "he"}, {t: "was,"}, {t: "to"}, {t: "speke"}, {t: "as"}, {t: "of"}, {t: "linage,", n: "/li.ˈnaːdʒ(ə)/"}]
+      - tokens: [{t: "The"}, {t: "gentilleste"}, {t: "y-born"}, {t: "of"}, {t: "Lumbardye,"}]
+      - tokens: [{t: "A"}, {t: "fair"}, {t: "persone,", n: "/pɛr.ˈsɔːn(ə)/"}, {t: "and"}, {t: "strong,"}, {t: "and"}, {t: "yong"}, {t: "of"}, {t: "age,"}]
+      - tokens: [{t: "And"}, {t: "ful"}, {t: "of"}, {t: "honour", n: "/ˈɔ.nuːr/"}, {t: "and"}, {t: "of"}, {t: "curteisye;"}]
+      - tokens: [{t: "Discreet"}, {t: "y-nogh"}, {t: "his"}, {t: "contree", n: "/ˈkun.treː/"}, {t: "for"}, {t: "to"}, {t: "gye,"}]
+      - tokens: [{t: "Save"}, {t: "in"}, {t: "somme", e: "-"}, {t: "thinges"}, {t: "that"}, {t: "he"}, {t: "was"}, {t: "to"}, {t: "blame,"}]
+      - tokens: [{t: "And"}, {t: "Walter"}, {t: "was"}, {t: "this"}, {t: "yonge"}, {t: "lordes"}, {t: "name."}]
+  - id: "4"
+    title: "Part 1 · stanza 4"
+    first: 78
+    lines:
+      - tokens: [{t: "I"}, {t: "blame"}, {t: "him"}, {t: "thus,"}, {t: "that"}, {t: "he"}, {t: "considereth"}, {t: "noght"}]
+      - tokens: [{t: "In"}, {t: "tyme"}, {t: "cominge", e: "-"}, {t: "what"}, {t: "mighte"}, {t: "him"}, {t: "bityde,"}]
+      - tokens: [{t: "But"}, {t: "on"}, {t: "his"}, {t: "lust"}, {t: "present"}, {t: "was"}, {t: "al"}, {t: "his"}, {t: "thoght,"}]
+      - tokens: [{t: "As"}, {t: "for"}, {t: "to"}, {t: "hauke"}, {t: "and"}, {t: "hunte"}, {t: "on"}, {t: "every"}, {t: "syde;"}]
+      - tokens: [{t: "Wel"}, {t: "ny"}, {t: "alle"}, {t: "othere"}, {t: "cures"}, {t: "leet"}, {t: "he"}, {t: "slyde,"}]
+      - tokens: [{t: "And"}, {t: "eek"}, {t: "he"}, {t: "nolde,"}, {t: "and"}, {t: "that"}, {t: "was"}, {t: "worst"}, {t: "of"}, {t: "alle,"}]
+      - tokens: [{t: "Wedde"}, {t: "no"}, {t: "wyf,"}, {t: "for"}, {t: "noght"}, {t: "that"}, {t: "may"}, {t: "bifalle."}]
+  - id: "5"
+    title: "Part 1 · stanza 5"
+    first: 85
+    lines:
+      - tokens: [{t: "Only"}, {t: "that"}, {t: "point"}, {t: "his"}, {t: "peple"}, {t: "bar"}, {t: "so"}, {t: "sore,"}]
+      - tokens: [{t: "That"}, {t: "flokmele"}, {t: "on"}, {t: "a"}, {t: "day"}, {t: "they"}, {t: "to"}, {t: "him"}, {t: "wente,"}]
+      - tokens: [{t: "And"}, {t: "oon"}, {t: "of"}, {t: "hem,"}, {t: "that"}, {t: "wysest"}, {t: "was"}, {t: "of"}, {t: "lore,"}]
+      - tokens: [{t: "Or"}, {t: "elles"}, {t: "that"}, {t: "the"}, {t: "lord"}, {t: "best"}, {t: "wolde"}, {t: "assente"}]
+      - tokens: [{t: "That"}, {t: "he"}, {t: "sholde", e: "-"}, {t: "telle"}, {t: "him"}, {t: "what"}, {t: "his"}, {t: "peple"}, {t: "mente,"}]
+      - tokens: [{t: "Or"}, {t: "elles"}, {t: "coude"}, {t: "he"}, {t: "shewe", e: "-"}, {t: "wel"}, {t: "swich"}, {t: "matere,", n: "/ma.ˈteːr(ə)/"}]
+      - tokens: [{t: "He"}, {t: "to"}, {t: "the"}, {t: "markis"}, {t: "seyde"}, {t: "as"}, {t: "ye"}, {t: "shul"}, {t: "here."}]
+  - id: "6"
+    title: "Part 1 · stanza 6"
+    first: 92
+    lines:
+      - tokens: [{t: "'O"}, {t: "noble"}, {t: "markis,"}, {t: "your"}, {t: "humanitee"}]
+      - tokens: [{t: "Assureth"}, {t: "us"}, {t: "and"}, {t: "yeveth", n: "/jɛːvθ/"}, {t: "us"}, {t: "hardinesse,"}]
+      - tokens: [{t: "As"}, {t: "ofte"}, {t: "as"}, {t: "tyme"}, {t: "is"}, {t: "of"}, {t: "necessitee"}]
+      - tokens: [{t: "That"}, {t: "we"}, {t: "to"}, {t: "yow"}, {t: "mowe", n: "/muː/"}, {t: "telle"}, {t: "our"}, {t: "hevinesse;"}]
+      - tokens: [{t: "Accepteth,"}, {t: "lord,"}, {t: "now"}, {t: "for"}, {t: "your"}, {t: "gentillesse,"}]
+      - tokens: [{t: "That"}, {t: "we"}, {t: "with"}, {t: "pitous", n: "/ˈpi.tuːs/"}, {t: "herte"}, {t: "un-to"}, {t: "yow"}, {t: "pleyne,"}]
+      - tokens: [{t: "And"}, {t: "lete", e: "-"}, {t: "your"}, {t: "eres"}, {t: "nat"}, {t: "my"}, {t: "voys"}, {t: "disdeyne."}]
+  - id: "7"
+    title: "Part 1 · stanza 7"
+    first: 99
+    lines:
+      - tokens: [{t: "Al"}, {t: "have"}, {t: "I"}, {t: "noght"}, {t: "to"}, {t: "done"}, {t: "in"}, {t: "this"}, {t: "matere", n: "/ma.ˈteːr(ə)/"}]
+      - tokens: [{t: "More", e: "-"}, {t: "than"}, {t: "another"}, {t: "man"}, {t: "hath"}, {t: "in"}, {t: "this"}, {t: "place,"}]
+      - tokens: [{t: "Yet"}, {t: "for"}, {t: "as"}, {t: "muche"}, {t: "as"}, {t: "ye,"}, {t: "my"}, {t: "lord"}, {t: "so"}, {t: "dere,"}]
+      - tokens: [{t: "Han"}, {t: "alwey", n: "/ˈal.wai/"}, {t: "shewed"}, {t: "me"}, {t: "favour"}, {t: "and"}, {t: "grace,"}]
+      - tokens: [{t: "I"}, {t: "dar"}, {t: "the"}, {t: "better"}, {t: "aske"}, {t: "of"}, {t: "yow"}, {t: "a"}, {t: "space"}]
+      - tokens: [{t: "Of"}, {t: "audience,", e: "-"}, {t: "to"}, {t: "shewen"}, {t: "our"}, {t: "requeste,"}]
+      - tokens: [{t: "And"}, {t: "ye,"}, {t: "my"}, {t: "lord,"}, {t: "to"}, {t: "doon"}, {t: "right"}, {t: "as"}, {t: "yow"}, {t: "leste."}]
+  - id: "8"
+    title: "Part 1 · stanza 8"
+    first: 106
+    lines:
+      - tokens: [{t: "For"}, {t: "certes,"}, {t: "lord,"}, {t: "so"}, {t: "wel"}, {t: "us"}, {t: "lyketh"}, {t: "yow"}]
+      - tokens: [{t: "And"}, {t: "al"}, {t: "your"}, {t: "werk"}, {t: "and"}, {t: "ever", n: "/ɛvr/"}, {t: "han"}, {t: "doon,"}, {t: "that"}, {t: "we"}]
+      - tokens: [{t: "Ne"}, {t: "coude"}, {t: "nat"}, {t: "us"}, {t: "self"}, {t: "devysen"}, {t: "how"}]
+      - tokens: [{t: "We"}, {t: "mighte"}, {t: "liven", n: "/livn/"}, {t: "in"}, {t: "more", e: "-"}, {t: "felicitee,"}]
+      - tokens: [{t: "Save"}, {t: "o"}, {t: "thing,"}, {t: "lord,"}, {t: "if"}, {t: "it"}, {t: "your"}, {t: "wille"}, {t: "be,"}]
+      - tokens: [{t: "That"}, {t: "for"}, {t: "to"}, {t: "been"}, {t: "a"}, {t: "wedded"}, {t: "man"}, {t: "yow"}, {t: "leste,"}]
+      - tokens: [{t: "Than"}, {t: "were"}, {t: "your"}, {t: "peple"}, {t: "in"}, {t: "sovereyn"}, {t: "hertes"}, {t: "reste."}]
+  - id: "9"
+    title: "Part 1 · stanza 9"
+    first: 113
+    lines:
+      - tokens: [{t: "Boweth"}, {t: "your"}, {t: "nekke"}, {t: "under"}, {t: "that"}, {t: "blisful"}, {t: "yok"}]
+      - tokens: [{t: "Of"}, {t: "soveraynetee,"}, {t: "noght"}, {t: "of"}, {t: "servyse,"}]
+      - tokens: [{t: "Which"}, {t: "that"}, {t: "men"}, {t: "clepeth"}, {t: "spousaille", n: "/ˈspuː.zail(ə)/"}, {t: "or"}, {t: "wedlok;", n: "/wɛd.ˈlɔk/"}]
+      - tokens: [{t: "And"}, {t: "thenketh,"}, {t: "lord,"}, {t: "among"}, {t: "your"}, {t: "thoghtes"}, {t: "wyse,"}]
+      - tokens: [{t: "How"}, {t: "that"}, {t: "our"}, {t: "dayes"}, {t: "passe"}, {t: "in"}, {t: "sondry"}, {t: "wyse;"}]
+      - tokens: [{t: "For"}, {t: "though"}, {t: "we"}, {t: "slepe"}, {t: "or"}, {t: "wake,"}, {t: "or"}, {t: "rome,", n: "/ˈrɔːm(ə)/"}, {t: "or"}, {t: "ryde,"}]
+      - tokens: [{t: "Ay"}, {t: "fleeth"}, {t: "the"}, {t: "tyme,"}, {t: "it"}, {t: "nil"}, {t: "no"}, {t: "man"}, {t: "abyde."}]
+  - id: "10"
+    title: "Part 1 · stanza 10"
+    first: 120
+    lines:
+      - tokens: [{t: "And"}, {t: "though"}, {t: "your"}, {t: "grene"}, {t: "youthe"}, {t: "floure"}, {t: "as"}, {t: "yit,"}]
+      - tokens: [{t: "In"}, {t: "crepeth"}, {t: "age"}, {t: "alwey,"}, {t: "as"}, {t: "stille"}, {t: "as"}, {t: "stoon,"}]
+      - tokens: [{t: "And"}, {t: "deeth"}, {t: "manaceth"}, {t: "every"}, {t: "age,"}, {t: "and"}, {t: "smit"}]
+      - tokens: [{t: "In"}, {t: "ech"}, {t: "estaat,"}, {t: "for"}, {t: "ther"}, {t: "escapeth"}, {t: "noon:"}]
+      - tokens: [{t: "And"}, {t: "al"}, {t: "so"}, {t: "certein"}, {t: "as"}, {t: "we"}, {t: "knowe"}, {t: "echoon"}]
+      - tokens: [{t: "That"}, {t: "we"}, {t: "shul"}, {t: "deye,"}, {t: "as"}, {t: "uncerteyn"}, {t: "we"}, {t: "alle"}]
+      - tokens: [{t: "Been"}, {t: "of"}, {t: "that"}, {t: "day"}, {t: "whan"}, {t: "deeth"}, {t: "shal"}, {t: "on"}, {t: "us"}, {t: "falle."}]
+  - id: "11"
+    title: "Part 1 · stanza 11"
+    first: 127
+    lines:
+      - tokens: [{t: "Accepteth"}, {t: "than"}, {t: "of"}, {t: "us"}, {t: "the"}, {t: "trewe"}, {t: "entente,"}]
+      - tokens: [{t: "That"}, {t: "never"}, {t: "yet"}, {t: "refuseden"}, {t: "your"}, {t: "heste,"}]
+      - tokens: [{t: "And"}, {t: "we"}, {t: "wol,"}, {t: "lord,"}, {t: "if"}, {t: "that"}, {t: "ye"}, {t: "wol"}, {t: "assente,"}]
+      - tokens: [{t: "Chese", e: "-"}, {t: "yow"}, {t: "a"}, {t: "wyf"}, {t: "in"}, {t: "short"}, {t: "tyme,"}, {t: "atte"}, {t: "leste,", n: "/ˈlɛːst(ə)/"}]
+      - tokens: [{t: "Born"}, {t: "of"}, {t: "the"}, {t: "gentilleste"}, {t: "and"}, {t: "of"}, {t: "the"}, {t: "meste"}]
+      - tokens: [{t: "Of"}, {t: "al"}, {t: "this"}, {t: "lond,"}, {t: "so"}, {t: "that"}, {t: "it"}, {t: "oghte"}, {t: "seme"}]
+      - tokens: [{t: "Honour"}, {t: "to"}, {t: "god"}, {t: "and"}, {t: "yow,"}, {t: "as"}, {t: "we"}, {t: "can"}, {t: "deme."}]
+  - id: "12"
+    title: "Part 1 · stanza 12"
+    first: 134
+    lines:
+      - tokens: [{t: "Deliver", n: "/dɛ.ˈlivr/"}, {t: "us"}, {t: "out"}, {t: "of"}, {t: "al"}, {t: "this"}, {t: "bisy"}, {t: "drede,"}]
+      - tokens: [{t: "And"}, {t: "tak"}, {t: "a"}, {t: "wyf,"}, {t: "for"}, {t: "hye"}, {t: "goddes"}, {t: "sake;"}]
+      - tokens: [{t: "For"}, {t: "if"}, {t: "it"}, {t: "so"}, {t: "bifelle,"}, {t: "as"}, {t: "god"}, {t: "forbede,"}]
+      - tokens: [{t: "That"}, {t: "thurgh"}, {t: "your"}, {t: "deeth"}, {t: "your"}, {t: "linage"}, {t: "sholde"}, {t: "slake,"}]
+      - tokens: [{t: "And"}, {t: "that"}, {t: "a"}, {t: "straunge"}, {t: "successour"}, {t: "sholde", e: "-"}, {t: "take"}]
+      - tokens: [{t: "Your"}, {t: "heritage,"}, {t: "o!"}, {t: "wo"}, {t: "were"}, {t: "us"}, {t: "alyve!"}]
+      - tokens: [{t: "Wherfor"}, {t: "we"}, {t: "pray"}, {t: "you"}, {t: "hastily"}, {t: "to"}, {t: "wyve.'"}]
+  - id: "13"
+    title: "Part 1 · stanza 13"
+    first: 141
+    lines:
+      - tokens: [{t: "Hir"}, {t: "meke"}, {t: "preyere", n: "/ˈprai.ər/"}, {t: "and"}, {t: "hir"}, {t: "pitous", n: "/ˈpi.tuːs/"}, {t: "chere"}]
+      - tokens: [{t: "Made"}, {t: "the"}, {t: "markis"}, {t: "herte", e: "+"}, {t: "han"}, {t: "pitee.", n: "/pi.ˈteː/"}]
+      - tokens: [{t: "'Ye"}, {t: "wol,'"}, {t: "quod"}, {t: "he,"}, {t: "'myn"}, {t: "owene"}, {t: "peple"}, {t: "dere,"}]
+      - tokens: [{t: "To"}, {t: "that"}, {t: "I"}, {t: "never", n: "/nɛvr/"}, {t: "erst"}, {t: "thoghte"}, {t: "streyne"}, {t: "me."}]
+      - tokens: [{t: "I"}, {t: "me"}, {t: "reioysed"}, {t: "of"}, {t: "my"}, {t: "libertee,"}]
+      - tokens: [{t: "That"}, {t: "selde"}, {t: "tyme"}, {t: "is"}, {t: "founde"}, {t: "in"}, {t: "mariage;"}]
+      - tokens: [{t: "Ther"}, {t: "I"}, {t: "was"}, {t: "free,"}, {t: "I"}, {t: "moot"}, {t: "been"}, {t: "in"}, {t: "servage."}]
+  - id: "14"
+    title: "Part 1 · stanza 14"
+    first: 148
+    lines:
+      - tokens: [{t: "But"}, {t: "nathelees"}, {t: "I"}, {t: "see", n: "/seː/"}, {t: "your"}, {t: "trewe"}, {t: "entente,"}]
+      - tokens: [{t: "And"}, {t: "truste"}, {t: "upon"}, {t: "your"}, {t: "wit,"}, {t: "and"}, {t: "have", e: "-"}, {t: "don"}, {t: "ay;"}]
+      - tokens: [{t: "Wherfor"}, {t: "of"}, {t: "my"}, {t: "free"}, {t: "wil"}, {t: "I"}, {t: "wol"}, {t: "assente"}]
+      - tokens: [{t: "To"}, {t: "wedde"}, {t: "me,"}, {t: "as"}, {t: "sone", n: "/ˈsoːn(ə)/"}, {t: "as"}, {t: "ever", n: "/ɛvr/"}, {t: "I"}, {t: "may."}]
+      - tokens: [{t: "But"}, {t: "ther-as", n: "/ˈðɛːr.as/"}, {t: "ye"}, {t: "han"}, {t: "profred"}, {t: "me"}, {t: "to-day"}]
+      - tokens: [{t: "To"}, {t: "chese"}, {t: "me"}, {t: "a"}, {t: "wyf,"}, {t: "I"}, {t: "yow"}, {t: "relesse"}]
+      - tokens: [{t: "That"}, {t: "choys,"}, {t: "and"}, {t: "prey"}, {t: "yow"}, {t: "of"}, {t: "that"}, {t: "profre"}, {t: "cesse."}]
+  - id: "15"
+    title: "Part 1 · stanza 15"
+    first: 155
+    lines:
+      - tokens: [{t: "For"}, {t: "god"}, {t: "it"}, {t: "woot,"}, {t: "that"}, {t: "children"}, {t: "ofte"}, {t: "been"}]
+      - tokens: [{t: "Unlyk"}, {t: "her"}, {t: "worthy"}, {t: "eldres"}, {t: "hem"}, {t: "bifore;"}]
+      - tokens: [{t: "Bountee"}, {t: "comth"}, {t: "al"}, {t: "of"}, {t: "god,"}, {t: "nat"}, {t: "of"}, {t: "the"}, {t: "streen"}]
+      - tokens: [{t: "Of"}, {t: "which"}, {t: "they"}, {t: "been"}, {t: "engendred"}, {t: "and"}, {t: "y-bore;"}]
+      - tokens: [{t: "I"}, {t: "truste"}, {t: "in"}, {t: "goddes"}, {t: "bountee,", n: "/ˈbuːn.teː/"}, {t: "and"}, {t: "therfore", n: "/ðɛːr.ˈfɔːr(ə)/"}]
+      - tokens: [{t: "My"}, {t: "mariage"}, {t: "and"}, {t: "myn"}, {t: "estaat"}, {t: "and"}, {t: "reste"}]
+      - tokens: [{t: "I"}, {t: "him"}, {t: "bitake;"}, {t: "he"}, {t: "may"}, {t: "don"}, {t: "as"}, {t: "him"}, {t: "leste."}]
+  - id: "16"
+    title: "Part 1 · stanza 16"
+    first: 162
+    lines:
+      - tokens: [{t: "Lat"}, {t: "me"}, {t: "alone"}, {t: "in"}, {t: "chesinge"}, {t: "of"}, {t: "my"}, {t: "wyf,"}]
+      - tokens: [{t: "That"}, {t: "charge"}, {t: "up-on"}, {t: "my"}, {t: "bak"}, {t: "I"}, {t: "wol"}, {t: "endure;"}]
+      - tokens: [{t: "But"}, {t: "I"}, {t: "yow"}, {t: "preye,"}, {t: "and"}, {t: "charge"}, {t: "up-on"}, {t: "your"}, {t: "lyf,"}]
+      - tokens: [{t: "That"}, {t: "what"}, {t: "wyf"}, {t: "that"}, {t: "I"}, {t: "take,", e: "-"}, {t: "ye"}, {t: "me"}, {t: "assure"}]
+      - tokens: [{t: "To"}, {t: "worshipe"}, {t: "hir,"}, {t: "whyl"}, {t: "that"}, {t: "hir"}, {t: "lyf"}, {t: "may"}, {t: "dure,"}]
+      - tokens: [{t: "In"}, {t: "word"}, {t: "and"}, {t: "werk,"}, {t: "bothe"}, {t: "here"}, {t: "and"}, {t: "everywhere,"}]
+      - tokens: [{t: "As"}, {t: "she"}, {t: "an"}, {t: "emperoures"}, {t: "doghter"}, {t: "were.", n: "/ˈwɛːr(ə)/"}]
+  - id: "17"
+    title: "Part 1 · stanza 17"
+    first: 169
+    lines:
+      - tokens: [{t: "And"}, {t: "forthermore,", e: "-"}, {t: "this"}, {t: "shal"}, {t: "ye"}, {t: "swere,", e: "-"}, {t: "that"}, {t: "ye"}]
+      - tokens: [{t: "Agayn"}, {t: "my"}, {t: "choys"}, {t: "shul"}, {t: "neither"}, {t: "grucche", e: "-"}, {t: "ne"}, {t: "stryve;"}]
+      - tokens: [{t: "For"}, {t: "sith"}, {t: "I"}, {t: "shal"}, {t: "forgoon"}, {t: "my"}, {t: "libertee"}]
+      - tokens: [{t: "At"}, {t: "your"}, {t: "requeste,"}, {t: "as"}, {t: "ever"}, {t: "moot"}, {t: "I"}, {t: "thryve,"}]
+      - tokens: [{t: "Ther"}, {t: "as"}, {t: "myn"}, {t: "herte"}, {t: "is"}, {t: "set,"}, {t: "ther"}, {t: "wol"}, {t: "I"}, {t: "wyve;"}]
+      - tokens: [{t: "And"}, {t: "but"}, {t: "ye"}, {t: "wole"}, {t: "assente"}, {t: "in"}, {t: "swich"}, {t: "manere,"}]
+      - tokens: [{t: "I"}, {t: "prey"}, {t: "yow,"}, {t: "speketh", n: "/spɛːkθ/"}, {t: "na-more"}, {t: "of"}, {t: "this"}, {t: "matere.'", n: "/ma.ˈteːr(ə)/"}]
+  - id: "18"
+    title: "Part 1 · stanza 18"
+    first: 176
+    lines:
+      - tokens: [{t: "With"}, {t: "hertly"}, {t: "wil"}, {t: "they"}, {t: "sworen,", n: "/ˈswoː.rən/"}, {t: "and"}, {t: "assenten"}]
+      - tokens: [{t: "To"}, {t: "al"}, {t: "this"}, {t: "thing,"}, {t: "ther"}, {t: "seyde"}, {t: "no"}, {t: "wight"}, {t: "nay;"}]
+      - tokens: [{t: "Bisekinge"}, {t: "him"}, {t: "of"}, {t: "grace,"}, {t: "er"}, {t: "that"}, {t: "they"}, {t: "wenten,"}]
+      - tokens: [{t: "That"}, {t: "he"}, {t: "wolde", e: "-"}, {t: "graunten"}, {t: "hem"}, {t: "a"}, {t: "certein"}, {t: "day"}]
+      - tokens: [{t: "Of"}, {t: "his"}, {t: "spousaille,"}, {t: "as"}, {t: "sone", n: "/ˈsoːn(ə)/"}, {t: "as"}, {t: "ever", n: "/ɛvr/"}, {t: "he"}, {t: "may;"}]
+      - tokens: [{t: "For"}, {t: "yet"}, {t: "alwey"}, {t: "the"}, {t: "peple"}, {t: "som-what"}, {t: "dredde"}]
+      - tokens: [{t: "Lest"}, {t: "that"}, {t: "this"}, {t: "markis"}, {t: "no"}, {t: "wyf"}, {t: "wolde"}, {t: "wedde."}]
+  - id: "19"
+    title: "Part 1 · stanza 19"
+    first: 183
+    lines:
+      - tokens: [{t: "He"}, {t: "graunted"}, {t: "hem"}, {t: "a"}, {t: "day,"}, {t: "swich"}, {t: "as"}, {t: "him"}, {t: "leste,"}]
+      - tokens: [{t: "On"}, {t: "which"}, {t: "he"}, {t: "wolde", e: "-"}, {t: "be"}, {t: "wedded"}, {t: "sikerly,"}]
+      - tokens: [{t: "And"}, {t: "seyde,"}, {t: "he"}, {t: "dide"}, {t: "al"}, {t: "this"}, {t: "at"}, {t: "hir"}, {t: "requeste;"}]
+      - tokens: [{t: "And"}, {t: "they,"}, {t: "with"}, {t: "humble"}, {t: "entente,"}, {t: "buxomly,"}]
+      - tokens: [{t: "Knelinge"}, {t: "up-on"}, {t: "her"}, {t: "knees"}, {t: "ful"}, {t: "reverently", n: "/ˈrɛ.vrɛnt.li/"}]
+      - tokens: [{t: "Him"}, {t: "thanken"}, {t: "alle,"}, {t: "and"}, {t: "thus"}, {t: "they"}, {t: "han"}, {t: "an"}, {t: "ende"}]
+      - tokens: [{t: "Of"}, {t: "hir"}, {t: "entente,"}, {t: "and"}, {t: "hoom"}, {t: "agayn"}, {t: "they"}, {t: "wende."}]
+  - id: "20"
+    title: "Part 1 · stanza 20"
+    first: 190
+    lines:
+      - tokens: [{t: "And"}, {t: "heer-up-on"}, {t: "he"}, {t: "to"}, {t: "his"}, {t: "officeres"}]
+      - tokens: [{t: "Comaundeth"}, {t: "for"}, {t: "the"}, {t: "feste"}, {t: "to"}, {t: "purveye,"}]
+      - tokens: [{t: "And"}, {t: "to"}, {t: "his"}, {t: "privee", n: "/ˈpri.veː/"}, {t: "knightes"}, {t: "and"}, {t: "squyeres"}]
+      - tokens: [{t: "Swich"}, {t: "charge"}, {t: "yaf,"}, {t: "as"}, {t: "him"}, {t: "liste"}, {t: "on"}, {t: "hem"}, {t: "leye;"}]
+      - tokens: [{t: "And"}, {t: "they"}, {t: "to"}, {t: "his"}, {t: "comandement"}, {t: "obeye,"}]
+      - tokens: [{t: "And"}, {t: "ech"}, {t: "of"}, {t: "hem"}, {t: "doth"}, {t: "al"}, {t: "his"}, {t: "diligence"}]
+      - tokens: [{t: "To"}, {t: "doon"}, {t: "un-to"}, {t: "the"}, {t: "feste"}, {t: "reverence."}]
+  - id: "21"
+    title: "Part 2 · stanza 21"
+    first: 197
+    lines:
+      - tokens: [{t: "Noght"}, {t: "fer"}, {t: "fro"}, {t: "thilke"}, {t: "paleys"}, {t: "honurable"}]
+      - tokens: [{t: "Ther-as"}, {t: "this"}, {t: "markis"}, {t: "shoop"}, {t: "his"}, {t: "mariage,"}]
+      - tokens: [{t: "Ther"}, {t: "stood"}, {t: "a"}, {t: "throp,"}, {t: "of"}, {t: "site"}, {t: "delitable,"}]
+      - tokens: [{t: "In"}, {t: "which"}, {t: "that"}, {t: "povre"}, {t: "folk"}, {t: "of"}, {t: "that"}, {t: "village"}]
+      - tokens: [{t: "Hadden"}, {t: "hir"}, {t: "bestes"}, {t: "and"}, {t: "hir"}, {t: "herbergage,"}]
+      - tokens: [{t: "And"}, {t: "of"}, {t: "hir"}, {t: "labour"}, {t: "took"}, {t: "hir"}, {t: "sustenance"}]
+      - tokens: [{t: "After"}, {t: "that"}, {t: "the", m: 0}, {t: "erthe"}, {t: "yaf"}, {t: "hem"}, {t: "habundance."}]
+  - id: "22"
+    title: "Part 2 · stanza 22"
+    first: 204
+    lines:
+      - tokens: [{t: "Amonges"}, {t: "thise"}, {t: "povre", e: "-"}, {t: "folk"}, {t: "ther"}, {t: "dwelte"}, {t: "a"}, {t: "man"}]
+      - tokens: [{t: "Which"}, {t: "that"}, {t: "was"}, {t: "holden"}, {t: "povrest"}, {t: "of"}, {t: "hem"}, {t: "alle;"}]
+      - tokens: [{t: "But"}, {t: "hye"}, {t: "god"}, {t: "som"}, {t: "tyme"}, {t: "senden"}, {t: "can"}]
+      - tokens: [{t: "His"}, {t: "grace"}, {t: "in-to"}, {t: "a"}, {t: "litel"}, {t: "oxes"}, {t: "stalle:"}]
+      - tokens: [{t: "Ianicula"}, {t: "men"}, {t: "of"}, {t: "that"}, {t: "throp"}, {t: "him"}, {t: "calle."}]
+      - tokens: [{t: "A"}, {t: "doghter"}, {t: "hadde"}, {t: "he,"}, {t: "fair"}, {t: "y-nogh"}, {t: "to"}, {t: "sighte,"}]
+      - tokens: [{t: "And"}, {t: "Grisildis", n: "/ˈgri.zil.dis/"}, {t: "this"}, {t: "yonge"}, {t: "mayden"}, {t: "highte."}]
+  - id: "23"
+    title: "Part 2 · stanza 23"
+    first: 211
+    lines:
+      - tokens: [{t: "But"}, {t: "for"}, {t: "to"}, {t: "speke"}, {t: "of"}, {t: "vertuous"}, {t: "beautee,"}]
+      - tokens: [{t: "Than"}, {t: "was"}, {t: "she"}, {t: "oon"}, {t: "the"}, {t: "faireste"}, {t: "under"}, {t: "sonne;"}]
+      - tokens: [{t: "For"}, {t: "povreliche"}, {t: "y-fostred"}, {t: "up"}, {t: "was"}, {t: "she,"}]
+      - tokens: [{t: "No"}, {t: "likerous", n: "/ˈlik.ruːs/"}, {t: "lust"}, {t: "was"}, {t: "thurgh"}, {t: "hir"}, {t: "herte"}, {t: "y-ronne;"}]
+      - tokens: [{t: "Wel"}, {t: "ofter"}, {t: "of"}, {t: "the"}, {t: "welle", e: "-"}, {t: "than"}, {t: "of"}, {t: "the"}, {t: "tonne"}]
+      - tokens: [{t: "She"}, {t: "drank,"}, {t: "and"}, {t: "for"}, {t: "she"}, {t: "wolde"}, {t: "vertu", n: "/ˈvɛr.tiu/"}, {t: "plese,"}]
+      - tokens: [{t: "She"}, {t: "knew"}, {t: "wel"}, {t: "labour,"}, {t: "but"}, {t: "non"}, {t: "ydel"}, {t: "ese."}]
+  - id: "24"
+    title: "Part 2 · stanza 24"
+    first: 218
+    lines:
+      - tokens: [{t: "But"}, {t: "thogh"}, {t: "this"}, {t: "mayde"}, {t: "tendre"}, {t: "were"}, {t: "of"}, {t: "age,"}]
+      - tokens: [{t: "Yet"}, {t: "in"}, {t: "the"}, {t: "brest"}, {t: "of"}, {t: "hir"}, {t: "virginitee"}]
+      - tokens: [{t: "Ther"}, {t: "was"}, {t: "enclosed"}, {t: "rype"}, {t: "and"}, {t: "sad"}, {t: "corage;"}]
+      - tokens: [{t: "And"}, {t: "in"}, {t: "greet"}, {t: "reverence"}, {t: "and"}, {t: "charitee"}]
+      - tokens: [{t: "Hir"}, {t: "olde"}, {t: "povre"}, {t: "fader"}, {t: "fostred"}, {t: "she;"}]
+      - tokens: [{t: "A"}, {t: "fewe"}, {t: "sheep"}, {t: "spinning"}, {t: "on"}, {t: "feeld"}, {t: "she"}, {t: "kepte,"}]
+      - tokens: [{t: "She"}, {t: "wolde"}, {t: "noght"}, {t: "been"}, {t: "ydel"}, {t: "til"}, {t: "she"}, {t: "slepte."}]
+  - id: "25"
+    title: "Part 2 · stanza 25"
+    first: 225
+    lines:
+      - tokens: [{t: "And"}, {t: "whan"}, {t: "she"}, {t: "hoomward"}, {t: "cam,"}, {t: "she"}, {t: "wolde"}, {t: "bringe"}]
+      - tokens: [{t: "Wortes"}, {t: "or"}, {t: "othere"}, {t: "herbes"}, {t: "tymes"}, {t: "ofte,"}]
+      - tokens: [{t: "The"}, {t: "whiche"}, {t: "she"}, {t: "shredde"}, {t: "and"}, {t: "seeth", n: "/sɛːθ/"}, {t: "for"}, {t: "hir"}, {t: "livinge,", n: "/li.ˈviŋg(ə)/"}]
+      - tokens: [{t: "And"}, {t: "made"}, {t: "hir"}, {t: "bed"}, {t: "ful"}, {t: "harde"}, {t: "and"}, {t: "no-thing"}, {t: "softe;"}]
+      - tokens: [{t: "And"}, {t: "ay"}, {t: "she"}, {t: "kepte"}, {t: "hir"}, {t: "fadres"}, {t: "lyf"}, {t: "on-lofte"}]
+      - tokens: [{t: "With"}, {t: "everich"}, {t: "obeisaunce"}, {t: "and"}, {t: "diligence"}]
+      - tokens: [{t: "That"}, {t: "child"}, {t: "may"}, {t: "doon"}, {t: "to"}, {t: "fadres"}, {t: "reverence."}]
+  - id: "26"
+    title: "Part 2 · stanza 26"
+    first: 232
+    lines:
+      - tokens: [{t: "Up-on"}, {t: "Grisilde,", e: "-"}, {t: "this"}, {t: "povre"}, {t: "creature,"}]
+      - tokens: [{t: "Ful"}, {t: "ofte"}, {t: "sythe", e: "-"}, {t: "this"}, {t: "markis"}, {t: "sette"}, {t: "his"}, {t: "yë"}]
+      - tokens: [{t: "As"}, {t: "he"}, {t: "on"}, {t: "hunting"}, {t: "rood"}, {t: "paraventure;", n: "/pa.ra.vɛn.ˈtiur(ə)/"}]
+      - tokens: [{t: "And"}, {t: "whan"}, {t: "it"}, {t: "fil"}, {t: "that"}, {t: "he"}, {t: "mighte"}, {t: "hir"}, {t: "espye,"}]
+      - tokens: [{t: "He"}, {t: "noght"}, {t: "with"}, {t: "wantoun"}, {t: "loking"}, {t: "of"}, {t: "folye"}]
+      - tokens: [{t: "His"}, {t: "yën"}, {t: "caste"}, {t: "on"}, {t: "hir,"}, {t: "but"}, {t: "in"}, {t: "sad"}, {t: "wyse"}]
+      - tokens: [{t: "Up-on"}, {t: "hir"}, {t: "chere"}, {t: "he"}, {t: "wolde"}, {t: "him"}, {t: "ofte"}, {t: "avyse,"}]
+  - id: "27"
+    title: "Part 2 · stanza 27"
+    first: 239
+    lines:
+      - tokens: [{t: "Commending"}, {t: "in"}, {t: "his"}, {t: "herte"}, {t: "hir"}, {t: "wommanhede,"}]
+      - tokens: [{t: "And"}, {t: "eek"}, {t: "hir"}, {t: "vertu,", n: "/ˈvɛr.tiu/"}, {t: "passing"}, {t: "any"}, {t: "wight"}]
+      - tokens: [{t: "Of"}, {t: "so"}, {t: "yong"}, {t: "age,"}, {t: "as"}, {t: "wel"}, {t: "in"}, {t: "chere"}, {t: "as"}, {t: "dede."}]
+      - tokens: [{t: "For"}, {t: "thogh"}, {t: "the"}, {t: "peple"}, {t: "have", n: "/ˈhaːv(ə)/"}, {t: "no"}, {t: "greet"}, {t: "insight"}]
+      - tokens: [{t: "In"}, {t: "vertu,", n: "/ˈvɛr.tiu/"}, {t: "he"}, {t: "considered", n: "/kun.ˈsi.də.rəd/"}, {t: "ful"}, {t: "right"}]
+      - tokens: [{t: "Hir"}, {t: "bountee,", n: "/ˈbuːn.teː/"}, {t: "and"}, {t: "disposed"}, {t: "that"}, {t: "he"}, {t: "wolde"}]
+      - tokens: [{t: "Wedde"}, {t: "hir"}, {t: "only,"}, {t: "if"}, {t: "ever", n: "/ɛvr/"}, {t: "he"}, {t: "wedde"}, {t: "sholde."}]
+  - id: "28"
+    title: "Part 2 · stanza 28"
+    first: 246
+    lines:
+      - tokens: [{t: "The"}, {t: "day"}, {t: "of"}, {t: "wedding"}, {t: "cam,"}, {t: "but"}, {t: "no"}, {t: "wight"}, {t: "can"}]
+      - tokens: [{t: "Telle"}, {t: "what"}, {t: "womman"}, {t: "that"}, {t: "it"}, {t: "sholde"}, {t: "be;"}]
+      - tokens: [{t: "For"}, {t: "which"}, {t: "merveille"}, {t: "wondred"}, {t: "many", m: 1}, {t: "a"}, {t: "man,"}]
+      - tokens: [{t: "And"}, {t: "seyden,"}, {t: "whan"}, {t: "they"}, {t: "were"}, {t: "in"}, {t: "privetee,"}]
+      - tokens: [{t: "'Wol"}, {t: "nat"}, {t: "our"}, {t: "lord"}, {t: "yet"}, {t: "leve", n: "/ˈlɛːv(ə)/"}, {t: "his"}, {t: "vanitee?"}]
+      - tokens: [{t: "Wol"}, {t: "he"}, {t: "nat"}, {t: "wedde?"}, {t: "allas,"}, {t: "allas"}, {t: "the"}, {t: "whyle!"}]
+      - tokens: [{t: "Why"}, {t: "wol"}, {t: "he"}, {t: "thus"}, {t: "him-self"}, {t: "and"}, {t: "us"}, {t: "bigyle?'"}]
+  - id: "29"
+    title: "Part 2 · stanza 29"
+    first: 253
+    lines:
+      - tokens: [{t: "But"}, {t: "natheles"}, {t: "this"}, {t: "markis"}, {t: "hath"}, {t: "don"}, {t: "make"}]
+      - tokens: [{t: "Of"}, {t: "gemmes,"}, {t: "set"}, {t: "in"}, {t: "gold"}, {t: "and"}, {t: "in"}, {t: "asure,"}]
+      - tokens: [{t: "Broches"}, {t: "and"}, {t: "ringes,"}, {t: "for"}, {t: "Grisildis"}, {t: "sake,"}]
+      - tokens: [{t: "And"}, {t: "of"}, {t: "hir"}, {t: "clothing"}, {t: "took"}, {t: "he"}, {t: "the"}, {t: "mesure"}]
+      - tokens: [{t: "By"}, {t: "a"}, {t: "mayde,"}, {t: "lyk"}, {t: "to"}, {t: "hir"}, {t: "stature,", n: "/sta.ˈtiur(ə)/"}]
+      - tokens: [{t: "And"}, {t: "eek"}, {t: "of"}, {t: "othere"}, {t: "ornamentes"}, {t: "alle"}]
+      - tokens: [{t: "That"}, {t: "un-to", n: "/ˈun.toː/"}, {t: "swich"}, {t: "a"}, {t: "wedding"}, {t: "sholde"}, {t: "falle."}]
+  - id: "30"
+    title: "Part 2 · stanza 30"
+    first: 260
+    lines:
+      - tokens: [{t: "The"}, {t: "tyme"}, {t: "of"}, {t: "undern"}, {t: "of"}, {t: "the"}, {t: "same"}, {t: "day"}]
+      - tokens: [{t: "Approcheth,"}, {t: "that"}, {t: "this"}, {t: "wedding"}, {t: "sholde"}, {t: "be;"}]
+      - tokens: [{t: "And"}, {t: "al"}, {t: "the"}, {t: "paleys"}, {t: "put"}, {t: "was"}, {t: "in"}, {t: "array,"}]
+      - tokens: [{t: "Bothe", e: "-"}, {t: "halle"}, {t: "and"}, {t: "chambres,"}, {t: "ech"}, {t: "in"}, {t: "his"}, {t: "degree;"}]
+      - tokens: [{t: "Houses"}, {t: "of"}, {t: "office"}, {t: "stuffed"}, {t: "with"}, {t: "plentee"}]
+      - tokens: [{t: "Ther"}, {t: "maystow"}, {t: "seen"}, {t: "of"}, {t: "deyntevous"}, {t: "vitaille,"}]
+      - tokens: [{t: "That"}, {t: "may"}, {t: "be"}, {t: "founde,"}, {t: "as"}, {t: "fer"}, {t: "as"}, {t: "last"}, {t: "Itaille."}]
+  - id: "31"
+    title: "Part 2 · stanza 31"
+    first: 267
+    lines:
+      - tokens: [{t: "This"}, {t: "royal"}, {t: "markis,"}, {t: "richely"}, {t: "arrayed,"}]
+      - tokens: [{t: "Lordes"}, {t: "and"}, {t: "ladyes"}, {t: "in"}, {t: "his"}, {t: "companye,"}]
+      - tokens: [{t: "The"}, {t: "whiche"}, {t: "unto"}, {t: "the"}, {t: "feste"}, {t: "were"}, {t: "y-prayed,"}]
+      - tokens: [{t: "And"}, {t: "of"}, {t: "his"}, {t: "retenue", e: "-"}, {t: "the"}, {t: "bachelrye,"}]
+      - tokens: [{t: "With"}, {t: "many", m: 1}, {t: "a"}, {t: "soun"}, {t: "of"}, {t: "sondry"}, {t: "melodye,"}]
+      - tokens: [{t: "Un-to"}, {t: "the"}, {t: "village,", n: "/ˈvi.laːdʒ(ə)/"}, {t: "of"}, {t: "the"}, {t: "which"}, {t: "I"}, {t: "tolde,"}]
+      - tokens: [{t: "In"}, {t: "this"}, {t: "array"}, {t: "the"}, {t: "righte"}, {t: "wey"}, {t: "han"}, {t: "holde."}]
+  - id: "32"
+    title: "Part 2 · stanza 32"
+    first: 274
+    lines:
+      - tokens: [{t: "Grisilde"}, {t: "of"}, {t: "this,"}, {t: "god"}, {t: "woot,"}, {t: "ful"}, {t: "innocent,"}]
+      - tokens: [{t: "That"}, {t: "for"}, {t: "hir"}, {t: "shapen"}, {t: "was"}, {t: "al"}, {t: "this"}, {t: "array,"}]
+      - tokens: [{t: "To"}, {t: "fecchen"}, {t: "water"}, {t: "at"}, {t: "a"}, {t: "welle"}, {t: "is"}, {t: "went,"}]
+      - tokens: [{t: "And"}, {t: "cometh"}, {t: "hoom"}, {t: "as"}, {t: "sone", n: "/ˈsoːn(ə)/"}, {t: "as"}, {t: "ever", n: "/ɛvr/"}, {t: "she"}, {t: "may."}]
+      - tokens: [{t: "For"}, {t: "wel"}, {t: "she"}, {t: "hadde", e: "-"}, {t: "herd"}, {t: "seyd,"}, {t: "that"}, {t: "thilke"}, {t: "day"}]
+      - tokens: [{t: "The"}, {t: "markis"}, {t: "sholde"}, {t: "wedde,"}, {t: "and,"}, {t: "if"}, {t: "she"}, {t: "mighte,"}]
+      - tokens: [{t: "She"}, {t: "wolde"}, {t: "fayn"}, {t: "han"}, {t: "seyn"}, {t: "som"}, {t: "of"}, {t: "that"}, {t: "sighte."}]
+  - id: "33"
+    title: "Part 2 · stanza 33"
+    first: 281
+    lines:
+      - tokens: [{t: "She"}, {t: "thoghte,"}, {t: "'I"}, {t: "wol"}, {t: "with"}, {t: "othere"}, {t: "maydens"}, {t: "stonde,"}]
+      - tokens: [{t: "That"}, {t: "been"}, {t: "my"}, {t: "felawes,", n: "/ˈfɛ.laus/"}, {t: "in"}, {t: "our"}, {t: "dore,"}, {t: "and"}, {t: "see", n: "/seː/"}]
+      - tokens: [{t: "The"}, {t: "markisesse,"}, {t: "and"}, {t: "therfor"}, {t: "wol"}, {t: "I"}, {t: "fonde"}]
+      - tokens: [{t: "To"}, {t: "doon"}, {t: "at"}, {t: "hoom,"}, {t: "as"}, {t: "sone", n: "/ˈsoːn(ə)/"}, {t: "as"}, {t: "it"}, {t: "may"}, {t: "be,"}]
+      - tokens: [{t: "The"}, {t: "labour"}, {t: "which"}, {t: "that"}, {t: "longeth"}, {t: "un-to", n: "/ˈun.toː/"}, {t: "me;"}]
+      - tokens: [{t: "And"}, {t: "than"}, {t: "I"}, {t: "may"}, {t: "at"}, {t: "leyser"}, {t: "hir"}, {t: "biholde,"}]
+      - tokens: [{t: "If"}, {t: "she"}, {t: "this"}, {t: "wey"}, {t: "un-to"}, {t: "the"}, {t: "castel"}, {t: "holde.'"}]
+  - id: "34"
+    title: "Part 2 · stanza 34"
+    first: 288
+    lines:
+      - tokens: [{t: "And"}, {t: "as"}, {t: "she"}, {t: "wolde"}, {t: "over", n: "/ɔːvr/"}, {t: "hir"}, {t: "threshfold"}, {t: "goon,"}]
+      - tokens: [{t: "The"}, {t: "markis"}, {t: "cam"}, {t: "and"}, {t: "gan"}, {t: "hir"}, {t: "for"}, {t: "to"}, {t: "calle;"}]
+      - tokens: [{t: "And"}, {t: "she"}, {t: "set"}, {t: "doun"}, {t: "hir"}, {t: "water-pot"}, {t: "anoon"}]
+      - tokens: [{t: "Bisyde", e: "-"}, {t: "the"}, {t: "threshfold,"}, {t: "in"}, {t: "an"}, {t: "oxes"}, {t: "stalle,"}]
+      - tokens: [{t: "And"}, {t: "doun"}, {t: "up-on"}, {t: "hir"}, {t: "knees"}, {t: "she"}, {t: "gan"}, {t: "to"}, {t: "falle,"}]
+      - tokens: [{t: "And"}, {t: "with"}, {t: "sad"}, {t: "contenance"}, {t: "kneleth"}, {t: "stille"}]
+      - tokens: [{t: "Til"}, {t: "she"}, {t: "had"}, {t: "herd"}, {t: "what"}, {t: "was"}, {t: "the"}, {t: "lordes"}, {t: "wille."}]
+  - id: "35"
+    title: "Part 2 · stanza 35"
+    first: 295
+    lines:
+      - tokens: [{t: "This"}, {t: "thoghtful"}, {t: "markis"}, {t: "spak"}, {t: "un-to"}, {t: "this"}, {t: "mayde"}]
+      - tokens: [{t: "Ful"}, {t: "sobrely,"}, {t: "and"}, {t: "seyde"}, {t: "in"}, {t: "this"}, {t: "manere,"}]
+      - tokens: [{t: "'Wher"}, {t: "is"}, {t: "your"}, {t: "fader,"}, {t: "Grisildis?'", n: "/ˈgri.zil.dis/"}, {t: "he"}, {t: "sayde,"}]
+      - tokens: [{t: "And"}, {t: "she"}, {t: "with"}, {t: "reverence,"}, {t: "in"}, {t: "humble"}, {t: "chere,"}]
+      - tokens: [{t: "Answerde,"}, {t: "'lord,"}, {t: "he"}, {t: "is"}, {t: "al"}, {t: "redy"}, {t: "here.'"}]
+      - tokens: [{t: "And"}, {t: "in"}, {t: "she"}, {t: "gooth"}, {t: "with-outen"}, {t: "lenger"}, {t: "lette,"}]
+      - tokens: [{t: "And"}, {t: "to"}, {t: "the"}, {t: "markis"}, {t: "she"}, {t: "hir"}, {t: "fader"}, {t: "fette."}]
+  - id: "36"
+    title: "Part 2 · stanza 36"
+    first: 302
+    lines:
+      - tokens: [{t: "He"}, {t: "by"}, {t: "the"}, {t: "hond"}, {t: "than"}, {t: "took"}, {t: "this"}, {t: "olde"}, {t: "man,"}]
+      - tokens: [{t: "And"}, {t: "seyde"}, {t: "thus,"}, {t: "whan"}, {t: "he"}, {t: "him"}, {t: "hadde"}, {t: "asyde,"}]
+      - tokens: [{t: "'Ianicula,"}, {t: "I"}, {t: "neither"}, {t: "may"}, {t: "ne"}, {t: "can"}]
+      - tokens: [{t: "Lenger"}, {t: "the"}, {t: "plesance", n: "/ˈplɛː.zans(ə)/"}, {t: "of"}, {t: "myn"}, {t: "herte"}, {t: "hyde."}]
+      - tokens: [{t: "If"}, {t: "that"}, {t: "thou"}, {t: "vouche-sauf,"}, {t: "what-so", n: "/ʍat.ˈsɔː/"}, {t: "bityde,"}]
+      - tokens: [{t: "Thy"}, {t: "doghter"}, {t: "wol"}, {t: "I"}, {t: "take,"}, {t: "er"}, {t: "that"}, {t: "I"}, {t: "wende,"}]
+      - tokens: [{t: "As"}, {t: "for"}, {t: "my"}, {t: "wyf,"}, {t: "un-to"}, {t: "hir"}, {t: "lyves"}, {t: "ende."}]
+  - id: "37"
+    title: "Part 2 · stanza 37"
+    first: 309
+    lines:
+      - tokens: [{t: "Thou"}, {t: "lovest", n: "/ˈlu.vəst/"}, {t: "me,"}, {t: "I"}, {t: "woot"}, {t: "it"}, {t: "wel,"}, {t: "certeyn,"}]
+      - tokens: [{t: "And"}, {t: "art"}, {t: "my"}, {t: "feithful"}, {t: "lige"}, {t: "man"}, {t: "y-bore;"}]
+      - tokens: [{t: "And"}, {t: "al"}, {t: "that"}, {t: "lyketh"}, {t: "me,"}, {t: "I"}, {t: "dar"}, {t: "wel"}, {t: "seyn"}]
+      - tokens: [{t: "It"}, {t: "lyketh"}, {t: "thee,"}, {t: "and"}, {t: "specially"}, {t: "therfore", n: "/ðɛːr.ˈfɔːr(ə)/"}]
+      - tokens: [{t: "Tel"}, {t: "me"}, {t: "that"}, {t: "poynt"}, {t: "that"}, {t: "I"}, {t: "have", e: "-"}, {t: "seyd"}, {t: "bifore,"}]
+      - tokens: [{t: "If"}, {t: "that"}, {t: "thou"}, {t: "wolt"}, {t: "un-to"}, {t: "that"}, {t: "purpos"}, {t: "drawe,"}]
+      - tokens: [{t: "To"}, {t: "take"}, {t: "me"}, {t: "as"}, {t: "for"}, {t: "thy"}, {t: "sone-in-lawe?'"}]
+  - id: "38"
+    title: "Part 2 · stanza 38"
+    first: 316
+    lines:
+      - tokens: [{t: "This"}, {t: "sodeyn"}, {t: "cas"}, {t: "this"}, {t: "man"}, {t: "astoned", n: "/a.ˈstu.nəd/"}, {t: "so,"}]
+      - tokens: [{t: "That"}, {t: "reed"}, {t: "he"}, {t: "wex,"}, {t: "abayst,"}, {t: "and"}, {t: "al"}, {t: "quaking", n: "/kwaː.ˈkiŋg/"}]
+      - tokens: [{t: "He"}, {t: "stood;"}, {t: "unnethes"}, {t: "seyde"}, {t: "he"}, {t: "wordes"}, {t: "mo,"}]
+      - tokens: [{t: "But"}, {t: "only"}, {t: "thus:"}, {t: "'lord,'"}, {t: "quod"}, {t: "he,"}, {t: "'my"}, {t: "willing", n: "/wi.ˈliŋg/"}]
+      - tokens: [{t: "Is"}, {t: "as"}, {t: "ye"}, {t: "wole,", e: "-"}, {t: "ne", m: 0}, {t: "ayeines"}, {t: "your"}, {t: "lyking", n: "/liː.ˈkiŋg/"}]
+      - tokens: [{t: "I"}, {t: "wol"}, {t: "no-thing;", n: "/nɔː.ˈθiŋg/"}, {t: "ye"}, {t: "be"}, {t: "my"}, {t: "lord"}, {t: "so"}, {t: "dere;"}]
+      - tokens: [{t: "Right"}, {t: "as"}, {t: "yow"}, {t: "lust"}, {t: "governeth"}, {t: "this"}, {t: "matere.'", n: "/ma.ˈteːr(ə)/"}]
+  - id: "39"
+    title: "Part 2 · stanza 39"
+    first: 323
+    lines:
+      - tokens: [{t: "'Yet"}, {t: "wol"}, {t: "I,'"}, {t: "quod"}, {t: "this"}, {t: "markis"}, {t: "softely,", n: "/sɔf.tə.ˈliː/"}]
+      - tokens: [{t: "'That"}, {t: "in"}, {t: "thy"}, {t: "chambre", e: "+"}, {t: "I"}, {t: "and"}, {t: "thou"}, {t: "and"}, {t: "she"}]
+      - tokens: [{t: "Have"}, {t: "a"}, {t: "collacion,"}, {t: "and"}, {t: "wostow"}, {t: "why?"}]
+      - tokens: [{t: "For"}, {t: "I"}, {t: "wol"}, {t: "axe"}, {t: "if"}, {t: "it"}, {t: "hir"}, {t: "wille"}, {t: "be"}]
+      - tokens: [{t: "To"}, {t: "be"}, {t: "my"}, {t: "wyf,"}, {t: "and"}, {t: "reule"}, {t: "hir"}, {t: "after"}, {t: "me;"}]
+      - tokens: [{t: "And"}, {t: "al"}, {t: "this"}, {t: "shal"}, {t: "be"}, {t: "doon"}, {t: "in"}, {t: "thy"}, {t: "presence,"}]
+      - tokens: [{t: "I"}, {t: "wol"}, {t: "noght"}, {t: "speke"}, {t: "out"}, {t: "of"}, {t: "thyn"}, {t: "audience.'"}]
+  - id: "40"
+    title: "Part 2 · stanza 40"
+    first: 330
+    lines:
+      - tokens: [{t: "And"}, {t: "in"}, {t: "the"}, {t: "chambre"}, {t: "whyl"}, {t: "they"}, {t: "were"}, {t: "aboute"}]
+      - tokens: [{t: "Hir"}, {t: "tretis,"}, {t: "which"}, {t: "as"}, {t: "ye"}, {t: "shal"}, {t: "after"}, {t: "here,"}]
+      - tokens: [{t: "The"}, {t: "peple"}, {t: "cam"}, {t: "un-to"}, {t: "the"}, {t: "hous"}, {t: "with-oute,"}]
+      - tokens: [{t: "And"}, {t: "wondred"}, {t: "hem"}, {t: "in"}, {t: "how"}, {t: "honest", n: "/ɔ.ˈnɛst/"}, {t: "manere"}]
+      - tokens: [{t: "And"}, {t: "tentifly"}, {t: "she"}, {t: "kepte"}, {t: "hir"}, {t: "fader"}, {t: "dere."}]
+      - tokens: [{t: "But"}, {t: "outerly"}, {t: "Grisildis"}, {t: "wondre"}, {t: "mighte,"}]
+      - tokens: [{t: "For"}, {t: "never"}, {t: "erst"}, {t: "ne"}, {t: "saugh"}, {t: "she"}, {t: "swich"}, {t: "a"}, {t: "sighte."}]
+  - id: "41"
+    title: "Part 2 · stanza 41"
+    first: 337
+    lines:
+      - tokens: [{t: "No"}, {t: "wonder"}, {t: "is"}, {t: "thogh"}, {t: "that"}, {t: "she"}, {t: "were"}, {t: "astoned", n: "/a.ˈstu.nəd/"}]
+      - tokens: [{t: "To"}, {t: "seen"}, {t: "so"}, {t: "greet"}, {t: "a"}, {t: "gest"}, {t: "come"}, {t: "in"}, {t: "that"}, {t: "place;"}]
+      - tokens: [{t: "She"}, {t: "never"}, {t: "was"}, {t: "to"}, {t: "swiche", n: "/ˈswi.tʃə/"}, {t: "gestes"}, {t: "woned,"}]
+      - tokens: [{t: "For"}, {t: "which"}, {t: "she"}, {t: "loked"}, {t: "with"}, {t: "ful"}, {t: "pale"}, {t: "face."}]
+      - tokens: [{t: "But"}, {t: "shortly"}, {t: "forth"}, {t: "this"}, {t: "tale"}, {t: "for"}, {t: "to"}, {t: "chace,"}]
+      - tokens: [{t: "Thise"}, {t: "arn"}, {t: "the"}, {t: "wordes"}, {t: "that"}, {t: "the"}, {t: "markis"}, {t: "sayde"}]
+      - tokens: [{t: "To"}, {t: "this"}, {t: "benigne"}, {t: "verray"}, {t: "feithful"}, {t: "mayde."}]
+  - id: "42"
+    title: "Part 2 · stanza 42"
+    first: 344
+    lines:
+      - tokens: [{t: "'Grisilde,'"}, {t: "he"}, {t: "seyde,", e: "-"}, {t: "'ye"}, {t: "shul"}, {t: "wel"}, {t: "understonde"}]
+      - tokens: [{t: "It"}, {t: "lyketh"}, {t: "to"}, {t: "your"}, {t: "fader"}, {t: "and"}, {t: "to"}, {t: "me"}]
+      - tokens: [{t: "That"}, {t: "I"}, {t: "yow"}, {t: "wedde,"}, {t: "and"}, {t: "eek"}, {t: "it"}, {t: "may"}, {t: "so"}, {t: "stonde,"}]
+      - tokens: [{t: "As"}, {t: "I"}, {t: "suppose,", e: "-"}, {t: "ye"}, {t: "wol"}, {t: "that"}, {t: "it"}, {t: "so"}, {t: "be."}]
+      - tokens: [{t: "But"}, {t: "thise"}, {t: "demandes"}, {t: "axe"}, {t: "I"}, {t: "first,'"}, {t: "quod"}, {t: "he,"}]
+      - tokens: [{t: "'That,"}, {t: "sith"}, {t: "it"}, {t: "shal"}, {t: "be"}, {t: "doon"}, {t: "in"}, {t: "hastif"}, {t: "wyse,"}]
+      - tokens: [{t: "Wol"}, {t: "ye"}, {t: "assente,"}, {t: "or"}, {t: "elles"}, {t: "yow"}, {t: "avyse?"}]
+  - id: "43"
+    title: "Part 2 · stanza 43"
+    first: 351
+    lines:
+      - tokens: [{t: "I"}, {t: "seye", e: "-"}, {t: "this,"}, {t: "be"}, {t: "ye"}, {t: "redy"}, {t: "with"}, {t: "good"}, {t: "herte"}]
+      - tokens: [{t: "To"}, {t: "al"}, {t: "my"}, {t: "lust,"}, {t: "and"}, {t: "that"}, {t: "I"}, {t: "frely"}, {t: "may,"}]
+      - tokens: [{t: "As"}, {t: "me"}, {t: "best"}, {t: "thinketh,"}, {t: "do"}, {t: "yow"}, {t: "laughe"}, {t: "or"}, {t: "smerte,"}]
+      - tokens: [{t: "And"}, {t: "never"}, {t: "ye"}, {t: "to"}, {t: "grucche"}, {t: "it,"}, {t: "night"}, {t: "ne"}, {t: "day?"}]
+      - tokens: [{t: "And"}, {t: "eek"}, {t: "whan"}, {t: "I"}, {t: "sey"}, {t: "\"ye,\""}, {t: "ne"}, {t: "sey"}, {t: "nat"}, {t: "\"nay,\""}]
+      - tokens: [{t: "Neither"}, {t: "by"}, {t: "word"}, {t: "ne"}, {t: "frowning"}, {t: "contenance;"}]
+      - tokens: [{t: "Swer"}, {t: "this,"}, {t: "and"}, {t: "here"}, {t: "I"}, {t: "swere"}, {t: "our"}, {t: "alliance.'"}]
+  - id: "44"
+    title: "Part 2 · stanza 44"
+    first: 358
+    lines:
+      - tokens: [{t: "Wondring"}, {t: "upon"}, {t: "this"}, {t: "word,"}, {t: "quaking"}, {t: "for"}, {t: "drede,"}]
+      - tokens: [{t: "She"}, {t: "seyde,"}, {t: "'lord,"}, {t: "undigne"}, {t: "and"}, {t: "unworthy", n: "/un.wur.ˈðiː/"}]
+      - tokens: [{t: "Am"}, {t: "I"}, {t: "to"}, {t: "thilke"}, {t: "honour"}, {t: "that"}, {t: "ye"}, {t: "me"}, {t: "bede;"}]
+      - tokens: [{t: "But"}, {t: "as"}, {t: "ye"}, {t: "wol"}, {t: "your-self,"}, {t: "right"}, {t: "so"}, {t: "wol"}, {t: "I."}]
+      - tokens: [{t: "And"}, {t: "heer", n: "/heːr/"}, {t: "I"}, {t: "swere"}, {t: "that"}, {t: "never", n: "/nɛvr/"}, {t: "willingly", n: "/wi.liŋg.ˈliː/"}]
+      - tokens: [{t: "In"}, {t: "werk"}, {t: "ne"}, {t: "thoght"}, {t: "I"}, {t: "nil"}, {t: "yow"}, {t: "disobeye,"}]
+      - tokens: [{t: "For"}, {t: "to"}, {t: "be"}, {t: "deed,"}, {t: "though"}, {t: "me"}, {t: "were"}, {t: "looth"}, {t: "to"}, {t: "deye.'"}]
+  - id: "45"
+    title: "Part 2 · stanza 45"
+    first: 365
+    lines:
+      - tokens: [{t: "'This"}, {t: "is"}, {t: "y-nogh,"}, {t: "Grisilde"}, {t: "myn!'"}, {t: "quod"}, {t: "he."}]
+      - tokens: [{t: "And"}, {t: "forth"}, {t: "he"}, {t: "gooth"}, {t: "with"}, {t: "a"}, {t: "ful"}, {t: "sobre"}, {t: "chere"}]
+      - tokens: [{t: "Out"}, {t: "at"}, {t: "the"}, {t: "dore,"}, {t: "and"}, {t: "after"}, {t: "that"}, {t: "cam"}, {t: "she,"}]
+      - tokens: [{t: "And"}, {t: "to"}, {t: "the"}, {t: "peple"}, {t: "he"}, {t: "seyde"}, {t: "in"}, {t: "this"}, {t: "manere,"}]
+      - tokens: [{t: "'This"}, {t: "is"}, {t: "my"}, {t: "wyf,'"}, {t: "quod"}, {t: "he,"}, {t: "'that"}, {t: "standeth"}, {t: "here."}]
+      - tokens: [{t: "Honoureth"}, {t: "hir,"}, {t: "and"}, {t: "loveth"}, {t: "hir,"}, {t: "I"}, {t: "preye,"}]
+      - tokens: [{t: "Who-so"}, {t: "me"}, {t: "loveth;", n: "/luvθ/"}, {t: "ther"}, {t: "is"}, {t: "na-more", e: "-"}, {t: "to"}, {t: "seye.'"}]
+  - id: "46"
+    title: "Part 2 · stanza 46"
+    first: 372
+    lines:
+      - tokens: [{t: "And"}, {t: "for"}, {t: "that"}, {t: "no-thing"}, {t: "of"}, {t: "hir"}, {t: "olde"}, {t: "gere"}]
+      - tokens: [{t: "She"}, {t: "sholde"}, {t: "bringe"}, {t: "in-to"}, {t: "his"}, {t: "hous,"}, {t: "he"}, {t: "bad"}]
+      - tokens: [{t: "That"}, {t: "wommen"}, {t: "sholde", e: "-"}, {t: "dispoilen"}, {t: "hir"}, {t: "right"}, {t: "there;", n: "/ˈðɛːr(ə)/"}]
+      - tokens: [{t: "Of"}, {t: "which"}, {t: "thise"}, {t: "ladyes"}, {t: "were", n: "/ˈwɛːr(ə)/"}, {t: "nat"}, {t: "right"}, {t: "glad"}]
+      - tokens: [{t: "To"}, {t: "handle"}, {t: "hir"}, {t: "clothes"}, {t: "wher-in", n: "/ˈʍɛːr.in/"}, {t: "she"}, {t: "was"}, {t: "clad."}]
+      - tokens: [{t: "But"}, {t: "natheles"}, {t: "this"}, {t: "mayde"}, {t: "bright"}, {t: "of"}, {t: "hewe"}]
+      - tokens: [{t: "Fro"}, {t: "foot"}, {t: "to"}, {t: "heed"}, {t: "they"}, {t: "clothed"}, {t: "han"}, {t: "al"}, {t: "newe."}]
+  - id: "47"
+    title: "Part 2 · stanza 47"
+    first: 379
+    lines:
+      - tokens: [{t: "Hir"}, {t: "heres"}, {t: "han"}, {t: "they"}, {t: "kembd,"}, {t: "that"}, {t: "lay"}, {t: "untressed"}]
+      - tokens: [{t: "Ful"}, {t: "rudely,"}, {t: "and"}, {t: "with"}, {t: "hir"}, {t: "fingres"}, {t: "smale"}]
+      - tokens: [{t: "A"}, {t: "corone"}, {t: "on"}, {t: "hir"}, {t: "heed"}, {t: "they"}, {t: "han"}, {t: "y-dressed,"}]
+      - tokens: [{t: "And"}, {t: "sette"}, {t: "hir"}, {t: "ful"}, {t: "of"}, {t: "nowches"}, {t: "grete"}, {t: "and"}, {t: "smale;"}]
+      - tokens: [{t: "Of"}, {t: "hir"}, {t: "array"}, {t: "what"}, {t: "sholde"}, {t: "I"}, {t: "make"}, {t: "a"}, {t: "tale?"}]
+      - tokens: [{t: "Unnethe", e: "-"}, {t: "the"}, {t: "peple"}, {t: "hir"}, {t: "knew"}, {t: "for"}, {t: "hir"}, {t: "fairnesse,", n: "/fair.ˈnɛs(ə)/"}]
+      - tokens: [{t: "Whan"}, {t: "she"}, {t: "translated"}, {t: "was"}, {t: "in"}, {t: "swich"}, {t: "richesse."}]
+  - id: "48"
+    title: "Part 2 · stanza 48"
+    first: 386
+    lines:
+      - tokens: [{t: "This"}, {t: "markis"}, {t: "hath"}, {t: "hir"}, {t: "spoused"}, {t: "with"}, {t: "a"}, {t: "ring"}]
+      - tokens: [{t: "Broght"}, {t: "for"}, {t: "the"}, {t: "same"}, {t: "cause,"}, {t: "and"}, {t: "than"}, {t: "hir"}, {t: "sette"}]
+      - tokens: [{t: "Up-on"}, {t: "an"}, {t: "hors,"}, {t: "snow-whyt"}, {t: "and"}, {t: "wel"}, {t: "ambling,", n: "/am.ˈbliŋg/"}]
+      - tokens: [{t: "And"}, {t: "to"}, {t: "his"}, {t: "paleys,"}, {t: "er"}, {t: "he"}, {t: "lenger"}, {t: "lette,"}]
+      - tokens: [{t: "With"}, {t: "Ioyful"}, {t: "peple"}, {t: "that"}, {t: "hir"}, {t: "ladde"}, {t: "and"}, {t: "mette,"}]
+      - tokens: [{t: "Conveyed"}, {t: "hir,"}, {t: "and"}, {t: "thus"}, {t: "the"}, {t: "day"}, {t: "they"}, {t: "spende"}]
+      - tokens: [{t: "In"}, {t: "revel,"}, {t: "til"}, {t: "the"}, {t: "sonne"}, {t: "gan"}, {t: "descende."}]
+  - id: "49"
+    title: "Part 2 · stanza 49"
+    first: 393
+    lines:
+      - tokens: [{t: "And"}, {t: "shortly"}, {t: "forth"}, {t: "this"}, {t: "tale"}, {t: "for"}, {t: "to"}, {t: "chace,"}]
+      - tokens: [{t: "I"}, {t: "seye"}, {t: "that"}, {t: "to"}, {t: "this"}, {t: "newe", n: "/niu/"}, {t: "markisesse"}]
+      - tokens: [{t: "God"}, {t: "hath"}, {t: "swich"}, {t: "favour", n: "/ˈfa.vuːr/"}, {t: "sent"}, {t: "hir"}, {t: "of"}, {t: "his"}, {t: "grace,"}]
+      - tokens: [{t: "That"}, {t: "it"}, {t: "ne"}, {t: "semed"}, {t: "nat"}, {t: "by"}, {t: "lyklinesse"}]
+      - tokens: [{t: "That"}, {t: "she"}, {t: "was"}, {t: "born"}, {t: "and"}, {t: "fed"}, {t: "in"}, {t: "rudenesse,"}]
+      - tokens: [{t: "As"}, {t: "in"}, {t: "a"}, {t: "cote"}, {t: "or"}, {t: "in"}, {t: "an"}, {t: "oxe-stalle,"}]
+      - tokens: [{t: "But"}, {t: "norished", n: "/ˈnɔ.riʃt/"}, {t: "in"}, {t: "an"}, {t: "emperoures"}, {t: "halle."}]
+  - id: "50"
+    title: "Part 2 · stanza 50"
+    first: 400
+    lines:
+      - tokens: [{t: "To"}, {t: "every"}, {t: "wight"}, {t: "she"}, {t: "woxen"}, {t: "is"}, {t: "so"}, {t: "dere"}]
+      - tokens: [{t: "And"}, {t: "worshipful,"}, {t: "that"}, {t: "folk"}, {t: "ther"}, {t: "she"}, {t: "was"}, {t: "bore"}]
+      - tokens: [{t: "And"}, {t: "from"}, {t: "hir"}, {t: "birthe"}, {t: "knewe"}, {t: "hir"}, {t: "yeer"}, {t: "by"}, {t: "yere,"}]
+      - tokens: [{t: "Unnethe"}, {t: "trowed"}, {t: "they,"}, {t: "but"}, {t: "dorste"}, {t: "han"}, {t: "swore"}]
+      - tokens: [{t: "That"}, {t: "to"}, {t: "Ianicle,", n: "/dʒa.ˈnikl(ə)/"}, {t: "of"}, {t: "which"}, {t: "I"}, {t: "spak"}, {t: "bifore,"}]
+      - tokens: [{t: "She"}, {t: "doghter"}, {t: "nas,"}, {t: "for,"}, {t: "as"}, {t: "by"}, {t: "coniecture,"}]
+      - tokens: [{t: "Hem"}, {t: "thoughte", e: "-"}, {t: "she"}, {t: "was"}, {t: "another"}, {t: "creature."}]
+  - id: "51"
+    title: "Part 2 · stanza 51"
+    first: 407
+    lines:
+      - tokens: [{t: "For"}, {t: "thogh"}, {t: "that"}, {t: "ever"}, {t: "vertuous"}, {t: "was"}, {t: "she,"}]
+      - tokens: [{t: "She"}, {t: "was"}, {t: "encressed"}, {t: "in"}, {t: "swich"}, {t: "excellence"}]
+      - tokens: [{t: "Of"}, {t: "thewes"}, {t: "gode,"}, {t: "y-set"}, {t: "in"}, {t: "heigh"}, {t: "bountee,"}]
+      - tokens: [{t: "And"}, {t: "so"}, {t: "discreet"}, {t: "and"}, {t: "fair"}, {t: "of"}, {t: "eloquence,"}]
+      - tokens: [{t: "So"}, {t: "benigne", n: "/ˈbɛ.niːn(ə)/"}, {t: "and"}, {t: "so"}, {t: "digne"}, {t: "of"}, {t: "reverence,"}]
+      - tokens: [{t: "And"}, {t: "coude"}, {t: "so"}, {t: "the"}, {t: "peples"}, {t: "herte"}, {t: "embrace,"}]
+      - tokens: [{t: "That"}, {t: "ech"}, {t: "hir"}, {t: "lovede", n: "/luvd/"}, {t: "that"}, {t: "loked"}, {t: "on"}, {t: "hir"}, {t: "face."}]
+  - id: "52"
+    title: "Part 2 · stanza 52"
+    first: 414
+    lines:
+      - tokens: [{t: "Noght"}, {t: "only"}, {t: "of"}, {t: "Saluces"}, {t: "in"}, {t: "the"}, {t: "toun"}]
+      - tokens: [{t: "Publiced"}, {t: "was"}, {t: "the"}, {t: "bountee", n: "/ˈbuːn.teː/"}, {t: "of"}, {t: "hir"}, {t: "name,"}]
+      - tokens: [{t: "But"}, {t: "eek"}, {t: "bisyde"}, {t: "in"}, {t: "many", m: 1}, {t: "a"}, {t: "regioun,"}]
+      - tokens: [{t: "If"}, {t: "oon"}, {t: "seyde", e: "-"}, {t: "wel,"}, {t: "another"}, {t: "seyde", e: "-"}, {t: "the"}, {t: "same;"}]
+      - tokens: [{t: "So"}, {t: "spradde", e: "+"}, {t: "of"}, {t: "hir"}, {t: "heigh"}, {t: "bountee"}, {t: "the"}, {t: "fame,"}]
+      - tokens: [{t: "That"}, {t: "men"}, {t: "and"}, {t: "wommen,"}, {t: "as"}, {t: "wel"}, {t: "yonge"}, {t: "as"}, {t: "olde,"}]
+      - tokens: [{t: "Gon"}, {t: "to"}, {t: "Saluce,"}, {t: "upon"}, {t: "hir"}, {t: "to"}, {t: "biholde."}]
+  - id: "53"
+    title: "Part 2 · stanza 53"
+    first: 421
+    lines:
+      - tokens: [{t: "Thus"}, {t: "Walter"}, {t: "lowly,"}, {t: "nay"}, {t: "but"}, {t: "royally,"}]
+      - tokens: [{t: "Wedded"}, {t: "with"}, {t: "fortunat"}, {t: "honestetee,"}]
+      - tokens: [{t: "In"}, {t: "goddes"}, {t: "pees"}, {t: "liveth"}, {t: "ful"}, {t: "esily"}]
+      - tokens: [{t: "At"}, {t: "hoom,"}, {t: "and"}, {t: "outward"}, {t: "grace"}, {t: "y-nogh"}, {t: "had"}, {t: "he;"}]
+      - tokens: [{t: "And"}, {t: "for"}, {t: "he"}, {t: "saugh"}, {t: "that"}, {t: "under"}, {t: "low"}, {t: "degree"}]
+      - tokens: [{t: "Was"}, {t: "ofte"}, {t: "vertu", n: "/ˈvɛr.tiu/"}, {t: "hid,"}, {t: "the"}, {t: "peple"}, {t: "him"}, {t: "helde"}]
+      - tokens: [{t: "A"}, {t: "prudent"}, {t: "man,"}, {t: "and"}, {t: "that"}, {t: "is"}, {t: "seyn"}, {t: "ful"}, {t: "selde.", n: "/ˈseːld(ə)/"}]
+  - id: "54"
+    title: "Part 2 · stanza 54"
+    first: 428
+    lines:
+      - tokens: [{t: "Nat"}, {t: "only"}, {t: "this"}, {t: "Grisildis"}, {t: "thurgh"}, {t: "hir"}, {t: "wit"}]
+      - tokens: [{t: "Coude"}, {t: "al"}, {t: "the"}, {t: "feet"}, {t: "of"}, {t: "wyfly"}, {t: "hoomlinesse,"}]
+      - tokens: [{t: "But"}, {t: "eek,"}, {t: "whan"}, {t: "that"}, {t: "the"}, {t: "cas"}, {t: "requyred"}, {t: "it,"}]
+      - tokens: [{t: "The"}, {t: "commune", n: "/ˈku.miun/"}, {t: "profit", n: "/ˈprɔ.fit/"}, {t: "coude"}, {t: "she"}, {t: "redresse."}]
+      - tokens: [{t: "Ther"}, {t: "nas"}, {t: "discord,"}, {t: "rancour,"}, {t: "ne"}, {t: "hevinesse"}]
+      - tokens: [{t: "In"}, {t: "al"}, {t: "that"}, {t: "lond,"}, {t: "that"}, {t: "she"}, {t: "ne"}, {t: "coude"}, {t: "apese,"}]
+      - tokens: [{t: "And"}, {t: "wysly"}, {t: "bringe"}, {t: "hem"}, {t: "alle"}, {t: "in"}, {t: "reste"}, {t: "and"}, {t: "ese."}]
+  - id: "55"
+    title: "Part 2 · stanza 55"
+    first: 435
+    lines:
+      - tokens: [{t: "Though"}, {t: "that"}, {t: "hir"}, {t: "housbonde"}, {t: "absent"}, {t: "were"}, {t: "anoon,"}]
+      - tokens: [{t: "If"}, {t: "gentil"}, {t: "men,"}, {t: "or"}, {t: "othere", n: "/oːðr/"}, {t: "of"}, {t: "hir"}, {t: "contree"}]
+      - tokens: [{t: "Were"}, {t: "wrothe,"}, {t: "she"}, {t: "wolde", e: "-"}, {t: "bringen"}, {t: "hem"}, {t: "atoon;"}]
+      - tokens: [{t: "So"}, {t: "wyse"}, {t: "and"}, {t: "rype"}, {t: "wordes"}, {t: "hadde"}, {t: "she,"}]
+      - tokens: [{t: "And"}, {t: "Iugements"}, {t: "of"}, {t: "so"}, {t: "greet"}, {t: "equitee,"}]
+      - tokens: [{t: "That"}, {t: "she"}, {t: "from"}, {t: "heven"}, {t: "sent"}, {t: "was,"}, {t: "as"}, {t: "men"}, {t: "wende,"}]
+      - tokens: [{t: "Peple"}, {t: "to"}, {t: "save"}, {t: "and"}, {t: "every"}, {t: "wrong"}, {t: "tamende."}]
+  - id: "56"
+    title: "Part 2 · stanza 56"
+    first: 442
+    lines:
+      - tokens: [{t: "Nat"}, {t: "longe"}, {t: "tyme"}, {t: "after", n: "/aftr/"}, {t: "that"}, {t: "this"}, {t: "Grisild", n: "/gri.ˈziːld/"}]
+      - tokens: [{t: "Was"}, {t: "wedded,"}, {t: "she"}, {t: "a"}, {t: "doughter"}, {t: "hath"}, {t: "y-bore,"}]
+      - tokens: [{t: "Al"}, {t: "had"}, {t: "hir"}, {t: "lever", n: "/leːvr/"}, {t: "have", e: "-"}, {t: "born"}, {t: "a"}, {t: "knave"}, {t: "child."}]
+      - tokens: [{t: "Glad"}, {t: "was"}, {t: "this"}, {t: "markis"}, {t: "and"}, {t: "the"}, {t: "folk"}, {t: "therfore;", n: "/ðɛːr.ˈfɔːr(ə)/"}]
+      - tokens: [{t: "For"}, {t: "though"}, {t: "a"}, {t: "mayde"}, {t: "child"}, {t: "come"}, {t: "al"}, {t: "bifore,"}]
+      - tokens: [{t: "She"}, {t: "may"}, {t: "unto"}, {t: "a"}, {t: "knave"}, {t: "child"}, {t: "atteyne"}]
+      - tokens: [{t: "By"}, {t: "lyklihed,"}, {t: "sin"}, {t: "she"}, {t: "nis"}, {t: "nat"}, {t: "bareyne.", n: "/ba.ˈrain(ə)/"}]
+  - id: "57"
+    title: "Part 3 · stanza 57"
+    first: 449
+    lines:
+      - tokens: [{t: "Ther"}, {t: "fil,"}, {t: "as"}, {t: "it"}, {t: "bifalleth"}, {t: "tymes"}, {t: "mo,"}]
+      - tokens: [{t: "Whan"}, {t: "that"}, {t: "this"}, {t: "child"}, {t: "had"}, {t: "souked"}, {t: "but"}, {t: "a"}, {t: "throwe,"}]
+      - tokens: [{t: "This"}, {t: "markis"}, {t: "in"}, {t: "his"}, {t: "herte"}, {t: "longeth"}, {t: "so"}]
+      - tokens: [{t: "To"}, {t: "tempte"}, {t: "his"}, {t: "wyf,"}, {t: "hir"}, {t: "sadnesse", e: "-"}, {t: "for"}, {t: "to"}, {t: "knowe,"}]
+      - tokens: [{t: "That"}, {t: "he"}, {t: "ne"}, {t: "mighte"}, {t: "out"}, {t: "of"}, {t: "his"}, {t: "herte"}, {t: "throwe"}]
+      - tokens: [{t: "This"}, {t: "merveillous"}, {t: "desyr,"}, {t: "his"}, {t: "wyf"}, {t: "tassaye,"}]
+      - tokens: [{t: "Needless,"}, {t: "god"}, {t: "woot,"}, {t: "he"}, {t: "thoughte", n: "/ˈθɔuxt(ə)/"}, {t: "hir"}, {t: "for"}, {t: "taffraye."}]
+  - id: "58"
+    title: "Part 3 · stanza 58"
+    first: 456
+    lines:
+      - tokens: [{t: "He"}, {t: "hadde"}, {t: "assayed"}, {t: "hir"}, {t: "y-nogh"}, {t: "bifore,"}]
+      - tokens: [{t: "And"}, {t: "fond"}, {t: "hir"}, {t: "ever"}, {t: "good;"}, {t: "what"}, {t: "neded"}, {t: "it"}]
+      - tokens: [{t: "Hir"}, {t: "for"}, {t: "to"}, {t: "tempte"}, {t: "and"}, {t: "alwey", n: "/ˈal.wai/"}, {t: "more"}, {t: "and"}, {t: "more?"}]
+      - tokens: [{t: "Though"}, {t: "som"}, {t: "men"}, {t: "preise"}, {t: "it"}, {t: "for"}, {t: "a"}, {t: "subtil"}, {t: "wit,"}]
+      - tokens: [{t: "But"}, {t: "as"}, {t: "for"}, {t: "me,"}, {t: "I"}, {t: "seye", e: "-"}, {t: "that"}, {t: "yvel", m: 1}, {t: "it"}, {t: "sit"}]
+      - tokens: [{t: "Tassaye"}, {t: "a"}, {t: "wyf"}, {t: "whan"}, {t: "that"}, {t: "it"}, {t: "is"}, {t: "no"}, {t: "nede,"}]
+      - tokens: [{t: "And"}, {t: "putten"}, {t: "her"}, {t: "in"}, {t: "anguish"}, {t: "and"}, {t: "in"}, {t: "drede."}]
+  - id: "59"
+    title: "Part 3 · stanza 59"
+    first: 463
+    lines:
+      - tokens: [{t: "For"}, {t: "which"}, {t: "this"}, {t: "markis"}, {t: "wroghte"}, {t: "in"}, {t: "this"}, {t: "manere;"}]
+      - tokens: [{t: "He"}, {t: "cam"}, {t: "alone"}, {t: "a-night,"}, {t: "ther"}, {t: "as"}, {t: "she"}, {t: "lay,"}]
+      - tokens: [{t: "With"}, {t: "sterne"}, {t: "face"}, {t: "and"}, {t: "with"}, {t: "ful"}, {t: "trouble"}, {t: "chere,"}]
+      - tokens: [{t: "And"}, {t: "seyde"}, {t: "thus,"}, {t: "'Grisild,'"}, {t: "quod"}, {t: "he,"}, {t: "'that"}, {t: "day"}]
+      - tokens: [{t: "That"}, {t: "I"}, {t: "yow"}, {t: "took"}, {t: "out"}, {t: "of"}, {t: "your"}, {t: "povre"}, {t: "array,"}]
+      - tokens: [{t: "And"}, {t: "putte", e: "-"}, {t: "yow"}, {t: "in"}, {t: "estaat"}, {t: "of"}, {t: "heigh"}, {t: "noblesse,"}]
+      - tokens: [{t: "Ye"}, {t: "have", e: "-"}, {t: "nat"}, {t: "that"}, {t: "forgeten,"}, {t: "as"}, {t: "I"}, {t: "gesse."}]
+  - id: "60"
+    title: "Part 3 · stanza 60"
+    first: 470
+    lines:
+      - tokens: [{t: "I"}, {t: "seye,", e: "-"}, {t: "Grisild,"}, {t: "this"}, {t: "present", n: "/ˈprɛ.zɛnt/"}, {t: "dignitee,"}]
+      - tokens: [{t: "In"}, {t: "which"}, {t: "that"}, {t: "I"}, {t: "have", e: "-"}, {t: "put"}, {t: "yow,"}, {t: "as"}, {t: "I"}, {t: "trowe,"}]
+      - tokens: [{t: "Maketh"}, {t: "yow"}, {t: "nat"}, {t: "foryetful"}, {t: "for"}, {t: "to"}, {t: "be"}]
+      - tokens: [{t: "That"}, {t: "I"}, {t: "yow"}, {t: "took"}, {t: "in"}, {t: "povre"}, {t: "estaat"}, {t: "ful"}, {t: "lowe"}]
+      - tokens: [{t: "For"}, {t: "any"}, {t: "wele", e: "-"}, {t: "ye"}, {t: "moot"}, {t: "your-selven"}, {t: "knowe."}]
+      - tokens: [{t: "Tak"}, {t: "hede"}, {t: "of"}, {t: "every"}, {t: "word"}, {t: "that"}, {t: "I"}, {t: "yow"}, {t: "seye,"}]
+      - tokens: [{t: "Ther"}, {t: "is"}, {t: "no"}, {t: "wight"}, {t: "that"}, {t: "hereth", n: "/heːrθ/"}, {t: "it"}, {t: "but"}, {t: "we"}, {t: "tweye."}]
+  - id: "61"
+    title: "Part 3 · stanza 61"
+    first: 477
+    lines:
+      - tokens: [{t: "Ye"}, {t: "woot"}, {t: "your-self"}, {t: "wel,"}, {t: "how"}, {t: "that"}, {t: "ye"}, {t: "cam"}, {t: "here"}]
+      - tokens: [{t: "In-to"}, {t: "this"}, {t: "hous,"}, {t: "it"}, {t: "is"}, {t: "nat"}, {t: "longe"}, {t: "ago,"}]
+      - tokens: [{t: "And"}, {t: "though"}, {t: "to"}, {t: "me"}, {t: "that"}, {t: "ye"}, {t: "be"}, {t: "lief"}, {t: "and"}, {t: "dere,"}]
+      - tokens: [{t: "Un-to"}, {t: "my"}, {t: "gentils"}, {t: "ye"}, {t: "be"}, {t: "no-thing"}, {t: "so;"}]
+      - tokens: [{t: "They"}, {t: "seyn,"}, {t: "to"}, {t: "hem"}, {t: "it"}, {t: "is"}, {t: "greet"}, {t: "shame"}, {t: "and"}, {t: "wo"}]
+      - tokens: [{t: "For"}, {t: "to"}, {t: "be"}, {t: "subgets"}, {t: "and"}, {t: "ben"}, {t: "in"}, {t: "servage"}]
+      - tokens: [{t: "To"}, {t: "thee,"}, {t: "that"}, {t: "born"}, {t: "art"}, {t: "of"}, {t: "a"}, {t: "smal"}, {t: "village."}]
+  - id: "62"
+    title: "Part 3 · stanza 62"
+    first: 484
+    lines:
+      - tokens: [{t: "And"}, {t: "namely,", n: "/ˈnaːm.li/"}, {t: "sith"}, {t: "thy"}, {t: "doghter"}, {t: "was"}, {t: "y-bore,"}]
+      - tokens: [{t: "Thise"}, {t: "wordes"}, {t: "han"}, {t: "they"}, {t: "spoken"}, {t: "doutelees;"}]
+      - tokens: [{t: "But"}, {t: "I"}, {t: "desyre,"}, {t: "as"}, {t: "I"}, {t: "have", e: "-"}, {t: "doon"}, {t: "bifore,"}]
+      - tokens: [{t: "To"}, {t: "live", e: "-"}, {t: "my"}, {t: "lyf"}, {t: "with"}, {t: "hem"}, {t: "in"}, {t: "reste"}, {t: "and"}, {t: "pees;"}]
+      - tokens: [{t: "I"}, {t: "may"}, {t: "nat"}, {t: "in"}, {t: "this"}, {t: "caas"}, {t: "be"}, {t: "recchelees."}]
+      - tokens: [{t: "I"}, {t: "moot"}, {t: "don"}, {t: "with"}, {t: "thy"}, {t: "doghter"}, {t: "for"}, {t: "the"}, {t: "beste,"}]
+      - tokens: [{t: "Nat"}, {t: "as"}, {t: "I"}, {t: "wolde,", e: "-"}, {t: "but"}, {t: "as"}, {t: "my"}, {t: "peple"}, {t: "leste."}]
+  - id: "63"
+    title: "Part 3 · stanza 63"
+    first: 491
+    lines:
+      - tokens: [{t: "And"}, {t: "yet,"}, {t: "god"}, {t: "wot,"}, {t: "this"}, {t: "is"}, {t: "ful"}, {t: "looth"}, {t: "to"}, {t: "me;"}]
+      - tokens: [{t: "But"}, {t: "nathelees"}, {t: "with-oute"}, {t: "your"}, {t: "witing", n: "/wi.ˈtiŋg/"}]
+      - tokens: [{t: "I"}, {t: "wol"}, {t: "nat"}, {t: "doon,"}, {t: "but"}, {t: "this"}, {t: "wol"}, {t: "I,'"}, {t: "quod"}, {t: "he,"}]
+      - tokens: [{t: "'That"}, {t: "ye"}, {t: "to"}, {t: "me"}, {t: "assente"}, {t: "as"}, {t: "in"}, {t: "this"}, {t: "thing."}]
+      - tokens: [{t: "Shewe", e: "-"}, {t: "now"}, {t: "your"}, {t: "pacience", n: "/ˈpaː.si.ɛns(ə)/"}, {t: "in"}, {t: "your"}, {t: "werking", n: "/wɛr.ˈkiŋg/"}]
+      - tokens: [{t: "That"}, {t: "ye"}, {t: "me"}, {t: "highte"}, {t: "and"}, {t: "swore", n: "/ˈswoːr(ə)/"}, {t: "in"}, {t: "your"}, {t: "village"}]
+      - tokens: [{t: "That"}, {t: "day"}, {t: "that"}, {t: "maked"}, {t: "was"}, {t: "our"}, {t: "mariage.'"}]
+  - id: "64"
+    title: "Part 3 · stanza 64"
+    first: 498
+    lines:
+      - tokens: [{t: "Whan"}, {t: "she"}, {t: "had"}, {t: "herd"}, {t: "al"}, {t: "this,"}, {t: "she"}, {t: "noght"}, {t: "ameved"}]
+      - tokens: [{t: "Neither"}, {t: "in"}, {t: "word,"}, {t: "or"}, {t: "chere,"}, {t: "or"}, {t: "countenaunce;"}]
+      - tokens: [{t: "For,"}, {t: "as"}, {t: "it"}, {t: "semed,"}, {t: "she"}, {t: "was"}, {t: "nat"}, {t: "agreved:"}]
+      - tokens: [{t: "She"}, {t: "seyde,"}, {t: "'lord,"}, {t: "al"}, {t: "lyth"}, {t: "in"}, {t: "your"}, {t: "plesaunce,"}]
+      - tokens: [{t: "My"}, {t: "child"}, {t: "and"}, {t: "I"}, {t: "with"}, {t: "hertly"}, {t: "obeisaunce"}]
+      - tokens: [{t: "Ben"}, {t: "youres"}, {t: "al,"}, {t: "and"}, {t: "ye"}, {t: "mowe", n: "/muː/"}, {t: "save"}, {t: "or"}, {t: "spille"}]
+      - tokens: [{t: "Your"}, {t: "owene"}, {t: "thing;"}, {t: "werketh"}, {t: "after"}, {t: "your"}, {t: "wille."}]
+  - id: "65"
+    title: "Part 3 · stanza 65"
+    first: 505
+    lines:
+      - tokens: [{t: "Ther"}, {t: "may"}, {t: "no-thing,", n: "/nɔː.ˈθiŋg/"}, {t: "god"}, {t: "so"}, {t: "my"}, {t: "soule"}, {t: "save,"}]
+      - tokens: [{t: "Lyken"}, {t: "to"}, {t: "yow"}, {t: "that"}, {t: "may"}, {t: "displese"}, {t: "me;"}]
+      - tokens: [{t: "Ne"}, {t: "I"}, {t: "desyre"}, {t: "no-thing"}, {t: "for"}, {t: "to"}, {t: "have,", n: "/ˈhaːv(ə)/"}]
+      - tokens: [{t: "Ne"}, {t: "drede"}, {t: "for"}, {t: "to"}, {t: "lese,", e: "-"}, {t: "save"}, {t: "only"}, {t: "ye;"}]
+      - tokens: [{t: "This"}, {t: "wil"}, {t: "is"}, {t: "in"}, {t: "myn"}, {t: "herte"}, {t: "and"}, {t: "ay"}, {t: "shal"}, {t: "be."}]
+      - tokens: [{t: "No"}, {t: "lengthe"}, {t: "of"}, {t: "tyme"}, {t: "or"}, {t: "deeth"}, {t: "may"}, {t: "this"}, {t: "deface,"}]
+      - tokens: [{t: "Ne"}, {t: "chaunge"}, {t: "my"}, {t: "corage", e: "-"}, {t: "to", m: 0}, {t: "another"}, {t: "place.'"}]
+  - id: "66"
+    title: "Part 3 · stanza 66"
+    first: 512
+    lines:
+      - tokens: [{t: "Glad"}, {t: "was"}, {t: "this"}, {t: "markis"}, {t: "of"}, {t: "hir"}, {t: "answering,"}]
+      - tokens: [{t: "But"}, {t: "yet"}, {t: "he"}, {t: "feyned"}, {t: "as"}, {t: "he"}, {t: "were"}, {t: "nat"}, {t: "so;"}]
+      - tokens: [{t: "Al"}, {t: "drery"}, {t: "was"}, {t: "his"}, {t: "chere", e: "+"}, {t: "and"}, {t: "his"}, {t: "loking"}]
+      - tokens: [{t: "Whan"}, {t: "that"}, {t: "he"}, {t: "sholde"}, {t: "out"}, {t: "of"}, {t: "the"}, {t: "chambre"}, {t: "go."}]
+      - tokens: [{t: "Sone", n: "/ˈsoːn(ə)/"}, {t: "after"}, {t: "this,"}, {t: "a"}, {t: "furlong"}, {t: "wey"}, {t: "or"}, {t: "two,"}]
+      - tokens: [{t: "He"}, {t: "prively"}, {t: "hath"}, {t: "told"}, {t: "al"}, {t: "his"}, {t: "entente"}]
+      - tokens: [{t: "Un-to"}, {t: "a"}, {t: "man,"}, {t: "and"}, {t: "to"}, {t: "his"}, {t: "wyf"}, {t: "him"}, {t: "sente."}]
+  - id: "67"
+    title: "Part 3 · stanza 67"
+    first: 519
+    lines:
+      - tokens: [{t: "A"}, {t: "maner"}, {t: "sergeant"}, {t: "was"}, {t: "this"}, {t: "privee", n: "/ˈpri.veː/"}, {t: "man,"}]
+      - tokens: [{t: "The"}, {t: "which"}, {t: "that"}, {t: "feithful"}, {t: "ofte"}, {t: "he"}, {t: "founden"}, {t: "hadde"}]
+      - tokens: [{t: "In"}, {t: "thinges"}, {t: "grete,"}, {t: "and"}, {t: "eek"}, {t: "swich"}, {t: "folk"}, {t: "wel"}, {t: "can"}]
+      - tokens: [{t: "Don"}, {t: "execucioun"}, {t: "on"}, {t: "thinges"}, {t: "badde."}]
+      - tokens: [{t: "The"}, {t: "lord"}, {t: "knew"}, {t: "wel"}, {t: "that"}, {t: "he"}, {t: "him"}, {t: "loved", n: "/luvd/"}, {t: "and"}, {t: "dradde;"}]
+      - tokens: [{t: "And"}, {t: "whan"}, {t: "this"}, {t: "sergeant"}, {t: "wiste"}, {t: "his"}, {t: "lordes"}, {t: "wille,"}]
+      - tokens: [{t: "In-to"}, {t: "the"}, {t: "chambre"}, {t: "he"}, {t: "stalked"}, {t: "him"}, {t: "ful"}, {t: "stille."}]
+  - id: "68"
+    title: "Part 3 · stanza 68"
+    first: 526
+    lines:
+      - tokens: [{t: "'Madame,'"}, {t: "he"}, {t: "seyde,", e: "-"}, {t: "'ye"}, {t: "mote", e: "-"}, {t: "foryeve"}, {t: "it"}, {t: "me,"}]
+      - tokens: [{t: "Thogh"}, {t: "I"}, {t: "do"}, {t: "thing"}, {t: "to"}, {t: "which"}, {t: "I"}, {t: "am"}, {t: "constreyned;"}]
+      - tokens: [{t: "Ye"}, {t: "ben"}, {t: "so"}, {t: "wys"}, {t: "that"}, {t: "ful"}, {t: "wel"}, {t: "knowe"}, {t: "ye"}]
+      - tokens: [{t: "That"}, {t: "lordes"}, {t: "hestes"}, {t: "mowe", n: "/muː/"}, {t: "nat"}, {t: "been"}, {t: "y-feyned;"}]
+      - tokens: [{t: "They"}, {t: "mowe", n: "/muː/"}, {t: "wel"}, {t: "been"}, {t: "biwailled"}, {t: "or"}, {t: "compleyned,"}]
+      - tokens: [{t: "But"}, {t: "men"}, {t: "mot"}, {t: "nede"}, {t: "un-to"}, {t: "her"}, {t: "lust"}, {t: "obeye,"}]
+      - tokens: [{t: "And"}, {t: "so"}, {t: "wol"}, {t: "I;"}, {t: "ther"}, {t: "is"}, {t: "na-more", e: "-"}, {t: "to"}, {t: "seye."}]
+  - id: "69"
+    title: "Part 3 · stanza 69"
+    first: 533
+    lines:
+      - tokens: [{t: "This"}, {t: "child"}, {t: "I"}, {t: "am"}, {t: "comanded"}, {t: "for"}, {t: "to"}, {t: "take'—"}]
+      - tokens: [{t: "And"}, {t: "spak"}, {t: "na-more,", e: "-"}, {t: "but"}, {t: "out"}, {t: "the"}, {t: "child"}, {t: "he"}, {t: "hente"}]
+      - tokens: [{t: "Despitously,"}, {t: "and"}, {t: "gan"}, {t: "a"}, {t: "chere"}, {t: "make"}]
+      - tokens: [{t: "As"}, {t: "though"}, {t: "he"}, {t: "wolde"}, {t: "han"}, {t: "slayn"}, {t: "it"}, {t: "er"}, {t: "he"}, {t: "wente."}]
+      - tokens: [{t: "Grisildis"}, {t: "mot"}, {t: "al"}, {t: "suffren"}, {t: "and"}, {t: "consente;"}]
+      - tokens: [{t: "And"}, {t: "as"}, {t: "a"}, {t: "lamb"}, {t: "she"}, {t: "sitteth"}, {t: "meke"}, {t: "and"}, {t: "stille,"}]
+      - tokens: [{t: "And"}, {t: "leet"}, {t: "this"}, {t: "cruel"}, {t: "sergeant"}, {t: "doon"}, {t: "his"}, {t: "wille."}]
+  - id: "70"
+    title: "Part 3 · stanza 70"
+    first: 540
+    lines:
+      - tokens: [{t: "Suspecious"}, {t: "was"}, {t: "the"}, {t: "diffame", n: "/ˈdi.faːm(ə)/"}, {t: "of"}, {t: "this"}, {t: "man,"}]
+      - tokens: [{t: "Suspect"}, {t: "his"}, {t: "face,", e: "-"}, {t: "suspect"}, {t: "his"}, {t: "word"}, {t: "also;"}]
+      - tokens: [{t: "Suspect"}, {t: "the"}, {t: "tyme"}, {t: "in"}, {t: "which"}, {t: "he"}, {t: "this"}, {t: "bigan."}]
+      - tokens: [{t: "Allas!"}, {t: "hir"}, {t: "doghter"}, {t: "that"}, {t: "she"}, {t: "lovede"}, {t: "so"}]
+      - tokens: [{t: "She"}, {t: "wende"}, {t: "he"}, {t: "wolde"}, {t: "han"}, {t: "slawen"}, {t: "it"}, {t: "right"}, {t: "tho."}]
+      - tokens: [{t: "But"}, {t: "natheles"}, {t: "she"}, {t: "neither"}, {t: "weep"}, {t: "ne"}, {t: "syked,"}]
+      - tokens: [{t: "Consenting"}, {t: "hir"}, {t: "to"}, {t: "that"}, {t: "the"}, {t: "markis"}, {t: "lyked."}]
+  - id: "71"
+    title: "Part 3 · stanza 71"
+    first: 547
+    lines:
+      - tokens: [{t: "But"}, {t: "atte"}, {t: "laste"}, {t: "speken"}, {t: "she"}, {t: "bigan,"}]
+      - tokens: [{t: "And"}, {t: "mekely", n: "/ˈmeː.kə.li/"}, {t: "she"}, {t: "to"}, {t: "the"}, {t: "sergeant"}, {t: "preyde,"}]
+      - tokens: [{t: "So"}, {t: "as"}, {t: "he"}, {t: "was"}, {t: "a"}, {t: "worthy"}, {t: "gentil"}, {t: "man,"}]
+      - tokens: [{t: "That"}, {t: "she"}, {t: "moste", e: "-"}, {t: "kisse"}, {t: "hir"}, {t: "child"}, {t: "er"}, {t: "that"}, {t: "it"}, {t: "deyde;"}]
+      - tokens: [{t: "And"}, {t: "in"}, {t: "her"}, {t: "barm"}, {t: "this"}, {t: "litel"}, {t: "child"}, {t: "she"}, {t: "leyde"}]
+      - tokens: [{t: "With"}, {t: "ful"}, {t: "sad"}, {t: "face,"}, {t: "and"}, {t: "gan"}, {t: "the"}, {t: "child"}, {t: "to"}, {t: "kisse"}]
+      - tokens: [{t: "And"}, {t: "lulled"}, {t: "it,"}, {t: "and"}, {t: "after"}, {t: "gan"}, {t: "it"}, {t: "blisse."}]
+  - id: "72"
+    title: "Part 3 · stanza 72"
+    first: 554
+    lines:
+      - tokens: [{t: "And"}, {t: "thus"}, {t: "she"}, {t: "seyde"}, {t: "in"}, {t: "hir"}, {t: "benigne"}, {t: "voys,"}]
+      - tokens: [{t: "'Far"}, {t: "weel,"}, {t: "my"}, {t: "child;"}, {t: "I"}, {t: "shal"}, {t: "thee"}, {t: "never"}, {t: "see;", n: "/seː/"}]
+      - tokens: [{t: "But,"}, {t: "sith"}, {t: "I"}, {t: "thee"}, {t: "have", e: "-"}, {t: "marked"}, {t: "with"}, {t: "the"}, {t: "croys,"}]
+      - tokens: [{t: "Of"}, {t: "thilke"}, {t: "fader"}, {t: "blessed"}, {t: "mote", e: "-"}, {t: "thou"}, {t: "be,"}]
+      - tokens: [{t: "That"}, {t: "for"}, {t: "us"}, {t: "deyde"}, {t: "up-on"}, {t: "a"}, {t: "croys"}, {t: "of"}, {t: "tree."}]
+      - tokens: [{t: "Thy"}, {t: "soule,"}, {t: "litel"}, {t: "child,"}, {t: "I"}, {t: "him"}, {t: "bitake,"}]
+      - tokens: [{t: "For"}, {t: "this"}, {t: "night"}, {t: "shaltow"}, {t: "dyen"}, {t: "for"}, {t: "my"}, {t: "sake.'"}]
+  - id: "73"
+    title: "Part 3 · stanza 73"
+    first: 561
+    lines:
+      - tokens: [{t: "I"}, {t: "trowe", e: "-"}, {t: "that"}, {t: "to"}, {t: "a"}, {t: "norice", n: "/ˈnɔ.riːs/"}, {t: "in"}, {t: "this"}, {t: "cas", n: "/kas/"}]
+      - tokens: [{t: "It"}, {t: "had"}, {t: "ben"}, {t: "hard"}, {t: "this"}, {t: "rewthe"}, {t: "for"}, {t: "to"}, {t: "se;"}]
+      - tokens: [{t: "Wel"}, {t: "mighte"}, {t: "a"}, {t: "mooder"}, {t: "than"}, {t: "han"}, {t: "cryed", n: "/kriːd/"}, {t: "'allas!'"}]
+      - tokens: [{t: "But"}, {t: "nathelees"}, {t: "so"}, {t: "sad"}, {t: "stedfast"}, {t: "was"}, {t: "she,"}]
+      - tokens: [{t: "That"}, {t: "she"}, {t: "endured"}, {t: "all"}, {t: "adversitee,"}]
+      - tokens: [{t: "And"}, {t: "to"}, {t: "the"}, {t: "sergeant"}, {t: "mekely", n: "/ˈmeː.kə.li/"}, {t: "she"}, {t: "sayde,"}]
+      - tokens: [{t: "'Have", e: "-"}, {t: "heer", n: "/heːr/"}, {t: "agayn"}, {t: "your"}, {t: "litel"}, {t: "yonge"}, {t: "mayde."}]
+  - id: "74"
+    title: "Part 3 · stanza 74"
+    first: 568
+    lines:
+      - tokens: [{t: "Goth"}, {t: "now,'"}, {t: "quod"}, {t: "she,"}, {t: "'and"}, {t: "dooth"}, {t: "my"}, {t: "lordes"}, {t: "heste,"}]
+      - tokens: [{t: "But"}, {t: "o"}, {t: "thing"}, {t: "wol"}, {t: "I"}, {t: "preye", e: "-"}, {t: "yow"}, {t: "of"}, {t: "your"}, {t: "grace,"}]
+      - tokens: [{t: "That,"}, {t: "but"}, {t: "my"}, {t: "lord"}, {t: "forbad"}, {t: "yow,"}, {t: "atte"}, {t: "leste", n: "/ˈlɛːst(ə)/"}]
+      - tokens: [{t: "Burieth"}, {t: "this"}, {t: "litel"}, {t: "body"}, {t: "in"}, {t: "som"}, {t: "place"}]
+      - tokens: [{t: "That"}, {t: "bestes"}, {t: "ne"}, {t: "no"}, {t: "briddes"}, {t: "it"}, {t: "to-race.'"}]
+      - tokens: [{t: "But"}, {t: "he"}, {t: "no"}, {t: "word"}, {t: "wol"}, {t: "to"}, {t: "that"}, {t: "purpos"}, {t: "seye,"}]
+      - tokens: [{t: "But"}, {t: "took"}, {t: "the"}, {t: "child"}, {t: "and"}, {t: "wente"}, {t: "upon"}, {t: "his"}, {t: "weye."}]
+  - id: "75"
+    title: "Part 3 · stanza 75"
+    first: 575
+    lines:
+      - tokens: [{t: "This"}, {t: "sergeant"}, {t: "cam"}, {t: "un-to"}, {t: "his"}, {t: "lord"}, {t: "ageyn,"}]
+      - tokens: [{t: "And"}, {t: "of"}, {t: "Grisildis"}, {t: "wordes"}, {t: "and"}, {t: "hir"}, {t: "chere"}]
+      - tokens: [{t: "He"}, {t: "tolde"}, {t: "him"}, {t: "point"}, {t: "for"}, {t: "point,"}, {t: "in"}, {t: "short"}, {t: "and"}, {t: "playn,"}]
+      - tokens: [{t: "And"}, {t: "him"}, {t: "presenteth"}, {t: "with"}, {t: "his"}, {t: "doghter"}, {t: "dere."}]
+      - tokens: [{t: "Somwhat"}, {t: "this"}, {t: "lord"}, {t: "hath"}, {t: "rewthe"}, {t: "in"}, {t: "his"}, {t: "manere;"}]
+      - tokens: [{t: "But"}, {t: "nathelees"}, {t: "his"}, {t: "purpos"}, {t: "heeld"}, {t: "he"}, {t: "stille,"}]
+      - tokens: [{t: "As"}, {t: "lordes"}, {t: "doon,"}, {t: "whan"}, {t: "they"}, {t: "wol"}, {t: "han"}, {t: "hir"}, {t: "wille;"}]
+  - id: "76"
+    title: "Part 3 · stanza 76"
+    first: 582
+    lines:
+      - tokens: [{t: "And"}, {t: "bad"}, {t: "his"}, {t: "sergeant"}, {t: "that"}, {t: "he"}, {t: "prively"}]
+      - tokens: [{t: "Sholde"}, {t: "this"}, {t: "child"}, {t: "ful"}, {t: "softe"}, {t: "winde"}, {t: "and"}, {t: "wrappe"}]
+      - tokens: [{t: "With"}, {t: "alle"}, {t: "circumstances"}, {t: "tendrely,"}]
+      - tokens: [{t: "And"}, {t: "carie", n: "/ˈkarj(ə)/"}, {t: "it"}, {t: "in"}, {t: "a"}, {t: "cofre"}, {t: "or"}, {t: "in"}, {t: "a"}, {t: "lappe;"}]
+      - tokens: [{t: "But,"}, {t: "up-on", n: "/ˈu.pɔn/"}, {t: "peyne"}, {t: "his"}, {t: "heed"}, {t: "of"}, {t: "for"}, {t: "to"}, {t: "swappe,"}]
+      - tokens: [{t: "That"}, {t: "no"}, {t: "man"}, {t: "sholde"}, {t: "knowe"}, {t: "of"}, {t: "his"}, {t: "entente,"}]
+      - tokens: [{t: "Ne"}, {t: "whenne"}, {t: "he"}, {t: "cam,"}, {t: "ne"}, {t: "whider"}, {t: "that"}, {t: "he"}, {t: "wente;"}]
+  - id: "77"
+    title: "Part 3 · stanza 77"
+    first: 589
+    lines:
+      - tokens: [{t: "But"}, {t: "at"}, {t: "Boloigne"}, {t: "to"}, {t: "his"}, {t: "suster"}, {t: "dere,"}]
+      - tokens: [{t: "That"}, {t: "thilke"}, {t: "tyme"}, {t: "of"}, {t: "Panik"}, {t: "was"}, {t: "countesse,"}]
+      - tokens: [{t: "He"}, {t: "sholde"}, {t: "it"}, {t: "take,"}, {t: "and"}, {t: "shewe"}, {t: "hir"}, {t: "this"}, {t: "matere,", n: "/ma.ˈteːr(ə)/"}]
+      - tokens: [{t: "Bisekinge"}, {t: "hir"}, {t: "to"}, {t: "don"}, {t: "hir"}, {t: "bisinesse"}]
+      - tokens: [{t: "This"}, {t: "child"}, {t: "to"}, {t: "fostre"}, {t: "in"}, {t: "alle"}, {t: "gentilesse;"}]
+      - tokens: [{t: "And"}, {t: "whos"}, {t: "child"}, {t: "that"}, {t: "it"}, {t: "was"}, {t: "he"}, {t: "bad"}, {t: "hir"}, {t: "hyde"}]
+      - tokens: [{t: "From"}, {t: "every"}, {t: "wight,"}, {t: "for"}, {t: "oght"}, {t: "that"}, {t: "may"}, {t: "bityde."}]
+  - id: "78"
+    title: "Part 3 · stanza 78"
+    first: 596
+    lines:
+      - tokens: [{t: "The"}, {t: "sergeant"}, {t: "gooth,"}, {t: "and"}, {t: "hath"}, {t: "fulfild"}, {t: "this"}, {t: "thing;"}]
+      - tokens: [{t: "But"}, {t: "to"}, {t: "this"}, {t: "markis"}, {t: "now"}, {t: "retourne"}, {t: "we;"}]
+      - tokens: [{t: "For"}, {t: "now"}, {t: "goth"}, {t: "he"}, {t: "ful"}, {t: "faste"}, {t: "imagining"}]
+      - tokens: [{t: "If"}, {t: "by"}, {t: "his"}, {t: "wyves"}, {t: "chere"}, {t: "he"}, {t: "mighte"}, {t: "see,", n: "/seː/"}]
+      - tokens: [{t: "Or"}, {t: "by"}, {t: "hir"}, {t: "word"}, {t: "aperceyve"}, {t: "that"}, {t: "she"}]
+      - tokens: [{t: "Were"}, {t: "chaunged;"}, {t: "but"}, {t: "he"}, {t: "never"}, {t: "hir"}, {t: "coude", e: "-"}, {t: "finde"}]
+      - tokens: [{t: "But"}, {t: "ever", n: "/ɛvr/"}, {t: "in"}, {t: "oon"}, {t: "y-lyke"}, {t: "sad"}, {t: "and"}, {t: "kinde."}]
+  - id: "79"
+    title: "Part 3 · stanza 79"
+    first: 603
+    lines:
+      - tokens: [{t: "As"}, {t: "glad,"}, {t: "as"}, {t: "humble,"}, {t: "as"}, {t: "bisy"}, {t: "in"}, {t: "servyse,"}]
+      - tokens: [{t: "And"}, {t: "eek"}, {t: "in"}, {t: "love"}, {t: "as"}, {t: "she"}, {t: "was"}, {t: "wont"}, {t: "to"}, {t: "be,"}]
+      - tokens: [{t: "Was"}, {t: "she"}, {t: "to"}, {t: "him"}, {t: "in"}, {t: "every"}, {t: "maner"}, {t: "wyse;"}]
+      - tokens: [{t: "Ne"}, {t: "of"}, {t: "hir"}, {t: "doghter"}, {t: "noght"}, {t: "a"}, {t: "word"}, {t: "spak"}, {t: "she."}]
+      - tokens: [{t: "Non"}, {t: "accident"}, {t: "for"}, {t: "noon"}, {t: "adversitee"}]
+      - tokens: [{t: "Was"}, {t: "seyn"}, {t: "in"}, {t: "hir,"}, {t: "ne"}, {t: "never", n: "/nɛvr/"}, {t: "hir"}, {t: "doghter"}, {t: "name"}]
+      - tokens: [{t: "Ne"}, {t: "nempned"}, {t: "she,"}, {t: "in"}, {t: "ernest"}, {t: "nor"}, {t: "in"}, {t: "game."}]
+  - id: "80"
+    title: "Part 4 · stanza 80"
+    first: 610
+    lines:
+      - tokens: [{t: "In"}, {t: "this"}, {t: "estaat"}, {t: "ther"}, {t: "passed"}, {t: "been"}, {t: "foure", e: "-"}, {t: "yeer"}]
+      - tokens: [{t: "Er"}, {t: "she"}, {t: "with"}, {t: "childe"}, {t: "was;"}, {t: "but,"}, {t: "as"}, {t: "god"}, {t: "wolde,", n: "/ˈwɔːld(ə)/"}]
+      - tokens: [{t: "A"}, {t: "knave"}, {t: "child"}, {t: "she"}, {t: "bar"}, {t: "by"}, {t: "this"}, {t: "Walter,", n: "/wal.ˈteːr/"}]
+      - tokens: [{t: "Ful"}, {t: "gracious"}, {t: "and"}, {t: "fair"}, {t: "for"}, {t: "to"}, {t: "biholde."}]
+      - tokens: [{t: "And"}, {t: "whan"}, {t: "that"}, {t: "folk"}, {t: "it"}, {t: "to"}, {t: "his"}, {t: "fader"}, {t: "tolde,"}]
+      - tokens: [{t: "Nat"}, {t: "only"}, {t: "he,"}, {t: "but"}, {t: "al"}, {t: "his"}, {t: "contree,", n: "/ˈkun.treː/"}, {t: "merie"}]
+      - tokens: [{t: "Was"}, {t: "for"}, {t: "this"}, {t: "child,"}, {t: "and"}, {t: "god"}, {t: "they"}, {t: "thanke"}, {t: "and"}, {t: "herie."}]
+  - id: "81"
+    title: "Part 4 · stanza 81"
+    first: 617
+    lines:
+      - tokens: [{t: "Whan"}, {t: "it"}, {t: "was"}, {t: "two"}, {t: "yeer"}, {t: "old,"}, {t: "and"}, {t: "fro"}, {t: "the"}, {t: "brest"}]
+      - tokens: [{t: "Departed"}, {t: "of"}, {t: "his"}, {t: "norice,", n: "/ˈnɔ.riːs/"}, {t: "on"}, {t: "a"}, {t: "day"}]
+      - tokens: [{t: "This"}, {t: "markis"}, {t: "caughte"}, {t: "yet"}, {t: "another"}, {t: "lest"}]
+      - tokens: [{t: "To"}, {t: "tempte"}, {t: "his"}, {t: "wyf"}, {t: "yet"}, {t: "ofter,"}, {t: "if"}, {t: "he"}, {t: "may."}]
+      - tokens: [{t: "O"}, {t: "needles"}, {t: "was"}, {t: "she"}, {t: "tempted"}, {t: "in"}, {t: "assay!"}]
+      - tokens: [{t: "But"}, {t: "wedded"}, {t: "men"}, {t: "ne"}, {t: "knowe"}, {t: "no"}, {t: "mesure,"}]
+      - tokens: [{t: "Whan"}, {t: "that"}, {t: "they"}, {t: "finde"}, {t: "a"}, {t: "pacient", n: "/ˈpaː.sjɛnt/"}, {t: "creature."}]
+  - id: "82"
+    title: "Part 4 · stanza 82"
+    first: 624
+    lines:
+      - tokens: [{t: "'Wyf,'"}, {t: "quod"}, {t: "this"}, {t: "markis,"}, {t: "'ye"}, {t: "han"}, {t: "herd"}, {t: "er"}, {t: "this,"}]
+      - tokens: [{t: "My"}, {t: "peple"}, {t: "sikly"}, {t: "berth"}, {t: "our"}, {t: "mariage,"}]
+      - tokens: [{t: "And"}, {t: "namely,", n: "/ˈnaːm.li/"}, {t: "sith"}, {t: "my"}, {t: "sone"}, {t: "y-boren"}, {t: "is,"}]
+      - tokens: [{t: "Now"}, {t: "is"}, {t: "it"}, {t: "worse", e: "-"}, {t: "than"}, {t: "ever", n: "/ɛvr/"}, {t: "in"}, {t: "al"}, {t: "our"}, {t: "age."}]
+      - tokens: [{t: "The"}, {t: "murmur"}, {t: "sleeth"}, {t: "myn"}, {t: "herte"}, {t: "and"}, {t: "my"}, {t: "corage;"}]
+      - tokens: [{t: "For"}, {t: "to"}, {t: "myne"}, {t: "eres"}, {t: "comth"}, {t: "the"}, {t: "voys"}, {t: "so"}, {t: "smerte,"}]
+      - tokens: [{t: "That"}, {t: "it"}, {t: "wel"}, {t: "ny"}, {t: "destroyed"}, {t: "hath"}, {t: "myn"}, {t: "herte."}]
+  - id: "83"
+    title: "Part 4 · stanza 83"
+    first: 631
+    lines:
+      - tokens: [{t: "Now"}, {t: "sey"}, {t: "they"}, {t: "thus,"}, {t: "\"whan"}, {t: "Walter"}, {t: "is"}, {t: "agoon,"}]
+      - tokens: [{t: "Then"}, {t: "shal"}, {t: "the"}, {t: "blood"}, {t: "of"}, {t: "Ianicle"}, {t: "succede"}]
+      - tokens: [{t: "And"}, {t: "been"}, {t: "our"}, {t: "lord,"}, {t: "for"}, {t: "other"}, {t: "have", e: "-"}, {t: "we"}, {t: "noon;\""}]
+      - tokens: [{t: "Swiche"}, {t: "wordes"}, {t: "seith"}, {t: "my"}, {t: "peple,", e: "+"}, {t: "out"}, {t: "of"}, {t: "drede."}]
+      - tokens: [{t: "Wel"}, {t: "oughte"}, {t: "I"}, {t: "of"}, {t: "swich"}, {t: "murmur"}, {t: "taken"}, {t: "hede;"}]
+      - tokens: [{t: "For"}, {t: "certeinly"}, {t: "I"}, {t: "drede"}, {t: "swich"}, {t: "sentence,"}]
+      - tokens: [{t: "Though"}, {t: "they"}, {t: "nat"}, {t: "pleyn"}, {t: "speke"}, {t: "in"}, {t: "myn"}, {t: "audience."}]
+  - id: "84"
+    title: "Part 4 · stanza 84"
+    first: 638
+    lines:
+      - tokens: [{t: "I"}, {t: "wolde"}, {t: "live"}, {t: "in"}, {t: "pees,"}, {t: "if"}, {t: "that"}, {t: "I"}, {t: "mighte;"}]
+      - tokens: [{t: "Wherfor"}, {t: "I"}, {t: "am"}, {t: "disposed"}, {t: "outerly,"}]
+      - tokens: [{t: "As"}, {t: "I"}, {t: "his"}, {t: "suster"}, {t: "servede"}, {t: "by"}, {t: "nighte,"}]
+      - tokens: [{t: "Right"}, {t: "so"}, {t: "thenke"}, {t: "I"}, {t: "to"}, {t: "serve"}, {t: "him"}, {t: "prively;"}]
+      - tokens: [{t: "This"}, {t: "warne"}, {t: "I"}, {t: "yow,"}, {t: "that"}, {t: "ye"}, {t: "nat"}, {t: "sodeynly"}]
+      - tokens: [{t: "Out"}, {t: "of"}, {t: "your-self"}, {t: "for"}, {t: "no"}, {t: "wo"}, {t: "sholde"}, {t: "outraye;"}]
+      - tokens: [{t: "Beth"}, {t: "pacient,"}, {t: "and"}, {t: "ther-of", n: "/ˈðɛːr.ɔf/"}, {t: "I"}, {t: "yow"}, {t: "preye.'"}]
+  - id: "85"
+    title: "Part 4 · stanza 85"
+    first: 645
+    lines:
+      - tokens: [{t: "'I"}, {t: "have,'", e: "-"}, {t: "quod"}, {t: "she,"}, {t: "'seyd"}, {t: "thus,"}, {t: "and"}, {t: "ever"}, {t: "shal,"}]
+      - tokens: [{t: "I"}, {t: "wol"}, {t: "no"}, {t: "thing,"}, {t: "ne"}, {t: "nil"}, {t: "no"}, {t: "thing,"}, {t: "certayn,"}]
+      - tokens: [{t: "But"}, {t: "as"}, {t: "yow"}, {t: "list;"}, {t: "noght"}, {t: "greveth"}, {t: "me"}, {t: "at"}, {t: "al,"}]
+      - tokens: [{t: "Thogh"}, {t: "that"}, {t: "my"}, {t: "doghter"}, {t: "and"}, {t: "my"}, {t: "sone", e: "-"}, {t: "be"}, {t: "slayn,"}]
+      - tokens: [{t: "At"}, {t: "your"}, {t: "comandement,"}, {t: "this"}, {t: "is"}, {t: "to"}, {t: "sayn."}]
+      - tokens: [{t: "I"}, {t: "have", e: "-"}, {t: "noght"}, {t: "had"}, {t: "no"}, {t: "part"}, {t: "of"}, {t: "children"}, {t: "tweyne"}]
+      - tokens: [{t: "But"}, {t: "first"}, {t: "siknesse,"}, {t: "and"}, {t: "after"}, {t: "wo"}, {t: "and"}, {t: "peyne."}]
+  - id: "86"
+    title: "Part 4 · stanza 86"
+    first: 652
+    lines:
+      - tokens: [{t: "Ye"}, {t: "been"}, {t: "our"}, {t: "lord,"}, {t: "doth"}, {t: "with"}, {t: "your"}, {t: "owene"}, {t: "thing"}]
+      - tokens: [{t: "Right"}, {t: "as"}, {t: "yow"}, {t: "list;"}, {t: "axeth"}, {t: "no"}, {t: "reed"}, {t: "at"}, {t: "me."}]
+      - tokens: [{t: "For,"}, {t: "as"}, {t: "I"}, {t: "lefte", e: "+"}, {t: "at"}, {t: "hoom"}, {t: "al"}, {t: "my"}, {t: "clothing,"}]
+      - tokens: [{t: "Whan"}, {t: "I"}, {t: "first"}, {t: "cam"}, {t: "to"}, {t: "yow,"}, {t: "right"}, {t: "so,'"}, {t: "quod"}, {t: "she,"}]
+      - tokens: [{t: "'Lefte"}, {t: "I"}, {t: "my"}, {t: "wil"}, {t: "and"}, {t: "al"}, {t: "my"}, {t: "libertee,"}]
+      - tokens: [{t: "And"}, {t: "took"}, {t: "your"}, {t: "clothing;"}, {t: "wherfor", n: "/ˈʍɛːr.fɔr/"}, {t: "I"}, {t: "yow"}, {t: "preye,"}]
+      - tokens: [{t: "Doth"}, {t: "your"}, {t: "plesaunce,"}, {t: "I"}, {t: "wol"}, {t: "your"}, {t: "lust"}, {t: "obeye."}]
+  - id: "87"
+    title: "Part 4 · stanza 87"
+    first: 659
+    lines:
+      - tokens: [{t: "And"}, {t: "certes,"}, {t: "if"}, {t: "I"}, {t: "hadde"}, {t: "prescience"}]
+      - tokens: [{t: "Your"}, {t: "wil"}, {t: "to"}, {t: "knowe"}, {t: "er"}, {t: "ye"}, {t: "your"}, {t: "lust"}, {t: "me"}, {t: "tolde,"}]
+      - tokens: [{t: "I"}, {t: "wolde"}, {t: "it"}, {t: "doon"}, {t: "with-outen"}, {t: "necligence;"}]
+      - tokens: [{t: "But"}, {t: "now"}, {t: "I"}, {t: "woot"}, {t: "your"}, {t: "lust"}, {t: "and"}, {t: "what"}, {t: "ye"}, {t: "wolde,", n: "/ˈwɔːld(ə)/"}]
+      - tokens: [{t: "Al"}, {t: "your"}, {t: "plesaunce"}, {t: "ferme"}, {t: "and"}, {t: "stable"}, {t: "I"}, {t: "holde;"}]
+      - tokens: [{t: "For"}, {t: "wiste"}, {t: "I"}, {t: "that"}, {t: "my"}, {t: "deeth"}, {t: "wolde", e: "-"}, {t: "do"}, {t: "yow"}, {t: "ese,"}]
+      - tokens: [{t: "Right"}, {t: "gladly"}, {t: "wolde"}, {t: "I"}, {t: "dyen,"}, {t: "yow"}, {t: "to"}, {t: "plese."}]
+  - id: "88"
+    title: "Part 4 · stanza 88"
+    first: 666
+    lines:
+      - tokens: [{t: "Deth"}, {t: "may"}, {t: "noght"}, {t: "make"}, {t: "no"}, {t: "comparisoun"}]
+      - tokens: [{t: "Un-to"}, {t: "your"}, {t: "love:'"}, {t: "and,"}, {t: "whan"}, {t: "this"}, {t: "markis"}, {t: "sey"}]
+      - tokens: [{t: "The"}, {t: "constance", n: "/ˈkun.stans(ə)/"}, {t: "of"}, {t: "his"}, {t: "wyf,"}, {t: "he"}, {t: "caste"}, {t: "adoun"}]
+      - tokens: [{t: "His"}, {t: "yën"}, {t: "two,"}, {t: "and"}, {t: "wondreth"}, {t: "that"}, {t: "she"}, {t: "may"}]
+      - tokens: [{t: "In"}, {t: "pacience"}, {t: "suffre"}, {t: "al"}, {t: "this"}, {t: "array."}]
+      - tokens: [{t: "And"}, {t: "forth"}, {t: "he"}, {t: "gooth"}, {t: "with"}, {t: "drery"}, {t: "contenaunce,"}]
+      - tokens: [{t: "But"}, {t: "to"}, {t: "his"}, {t: "herte"}, {t: "it"}, {t: "was"}, {t: "ful"}, {t: "greet"}, {t: "plesaunce."}]
+  - id: "89"
+    title: "Part 4 · stanza 89"
+    first: 673
+    lines:
+      - tokens: [{t: "This"}, {t: "ugly"}, {t: "sergeant,"}, {t: "in"}, {t: "the"}, {t: "same"}, {t: "wyse"}]
+      - tokens: [{t: "That"}, {t: "he"}, {t: "hir"}, {t: "doghter"}, {t: "caughte,"}, {t: "right"}, {t: "so"}, {t: "he,"}]
+      - tokens: [{t: "Or"}, {t: "worse,", e: "+"}, {t: "if"}, {t: "men"}, {t: "worse"}, {t: "can"}, {t: "devyse,"}]
+      - tokens: [{t: "Hath"}, {t: "hent"}, {t: "hir"}, {t: "sone,", e: "-"}, {t: "that"}, {t: "ful"}, {t: "was"}, {t: "of"}, {t: "beautee."}]
+      - tokens: [{t: "And"}, {t: "ever", n: "/ɛvr/"}, {t: "in"}, {t: "oon"}, {t: "so"}, {t: "pacient"}, {t: "was"}, {t: "she,"}]
+      - tokens: [{t: "That"}, {t: "she"}, {t: "no"}, {t: "chere"}, {t: "made"}, {t: "of"}, {t: "hevinesse,"}]
+      - tokens: [{t: "But"}, {t: "kiste"}, {t: "hir"}, {t: "sone,"}, {t: "and"}, {t: "after"}, {t: "gan"}, {t: "it"}, {t: "blesse;"}]
+  - id: "90"
+    title: "Part 4 · stanza 90"
+    first: 680
+    lines:
+      - tokens: [{t: "Save", e: "-"}, {t: "this;"}, {t: "she"}, {t: "preyed"}, {t: "him"}, {t: "that,"}, {t: "if"}, {t: "he"}, {t: "mighte,"}]
+      - tokens: [{t: "Hir"}, {t: "litel"}, {t: "sone"}, {t: "he"}, {t: "wolde"}, {t: "in"}, {t: "erthe"}, {t: "grave,"}]
+      - tokens: [{t: "His"}, {t: "tendre"}, {t: "limes,"}, {t: "delicat"}, {t: "to"}, {t: "sighte,"}]
+      - tokens: [{t: "Fro"}, {t: "foules"}, {t: "and"}, {t: "fro"}, {t: "bestes"}, {t: "for"}, {t: "to"}, {t: "save."}]
+      - tokens: [{t: "But"}, {t: "she"}, {t: "non"}, {t: "answer"}, {t: "of"}, {t: "him"}, {t: "mighte"}, {t: "have.", n: "/ˈhaːv(ə)/"}]
+      - tokens: [{t: "He"}, {t: "wente"}, {t: "his"}, {t: "wey,"}, {t: "as"}, {t: "him"}, {t: "no-thing", n: "/nɔː.ˈθiŋg/"}, {t: "ne"}, {t: "roghte;"}]
+      - tokens: [{t: "But"}, {t: "to"}, {t: "Boloigne"}, {t: "he"}, {t: "tendrely"}, {t: "it"}, {t: "broghte."}]
+  - id: "91"
+    title: "Part 4 · stanza 91"
+    first: 687
+    lines:
+      - tokens: [{t: "This"}, {t: "markis"}, {t: "wondreth"}, {t: "ever"}, {t: "lenger", n: "/lɛŋgr/"}, {t: "the"}, {t: "more"}]
+      - tokens: [{t: "Up-on"}, {t: "hir"}, {t: "pacience,"}, {t: "and"}, {t: "if"}, {t: "that"}, {t: "he"}]
+      - tokens: [{t: "Ne"}, {t: "hadde"}, {t: "soothly"}, {t: "knowen"}, {t: "ther-bifore,"}]
+      - tokens: [{t: "That"}, {t: "parfitly"}, {t: "hir"}, {t: "children"}, {t: "lovede"}, {t: "she,"}]
+      - tokens: [{t: "He"}, {t: "wolde"}, {t: "have", e: "-"}, {t: "wend"}, {t: "that"}, {t: "of"}, {t: "som"}, {t: "subtiltee,"}]
+      - tokens: [{t: "And"}, {t: "of"}, {t: "malice", n: "/ma.ˈlis(ə)/"}, {t: "or"}, {t: "for"}, {t: "cruel", n: "/kriu.ˈɛl/"}, {t: "corage,"}]
+      - tokens: [{t: "That"}, {t: "she"}, {t: "had"}, {t: "suffred"}, {t: "this"}, {t: "with"}, {t: "sad"}, {t: "visage."}]
+  - id: "92"
+    title: "Part 4 · stanza 92"
+    first: 694
+    lines:
+      - tokens: [{t: "But"}, {t: "wel"}, {t: "he"}, {t: "knew"}, {t: "that"}, {t: "next"}, {t: "him-self,"}, {t: "certayn,"}]
+      - tokens: [{t: "She"}, {t: "loved", n: "/luvd/"}, {t: "hir"}, {t: "children"}, {t: "best"}, {t: "in"}, {t: "every"}, {t: "wyse."}]
+      - tokens: [{t: "But"}, {t: "now"}, {t: "of"}, {t: "wommen"}, {t: "wolde"}, {t: "I"}, {t: "axen"}, {t: "fayn,"}]
+      - tokens: [{t: "If"}, {t: "thise"}, {t: "assayes"}, {t: "mighte"}, {t: "nat"}, {t: "suffyse?"}]
+      - tokens: [{t: "What"}, {t: "coude"}, {t: "a"}, {t: "sturdy"}, {t: "housbond"}, {t: "more", e: "-"}, {t: "devyse"}]
+      - tokens: [{t: "To"}, {t: "preve"}, {t: "hir"}, {t: "wyfhod"}, {t: "and"}, {t: "hir"}, {t: "stedfastnesse,"}]
+      - tokens: [{t: "And"}, {t: "he"}, {t: "continuing", n: "/kun.ˈtin.wiŋg/"}, {t: "ever", n: "/ɛvr/"}, {t: "in"}, {t: "sturdinesse?"}]
+  - id: "93"
+    title: "Part 4 · stanza 93"
+    first: 701
+    lines:
+      - tokens: [{t: "But"}, {t: "ther"}, {t: "ben"}, {t: "folk"}, {t: "of"}, {t: "swich"}, {t: "condicioun,"}]
+      - tokens: [{t: "That,"}, {t: "whan"}, {t: "they"}, {t: "have"}, {t: "a"}, {t: "certein"}, {t: "purpos"}, {t: "take,"}]
+      - tokens: [{t: "They"}, {t: "can"}, {t: "nat"}, {t: "stinte"}, {t: "of"}, {t: "hir"}, {t: "entencioun,"}]
+      - tokens: [{t: "But,"}, {t: "right"}, {t: "as"}, {t: "they"}, {t: "were"}, {t: "bounden"}, {t: "to"}, {t: "a"}, {t: "stake,"}]
+      - tokens: [{t: "They"}, {t: "wol"}, {t: "nat"}, {t: "of"}, {t: "that"}, {t: "firste"}, {t: "purpos"}, {t: "slake."}]
+      - tokens: [{t: "Right"}, {t: "so"}, {t: "this"}, {t: "markis"}, {t: "fulliche"}, {t: "hath"}, {t: "purposed"}]
+      - tokens: [{t: "To"}, {t: "tempte"}, {t: "his"}, {t: "wyf,"}, {t: "as"}, {t: "he"}, {t: "was"}, {t: "first"}, {t: "disposed."}]
+  - id: "94"
+    title: "Part 4 · stanza 94"
+    first: 708
+    lines:
+      - tokens: [{t: "He"}, {t: "waiteth,"}, {t: "if"}, {t: "by"}, {t: "word"}, {t: "or"}, {t: "contenance"}]
+      - tokens: [{t: "That"}, {t: "she"}, {t: "to"}, {t: "him"}, {t: "was"}, {t: "changed"}, {t: "of"}, {t: "corage;"}]
+      - tokens: [{t: "But"}, {t: "never"}, {t: "coude"}, {t: "he"}, {t: "finde"}, {t: "variance;"}]
+      - tokens: [{t: "She"}, {t: "was"}, {t: "ay"}, {t: "oon"}, {t: "in"}, {t: "herte"}, {t: "and"}, {t: "in"}, {t: "visage;"}]
+      - tokens: [{t: "And"}, {t: "ay"}, {t: "the"}, {t: "forther"}, {t: "that"}, {t: "she"}, {t: "was"}, {t: "in"}, {t: "age,"}]
+      - tokens: [{t: "The"}, {t: "more"}, {t: "trewe,"}, {t: "if"}, {t: "that"}, {t: "it"}, {t: "were"}, {t: "possible,", n: "/pɔ.ˈsiːbl(ə)/"}]
+      - tokens: [{t: "She"}, {t: "was"}, {t: "to"}, {t: "him"}, {t: "in"}, {t: "love,"}, {t: "and"}, {t: "more", e: "-"}, {t: "penible."}]
+  - id: "95"
+    title: "Part 4 · stanza 95"
+    first: 715
+    lines:
+      - tokens: [{t: "For"}, {t: "which"}, {t: "it"}, {t: "semed"}, {t: "thus,"}, {t: "that"}, {t: "of"}, {t: "hem"}, {t: "two"}]
+      - tokens: [{t: "Ther"}, {t: "nas"}, {t: "but"}, {t: "o"}, {t: "wil;"}, {t: "for,"}, {t: "as"}, {t: "Walter"}, {t: "leste,"}]
+      - tokens: [{t: "The"}, {t: "same"}, {t: "lust"}, {t: "was"}, {t: "hir"}, {t: "plesance"}, {t: "also,"}]
+      - tokens: [{t: "And,"}, {t: "god"}, {t: "be"}, {t: "thanked,"}, {t: "al"}, {t: "fil"}, {t: "for"}, {t: "the"}, {t: "beste."}]
+      - tokens: [{t: "She"}, {t: "shewed"}, {t: "wel,"}, {t: "for"}, {t: "no"}, {t: "worldly"}, {t: "unreste"}]
+      - tokens: [{t: "A"}, {t: "wyf,"}, {t: "as"}, {t: "of"}, {t: "hir-self,"}, {t: "no-thing", n: "/nɔː.ˈθiŋg/"}, {t: "ne"}, {t: "sholde"}]
+      - tokens: [{t: "Wille"}, {t: "in"}, {t: "effect,"}, {t: "but"}, {t: "as"}, {t: "hir"}, {t: "housbond"}, {t: "wolde."}]
+  - id: "96"
+    title: "Part 4 · stanza 96"
+    first: 722
+    lines:
+      - tokens: [{t: "The"}, {t: "sclaundre"}, {t: "of"}, {t: "Walter"}, {t: "ofte"}, {t: "and"}, {t: "wyde"}, {t: "spradde,"}]
+      - tokens: [{t: "That"}, {t: "of"}, {t: "a"}, {t: "cruel"}, {t: "herte"}, {t: "he"}, {t: "wikkedly,"}]
+      - tokens: [{t: "For"}, {t: "he"}, {t: "a"}, {t: "povre"}, {t: "womman"}, {t: "wedded"}, {t: "hadde,"}]
+      - tokens: [{t: "Hath"}, {t: "mordred"}, {t: "bothe"}, {t: "his"}, {t: "children"}, {t: "prively."}]
+      - tokens: [{t: "Swich"}, {t: "murmur"}, {t: "was"}, {t: "among"}, {t: "hem"}, {t: "comunly.", n: "/ku.miun.ˈli/"}]
+      - tokens: [{t: "No"}, {t: "wonder"}, {t: "is,"}, {t: "for"}, {t: "to"}, {t: "the"}, {t: "peples"}, {t: "ere"}]
+      - tokens: [{t: "Ther"}, {t: "cam"}, {t: "no"}, {t: "word"}, {t: "but"}, {t: "that"}, {t: "they"}, {t: "mordred"}, {t: "were.", n: "/ˈwɛːr(ə)/"}]
+  - id: "97"
+    title: "Part 4 · stanza 97"
+    first: 729
+    lines:
+      - tokens: [{t: "For"}, {t: "which,"}, {t: "wher-as"}, {t: "his"}, {t: "peple"}, {t: "ther-bifore"}]
+      - tokens: [{t: "Had"}, {t: "loved", n: "/luvd/"}, {t: "him"}, {t: "wel,"}, {t: "the"}, {t: "sclaundre"}, {t: "of"}, {t: "his"}, {t: "diffame"}]
+      - tokens: [{t: "Made"}, {t: "hem"}, {t: "that"}, {t: "they"}, {t: "him"}, {t: "hatede"}, {t: "therfore;", n: "/ðɛːr.ˈfɔːr(ə)/"}]
+      - tokens: [{t: "To"}, {t: "been"}, {t: "a"}, {t: "mordrer"}, {t: "is"}, {t: "an"}, {t: "hateful"}, {t: "name."}]
+      - tokens: [{t: "But"}, {t: "natheles,"}, {t: "for"}, {t: "ernest"}, {t: "ne"}, {t: "for"}, {t: "game"}]
+      - tokens: [{t: "He"}, {t: "of"}, {t: "his"}, {t: "cruel"}, {t: "purpos"}, {t: "nolde"}, {t: "stente;"}]
+      - tokens: [{t: "To"}, {t: "tempte"}, {t: "his"}, {t: "wyf"}, {t: "was"}, {t: "set"}, {t: "al"}, {t: "his"}, {t: "entente."}]
+  - id: "98"
+    title: "Part 4 · stanza 98"
+    first: 736
+    lines:
+      - tokens: [{t: "Whan"}, {t: "that"}, {t: "his"}, {t: "doghter"}, {t: "twelf"}, {t: "yeer"}, {t: "was"}, {t: "of"}, {t: "age,"}]
+      - tokens: [{t: "He"}, {t: "to"}, {t: "the"}, {t: "court"}, {t: "of"}, {t: "Rome,"}, {t: "in"}, {t: "subtil"}, {t: "wyse"}]
+      - tokens: [{t: "Enformed"}, {t: "of"}, {t: "his"}, {t: "wil,"}, {t: "sente"}, {t: "his"}, {t: "message,"}]
+      - tokens: [{t: "Comaunding"}, {t: "hem"}, {t: "swiche"}, {t: "bulles"}, {t: "to"}, {t: "devyse"}]
+      - tokens: [{t: "As"}, {t: "to"}, {t: "his"}, {t: "cruel"}, {t: "purpos"}, {t: "may"}, {t: "suffyse,"}]
+      - tokens: [{t: "How"}, {t: "that"}, {t: "the"}, {t: "pope,"}, {t: "as"}, {t: "for"}, {t: "his"}, {t: "peples"}, {t: "reste,"}]
+      - tokens: [{t: "Bad"}, {t: "him"}, {t: "to"}, {t: "wedde"}, {t: "another,"}, {t: "if"}, {t: "him"}, {t: "leste."}]
+  - id: "99"
+    title: "Part 4 · stanza 99"
+    first: 743
+    lines:
+      - tokens: [{t: "I"}, {t: "seye,"}, {t: "he"}, {t: "bad"}, {t: "they"}, {t: "sholde"}, {t: "countrefete"}]
+      - tokens: [{t: "The"}, {t: "popes"}, {t: "bulles,"}, {t: "making"}, {t: "mencioun"}]
+      - tokens: [{t: "That"}, {t: "he"}, {t: "hath"}, {t: "leve", n: "/ˈlɛːv(ə)/"}, {t: "his"}, {t: "firste"}, {t: "wyf"}, {t: "to"}, {t: "lete,", n: "/ˈlɛːt(ə)/"}]
+      - tokens: [{t: "As"}, {t: "by"}, {t: "the"}, {t: "popes"}, {t: "dispensacioun,"}]
+      - tokens: [{t: "To"}, {t: "stinte"}, {t: "rancour"}, {t: "and"}, {t: "dissencioun"}]
+      - tokens: [{t: "Bitwixe"}, {t: "his"}, {t: "peple"}, {t: "and"}, {t: "him;"}, {t: "thus"}, {t: "seyde", e: "-"}, {t: "the"}, {t: "bulle,"}]
+      - tokens: [{t: "The"}, {t: "which"}, {t: "they"}, {t: "han"}, {t: "publiced"}, {t: "atte"}, {t: "fulle."}]
+  - id: "100"
+    title: "Part 4 · stanza 100"
+    first: 750
+    lines:
+      - tokens: [{t: "The"}, {t: "rude"}, {t: "peple,"}, {t: "as"}, {t: "it"}, {t: "no"}, {t: "wonder"}, {t: "is,"}]
+      - tokens: [{t: "Wenden"}, {t: "ful"}, {t: "wel"}, {t: "that"}, {t: "it"}, {t: "had"}, {t: "been"}, {t: "right"}, {t: "so;"}]
+      - tokens: [{t: "But"}, {t: "whan"}, {t: "thise"}, {t: "tydinges", n: "/ˈtiː.diŋgs/"}, {t: "cam"}, {t: "to"}, {t: "Grisildis,", n: "/gri.zil.ˈdis/"}]
+      - tokens: [{t: "I"}, {t: "deme"}, {t: "that"}, {t: "hir"}, {t: "herte"}, {t: "was"}, {t: "ful"}, {t: "wo."}]
+      - tokens: [{t: "But"}, {t: "she,"}, {t: "y-lyke"}, {t: "sad"}, {t: "for"}, {t: "evermo,"}]
+      - tokens: [{t: "Disposed"}, {t: "was,"}, {t: "this"}, {t: "humble"}, {t: "creature,"}]
+      - tokens: [{t: "Thadversitee"}, {t: "of"}, {t: "fortune", n: "/ˈfɔr.tiun/"}, {t: "al"}, {t: "tendure."}]
+  - id: "101"
+    title: "Part 4 · stanza 101"
+    first: 757
+    lines:
+      - tokens: [{t: "Abyding"}, {t: "ever", n: "/ɛvr/"}, {t: "his"}, {t: "lust"}, {t: "and"}, {t: "his"}, {t: "plesaunce,"}]
+      - tokens: [{t: "To"}, {t: "whom"}, {t: "that"}, {t: "she"}, {t: "was"}, {t: "yeven,"}, {t: "herte"}, {t: "and"}, {t: "al,"}]
+      - tokens: [{t: "As"}, {t: "to"}, {t: "hir"}, {t: "verray"}, {t: "worldly"}, {t: "suffisaunce;"}]
+      - tokens: [{t: "But"}, {t: "shortly"}, {t: "if"}, {t: "this"}, {t: "storie", n: "/ˈstɔːrj(ə)/"}, {t: "I"}, {t: "tellen"}, {t: "shal,"}]
+      - tokens: [{t: "This"}, {t: "markis"}, {t: "writen"}, {t: "hath"}, {t: "in"}, {t: "special"}]
+      - tokens: [{t: "A"}, {t: "lettre"}, {t: "in"}, {t: "which"}, {t: "he"}, {t: "sheweth"}, {t: "his"}, {t: "entente,"}]
+      - tokens: [{t: "And"}, {t: "secrely"}, {t: "he"}, {t: "to"}, {t: "Boloigne"}, {t: "it"}, {t: "sente."}]
+  - id: "102"
+    title: "Part 4 · stanza 102"
+    first: 764
+    lines:
+      - tokens: [{t: "To"}, {t: "the", m: 0}, {t: "erl"}, {t: "of"}, {t: "Panik,"}, {t: "which"}, {t: "that"}, {t: "hadde"}, {t: "tho"}]
+      - tokens: [{t: "Wedded"}, {t: "his"}, {t: "suster,"}, {t: "preyde"}, {t: "he"}, {t: "specially"}]
+      - tokens: [{t: "To"}, {t: "bringen"}, {t: "hoom"}, {t: "agayn"}, {t: "his"}, {t: "children"}, {t: "two"}]
+      - tokens: [{t: "In"}, {t: "honurable"}, {t: "estaat"}, {t: "al"}, {t: "openly."}]
+      - tokens: [{t: "But"}, {t: "o"}, {t: "thing"}, {t: "he"}, {t: "him"}, {t: "preyede"}, {t: "outerly,"}]
+      - tokens: [{t: "That"}, {t: "he"}, {t: "to"}, {t: "no"}, {t: "wight,"}, {t: "though"}, {t: "men"}, {t: "wolde"}, {t: "enquere,"}]
+      - tokens: [{t: "Sholde"}, {t: "nat"}, {t: "telle,", e: "-"}, {t: "whos"}, {t: "children"}, {t: "that"}, {t: "they"}, {t: "were,", n: "/ˈwɛːr(ə)/"}]
+  - id: "103"
+    title: "Part 4 · stanza 103"
+    first: 771
+    lines:
+      - tokens: [{t: "But"}, {t: "seye,", e: "-"}, {t: "the"}, {t: "mayden"}, {t: "sholde"}, {t: "y-wedded"}, {t: "be"}]
+      - tokens: [{t: "Un-to"}, {t: "the"}, {t: "markis"}, {t: "of"}, {t: "Saluce"}, {t: "anon."}]
+      - tokens: [{t: "And"}, {t: "as"}, {t: "this"}, {t: "erl"}, {t: "was"}, {t: "preyed,"}, {t: "so"}, {t: "dide"}, {t: "he;"}]
+      - tokens: [{t: "For"}, {t: "at"}, {t: "day"}, {t: "set"}, {t: "he"}, {t: "on"}, {t: "his"}, {t: "wey"}, {t: "is"}, {t: "goon"}]
+      - tokens: [{t: "Toward"}, {t: "Saluce,"}, {t: "and"}, {t: "lordes"}, {t: "many"}, {t: "oon,"}]
+      - tokens: [{t: "In"}, {t: "riche"}, {t: "array,"}, {t: "this"}, {t: "mayden"}, {t: "for"}, {t: "to"}, {t: "gyde;"}]
+      - tokens: [{t: "Hir"}, {t: "yonge"}, {t: "brother"}, {t: "ryding"}, {t: "hir"}, {t: "bisyde."}]
+  - id: "104"
+    title: "Part 4 · stanza 104"
+    first: 778
+    lines:
+      - tokens: [{t: "Arrayed"}, {t: "was"}, {t: "toward", n: "/toː.ˈward/"}, {t: "hir"}, {t: "mariage"}]
+      - tokens: [{t: "This"}, {t: "fresshe"}, {t: "mayde,"}, {t: "ful"}, {t: "of"}, {t: "gemmes"}, {t: "clere;", n: "/ˈkleːr(ə)/"}]
+      - tokens: [{t: "Hir"}, {t: "brother,"}, {t: "which"}, {t: "that"}, {t: "seven", n: "/sɛvn/"}, {t: "yeer"}, {t: "was"}, {t: "of"}, {t: "age,"}]
+      - tokens: [{t: "Arrayed"}, {t: "eek"}, {t: "ful"}, {t: "fresh"}, {t: "in"}, {t: "his"}, {t: "manere."}]
+      - tokens: [{t: "And"}, {t: "thus"}, {t: "in"}, {t: "greet"}, {t: "noblesse"}, {t: "and"}, {t: "with"}, {t: "glad"}, {t: "chere,"}]
+      - tokens: [{t: "Toward"}, {t: "Saluces"}, {t: "shaping"}, {t: "hir"}, {t: "Iourney,"}]
+      - tokens: [{t: "Fro"}, {t: "day"}, {t: "to"}, {t: "day"}, {t: "they"}, {t: "ryden"}, {t: "in"}, {t: "hir"}, {t: "wey."}]
+  - id: "105"
+    title: "Part 5 · stanza 105"
+    first: 785
+    lines:
+      - tokens: [{t: "Among"}, {t: "al"}, {t: "this,"}, {t: "after"}, {t: "his"}, {t: "wikke"}, {t: "usage,"}]
+      - tokens: [{t: "This"}, {t: "markis,"}, {t: "yet"}, {t: "his"}, {t: "wyf"}, {t: "to"}, {t: "tempte"}, {t: "more"}]
+      - tokens: [{t: "To"}, {t: "the", m: 0}, {t: "uttereste"}, {t: "preve"}, {t: "of"}, {t: "hir"}, {t: "corage,"}]
+      - tokens: [{t: "Fully"}, {t: "to"}, {t: "han"}, {t: "experience"}, {t: "and"}, {t: "lore"}]
+      - tokens: [{t: "If"}, {t: "that"}, {t: "she"}, {t: "were"}, {t: "as"}, {t: "stedfast"}, {t: "as"}, {t: "bifore,"}]
+      - tokens: [{t: "He"}, {t: "on"}, {t: "a"}, {t: "day"}, {t: "in"}, {t: "open"}, {t: "audience"}]
+      - tokens: [{t: "Ful"}, {t: "boistously"}, {t: "hath"}, {t: "seyd"}, {t: "hir"}, {t: "this"}, {t: "sentence:"}]
+  - id: "106"
+    title: "Part 5 · stanza 106"
+    first: 792
+    lines:
+      - tokens: [{t: "'Certes,"}, {t: "Grisilde,"}, {t: "I"}, {t: "hadde"}, {t: "y-nough"}, {t: "plesaunce"}]
+      - tokens: [{t: "To"}, {t: "han"}, {t: "yow"}, {t: "to"}, {t: "my"}, {t: "wyf"}, {t: "for"}, {t: "your"}, {t: "goodnesse,", n: "/goːd.ˈnɛs(ə)/"}]
+      - tokens: [{t: "As"}, {t: "for"}, {t: "your"}, {t: "trouthe"}, {t: "and"}, {t: "for"}, {t: "your"}, {t: "obeisaunce,"}]
+      - tokens: [{t: "Nought"}, {t: "for"}, {t: "your"}, {t: "linage"}, {t: "ne"}, {t: "for"}, {t: "your"}, {t: "richesse;"}]
+      - tokens: [{t: "But"}, {t: "now"}, {t: "knowe"}, {t: "I"}, {t: "in"}, {t: "verray"}, {t: "soothfastnesse"}]
+      - tokens: [{t: "That"}, {t: "in"}, {t: "gret"}, {t: "lordshipe,"}, {t: "if"}, {t: "I"}, {t: "wel"}, {t: "avyse,"}]
+      - tokens: [{t: "Ther"}, {t: "is"}, {t: "gret"}, {t: "servitute"}, {t: "in"}, {t: "sondry"}, {t: "wyse."}]
+  - id: "107"
+    title: "Part 5 · stanza 107"
+    first: 799
+    lines:
+      - tokens: [{t: "I"}, {t: "may"}, {t: "nat"}, {t: "don"}, {t: "as"}, {t: "every"}, {t: "plowman"}, {t: "may;"}]
+      - tokens: [{t: "My"}, {t: "peple"}, {t: "me"}, {t: "constreyneth"}, {t: "for"}, {t: "to"}, {t: "take"}]
+      - tokens: [{t: "Another"}, {t: "wyf,"}, {t: "and"}, {t: "cryen"}, {t: "day"}, {t: "by"}, {t: "day;"}]
+      - tokens: [{t: "And"}, {t: "eek"}, {t: "the"}, {t: "pope,"}, {t: "rancour"}, {t: "for"}, {t: "to"}, {t: "slake,"}]
+      - tokens: [{t: "Consenteth"}, {t: "it,"}, {t: "that"}, {t: "dar"}, {t: "I"}, {t: "undertake;"}]
+      - tokens: [{t: "And"}, {t: "treweliche", e: "-"}, {t: "thus"}, {t: "muche"}, {t: "I"}, {t: "wol"}, {t: "yow"}, {t: "seye,"}]
+      - tokens: [{t: "My"}, {t: "newe"}, {t: "wyf"}, {t: "is"}, {t: "coming"}, {t: "by"}, {t: "the"}, {t: "weye."}]
+  - id: "108"
+    title: "Part 5 · stanza 108"
+    first: 806
+    lines:
+      - tokens: [{t: "Be"}, {t: "strong"}, {t: "of"}, {t: "herte,"}, {t: "and"}, {t: "voyde"}, {t: "anon"}, {t: "hir"}, {t: "place,"}]
+      - tokens: [{t: "And"}, {t: "thilke"}, {t: "dower"}, {t: "that"}, {t: "ye"}, {t: "broghten"}, {t: "me"}]
+      - tokens: [{t: "Tak"}, {t: "it"}, {t: "agayn,"}, {t: "I"}, {t: "graunte"}, {t: "it"}, {t: "of"}, {t: "my"}, {t: "grace;"}]
+      - tokens: [{t: "Retourneth"}, {t: "to"}, {t: "your"}, {t: "fadres"}, {t: "hous,'"}, {t: "quod"}, {t: "he;"}]
+      - tokens: [{t: "'No"}, {t: "man"}, {t: "may"}, {t: "alwey", n: "/ˈal.wai/"}, {t: "han"}, {t: "prosperitee;"}]
+      - tokens: [{t: "With"}, {t: "evene"}, {t: "herte"}, {t: "I"}, {t: "rede"}, {t: "yow"}, {t: "tendure"}]
+      - tokens: [{t: "The"}, {t: "strook"}, {t: "of"}, {t: "fortune", n: "/ˈfɔr.tiun/"}, {t: "or"}, {t: "of"}, {t: "aventure.'", n: "/a.vɛn.ˈtiur(ə)/"}]
+  - id: "109"
+    title: "Part 5 · stanza 109"
+    first: 813
+    lines:
+      - tokens: [{t: "And"}, {t: "she"}, {t: "answerde"}, {t: "agayn"}, {t: "in"}, {t: "pacience,"}]
+      - tokens: [{t: "'My"}, {t: "lord,'"}, {t: "quod"}, {t: "she,"}, {t: "'I"}, {t: "woot,"}, {t: "and"}, {t: "wiste"}, {t: "alway"}]
+      - tokens: [{t: "How"}, {t: "that"}, {t: "bitwixen"}, {t: "your"}, {t: "magnificence"}]
+      - tokens: [{t: "And"}, {t: "my"}, {t: "poverte"}, {t: "no"}, {t: "wight"}, {t: "can"}, {t: "ne"}, {t: "may"}]
+      - tokens: [{t: "Maken"}, {t: "comparison;"}, {t: "it"}, {t: "is"}, {t: "no"}, {t: "nay."}]
+      - tokens: [{t: "I"}, {t: "ne"}, {t: "heeld"}, {t: "me"}, {t: "never", n: "/nɛvr/"}, {t: "digne"}, {t: "in"}, {t: "no"}, {t: "manere"}]
+      - tokens: [{t: "To"}, {t: "be"}, {t: "your"}, {t: "wyf,"}, {t: "no,"}, {t: "ne"}, {t: "your"}, {t: "chamberere.", n: "/tʃaːm.bə.ˈreːr(ə)/"}]
+  - id: "110"
+    title: "Part 5 · stanza 110"
+    first: 820
+    lines:
+      - tokens: [{t: "And"}, {t: "in"}, {t: "this"}, {t: "hous,"}, {t: "ther"}, {t: "ye"}, {t: "me"}, {t: "lady"}, {t: "made—"}]
+      - tokens: [{t: "The"}, {t: "heighe"}, {t: "god"}, {t: "take"}, {t: "I"}, {t: "for"}, {t: "my"}, {t: "witnesse,"}]
+      - tokens: [{t: "And"}, {t: "also", n: "/ˈal.sɔː/"}, {t: "wisly"}, {t: "he"}, {t: "my"}, {t: "soule"}, {t: "glade—"}]
+      - tokens: [{t: "I"}, {t: "never"}, {t: "heeld"}, {t: "me"}, {t: "lady"}, {t: "ne"}, {t: "maistresse,"}]
+      - tokens: [{t: "But"}, {t: "humble"}, {t: "servant"}, {t: "to"}, {t: "your"}, {t: "worthinesse,"}]
+      - tokens: [{t: "And"}, {t: "ever"}, {t: "shal,"}, {t: "whyl"}, {t: "that"}, {t: "my"}, {t: "lyf"}, {t: "may"}, {t: "dure,"}]
+      - tokens: [{t: "Aboven"}, {t: "every"}, {t: "worldly"}, {t: "creature."}]
+  - id: "111"
+    title: "Part 5 · stanza 111"
+    first: 827
+    lines:
+      - tokens: [{t: "That"}, {t: "ye"}, {t: "so"}, {t: "longe"}, {t: "of"}, {t: "your"}, {t: "benignitee"}]
+      - tokens: [{t: "Han"}, {t: "holden"}, {t: "me"}, {t: "in"}, {t: "honour", n: "/ˈɔ.nuːr/"}, {t: "and"}, {t: "nobleye,"}]
+      - tokens: [{t: "Wher-as"}, {t: "I"}, {t: "was"}, {t: "noght"}, {t: "worthy"}, {t: "for"}, {t: "to"}, {t: "be,"}]
+      - tokens: [{t: "That"}, {t: "thonke"}, {t: "I"}, {t: "god"}, {t: "and"}, {t: "yow,"}, {t: "to"}, {t: "whom"}, {t: "I"}, {t: "preye"}]
+      - tokens: [{t: "Foryelde"}, {t: "it"}, {t: "yow;"}, {t: "there"}, {t: "is"}, {t: "na-more", e: "-"}, {t: "to"}, {t: "seye."}]
+      - tokens: [{t: "Un-to"}, {t: "my"}, {t: "fader"}, {t: "gladly"}, {t: "wol"}, {t: "I"}, {t: "wende,"}]
+      - tokens: [{t: "And"}, {t: "with"}, {t: "him"}, {t: "dwelle"}, {t: "un-to"}, {t: "my"}, {t: "lyves"}, {t: "ende."}]
+  - id: "112"
+    title: "Part 5 · stanza 112"
+    first: 834
+    lines:
+      - tokens: [{t: "Ther"}, {t: "I"}, {t: "was"}, {t: "fostred"}, {t: "of"}, {t: "a"}, {t: "child"}, {t: "ful"}, {t: "smal,"}]
+      - tokens: [{t: "Til"}, {t: "I"}, {t: "be"}, {t: "deed,"}, {t: "my"}, {t: "lyf"}, {t: "ther"}, {t: "wol"}, {t: "I"}, {t: "lede"}]
+      - tokens: [{t: "A"}, {t: "widwe"}, {t: "clene,"}, {t: "in"}, {t: "body,"}, {t: "herte,"}, {t: "and"}, {t: "al."}]
+      - tokens: [{t: "For"}, {t: "sith"}, {t: "I"}, {t: "yaf"}, {t: "to"}, {t: "yow"}, {t: "my"}, {t: "maydenhede,", n: "/ˈmai.dən.hɛːd(ə)/"}]
+      - tokens: [{t: "And"}, {t: "am"}, {t: "your"}, {t: "trewe"}, {t: "wyf,"}, {t: "it"}, {t: "is"}, {t: "no"}, {t: "drede,", n: "/ˈdrɛːd(ə)/"}]
+      - tokens: [{t: "God"}, {t: "shilde"}, {t: "swich"}, {t: "a"}, {t: "lordes"}, {t: "wyf"}, {t: "to"}, {t: "take"}]
+      - tokens: [{t: "Another"}, {t: "man"}, {t: "to"}, {t: "housbonde"}, {t: "or"}, {t: "to"}, {t: "make."}]
+  - id: "113"
+    title: "Part 5 · stanza 113"
+    first: 841
+    lines:
+      - tokens: [{t: "And"}, {t: "of"}, {t: "your"}, {t: "newe"}, {t: "wyf,"}, {t: "god"}, {t: "of"}, {t: "his"}, {t: "grace"}]
+      - tokens: [{t: "So"}, {t: "graunte"}, {t: "yow"}, {t: "wele"}, {t: "and"}, {t: "prosperitee:"}]
+      - tokens: [{t: "For"}, {t: "I"}, {t: "wol"}, {t: "gladly"}, {t: "yelden"}, {t: "hir"}, {t: "my"}, {t: "place,"}]
+      - tokens: [{t: "In"}, {t: "which"}, {t: "that"}, {t: "I"}, {t: "was"}, {t: "blisful"}, {t: "wont"}, {t: "to"}, {t: "be,"}]
+      - tokens: [{t: "For"}, {t: "sith"}, {t: "it"}, {t: "lyketh"}, {t: "yow,"}, {t: "my"}, {t: "lord,'"}, {t: "quod"}, {t: "she,"}]
+      - tokens: [{t: "'That"}, {t: "whylom"}, {t: "weren"}, {t: "al"}, {t: "myn"}, {t: "hertes"}, {t: "reste,"}]
+      - tokens: [{t: "That"}, {t: "I"}, {t: "shal"}, {t: "goon,"}, {t: "I"}, {t: "wol"}, {t: "gon"}, {t: "whan"}, {t: "yow"}, {t: "leste."}]
+  - id: "114"
+    title: "Part 5 · stanza 114"
+    first: 848
+    lines:
+      - tokens: [{t: "But"}, {t: "ther-as", n: "/ˈðɛːr.as/"}, {t: "ye"}, {t: "me"}, {t: "profre"}, {t: "swich"}, {t: "dowaire"}]
+      - tokens: [{t: "As"}, {t: "I"}, {t: "first"}, {t: "broghte,"}, {t: "it"}, {t: "is"}, {t: "wel"}, {t: "in"}, {t: "my"}, {t: "minde"}]
+      - tokens: [{t: "It"}, {t: "were"}, {t: "my"}, {t: "wrecched"}, {t: "clothes,"}, {t: "no-thing"}, {t: "faire,"}]
+      - tokens: [{t: "The"}, {t: "which"}, {t: "to"}, {t: "me"}, {t: "were"}, {t: "hard"}, {t: "now"}, {t: "for"}, {t: "to"}, {t: "finde."}]
+      - tokens: [{t: "O"}, {t: "gode"}, {t: "god!"}, {t: "how"}, {t: "gentil"}, {t: "and"}, {t: "how"}, {t: "kinde"}]
+      - tokens: [{t: "Ye"}, {t: "semed"}, {t: "by"}, {t: "your"}, {t: "speche"}, {t: "and"}, {t: "your"}, {t: "visage"}]
+      - tokens: [{t: "The"}, {t: "day"}, {t: "that"}, {t: "maked"}, {t: "was"}, {t: "our"}, {t: "mariage!"}]
+  - id: "115"
+    title: "Part 5 · stanza 115"
+    first: 855
+    lines:
+      - tokens: [{t: "But"}, {t: "sooth"}, {t: "is"}, {t: "seyd,"}, {t: "algate", n: "/al.ˈgaːt(ə)/"}, {t: "I"}, {t: "finde"}, {t: "it"}, {t: "trewe—"}]
+      - tokens: [{t: "For"}, {t: "in"}, {t: "effect"}, {t: "it"}, {t: "preved"}, {t: "is"}, {t: "on"}, {t: "me—"}]
+      - tokens: [{t: "Love"}, {t: "is"}, {t: "noght"}, {t: "old"}, {t: "as"}, {t: "whan"}, {t: "that"}, {t: "it"}, {t: "is"}, {t: "newe."}]
+      - tokens: [{t: "But"}, {t: "certes,"}, {t: "lord,"}, {t: "for"}, {t: "noon"}, {t: "adversitee,"}]
+      - tokens: [{t: "To"}, {t: "dyen"}, {t: "in"}, {t: "the"}, {t: "cas,"}, {t: "it"}, {t: "shal"}, {t: "nat"}, {t: "be"}]
+      - tokens: [{t: "That"}, {t: "ever", n: "/ɛvr/"}, {t: "in"}, {t: "word"}, {t: "or"}, {t: "werk"}, {t: "I"}, {t: "shal"}, {t: "repente"}]
+      - tokens: [{t: "That"}, {t: "I"}, {t: "yow"}, {t: "yaf"}, {t: "myn"}, {t: "herte"}, {t: "in"}, {t: "hool"}, {t: "entente."}]
+  - id: "116"
+    title: "Part 5 · stanza 116"
+    first: 862
+    lines:
+      - tokens: [{t: "My"}, {t: "lord,"}, {t: "ye"}, {t: "woot"}, {t: "that,"}, {t: "in"}, {t: "my"}, {t: "fadres"}, {t: "place,"}]
+      - tokens: [{t: "Ye"}, {t: "dede", n: "/dɛd/"}, {t: "me"}, {t: "strepe"}, {t: "out"}, {t: "of"}, {t: "my"}, {t: "povre"}, {t: "wede,", n: "/ˈweːd(ə)/"}]
+      - tokens: [{t: "And"}, {t: "richely"}, {t: "me"}, {t: "cladden,"}, {t: "of"}, {t: "your"}, {t: "grace."}]
+      - tokens: [{t: "To"}, {t: "yow"}, {t: "broghte"}, {t: "I"}, {t: "noght"}, {t: "elles,"}, {t: "out"}, {t: "of"}, {t: "drede,"}]
+      - tokens: [{t: "But"}, {t: "feyth"}, {t: "and"}, {t: "nakednesse"}, {t: "and"}, {t: "maydenhede."}]
+      - tokens: [{t: "And"}, {t: "here"}, {t: "agayn"}, {t: "my"}, {t: "clothing"}, {t: "I"}, {t: "restore,"}]
+      - tokens: [{t: "And"}, {t: "eek"}, {t: "my"}, {t: "wedding-ring,"}, {t: "for"}, {t: "evermore."}]
+  - id: "117"
+    title: "Part 5 · stanza 117"
+    first: 869
+    lines:
+      - tokens: [{t: "The"}, {t: "remenant", n: "/ˈrɛm.nant/"}, {t: "of"}, {t: "your"}, {t: "Iewels"}, {t: "redy"}, {t: "be"}]
+      - tokens: [{t: "In-with"}, {t: "your"}, {t: "chambre,"}, {t: "dar"}, {t: "I"}, {t: "saufly"}, {t: "sayn;"}]
+      - tokens: [{t: "Naked"}, {t: "out"}, {t: "of"}, {t: "my"}, {t: "fadres"}, {t: "hous,'"}, {t: "quod"}, {t: "she,"}]
+      - tokens: [{t: "'I"}, {t: "cam,"}, {t: "and"}, {t: "naked"}, {t: "moot"}, {t: "I"}, {t: "turne"}, {t: "agayn."}]
+      - tokens: [{t: "Al"}, {t: "your"}, {t: "plesaunce"}, {t: "wol"}, {t: "I"}, {t: "folwen"}, {t: "fayn;"}]
+      - tokens: [{t: "But"}, {t: "yet"}, {t: "I"}, {t: "hope"}, {t: "it"}, {t: "be"}, {t: "nat"}, {t: "your"}, {t: "entente"}]
+      - tokens: [{t: "That"}, {t: "I"}, {t: "smoklees"}, {t: "out"}, {t: "of"}, {t: "your"}, {t: "paleys"}, {t: "wente."}]
+  - id: "118"
+    title: "Part 5 · stanza 118"
+    first: 876
+    lines:
+      - tokens: [{t: "Ye"}, {t: "coude", e: "-"}, {t: "nat"}, {t: "doon"}, {t: "so"}, {t: "dishoneste"}, {t: "a"}, {t: "thing,"}]
+      - tokens: [{t: "That"}, {t: "thilke"}, {t: "wombe"}, {t: "in"}, {t: "which"}, {t: "your"}, {t: "children"}, {t: "leye"}]
+      - tokens: [{t: "Sholde,"}, {t: "biforn"}, {t: "the"}, {t: "peple,", e: "+"}, {t: "in"}, {t: "my"}, {t: "walking,"}]
+      - tokens: [{t: "Be"}, {t: "seyn"}, {t: "al"}, {t: "bare;"}, {t: "wherfor", n: "/ˈʍɛːr.fɔr/"}, {t: "I"}, {t: "yow"}, {t: "preye,"}]
+      - tokens: [{t: "Lat"}, {t: "me"}, {t: "nat"}, {t: "lyk"}, {t: "a"}, {t: "worm"}, {t: "go"}, {t: "by"}, {t: "the"}, {t: "weye."}]
+      - tokens: [{t: "Remembre"}, {t: "yow,"}, {t: "myn"}, {t: "owene"}, {t: "lord"}, {t: "so"}, {t: "dere,"}]
+      - tokens: [{t: "I"}, {t: "was"}, {t: "your"}, {t: "wyf,"}, {t: "thogh"}, {t: "I"}, {t: "unworthy"}, {t: "were.", n: "/ˈweːr(ə)/"}]
+  - id: "119"
+    title: "Part 5 · stanza 119"
+    first: 883
+    lines:
+      - tokens: [{t: "Wherfor,"}, {t: "in"}, {t: "guerdon"}, {t: "of"}, {t: "my"}, {t: "maydenhede,"}]
+      - tokens: [{t: "Which"}, {t: "that"}, {t: "I"}, {t: "broghte,"}, {t: "and"}, {t: "noght"}, {t: "agayn"}, {t: "I"}, {t: "bere,"}]
+      - tokens: [{t: "As"}, {t: "voucheth"}, {t: "sauf"}, {t: "to"}, {t: "yeve", e: "-"}, {t: "me,"}, {t: "to"}, {t: "my"}, {t: "mede,", n: "/ˈmeːd(ə)/"}]
+      - tokens: [{t: "But"}, {t: "swich"}, {t: "a"}, {t: "smok"}, {t: "as"}, {t: "I"}, {t: "was"}, {t: "wont"}, {t: "to"}, {t: "were,", n: "/ˈwɛːr(ə)/"}]
+      - tokens: [{t: "That"}, {t: "I"}, {t: "therwith"}, {t: "may"}, {t: "wrye", e: "-"}, {t: "the"}, {t: "wombe"}, {t: "of"}, {t: "here", n: "/ˈhɛːr(ə)/"}]
+      - tokens: [{t: "That"}, {t: "was"}, {t: "your"}, {t: "wyf;"}, {t: "and"}, {t: "heer", n: "/heːr/"}, {t: "take"}, {t: "I"}, {t: "my"}, {t: "leve", n: "/ˈleːv(ə)/"}]
+      - tokens: [{t: "Of"}, {t: "yow,"}, {t: "myn"}, {t: "owene"}, {t: "lord,"}, {t: "lest"}, {t: "I"}, {t: "yow"}, {t: "greve.'"}]
+  - id: "120"
+    title: "Part 5 · stanza 120"
+    first: 890
+    lines:
+      - tokens: [{t: "'The"}, {t: "smok,'"}, {t: "quod"}, {t: "he,"}, {t: "'that"}, {t: "thou"}, {t: "hast"}, {t: "on"}, {t: "thy"}, {t: "bak,"}]
+      - tokens: [{t: "Lat"}, {t: "it"}, {t: "be"}, {t: "stille,"}, {t: "and"}, {t: "ber"}, {t: "it"}, {t: "forth"}, {t: "with"}, {t: "thee.'"}]
+      - tokens: [{t: "But"}, {t: "wel"}, {t: "unnethes"}, {t: "thilke"}, {t: "word"}, {t: "he"}, {t: "spak,"}]
+      - tokens: [{t: "But"}, {t: "wente", e: "+"}, {t: "his"}, {t: "wey"}, {t: "for"}, {t: "rewthe"}, {t: "and"}, {t: "for"}, {t: "pitee."}]
+      - tokens: [{t: "Biforn"}, {t: "the"}, {t: "folk"}, {t: "hir-selven"}, {t: "strepeth"}, {t: "she,"}]
+      - tokens: [{t: "And"}, {t: "in"}, {t: "hir"}, {t: "smok,"}, {t: "with"}, {t: "heed"}, {t: "and"}, {t: "foot"}, {t: "al"}, {t: "bare,"}]
+      - tokens: [{t: "Toward"}, {t: "hir"}, {t: "fader"}, {t: "hous"}, {t: "forth"}, {t: "is"}, {t: "she"}, {t: "fare."}]
+  - id: "121"
+    title: "Part 5 · stanza 121"
+    first: 897
+    lines:
+      - tokens: [{t: "The"}, {t: "folk"}, {t: "hir"}, {t: "folwe"}, {t: "wepinge"}, {t: "in"}, {t: "hir"}, {t: "weye,"}]
+      - tokens: [{t: "And"}, {t: "fortune", n: "/ˈfɔr.tiun/"}, {t: "ay"}, {t: "they"}, {t: "cursen"}, {t: "as"}, {t: "they"}, {t: "goon;"}]
+      - tokens: [{t: "But"}, {t: "she"}, {t: "fro"}, {t: "weping"}, {t: "kepte"}, {t: "hir"}, {t: "yën"}, {t: "dreye,"}]
+      - tokens: [{t: "Ne"}, {t: "in"}, {t: "this"}, {t: "tyme"}, {t: "word"}, {t: "ne"}, {t: "spak"}, {t: "she"}, {t: "noon."}]
+      - tokens: [{t: "Hir"}, {t: "fader,"}, {t: "that"}, {t: "this"}, {t: "tyding"}, {t: "herde"}, {t: "anoon,"}]
+      - tokens: [{t: "Curseth"}, {t: "the"}, {t: "day"}, {t: "and"}, {t: "tyme"}, {t: "that"}, {t: "nature", n: "/naː.ˈtiur(ə)/"}]
+      - tokens: [{t: "Shoop"}, {t: "him"}, {t: "to"}, {t: "been"}, {t: "a"}, {t: "lyves"}, {t: "creature."}]
+  - id: "122"
+    title: "Part 5 · stanza 122"
+    first: 904
+    lines:
+      - tokens: [{t: "For"}, {t: "out"}, {t: "of"}, {t: "doute", e: "-"}, {t: "this"}, {t: "olde"}, {t: "povre"}, {t: "man"}]
+      - tokens: [{t: "Was"}, {t: "ever", n: "/ɛvr/"}, {t: "in"}, {t: "suspect", n: "/ˈsus.pɛkt/"}, {t: "of"}, {t: "hir"}, {t: "mariage;"}]
+      - tokens: [{t: "For"}, {t: "ever", n: "/ɛvr/"}, {t: "he"}, {t: "demed,"}, {t: "sith"}, {t: "that"}, {t: "it"}, {t: "bigan,"}]
+      - tokens: [{t: "That"}, {t: "whan"}, {t: "the"}, {t: "lord"}, {t: "fulfild"}, {t: "had"}, {t: "his"}, {t: "corage,"}]
+      - tokens: [{t: "Him"}, {t: "wolde"}, {t: "thinke"}, {t: "it"}, {t: "were"}, {t: "a"}, {t: "disparage"}]
+      - tokens: [{t: "To"}, {t: "his"}, {t: "estaat"}, {t: "so"}, {t: "lowe"}, {t: "for"}, {t: "talighte,"}]
+      - tokens: [{t: "And"}, {t: "voyden"}, {t: "hir"}, {t: "as"}, {t: "sone", n: "/ˈsoːn(ə)/"}, {t: "as"}, {t: "ever", n: "/ɛvr/"}, {t: "he"}, {t: "mighte."}]
+  - id: "123"
+    title: "Part 5 · stanza 123"
+    first: 911
+    lines:
+      - tokens: [{t: "Agayns"}, {t: "his"}, {t: "doghter"}, {t: "hastilich"}, {t: "goth"}, {t: "he,"}]
+      - tokens: [{t: "For"}, {t: "he"}, {t: "by"}, {t: "noyse"}, {t: "of"}, {t: "folk"}, {t: "knew"}, {t: "hir"}, {t: "cominge,", n: "/ku.ˈmiŋg(ə)/"}]
+      - tokens: [{t: "And"}, {t: "with"}, {t: "hir"}, {t: "olde"}, {t: "cote,"}, {t: "as"}, {t: "it"}, {t: "mighte", e: "-"}, {t: "be,"}]
+      - tokens: [{t: "He"}, {t: "covered"}, {t: "hir,"}, {t: "ful"}, {t: "sorwefully"}, {t: "wepinge;", n: "/weː.ˈpiŋg(ə)/"}]
+      - tokens: [{t: "But"}, {t: "on"}, {t: "hir"}, {t: "body"}, {t: "mighte"}, {t: "he"}, {t: "it"}, {t: "nat"}, {t: "bringe."}]
+      - tokens: [{t: "For"}, {t: "rude"}, {t: "was"}, {t: "the"}, {t: "cloth,"}, {t: "and"}, {t: "more"}, {t: "of"}, {t: "age"}]
+      - tokens: [{t: "By"}, {t: "dayes"}, {t: "fele", e: "-"}, {t: "than"}, {t: "at"}, {t: "hir"}, {t: "mariage."}]
+  - id: "124"
+    title: "Part 5 · stanza 124"
+    first: 918
+    lines:
+      - tokens: [{t: "Thus"}, {t: "with"}, {t: "hir"}, {t: "fader,"}, {t: "for"}, {t: "a"}, {t: "certeyn", n: "/ˈsɛr.tain/"}, {t: "space,"}]
+      - tokens: [{t: "Dwelleth"}, {t: "this"}, {t: "flour"}, {t: "of"}, {t: "wyfly"}, {t: "pacience,"}]
+      - tokens: [{t: "That"}, {t: "neither"}, {t: "by"}, {t: "hir"}, {t: "wordes"}, {t: "ne"}, {t: "hir"}, {t: "face"}]
+      - tokens: [{t: "Biforn"}, {t: "the"}, {t: "folk,"}, {t: "ne"}, {t: "eek"}, {t: "in"}, {t: "hir"}, {t: "absence,"}]
+      - tokens: [{t: "Ne"}, {t: "shewed"}, {t: "she"}, {t: "that"}, {t: "hir"}, {t: "was"}, {t: "doon"}, {t: "offence;"}]
+      - tokens: [{t: "Ne"}, {t: "of"}, {t: "hir"}, {t: "heigh"}, {t: "estaat"}, {t: "no"}, {t: "remembraunce"}]
+      - tokens: [{t: "Ne"}, {t: "hadde"}, {t: "she,"}, {t: "as"}, {t: "by"}, {t: "hir"}, {t: "countenaunce."}]
+  - id: "125"
+    title: "Part 5 · stanza 125"
+    first: 925
+    lines:
+      - tokens: [{t: "No"}, {t: "wonder"}, {t: "is,"}, {t: "for"}, {t: "in"}, {t: "hir"}, {t: "grete"}, {t: "estaat"}]
+      - tokens: [{t: "Hir"}, {t: "goost"}, {t: "was"}, {t: "ever", n: "/ɛvr/"}, {t: "in"}, {t: "pleyn"}, {t: "humylitee;"}]
+      - tokens: [{t: "No"}, {t: "tendre"}, {t: "mouth,"}, {t: "non"}, {t: "herte"}, {t: "delicaat,"}]
+      - tokens: [{t: "No"}, {t: "pompe,"}, {t: "no"}, {t: "semblant"}, {t: "of"}, {t: "royaltee,"}]
+      - tokens: [{t: "But"}, {t: "ful"}, {t: "of"}, {t: "pacient"}, {t: "benignitee,"}]
+      - tokens: [{t: "Discreet"}, {t: "and"}, {t: "prydeles,"}, {t: "ay"}, {t: "honurable,"}]
+      - tokens: [{t: "And"}, {t: "to"}, {t: "hir"}, {t: "housbonde"}, {t: "ever"}, {t: "meke"}, {t: "and"}, {t: "stable."}]
+  - id: "126"
+    title: "Part 5 · stanza 126"
+    first: 932
+    lines:
+      - tokens: [{t: "Men"}, {t: "speke"}, {t: "of"}, {t: "Iob"}, {t: "and"}, {t: "most"}, {t: "for"}, {t: "his"}, {t: "humblesse,"}]
+      - tokens: [{t: "As"}, {t: "clerkes,"}, {t: "whan"}, {t: "hem"}, {t: "list,"}, {t: "can"}, {t: "wel"}, {t: "endyte,"}]
+      - tokens: [{t: "Namely", n: "/ˈnaːm.li/"}, {t: "of"}, {t: "men,"}, {t: "but"}, {t: "as"}, {t: "in"}, {t: "soothfastnesse,"}]
+      - tokens: [{t: "Thogh"}, {t: "clerkes"}, {t: "preyse"}, {t: "wommen"}, {t: "but"}, {t: "a"}, {t: "lyte,"}]
+      - tokens: [{t: "Ther"}, {t: "can"}, {t: "no"}, {t: "man"}, {t: "in"}, {t: "humblesse", n: "/ˈum.blɛs/"}, {t: "him"}, {t: "acquyte"}]
+      - tokens: [{t: "As"}, {t: "womman"}, {t: "can,"}, {t: "ne"}, {t: "can"}, {t: "ben"}, {t: "half"}, {t: "so"}, {t: "trewe"}]
+      - tokens: [{t: "As"}, {t: "wommen"}, {t: "been,"}, {t: "but"}, {t: "it"}, {t: "be"}, {t: "falle"}, {t: "of-newe."}]
+  - id: "127"
+    title: "Part 6 · stanza 127"
+    first: 939
+    lines:
+      - tokens: [{t: "Fro"}, {t: "Boloigne", n: "/ˈbɔ.lɔin(ə)/"}, {t: "is"}, {t: "this"}, {t: "erl"}, {t: "of"}, {t: "Panik"}, {t: "come,"}]
+      - tokens: [{t: "Of"}, {t: "which"}, {t: "the"}, {t: "fame"}, {t: "up-sprang"}, {t: "to"}, {t: "more"}, {t: "and"}, {t: "lesse,"}]
+      - tokens: [{t: "And"}, {t: "in"}, {t: "the"}, {t: "peples"}, {t: "eres"}, {t: "alle"}, {t: "and"}, {t: "some"}]
+      - tokens: [{t: "Was"}, {t: "couth"}, {t: "eek,"}, {t: "that"}, {t: "a"}, {t: "newe"}, {t: "markisesse"}]
+      - tokens: [{t: "He"}, {t: "with"}, {t: "him"}, {t: "broghte,"}, {t: "in"}, {t: "swich"}, {t: "pompe"}, {t: "and"}, {t: "richesse,"}]
+      - tokens: [{t: "That"}, {t: "never"}, {t: "was"}, {t: "ther"}, {t: "seyn"}, {t: "with"}, {t: "mannes"}, {t: "yë"}]
+      - tokens: [{t: "So"}, {t: "noble"}, {t: "array"}, {t: "in"}, {t: "al"}, {t: "West"}, {t: "Lumbardye."}]
+  - id: "128"
+    title: "Part 6 · stanza 128"
+    first: 946
+    lines:
+      - tokens: [{t: "The"}, {t: "markis,"}, {t: "which"}, {t: "that"}, {t: "shoop"}, {t: "and"}, {t: "knew"}, {t: "al"}, {t: "this,"}]
+      - tokens: [{t: "Er"}, {t: "that"}, {t: "this"}, {t: "erl"}, {t: "was"}, {t: "come,", e: "-"}, {t: "sente"}, {t: "his"}, {t: "message"}]
+      - tokens: [{t: "For"}, {t: "thilke"}, {t: "sely"}, {t: "povre"}, {t: "Grisildis;", n: "/gri.zil.ˈdis/"}]
+      - tokens: [{t: "And"}, {t: "she"}, {t: "with"}, {t: "humble"}, {t: "herte"}, {t: "and"}, {t: "glad"}, {t: "visage,"}]
+      - tokens: [{t: "Nat"}, {t: "with"}, {t: "no"}, {t: "swollen"}, {t: "thoght"}, {t: "in"}, {t: "hir"}, {t: "corage,"}]
+      - tokens: [{t: "Cam"}, {t: "at"}, {t: "his"}, {t: "heste,"}, {t: "and"}, {t: "on"}, {t: "hir"}, {t: "knees"}, {t: "hir"}, {t: "sette,"}]
+      - tokens: [{t: "And"}, {t: "reverently", n: "/ˈrɛ.vrɛnt.li/"}, {t: "and"}, {t: "wysly"}, {t: "she"}, {t: "him"}, {t: "grette."}]
+  - id: "129"
+    title: "Part 6 · stanza 129"
+    first: 953
+    lines:
+      - tokens: [{t: "'Grisild,'"}, {t: "quod"}, {t: "he,"}, {t: "'my"}, {t: "wille"}, {t: "is"}, {t: "outerly,"}]
+      - tokens: [{t: "This"}, {t: "mayden,"}, {t: "that"}, {t: "shal"}, {t: "wedded"}, {t: "been"}, {t: "to"}, {t: "me,"}]
+      - tokens: [{t: "Receyved"}, {t: "be"}, {t: "to-morwe"}, {t: "as"}, {t: "royally"}]
+      - tokens: [{t: "As"}, {t: "it"}, {t: "possible", n: "/pɔ.ˈsibl(ə)/"}, {t: "is"}, {t: "in"}, {t: "myn"}, {t: "hous"}, {t: "to"}, {t: "be."}]
+      - tokens: [{t: "And"}, {t: "eek"}, {t: "that"}, {t: "every"}, {t: "wight"}, {t: "in"}, {t: "his"}, {t: "degree"}]
+      - tokens: [{t: "Have"}, {t: "his"}, {t: "estaat"}, {t: "in"}, {t: "sitting"}, {t: "and"}, {t: "servyse"}]
+      - tokens: [{t: "And"}, {t: "heigh"}, {t: "plesaunce,"}, {t: "as"}, {t: "I"}, {t: "can"}, {t: "best"}, {t: "devyse."}]
+  - id: "130"
+    title: "Part 6 · stanza 130"
+    first: 960
+    lines:
+      - tokens: [{t: "I"}, {t: "have", e: "-"}, {t: "no"}, {t: "wommen"}, {t: "suffisaunt"}, {t: "certayn"}]
+      - tokens: [{t: "The"}, {t: "chambres"}, {t: "for"}, {t: "tarraye"}, {t: "in"}, {t: "ordinaunce"}]
+      - tokens: [{t: "After"}, {t: "my"}, {t: "lust,"}, {t: "and"}, {t: "therfor"}, {t: "wolde"}, {t: "I"}, {t: "fayn"}]
+      - tokens: [{t: "That"}, {t: "thyn"}, {t: "were"}, {t: "al"}, {t: "swich"}, {t: "maner"}, {t: "governaunce;"}]
+      - tokens: [{t: "Thou"}, {t: "knowest"}, {t: "eek"}, {t: "of"}, {t: "old"}, {t: "al"}, {t: "my"}, {t: "plesaunce;"}]
+      - tokens: [{t: "Though"}, {t: "thyn"}, {t: "array"}, {t: "be"}, {t: "badde"}, {t: "and"}, {t: "yvel", m: 1}, {t: "biseye,"}]
+      - tokens: [{t: "Do"}, {t: "thou"}, {t: "thy"}, {t: "devoir"}, {t: "at"}, {t: "the"}, {t: "leeste"}, {t: "weye.'"}]
+  - id: "131"
+    title: "Part 6 · stanza 131"
+    first: 967
+    lines:
+      - tokens: [{t: "'Nat"}, {t: "only,"}, {t: "lord,"}, {t: "that"}, {t: "I"}, {t: "am"}, {t: "glad,'"}, {t: "quod"}, {t: "she,"}]
+      - tokens: [{t: "'To"}, {t: "doon"}, {t: "your"}, {t: "lust,"}, {t: "but"}, {t: "I"}, {t: "desyre"}, {t: "also"}]
+      - tokens: [{t: "Yow"}, {t: "for"}, {t: "to"}, {t: "serve"}, {t: "and"}, {t: "plese"}, {t: "in"}, {t: "my"}, {t: "degree"}]
+      - tokens: [{t: "With-outen"}, {t: "feynting,"}, {t: "and"}, {t: "shal"}, {t: "evermo."}]
+      - tokens: [{t: "Ne"}, {t: "never,"}, {t: "for"}, {t: "no"}, {t: "wele"}, {t: "ne"}, {t: "no"}, {t: "wo,"}]
+      - tokens: [{t: "Ne"}, {t: "shal"}, {t: "the"}, {t: "gost"}, {t: "with-in"}, {t: "myn"}, {t: "herte"}, {t: "stente"}]
+      - tokens: [{t: "To"}, {t: "love", e: "-"}, {t: "yow"}, {t: "best"}, {t: "with"}, {t: "al"}, {t: "my"}, {t: "trewe"}, {t: "entente.'"}]
+  - id: "132"
+    title: "Part 6 · stanza 132"
+    first: 974
+    lines:
+      - tokens: [{t: "And"}, {t: "with"}, {t: "that"}, {t: "word"}, {t: "she"}, {t: "gan"}, {t: "the"}, {t: "hous"}, {t: "to"}, {t: "dighte,"}]
+      - tokens: [{t: "And"}, {t: "tables"}, {t: "for"}, {t: "to"}, {t: "sette"}, {t: "and"}, {t: "beddes"}, {t: "make;"}]
+      - tokens: [{t: "And"}, {t: "peyned"}, {t: "hir"}, {t: "to"}, {t: "doon"}, {t: "al"}, {t: "that"}, {t: "she"}, {t: "mighte,"}]
+      - tokens: [{t: "Preying"}, {t: "the"}, {t: "chambereres,"}, {t: "for"}, {t: "goddes", n: "/gɔds/"}, {t: "sake,"}]
+      - tokens: [{t: "To"}, {t: "hasten"}, {t: "hem,"}, {t: "and"}, {t: "faste"}, {t: "swepe"}, {t: "and"}, {t: "shake;"}]
+      - tokens: [{t: "And"}, {t: "she,"}, {t: "the"}, {t: "moste", n: "/ˈmɔːst(ə)/"}, {t: "servisable"}, {t: "of"}, {t: "alle,"}]
+      - tokens: [{t: "Hath"}, {t: "every"}, {t: "chambre"}, {t: "arrayed"}, {t: "and"}, {t: "his"}, {t: "halle."}]
+  - id: "133"
+    title: "Part 6 · stanza 133"
+    first: 981
+    lines:
+      - tokens: [{t: "Abouten"}, {t: "undern"}, {t: "gan"}, {t: "this"}, {t: "erl"}, {t: "alighte,"}]
+      - tokens: [{t: "That"}, {t: "with"}, {t: "him"}, {t: "broghte", e: "-"}, {t: "thise"}, {t: "noble"}, {t: "children"}, {t: "tweye,"}]
+      - tokens: [{t: "For"}, {t: "which"}, {t: "the"}, {t: "peple"}, {t: "ran"}, {t: "to"}, {t: "seen"}, {t: "the"}, {t: "sighte"}]
+      - tokens: [{t: "Of"}, {t: "hir"}, {t: "array,"}, {t: "so"}, {t: "richely"}, {t: "biseye;"}]
+      - tokens: [{t: "And"}, {t: "than"}, {t: "at"}, {t: "erst"}, {t: "amonges"}, {t: "hem"}, {t: "they"}, {t: "seye,"}]
+      - tokens: [{t: "That"}, {t: "Walter"}, {t: "was"}, {t: "no"}, {t: "fool,"}, {t: "thogh"}, {t: "that"}, {t: "him"}, {t: "leste"}]
+      - tokens: [{t: "To"}, {t: "chaunge"}, {t: "his"}, {t: "wyf,"}, {t: "for"}, {t: "it"}, {t: "was"}, {t: "for"}, {t: "the"}, {t: "beste."}]
+  - id: "134"
+    title: "Part 6 · stanza 134"
+    first: 988
+    lines:
+      - tokens: [{t: "For"}, {t: "she"}, {t: "is"}, {t: "fairer,"}, {t: "as"}, {t: "they"}, {t: "demen"}, {t: "alle,"}]
+      - tokens: [{t: "Than"}, {t: "is"}, {t: "Grisild,"}, {t: "and"}, {t: "more"}, {t: "tendre"}, {t: "of"}, {t: "age,"}]
+      - tokens: [{t: "And"}, {t: "fairer"}, {t: "fruit"}, {t: "bitwene"}, {t: "hem"}, {t: "sholde"}, {t: "falle,"}]
+      - tokens: [{t: "And"}, {t: "more"}, {t: "plesant,", n: "/ˈplɛː.zant/"}, {t: "for"}, {t: "hir"}, {t: "heigh"}, {t: "linage;", n: "/li.ˈnaːdʒ(ə)/"}]
+      - tokens: [{t: "Hir"}, {t: "brother"}, {t: "eek"}, {t: "so"}, {t: "fair"}, {t: "was"}, {t: "of"}, {t: "visage,"}]
+      - tokens: [{t: "That"}, {t: "hem"}, {t: "to"}, {t: "seen"}, {t: "the"}, {t: "peple"}, {t: "hath"}, {t: "caught"}, {t: "plesaunce,"}]
+      - tokens: [{t: "Commending"}, {t: "now"}, {t: "the"}, {t: "markis"}, {t: "governaunce.—"}]
+  - id: "135"
+    title: "Part 6 · stanza 135"
+    first: 995
+    lines:
+      - tokens: [{t: "'O"}, {t: "stormy"}, {t: "peple!"}, {t: "unsad"}, {t: "and"}, {t: "ever", n: "/ɛvr/"}, {t: "untrewe!"}]
+      - tokens: [{t: "Ay"}, {t: "undiscreet"}, {t: "and"}, {t: "chaunging"}, {t: "as"}, {t: "a"}, {t: "vane,"}]
+      - tokens: [{t: "Delyting"}, {t: "ever", n: "/ɛvr/"}, {t: "in"}, {t: "rumbel"}, {t: "that"}, {t: "is"}, {t: "newe,"}]
+      - tokens: [{t: "For"}, {t: "lyk"}, {t: "the"}, {t: "mone"}, {t: "ay"}, {t: "wexe"}, {t: "ye"}, {t: "and"}, {t: "wane;"}]
+      - tokens: [{t: "Ay"}, {t: "ful"}, {t: "of"}, {t: "clapping,"}, {t: "dere"}, {t: "y-nogh"}, {t: "a"}, {t: "Iane;"}]
+      - tokens: [{t: "Your"}, {t: "doom"}, {t: "is"}, {t: "fals,"}, {t: "your"}, {t: "constance", n: "/ˈkun.stans(ə)/"}, {t: "yvel"}, {t: "preveth,"}]
+      - tokens: [{t: "A"}, {t: "ful"}, {t: "greet"}, {t: "fool"}, {t: "is"}, {t: "he"}, {t: "that"}, {t: "on"}, {t: "yow"}, {t: "leveth!'", n: "/ˈleː.vəθ/"}]
+  - id: "136"
+    title: "Part 6 · stanza 136"
+    first: 1002
+    lines:
+      - tokens: [{t: "Thus"}, {t: "seyden"}, {t: "sadde"}, {t: "folk"}, {t: "in"}, {t: "that"}, {t: "citee,", n: "/si.ˈteː/"}]
+      - tokens: [{t: "Whan"}, {t: "that"}, {t: "the"}, {t: "peple"}, {t: "gazed"}, {t: "up"}, {t: "and"}, {t: "doun,"}]
+      - tokens: [{t: "For"}, {t: "they"}, {t: "were"}, {t: "glad,"}, {t: "right"}, {t: "for"}, {t: "the"}, {t: "noveltee,"}]
+      - tokens: [{t: "To"}, {t: "han"}, {t: "a"}, {t: "newe"}, {t: "lady"}, {t: "of"}, {t: "hir"}, {t: "toun."}]
+      - tokens: [{t: "Na-more"}, {t: "of"}, {t: "this"}, {t: "make"}, {t: "I"}, {t: "now"}, {t: "mencioun;"}]
+      - tokens: [{t: "But"}, {t: "to"}, {t: "Grisilde"}, {t: "agayn"}, {t: "wol"}, {t: "I"}, {t: "me"}, {t: "dresse,"}]
+      - tokens: [{t: "And"}, {t: "telle"}, {t: "hir"}, {t: "constance", n: "/ˈkun.stans(ə)/"}, {t: "and"}, {t: "hir"}, {t: "bisinesse.—"}]
+  - id: "137"
+    title: "Part 6 · stanza 137"
+    first: 1009
+    lines:
+      - tokens: [{t: "Ful"}, {t: "bisy"}, {t: "was"}, {t: "Grisilde"}, {t: "in"}, {t: "every"}, {t: "thing"}]
+      - tokens: [{t: "That"}, {t: "to"}, {t: "the"}, {t: "feste"}, {t: "was"}, {t: "apertinent;"}]
+      - tokens: [{t: "Right"}, {t: "noght"}, {t: "was"}, {t: "she"}, {t: "abayst"}, {t: "of"}, {t: "hir"}, {t: "clothing,", n: "/klɔː.ˈðiŋg/"}]
+      - tokens: [{t: "Though"}, {t: "it"}, {t: "were"}, {t: "rude"}, {t: "and"}, {t: "somdel"}, {t: "eek"}, {t: "to-rent."}]
+      - tokens: [{t: "But"}, {t: "with"}, {t: "glad"}, {t: "chere"}, {t: "to"}, {t: "the"}, {t: "yate"}, {t: "is"}, {t: "went,"}]
+      - tokens: [{t: "With"}, {t: "other"}, {t: "folk,"}, {t: "to"}, {t: "grete", n: "/greːt/"}, {t: "the"}, {t: "markisesse,"}]
+      - tokens: [{t: "And"}, {t: "after"}, {t: "that"}, {t: "doth"}, {t: "forth"}, {t: "hir"}, {t: "bisinesse."}]
+  - id: "138"
+    title: "Part 6 · stanza 138"
+    first: 1016
+    lines:
+      - tokens: [{t: "With"}, {t: "so"}, {t: "glad"}, {t: "chere"}, {t: "his"}, {t: "gestes"}, {t: "she"}, {t: "receyveth,"}]
+      - tokens: [{t: "And"}, {t: "conningly,"}, {t: "everich"}, {t: "in"}, {t: "his"}, {t: "degree,"}]
+      - tokens: [{t: "That"}, {t: "no"}, {t: "defaute"}, {t: "no"}, {t: "man"}, {t: "aperceyveth;"}]
+      - tokens: [{t: "But"}, {t: "ay"}, {t: "they"}, {t: "wondren"}, {t: "what"}, {t: "she"}, {t: "mighte"}, {t: "be"}]
+      - tokens: [{t: "That"}, {t: "in"}, {t: "so"}, {t: "povre"}, {t: "array"}, {t: "was"}, {t: "for"}, {t: "to"}, {t: "see,", n: "/seː/"}]
+      - tokens: [{t: "And"}, {t: "coude"}, {t: "swich"}, {t: "honour"}, {t: "and"}, {t: "reverence;"}]
+      - tokens: [{t: "And"}, {t: "worthily"}, {t: "they"}, {t: "preisen"}, {t: "hir"}, {t: "prudence."}]
+  - id: "139"
+    title: "Part 6 · stanza 139"
+    first: 1023
+    lines:
+      - tokens: [{t: "In"}, {t: "al"}, {t: "this"}, {t: "mene"}, {t: "whyle"}, {t: "she"}, {t: "ne"}, {t: "stente"}]
+      - tokens: [{t: "This"}, {t: "mayde"}, {t: "and"}, {t: "eek"}, {t: "hir"}, {t: "brother"}, {t: "to"}, {t: "commende"}]
+      - tokens: [{t: "With"}, {t: "al"}, {t: "hir"}, {t: "herte,"}, {t: "in"}, {t: "ful"}, {t: "benigne"}, {t: "entente,"}]
+      - tokens: [{t: "So"}, {t: "wel,"}, {t: "that"}, {t: "no"}, {t: "man"}, {t: "coude"}, {t: "hir"}, {t: "prys"}, {t: "amende."}]
+      - tokens: [{t: "But"}, {t: "atte"}, {t: "laste,", e: "-"}, {t: "whan"}, {t: "that"}, {t: "thise"}, {t: "lordes"}, {t: "wende"}]
+      - tokens: [{t: "To"}, {t: "sitten"}, {t: "doun"}, {t: "to"}, {t: "mete,"}, {t: "he"}, {t: "gan"}, {t: "to"}, {t: "calle"}]
+      - tokens: [{t: "Grisilde,"}, {t: "as"}, {t: "she"}, {t: "was"}, {t: "bisy"}, {t: "in"}, {t: "his"}, {t: "halle."}]
+  - id: "140"
+    title: "Part 6 · stanza 140"
+    first: 1030
+    lines:
+      - tokens: [{t: "'Grisilde,'", e: "-"}, {t: "quod"}, {t: "he,"}, {t: "as"}, {t: "it"}, {t: "were"}, {t: "in"}, {t: "his"}, {t: "pley,"}]
+      - tokens: [{t: "'How"}, {t: "lyketh"}, {t: "thee"}, {t: "my"}, {t: "wyf"}, {t: "and"}, {t: "hir"}, {t: "beautee?'"}]
+      - tokens: [{t: "'Right"}, {t: "wel,'"}, {t: "quod"}, {t: "she,"}, {t: "'my"}, {t: "lord;"}, {t: "for,"}, {t: "in"}, {t: "good"}, {t: "fey,"}]
+      - tokens: [{t: "A"}, {t: "fairer"}, {t: "say"}, {t: "I"}, {t: "never"}, {t: "noon"}, {t: "than"}, {t: "she."}]
+      - tokens: [{t: "I"}, {t: "prey"}, {t: "to"}, {t: "god"}, {t: "yeve"}, {t: "hir"}, {t: "prosperitee;"}]
+      - tokens: [{t: "And"}, {t: "so"}, {t: "hope"}, {t: "I"}, {t: "that"}, {t: "he"}, {t: "wol"}, {t: "to"}, {t: "yow"}, {t: "sende"}]
+      - tokens: [{t: "Plesance"}, {t: "y-nogh"}, {t: "un-to"}, {t: "your"}, {t: "lyves"}, {t: "ende."}]
+  - id: "141"
+    title: "Part 6 · stanza 141"
+    first: 1037
+    lines:
+      - tokens: [{t: "O"}, {t: "thing"}, {t: "biseke"}, {t: "I"}, {t: "yow"}, {t: "and"}, {t: "warne"}, {t: "also,"}]
+      - tokens: [{t: "That"}, {t: "ye"}, {t: "ne"}, {t: "prikke"}, {t: "with"}, {t: "no"}, {t: "tormentinge"}]
+      - tokens: [{t: "This"}, {t: "tendre"}, {t: "mayden,"}, {t: "as"}, {t: "ye"}, {t: "han"}, {t: "don"}, {t: "mo;"}]
+      - tokens: [{t: "For"}, {t: "she"}, {t: "is"}, {t: "fostred"}, {t: "in"}, {t: "hir"}, {t: "norishinge"}]
+      - tokens: [{t: "More", e: "-"}, {t: "tendrely,"}, {t: "and,"}, {t: "to"}, {t: "my"}, {t: "supposinge,"}]
+      - tokens: [{t: "She"}, {t: "coude"}, {t: "nat"}, {t: "adversitee"}, {t: "endure"}]
+      - tokens: [{t: "As"}, {t: "coude"}, {t: "a"}, {t: "povre"}, {t: "fostred"}, {t: "creature.'"}]
+  - id: "142"
+    title: "Part 6 · stanza 142"
+    first: 1044
+    lines:
+      - tokens: [{t: "And"}, {t: "whan"}, {t: "this"}, {t: "Walter"}, {t: "say"}, {t: "hir"}, {t: "pacience,"}]
+      - tokens: [{t: "Hir"}, {t: "glade"}, {t: "chere"}, {t: "and"}, {t: "no"}, {t: "malice", n: "/ma.ˈlis(ə)/"}, {t: "at"}, {t: "al,"}]
+      - tokens: [{t: "And"}, {t: "he"}, {t: "so"}, {t: "ofte"}, {t: "had"}, {t: "doon"}, {t: "to"}, {t: "hir"}, {t: "offence,"}]
+      - tokens: [{t: "And"}, {t: "she"}, {t: "ay"}, {t: "sad"}, {t: "and"}, {t: "constant"}, {t: "as"}, {t: "a"}, {t: "wal,"}]
+      - tokens: [{t: "Continuing", n: "/kun.ˈtin.wiŋg/"}, {t: "ever", n: "/ɛvr/"}, {t: "hir"}, {t: "innocence", e: "-"}, {t: "overal,", n: "/ɔːvr.ˈal/"}]
+      - tokens: [{t: "This"}, {t: "sturdy"}, {t: "markis"}, {t: "gan"}, {t: "his"}, {t: "herte"}, {t: "dresse"}]
+      - tokens: [{t: "To"}, {t: "rewen", n: "/riun/"}, {t: "up-on"}, {t: "hir"}, {t: "wyfly"}, {t: "stedfastnesse."}]
+  - id: "143"
+    title: "Part 6 · stanza 143"
+    first: 1051
+    lines:
+      - tokens: [{t: "'This"}, {t: "is"}, {t: "y-nogh,"}, {t: "Grisilde"}, {t: "myn,'"}, {t: "quod"}, {t: "he,"}]
+      - tokens: [{t: "'Be"}, {t: "now"}, {t: "na-more"}, {t: "agast"}, {t: "ne", m: 0}, {t: "yvel"}, {t: "apayed;"}]
+      - tokens: [{t: "I"}, {t: "have", e: "-"}, {t: "thy"}, {t: "feith"}, {t: "and"}, {t: "thy"}, {t: "benignitee,"}]
+      - tokens: [{t: "As"}, {t: "wel"}, {t: "as"}, {t: "ever"}, {t: "womman"}, {t: "was,"}, {t: "assayed,"}]
+      - tokens: [{t: "In"}, {t: "greet"}, {t: "estaat,"}, {t: "and"}, {t: "povreliche"}, {t: "arrayed."}]
+      - tokens: [{t: "Now"}, {t: "knowe"}, {t: "I,"}, {t: "dere"}, {t: "wyf,"}, {t: "thy"}, {t: "stedfastnesse,'—"}]
+      - tokens: [{t: "And"}, {t: "hir"}, {t: "in"}, {t: "armes"}, {t: "took"}, {t: "and"}, {t: "gan"}, {t: "hir"}, {t: "kesse."}]
+  - id: "144"
+    title: "Part 6 · stanza 144"
+    first: 1058
+    lines:
+      - tokens: [{t: "And"}, {t: "she"}, {t: "for"}, {t: "wonder"}, {t: "took"}, {t: "of"}, {t: "it"}, {t: "no"}, {t: "keep;"}]
+      - tokens: [{t: "She"}, {t: "herde"}, {t: "nat"}, {t: "what"}, {t: "thing"}, {t: "he"}, {t: "to"}, {t: "hir"}, {t: "seyde;"}]
+      - tokens: [{t: "She"}, {t: "ferde"}, {t: "as"}, {t: "she"}, {t: "had"}, {t: "stert"}, {t: "out"}, {t: "of"}, {t: "a"}, {t: "sleep,"}]
+      - tokens: [{t: "Til"}, {t: "she"}, {t: "out"}, {t: "of"}, {t: "hir"}, {t: "masednesse"}, {t: "abreyde."}]
+      - tokens: [{t: "'Grisilde,'", e: "-"}, {t: "quod"}, {t: "he,"}, {t: "'by"}, {t: "god"}, {t: "that"}, {t: "for"}, {t: "us"}, {t: "deyde,"}]
+      - tokens: [{t: "Thou"}, {t: "art"}, {t: "my"}, {t: "wyf,"}, {t: "ne"}, {t: "noon"}, {t: "other"}, {t: "I"}, {t: "have,", n: "/ˈhaːv(ə)/"}]
+      - tokens: [{t: "Ne"}, {t: "never"}, {t: "hadde,"}, {t: "as"}, {t: "god"}, {t: "my"}, {t: "soule"}, {t: "save!"}]
+  - id: "145"
+    title: "Part 6 · stanza 145"
+    first: 1065
+    lines:
+      - tokens: [{t: "This"}, {t: "is"}, {t: "thy"}, {t: "doghter"}, {t: "which"}, {t: "thou"}, {t: "hast"}, {t: "supposed"}]
+      - tokens: [{t: "To"}, {t: "be"}, {t: "my"}, {t: "wyf;"}, {t: "that"}, {t: "other"}, {t: "feithfully"}]
+      - tokens: [{t: "Shal"}, {t: "be"}, {t: "myn"}, {t: "heir,"}, {t: "as"}, {t: "I"}, {t: "have"}, {t: "ay"}, {t: "purposed;"}]
+      - tokens: [{t: "Thou"}, {t: "bare", e: "-"}, {t: "him"}, {t: "in"}, {t: "thy"}, {t: "body"}, {t: "trewely.", n: "/ˈtriu.ə.li/"}]
+      - tokens: [{t: "At"}, {t: "Boloigne", n: "/ˈbɔ.lɔin(ə)/"}, {t: "have"}, {t: "I"}, {t: "kept"}, {t: "hem"}, {t: "prively;"}]
+      - tokens: [{t: "Tak"}, {t: "hem"}, {t: "agayn,"}, {t: "for"}, {t: "now"}, {t: "maystow"}, {t: "nat"}, {t: "seye"}]
+      - tokens: [{t: "That"}, {t: "thou"}, {t: "hast"}, {t: "lorn"}, {t: "non"}, {t: "of"}, {t: "thy"}, {t: "children"}, {t: "tweye."}]
+  - id: "146"
+    title: "Part 6 · stanza 146"
+    first: 1072
+    lines:
+      - tokens: [{t: "And"}, {t: "folk"}, {t: "that"}, {t: "otherweyes"}, {t: "han"}, {t: "seyd"}, {t: "of"}, {t: "me,"}]
+      - tokens: [{t: "I"}, {t: "warne"}, {t: "hem"}, {t: "wel"}, {t: "that"}, {t: "I"}, {t: "have", e: "-"}, {t: "doon"}, {t: "this"}, {t: "dede"}]
+      - tokens: [{t: "For"}, {t: "no"}, {t: "malice", n: "/ma.ˈlis(ə)/", e: "-"}, {t: "ne"}, {t: "for"}, {t: "no"}, {t: "crueltee,"}]
+      - tokens: [{t: "But"}, {t: "for"}, {t: "tassaye"}, {t: "in"}, {t: "thee"}, {t: "thy"}, {t: "wommanhede,"}]
+      - tokens: [{t: "And"}, {t: "nat"}, {t: "to"}, {t: "sleen"}, {t: "my"}, {t: "children,"}, {t: "god"}, {t: "forbede!"}]
+      - tokens: [{t: "But"}, {t: "for"}, {t: "to"}, {t: "kepe"}, {t: "hem"}, {t: "prively"}, {t: "and"}, {t: "stille,"}]
+      - tokens: [{t: "Til"}, {t: "I"}, {t: "thy"}, {t: "purpos"}, {t: "knewe"}, {t: "and"}, {t: "al"}, {t: "thy"}, {t: "wille.'"}]
+  - id: "147"
+    title: "Part 6 · stanza 147"
+    first: 1079
+    lines:
+      - tokens: [{t: "Whan"}, {t: "she"}, {t: "this"}, {t: "herde,"}, {t: "aswowne"}, {t: "doun"}, {t: "she"}, {t: "falleth"}]
+      - tokens: [{t: "For"}, {t: "pitous", n: "/ˈpi.tuːs/"}, {t: "Ioye,"}, {t: "and"}, {t: "after"}, {t: "hir"}, {t: "swowninge", n: "/swuː.ˈniŋg(ə)/"}]
+      - tokens: [{t: "She"}, {t: "bothe"}, {t: "hir"}, {t: "yonge", e: "-"}, {t: "children"}, {t: "un-to"}, {t: "hir"}, {t: "calleth,"}]
+      - tokens: [{t: "And"}, {t: "in"}, {t: "hir"}, {t: "armes,"}, {t: "pitously"}, {t: "wepinge,", n: "/weː.ˈpiŋg(ə)/"}]
+      - tokens: [{t: "Embraceth"}, {t: "hem,"}, {t: "and"}, {t: "tendrely"}, {t: "kissinge", n: "/ki.ˈsiŋg(ə)/"}]
+      - tokens: [{t: "Ful"}, {t: "lyk"}, {t: "a"}, {t: "mooder,"}, {t: "with"}, {t: "hir"}, {t: "salte"}, {t: "teres"}]
+      - tokens: [{t: "She"}, {t: "batheth"}, {t: "bothe"}, {t: "hir"}, {t: "visage", n: "/ˈvi.zaːdʒ(ə)/"}, {t: "and"}, {t: "hir"}, {t: "heres.", n: "/ˈheː.rəs/"}]
+  - id: "148"
+    title: "Part 6 · stanza 148"
+    first: 1086
+    lines:
+      - tokens: [{t: "O,"}, {t: "which"}, {t: "a"}, {t: "pitous", n: "/ˈpi.tuːs/"}, {t: "thing"}, {t: "it"}, {t: "was"}, {t: "to"}, {t: "see", n: "/seː/"}]
+      - tokens: [{t: "Hir"}, {t: "swowning,"}, {t: "and"}, {t: "hir"}, {t: "humble"}, {t: "voys"}, {t: "to"}, {t: "here!"}]
+      - tokens: [{t: "'Grauntmercy,"}, {t: "lord,"}, {t: "that"}, {t: "thanke"}, {t: "I"}, {t: "yow,'"}, {t: "quod"}, {t: "she,"}]
+      - tokens: [{t: "'That"}, {t: "ye"}, {t: "han"}, {t: "saved"}, {t: "me"}, {t: "my"}, {t: "children"}, {t: "dere!"}]
+      - tokens: [{t: "Now"}, {t: "rekke"}, {t: "I"}, {t: "never"}, {t: "to"}, {t: "ben"}, {t: "deed"}, {t: "right"}, {t: "here;"}]
+      - tokens: [{t: "Sith"}, {t: "I"}, {t: "stonde"}, {t: "in"}, {t: "your"}, {t: "love"}, {t: "and"}, {t: "in"}, {t: "your"}, {t: "grace,"}]
+      - tokens: [{t: "No"}, {t: "fors"}, {t: "of"}, {t: "deeth,"}, {t: "ne"}, {t: "whan"}, {t: "my"}, {t: "spirit"}, {t: "pace!"}]
+  - id: "149"
+    title: "Part 6 · stanza 149"
+    first: 1093
+    lines:
+      - tokens: [{t: "O"}, {t: "tendre,"}, {t: "o"}, {t: "dere,"}, {t: "o"}, {t: "yonge"}, {t: "children"}, {t: "myne,", n: "/ˈmiː.nə/"}]
+      - tokens: [{t: "Your"}, {t: "woful"}, {t: "mooder"}, {t: "wende"}, {t: "stedfastly", n: "/stɛːd.fast.ˈliː/"}]
+      - tokens: [{t: "That"}, {t: "cruel"}, {t: "houndes"}, {t: "or"}, {t: "som"}, {t: "foul"}, {t: "vermyne"}]
+      - tokens: [{t: "Hadde", e: "-"}, {t: "eten", n: "/ˈɛː.tən/"}, {t: "yow;"}, {t: "but"}, {t: "god,"}, {t: "of"}, {t: "his"}, {t: "mercy,", n: "/mɛr.ˈsiː/"}]
+      - tokens: [{t: "And"}, {t: "your"}, {t: "benigne"}, {t: "fader"}, {t: "tendrely", n: "/tɛn.drə.ˈliː/"}]
+      - tokens: [{t: "Hath"}, {t: "doon"}, {t: "yow"}, {t: "kept;'"}, {t: "and"}, {t: "in"}, {t: "that"}, {t: "same"}, {t: "stounde"}]
+      - tokens: [{t: "Al"}, {t: "sodeynly"}, {t: "she"}, {t: "swapte"}, {t: "adoun"}, {t: "to"}, {t: "grounde."}]
+  - id: "150"
+    title: "Part 6 · stanza 150"
+    first: 1100
+    lines:
+      - tokens: [{t: "And"}, {t: "in"}, {t: "her"}, {t: "swough"}, {t: "so"}, {t: "sadly"}, {t: "holdeth"}, {t: "she"}]
+      - tokens: [{t: "Hir"}, {t: "children"}, {t: "two,"}, {t: "whan"}, {t: "she"}, {t: "gan"}, {t: "hem"}, {t: "tembrace,"}]
+      - tokens: [{t: "That"}, {t: "with"}, {t: "greet"}, {t: "sleighte"}, {t: "and"}, {t: "greet"}, {t: "difficultee"}]
+      - tokens: [{t: "The"}, {t: "children"}, {t: "from"}, {t: "hir"}, {t: "arm"}, {t: "they"}, {t: "gonne"}, {t: "arace."}]
+      - tokens: [{t: "O"}, {t: "many", m: 1}, {t: "a"}, {t: "teer"}, {t: "on"}, {t: "many", m: 1}, {t: "a"}, {t: "pitous", n: "/ˈpi.tuːs/"}, {t: "face"}]
+      - tokens: [{t: "Doun"}, {t: "ran"}, {t: "of"}, {t: "hem"}, {t: "that"}, {t: "stoden"}, {t: "hir"}, {t: "bisyde;"}]
+      - tokens: [{t: "Unnethe"}, {t: "abouten"}, {t: "hir"}, {t: "mighte", e: "-"}, {t: "they"}, {t: "abyde."}]
+  - id: "151"
+    title: "Part 6 · stanza 151"
+    first: 1107
+    lines:
+      - tokens: [{t: "Walter"}, {t: "hir"}, {t: "gladeth,"}, {t: "and"}, {t: "hir"}, {t: "sorwe"}, {t: "slaketh;"}]
+      - tokens: [{t: "She"}, {t: "ryseth"}, {t: "up,"}, {t: "abaysed,"}, {t: "from"}, {t: "hir"}, {t: "traunce,"}]
+      - tokens: [{t: "And"}, {t: "every"}, {t: "wight"}, {t: "hir"}, {t: "Ioye"}, {t: "and"}, {t: "feste"}, {t: "maketh,"}]
+      - tokens: [{t: "Til"}, {t: "she"}, {t: "hath"}, {t: "caught"}, {t: "agayn"}, {t: "hir"}, {t: "contenaunce."}]
+      - tokens: [{t: "Walter"}, {t: "hir"}, {t: "dooth"}, {t: "so"}, {t: "feithfully"}, {t: "plesaunce,"}]
+      - tokens: [{t: "That"}, {t: "it"}, {t: "was"}, {t: "deyntee"}, {t: "for"}, {t: "to"}, {t: "seen"}, {t: "the"}, {t: "chere"}]
+      - tokens: [{t: "Bitwixe"}, {t: "hem"}, {t: "two,"}, {t: "now"}, {t: "they"}, {t: "ben"}, {t: "met"}, {t: "y-fere."}]
+  - id: "152"
+    title: "Part 6 · stanza 152"
+    first: 1114
+    lines:
+      - tokens: [{t: "Thise"}, {t: "ladyes,"}, {t: "whan"}, {t: "that"}, {t: "they"}, {t: "hir"}, {t: "tyme"}, {t: "say,"}]
+      - tokens: [{t: "Han"}, {t: "taken"}, {t: "hir,"}, {t: "and"}, {t: "in-to", n: "/ˈin.toː/"}, {t: "chambre"}, {t: "goon,"}]
+      - tokens: [{t: "And"}, {t: "strepen"}, {t: "hir"}, {t: "out"}, {t: "of"}, {t: "hir"}, {t: "rude"}, {t: "array,"}]
+      - tokens: [{t: "And"}, {t: "in"}, {t: "a"}, {t: "cloth"}, {t: "of"}, {t: "gold"}, {t: "that"}, {t: "brighte"}, {t: "shoon,"}]
+      - tokens: [{t: "With"}, {t: "a"}, {t: "coroune", n: "/kɔ.ˈruːn(ə)/"}, {t: "of"}, {t: "many", m: 1}, {t: "a"}, {t: "riche"}, {t: "stoon"}]
+      - tokens: [{t: "Up-on"}, {t: "hir"}, {t: "heed,"}, {t: "they"}, {t: "in-to", n: "/ˈin.toː/"}, {t: "halle"}, {t: "hir"}, {t: "broghte,"}]
+      - tokens: [{t: "And"}, {t: "ther"}, {t: "she"}, {t: "was"}, {t: "honoured"}, {t: "as"}, {t: "hir"}, {t: "oghte."}]
+  - id: "153"
+    title: "Part 6 · stanza 153"
+    first: 1121
+    lines:
+      - tokens: [{t: "Thus"}, {t: "hath"}, {t: "this"}, {t: "pitous", n: "/ˈpi.tuːs/"}, {t: "day"}, {t: "a"}, {t: "blisful"}, {t: "ende,"}]
+      - tokens: [{t: "For"}, {t: "every"}, {t: "man"}, {t: "and"}, {t: "womman"}, {t: "dooth"}, {t: "his"}, {t: "might"}]
+      - tokens: [{t: "This"}, {t: "day"}, {t: "in"}, {t: "murthe"}, {t: "and"}, {t: "revel"}, {t: "to"}, {t: "dispende"}]
+      - tokens: [{t: "Til"}, {t: "on"}, {t: "the"}, {t: "welkne"}, {t: "shoon"}, {t: "the"}, {t: "sterres"}, {t: "light."}]
+      - tokens: [{t: "For"}, {t: "more", e: "-"}, {t: "solempne"}, {t: "in"}, {t: "every"}, {t: "mannes"}, {t: "sight"}]
+      - tokens: [{t: "This"}, {t: "feste"}, {t: "was,"}, {t: "and"}, {t: "gretter"}, {t: "of"}, {t: "costage,"}]
+      - tokens: [{t: "Than"}, {t: "was"}, {t: "the"}, {t: "revel"}, {t: "of"}, {t: "hir"}, {t: "mariage."}]
+  - id: "154"
+    title: "Part 6 · stanza 154"
+    first: 1128
+    lines:
+      - tokens: [{t: "Ful"}, {t: "many", m: 1}, {t: "a"}, {t: "yeer"}, {t: "in"}, {t: "heigh"}, {t: "prosperitee"}]
+      - tokens: [{t: "Liven"}, {t: "thise"}, {t: "two"}, {t: "in"}, {t: "concord"}, {t: "and"}, {t: "in"}, {t: "reste,"}]
+      - tokens: [{t: "And"}, {t: "richely"}, {t: "his"}, {t: "doghter"}, {t: "maried", n: "/ˈma.rjəd/"}, {t: "he"}]
+      - tokens: [{t: "Un-to"}, {t: "a"}, {t: "lord,"}, {t: "oon"}, {t: "of"}, {t: "the"}, {t: "worthieste"}]
+      - tokens: [{t: "Of"}, {t: "al"}, {t: "Itaille;"}, {t: "and"}, {t: "than"}, {t: "in"}, {t: "pees"}, {t: "and"}, {t: "reste"}]
+      - tokens: [{t: "His"}, {t: "wyves"}, {t: "fader"}, {t: "in"}, {t: "his"}, {t: "court"}, {t: "he"}, {t: "kepeth,"}]
+      - tokens: [{t: "Til"}, {t: "that"}, {t: "the"}, {t: "soule"}, {t: "out"}, {t: "of"}, {t: "his"}, {t: "body"}, {t: "crepeth."}]
+  - id: "155"
+    title: "Part 6 · stanza 155"
+    first: 1135
+    lines:
+      - tokens: [{t: "His"}, {t: "sone", e: "-"}, {t: "succedeth"}, {t: "in"}, {t: "his"}, {t: "heritage"}]
+      - tokens: [{t: "In"}, {t: "reste"}, {t: "and"}, {t: "pees,"}, {t: "after"}, {t: "his"}, {t: "fader"}, {t: "day;"}]
+      - tokens: [{t: "And"}, {t: "fortunat"}, {t: "was"}, {t: "eek"}, {t: "in"}, {t: "mariage,"}]
+      - tokens: [{t: "Al"}, {t: "putte"}, {t: "he"}, {t: "nat"}, {t: "his"}, {t: "wyf"}, {t: "in"}, {t: "greet"}, {t: "assay."}]
+      - tokens: [{t: "This"}, {t: "world"}, {t: "is"}, {t: "nat"}, {t: "so"}, {t: "strong,"}, {t: "it"}, {t: "is"}, {t: "no"}, {t: "nay,"}]
+      - tokens: [{t: "As"}, {t: "it"}, {t: "hath"}, {t: "been"}, {t: "in"}, {t: "olde"}, {t: "tymes"}, {t: "yore,"}]
+      - tokens: [{t: "And"}, {t: "herkneth"}, {t: "what"}, {t: "this"}, {t: "auctour"}, {t: "seith"}, {t: "therfore.", n: "/ðɛːr.ˈfɔːr(ə)/"}]
+  - id: "156"
+    title: "Part 6 · stanza 156"
+    first: 1142
+    lines:
+      - tokens: [{t: "This"}, {t: "storie", n: "/ˈstɔːrj(ə)/"}, {t: "is"}, {t: "seyd,"}, {t: "nat"}, {t: "for"}, {t: "that"}, {t: "wyves"}, {t: "sholde"}]
+      - tokens: [{t: "Folwen"}, {t: "Grisilde"}, {t: "as"}, {t: "in"}, {t: "humilitee,"}]
+      - tokens: [{t: "For"}, {t: "it"}, {t: "were"}, {t: "importable,"}, {t: "though"}, {t: "they"}, {t: "wolde;"}]
+      - tokens: [{t: "But"}, {t: "for"}, {t: "that"}, {t: "every"}, {t: "wight,"}, {t: "in"}, {t: "his"}, {t: "degree,"}]
+      - tokens: [{t: "Sholde"}, {t: "be"}, {t: "constant"}, {t: "in"}, {t: "adversitee"}]
+      - tokens: [{t: "As"}, {t: "was"}, {t: "Grisilde;"}, {t: "therfor"}, {t: "Petrark"}, {t: "wryteth"}]
+      - tokens: [{t: "This"}, {t: "storie,", n: "/ˈstɔːr.jə/"}, {t: "which"}, {t: "with"}, {t: "heigh"}, {t: "style"}, {t: "he"}, {t: "endyteth."}]
+  - id: "157"
+    title: "Part 6 · stanza 157"
+    first: 1149
+    lines:
+      - tokens: [{t: "For,"}, {t: "sith"}, {t: "a"}, {t: "womman"}, {t: "was"}, {t: "so"}, {t: "pacient"}]
+      - tokens: [{t: "Un-to"}, {t: "a"}, {t: "mortal"}, {t: "man,"}, {t: "wel"}, {t: "more"}, {t: "us"}, {t: "oghte"}]
+      - tokens: [{t: "Receyven"}, {t: "al"}, {t: "in"}, {t: "gree"}, {t: "that"}, {t: "god"}, {t: "us"}, {t: "sent;"}]
+      - tokens: [{t: "For"}, {t: "greet"}, {t: "skile"}, {t: "is,"}, {t: "he"}, {t: "preve"}, {t: "that"}, {t: "he"}, {t: "wroghte."}]
+      - tokens: [{t: "But"}, {t: "he"}, {t: "ne"}, {t: "tempteth"}, {t: "no"}, {t: "man"}, {t: "that"}, {t: "he"}, {t: "boghte,"}]
+      - tokens: [{t: "As"}, {t: "seith"}, {t: "seint"}, {t: "Iame,"}, {t: "if"}, {t: "ye"}, {t: "his"}, {t: "pistel"}, {t: "rede;", n: "/ˈreːd(ə)/"}]
+      - tokens: [{t: "He"}, {t: "preveth"}, {t: "folk"}, {t: "al"}, {t: "day,"}, {t: "it"}, {t: "is"}, {t: "no"}, {t: "drede,"}]
+  - id: "158"
+    title: "Part 6 · stanza 158"
+    first: 1156
+    lines:
+      - tokens: [{t: "And"}, {t: "suffreth"}, {t: "us,"}, {t: "as"}, {t: "for"}, {t: "our"}, {t: "excercyse,"}]
+      - tokens: [{t: "With"}, {t: "sharpe"}, {t: "scourges"}, {t: "of"}, {t: "adversitee"}]
+      - tokens: [{t: "Ful"}, {t: "ofte"}, {t: "to"}, {t: "be"}, {t: "bete"}, {t: "in"}, {t: "sondry"}, {t: "wyse;"}]
+      - tokens: [{t: "Nat"}, {t: "for"}, {t: "to"}, {t: "knowe"}, {t: "our"}, {t: "wil,"}, {t: "for"}, {t: "certes"}, {t: "he,"}]
+      - tokens: [{t: "Er"}, {t: "we"}, {t: "were"}, {t: "born,"}, {t: "knew"}, {t: "al"}, {t: "our"}, {t: "freletee;"}]
+      - tokens: [{t: "And"}, {t: "for"}, {t: "our"}, {t: "beste"}, {t: "is"}, {t: "al"}, {t: "his"}, {t: "governaunce;"}]
+      - tokens: [{t: "Lat"}, {t: "us"}, {t: "than"}, {t: "live"}, {t: "in"}, {t: "vertuous"}, {t: "suffraunce."}]
+  - id: "159"
+    title: "Part 6 · stanza 159"
+    first: 1163
+    lines:
+      - tokens: [{t: "But"}, {t: "o"}, {t: "word,"}, {t: "lordinges,", n: "/ˈlɔːr.diŋgs/"}, {t: "herkneth"}, {t: "er"}, {t: "I"}, {t: "go:—"}]
+      - tokens: [{t: "It"}, {t: "were"}, {t: "ful"}, {t: "hard"}, {t: "to"}, {t: "finde"}, {t: "now"}, {t: "a"}, {t: "dayes"}]
+      - tokens: [{t: "In"}, {t: "al"}, {t: "a"}, {t: "toun"}, {t: "Grisildes"}, {t: "three"}, {t: "or"}, {t: "two;"}]
+      - tokens: [{t: "For,"}, {t: "if"}, {t: "that"}, {t: "they"}, {t: "were"}, {t: "put"}, {t: "to"}, {t: "swiche"}, {t: "assayes,"}]
+      - tokens: [{t: "The"}, {t: "gold"}, {t: "of"}, {t: "hem"}, {t: "hath"}, {t: "now"}, {t: "so"}, {t: "badde"}, {t: "alayes"}]
+      - tokens: [{t: "With"}, {t: "bras,"}, {t: "that"}, {t: "thogh"}, {t: "the"}, {t: "coyne", e: "-"}, {t: "be"}, {t: "fair"}, {t: "at"}, {t: "yë,"}]
+      - tokens: [{t: "It"}, {t: "wolde"}, {t: "rather"}, {t: "breste"}, {t: "a-two"}, {t: "than"}, {t: "plye."}]
+  - id: "160"
+    title: "Part 6 · stanza 160"
+    first: 1170
+    lines:
+      - tokens: [{t: "For"}, {t: "which"}, {t: "heer,", n: "/heːr/"}, {t: "for"}, {t: "the"}, {t: "wyves"}, {t: "love"}, {t: "of"}, {t: "Bathe,"}]
+      - tokens: [{t: "Whos"}, {t: "lyf"}, {t: "and"}, {t: "al"}, {t: "hir"}, {t: "secte"}, {t: "god"}, {t: "mayntene", n: "/main.ˈteːn(ə)/"}]
+      - tokens: [{t: "In"}, {t: "heigh"}, {t: "maistrye,"}, {t: "and"}, {t: "elles", n: "/ɛls/"}, {t: "were"}, {t: "it"}, {t: "scathe,"}]
+      - tokens: [{t: "I"}, {t: "wol"}, {t: "with"}, {t: "lusty"}, {t: "herte"}, {t: "fresshe"}, {t: "and"}, {t: "grene"}]
+      - tokens: [{t: "Seyn"}, {t: "yow"}, {t: "a"}, {t: "song"}, {t: "to"}, {t: "glade"}, {t: "yow,"}, {t: "I"}, {t: "wene,"}]
+      - tokens: [{t: "And"}, {t: "lat"}, {t: "us"}, {t: "stinte"}, {t: "of"}, {t: "ernestful"}, {t: "matere:—", n: "/ma.ˈteːr(ə)/"}]
+      - tokens: [{t: "Herkneth"}, {t: "my"}, {t: "song,"}, {t: "that"}, {t: "seith"}, {t: "in"}, {t: "this"}, {t: "manere."}]
+  - id: "161"
+    title: "The Envoy · stanza 161"
+    first: 1177
+    lines:
+      - tokens: [{t: "Grisilde"}, {t: "is"}, {t: "deed,"}, {t: "and"}, {t: "eek"}, {t: "hir"}, {t: "pacience,"}]
+      - tokens: [{t: "And"}, {t: "bothe"}, {t: "atones"}, {t: "buried", n: "/ˈbu.rjəd/"}, {t: "in"}, {t: "Itaille;"}]
+      - tokens: [{t: "For"}, {t: "which"}, {t: "I"}, {t: "crye", n: "/kriː/"}, {t: "in"}, {t: "open"}, {t: "audience,"}]
+      - tokens: [{t: "No"}, {t: "wedded"}, {t: "man"}, {t: "so"}, {t: "hardy"}, {t: "be"}, {t: "tassaille"}]
+      - tokens: [{t: "His"}, {t: "wyves"}, {t: "pacience,"}, {t: "in"}, {t: "hope", e: "-"}, {t: "to"}, {t: "finde"}]
+      - tokens: [{t: "Grisildes,"}, {t: "for"}, {t: "in"}, {t: "certein"}, {t: "he"}, {t: "shall"}, {t: "faille!"}]
+  - id: "162"
+    title: "The Envoy · stanza 162"
+    first: 1183
+    lines:
+      - tokens: [{t: "O"}, {t: "noble"}, {t: "wyves,"}, {t: "ful"}, {t: "of"}, {t: "heigh"}, {t: "prudence,"}]
+      - tokens: [{t: "Lat"}, {t: "noon"}, {t: "humilitee"}, {t: "your"}, {t: "tonge"}, {t: "naille,"}]
+      - tokens: [{t: "Ne"}, {t: "lat"}, {t: "no"}, {t: "clerk"}, {t: "have", e: "-"}, {t: "cause"}, {t: "or"}, {t: "diligence"}]
+      - tokens: [{t: "To"}, {t: "wryte"}, {t: "of"}, {t: "yow"}, {t: "a"}, {t: "storie", n: "/ˈstɔːrj(ə)/"}, {t: "of"}, {t: "swich"}, {t: "mervaille"}]
+      - tokens: [{t: "As"}, {t: "of"}, {t: "Grisildis"}, {t: "pacient"}, {t: "and"}, {t: "kinde;"}]
+      - tokens: [{t: "Lest"}, {t: "Chichevache", e: "-"}, {t: "yow"}, {t: "swelwe"}, {t: "in"}, {t: "hir"}, {t: "entraille!"}]
+  - id: "163"
+    title: "The Envoy · stanza 163"
+    first: 1189
+    lines:
+      - tokens: [{t: "Folweth"}, {t: "Ekko,", n: "/ɛ.ˈkɔː/"}, {t: "that"}, {t: "holdeth"}, {t: "no"}, {t: "silence,"}]
+      - tokens: [{t: "But"}, {t: "evere"}, {t: "answereth", n: "/ˈan.swɛːrθ/"}, {t: "at"}, {t: "the"}, {t: "countretaille;"}]
+      - tokens: [{t: "Beth"}, {t: "nat"}, {t: "bidaffed"}, {t: "for"}, {t: "your"}, {t: "innocence,"}]
+      - tokens: [{t: "But"}, {t: "sharply"}, {t: "tak"}, {t: "on"}, {t: "yow"}, {t: "the"}, {t: "governaille."}]
+      - tokens: [{t: "Emprinteth"}, {t: "wel"}, {t: "this"}, {t: "lesson"}, {t: "in"}, {t: "your"}, {t: "minde"}]
+      - tokens: [{t: "For"}, {t: "commune", n: "/ˈku.miun/"}, {t: "profit,", n: "/ˈprɔ.fit/"}, {t: "sith"}, {t: "it"}, {t: "may"}, {t: "availle."}]
+  - id: "164"
+    title: "The Envoy · stanza 164"
+    first: 1195
+    lines:
+      - tokens: [{t: "Ye"}, {t: "archewyves,"}, {t: "stondeth"}, {t: "at"}, {t: "defence,"}]
+      - tokens: [{t: "Sin"}, {t: "ye"}, {t: "be"}, {t: "stronge"}, {t: "as"}, {t: "is"}, {t: "a"}, {t: "greet"}, {t: "camaille;"}]
+      - tokens: [{t: "Ne"}, {t: "suffreth"}, {t: "nat"}, {t: "that"}, {t: "men"}, {t: "yow"}, {t: "doon"}, {t: "offence."}]
+      - tokens: [{t: "And"}, {t: "sclendre"}, {t: "wyves,"}, {t: "feble"}, {t: "as"}, {t: "in"}, {t: "bataille,"}]
+      - tokens: [{t: "Beth"}, {t: "egre"}, {t: "as"}, {t: "is"}, {t: "a"}, {t: "tygre"}, {t: "yond"}, {t: "in"}, {t: "Inde;"}]
+      - tokens: [{t: "Ay"}, {t: "clappeth"}, {t: "as"}, {t: "a"}, {t: "mille,"}, {t: "I"}, {t: "yow"}, {t: "consaille."}]
+  - id: "165"
+    title: "The Envoy · stanza 165"
+    first: 1201
+    lines:
+      - tokens: [{t: "Ne"}, {t: "dreed"}, {t: "hem"}, {t: "nat,"}, {t: "do"}, {t: "hem"}, {t: "no"}, {t: "reverence;"}]
+      - tokens: [{t: "For"}, {t: "though"}, {t: "thyn"}, {t: "housbonde"}, {t: "armed"}, {t: "be"}, {t: "in"}, {t: "maille,"}]
+      - tokens: [{t: "The"}, {t: "arwes"}, {t: "of"}, {t: "thy"}, {t: "crabbed"}, {t: "eloquence"}]
+      - tokens: [{t: "Shal"}, {t: "perce"}, {t: "his"}, {t: "brest,"}, {t: "and"}, {t: "eek"}, {t: "his"}, {t: "aventaille;"}]
+      - tokens: [{t: "In"}, {t: "Ialousye", n: "/dʒa.luː.ˈziː/"}, {t: "I"}, {t: "rede"}, {t: "eek"}, {t: "thou"}, {t: "him"}, {t: "binde,"}]
+      - tokens: [{t: "And"}, {t: "thou"}, {t: "shalt"}, {t: "make"}, {t: "him"}, {t: "couche"}, {t: "as"}, {t: "dooth"}, {t: "a"}, {t: "quaille."}]
+  - id: "166"
+    title: "The Envoy · stanza 166"
+    first: 1207
+    lines:
+      - tokens: [{t: "If"}, {t: "thou"}, {t: "be"}, {t: "fair,"}, {t: "ther"}, {t: "folk"}, {t: "ben"}, {t: "in"}, {t: "presence"}]
+      - tokens: [{t: "Shew"}, {t: "thou"}, {t: "thy"}, {t: "visage", n: "/ˈvi.zaːdʒ(ə)/"}, {t: "and"}, {t: "thyn"}, {t: "apparaille;", n: "/a.pa.ˈrail(ə)/"}]
+      - tokens: [{t: "If"}, {t: "thou"}, {t: "be"}, {t: "foul,"}, {t: "be"}, {t: "free"}, {t: "of"}, {t: "thy"}, {t: "dispence,"}]
+      - tokens: [{t: "To"}, {t: "gete", e: "-"}, {t: "thee"}, {t: "freendes"}, {t: "ay"}, {t: "do"}, {t: "thy"}, {t: "travaille;", n: "/tra.ˈvail(ə)/"}]
+      - tokens: [{t: "Be"}, {t: "ay"}, {t: "of"}, {t: "chere"}, {t: "as"}, {t: "light"}, {t: "as"}, {t: "leef"}, {t: "on"}, {t: "linde,"}]
+      - tokens: [{t: "And"}, {t: "lat"}, {t: "him"}, {t: "care,"}, {t: "and"}, {t: "wepe,"}, {t: "and"}, {t: "wringe,"}, {t: "and"}, {t: "waille!"}]
+  - id: "167"
+    title: "Words of the Host · stanza 167"
+    first: 1
+    lines:
+      - tokens: [{t: "This"}, {t: "worthy"}, {t: "Clerk,"}, {t: "whan"}, {t: "ended"}, {t: "was"}, {t: "his"}, {t: "tale,"}]
+      - tokens: [{t: "Our"}, {t: "hoste"}, {t: "seyde,"}, {t: "and"}, {t: "swoor"}, {t: "by"}, {t: "goddes"}, {t: "bones,"}]
+      - tokens: [{t: "'Me"}, {t: "were", n: "/ˈwɛːr(ə)/"}, {t: "lever"}, {t: "than"}, {t: "a"}, {t: "barel"}, {t: "ale"}]
+      - tokens: [{t: "My"}, {t: "wyf"}, {t: "at"}, {t: "hoom"}, {t: "had"}, {t: "herd"}, {t: "this"}, {t: "legende"}, {t: "ones;"}]
+      - tokens: [{t: "This"}, {t: "is"}, {t: "a"}, {t: "gentil"}, {t: "tale"}, {t: "for"}, {t: "the"}, {t: "nones,"}]
+      - tokens: [{t: "As"}, {t: "to"}, {t: "my"}, {t: "purpos,"}, {t: "wiste"}, {t: "ye"}, {t: "my"}, {t: "wille;"}]
+      - tokens: [{t: "But"}, {t: "thing"}, {t: "that"}, {t: "wol"}, {t: "nat"}, {t: "be,"}, {t: "lat"}, {t: "it"}, {t: "be"}, {t: "stille.'"}]

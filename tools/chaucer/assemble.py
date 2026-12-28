@@ -19,12 +19,12 @@ if __name__ == "__main__":
     if problems := p1 + p2 + p3 + p4 + ([f"no annotation: {empty[:10]}"] if empty else []):
         raise SystemExit("\n".join(problems[:40]) + f"\n{len(problems)} problems; nothing written")
     work, head = tale.REPO / "texts" / cfg["work"], lambda n: (a.dir / "head" / f"{n}.txt").read_text(encoding="utf-8").rstrip("\n") + "\n"
-    ident = lambda n: f"{cfg['prefix']}.{tale.section_of(cfg, n)}.{n}"
+    ident = lambda n: f"{cfg['prefix']}.{tale.section_of(cfg, n)}.{tale.number(cfg, n)}"
     ed, cur = [], []
     for l in L:
         if any(s["first"] == l["n"] for s in cfg["sections"]):
             s = next(s for s in cfg["sections"] if s["first"] == l["n"])
-            ed += [f"  - id: {q(s['id'])}", f"    title: {q(s['title'])}", f"    first: {s['first']}", "    lines:"]
+            ed += [f"  - id: {q(s['id'])}", f"    title: {q(s['title'])}", f"    first: {tale.number(cfg, s['first'])}", "    lines:"]
         T = tale.tokens(l, marks)
         ed.append("      - tokens: [" + ", ".join("{" + ", ".join(f"{k}: {q(v)}" for k, v in t.items()) + "}" for t in T) + "]")
         for j, t in enumerate(T, 1):
@@ -33,7 +33,7 @@ if __name__ == "__main__":
     top = ['joiner: " "', f"verify_in: {cfg['source'].split(cfg['work'] + '/')[-1]}", f"verify_strip: {q(cfg['strip'])}"]
     if cfg.get("corrections"):
         top += ["verify_corrections:", *(f"  - {{ocr: {q(c['from'])}, print: {q(c['to'])}}}" for c in cfg["corrections"])]
-    top += ["metre: {name: pentameter, rhyme: couplet}", "sections:"]
+    top += [f"metre: {{name: pentameter, rhyme: {q(cfg['rhyme']) if cfg.get('rhyme') else 'couplet'}}}", "sections:"]
     (work / "edition.yaml").write_text(head("edition") + "\n".join(top + ed) + "\n", encoding="utf-8")
     for sub in ("curated", "notes", "sense"):
         (work / sub).mkdir(exist_ok=True)

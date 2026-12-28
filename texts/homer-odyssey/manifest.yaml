@@ -9,15 +9,16 @@ urn: urn:cts:greekLit:tlg0012.tlg002
 unit: line
 written: {year: -700, display: "725–675 BC", label: "composed about 725–675 BC"}   # composition date; the library sorts by year
 status: phase-0
-extent: {is: section, of: "books 1, 9 to 12 and 21 to 24, whole: 4,530 of the poem's 12,107 lines in this edition; the Odyssey has 24 books"}
+extent: {is: section, of: "books 1, 9 to 12, 19 and 21 to 24, whole: 5,134 of the poem's 12,107 lines in this edition; the Odyssey has 24 books"}
 # the books built: the first under pilot, each further one under also; `weft draft homer-odyssey` drafts them all
-pilot: {book: 1, first: 1, last: 444, also: [{book: 9, first: 1, last: 566}, {book: 10, first: 1, last: 574}, {book: 11, first: 1, last: 640}, {book: 12, first: 1, last: 453}, {book: 21, first: 1, last: 434}, {book: 22, first: 1, last: 501}, {book: 23, first: 1, last: 372}, {book: 24, first: 1, last: 548}]}
+pilot: {book: 1, first: 1, last: 444, also: [{book: 9, first: 1, last: 566}, {book: 10, first: 1, last: 574}, {book: 11, first: 1, last: 640}, {book: 12, first: 1, last: 453}, {book: 19, first: 1, last: 604}, {book: 21, first: 1, last: 434}, {book: 22, first: 1, last: 501}, {book: 23, first: 1, last: 372}, {book: 24, first: 1, last: 548}]}
 pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
 - {label: "Book 1", first: '1', last: '1'}
 - {label: "Book 9", first: '9', last: '9', number: 9}
 - {label: "Book 10", first: '10', last: '10', number: 10}
 - {label: "Book 11", first: '11', last: '11', number: 11}
 - {label: "Book 12", first: '12', last: '12', number: 12}
+- {label: "Book 19", first: '19', last: '19', number: 19}
 - {label: "Book 21", first: '21', last: '21', number: 21}
 - {label: "Book 22", first: '22', last: '22', number: 22}
 - {label: "Book 23", first: '23', last: '23', number: 23}
@@ -65,7 +66,7 @@ translations:
     file: sources/butcher-lang1879.txt
     url: https://www.gutenberg.org/cache/epub/1728/pg1728.txt
     sha256: 5a2a08a8ff28cf500e8196c9e95a83af146792b4948bdc635c3db46bef922b41
-sources_extra:                   # the printed books, read where the files above have slips in books 10, 12 and 21 to 24 (see the comments on those books)
+sources_extra:                   # the printed books, read where the files above have slips in books 10, 12, 19 and 21 to 24 (see the comments on those books)
 - id: butler1900-scan
   name: The Odyssey Rendered into English Prose (Butler, first edition, 1900), scan text, Internet Archive
   file: sources/butler1900-scan.txt
@@ -125,6 +126,15 @@ sound_confidence: medium
 # parses and settles the two scansions. Both translation files were compared with scans of the printed books: no passage
 # is missing, and ten slips are put right from the page images (Butler 12.109, 173, 182, 265, 313-314, 330-332, 361;
 # Butcher and Lang 12.49, 229-230, 251). At 12.64 the Butler file has "one" where the print of 1900 has "some"; the file is kept.
+# Book 19, in the same way. The text matches the pinned source, with no gaps or repeats in the line numbers. The draft
+# reports morph-empty-declinable 36, form-mismatch 7 (among them 19.10, 134, 160, 182, 299), metre-no-fit 1 (19.314), count-mismatch 1,
+# no-treebank-word 6 (19.604, whose words the treebank lacks) and phrase-words-differ-from-tokens 1 (19.143). curated/book19.yaml
+# corrects or supplies 342 of the 4,368 parses and settles four scansions: 19.314; 19.135 and 19.345, where the scanner runs the εα of
+# ἔασιν together, as at 10.349; and 19.432, which the scanner agrees with. Seven more lines are read with a synizesis that was read through and
+# agreed. Both translation files were compared with scans of the printed books: no passage is missing. Six slips are put right from the
+# page images (Butler 19.313, 367-368, 539, 556; Butcher and Lang 19.93, 427). At 19.522 the print of Butler has "Iphitus" where his file has
+# "Itylus", which the Greek has; the file is kept. The Butcher and Lang file agrees with the printing of 1906 and differs from 1887 in the
+# wording of many places, so the file is kept.
 # Book 21, in the same way. The text matches the pinned source, with no gaps or repeats in the line numbers. The draft reports
 # no-treebank-word 91 and count-mismatch 12 (21.108-117, which the treebank lacks, and one or two words each of 21.248 and 21.434),
 # morph-empty-declinable 8 and form-mismatch 3 (21.249, 356, 383). The scanner fits every line, eight of them with a synizesis

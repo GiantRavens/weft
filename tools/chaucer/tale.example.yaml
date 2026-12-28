@@ -25,4 +25,8 @@ translation:
 sections:                              # each with the number of its first line; begin a section at the start of a couplet
   - {id: rep, first: 3855, title: "The Reeve's Prologue"}
   - {id: ret, first: 3921, title: "The Reeve's Tale"}
+                                       # a tale in stanzas: every stanza becomes a section, numbered through the tale, and {n} is its number
+                                       #   - {first: 57, stanza: 7, rhyme: ABABBCC, title: "Part 1 · stanza {n}"}
+                                       # linked: true where all the stanzas share their rhymes; count_from: 1 to number a loose stanza from 1
+rhyme: couplets                        # optional: the rhymes in words, for the edition file
 batch: 60                              # lines in a worksheet; or name the first line of each:  batches: [3855, 3921, 3987]

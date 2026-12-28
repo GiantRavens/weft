@@ -87,6 +87,10 @@ An electronic file and a scan may also come from two printings that differ on pu
 If the scan lacks some pages, or has other wording in many places, look for the scan of another printing and compare with that too:
 `trdiff.py N <short> --scan FILE`. For *Odyssey* 24 the scan of 1887 had lost two pages of Butcher and Lang, and the printing of 1906 agreed
 with the electronic file.
+
+A scan can lack pages too (the pinned scan of Lang, Leaf and Myers lacks pp. 466-467, *Iliad* 23.519-592): `trdiff.py` then says
+that words are missing from the scan. Look at the page numbers, and read those pages in another copy on archive.org.
+
 The published file lists each passage that was put back. Do this before anyone aligns the translation. Name the scan you used
 under `sources_extra` in the manifest.
 
@@ -217,6 +221,15 @@ Now build. This checks every batch, writes the published files, runs `weft draft
 other books are unchanged, and saves the questions in `audit/sensors.txt`. It stops at the first failure:
 
     uv run python tools/homer/finish.py N
+
+An entry in a quantity table reaches every book that has the word, and `unchanged.py` stops the build when it changes a published
+one. If the other books must stay as they are, leave the table alone: mark the line `scanner: wrong`, and give the sound of the
+word in this book only. `sound.yaml` in the book's folder holds it by word, and `phrase.yaml` holds the row "Spoken whole" by line,
+which does not follow the first by itself (ἐνίκα at *Iliad* 23.680, with a long final α):
+
+```yaml
+il.23.680.6: {why: "...", restored: {ipa: "e.níː.kaː", respell: "e-NEE-kaa"}, erasmian: {ipa: "e.ˈniː.kaː", respell: "e-NEE-kaa"}}
+```
 
 Do not correct a vowel length by hand first. The draft takes lengths from the dictionary by lemma, and endings from case and
 number. When you correct a lemma or a tag, the next draft uses it.

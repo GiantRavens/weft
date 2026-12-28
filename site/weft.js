@@ -620,13 +620,19 @@
       noun = cap(UNIT);
       items = D.lines.map((l, i) => ({ id: l.id, label: lineNo(l.id), title: `${noun} ${lineNo(l.id)}`, at: i }));
     } else return;
+    // a section named by a word (pre, clp, prologue) shows its title, without what follows a colon or a bracket
+    const place = (it) => {
+      if (/\d/.test(it.label) || /^[IVXLC]+$/.test(it.label)) return "";
+      const t = it.title.split(/: | \(/)[0];
+      return cap(t.length > 34 ? t.slice(0, 33).trimEnd() + "\u2026" : t);
+    };
     const n = items.length;
     const byLine = new Array(total);                       // line index -> item index
     const here = items.map((it, k) => [it, k]).filter(([it]) => it.at !== undefined);
     here.forEach(([it, k], j) => { const end = j + 1 < here.length ? here[j + 1][0].at : total; for (let i = it.at; i < end; i++) byLine[i] = k; });
     const many = `${n} ${n === 1 ? noun.toLowerCase() : plural(noun.toLowerCase())}`;
     $("#nav-title").textContent = many;
-    const cells = items.map((it) => h("a", { href: it.href || `#${it.id}`, class: it.at === undefined ? "away" : null, title: it.title, text: it.label, onclick: () => closePanel(panel) }));
+    const cells = items.map((it) => h("a", { href: it.href || `#${it.id}`, class: [it.at === undefined ? "away" : "", place(it) ? "named" : ""].join(" ").trim() || null, title: it.title, text: place(it) || it.label, onclick: () => closePanel(panel) }));
     grid.replaceChildren(...cells);
     pos.classList.add("on");
     const headH = () => $(".masthead").offsetHeight;
@@ -642,7 +648,8 @@
       cur = k;
       // a label that is not the item's place (Stephanus 514, Meditations 5.3) gets its place beside it
       const lab = items[k].label;
-      pos.textContent = lab === String(k + 1) ? `${noun} ${lab} of ${n}` : `${noun} ${lab} · ${k + 1} of ${n}`;
+      const named = place(items[k]);
+      pos.textContent = named ? `${named} · ${k + 1} of ${n}` : lab === String(k + 1) ? `${noun} ${lab} of ${n}` : `${noun} ${lab} · ${k + 1} of ${n}`;
       cells.forEach((c, i) => c.classList.toggle("current", i === k));
     }
     const toggle = () => {

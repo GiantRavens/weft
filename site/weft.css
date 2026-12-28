@@ -93,6 +93,7 @@ a.pill.epub:hover { background: var(--accent); color: var(--surface); }
 .navgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 5px; margin-top: 6px; }
 .navgrid a { display: block; text-align: center; padding: 8px 4px; border: 1px solid var(--rule); border-radius: 6px; color: var(--ink); text-decoration: none;
   font: 500 0.8rem/1 var(--sans); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.navgrid a.named { grid-column: 1 / -1; text-align: left; padding: 8px 12px; }
 .navgrid a:hover { border-color: var(--accent); color: var(--accent); }
 .navgrid a.current { background: var(--accent); border-color: var(--accent); color: #fff; }
 :root[data-theme="dark"] .navgrid a.current { color: #1a120c; }

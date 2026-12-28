@@ -9,9 +9,9 @@ urn: urn:cts:greekLit:tlg0012.tlg001
 unit: line
 written: {year: -725, display: "750–700 BC", label: "composed about 750–700 BC, probably a generation before the Odyssey"}
 status: phase-0
-extent: {is: section, of: "books 1, 3, 6, 9, 16, 18, 22 and 24, whole: 5,113 of the poem's 15,693 lines; the Iliad has 24 books"}
+extent: {is: section, of: "books 1, 3, 6, 9, 16, 18 and 22 to 24, whole: 6,010 of the poem's 15,693 lines; the Iliad has 24 books"}
 # the books built: the first under pilot, each further one under also; `weft draft homer-iliad` drafts them all
-pilot: {book: 1, first: 1, last: 611, also: [{book: 3, first: 1, last: 461}, {book: 6, first: 1, last: 529}, {book: 9, first: 1, last: 713}, {book: 16, first: 1, last: 867}, {book: 18, first: 1, last: 617}, {book: 22, first: 1, last: 515}, {book: 24, first: 1, last: 804}]}
+pilot: {book: 1, first: 1, last: 611, also: [{book: 3, first: 1, last: 461}, {book: 6, first: 1, last: 529}, {book: 9, first: 1, last: 713}, {book: 16, first: 1, last: 867}, {book: 18, first: 1, last: 617}, {book: 22, first: 1, last: 515}, {book: 23, first: 1, last: 897}, {book: 24, first: 1, last: 804}]}
 pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
 - {label: "Book 1", first: '1', last: '1'}
 - {label: "Book 3", first: '3', last: '3', number: 3}
@@ -20,6 +20,7 @@ pages:                           # one page per book; a section is a book, named
 - {label: "Book 16", first: '16', last: '16', number: 16}
 - {label: "Book 18", first: '18', last: '18', number: 18}
 - {label: "Book 22", first: '22', last: '22', number: 22}
+- {label: "Book 23", first: '23', last: '23', number: 23}
 - {label: "Book 24", first: '24', last: '24', number: 24}
 edition:
   id: perseus-grc2
@@ -66,7 +67,7 @@ translations:
     file: sources/lang-leaf-myers1883.txt
     url: https://www.gutenberg.org/cache/epub/3059/pg3059.txt
     sha256: b3053a57e162b79a0a418ef8bf8f6b8796a834acc668832f38cda804e92ac2a2
-sources_extra:                   # the printed books, read where the files above are damaged in books 3, 16 and 18 (see the comments on those books)
+sources_extra:                   # the printed books, read where the files above are damaged in books 3, 16, 18 and 23 (see the comments on those books)
 - id: butler1898-scan
   name: The Iliad of Homer Rendered into English Prose (Butler, first edition, 1898), scan text, Internet Archive
   file: sources/butler1898-scan.txt
@@ -118,6 +119,16 @@ sound_confidence: medium
 # morph-empty-declinable 3 (the numeral δύο, δύω), metre-ambiguous 1 (22.17), tb-line-borrow 1 (22.300-301), count-mismatch 1
 # and no-treebank-word 9: the treebank has nothing for 22.297, so its nine words are supplied. curated/book22.yaml corrects
 # or supplies 159 of the 3,789 parses, settles 22.17, and gives the sound of μεμαυῖαν (22.186), whose υι the generator misses.
+# Book 23, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The draft reports
+# morph-empty-declinable 18 (numerals), form-mismatch 3 (an elision mark, 23.191, 23.327 and 23.642), tb-line-borrow 3 (23.345-346,
+# 23.621-622, 23.632-633), metre-no-fit 1 (23.670) and vowel-length-against-metre 1 (φοινικόεσσαι, 23.717, whose -οε- LSJ reads as
+# one syllable). curated/book23.yaml corrects 284 of the 6,352 parses and rules on three scansions: 23.480, where the scanner runs
+# together the εα of ἔασι; 23.670, where ἦ οὐχ is one syllable; and 23.680, where ἐνίκα has a long final α. It also gives the
+# sound of ἐνίκα with that α at 23.680, 23.742 and 23.756 (book 18 has the same form at 18.252, still with a short one).
+# The pinned Lang, Leaf and Myers file lacks 23.798-883, about 850 of the book's 9,100 words, which the print sets in brackets,
+# and has eleven slips of a word, a letter or a comma; the pinned Butler file lacks 21 words at 23.319-320 and has seven slips.
+# All are mended from page images; the heads of sense/*-book23.yaml list each one with its page. The pinned scan of the 1911 printing
+# lacks pages 466-467, which were read in another copy (archive.org, iliadhomerdonein00home).
 # Book 24, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The draft reports
 # morph-empty-declinable 20, tb-line-borrow 1 (24.25-26), vowel-length-against-metre 2 (ἀφίκοντο, 24.329 and 24.448),
 # form-mismatch 1 (24.672) and metre-no-fit 1 (24.769). curated/book24.yaml corrects 273 of the 5,989 parses and rules on

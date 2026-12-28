@@ -26,7 +26,7 @@ def earlier(cfg: dict):
         w = tale.REPO / "texts" / name
         if not (w / "edition.yaml").exists():
             continue
-        ann = {}
+        ann, prefix = {}, yaml.safe_load((w / "manifest.yaml").read_text(encoding="utf-8"))["prefix"]
         for f in sorted((w / "curated").glob("*.yaml")):
             for change in yaml.safe_load(f.read_text(encoding="utf-8")) or []:
                 if isinstance(change, dict):
@@ -36,7 +36,7 @@ def earlier(cfg: dict):
             for n, l in enumerate(sec["lines"], sec.get("first") or 1):
                 ks = ["^", *(tale.me.key(t["t"]) for t in l["tokens"]), "$"]
                 for j, t in enumerate(l["tokens"], 1):
-                    a = ann.get(f"{cfg['prefix']}.{sec['id']}.{n}.{j}")
+                    a = ann.get(f"{prefix}.{sec['id']}.{n}.{j}")
                     if a and a.get("gloss"):
                         yield ks[j - 1:j + 2], (a["gloss"], a["lemma"], a["morph"].replace("|", ","))
 

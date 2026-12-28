@@ -50,9 +50,19 @@ one of each. So look at the stops in the scan as well, line by line, which `lett
 "ful": both stood in the Merchant's Tale. `compare.py` lists every word with a j for that reason. For the rest, read the words that
 `worksheets.py` finds new, and look up on the page each one that does not suit its sentence.
 
+A word cut in two has all its letters, so it looks the same to a comparison of letters: the page had "convey en" for "conveyen" in the
+Clerk's Tale. `compare.py` lists such lines apart, for a transcription that is not marked `letters: true`. When a run of lines is "(not
+found)", the other copy most likely sets them in another place. Look for them there and compare them yourself.
+
 Skeat printed lists of corrections to his own volume 4, one at the front of that volume and a longer one in volume 6. Look for
 the lines of your tale in both, and put what you find under `corrections` in `tale.yaml`. If no correction falls in your lines,
 say so in the manifest. Run `extract.py` again after every change to `corrections`.
+
+A tale in stanzas, such as the Clerk's, needs three more settings in `tale.yaml`. `stanza: 7` on a section cuts it into stanzas of seven
+lines, each a section of its own on the page, numbered 1, 2, 3 through the tale. `rhyme: ABABBCC` tells `sound.py` which lines rhyme;
+without it lines rhyme in couplets. `linked: true` says that the same rhymes run through every stanza, as they do in the Clerk's
+Envoy. A stanza that stands outside the numbering can be counted from 1 with `count_from: 1`. If the parts stand in several `<poem>`
+blocks, give `start` and `end` as lists of the same length. A span of the translation may run from one stanza into the next.
 
 ## 3. The words
 
@@ -121,8 +131,10 @@ mark a dialect form, with the word it stands for (`swa`, tab, `swaː`, tab, `nor
     uv run python tools/chaucer/sweep.py --dir DIR --homographs
     uv run python tools/chaucer/sound.py --dir DIR
 
-The first shows every spelling that is two words, such as `see` (the verb, and the sea). The second lists the lines that do not
-come to ten syllables, the couplets that do not rhyme, and the words stressed against the beat. Look at each one. Usually a weak
+The first shows every spelling that is two words, such as `see` (the verb, and the sea). Read that list for the vowel, not only the
+sense. Pairs that slipped through before: `rome` (roam, and the city), `grete` (greet, and great), `moste` (must, and most), `leve`
+(leave, and believe), `seeth` (boiled, and sees), `thoughte` (thought, and seemed). The second lists the lines that do not
+come to ten syllables, the lines that do not rhyme as `rhyme` says (couplets, if it says nothing), and the words stressed against the beat. Look at each one. Usually a weak
 -e is silent, a word is run together, or a French word has moved its stress. Write what you decide in `sound/fix.txt`:
 
     3921.6 e-                   the final -e of word 6 is silent here

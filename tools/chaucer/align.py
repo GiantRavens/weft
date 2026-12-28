@@ -62,7 +62,8 @@ def spans(d, cfg: dict):
                 if x != step(unit) or y < x or y > len(E):
                     problems.append(f"{at}: E{step(unit)} should come next")
                 unit = y
-            if not any(s["first"] <= a and b < nxt for s, nxt in zip(cfg["sections"], [s["first"] for s in cfg["sections"][1:]] + [L[-1]["n"] + 1])):
+            run = lambda n: [s["run"] for s in cfg["sections"] if s["first"] <= n][-1]      # a sentence may run on into the next stanza
+            if run(a) != run(b):
                 problems.append(f"{at}: runs over the end of a section")
             out.append((a, b, " ".join(E[i - 1] for i in range(x, y + 1) if i not in skip) if m[3] else None))
     if line != L[-1]["n"] or unit != len(E):

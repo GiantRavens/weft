@@ -1,0 +1,69 @@
+run:
+  weft: 0.1.0
+  book: 19
+  lines: 1-604
+counts:
+  lines: 604
+  tokens: 4368
+failures:
+  morph-empty-declinable: 36
+  form-mismatch: 7
+  phrase-words-differ-from-tokens: 1
+  metre-no-fit: 1
+  count-mismatch: 1
+  no-treebank-word: 6
+metre_licences:
+  metre-lengthening-final-consonant: 23
+  metre-dichronon-long: 71
+  metre-synizesis-assumed: 10
+  metre-position-ignored: 1
+  metre-lengthening-before-liquid: 2
+quantity_sources:
+  unmarked: 1991
+  none-needed: 2210
+  lexicon: 165
+  table: 2
+phrase_links:
+  proclitic: 150
+  elision: 400
+  enclitic: 255
+  correption: 215
+samples:
+  morph-empty-declinable:
+  - 19.1 ὁ (l--------)
+  - 19.51 ὁ (l--------)
+  - 19.53 ἡ (l--------)
+  - 19.65 ἡ (l--------)
+  - 19.71 τί (x--------)
+  form-mismatch:
+  - 19.10 ἔμβαλε|ἔβαλε
+  - 19.134 ἐμπάζομαι|ἐμπάξομαι
+  - 19.160 οἷός|οἶός
+  - 19.182 εἴσω|ἴσω
+  - 19.299 ἢ|ἤ
+  phrase-words-differ-from-tokens:
+  - 19.143 5 words, 6 tokens
+  metre-no-fit:
+  - 19.314 τεύξῃ, ἐπεὶ οὐ τοῖοι σημάντορές εἰσʼ ἐνὶ οἴκῳ
+  count-mismatch:
+  - 19.604 6vs0
+  no-treebank-word:
+  - 19.604 ἡδὺν
+  - 19.604 ἐπὶ
+  - 19.604 βλεφάροισι
+  - 19.604 βάλε
+  - 19.604 γλαυκῶπις
+failure_rate:
+  morph-empty-declinable: 0.008
+  form-mismatch: 0.002
+  phrase-words-differ-from-tokens: 0.0
+  metre-no-fit: 0.0
+  count-mismatch: 0.0
+  no-treebank-word: 0.001
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology

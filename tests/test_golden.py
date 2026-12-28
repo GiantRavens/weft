@@ -51,7 +51,7 @@ def test_draft_is_deterministic_and_matches_committed_gen():
         report = draft.run(WORK)
         after = (WORK / "gen/book01.yaml").read_text()
         assert before == after, "draft output changed: review the diff, then commit the new gen"
-        assert report["counts"] == {"lines": 444 + 566 + 573 + 640 + 453 + 434 + 501 + 371 + 548, "tokens": 3175 + 4041 + 4145 + 4533 + 3256 + 3117 + 3555 + 2683 + 3906}   # books 1, 9 to 12 and 21 to 24, whole
+        assert report["counts"] == {"lines": 444 + 566 + 573 + 640 + 453 + 604 + 434 + 501 + 371 + 548, "tokens": 3175 + 4041 + 4145 + 4533 + 3256 + 4368 + 3117 + 3555 + 2683 + 3906}   # books 1, 9 to 12, 19 and 21 to 24, whole
         assert report["shift_left"] == []
 
 
@@ -1802,6 +1802,30 @@ def test_chaucer_merchants_tale_checks():
     assert {1305, 1821, 1841, 1958, 2353, 2363, 2376, 2394} <= covered
 
 
+def test_chaucer_clerks_tale_checks():
+    """The Clerk's Prologue and Tale pass their check, whole, stanza by stanza, and the Envoy and the Host's words have a plain translation."""
+    r = check.run(REPO, "chaucer-clerks-tale")
+    assert r["ok"], r["problems"]
+    lines = yaml.safe_load((REPO / "texts/chaucer-clerks-tale/gen/sections.yaml").read_text())["lines"]
+    assert len(lines) == 1219 and sum(len(l["tokens"]) for l in lines) == 9427
+    place = [l["id"].split(".")[1:] for l in lines]
+    assert [int(n) for _, n in place] == [*range(1, 1213), *range(1, 8)]
+    # the Prologue in one section, then stanzas: 160 of seven lines, the Envoy in six of six, and the Host's
+    assert [sum(1 for s, _ in place if s == x) for x in ("clp", "1", "160", "161", "166", "167")] == [56, 7, 7, 6, 6, 7]
+    assert len({s for s, _ in place}) == 168
+    assert all(l.get("metre") for l in lines)
+    by = {l["id"]: l for l in lines}
+    # the printed readings, where the transcription has convey en, boom and bom
+    text = {l["id"].split(".", 1)[1]: l["text"].replace(",", " ").split() for l in lines}
+    assert "conveyen" in text["clp.55"] and "hoom" in text["102.766"] and "born" in text["158.1160"]
+    say = lambda line, word: [t["sound"]["london-1390"]["ipa"] for t in by[line]["tokens"] if t["surface"].lower() == word]
+    # the rhymes of a stanza hold in the sound line, and look-alike words keep their own vowels
+    assert say("ctcl.72.555", "see") == ["seː"] and say("ctcl.28.250", "leve") == ["lɛːv"]
+    plain = yaml.safe_load((REPO / "texts/chaucer-clerks-tale/sense/weft-editorial.yaml").read_text())
+    ends = lambda e: [i.split(".", 1)[1] for i in e["lines"]]
+    assert plain["translation"] == "weft-editorial" and {ends(e)[0] for e in plain["spans"]} >= {"161.1177", "167.1"}
+
+
 def test_greek_scan_line_other_measures():
     """The declared measures beside the hexameter: pentameter, Sapphic line, adonic, and their failures."""
     from weft import greek
@@ -2144,7 +2168,7 @@ def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
     assert m["pilot"]["also"] == [{"book": 3, "first": 1, "last": 461},
                                   {"book": 6, "first": 1, "last": 529}, {"book": 9, "first": 1, "last": 713},
                                   {"book": 16, "first": 1, "last": 867}, {"book": 18, "first": 1, "last": 617},
-                                  {"book": 22, "first": 1, "last": 515},
+                                  {"book": 22, "first": 1, "last": 515}, {"book": 23, "first": 1, "last": 897},
                                   {"book": 24, "first": 1, "last": 804}]
     r = check.run(REPO, "homer-iliad")
     assert r["ok"], r["problems"]
@@ -2169,12 +2193,12 @@ def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
     assert [l["id"] for l in b24] == [f"il.24.{n}" for n in range(1, 805)]
     assert b24[-1]["text"] == "ὣς οἵ γʼ ἀμφίεπον τάφον Ἕκτορος ἱπποδάμοιο."      # the last line of the poem
     data = assemble(wd)
-    assert len(data["lines"]) == 1140 + 461 + 709 + 867 + 617 + 515 + 804 and r["tokens"] == 4519 + 3249 + 3755 + 5093 + 6096 + 4420 + 3789 + 5989
+    assert len(data["lines"]) == 1140 + 461 + 709 + 867 + 617 + 515 + 897 + 804 and r["tokens"] == 4519 + 3249 + 3755 + 5093 + 6096 + 4420 + 3789 + 6352 + 5989
     by = {l["id"]: l for l in data["lines"]}
     for l in data["lines"]:                           # φάτο is the imperfect of φημί, as ἔφατʼ is, in every book
         for t in l["tokens"]:
             assert t["surface"] != "φάτο" or (t["lemma"], t["morph"]) == ("φημί", "v3siie---"), t["id"]
-    # every word of books 3, 6, 9, 16, 18, 22 and 24 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
+    # every word of books 3, 6, 9, 16, 18, 22, 23 and 24 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
     for l in data["lines"][611:]:
         for t in l["tokens"]:
             assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
@@ -2209,13 +2233,13 @@ def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
         ("Book 1", "homer-iliad.html", ["1"]), ("Book 3", "homer-iliad-3.html", ["3"]), ("Book 6", "homer-iliad-6.html", ["6"]),
         ("Book 9", "homer-iliad-9.html", ["9"]), ("Book 16", "homer-iliad-16.html", ["16"]),
         ("Book 18", "homer-iliad-18.html", ["18"]), ("Book 22", "homer-iliad-22.html", ["22"]),
-        ("Book 24", "homer-iliad-24.html", ["24"])]
+        ("Book 23", "homer-iliad-23.html", ["23"]), ("Book 24", "homer-iliad-24.html", ["24"])]
     # a translation's spans lie in one file per book and are read as one alignment, in the order of the text
     assert sorted(s["tr"] for s in data["sense"]) == ["butler1898", "lang-leaf-myers1883"]
     for s in data["sense"]:
         firsts = [sp["lines"][0] for sp in s["spans"]]
         books = [f.split(".")[1] for f in firsts]
-        assert firsts[0] == "il.1.1" and {"il.3.1", "il.6.1", "il.9.1", "il.16.1", "il.18.1", "il.22.1", "il.24.1"} <= set(firsts) and books == sorted(books, key=int)
+        assert firsts[0] == "il.1.1" and {"il.3.1", "il.6.1", "il.9.1", "il.16.1", "il.18.1", "il.22.1", "il.23.1", "il.24.1"} <= set(firsts) and books == sorted(books, key=int)
         assert not any(a.split(".")[1] != b.split(".")[1] for a, b in (sp["lines"] for sp in s["spans"]))
         # both translations print the lines the edition leaves out; they stand under 9.457, the line before the gap
         gap = next(sp for sp in s["spans"] if sp["lines"][1] == "il.9.457")
@@ -2254,6 +2278,33 @@ def test_iliad_book_three():
     assert len(notes) >= 40 and all(n["kind"] == "editorial" and n["status"] == "draft" and n["leans_on"] for n in notes)
 
 
+def test_iliad_book_twenty_three():
+    """Iliad 23, the funeral of Patroclus and the games: 897 lines on a page of its own, every word glossed, with the
+    lines that the file of the Lang translation lacks put back from the printed book."""
+    from weft.build import assemble
+    data = assemble(REPO / "texts" / "homer-iliad")
+    b23 = [l for l in data["lines"] if l["id"].startswith("il.23.")]
+    assert [l["id"] for l in b23] == [f"il.23.{n}" for n in range(1, 898)]
+    assert sum(len(l["tokens"]) for l in b23) == 6352
+    assert b23[175]["text"] == "χαλκῷ δηϊόων· κακὰ δὲ φρεσὶ μήδετο ἔργα·"      # the poem's word on the killing of the twelve Trojans
+    for l in b23:
+        assert l["metre"].count("|") == 5, l["id"]
+        assert all(t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-" for t in l["tokens"]), l["id"]
+    # ἔασι is three syllables (23.480); ἦ οὐχ is said as one, and the scanner misses it (23.670); ἐνίκα has a long final α (23.680)
+    assert b23[479]["metre"] == "——|—◡◡|—◡◡|—◡◡|—◡◡|—×"
+    assert b23[669]["metre"] == "—◡◡|—◡◡|—◡◡|—◡◡|—◡◡|—×"
+    assert b23[679]["metre"] == "—◡◡|—◡◡|—◡◡|——|——|—×"
+    # an enslaved woman is never a maid in a gloss
+    assert [t["gloss"] for t in b23[549]["tokens"] if t["lemma"] == "δμωή"] == ["slave-women"]
+    # the file of the Lang translation lacks 23.798-883, the fight in armor, the iron and the archery
+    lang = next(s for s in data["sense"] if s["tr"] == "lang-leaf-myers1883")["spans"]
+    assert any("unwrought metal mass" in sp["text"] for sp in lang if sp["lines"][0].startswith("il.23.82"))
+    butler = next(s for s in data["sense"] if s["tr"] == "butler1898")["spans"]
+    assert any("leaves all to his horses" in sp["text"] for sp in butler if sp["lines"][0].startswith("il.23.3"))
+    notes = [n for n in data["notes"] if n["attach"].startswith("il.23.")]
+    assert len(notes) >= 70 and all(n["kind"] == "editorial" and n["status"] == "draft" and n["leans_on"] for n in notes)
+
+
 def test_odyssey_books_one_and_nine():
     """The Odyssey holds two whole books, each on its own page: book 1 as it was, and book 9 (566 lines), with the
     words the treebank lacks supplied and the lines the scanner cannot read scanned."""
@@ -2267,7 +2318,7 @@ def test_odyssey_books_one_and_nine():
     assert len(b1) == 444 and len(b9) == 566 and b9[365]["id"] == "od.9.366"
     assert b9[365]["text"] == "Οὖτις ἐμοί γʼ ὄνομα· Οὖτιν δέ με κικλήσκουσι"        # Nobody is my name
     data = assemble(WORK)
-    assert len(data["lines"]) == 444 + 566 + 573 + 640 + 453 + 434 + 501 + 371 + 548 and r["tokens"] == 3175 + 4041 + 4145 + 4533 + 3256 + 3117 + 3555 + 2683 + 3906
+    assert len(data["lines"]) == 444 + 566 + 573 + 640 + 453 + 604 + 434 + 501 + 371 + 548 and r["tokens"] == 3175 + 4041 + 4145 + 4533 + 3256 + 4368 + 3117 + 3555 + 2683 + 3906
     by = {l["id"]: l for l in data["lines"]}
     # every word of book 9 has a gloss, a lemma and a whole tag, also in 9.521-535 and 9.566, which the treebank lacks
     for l in data["lines"][444:]:
@@ -2288,7 +2339,8 @@ def test_odyssey_books_one_and_nine():
     assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
         ("Book 1", "homer-odyssey.html", ["1"]), ("Book 9", "homer-odyssey-9.html", ["9"]),
         ("Book 10", "homer-odyssey-10.html", ["10"]), ("Book 11", "homer-odyssey-11.html", ["11"]),
-        ("Book 12", "homer-odyssey-12.html", ["12"]), ("Book 21", "homer-odyssey-21.html", ["21"]),
+        ("Book 12", "homer-odyssey-12.html", ["12"]), ("Book 19", "homer-odyssey-19.html", ["19"]),
+        ("Book 21", "homer-odyssey-21.html", ["21"]),
         ("Book 22", "homer-odyssey-22.html", ["22"]), ("Book 23", "homer-odyssey-23.html", ["23"]),
         ("Book 24", "homer-odyssey-24.html", ["24"])]
     assert sorted(s["tr"] for s in data["sense"]) == ["butcher-lang1879", "butler1900"]
@@ -2394,6 +2446,38 @@ def test_odyssey_book_twelve():
     assert "if thou thyself art minded to hear" in text["butcher-lang1879"]     # the file had "myself"
     notes = [n for n in data["notes"] if n["attach"].startswith("od.12.")]
     assert len(notes) >= 30 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
+
+
+def test_odyssey_book_nineteen():
+    """Odyssey 19, Penelope and the beggar, whole on its own page (604 lines): every word glossed and parsed (also 604,
+    whose words the treebank lacks), both translations under every line, and the slips of both files mended."""
+    from weft.build import assemble
+    m = yaml.safe_load((WORK / "manifest.yaml").read_text())
+    assert {"book": 19, "first": 1, "last": 604} in m["pilot"]["also"]
+    data = assemble(WORK)
+    b19 = [l for l in data["lines"] if l["id"].startswith("od.19.")]
+    assert [l["id"] for l in b19] == [f"od.19.{n}" for n in range(1, 605)]
+    by = {l["id"]: l for l in b19}
+    assert by["od.19.203"]["text"] == "ἴσκε ψεύδεα πολλὰ λέγων ἐτύμοισιν ὁμοῖα·"      # many lies like true things
+    for l in b19:
+        for t in l["tokens"]:
+            assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
+    assert by["od.19.604"]["tokens"][-1]["lemma"] == "Ἀθήνη"
+    # the enslaved women of the house are called so
+    slaves = [t["gloss"] for l in b19 for t in l["tokens"] if t["lemma"] in ("δμώς", "δμωή", "δμῳή")]
+    assert slaves and all("slave" in g for g in slaves)
+    for s in data["sense"]:
+        spans = [sp for sp in s["spans"] if sp["lines"][0].startswith("od.19.")]
+        n = [i for sp in spans for i in range(int(sp["lines"][0].split(".")[2]), int(sp["lines"][1].split(".")[2]) + 1)]
+        assert n == list(range(1, 605)), s["tr"]
+        assert not any(c.isdigit() for sp in spans for c in sp["text"])        # no printed footnote numbers
+    text = {s["tr"]: " ".join(sp["text"] for sp in s["spans"]) for s in data["sense"]}
+    assert "grow up to take your place after you" in text["butler1900"]        # the file lacked "your place"
+    assert "For thou knewest right well" in text["butcher-lang1879"]           # the file had "Four"
+    notes = [n for n in data["notes"] if n["attach"].startswith("od.19.")]
+    assert len(notes) >= 40 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
+    # the open question whether Penelope suspects has its note
+    assert any(n["attach"].startswith("od.19.594") for n in notes)
 
 
 def test_odyssey_book_twenty_one():

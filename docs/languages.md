@@ -108,7 +108,7 @@ shows no invitation.
 | Old Irish | `oldirish` | Pangur Bán | old-irish (only) | low |
 | Middle Welsh | `welsh` | Y Gododdin, Pa gur, Preiddeu Annwn | middle-welsh (only) | low |
 | Old English | `oldenglish` | Beowulf, Cædmon's Hymn | west-saxon (only) | medium |
-| Middle English | `middleenglish` | Chaucer, General Prologue, Knight's Tale, Miller's Prologue and Tale, Reeve's Prologue and Tale, Cook's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale, Franklin's Prologue and Tale, Merchant's Prologue, Tale and Epilogue | london-1390 (only) | medium |
+| Middle English | `middleenglish` | Chaucer, General Prologue, Knight's Tale, Miller's Prologue and Tale, Reeve's Prologue and Tale, Cook's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale, Franklin's Prologue and Tale, Merchant's Prologue, Tale and Epilogue, Clerk's Prologue and Tale | london-1390 (only) | medium |
 | Old Norse | `norse` | Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða, Grettis saga | old-norse (first), modern-icelandic | medium |
 | | | Snorri, Gylfaginning | old-norse (first), modern-icelandic | medium |
 | Old East Slavic | `oldeastslavic` | Primary Chronicle, 859-862 | orv1100 (first), ru | low |
@@ -311,11 +311,11 @@ dactyls or spondees plus a final foot, with a cost for each rule it leans on (ep
 cum liquida, metrical lengthening, an unlisted long α ι υ, synizesis, neglected digamma), and
 reports each costed choice as a failure class. `test_hexameter_scanner_matches_hand_scansion` in
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
-62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the fourteen lines marked
-`scanner: no-fit` (Iliad 1.277, 9.537, 18.458 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116, 12.399 and 24.115), where two words
-share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and nine
-lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 3.168, 16.60, 16.98, 18.112 and 18.282 and Odyssey 10.349, 23.21 and 24.343,
-where it runs together the εα of ἐάσομεν, ἔασι and ἐάσει). A genitive in -εω, told by an accent that stands before
+62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the sixteen lines marked
+`scanner: no-fit` (Iliad 1.277, 9.537, 18.458, 23.670 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116, 12.399, 19.314 and 24.115), where two words
+share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and thirteen
+lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 3.168, 16.60, 16.98, 18.112, 18.282 and 23.480 and Odyssey 10.349, 19.135, 19.345, 23.21 and 24.343,
+where it runs together the εα of ἐάσομεν, ἔασι and ἐάσει; and Iliad 23.680, where it reads the long final α of ἐνίκα short). A genitive in -εω, told by an accent that stands before
 the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
 (ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
 digamma beyond a short list of stems, and lengthening before initial liquids except as a costed option.
@@ -810,13 +810,13 @@ declared in the edition (`extra: true`) and reported, not flagged.
 
 **Where it is weakest.** Open against close long e and o: readers and handbooks disagree on single
 words, and Chaucer himself rhymes the two now and then (the Prologue has twelve couplets that do
-not rhyme exactly as reconstructed, the Knight's Tale 20, the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not, in the Reeve's Prologue and Tale one does not, in the Cook's Prologue and Tale all do, in the Franklin's Prologue and Tale eleven do not, and in the Merchant's Prologue, Tale and Epilogue two do not). Whether a final -e was sounded in
+not rhyme exactly as reconstructed, the Knight's Tale 20, the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not, in the Reeve's Prologue and Tale one does not, in the Cook's Prologue and Tale all do, in the Franklin's Prologue and Tale eleven do not, in the Merchant's Prologue, Tale and Epilogue two do not, and in the Clerk's Prologue and Tale all do; there the check follows the stanza, ABABBCC in the Tale and ABABCB in the Envoy). Whether a final -e was sounded in
 a given line is decided by the count, and a line can often be made to scan in two ways. Stress
 inside the line is not checked by the build, only the number of syllables; the Prologue was
-swept once for words whose stress fell off the beat, and nine were left as real inversions; the Knight's Tale was swept the same way, and 22 were left; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, the Nun's Priest's, where ten were left, the Reeve's, where four were left, the Cook's, where none was left, the Franklin's, where nine were left, and the Merchant's, where 30 were left. French words are stressed where the
+swept once for words whose stress fell off the beat, and nine were left as real inversions; the Knight's Tale was swept the same way, and 22 were left; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, the Nun's Priest's, where ten were left, the Reeve's, where four were left, the Cook's, where none was left, the Franklin's, where nine were left, the Merchant's, where 30 were left, and the Clerk's, where 21 were left. French words are stressed where the
 rhyme or the count asks (vertú, licóur, coráge), which is a judgment in mid-line. A word not in
 the lexicon is spelled out letter by letter and reported `pron-not-in-lexicon`; the General Prologue,
-the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Franklin's Prologue and Tale and the Merchant's Prologue, Tale and Epilogue report none. Initial th is voiced in the small words (the, that, this, ther, they), as
+the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Franklin's Prologue and Tale, the Merchant's Prologue, Tale and Epilogue and the Clerk's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
 Chaucer's rhymes on "to thee" suggest, and voiceless elsewhere; the change was under way and a
 reader of 1390 may have said either.
 
@@ -826,8 +826,8 @@ spelling `# northern`. Where a spelling is also a southern word (na, hethen), th
 speakers keep the London forms. How exactly Chaucer's readers would have said these words is not known.
 
 **What a specialist could improve.** The lexicon's long e and o, entry by entry; the 288 hand
-marks in the Prologue's edition, the 768 in the Knight's Tale, the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's, the 277 in the Nun's Priest's, the 161 in the Reeve's, the 44 in the Cook's, the 486 in the Franklin's and the 485 in the Merchant's; a foot-by-foot scansion in place of the count; a second scheme
-for a later or a northern reading. The lexicon (7,495 spellings, the Norfolk letters' among them) covers the General Prologue, the Knight's Tale, the Miller's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Franklin's Prologue and Tale and the Merchant's Prologue, Tale and Epilogue only: each new tale
+marks in the Prologue's edition, the 768 in the Knight's Tale, the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's, the 277 in the Nun's Priest's, the 161 in the Reeve's, the 44 in the Cook's, the 486 in the Franklin's, the 485 in the Merchant's and the 427 in the Clerk's; a foot-by-foot scansion in place of the count; a second scheme
+for a later or a northern reading. The lexicon (7,875 spellings, the Norfolk letters' among them) covers the General Prologue, the Knight's Tale, the Miller's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Franklin's Prologue and Tale, the Merchant's Prologue, Tale and Epilogue and the Clerk's Prologue and Tale only: each new tale
 needs its new words added (`tools/chaucer/README.md` says how a tale is made, step by step). A spelling shared by two words (see for the verb and for the sea, dede for deed and for dead, sone for son and for soon) has one
 entry, and the other word is given its sound line by line in the edition.
 

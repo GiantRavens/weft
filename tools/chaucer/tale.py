@@ -32,7 +32,27 @@ def args(doc: str, *extra):
         p.add_argument(name, **kw)
     a = p.parse_args()
     a.dir = a.dir.resolve()
-    return a, yaml.safe_load((a.dir / "tale.yaml").read_text(encoding="utf-8"))
+    cfg = yaml.safe_load((a.dir / "tale.yaml").read_text(encoding="utf-8"))
+    cfg["sections"] = stanzas(cfg)
+    return a, cfg
+
+
+def stanzas(cfg: dict) -> list[dict]:
+    """The sections, with every section that has `stanza: 7` cut into one section for each stanza of so many lines. The
+    stanzas are numbered through the tale from 1, the number is the id, and {n} in the title becomes it. `run` is the place
+    in tale.yaml that a stanza came from, for what holds inside one run of stanzas."""
+    out, k = [], 0
+    ends = [s["first"] for s in cfg["sections"][1:]] + [cfg["last"] + 1]
+    for run, (s, end) in enumerate(zip(cfg["sections"], ends)):
+        if not s.get("stanza"):
+            out.append({**s, "run": run})
+            continue
+        if (end - s["first"]) % s["stanza"]:
+            raise SystemExit(f"lines {s['first']} to {end - 1} do not come out in stanzas of {s['stanza']}")
+        for first in range(s["first"], end, s["stanza"]):
+            k += 1
+            out.append({**s, "id": str(k), "first": first, "title": s["title"].replace("{n}", str(k)), "run": run})
+    return out
 
 
 def path(d: Path, name: str) -> Path:
@@ -53,6 +73,13 @@ def words(line: str) -> list[str]:
 def section_of(cfg: dict, n: int) -> str:
     """The id of the section that line n stands in."""
     return [s for s in cfg["sections"] if s["first"] <= n][-1]["id"]
+
+
+def number(cfg: dict, n: int) -> int:
+    """The number line n carries in its id: n itself, or counted from `count_from` in a section whose lines have no number
+    of their own in the edition (the stanza that Skeat prints in the notes at the end of the Clerk's Tale)."""
+    s = [s for s in cfg["sections"] if s["first"] <= n][-1]
+    return n - s["first"] + s["count_from"] if "count_from" in s else n
 
 
 def morph_problems(morph: str) -> list[str]:

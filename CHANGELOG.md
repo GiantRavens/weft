@@ -9,6 +9,87 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Odyssey book 19, Penelope and the beggar
+
+The Odyssey now has a tenth whole book: book 19, all 604 lines. It is the night before the contest of the bow. Odysseus sits in his own
+house disguised as a beggar, and his wife Penelope, who does not know him, asks him who he is. He tells her a false story, she weeps for
+the husband who is sitting beside her, and the old nurse who washes his feet knows him by a scar. Every word has its sound, a gloss,
+its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of 1879 stand under the lines.
+
+Seventy-four notes explain what a first reading trips on. They tell what is true and what is false in the beggar's story, what
+readers have said about the long halt at the scar, how Odysseus came by his name, and what the gates of horn and ivory are. Does Penelope
+guess who the beggar is? The poem does not say, and the notes give what speaks for it and what speaks against it. A note that states a fact
+from outside the passage names its source.
+
+Book 19 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one
+book to the next. The picture at the top is a clay relief made on the island of Melos about 450 BC, on which the nurse kneels to wash
+the beggar's feet. The caption says where the artist departs from the poem.
+
+We compared both translation files with scans of the printed books. No passage was missing, and six small slips are mended, four in Butler
+and two in Butcher and Lang, among them "take after you" where Butler printed "take your place after you".
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 342 of its 4,368 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 19, and go to line 165 for the Cretan story, line 386 for the
+washing and the scar, line 535 for the dream of the geese, or line 562 for the two gates.
+
+### Section names in the heading
+
+Some works have parts with a name in place of a number, such as a preamble or a prologue. The heading and the list of sections showed a short
+code for them, for example "Section pre". They now show the name. You can see it at the top of Sophocles' *Antigone*, the
+charter of Henry I and the Clerk's Tale. Three notes on the Merchant's Tale also cite the right chapter of Kittredge's book now.
+
+### Chaucer: the Clerk's Tale of patient Griselda
+
+The library now has the Clerk's Tale from the Canterbury Tales, whole, with its prologue and its closing song: 1,212 lines, and seven
+more that the Host speaks. Walter, a marquis in northern Italy, marries Griselda, the daughter of the poorest man in a village near
+his palace, and makes her promise never to complain of anything he does. Then he tests her, year after year. He takes her children
+away and lets her think they are dead, and at last he sends her home in her smock. Every word has its sound, a gloss, its dictionary
+form and its grammar.
+
+With the Merchant's Tale, which answers it, this makes the whole of Fragment IV of the Canterbury Tales. You can read from the Host
+teasing the silent Clerk to the end of the pear tree story without a gap.
+
+The tale is in stanzas of seven lines, and the page shows it stanza by stanza. The prose translation of 1912 stands under it. That
+book turns the closing song into rhymed verse of its own, leaves out the Host's stanza, and softens or changes a few lines, so Weft
+gives a plain translation of its own in those places, marked as editorial.
+
+The tale has 204 notes on what a first reading trips on. They say where Chaucer had the story from and what he added, what Griselda
+promises, how plainly the Clerk speaks against Walter, and what the story is said to mean at the end. Readers do not agree about it,
+and a note gives both sides. A note that states a fact from outside the poem names its source.
+
+The text is Walter Skeat's of 1894, and six readings in the copy we used were put right from the printed pages and from Skeat's own
+corrections. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has
+yet read it through. The picture is the Clerk himself, reading on horseback, from the margin of the Ellesmere manuscript. To try it,
+open the Clerk's Tale at line 351, where Walter names his terms, or at line 1177 for the song.
+
+### The whole of Iliad book 23, the funeral of Patroclus and the games
+
+The Iliad now has a ninth whole book: book 23, all 897 lines. Books 22, 23 and 24 now stand together, so the end of the poem can be
+read without a gap, from the death of Hector to his funeral. In book 23 the ghost of Patroclus comes to Achilles in his sleep and asks
+to be buried. The Greeks burn him on a great pyre, and then Achilles sets out prizes and holds games: a chariot race, boxing,
+wrestling, running, a fight in armor, throwing, archery and the spear. Every word has its sound, a gloss, its dictionary form and its
+grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf and Myers of 1883 stand under the lines.
+
+A hundred and one notes explain what a first reading trips on. They say why an unburied ghost cannot rest, why Achilles cuts off hair
+that was promised to a river, and what the poem says, and does not say, of the twelve prisoners he kills at the pyre. They follow
+Nestor's advice on the turn, the trick that Antilochus plays, and the quarrels over the prizes. Some of the prizes are women, and the
+notes say so plainly. A note that states a fact from outside the passage names its source.
+
+Book 23 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one
+book to the next. The picture at the top is a painting of the chariot race made by Carle Vernet about 1790, now in the Museo Nacional
+de San Carlos in Mexico City. The caption says where the painter departs from the poem.
+
+We compared both translation files with scans of the printed books. The file of Lang, Leaf and Myers had lost lines 798 to 883, from
+the fight in armor to the archery, about 850 words. They are put back, in the brackets that the printed book sets round them, because
+its translators doubted that they belong to the poem. Twenty-one words of Butler's at lines 319 and 320 are put back too, and eighteen
+small slips in the two files are mended.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 284 of its 6,352 readings corrected in this book and the reason
+recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and
+no person has yet read it through. To try it, open the Iliad, choose Book 23, and go to line 65 for the ghost, line 362 for the start
+of the race, or line 740 for the footrace.
+
 ### A petition from Elephantine: a letter about a destroyed temple, 407 BC
 
 In 407 BC a Jewish community in the south of Egypt wrote to the Persian governor of Judah. Three years earlier their temple, on the

@@ -11,8 +11,11 @@ import tale
 
 
 def cut(cfg: dict, source: str) -> tuple[list[dict], list[str]]:
-    s = source[source.index(cfg["start"]) + len(cfg["start"]):]
-    s = s[:s.index(cfg["end"])] if cfg.get("end") else s
+    s = ""
+    starts, ends = (x if isinstance(x, list) else [x] for x in (cfg["start"], cfg.get("end")))
+    for start, end in zip(starts, ends):        # a page may hold the verse in more than one place
+        source = source[source.index(start) + len(start):]
+        s += (source[:source.index(end)] if end else source) + "\n\n"
     out, problems, para, n = [], [], True, cfg["sections"][0]["first"]
     for raw in s.split("\n"):
         text = re.sub(cfg["strip"], "", raw).strip()
@@ -42,7 +45,7 @@ if __name__ == "__main__":
     toks = [w for l in L for w in tale.words(l["t"])]
     print(f"{len(L)} lines, {L[0]['n']} to {L[-1]['n']}; {len(toks)} words; {len({tale.me.key(w) for w in toks})} spellings")
     print("characters that are not letters:", " ".join(sorted({c for w in toks for c in w if not c.isalpha()})))
-    for s in cfg["sections"]:
+    for s in [s for i, s in enumerate(cfg["sections"]) if not i or s["run"] != cfg["sections"][i - 1]["run"]]:
         l = L[s["first"] - L[0]["n"]]
         print(f"  {s['id']}  {l['n']}  {'' if l['para'] else '(not a new paragraph) '}{s['title']}: {l['t']}")
     print("\n".join(problems) or "OK")

@@ -1,0 +1,63 @@
+work: chaucer-clerks-tale
+title: "The Canterbury Tales: The Clerk's Prologue and Tale"
+author: "Geoffrey Chaucer (c. 1343–1400)"
+language: enm
+kind: poetry
+wikipedia: {title: "The Clerk's Tale", match: work}
+prefix: ctcl                          # ctcl.clp.<line>, ctcl.<stanza>.<line>[.<token>]: the line number is the standard one (Skeat's E 1-1212); stanza 167, the Host's words, has no standard number and counts 1-7. The other tales use ct; here the stanzas are sections 1, 2, 3, so the tale has a prefix of its own
+urn: urn:weft:enm:chaucer.canterbury-tales.clerks-tale   # Weft-local identifier
+unit: section
+section_noun: stanza
+pilot: {sections: ["clp", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146", "147", "148", "149", "150", "151", "152", "153", "154", "155", "156", "157", "158", "159", "160", "161", "162", "163", "164", "165", "166", "167"]}
+written: {year: 1390, display: "c. 1387–1400", label: "Chaucer began the Canterbury Tales about 1387 and left them unfinished at his death in 1400"}
+status: phase-0
+extent: {is: section, of: "the Clerk's Prologue and Tale, all 1,212 lines (Fragment IV, or E, 1-1212) with the Envoy, and the stanza of the Host's words that some manuscripts add; with the Merchant's Tale, also in the library, it makes the whole of Fragment IV of the Canterbury Tales, which run to about 17,000 lines of verse and two tales in prose"}
+edition:
+  id: skeat1894
+  name: "The Complete Works of Geoffrey Chaucer, edited by Walter W. Skeat, volume 4, The Canterbury Tales: Text (Oxford: Clarendon Press, 1894), Group E, The Clerkes Prologue and The Clerkes Tale, as transcribed on English Wikisource"
+  format: weft-edition
+  file: edition.yaml
+  license: "public domain (1894; Skeat died in 1912); Wikisource transcription CC BY-SA 4.0; Weft token division CC BY-SA 4.0"
+treebank: null                        # no openly licensed treebank of the Canterbury Tales; model annotation, draft
+schemes: [london-1390]
+scheme_labels:
+  london-1390: "London English as Chaucer and his first hearers likely spoke it, about 1390 (approximate)"
+sources_extra:
+  - id: ws-skeat-clerk
+    name: "English Wikisource, 'Canterbury Tales (ed. Skeat)/Clerk', revision 9461273"
+    file: sources/ws-skeat-clerk.txt
+    url: "https://en.wikisource.org/w/index.php?oldid=9461273&action=raw"
+    sha256: c09264e399d62d16ab993a41813ecfcecbe977efb3a669a9c3d87d6d5e08d55a
+    license: "Wikisource CC BY-SA 4.0"
+    license_url: "https://en.wikisource.org/wiki/Wikisource:Copyright_policy"
+translations:
+  - id: tatlock-mackaye1912
+    translator: John S. P. Tatlock and Percy MacKaye
+    year: 1912
+    form: "prose, close to Chaucer's wording and order, with the Envoy in rhymed verse, The Complete Poetical Works of Geoffrey Chaucer, Now First Put into Modern English (New York: Macmillan, 1912); Project Gutenberg eBook 79952"
+    license: public-domain
+    license_url: https://www.gutenberg.org/policy/license.html
+    file: sources/tatlock-mackaye1912.txt
+    url: https://www.gutenberg.org/cache/epub/79952/pg79952.txt
+    sha256: d7ab5559eb9e65abd4fc7ef47eb4b639f802cd5e6dd2656a7d8c87e61bc6d55e
+    partial: "leaves out one stanza, the seven lines of the Host's words after the Envoy; the Weft translation stands there"
+  - id: weft-editorial
+    kind: editorial
+    translator: "Weft editorial translation, a model's draft"
+    year: 2026
+    form: "plain prose, only the lines the 1912 translation leaves out, softens, changes or turns into rhymed verse"
+    partial: "covers only the places that the 1912 translation leaves out, softens or renders freely"
+    license: CC BY-SA 4.0
+sound_confidence: medium
+predicted_gaps:
+  - "the translation of 1912 leaves out only the stanza of the Host's words after the Envoy. It turns the Envoy, 1177-1212, into rhymed verse of its own, softens 374, 877 and 887, where Griselda is stripped or speaks of her body, drops the word \"cruel\" at 539, and changes the sense at 497, 522, 785 and 934. A plain Weft translation, labelled editorial, is set under all these places"
+  - "the stanza of the Host's words is not in every manuscript. Skeat prints it in a footnote and does not count its lines; this edition sets it after the Envoy, as the Wikisource page does"
+  - "six readings differ from the Wikisource page. At 55, 318, 766 and 1160 the edition follows Skeat's printed pages (pp. 390, 399, 412 and 423), and at 290 and 656 his own list of corrections in volume 6"
+  - "the London English of about 1390 is reconstructed from spelling, rhyme, the sources of each word and later sound changes; which long e or o a word has (open or close) is a judgment, word by word, and readers differ"
+  - "the sound of the Italian, Latin and biblical names is the least certain part: it is worked out from the meter and the rhymes"
+  - "final -e is sounded unless the next word begins with a vowel or a weak h; where the line needs otherwise the edition marks the token, and another reader may scan a line differently"
+  - "the meter is counted, not scanned foot by foot: a line is ten syllables, or nine when it opens on the stress, with an unstressed eleventh allowed at the end. Line 257 has nine syllables"
+  - "lemma, grammar and gloss were annotated by one model pass and checked by an independent reviewer pass; they are a draft that no person has read through, and no treebank stands behind them"
+  - "Skeat's text of 1894 is not the text of modern editions; his spelling is regularised and he prints I for J."
+  - "the notes rest mostly on Skeat's commentary of 1894, Kittredge's lectures of 1915, Root's chapter of 1922 and a published summary of the chapter on the tale's sources in Sources and Analogues of the Canterbury Tales; they do not survey recent scholarship"
+  - "the Wikisource page writes every quotation mark as a straight one where Skeat's page has curved ones; the edition follows the transcription"
