@@ -12,7 +12,7 @@ place. Run every script from this folder with `uv run --project ../.. python SCR
 
 **Treebank.** Book 1 has a whole treebank, in four files of the Harrington Trees (CC BY-SA 4.0). For other books that
 collection has only selections, seen on 2026-12-28 in the same commit: 2.40-56 (file 4577), 201-249 (4578), 268-297 (4600) and 559-620 (4601);
-4.160-218 (4793, a later copy of 4778), 259-361 (4779) and 659-705 (4780); 6.295-332 (4808), 384-425 (4809), 450-476 (4810) and 847-901 (4824, a later copy of 4811). Name each file under `treebank.parts` with its lines, and open it to
+4.160-218 (4793, a later copy of 4778), 259-361 (4779) and 659-705 (4780); 6.295-332 (4808), 384-425 (4809), 450-476 (4810) and 847-901 (4824, a later copy of 4811). It has nothing of book 3. Name each file under `treebank.parts` with its lines, and open it to
 see that it holds them. The run file counts the lines that no part covers (`lines_without_treebank`). They are not failures, but every word in
 them needs a lemma and a tag from the annotator, and one without them is reported as `no-treebank-word`. The worksheet offers a first guess
 for such a word, from the same form elsewhere in the library, marked `GUESS`. A guess takes the commonest reading of the form and is often wrong
@@ -23,11 +23,11 @@ Greenough's edition (Internet Archive, `bucolicaaeneisge00virguoft`) must be rea
 `edition.corrections`. In book 1 that gave seventeen, in book 2 eleven. `text_diff.py 2` lists where the file differs from the scan texts of Greenough and
 Hirtzel, in words and in stops. Most rows are misreadings of the scan, so look at the page: its image is
 `https://archive.org/download/bucolicaaeneisge00virguoft/page/nLEAF_w1200.jpg`, where the leaf is the printed page and 21 (page 59, where book 2
-begins, is n80; book 4 begins on page 106, book 6 on page 155). The leaves of pages 156 to 159 are bound in another order (156, 158, 157, 159), so go by the printed page number. The file may hold what book 1 did not: a `<note>` inside a line, which is left out, a `<choice>` of two spellings, of which the
+begins, is n80; book 3 begins on page 84, book 4 on page 106, book 6 on page 155). The leaves of pages 156 to 159 are bound in another order (156, 158, 157, 159), so go by the printed page number. The file may hold what book 1 did not: a `<note>` inside a line, which is left out, a `<choice>` of two spellings, of which the
 printed one is taken, and a passage of several lines in brackets, which gets one pair (2.567-588).
 
-**Vowel lengths.** Each book has its own table. A form that an earlier book has with the same lengths is left out of the new one, so
-the manifest lists the tables in order.
+**Vowel lengths.** Each book has its own table, and all of them are read as one. A form that another book already has is left out of the new table, and a word whose
+lengths differ from it there stands under its own id. That holds for later books too, when a book fills a gap as book 3 did.
 
 ## Steps
 
@@ -102,6 +102,15 @@ the manifest lists the tables in order.
   false one, so the feet came out wrong and nothing failed. `metre_licences` in the run file counts such lines: compare the feet of each with its commentary. A scansion the
   scanner misses goes into `curated/zz-metre.yaml`, under the line's id.
 - **Editions differ from commentaries.** Butler's text is not Greenough's. A note must hang on the word this text has (383, 806), and say what the other reading is.
+
+## What book 3 taught
+
+- **Notes on the verse are nobody's job unless you give them out.** The writers of the notes divide the lines by story. Write the notes on hiatus and on lengthened
+  endings yourself, after `finish.py`, from the lines under `metre_licences`.
+- **A licence row silences the checker.** A `~` row lets any scansion of its line pass, so a false one is not seen (3.211). Work out the feet of each such line.
+- **Two marks the scanner now reads.** *dehinc* is one syllable, and U+0308 makes it two (`dehïnc`, 3.464). *suasit* begins like *suadeo*, with sw.
+- **Repeated notes.** Reviewers cut or rewrote about ten notes because another book, or the next writer's file, had already said the same. Give each writer the notes of
+  the published books that speak of this one.
 
 ## The scripts
 

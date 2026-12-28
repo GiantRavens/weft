@@ -9,6 +9,72 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The Pillow Book: Sei Shōnagon on what delights her and what does not
+
+Six passages from the Pillow Book of Sei Shōnagon are now in the library, in the Japanese of about the year 1000. She served Empress Teishi at
+the court of Kyoto and wrote down what she saw, liked and could not stand. The page has the opening on the four seasons, two of her lists,
+"Hateful things" and "Things that make the heart beat faster", her first shy days with the Empress, the morning of the snow on Incense-Burner
+Peak, and the closing passage on how the book was written.
+
+There are 82 lines, 1,027 words, each with its sound, a gloss, its dictionary form and its grammar. Court Japanese often leaves out who is
+acting and shows it through respect. Touch such a word and its grammar now says whom it honors.
+
+Older English stands under the lines where it is free. W. G. Aston's of 1899 covers the four seasons and parts of three other passages. Arthur
+Waley's of 1928 stands under one passage only, and it is in the public domain in the United States only. A new, close translation by Weft
+covers every line.
+
+The 27 notes say who she was and that her own name is not known, what happened to the Empress and how little the book says of it, why no one is
+sure what the pillow means, and what the word okashi, "delightful", takes in. The manuscripts of the book differ a great deal, and a note says
+which kind this text follows. Murasaki Shikibu's sharp words about Sei Shōnagon were already in the library, and the notes point to them.
+
+The annotation and the new translation are drafts: they were made by one model pass and checked by an independent reviewer pass, and no person
+has yet read them through. Open `sei-shonagon-pillow-book` and start with section 1, or go to section 5 for the snow.
+
+The statement of the forty-seven ronin has one sound corrected with it: the particle へ, "to", is now said *e*, as Japanese readers say it, not *he*.
+
+### Aeneid book 3: the wanderings
+
+The third book of Virgil's Aeneid is now in the library, all 718 lines, on a page of its own. Aeneas tells Dido how the Trojans searched for a new
+home after the fall of Troy. A bush in Thrace bleeds when he pulls at it. A Harpy foretells that hunger will make the Trojans eat their tables. In Epirus he
+finds Andromache, Hector's widow, living in a small copy of Troy. On the coast of Sicily a Greek whom Odysseus left behind warns them of the
+Cyclops. Books 1 to 4 can now be read without a break.
+
+Every word has its sound, a gloss, its dictionary form and its grammar, and every line shows its meter. The translations are the two that the
+other books have, by J. W. Mackail (1885) and Theodore C. Williams (1910). The book has 130 notes. They explain the oracles and the places, and what the
+games at Actium meant to Augustus. They show where Virgil follows Homer's Odyssey, which is also in this library, and where he changes it. They mark the seven
+lines that Virgil left unfinished and the lines that editors have doubted. A note that states a fact from outside the poem names its source.
+
+The open treebank that gave book 1 its grammar has nothing of this book, so the grammar of every line was made for this edition. The annotation is a
+draft: it was made by one model pass and checked by an independent reviewer pass, and no person has yet read it through. We compared the Latin with images of
+the printed edition and corrected 31 places in our file, and we mended 54 small slips in the Williams translation. The picture is a Roman marble relief of
+about AD 140 to 150. It shows Aeneas landing in Italy and the white sow that Helenus foretells in this book. To try it, open the Aeneid, choose Book 3, and go
+to line 294, where Aeneas hears that Helenus rules in Epirus.
+
+### The whole of Iliad book 17, the fight over Patroclus
+
+The Iliad now has a twelfth whole book: book 17, all 761 lines. Books 16 to 19 now stand together, so the story can be read without a
+gap from the death of Patroclus to the end of the quarrel. In book 17 Patroclus is dead and the two armies fight all day over his body.
+Hector strips it and puts on the armor of Achilles. The horses of Achilles stand still and weep, and Zeus pities them. Ajax, lost in a mist, prays for
+light, even if it is only light to die in. At the end Menelaus and Meriones carry the body away while the two men named Ajax hold off
+the Trojans. Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by
+Lang, Leaf and Myers of 1883 stand under the lines.
+
+Eighty-eight notes explain what a first reading trips on. They say why the armor of Achilles is a danger to the man who wears it, what a later
+story made of the shield of Euphorbus, and why an ancient critic admired the prayer of Ajax. A note that states a fact from outside the
+passage names its source.
+
+Book 17 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one book
+to the next. The picture at the top is a painted plate of about 600 BC, found on Rhodes and now in the British Museum, on which Menelaus
+and Hector fight over the body of Euphorbus, with the names written beside them. In the poem Menelaus gives way before they fight, and
+the caption says so.
+
+We compared both translation files with scans of the printed books and mended 29 places, 27 in Lang, Leaf and Myers and 2 in Butler. The
+file of Lang, Leaf and Myers had lost about 3,200 of its 7,900 words in this book, and they are back. The grammar starts from the
+Ancient Greek Dependency Treebank, with 218 of its 5,425 readings corrected in this book and the reason recorded beside each. The
+annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has yet read it through.
+To try it, open the Iliad, choose Book 17, and go to line 4 for the cow and her calf, line 426 for the horses that weep, line 570 for
+the courage of a fly, or line 645 for the prayer of Ajax.
+
 ### The Cyrus Cylinder: a conqueror explains himself
 
 The Cyrus Cylinder is now in the library, in Babylonian, with every surviving line. It is a barrel of clay that was made to be buried in a wall
@@ -66,7 +132,7 @@ parade is, which philosophers stand behind the speech about rebirth, and where V
 also in this library. Some questions about this book are still open. Where did Virgil find the golden bough? Why does Aeneas leave by the gate
 of false dreams? The notes give the different answers and say who gave them. A note that states a fact from outside the poem names its source.
 
-Books 3 and 5 are not in the library yet, so the page follows book 4. Two lines of the book stop short, because Virgil died before he had
+Book 5 is not in the library yet, so the page follows book 4. Two lines of the book stop short, because Virgil died before he had
 finished the poem. Five lines stand in brackets, as in the printed edition, because editors have doubted that they belong here.
 
 The open treebank that gave book 1 its grammar has 162 lines of this book. The grammar of the other 739 was made for this edition. The

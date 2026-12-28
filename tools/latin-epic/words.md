@@ -29,7 +29,8 @@ Lower case except names. American spelling (honor, harbor, plow, scepter).
   second bare (`alta mente` = `in-deep` `mind`), and on both when words stand between them (`magno ... murmure`
   = `with-great` ... `with-murmur`). A vocative is `O-queen` only when the Latin has no `o` before it.
 - Add no article (`the`, `a`).
-- A finite verb whose subject is not expressed in its clause carries the pronoun: `he-came`, `they-were-giving`, `I-sing`.
+- A finite verb whose subject is not expressed in its clause carries the pronoun: `he-came`, `they-were-giving`, `I-sing`. So does a second verb
+  joined to it: `he-lifted ... and-he-drank`.
   With a subject expressed it is bare: `came`. Show the tense: imperfect `was-holding-off` or plain past where that reads true,
   perfect `came` or `has-come`, pluperfect `had-heard`, future `will-`. The historic present stays present (`strikes`). Subjunctive by
   sense: `might-found`, `may-`, `let-`, `would-`, or the plain verb in an indirect question or after cum. Infinitive

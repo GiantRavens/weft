@@ -1531,7 +1531,7 @@ def _scan_word(raw: str, quantities: dict | None, lemma: str | None, morph: str 
                     break
     bare = "".join(c for c in ud.normalize("NFD", form.lower()) if not ud.combining(c))
     plain = bare
-    if plain in _SYNIZESIS:
+    if plain in _SYNIZESIS and "\u0308" not in ud.normalize("NFD", form):     # dehïnc: the table keeps the two apart
         for k in range(len(segs) - 1):
             a, b = segs[k], segs[k + 1]
             if a.vowel and (b.vowel or (b.text == "h" and k + 2 < len(segs) and segs[k + 2].vowel)):
@@ -1539,7 +1539,7 @@ def _scan_word(raw: str, quantities: dict | None, lemma: str | None, morph: str 
                 segs[k] = Seg(a.text + segs[j].text, True, True)
                 del segs[k + 1:j + 1], offs[k + 1:j + 1]
                 break
-    if re.search(r"suad|suav|suesc|suet", plain):
+    if re.search(r"suad|suav|suesc|suet|^suas(i|er)", plain):        # not suas, "his own"
         for k in range(1, len(segs) - 1):
             if segs[k].text == "u" and segs[k - 1].text == "s" and segs[k + 1].vowel:
                 segs[k - 1:k + 1] = [Seg("sv", False)]           # suādeō: sw, one consonant

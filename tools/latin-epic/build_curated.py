@@ -3,7 +3,8 @@
 Reads spec/b*.txt (each must pass check_spec.py), notes/*.txt (one note in a row: `ID slug | text | what it leans on`) and
 by.yaml. Writes three files, wholly and every time: curated/bookNN.yaml (gloss, lemma, tag, enclitic), notes/bookNN.yaml and
 pipeline/weft/data/lat_quantities_<poem>-<book>.yaml. In the table a form stands once, with its commonest lengths; a word whose
-lengths differ (rēgīnā beside rēgīna) stands under its own id. A form an earlier book has the same way is left out."""
+lengths differ (rēgīnā beside rēgīna) stands under its own id. A form that another book's table has is left out: the tables are merged,
+so the table of a book that fills a gap must not change a form of a later book either."""
 import datetime
 from llib import *
 from check_spec import parse, check
@@ -63,7 +64,7 @@ if __name__ == "__main__":
         nout.append(f"- id: n.{'.'.join(at.split('.')[:3])}.{slug}\n  attach: {at}\n  kind: editorial\n  status: draft\n  by: {BY}\n" + (f"  leans_on: {quote(leans)}\n" if leans else "") + f"  text: {quote(text)}\n")
     earlier = {}
     for f in sorted((REPO / "pipeline/weft/data").glob(table_path(work, 0).name.replace("-0.", "-*."))):
-        if f != table_path(work, book) and int(f.stem.rsplit("-", 1)[1]) < book: earlier.update(load(f))
+        if f != table_path(work, book): earlier.update(load(f))
     tab, own = {}, {}
     for s, qs in sorted(forms.items()):
         top = earlier.get(s) or max(qs, key=lambda q: len(qs[q]))

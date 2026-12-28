@@ -34,7 +34,7 @@ UD_POS = {"NOUN": "noun", "PROPN": "proper noun", "VERB": "verb", "AUX": "auxili
           "NUM": "numeral", "CCONJ": "conjunction", "SCONJ": "subordinating conjunction",
           "PART": "particle", "INTJ": "interjection"}
 UD_ORDER = ["Stem", "Conj", "Person", "Number", "Tense", "Aspect", "Mood", "VerbForm", "Voice", "Gender", "NounClass", "Case",
-            "State", "Degree", "Reflex", "PronType", "PartType", "Polarity", "Compound"]
+            "State", "Degree", "Reflex", "PronType", "PartType", "Polarity", "Compound", "Honors"]
 UD_VAL = {"Sing": "singular", "Plur": "plural", "Dual": "dual", "Pres": "present", "Past": "past",
           "Pret": "past", "Ind": "indicative", "Sub": "subjunctive", "Imp": "imperative",
           "Inf": "infinitive", "Part": "participle", "Mid": "middle", "Pass": "passive", "Act": "active",
@@ -91,6 +91,9 @@ def _decode_ud(tag: str) -> str:
             parts.append("with possessive suffix '" + v.lower() + "'")
         elif k == "Person":
             parts.append({"1": "1st person", "2": "2nd person", "3": "3rd person"}.get(v, v))
+        elif k == "Honors":                    # Japanese honorifics: whom the word honors, with Polite
+            who = v.replace("_", " ")
+            parts.append({"Humb": "humble, honors ", "Form": "polite to "}.get(fd.get("Polite"), "honors ") + who)
         elif k == "Compound" and v == "Yes":
             parts.append("first member of a compound")
         elif k == "Reflex" and v == "Yes":

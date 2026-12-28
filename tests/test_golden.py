@@ -110,14 +110,14 @@ def test_latin_expectations():
 
 
 def test_virgil_aeneid():
-    """Books 1, 2, 4 and 6 whole, each a page: every line scanned from the poem's own tables of lengths, twenty of them half-lines."""
+    """Books 1 to 4 and 6 whole, each a page: every line scanned from the poem's own tables of lengths, twenty-seven of them half-lines."""
     from weft.build import assemble
     work = REPO / "texts" / "virgil-aeneid"
     if sources_present(work):   # draft needs the pinned sources; CI has none
-        before = [(work / f"gen/book0{b}.yaml").read_text() for b in (1, 2, 4, 6)]
+        before = [(work / f"gen/book0{b}.yaml").read_text() for b in (1, 2, 3, 4, 6)]
         report = draft.run(work)
-        assert [(work / f"gen/book0{b}.yaml").read_text() for b in (1, 2, 4, 6)] == before
-        assert report["counts"] == {"lines": 756 + 804 + 705 + 901, "tokens": 4880 + 5179 + 4573 + 5849} and report["failures"] == {}
+        assert [(work / f"gen/book0{b}.yaml").read_text() for b in (1, 2, 3, 4, 6)] == before
+        assert report["counts"] == {"lines": 756 + 804 + 718 + 705 + 901, "tokens": 4880 + 5179 + 4532 + 4573 + 5849} and report["failures"] == {}
     r = check.run(REPO, "virgil-aeneid")
     assert r["ok"], r["problems"]
     lines = {ln["id"]: ln for ln in assemble(work)["lines"]}
@@ -126,7 +126,7 @@ def test_virgil_aeneid():
     assert all(ln.get("metre") for ln in lines.values())
     assert [i for i, ln in lines.items() if ln["metre"].count("|") < 5] == [
         "aen.1.534", "aen.1.560", "aen.1.636", *(f"aen.2.{n}" for n in (66, 233, 346, 468, 614, 623, 640, 720, 767, 787)),
-        *(f"aen.4.{n}" for n in (44, 361, 400, 503, 516)), "aen.6.94", "aen.6.835"]
+        *(f"aen.3.{n}" for n in (218, 316, 340, 470, 527, 640, 661)), *(f"aen.4.{n}" for n in (44, 361, 400, 503, 516)), "aen.6.94", "aen.6.835"]
     assert lines["aen.1.267"]["metre"].endswith("|—◡◡|—×")        # Iulus has three syllables
     words = {t["id"]: t for ln in lines.values() for t in ln["tokens"]}
     assert words["aen.1.656.3"]["surface"] == "iter"                # the printed book has a misprint
@@ -141,6 +141,13 @@ def test_virgil_aeneid():
     assert (words["aen.4.94.7"]["surface"], words["aen.4.361.2"]["surface"]) == ("nomen", "non")
     assert lines["aen.4.361"]["text"] == "Italiam non sponte sequor.”"
     assert [n for n in range(1, 706) if lines[f"aen.4.{n}"]["text"].startswith("[")] == [126, 273, 528]
+    # book 3: no treebank, a bracketed line, two misprints of the file, and four scansions the scanner had to learn or be given
+    assert [n for n in range(1, 719) if lines[f"aen.3.{n}"]["text"].startswith("[")] == [595]
+    assert not any(t.get("tb") for i, t in words.items() if i.startswith("aen.3.")) and all(t.get("morph") for i, t in words.items() if i.startswith("aen.3."))
+    assert words["aen.3.668.1"]["surface"] == "verrimus" and lines["aen.3.549"]["metre"].endswith("|——|—×")
+    assert lines["aen.3.211"]["metre"] == "—◡◡|—◡◡|——|——|—◡◡|—×" and lines["aen.3.161"]["metre"] == "——|——|——|—◡◡|—◡◡|—×"
+    assert lines["aen.3.464"]["metre"] == "—◡◡|——|—◡◡|——|—◡◡|—×" and lines["aen.3.363"]["metre"] == "—◡◡|——|——|——|—◡◡|—×"
+    assert (words["aen.3.1.1"]["lemma"], words["aen.3.718.6"]["lemma"]) == ("postquam", "quiesco")
     assert words["aen.4.1.1"]["lemma"] == "at" and words["aen.4.705.7"]["lemma"] == "recedo"
     # book 6: a misprint that only the meter shows, a line that runs on, a shortened vowel, and the lines Greenough brackets
     assert words["aen.6.684.7"]["surface"] == "vidit" and lines["aen.6.684"]["metre"].endswith("|—◡◡|—×")
@@ -777,6 +784,26 @@ def test_murasaki_diary_checks_and_sounds_like_1008():
     assert [len(s["lines"]) for s in ed["sections"]] == [10, 6, 6, 7, 5, 11, 8, 3, 3, 8, 5]
     g = yaml.safe_load((REPO / "texts" / "murasaki-diary" / "gen" / "sections.yaml").read_text())
     assert sum(1 for l in g["lines"] for t in l["tokens"] if t.get("lead")) == sum(1 for s in ed["sections"] for l in s["lines"] for t in l["tokens"] if t.get("lead")) > 0
+
+
+def test_pillow_book_text_seasons_and_honors():
+    """Sei Shōnagon's Pillow Book passes its checks, keeps the printed book's crows, and names whom a word honors."""
+    from weft.treebank import decode_morph
+    r = check.run(REPO, "sei-shonagon-pillow-book")
+    assert r["ok"], r["problems"]
+    d = REPO / "texts" / "sei-shonagon-pillow-book"
+    g = yaml.safe_load((d / "gen" / "sections.yaml").read_text())
+    assert len(g["lines"]) == 82
+    text = {l["id"]: "".join(l["text"].split()) for l in g["lines"]}
+    assert text["ps.1.1"] == "春は曙、"
+    assert text["ps.1.9"].startswith("烏の")      # the transcription's 鳥 is a slip for 烏
+    assert text["ps.5.3"] == "「少納言よ香爐峰の雪はいかならむ」と仰せられければ、"
+    # Waley, free in the United States only, stands under the one passage no older free translation covers
+    waley = yaml.safe_load((d / "sense" / "waley1928.yaml").read_text())
+    assert {s["lines"][0].split(".")[1] for s in waley["spans"]} == {"4"}
+    assert decode_morph("VERB|Polite=Humb|Honors=the_Empress") == "verb, humble, honors the Empress"
+    assert decode_morph("AUX|Polite=Elev|Honors=the_ladies") == "auxiliary verb, honors the ladies"
+    assert decode_morph("VERB|Polite=Elev") == "verb"
 
 
 def test_mongol_rus_coptic_swahili_and_charters_check():
@@ -2332,7 +2359,7 @@ def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
     assert m["pilot"]["book"] == 1
     assert m["pilot"]["also"] == [{"book": 3, "first": 1, "last": 461},
                                   {"book": 6, "first": 1, "last": 529}, {"book": 9, "first": 1, "last": 713},
-                                  {"book": 16, "first": 1, "last": 867}, {"book": 18, "first": 1, "last": 617},
+                                  {"book": 16, "first": 1, "last": 867}, {"book": 17, "first": 1, "last": 761}, {"book": 18, "first": 1, "last": 617},
                                   {"book": 19, "first": 1, "last": 424},
                                   {"book": 20, "first": 1, "last": 503}, {"book": 21, "first": 1, "last": 611},
                                   {"book": 22, "first": 1, "last": 515}, {"book": 23, "first": 1, "last": 897},
@@ -2360,13 +2387,13 @@ def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
     assert [l["id"] for l in b24] == [f"il.24.{n}" for n in range(1, 805)]
     assert b24[-1]["text"] == "ὣς οἵ γʼ ἀμφίεπον τάφον Ἕκτορος ἱπποδάμοιο."      # the last line of the poem
     data = assemble(wd)
-    assert len(data["lines"]) == 1140 + 461 + 709 + 867 + 617 + 424 + 503 + 611 + 515 + 897 + 804
-    assert r["tokens"] == 4519 + 3249 + 3755 + 5093 + 6096 + 4420 + 3047 + 3577 + 4426 + 3789 + 6352 + 5989
+    assert len(data["lines"]) == 1140 + 461 + 709 + 867 + 761 + 617 + 424 + 503 + 611 + 515 + 897 + 804
+    assert r["tokens"] == 4519 + 3249 + 3755 + 5093 + 6096 + 5425 + 4420 + 3047 + 3577 + 4426 + 3789 + 6352 + 5989
     by = {l["id"]: l for l in data["lines"]}
     for l in data["lines"]:                           # φάτο is the imperfect of φημί, as ἔφατʼ is, in every book
         for t in l["tokens"]:
             assert t["surface"] != "φάτο" or (t["lemma"], t["morph"]) == ("φημί", "v3siie---"), t["id"]
-    # every word of books 3, 6, 9, 16 and 18 to 24 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
+    # every word of books 3, 6, 9 and 16 to 24 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
     for l in data["lines"][611:]:
         for t in l["tokens"]:
             assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
@@ -2400,7 +2427,7 @@ def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
     assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
         ("Book 1", "homer-iliad.html", ["1"]), ("Book 3", "homer-iliad-3.html", ["3"]), ("Book 6", "homer-iliad-6.html", ["6"]),
         ("Book 9", "homer-iliad-9.html", ["9"]), ("Book 16", "homer-iliad-16.html", ["16"]),
-        ("Book 18", "homer-iliad-18.html", ["18"]), ("Book 19", "homer-iliad-19.html", ["19"]), ("Book 20", "homer-iliad-20.html", ["20"]),
+        ("Book 17", "homer-iliad-17.html", ["17"]), ("Book 18", "homer-iliad-18.html", ["18"]), ("Book 19", "homer-iliad-19.html", ["19"]), ("Book 20", "homer-iliad-20.html", ["20"]),
         ("Book 21", "homer-iliad-21.html", ["21"]), ("Book 22", "homer-iliad-22.html", ["22"]),
         ("Book 23", "homer-iliad-23.html", ["23"]), ("Book 24", "homer-iliad-24.html", ["24"])]
     # a translation's spans lie in one file per book and are read as one alignment, in the order of the text
@@ -2408,7 +2435,7 @@ def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
     for s in data["sense"]:
         firsts = [sp["lines"][0] for sp in s["spans"]]
         books = [f.split(".")[1] for f in firsts]
-        assert firsts[0] == "il.1.1" and {f"il.{b}.1" for b in (3, 6, 9, 16, 18, 19, 20, 21, 22, 23, 24)} <= set(firsts) and books == sorted(books, key=int)
+        assert firsts[0] == "il.1.1" and {f"il.{b}.1" for b in (3, 6, 9, 16, 17, 18, 19, 20, 21, 22, 23, 24)} <= set(firsts) and books == sorted(books, key=int)
         assert not any(a.split(".")[1] != b.split(".")[1] for a, b in (sp["lines"] for sp in s["spans"]))
         # both translations print the lines the edition leaves out; they stand under 9.457, the line before the gap
         gap = next(sp for sp in s["spans"] if sp["lines"][1] == "il.9.457")
@@ -2445,6 +2472,27 @@ def test_iliad_book_three():
     assert any("they lean upon their shields" in sp["text"] for sp in lang if sp["lines"][0].startswith("il.3.13"))
     notes = [n for n in data["notes"] if n["attach"].startswith("il.3.")]
     assert len(notes) >= 40 and all(n["kind"] == "editorial" and n["status"] == "draft" and n["leans_on"] for n in notes)
+
+
+def test_iliad_book_seventeen():
+    """Iliad 17, the fight over the body of Patroclus: 761 lines on a page of its own, every word glossed, with the passages
+    that the file of the Lang translation lacks put back from the printed book."""
+    from weft.build import assemble
+    data = assemble(REPO / "texts" / "homer-iliad")
+    b17 = [l for l in data["lines"] if l["id"].startswith("il.17.")]
+    assert [l["id"] for l in b17] == [f"il.17.{n}" for n in range(1, 762)]
+    assert sum(len(l["tokens"]) for l in b17) == 5425
+    assert b17[445]["text"].startswith("οὐ μὲν γάρ τί πού ἐστιν ὀϊζυρώτερον ἀνδρὸς")      # nothing more wretched than man
+    for l in b17:
+        assert l["metre"].count("|") == 5, l["id"]
+        assert all(t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-" for t in l["tokens"]), l["id"]
+    # two words share a syllable, which the scanner does not join: Ἐνυαλίῳ ἀνδρειφόντῃ (17.259) and ἦ οὐχ (17.450)
+    assert b17[258]["metre"] == "—◡◡|—◡◡|—◡◡|—◡◡|——|—×" and b17[449]["metre"] == "—◡◡|——|—◡◡|—◡◡|—◡◡|—×"
+    # passages that the file of the Lang translation lacks: the olive sapling (17.53-58), the sons of Nestor (17.377-383), the fly (17.570-573)
+    lang = " ".join(sp["text"] for s in data["sense"] if s["tr"] == "lang-leaf-myers1883" for sp in s["spans"] if sp["lines"][0].startswith("il.17."))
+    assert "some lusty sapling of an olive" in lang and "the boldness of the fly" in lang and "knew not yet that noble Patroklos was dead" in lang
+    notes = [n for n in data["notes"] if n["attach"].startswith("il.17.")]
+    assert len(notes) >= 80 and all(n["kind"] == "editorial" and n["status"] == "draft" and n["leans_on"] for n in notes)
 
 
 def test_iliad_book_nineteen():
@@ -3191,3 +3239,10 @@ def test_latin_vowels_are_long_before_nct_ns_and_nf():
     short = [(f.name, k, v) for f in sorted((REPO / "pipeline" / "weft" / "data").glob("lat_quantities*.yaml"))
              for k, v in (yaml.safe_load(f.read_text()) or {}).items() if isinstance(v, str) and re.search(r"[aeiouy](nct|ns|nf)", v.lower())]
     assert not short, short
+
+
+def test_japanese_particle_he_is_said_e():
+    """The particle written へ, "to", is said e (ye in Edo about 1700), and fe only before the h row changed inside words."""
+    from weft import japanese
+    says = {s: japanese.phonemize("へ", s)["respell"] for s in ("hepburn", "genroku-1703", "heian-1008")}
+    assert says == {"hepburn": "e", "genroku-1703": "ye", "heian-1008": "fe"}

@@ -203,7 +203,8 @@ First compare the batches with each other:
     uv run python tools/homer/sensors.py N
 
 This prints questions, not errors: one word with two lemmas, a name spelled two ways, a repeated line glossed differently. Make
-those alike. To change many words at once, write rows of `ID | gloss | lemma | tag | reason` in a file and run `setrows.py N FILE`.
+those alike. To change many words at once, write rows of `ID | gloss | lemma | tag | reason` in a file and run `setrows.py N FILE`,
+with the full path of FILE (an empty gloss keeps the one that stands).
 
 Then give each batch and each alignment to a second reader who did not write it. The reviewer reads everything again from the
 Greek, opens every source, and corrects the file.

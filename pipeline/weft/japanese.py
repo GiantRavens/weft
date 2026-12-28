@@ -118,6 +118,8 @@ EDO_YE = {"え", "ゑ"}                     # vowel-only e, read ye in the Edo s
 def morae(kana: str, scheme: str) -> list[str]:
     if kana == "は":
         return ["wa"]                            # the topic particle, written は, said wa
+    if kana == "へ":
+        return ["ye" if scheme == "edo-1686" else "e"]   # the particle へ, "to"
     out = []
     for i, ch in enumerate(kana):
         if i > 0 and ch in MEDIAL_H:
@@ -355,6 +357,8 @@ def _new_phonemize(word: str, scheme: str, pick: dict | None = None) -> dict:
     pick = pick or {}
     if pick.get("oki") or not word or not any(ch in KANA_OK for ch in word):
         return {"ipa": "", "respell": "(silent)", "syllables": 0}
+    if word == "へ" and _OLD[scheme] >= _MEDIAL_W_FROM:      # the particle へ, "to", is said as え
+        word = "え"
     if word == "は" and _OLD[scheme] >= _MEDIAL_W_FROM:
         return {"ipa": "wa", "respell": "wa", "syllables": 1}
     if scheme == "hepburn" and pick.get("mod"):

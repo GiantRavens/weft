@@ -70,12 +70,12 @@ for r in rows:
     if re.match(r"(e|pro|intro)(gr|sp|st|sc)", r["q"]) and r["lem"] not in ("sum",): show(r)
 head("S12", "reasons, by class"); cls = collections.Counter(re.sub(r"\W+", " ", r["why"].lower()).strip()[:28] for r in rows if r["why"])
 print(f"  {sum(cls.values())} changes with a reason, of {len(rows)} words: " + "; ".join(f"{k} {v}" for k, v in cls.most_common(25)))
-head("S13", "read otherwise in an earlier book of this work: the same form with a new headword, lengths or gloss, a headword with a new part of speech or gender")
+head("S13", "read otherwise in another book of this work: the same form with a new headword, lengths or gloss, a headword with a new part of speech or gender")
 SEEN = collections.defaultdict(lambda: collections.defaultdict(list)); table = {}
 for f in sorted((REPO / "pipeline/weft/data").glob(table_path(work, 0).name.replace("-0.", "-*."))):
-    if int(f.stem.rsplit("-", 1)[1]) < book: table.update(load(f))
+    if int(f.stem.rsplit("-", 1)[1]) != book: table.update(load(f))
 for l in assemble(wdir(work))["lines"]:
-    if int(l["id"].split(".")[1]) >= book: continue
+    if int(l["id"].split(".")[1]) == book: continue
     for t in l["tokens"]:
         s, lem, tag, at = nfc(t["surface"].lower()), t.get("lemma") or "", t.get("morph") or "-" * 9, t["id"].split(".", 1)[1]
         for k, v in ((("lemma", bare(s)), lem), (("lengths", s, lem, tag), table.get(t["id"], table.get(s))), (("gloss", s, lem, tag), t.get("gloss")), (("part of speech", lem), tag[0]), (("gender", lem) if tag[0] == "n" else None, tag[6])):
