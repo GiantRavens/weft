@@ -84,6 +84,9 @@ the page image, put the words back in `tr/<short>.restore.yaml`, and run `tr_uni
 ```
 
 An electronic file and a scan may also come from two printings that differ on purpose. Restore only what is a slip.
+If the scan lacks some pages, or has other wording in many places, look for the scan of another printing and compare with that too:
+`trdiff.py N <short> --scan FILE`. For *Odyssey* 24 the scan of 1887 had lost two pages of Butcher and Lang, and the printing of 1906 agreed
+with the electronic file.
 The published file lists each passage that was put back. Do this before anyone aligns the translation. Name the scan you used
 under `sources_extra` in the manifest.
 

@@ -46,6 +46,9 @@ Give `compare.py` a second transcription, such as Project Gutenberg eBook 22120,
 Archive. Most of what the scan reports is misread type. For the rest, open the image of the printed page and read it: the page
 decides, not the number of copies that agree. Two transcriptions can share a slip, in a letter or in a stop: the Reeve's Tale had
 one of each. So look at the stops in the scan as well, line by line, which `letters: true` passes over.
+`letters: true` also takes i, j and l as one letter, so it cannot show "Justin" where Skeat prints "Iustin", or "fill" where he prints
+"ful": both stood in the Merchant's Tale. `compare.py` lists every word with a j for that reason. For the rest, read the words that
+`worksheets.py` finds new, and look up on the page each one that does not suit its sentence.
 
 Skeat printed lists of corrections to his own volume 4, one at the front of that volume and a longer one in volume 6. Look for
 the lines of your tale in both, and put what you find under `corrections` in `tale.yaml`. If no correction falls in your lines,

@@ -4,7 +4,8 @@ For every translation in the manifest (a Project Gutenberg text with `BOOK <roma
 the book's tr/ folder:
   <short>.txt        the book as running paragraphs (for the annotators to read)
   <short>.units.txt  one unit per row, `E12 | text`, cut at sentence ends, semicolons, colons and commas
-  <short>.left-out.txt  what was left out: the argument under the heading, footnote marks and footnotes
+  <short>.left-out.txt  what was left out: the argument under the heading, footnote marks and footnotes, and in the last
+                     book whatever is printed after the end of the poem
 The units joined by spaces are the book verbatim, less what is listed as left out; build_sense.py checks
 every span against the pinned file again.
 
@@ -30,6 +31,11 @@ def book_paras(path, book):
     start = next(i for i in heads if rows[i].strip().rstrip(".") == f"BOOK {ROMAN[book]}")
     later = [i for i in heads if i > start]
     end = later[0] if later else next(i for i, r in enumerate(rows) if r.startswith("*** END OF"))
+    after = 0
+    if not later:                                                  # the last book: what follows three empty rows is the translator's notes or closing verses
+        text = [i for i in range(start + 1, end) if rows[i].strip()]
+        cut = next((j for i, j in zip(text, text[1:]) if i > start + 20 and j - i > 3), None)
+        if cut: after, end = sum(1 for i in text if i >= cut), cut
     paras, cur = [], []
     for r in rows[start + 1:end] + [""]:
         if r.strip(): cur.append(r.strip())
@@ -45,6 +51,7 @@ def book_paras(path, book):
             left.append(f"{len(marks)} footnote mark(s) in: " + p[:60])
             p = re.sub(MARK, "", p)
         body.append(p)
+    if after: left.append(f"after the end of the poem: {after} printed rows, from: " + rows[end].strip())
     return body, left
 
 

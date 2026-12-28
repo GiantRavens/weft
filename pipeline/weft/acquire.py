@@ -23,6 +23,9 @@ def sources(m: dict) -> list[dict]:
     out = [dict(m["edition"], role="edition")]
     if m.get("treebank"):
         out.append(dict(m["treebank"], role="treebank"))
+        # a treebank in several files, each for a run of lines (treebank.parts); they share its licence
+        keep = {k: m["treebank"][k] for k in ("name", "license", "license_url", "terms") if m["treebank"].get(k)}
+        out += [dict(keep, **x, role="treebank") for x in m["treebank"].get("parts") or []]
     out += [dict(t, role="translation", name=f"{t['translator']}, {t['year']}") for t in m.get("translations", [])]
     out += [dict(x, role="data") for x in m.get("sources_extra", [])]
     # files without a url are committed with the work (Weft's own editions): nothing to fetch.

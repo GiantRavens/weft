@@ -57,15 +57,53 @@ def sha256(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def edition_lines(xml_path: Path, book: int, first: int, last: int) -> dict[int, str]:
+def edition_lines(xml_path: Path, book: int, first: int, last: int, spec: dict | None = None, probs: list | None = None) -> dict[int, str]:
+    """One book of a poem in Perseus TEI: line number -> text. The manifest's edition record (`spec`) may ask for
+    what the bare text leaves out or gets wrong:
+
+    quotes: true       print a speech in quotation marks. The file tags it (<q>) and leaves the marks out; a <q
+                       rend="merge"> goes on with the speech before it, on the next line or after "he said".
+                       An inner speech takes single marks.
+    dashes: apart      set every dash off with a space on both sides, so that a dash between two words parts them
+    show_deleted: true print a line the editor holds not to be the poet's (<del>) in square brackets
+    corrections        [{at, file, print, page}]: the words `file` of line `at` are printed `print` on that page;
+                       one that does not stand exactly once in its line is reported in `probs`"""
+    spec = spec or {}
     root = ET.parse(xml_path).getroot()
     for div in root.iter(f"{TEI}div"):
         if (div.get("subtype") or "").lower() == "book" and div.get("n") == str(book):
+            if spec.get("quotes"):
+                inside = {id(y) for x in div.iter(f"{TEI}q") for y in x.iter(f"{TEI}q") if y is not x}
+                for level, (left, right) in ((False, "“”"), (True, "‘’")):
+                    qs = [x for x in div.iter(f"{TEI}q") if (id(x) in inside) == level]
+                    for k, x in enumerate(qs):
+                        if x.get("rend") != "merge":
+                            x.text = left + (x.text or "").lstrip()
+                        if k + 1 == len(qs) or qs[k + 1].get("rend") != "merge":
+                            end = list(x)[-1] if len(x) else None
+                            if end is None:
+                                x.text = (x.text or "").rstrip() + right
+                            else:
+                                end.tail = (end.tail or "").rstrip() + right
+            if spec.get("show_deleted"):
+                for d in div.iter(f"{TEI}del"):
+                    d.text, d.tail = "[" + (d.text or ""), "]" + (d.tail or "")
             out = {}
             for l in div.iter(f"{TEI}l"):
                 n = int(l.get("n"))
                 if first <= n <= last:
                     out[n] = " ".join("".join(l.itertext()).split())
+            if spec.get("dashes") == "apart":
+                out = {n: " ".join(t.replace("—", " — ").split()) for n, t in out.items()}
+            for fix in spec.get("corrections") or []:
+                b, n = (int(x) for x in str(fix["at"]).split("."))
+                if b != book or not first <= n <= last:
+                    continue
+                if out.get(n, "").count(fix["file"]) != 1:
+                    if probs is not None:
+                        probs.append(f"{b}.{n} {fix['file']}")
+                    continue
+                out[n] = out[n].replace(fix["file"], fix["print"])
             return out
     raise SystemExit(f"book {book} not found in {xml_path}")
 
@@ -543,6 +581,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     line_marks: dict[str, str | None] = {}  # Greek: one line's vowel lengths from the lexicon, form -> marked form
     phrase_links: Counter[str] = Counter()  # Greek: the links the connected-speech row made (pin 18)
     samples: dict[str, list[str]] = {}
+    own_lengths: dict[str, str] = {}        # Latin: token id -> its vowel lengths, where a form alone does not settle them
     lat_overlay = None                      # Latin hexameter: lemma and morph from curated/, read once
 
     def fail(cls: str, sample: str):
@@ -553,7 +592,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             samples[cls].append(sample)
 
     # provenance: sources must exist locally and match the hashes the manifest pinned
-    for spec in [m["edition"]] + ([m["treebank"]] if m.get("treebank") else []):
+    for spec in [m["edition"]] + ([m["treebank"]] if m.get("treebank") else []) + ((m.get("treebank") or {}).get("parts") or []):
         if not spec.get("file"):
             continue
         p = work_dir / spec["file"]
@@ -588,6 +627,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                     verse_ids.add((str(g["id"]), i))
                 # {text, speaker, ref}: plain text that names who begins to speak here (a dialogue inside a
                 # prose work) or the place in the standard citation (Stephanus 17b) that begins in the line
+                elif isinstance(ln, dict) and "tokens" in ln and ln.get("verse"):
+                    verse_ids.add((str(g["id"]), i))      # {verse: true, tokens: [...]}: a verse given token by token
                 elif isinstance(ln, dict) and "text" in ln:
                     g["lines"][i - _first(g)] = ln["text"]
                     line_marks_ed[(str(g["id"]), i)] = {k: str(ln[k]) for k in ("speaker", "ref") if ln.get(k)}
@@ -775,7 +816,10 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             for rec in drama.values():
                 rec.pop("other_voice", None)
     else:
-        ed = edition_lines(work_dir / m["edition"]["file"], book, first, last)
+        ed_probs = []
+        ed = edition_lines(work_dir / m["edition"]["file"], book, first, last, m["edition"], ed_probs)
+        for sample in ed_probs:
+            fail("edition-correction-not-found", sample)
         units = []
         for n in range(first, last + 1):
             if n not in ed:
@@ -791,7 +835,10 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     if tb_fmt == "agdt-cite":
         tb = treebank.load_lines(tb_path, book, first, last)
     elif tb_fmt == "ldt-stream":
-        stream, cursor = treebank.load_stream(tb_path, book, first, last), 0
+        if m["treebank"].get("parts"):
+            stream, cursor = treebank.load_parts(work_dir, m["treebank"]["parts"], book, first, last), 0
+        else:
+            stream, cursor = treebank.load_stream(tb_path, book, first, last), 0
     elif tb_fmt == "agdt-stream":
         # the whole AGDT file as one run of words: the treebank's line citations follow another print's
         # line division in the songs, so the words are matched in order, not line by line
@@ -820,7 +867,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     tb_extra_used: set = set()
     by_hand: set = set()         # tokens that take no treebank word by declaration
     # a tag the treebank left empty is a gap only until curated/ fills it
-    morph_set = set(_curated_token_fields(work_dir, ("morph",))[0]) if tb_fmt == "agdt-stream" else set()
+    morph_set = set(_curated_token_fields(work_dir, ("morph",))[0]) if tb_fmt in ("agdt-stream", "ldt-stream") else set()
     # Greek vowel lengths go by the lemma and tag as corrected in curated/ (μέχρι ἄν is not ἐάν), else the treebank's
     grc_lemmas = {}
     if lang == "grc":
@@ -955,9 +1002,29 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         elif tb_fmt == "ldt-stream" and not treebank.stream_covers(stream, book, n):
             pairs, fl = [None] * len(surfaces), [f"no-treebank-line:{book}.{n}"]
         elif tb_fmt == "ldt-stream":
-            cursor, moved = treebank.resync_line(surfaces, stream, cursor)
-            pairs, fl, cursor = treebank.reconcile_stream(surfaces, stream, cursor)
-            fl = ([moved] if moved else []) + fl
+            # treebank.differences, as below: where the treebank spells a word otherwise it is matched under that
+            # spelling; with take: false the treebank's words there (one or more) are passed over
+            diffs = {k: d for k in range(len(surfaces)) if (d := tb_diffs.get(f"{lid(book, n)}.{k + 1}"))}
+            asked = [w for k, s in enumerate(surfaces) for w in ([s] if k not in diffs else diffs[k]["treebank"].split())]
+            cursor, moved = treebank.resync_line(asked, stream, cursor)
+            pairs, fl, stretch = [], ([moved] if moved else []), []
+            for k in range(len(surfaces) + 1):
+                d = diffs.get(k)
+                if k < len(surfaces) and (d is None or d.get("take", True)):
+                    stretch.append(d["treebank"] if d else surfaces[k])
+                    if d:
+                        tb_diffs_used.add(f"{lid(book, n)}.{k + 1}")
+                    continue
+                if stretch:
+                    p, f, cursor = treebank.reconcile_stream(stretch, stream, cursor)
+                    pairs += p; fl += f; stretch = []
+                if d:
+                    skip = d["treebank"].split()
+                    if [r["form"] for r in stream[cursor:cursor + len(skip)]] == skip:
+                        cursor += len(skip)
+                        tb_diffs_used.add(f"{lid(book, n)}.{k + 1}")
+                    by_hand.add(f"{lid(book, n)}.{k + 1}")
+                    pairs.append(None)
         elif tb_fmt == "glaux":
             pairs, fl, cursor = treebank.reconcile_stream(surfaces, stream, cursor)
         elif tb_fmt == "agdt-stream":
@@ -1118,7 +1185,12 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                     mk = lexq.lower() if lexq else None
                     line_marks[mk_key] = mk if line_marks.get(mk_key, mk) == mk else None
                 qsrc["table" if qhit else "lexicon" if lexq else "unmarked" if greek.unmarked_dichrona(bare_s) else "none-needed"] += 1
+            table = quantities
             say = tok.get("norm", s)          # runic: sound comes from the normalized form
+            if lang == "lat" and tok["id"] in quantities:
+                # a form that is two words (terra, terrā): a table may give this token's own lengths under its id
+                say = own_lengths[tok["id"]] = quantities[tok["id"]]
+                table = {unicodedata.normalize("NFC", say.lower()): say}      # and not the form's
             if lexq:
                 say = said.replace(bare_s, lexq) if bare_s in said else lexq
             if ed_fmt == "weft-edition" and groups[book].get("dialect"):
@@ -1132,7 +1204,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             # surface as arguments (WANTS_TOKEN; pin 58), not through a module global
             tokctx = {"etok": et, "group": g, "surface": tf_surface} if token_edition and getattr(phon, "WANTS_TOKEN", False) else {}
             for k_s, scheme in enumerate(m["schemes"]):
-                r = phon.phonemize(say, scheme, quantities, **extra, **hint, **tokctx,
+                r = phon.phonemize(say, scheme, table, **extra, **hint, **tokctx,
                                    **({"silluq": True} if w and w.get("silluq") else {}))
                 snd[scheme] = {"ipa": r["ipa"], "respell": r["respell"]}
                 if re.fullmatch(r"[.\u00a0 …]+", s):        # a printed gap (dots for lost letters): nothing to say
@@ -1256,11 +1328,16 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 for f in unread:
                     fail("curated-unparseable", f)
             words = text.split()
+            if len(words) != len(toks) and ed_fmt != "weft-edition":
+                words = [t["surface"] for t in toks]       # a dash standing between two words is no word of the verse
             ltoks = [{**t, **lat_overlay.get(t["id"], {})} for t in toks] if len(words) == len(toks) else []
             if toks and not ltoks:
                 fail("phrase-words-differ-from-tokens", f"{book}.{n} {len(words)} words, {len(toks)} tokens")
             # a form the edition gives its own lengths (vēnit beside venit) is scanned with them
-            own = {unicodedata.normalize("NFC", t["surface"].lower()): t["norm"].lower() for t in ltoks if t.get("norm")}
+            own = {unicodedata.normalize("NFC", t["surface"].lower()): (own_lengths.get(t["id"]) or t["norm"]).lower()
+                   for t in ltoks if t.get("norm") or t["id"] in own_lengths}
+            if m.get("metre") == "hexameter":      # a half-line, or a line that runs on into the next (the manifest names them)
+                lat_kind = (m.get("line_metres") or {}).get(f"{book}.{n}", lat_kind)
             lx, lflags = latin.scan_line(words, lat_kind, {**quantities, **own} if own else quantities,
                                          [t.get("lemma") for t in ltoks], [t.get("morph") for t in ltoks],
                                          [t.get("enclitic") for t in ltoks])

@@ -354,6 +354,35 @@ there, and the page sets it above the line, as it does in a play; it is given on
 `ref` is the place in the work's standard citation that begins in the line (Stephanus 24d), and the page prints it
 under the line number. Both are optional (plato-apology).
 
+A line of verse inside prose is written `{v: "..."}` as plain text, or `{verse: true, tokens: [...]}` where its words need fields of
+their own (paston-margery-brews). The page sets it in, with a rule beside it.
+
+## A long Latin poem in books
+
+`texts/virgil-aeneid` adds these keys to those above. All are optional.
+
+```yaml
+edition:
+  quotes: true                 # the file tags speeches and leaves out the marks: set double ones around each <q>
+  dashes: apart                # a dash that stands between two words is a mark, not a joint
+  show_deleted: true           # print the lines the editor brackets
+  corrections:                 # the file put right from the printed page: text of the line, text in print, printed page
+    - {at: "1.40", file: "Argivum", print: "Argivom", page: 37}
+treebank:
+  format: ldt-stream
+  differences: ...             # as above; `treebank` may hold several words, passed over with take: false
+  parts:                       # a treebank in several files, each for a run of lines, matched to the text in order
+    - {id: "7422", book: 1, first: 1, last: 222, file: sources/harrington-7422.tb.xml, url: ..., sha256: ...}
+line_metres:                   # the lines that are not one whole hexameter
+  "1.332": hexameter~          # the last vowel is elided before the next line
+  "1.534": hexameter-part      # a line the poet left unfinished
+```
+
+A quantity table may hold a word's id as a key (`"aen.1.8.6": ...`): that word then has these lengths and not those of its form.
+In a table a tie, U+0361, joins two vowels that
+the verse runs into one syllable (`aure͡is`), and a diaeresis, U+0308, keeps two vowels apart (`danaüm`). A correction that matches nothing is
+reported as `edition-correction-not-found`.
+
 ## Keyed treebanks
 
 A corpus that names each word by an identifier (Oracc's word references, the TLA's token ids) is read as

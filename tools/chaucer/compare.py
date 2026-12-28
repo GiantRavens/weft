@@ -60,6 +60,8 @@ if __name__ == "__main__":
     L = tale.lines(a.dir)
     marks = [f"{l['n']} {w}" for l in L for w in l["t"].split() if re.search(r"[A-Za-zë][^A-Za-zëéèæœ-]+[A-Za-zë]", w)]
     print("== words with a mark inside them, to be looked at on the page:", *(marks or ["none"]), sep="\n")
+    jays = [f"{l['n']} {w}" for l in L for w in l["t"].split() if "j" in w.lower()]
+    print("== words with a j: Skeat prints I, and --letters takes the two as one, so each is a slip of the transcription:", *(jays or ["none"]), sep="\n")
     for c in cfg["compare"]:
         rows = match(L, other_lines(tale.path(a.dir, c["file"]).read_text(encoding="utf-8", errors="replace"), L[0]["t"], L[-1]["t"]))
         same = letters if a.letters or c.get("letters") else norm

@@ -1,0 +1,52 @@
+work: paston-margery-brews
+title: "Margery Brews: Two Valentines to John Paston"
+short_title: Margery Brews' valentines
+author: "Margery Brews, with letters from her mother, Dame Elizabeth Brews, and from Thomas Kela"
+language: enm
+lang_name: Middle English of Norfolk, 1477
+kind: correspondence
+wikipedia: {title: "Margery Brews", match: author}
+prefix: pmb                      # pmb.<Gairdner's number of the letter>.<line>[.<token>]
+urn: urn:weft:enm:paston-letters.brews-1477   # Weft-local identifier
+unit: section
+section_noun: letter
+written: {year: 1477, display: "February 1477", label: "the first valentine at Topcroft in Norfolk, the others not placed, all in the days around St Valentine's Day 1477"}
+status: phase-0
+extent: {is: excerpt, of: "four of the roughly 1,000 letters and papers of the Paston family, each of the four given whole"}
+pilot: {sections: ["896", "897", "898", "899"]}
+edition:
+  id: gairdner1904
+  name: "James Gairdner (ed.), The Paston Letters, A.D. 1422-1509, library edition, volume 5 (London: Chatto and Windus, 1904), nos. 896-899, pp. 266-269, as transcribed in Project Gutenberg eBook 42239"
+  format: weft-edition
+  file: edition.yaml
+  license: "public domain (1904; Gairdner died in 1912; the letters are of 1477, first printed in 1787); Weft line and token division CC BY-SA 4.0"
+treebank: null                   # none covers these texts; model annotation, draft
+schemes: [norfolk-1477]
+scheme_labels:
+  norfolk-1477: "Norfolk English of 1477, some eighty years after Chaucer, with the long vowels on the move (approximate)"
+sound_confidence: low            # how far the long vowels had moved in one household in 1477 is not known
+sources_extra:
+  - id: pg42239
+    name: "Project Gutenberg eBook 42239, The Paston Letters, A.D. 1422-1509, volume 5, edited by James Gairdner (1904)"
+    file: sources/pg42239.txt
+    url: https://www.gutenberg.org/cache/epub/42239/pg42239.txt
+    sha256: 0dce7784d7d07f8e431c2bfdb8f998126431a4f8f3d5c16c037a8732b17f9a59
+    license: public-domain
+    license_url: https://www.gutenberg.org/policy/license.html
+translations:
+  - id: weft-editorial
+    translator: Weft editorial translation, a model's draft
+    year: 2026
+    form: "plain modern English prose, one span for each line or two"
+    kind: editorial
+    license: CC BY-SA 4.0
+predicted_gaps:
+  - "the text rests on John Fenn's transcription of 1787: Gairdner thought it good enough not to go back to the manuscripts for these letters. Norman Davis read the manuscripts again for his edition of 1971, which is in copyright and was not opened for this page, so his readings are not compared"
+  - "at 896 the page prints \"Margrery\" (p. 266, broken over two lines as Mar-grery) where the transcription has \"Margery\"; the edition follows the page, and the word is sounded as Margery"
+  - "the lines are Weft's, divided at the sense; the verses are set out as Gairdner set them, though the manuscript writes them as prose"
+  - "the second scheme of the Middle English module, norfolk-1477, is a short list of rules made for this work; the change of long u to a glide is its least certain rule, and the page gives one likely sound where the household may have had several"
+  - "the f in hafe, loffe and leffe is sounded as v, as in have, love and leave; whether the writer said f is not known"
+  - "Swyer, Swhyer and Squyer are all sounded as squire"
+  - "lemma, grammar and gloss were annotated by one model pass and checked by an independent reviewer pass; they are a draft that no person has read through"
+  - "no picture of the letters with a free license was found; the page shows a painting of about the same time instead"
+  - "the letter from John Paston that Margery answers in 898 is not in Gairdner's edition; no. 887, a draft of about 1476 that Gairdner supposed was meant for her, is not included here"

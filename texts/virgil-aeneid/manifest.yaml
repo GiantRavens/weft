@@ -1,0 +1,169 @@
+work: virgil-aeneid
+title: Aeneid
+author: Virgil
+language: lat
+kind: epic-and-myth
+wikipedia: {title: "Aeneid", match: work}
+prefix: aen                      # short ID prefix: aen.<book>.<line>[.<token>]
+urn: urn:cts:latinLit:phi0690.phi003
+unit: line
+written: {year: -19, display: "29-19 BC", label: "written in about the last eleven years of Virgil's life and left without his last corrections when he died in 19 BC"}   # the library sorts by year
+status: phase-0
+extent: {is: section, of: "book 1, whole: 756 lines, from the storm to Dido's banquet; the Aeneid has 12 books"}
+# the books built: the first under pilot; a later book goes under also: [{book: 2, first: 1, last: 804}] and gets a page below (tools/latin-epic)
+pilot: {book: 1, first: 1, last: 756}
+pages:                           # one page per book; a section is a book, named by its number; `number` fixes a later page's address
+- {label: "Book 1", first: '1', last: '1'}
+edition:
+  id: perseus-lat2
+  name: "Perseus perseus-lat2 (J. B. Greenough, Bucolics, Aeneid, and Georgics of Vergil, Boston: Ginn, 1881)"
+  file: sources/perseus-lat2.xml
+  url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml
+  sha256: f6881e98fe05901993605ca3ed169199c1a5ad290a6616f14bd4c0e49050643d
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  terms: https://github.com/PerseusDL/canonical-latinLit#license
+  quotes: true                   # the file tags speeches and leaves out the marks; Greenough prints single ones, shown here double
+  dashes: apart                  # his dashes stand between spaces
+  show_deleted: true             # the two lines he brackets (1.426, 1.711)
+  # the file against page images of the print (Internet Archive, bucolicaaeneisge00virguoft, printing of 1883); page is the printed page
+  corrections:
+  - {at: "1.40", file: "Argivum", print: "Argivom", page: 37}
+  - {at: "1.70", file: "disiice", print: "disice", page: 38}
+  - {at: "1.107", file: "harenis", print: "arenis", page: 39}
+  - {at: "1.112", file: "harenae", print: "arenae", page: 39}
+  - {at: "1.122", file: "hiems", print: "hiemps", page: 40}
+  - {at: "1.128", file: "Aeneae, toto", print: "Aeneae toto", page: 40}
+  - {at: "1.172", file: "harena", print: "arena", page: 41}
+  - {at: "1.287", file: "oceano", print: "Oceano", page: 44}
+  - {at: "1.309", file: "referre", print: "referre.", page: 45}
+  - {at: "1.389", file: "perfer,", print: "perfer.", page: 48}
+  - {at: "1.540", file: "harenae", print: "arenae", page: 52}
+  - {at: "1.549", file: "paeniteat", print: "poeniteat", page: 52}
+  - {at: "1.717", file: "petit haec", print: "petit: haec", page: 57}
+  - {at: "1.737", file: "ore,", print: "ore;", page: 58}
+  - {at: "1.739", file: "auro", print: "auro;", page: 58}
+  - {at: "1.754", file: "insidias”,", print: "insidias,”", page: 58}
+  # the book itself is wrong here: with ita the line does not scan and celerans has no object; Conington (1863) and Hirtzel (1900) have iter
+  - {at: "1.656", file: "ita ad", print: "iter ad", page: "55, a misprint, put right from Hirtzel 1900"}
+treebank:
+  id: harrington-trees
+  name: "Harrington Trees, Tufts University Treebanked Commentaries: Aeneid, Book 1 (J. Matthew Harrington, Elizabeth A. Andrews, L. Bryce Bancroft, Brian Clark, Jeanna Cook, Michal H. Sagal), doi 10.5281/zenodo.4465073"
+  format: ldt-stream             # no word is cited to its line: the words are matched to the edition in order
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  terms: https://github.com/perseids-publications/harrington-trees/blob/bef859dc41fd5e62104a6752d979770035468fd2/TREEBANK_LICENSE
+  parts:                         # one file for each run of lines
+  - id: "7422"
+    book: 1
+    first: 1
+    last: 222
+    file: sources/harrington-7422.tb.xml
+    url: https://raw.githubusercontent.com/perseids-publications/harrington-trees/bef859dc41fd5e62104a6752d979770035468fd2/public/xml/CITE_TREEBANK_XML/perseus/lattb/7422/lattb.7422.1.tb.xml
+    sha256: adcb8d4ed75083ef30ea82512e247c8042d4a170dc1663545cae70322cbe3144
+  - id: "7404"
+    book: 1
+    first: 223
+    last: 417
+    file: sources/harrington-7404.tb.xml
+    url: https://raw.githubusercontent.com/perseids-publications/harrington-trees/bef859dc41fd5e62104a6752d979770035468fd2/public/xml/CITE_TREEBANK_XML/perseus/lattb/7404/lattb.7404.1.tb.xml
+    sha256: 7dff37a1f96a5f8d6e578b6211b0888f10125b6960446f7ca746a2f11985380b
+  - id: "7423"
+    book: 1
+    first: 418
+    last: 560
+    file: sources/harrington-7423.tb.xml
+    url: https://raw.githubusercontent.com/perseids-publications/harrington-trees/bef859dc41fd5e62104a6752d979770035468fd2/public/xml/CITE_TREEBANK_XML/perseus/lattb/7423/lattb.7423.1.tb.xml
+    sha256: 1e7f3423ab7b0e9bafc7ee72941c923ff423a192e72bd45daff1d7f4ca729842
+  - id: "7424"
+    book: 1
+    first: 561
+    last: 756
+    file: sources/harrington-7424.tb.xml
+    url: https://raw.githubusercontent.com/perseids-publications/harrington-trees/bef859dc41fd5e62104a6752d979770035468fd2/public/xml/CITE_TREEBANK_XML/perseus/lattb/7424/lattb.7424.1.tb.xml
+    sha256: 62b415bce7491daabc3dfd819587daea363c090dcd17fcff11d75a7fff33e5c7
+  differences:                   # where the treebank's words are not the edition's; take: false, its parse is not used
+  - {at: aen.1.25.1, treebank: "ne -c- -dum", take: false, why: "one word, split in three"}
+  - {at: aen.1.40.1, treebank: "Argivum", why: "spelling"}
+  - {at: aen.1.70.5, treebank: "disiice", why: "spelling"}
+  - {at: aen.1.107.7, treebank: "harenis", why: "spelling"}
+  - {at: aen.1.112.6, treebank: "harenae", why: "spelling"}
+  - {at: aen.1.122.2, treebank: "hiems", why: "spelling"}
+  - {at: aen.1.172.5, treebank: "harena", why: "spelling"}
+  - {at: aen.1.190.5, treebank: "vulgus", why: "spelling"}
+  - {at: aen.1.281.5, treebank: "me -cum -que", take: false, why: "one word, split in three"}
+  - {at: aen.1.331.9, treebank: "iactemur oris", take: false, why: "iactemur, the next line's first word, put before it"}
+  - {at: aen.1.332.1, treebank: "", take: false, why: "put before the last word of the line above"}
+  - {at: aen.1.540.5, treebank: "harenae", why: "spelling"}
+  - {at: aen.1.549.1, treebank: "paeniteat", why: "spelling"}
+  - {at: aen.1.656.3, treebank: "ita", take: false, why: "the misprint ita, left without a parse"}
+schemes: [classical, ecclesiastical]   # see pipeline/weft/latin.py
+quantities:                      # every form of the text is here, so the work needs no other table
+  - pipeline/weft/data/lat_quantities_aeneid-1.yaml
+metre: hexameter                 # meter row generated by the scanner in latin.py
+line_metres:                     # the lines that are not one whole hexameter
+  "1.332": hexameter~            # runs on: the last vowel of locorumque is elided before erramus
+  "1.448": hexameter~            # runs on: nexaeque / aere
+  "1.534": hexameter-part        # half-line
+  "1.560": hexameter-part        # half-line
+  "1.636": hexameter-part        # half-line
+translations:
+  - id: mackail1885
+    translator: J. W. Mackail
+    year: 1885
+    form: prose
+    license: public-domain
+    license_url: https://www.gutenberg.org/policy/license.html
+    file: sources/mackail1885.txt
+    url: https://www.gutenberg.org/cache/epub/22456/pg22456.txt
+    sha256: 07826915d2832dc661704872e3226a90ad03d3883ce9b7a56e4d3aea2b1ee9ce
+  - id: williams1910
+    translator: Theodore C. Williams
+    year: 1910
+    form: blank verse
+    license: public-domain text; Perseus encoding CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/
+    file: sources/perseus-eng2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0690/phi003/phi0690.phi003.perseus-eng2.xml
+    sha256: d90941028d778852a947c492648636de0696c930a8eae8c5305c81a79664d1d3
+sources_extra:                   # the printed books, as scan text, used to check the files above
+- id: greenough1883-scan
+  name: "Greenough, The Greater Poems of Virgil, vol. I (Boston: Ginn, 1883 printing, copyright 1881), scan text, Internet Archive"
+  file: sources/greenough1883-scan.txt
+  url: https://archive.org/download/bucolicaaeneisge00virguoft/bucolicaaeneisge00virguoft_djvu.txt
+  sha256: d07ee5125abb662d3ed5dd2b2ec34d3a3bd423ad50708f3fa8fdfc174793f814
+  license: public domain (published 1881)
+  license_url: https://archive.org/details/bucolicaaeneisge00virguoft
+- id: hirtzel1900-scan
+  name: "F. A. Hirtzel, P. Vergili Maronis Opera (Oxford: Clarendon Press, 1900), scan text, Internet Archive"
+  file: sources/hirtzel1900-scan.txt
+  url: https://archive.org/download/pvergilimaroniso00virg_0/pvergilimaroniso00virg_0_djvu.txt
+  sha256: 53c0cddb00ab98955162b5970ae47d3f582a65554614628dac1dd30c63ccb529
+  license: public domain (published 1900)
+  license_url: https://archive.org/details/pvergilimaroniso00virg_0
+- id: mackail1885-scan
+  name: The Aeneid of Virgil Translated into English (Mackail, 1885), scan text, Internet Archive
+  file: sources/mackail1885-scan.txt
+  url: https://archive.org/download/bub_gb_XooOAAAAQAAJ/bub_gb_XooOAAAAQAAJ_djvu.txt
+  sha256: c3d1b64e12a2804a5f4d0cdad1b6b45ecabb35981526af27136d8819cff53a71
+  license: public domain (published 1885)
+  license_url: https://archive.org/details/bub_gb_XooOAAAAQAAJ
+- id: williams1908-scan
+  name: "The Aeneid of Virgil Translated into English Verse (Williams, Boston: Houghton Mifflin, 1908), scan text, Internet Archive"
+  file: sources/williams1908-scan.txt
+  url: https://archive.org/download/neidofvirgil00virg_0/neidofvirgil00virg_0_djvu.txt
+  sha256: afc53f42b42fa19d20b3a0fa2a9ee978df01a6342806bc339b3041f5f2d675f6
+  license: public domain (published 1908)
+  license_url: https://archive.org/details/neidofvirgil00virg_0
+sound_confidence: medium
+predicted_gaps:
+  - "treebank has no per-word line cites; stream alignment against the edition. Fourteen words where its text is not the edition's are declared under treebank.differences"
+  - "the treebank is the work of students and their teachers; its lemmas and tags were read word by word against Lewis and Short and changed where wrong, each change with its reason in curated/"
+  - "gloss, corrections to the treebank, vowel lengths, notes and the alignment of the translations were made by one model pass and checked by an independent reviewer pass; no person has yet read them through"
+  - "the four lines Ille ego qui quondam, which the ancient life of Virgil and Servius give as an opening before line 1, are not in Greenough's text and are not shown; a note on line 1 tells of them"
+  - "disputed lines are shown where the edition has them: 426 and 711, which Greenough brackets, 367-368 and 755-756, which some editors have doubted, and 479-482 in the order of the manuscripts"
+  - "Greenough's spelling is kept (Argivom, volgus, arenis, poeniteat, hiemps, Lybiae); the file does not carry his diaereses (Deïopea, Simoïs, aënis, Troïa), and they are not restored: the sound row and the meter show the syllables"
+  - "1.290 the book prints accipes, which does not scan, and the file has accipies, as other editions do; 1.656 the book and the file have ita, a misprint for iter"
+  - "vowels before two consonants cannot be tested by the meter; their lengths follow the usual teaching and are in places disputed"
+  - "classical is the restored pronunciation of Virgil's own time; the ecclesiastical reading is the later Italianate church tradition, offered for comparison"
+  - "Mackail and Williams each leave out a few words of the Latin (Mackail 93, 276-277, 470; Williams 222, 274, 277, 448-449, 697-698); the lines stay in the span they belong to"

@@ -31,7 +31,8 @@ that use it. Where the repository names no source, this page says so.
 - **Confidence.** Every manifest sets `sound_confidence`, and `weft check` reports one that does not
   (pin 79, 2026-10-30). The rule: `low` where the sounds of the period are inferred indirectly and
   specialists disagree, as the page's notice says (Old and Middle Egyptian, Sumerian, Akkadian, runic, Old East
-  Slavic, Middle Mongolian, the Cherokee of 1827, the Kaddish's Aramaic); `none` where the pronunciation is
+  Slavic, Middle Mongolian, the Cherokee of 1827, the Kaddish's Aramaic, the
+  Official Aramaic of Elephantine); `none` where the pronunciation is
   documented by the author (Esperanto, and Tolkien's languages); `medium`, the default, for every
   other reconstruction. At `low` the page opens with "The pronunciation here is a reconstruction";
   at `medium`, "Parts of the pronunciation here are reconstructed". Both link to the Pronunciation
@@ -78,12 +79,14 @@ shows no invitation.
 | Biblical Hebrew | `hebrew` | Genesis | tiberian (first), modern-israeli | medium |
 | | | The Shema (Deuteronomy 6:4-9) | tiberian (first), modern-israeli | medium |
 | Biblical Aramaic | `hebrew` | Daniel 5 | tiberian (first), modern-israeli | medium |
+| Official Aramaic | `hebrew` | The Elephantine petition | imperial-aramaic (only) | low |
 | Jewish Aramaic (liturgy) | `hebrew` | The Kaddish | tiberian (first), modern-israeli | low |
 | Classical Chinese | `chinese` | Sunzi, Daodejing | old-chinese (first), tang, mandarin | medium |
 | | | Li Bai | tang (first), mandarin, cantonese | medium |
 | Sahidic Coptic | `coptic` | Gospel of Mark 1 | sahidic (first), bohairic | medium |
 | Latin | `latin` | Ovid, Res Gestae | classical (first), ecclesiastical | medium |
 | | | Catullus, Poems (about 60-54 BC) | classical (first), ecclesiastical | medium |
+| | | Virgil, Aeneid (29-19 BC) | classical (first), ecclesiastical | medium |
 | | | Sulpicia, Elegies (about 20 BC) | classical (first), ecclesiastical | medium |
 | | | Writing on the walls of Pompeii (to AD 79) | classical (approximate for the everyday speech of Pompeii) | medium |
 | | | Letters from Vindolanda (about 100) | classical (approximate for soldiers from the Low Countries in Britain) | medium |
@@ -105,7 +108,7 @@ shows no invitation.
 | Old Irish | `oldirish` | Pangur Bán | old-irish (only) | low |
 | Middle Welsh | `welsh` | Y Gododdin, Pa gur, Preiddeu Annwn | middle-welsh (only) | low |
 | Old English | `oldenglish` | Beowulf, Cædmon's Hymn | west-saxon (only) | medium |
-| Middle English | `middleenglish` | Chaucer, General Prologue, Knight's Tale, Miller's Prologue and Tale, Reeve's Prologue and Tale, Cook's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale, Franklin's Prologue and Tale | london-1390 (only) | medium |
+| Middle English | `middleenglish` | Chaucer, General Prologue, Knight's Tale, Miller's Prologue and Tale, Reeve's Prologue and Tale, Cook's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale, Franklin's Prologue and Tale, Merchant's Prologue, Tale and Epilogue | london-1390 (only) | medium |
 | Old Norse | `norse` | Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða, Grettis saga | old-norse (first), modern-icelandic | medium |
 | | | Snorri, Gylfaginning | old-norse (first), modern-icelandic | medium |
 | Old East Slavic | `oldeastslavic` | Primary Chronicle, 859-862 | orv1100 (first), ru | low |
@@ -308,10 +311,10 @@ dactyls or spondees plus a final foot, with a cost for each rule it leans on (ep
 cum liquida, metrical lengthening, an unlisted long α ι υ, synizesis, neglected digamma), and
 reports each costed choice as a failure class. `test_hexameter_scanner_matches_hand_scansion` in
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
-62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the thirteen lines marked
-`scanner: no-fit` (Iliad 1.277, 9.537, 18.458 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116 and 12.399), where two words
-share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and eight
-lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 3.168, 16.60, 16.98, 18.112 and 18.282 and Odyssey 10.349 and 23.21,
+62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the fourteen lines marked
+`scanner: no-fit` (Iliad 1.277, 9.537, 18.458 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116, 12.399 and 24.115), where two words
+share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and nine
+lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 3.168, 16.60, 16.98, 18.112 and 18.282 and Odyssey 10.349, 23.21 and 24.343,
 where it runs together the εα of ἐάσομεν, ἔασι and ἐάσει). A genitive in -εω, told by an accent that stands before
 the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
 (ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
@@ -452,6 +455,30 @@ declared in the edition (`stress_default: 1`, the final syllable, and `stress: 2
 the penult). The prayer-book text writes כָּל without maqaf; the module reads it, after any prefixes, as
 qamets qatan (kol). The Ashkenazi pronunciation of the prayer (yisgadal v'yiskadash) is not yet a scheme.
 
+**Official Aramaic.** The petition from Elephantine (407 BC) is written in Official Aramaic, also called Imperial
+Aramaic, the language the Persian empire used for its business. The script writes consonants. It uses w, y, h and ʾ for some
+long vowels and leaves every other vowel out. The scheme `imperial-aramaic` therefore reads a pointed form that Weft supplies
+(`n` on each token), and every vowel in it is conjectural. Each distinct form has its ground in the edition's `vocalization`
+map, and the word panel shows that ground with a confidence of 0.3. `weft draft` reports a form without a ground, and a form
+whose consonants differ from the papyrus.
+
+- *Vowels.* The nearest text with written vowels is the Aramaic of Daniel and Ezra, so a word found there takes its vowels from
+  there, and where it departs from them its ground says so. A word that is not there follows the pattern of one that is, or the related Hebrew word. Names follow the Bible, or
+  their Persian, Akkadian or Greek forms. What is left is a guess, and its ground says so. The Masoretes' vowel signs are more
+  than a thousand years later than the papyrus. The murmured vowel [ə] in particular may still have been a full vowel in the
+  5th century BC.
+- *Written z for d.* The scribe writes z in words where later Aramaic has d: zy 'which', znh 'this', zhb 'gold'. The sound behind
+  it was once [ð], and it is generally held to have become [d] before this time (Wikipedia, "Aramaic" and "Begadkefat"). The
+  papyrus agrees. The word for sacrifice (dbḥn, line 28) had the same old sound, and the scribe writes it with d. So the scheme
+  says [d], and the pointed form has ד where the papyrus has ז.
+- *Consonants.* b g d k p t are read as stops everywhere, ו as [w] and ר as [r]. Their softening after a vowel is attested in
+  later Aramaic, and when it began is not settled. שׂ is read [s], although the script still keeps it apart from ס.
+- *Unwritten endings.* 'We', 'us' and 'our' are written with n alone where Biblical Aramaic has -nā. The scheme supplies the
+  vowel. Some scholars may prefer to read the ending as it is written, without one.
+- *Stress* is on the last syllable, or on the one before it in the forms that the accents of Daniel and Ezra stress there.
+
+Specialists could improve all of this, and first of all the words whose ground says "a guess".
+
 ## Classical Chinese
 
 **Schemes.**
@@ -510,6 +537,15 @@ quantity table existed, 24 were right; the miss (1.193, Ovid's lengthened -que) 
 through the table and kept as a hand scansion. Not modeled: lengthening in the arsis as a rule, and Greek
 names absent from Lewis and Short (32 tokens in book 1 stay `quantity-unknown`).
 
+**The Aeneid.** Book 1 has a table of its own (`lat_quantities_aeneid-1.yaml`) that holds every form in it, and each line is
+scanned from the lengths printed there. Where one form has two sets of lengths (*rēgīna* and *rēgīnā*), the commoner stands under
+the form and the other under the word's id. `line_metres` in the manifest names the lines that are not one whole hexameter:
+`hexameter-part` for a line Virgil left unfinished (1.534, 1.560, 1.636), and `hexameter~` for one whose last vowel is elided
+before the next line (1.332, 1.448). A tie, U+0361, joins two vowels that the verse runs into one syllable, as in *aure͡is*
+(1.726; also 1.41 and 1.698), and a diaeresis, U+0308, keeps two apart, as in *danaüm* or *iǖlus*, which has three syllables. All 756 lines fit. Seven need
+a licence that a note on the line explains: a vowel left standing before another (1.16, 1.405, 1.617) and a short ending lengthened under the beat (1.308, 1.478,
+1.651, 1.668). 1.617 has a spondee in the fifth foot. A later book is made with `tools/latin-epic`.
+
 **Elegiac couplets in Latin.** `latin.scan_line(words, "pentameter", ...)` runs the same search against the
 pentameter templates of the Greek scanner: two feet, each a dactyl or two longs, and a long; a word end; then two
 dactyls and a last syllable of either length. A section of a Weft edition that declares `metre: elegiac` is scanned
@@ -537,8 +573,8 @@ ending, and a reviewer adds the endings.
 
 | Id | Label | Used by | What it represents |
 |---|---|---|---|
-| `classical` | Classical: restored pronunciation of Cicero's and Ovid's Rome | first for Catullus, Ovid, Sulpicia, the Res Gestae, the graffiti of Pompeii (relabeled for everyday speech, and applied to the writers' own spellings), the Vindolanda letters (relabeled for the garrison in Britain about 100), the Passion of Perpetua (relabeled for Carthage about 203; its manifest says what the scheme does not capture) and Bede (relabeled for Northumbria about 731); third for Luther; second elsewhere | after W. S. Allen, *Vox Latina*: c and g hard, v as w, ae as ai, length audible |
-| `ecclesiastical` | Ecclesiastical: Italianate church Latin | second for Catullus, Ovid, Sulpicia and the Res Gestae; second of three for Luther | soft c and g before front vowels, v as v, ae as e, length heard only in stress |
+| `classical` | Classical: restored pronunciation of Cicero's and Ovid's Rome | first for Catullus, Virgil, Ovid, Sulpicia, the Res Gestae, the graffiti of Pompeii (relabeled for everyday speech, and applied to the writers' own spellings), the Vindolanda letters (relabeled for the garrison in Britain about 100), the Passion of Perpetua (relabeled for Carthage about 203; its manifest says what the scheme does not capture) and Bede (relabeled for Northumbria about 731); third for Luther; second elsewhere | after W. S. Allen, *Vox Latina*: c and g hard, v as w, ae as ai, length audible |
+| `ecclesiastical` | Ecclesiastical: Italianate church Latin | second for Catullus, Virgil, Ovid, Sulpicia and the Res Gestae; second of three for Luther | soft c and g before front vowels, v as v, ae as e, length heard only in stress |
 | `anglo-norman` | As first read: Latin in Normandy and Norman England around 1070 (approximate) | Bayeux Tapestry | c before front vowels ts, g and j dʒ, h silent, u as French u, s between vowels z |
 | `danish-medieval` | As first read: Latin in Denmark around 1200 (approximate) | Saxo, Gesta Danorum (Holder 1886) | c before front vowels s, ti before a vowel s (Holder writes ci), g hard, consonantal u and w v, qu kv, h sounded but k in michi, th t, length heard only in stress |
 | `anglo-latin` | Anglo-Latin: as a clerk in England read Latin around 1215 (approximate) | Magna Carta; the Saer de Quincy charters; Henry I's Charter of Liberties (relabeled for 1100) | soft c ts, soft g and j dʒ, h silent, v as v, s between vowels z |
@@ -753,7 +789,7 @@ other 8th-century records.
 ## Middle English
 
 **Scheme.** `london-1390`, "London English as Chaucer and his first hearers likely spoke it, about
-1390". One scheme, from before the long vowels shifted: name has the vowel of father, swete the
+1390". It is the scheme for Chaucer, from before the long vowels shifted: name has the vowel of father, swete the
 vowel of they, ryde the vowel of machine, hous the vowel of goose. gh is sounded, as are the k of
 knight and the l of folk. The page shows each word respelled in English letters with the stressed
 syllable in capitals, and under each line its syllable count.
@@ -774,13 +810,13 @@ declared in the edition (`extra: true`) and reported, not flagged.
 
 **Where it is weakest.** Open against close long e and o: readers and handbooks disagree on single
 words, and Chaucer himself rhymes the two now and then (the Prologue has twelve couplets that do
-not rhyme exactly as reconstructed, the Knight's Tale 20, the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not, in the Reeve's Prologue and Tale one does not, in the Cook's Prologue and Tale all do, and in the Franklin's Prologue and Tale eleven do not). Whether a final -e was sounded in
+not rhyme exactly as reconstructed, the Knight's Tale 20, the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not, in the Reeve's Prologue and Tale one does not, in the Cook's Prologue and Tale all do, in the Franklin's Prologue and Tale eleven do not, and in the Merchant's Prologue, Tale and Epilogue two do not). Whether a final -e was sounded in
 a given line is decided by the count, and a line can often be made to scan in two ways. Stress
 inside the line is not checked by the build, only the number of syllables; the Prologue was
-swept once for words whose stress fell off the beat, and nine were left as real inversions; the Knight's Tale was swept the same way, and 22 were left; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, the Nun's Priest's, where ten were left, the Reeve's, where four were left, the Cook's, where none was left, and the Franklin's, where nine were left. French words are stressed where the
+swept once for words whose stress fell off the beat, and nine were left as real inversions; the Knight's Tale was swept the same way, and 22 were left; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, the Nun's Priest's, where ten were left, the Reeve's, where four were left, the Cook's, where none was left, the Franklin's, where nine were left, and the Merchant's, where 30 were left. French words are stressed where the
 rhyme or the count asks (vertú, licóur, coráge), which is a judgment in mid-line. A word not in
 the lexicon is spelled out letter by letter and reported `pron-not-in-lexicon`; the General Prologue,
-the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale and the Franklin's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
+the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Franklin's Prologue and Tale and the Merchant's Prologue, Tale and Epilogue report none. Initial th is voiced in the small words (the, that, this, ther, they), as
 Chaucer's rhymes on "to thee" suggest, and voiceless elsewhere; the change was under way and a
 reader of 1390 may have said either.
 
@@ -790,10 +826,35 @@ spelling `# northern`. Where a spelling is also a southern word (na, hethen), th
 speakers keep the London forms. How exactly Chaucer's readers would have said these words is not known.
 
 **What a specialist could improve.** The lexicon's long e and o, entry by entry; the 288 hand
-marks in the Prologue's edition, the 768 in the Knight's Tale, the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's, the 277 in the Nun's Priest's, the 161 in the Reeve's, the 44 in the Cook's and the 486 in the Franklin's; a foot-by-foot scansion in place of the count; a second scheme
-for a later or a northern reading. The lexicon (6,872 spellings) covers the General Prologue, the Knight's Tale, the Miller's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale and the Franklin's Prologue and Tale only: each new tale
+marks in the Prologue's edition, the 768 in the Knight's Tale, the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's, the 277 in the Nun's Priest's, the 161 in the Reeve's, the 44 in the Cook's, the 486 in the Franklin's and the 485 in the Merchant's; a foot-by-foot scansion in place of the count; a second scheme
+for a later or a northern reading. The lexicon (7,495 spellings, the Norfolk letters' among them) covers the General Prologue, the Knight's Tale, the Miller's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Franklin's Prologue and Tale and the Merchant's Prologue, Tale and Epilogue only: each new tale
 needs its new words added (`tools/chaucer/README.md` says how a tale is made, step by step). A spelling shared by two words (see for the verb and for the sea, dede for deed and for dead, sone for son and for soon) has one
 entry, and the other word is given its sound line by line in the edition.
+
+**Norfolk, 1477.** `norfolk-1477`, "Norfolk English of about 1477 (approximate)", is the scheme for the letters of Margery Brews, her
+mother and the clerk Thomas Kela. It stands between Chaucer and Shakespeare, when the long vowels had begun to move and had not
+finished. It is not a second lexicon. The spellings of the letters are entered with the sound the word had for Chaucer, and a short
+list of rules carries each one forward:
+
+- a final -e is not spoken. The letters add it and drop it freely (welefare, welefar; wolde, wold);
+- close long e is ee and close long o is oo, as today (me, kepe; good, moder);
+- old long i is a glide, ey (tyme, my), and old long u a glide, oh (down, yowe);
+- gh is silent before t, and -yght rhymes with a word like "white" (ryght, nyght);
+- long a has moved forward to the a of bad, held long (lady, made);
+- open long e and o and the other diphthongs stay as they were for Chaucer.
+
+The rules rest on H. C. Wyld, *A History of Modern Colloquial English* (1920), who collected the telling spellings of Margaret Paston,
+the mother of Margery's husband: agryed, symed and wypyng for agreed, seemed and weeping; must and Munday; abeyd for bide; wright for
+write and kawt for caught (pp. 67, 223, 305). The weakest rule is the one for long u. Only a few spellings
+show it, and Wyld is careful with them. He argues all the same that long u must have begun to move once long o took its place, and that some
+speakers in the east may already have said it as in "now" (pp. 229-231). How many people in
+one Norfolk house spoke in this way in 1477, and how evenly, is not known, so the confidence is low.
+
+Some spellings are signs of the place. Norfolk writers put qu or qw for wh (qwech for which, in Margery's own letters later), and Kela
+writes Swhyer for squire. x stands for sh in some Norfolk letters (xuld for should), though not in these four. Wyld takes the qu to mean a wh with a
+strong breath (p. 311), and the page sounds wh so. The f in hafe, loffe and leffe is sounded v. A specialist could
+improve the glides, the vowel of made and lady, which Wyld (pp. 194-195) thinks had moved further still and others think had not moved yet, and the
+stress of the French words.
 
 ## Old Norse
 

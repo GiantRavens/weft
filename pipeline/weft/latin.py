@@ -50,6 +50,8 @@ from dataclasses import dataclass
 
 VERSION = "0.1"
 MACRON = "̄"
+APART = "\u0308"      # in a quantity table: this vowel begins a syllable of its own (Danaüm, Trōïus)
+TIE = "\u0361"        # in a quantity table: this vowel and the next are one syllable (Te͡ucrī, aure͡īs)
 VOWELS = set("aeiouy")
 DIPHTHONGS = {"ae", "au", "oe"}
 # eu is one syllable only in these words (seu, neu, heu and the Gaulish leuca); in deus, meus, eum it is two
@@ -69,15 +71,22 @@ class Seg:
     text: str            # letters as written, lowercase, macrons removed
     vowel: bool
     long: bool = False
+    apart: bool = False      # marked with a diaeresis: never the second half of a diphthong, never a consonant
 
 
 def _segments(word: str) -> list[Seg]:
     """Split into consonant units and vowel nuclei. qu, ch, ph, th are single units; x is k+s."""
     s = ud.normalize("NFD", word.lower())
     chars: list[tuple[str, bool]] = []
+    tied: set[int] = set()
+    apart: set[int] = set()
     for ch in s:
         if ch == MACRON and chars:
             chars[-1] = (chars[-1][0], True)
+        elif ch == APART and chars:
+            apart.add(len(chars) - 1)
+        elif ch == TIE and chars:
+            tied.add(len(chars) - 1)
         elif not ud.combining(ch):
             chars.append((ch, False))
     plain = "".join(ch for ch, _ in chars)
@@ -95,14 +104,16 @@ def _segments(word: str) -> list[Seg]:
             segs.append(Seg(c + "h", False)); i += 2; continue
         if c == "x":
             segs.append(Seg("k", False)); segs.append(Seg("s", False)); i += 1; continue
-        if c == "i" and i == 0 and nxt in VOWELS and nxt != "i" and len(chars) > 2 and plain not in VOCALIC_I:
+        if c == "i" and i == 0 and nxt in VOWELS and nxt != "i" and 1 not in apart and len(chars) > 2 and plain not in VOCALIC_I:
             segs.append(Seg("j", False)); i += 1; continue      # iūnctus, iam: consonantal i; not iīs, iīdem (pin 75)
         if c in VOWELS:
             pair = c + nxt
-            if (pair in DIPHTHONGS or (pair == "eu" and plain in EU_WORDS)) and not mac \
+            if i in tied and nxt in VOWELS:
+                segs.append(Seg(pair, True, True)); i += 2; continue
+            if i + 1 not in apart and (pair in DIPHTHONGS or (pair == "eu" and plain in EU_WORDS)) and not mac \
                     and not (i + 1 < len(chars) and chars[i + 1][1]):
                 segs.append(Seg(pair, True, True)); i += 2; continue
-            segs.append(Seg(c, True, mac)); i += 1; continue
+            segs.append(Seg(c, True, mac, i in apart)); i += 1; continue
         segs.append(Seg(c, False)); i += 1
     return segs
 
@@ -158,9 +169,13 @@ def _vowel_ipa(v: Seg, scheme: str) -> str:
     if scheme == "classical":
         if v.text in DIPHTHONGS or v.text == "eu":
             return {"ae": "ae", "au": "au", "oe": "oe", "eu": "eu"}[v.text]   # plain: the non-syllabic mark breaks web fonts
+        if len(v.text) == 2:
+            return {"e": "e", "i": "i", "o": "o", "u": "u"}.get(v.text[0], v.text[0]) + v.text[1]      # two vowels run together (synizesis)
         short = {"a": "a", "e": "ɛ", "i": "ɪ", "o": "ɔ", "u": "ʊ", "y": "ʏ"}[v.text]
         long_ = {"a": "aː", "e": "eː", "i": "iː", "o": "oː", "u": "uː", "y": "yː"}[v.text]
         return long_ if v.long else short
+    if len(v.text) == 2 and v.text not in ("ae", "oe", "au", "eu"):
+        return _vowel_ipa(Seg(v.text[0], True), scheme) + _vowel_ipa(Seg(v.text[1], True), scheme)
     return {"ae": "ɛ", "oe": "ɛ", "au": "au", "eu": "eu", "a": "a", "e": "ɛ", "i": "i", "o": "ɔ", "u": "u", "y": "i"}[v.text]
 
 
@@ -1538,7 +1553,7 @@ def _scan_word(raw: str, quantities: dict | None, lemma: str | None, morph: str 
         s = segs[k]
         if s.text == "j" and segs[k - 1].vowel and segs[k + 1].vowel:
             segs[k] = Seg("jj", False)                           # a table's cujus, as cuius
-        if s.vowel and s.text == "i" and not s.long and segs[k - 1].vowel and segs[k + 1].vowel:
+        if s.vowel and s.text == "i" and not s.long and not s.apart and segs[k - 1].vowel and segs[k + 1].vowel:
             has_iv = True
             if not i_vocalic:
                 segs[k] = Seg("jj", False)                       # cuius, maior: i sounded twice
@@ -1591,6 +1606,8 @@ def _scan_word(raw: str, quantities: dict | None, lemma: str | None, morph: str 
             ruled = _final_options(v, "".join(s.text for s in segs[k + 1:(enc_k - 1 if enc_k is not None else len(segs))]),
                                    host, len(host_vi), lem, mo, name) if k == host_vi[-1] and mo["known"] else {}
             lc = 1.0 if ruled.get("L", (1,))[0] == 0 else C["lengthening"]
+            if k != host_vi[-1]:
+                lc += 0.5                  # poets lengthen a short ending, hardly ever a vowel inside the word
             opts[k] = {"S": (0, None), "L": (lc, "lengthening")}
             continue
         if nxt and nxt.vowel:
@@ -1762,8 +1779,11 @@ def measure_templates(name: str):
     """The templates of a declared measure other than the hexameter, or None. The pentameter and the lines of
     the Sapphic stanza are the Greek scanner's (greek.metre_templates), with its `sapphic+2` and `adonic-2`
     for a word that runs over the verse end. `sapphic~` is a Sapphic line whose last vowel is elided before
-    the first word of the next line (omnium / ilia): it has a twelfth syllable, which the row leaves out."""
-    from .greek import metre_templates
+    the first word of the next line (omnium / ilia): it has a twelfth syllable, which the row leaves out;
+    `hexameter~` is a hexameter that runs on in the same way (locorumque / erramus). `hexameter-part` is a
+    half-line, the opening of a hexameter the poet left unfinished: any run of its syllables from the first,
+    the last of them free. The row shows only the feet that are there."""
+    from .greek import _feet_patterns, metre_templates
     sign = {"L": "—", "S": "◡", "X": "×", "|": "|"}
     show = lambda t: "".join(sign[c] for c in t)
     weights = lambda t: [c for c in t if c != "|"]
@@ -1771,6 +1791,13 @@ def measure_templates(name: str):
         return [(weights(b + "LSSLSLSLX"), show(b + "LSSLSLSLX")) for b in _HENDECASYLLABLE]
     if name == "choliambic":
         return [(weights(t), show(t)) for a, b in _CHOLIAMBIC for t in (f"{a}LSL|{b}LSL|SLLX",)]
+    if name in ("hexameter~", "hexameter-part"):
+        lines = ["|".join("LSS" if f == "D" else "LL" for f in feet) + "|LX" for feet in _feet_patterns()]
+        if name == "hexameter~":
+            return [(weights(t) + ["X"], show(t)) for t in lines]
+        # a lone long that ends the piece is written as the free syllable, whatever foot it opens
+        cut = {t[:k] + "X" for t in lines for k in range(1, len(t) - 1) if t[k] != "|"}
+        return [(weights(t), show(t)) for t in sorted(cut)]
     if name.endswith("~"):
         return [(t + ["X"], shown) for t, shown in metre_templates(name[:-1]) or []] or None
     return metre_templates(name)

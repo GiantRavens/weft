@@ -13,12 +13,22 @@ tiberian        The Tiberian reading tradition the pointing records (about AD 90
                 full; the text itself is centuries older.
 modern-israeli  Modern Israeli Hebrew reading of the same text: gutturals weakened, no emphatics,
                 qamets [a], soft ת = t.
+imperial-aramaic
+                Official Aramaic of the 5th century BC, for a text that has consonants only. The points are
+                Weft's own, supplied on the evidence of Biblical Aramaic and of names in other languages, and
+                they are read with older values: b g d k p t are always stops, ו is [w], ר is [r], ח ע are
+                pharyngeal, ט צ ק emphatic, qamets is [aː], vocal shewa [ə]. A shewa after a long vowel is
+                vocal, unless the next letter has a dagesh. A meteg marks a long vowel the scribe wrote without its vowel letter (-īn spelled ן-).
+                Every value is conjectural; docs/languages.md gives the grounds.
 
 Rules for the shewa (vocal or silent) and for begadkefat softening follow the standard
 grammars; see the functions below. Both are heuristics where the pointing is ambiguous.
 
 A text pointed without cantillation (the Kaddish, from a prayer book) has no accent to read the stress
 from; its edition declares it (`stress_default`, and `stress` on a token, in syllables from the end).
+
+An unpointed text (the Elephantine petition) gives Weft's pointed form as `n` on each token and the ground for
+it in its section's `vocalization` map; token_fields copies that ground into the word's provenance.
 """
 from __future__ import annotations
 
@@ -121,6 +131,9 @@ def _cons(l: Letter, scheme: str, hard: bool) -> str:
     c = l.ch
     if c == "ש":
         return "s" if SIN_DOT in l.marks else "ʃ"
+    if scheme == "imperial-aramaic":
+        return {"ב": "b", "ג": "ɡ", "ד": "d", "ו": "w", "כ": "k", "פ": "p", "ר": "r", "ת": "t"}.get(c) \
+            or _cons(l, "tiberian", True)
     t = {"tiberian": {"א": "ʔ", "ב": "b" if hard else "v", "ג": "ɡ" if hard else "ɣ",
                       "ד": "d" if hard else "ð", "ה": "h", "ו": "v", "ז": "z", "ח": "ħ", "ט": "tˁ",
                       "י": "j", "כ": "k" if hard else "x", "ל": "l", "מ": "m", "נ": "n", "ס": "s",
@@ -140,6 +153,8 @@ def _vowel_ipa(point: str, scheme: str, long_: bool) -> str:
         if point == QAMATS_QATAN:
             v = "o"
         return v
+    if scheme == "imperial-aramaic":                       # five vowel qualities, long and short
+        v = "o" if point in (QAMATS_QATAN, HQAMATS) else {"ɔ": "a", "ɛ": "e", "ɛ̆": "e", "ă": "a"}.get(v, v)
     return v + ("ː" if long_ and "̆" not in v else "")
 
 
@@ -148,16 +163,18 @@ def segments(word: str, scheme: str) -> list[Seg]:
     _qamats_qatan_kol(ls)
     n = len(ls)
     segs: list[Seg] = []
+    recon = scheme == "imperial-aramaic"
+    quantity = scheme == "tiberian" or recon               # the scheme tells long vowels from short
     prev_vowel_long = False
     prev_had_sheva_silent = False
     for i, l in enumerate(ls):
         mater = _is_mater(ls, i)
         if mater is not None:
             if mater in ("u", "o"):
-                long_ = scheme == "tiberian"
+                long_ = quantity
                 segs.append(Seg(mater + ("ː" if long_ else ""), True, source=i))
                 prev_vowel_long = True
-            elif segs and segs[-1].vowel and scheme == "tiberian" and not segs[-1].ipa.endswith("ː"):
+            elif segs and segs[-1].vowel and quantity and not segs[-1].ipa.endswith("ː"):
                 segs[-1].ipa += "ː"
                 prev_vowel_long = True
             prev_had_sheva_silent = False
@@ -173,19 +190,20 @@ def segments(word: str, scheme: str) -> list[Seg]:
             segs.append(Seg("a", True, source=i))
             segs.append(Seg(c, False, source=i))
             continue
-        if forte and scheme == "tiberian":
+        if forte and quantity:
             segs.append(Seg(c, False, source=i))           # gemination closes the previous syllable
         segs.append(Seg(c, False, source=i))
         if l.vowel:
-            long_ = l.vowel in LONG_POINTS or (l.vowel == QAMATS and scheme == "tiberian")
+            long_ = l.vowel in LONG_POINTS or (l.vowel == QAMATS and quantity) or (recon and METEG in l.marks)
             segs.append(Seg(_vowel_ipa(l.vowel, scheme, long_), True, source=i))
             prev_vowel_long = long_
             prev_had_sheva_silent = False
         elif SHEVA in l.marks:
-            vocal = (not last) and (i == 0 or forte or prev_had_sheva_silent or
-                                    (prev_vowel_long and METEG in (ls[i - 1].marks if i else set())))
+            vocal = (not last or (recon and n == 1)) and (i == 0 or forte or prev_had_sheva_silent or
+                                    (prev_vowel_long and (METEG in ls[i - 1].marks or
+                                                         (recon and DAGESH not in ls[i + 1].marks))))
             if vocal:
-                segs.append(Seg("ă" if scheme == "tiberian" else "e", True, source=i))
+                segs.append(Seg("ə" if recon else "ă" if scheme == "tiberian" else "e", True, source=i))
                 prev_had_sheva_silent = False
             else:
                 prev_had_sheva_silent = True
@@ -216,6 +234,9 @@ RESPELL = {
                  ("tˁ", "ṭ"), ("sˁ", "ṣ"), ("ʀ", "r"), ("ħ", "ḥ"), ("ʕ", "ʿ"), ("ʔ", "ʾ"), ("ʃ", "sh"),
                  ("θ", "th"), ("ð", "dh"), ("ɣ", "gh"), ("x", "kh"), ("ɡ", "g"), ("j", "y"), ("u", "u"),
                  ("i", "i"), ("e", "e"), ("o", "o")],
+    "imperial-aramaic": [("aː", "aa"), ("eː", "ay"), ("iː", "ee"), ("oː", "oh"), ("uː", "oo"), ("ə", "ĕ"),
+                         ("tˁ", "ṭ"), ("sˁ", "ṣ"), ("ħ", "ḥ"), ("ʕ", "ʿ"), ("ʔ", "ʾ"), ("ʃ", "sh"), ("ɡ", "g"),
+                         ("j", "y")],
     "modern-israeli": [("χ", "kh"), ("ʁ", "r"), ("ʔ", ""), ("ʃ", "sh"), ("ɡ", "g"), ("j", "y"),
                        ("i", "ee"), ("u", "oo")],
 }
@@ -234,6 +255,17 @@ KEY = {
         ("sh / s", "shin / sin, told apart by the dot on the right or left"),
         ("CAPS", "the stressed syllable, marked in the text by its cantillation accent"),
     ],
+    "imperial-aramaic": [
+        ("a / aa", "short and long a, as in father"),
+        ("e / ay", "short e, as in pet / long close e"),
+        ("i / ee, o / oh, u / oo", "short and long i, o and u"),
+        ("ĕ", "a murmured vowel, like the a in about; it may still have been a full vowel at this date"),
+        ("ʾ, ʿ", "aleph: a catch in the throat; ayin: a squeeze deep in the throat"),
+        ("ḥ", "a breathy h from the throat, not kh"),
+        ("ṭ, ṣ, q", "emphatic t, s and k: said with the tongue root pulled back"),
+        ("d", "also where the scribe writes z for an old dh sound, as in zy, 'which', said dee"),
+        ("CAPS", "the stressed syllable; the script does not mark stress, so it is supplied by rule"),
+    ],
     "modern-israeli": [
         ("a, e, ee, o, oo", "five plain vowels; qamets and patah are both a"),
         ("kh", "ḥet and soft kaf: as in Bach"),
@@ -246,7 +278,32 @@ KEY = {
 SCHEME_LABELS = {
     "tiberian": "Tiberian: the reading the vowel points record, about AD 900 (after Khan)",
     "modern-israeli": "Modern Israeli Hebrew",
+    "imperial-aramaic": "Official Aramaic of the 5th century BC, reconstructed: the script gives the consonants, Weft the vowels (conjectural)",
 }
+
+CONJECTURAL = 0.3                    # confidence in a vowel the script does not write
+
+
+def _consonants(word: str) -> str:
+    """The letters of a word, with ז read as ד: Official Aramaic writes ז for the old *ð that later Aramaic
+    writes ד (זי, later די), and Weft's pointed form uses the later letter. Digits and editors' signs drop out."""
+    return "".join(l.ch for l in letters(word)).replace("ז", "ד")
+
+
+def token_fields(surface: str, et: dict, group: dict) -> tuple[dict, list[tuple[str, str]]]:
+    """For an unpointed text: the ground for each supplied vocalization, from the section's `vocalization` map
+    {pointed form: ground}, as the word's provenance and a low confidence. A pointed text has no such map and
+    is left alone."""
+    bases = group.get("vocalization")
+    if not bases:
+        return {}, []
+    said, fails = et.get("n") or surface, []
+    written = _consonants(surface)
+    if written and written != _consonants(said):
+        fails.append(("vocalization-consonants-differ", f"{surface} vs {said}"))
+    if not bases.get(said):
+        return {}, fails + [("vocalization-without-basis", said)]
+    return {"prov": {"sound": f"reconstructed (conjectural): {bases[said]}"}, "conf": {"sound": CONJECTURAL}}, fails
 
 
 def _respell(ipa: str, scheme: str) -> str:

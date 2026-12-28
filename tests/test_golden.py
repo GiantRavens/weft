@@ -51,7 +51,7 @@ def test_draft_is_deterministic_and_matches_committed_gen():
         report = draft.run(WORK)
         after = (WORK / "gen/book01.yaml").read_text()
         assert before == after, "draft output changed: review the diff, then commit the new gen"
-        assert report["counts"] == {"lines": 444 + 566 + 573 + 640 + 453 + 434 + 501 + 371, "tokens": 3175 + 4041 + 4145 + 4533 + 3256 + 3117 + 3555 + 2683}   # books 1, 9 to 12 and 21 to 23, whole
+        assert report["counts"] == {"lines": 444 + 566 + 573 + 640 + 453 + 434 + 501 + 371 + 548, "tokens": 3175 + 4041 + 4145 + 4533 + 3256 + 3117 + 3555 + 2683 + 3906}   # books 1, 9 to 12 and 21 to 24, whole
         assert report["shift_left"] == []
 
 
@@ -105,6 +105,29 @@ def test_latin_expectations():
         assert latin.phonemize(w, "classical", LQ)["respell"] == c, w
         assert latin.phonemize(w, "ecclesiastical", LQ)["respell"] == e, w
     assert latin.phonemize("agnus", "ecclesiastical", {})["respell"] == "A-nyoos"
+
+
+def test_virgil_aeneid_book_1():
+    """The first book whole: 756 lines, every one scanned from its own table of lengths, three of them half-lines."""
+    from weft.build import assemble
+    work = REPO / "texts" / "virgil-aeneid"
+    if sources_present(work):   # draft needs the pinned sources; CI has none
+        before = (work / "gen/book01.yaml").read_text()
+        report = draft.run(work)
+        assert (work / "gen/book01.yaml").read_text() == before
+        assert report["counts"] == {"lines": 756, "tokens": 4880} and report["failures"] == {}
+    r = check.run(REPO, "virgil-aeneid")
+    assert r["ok"], r["problems"]
+    lines = {ln["id"]: ln for ln in assemble(work)["lines"]}
+    assert lines["aen.1.1"]["text"] == "Arma virumque cano, Troiae qui primus ab oris"
+    assert lines["aen.1.1"]["metre"] == "—◡◡|—◡◡|——|——|—◡◡|—×"
+    assert all(ln.get("metre") for ln in lines.values())
+    assert [i for i, ln in lines.items() if ln["metre"].count("|") < 5] == ["aen.1.534", "aen.1.560", "aen.1.636"]
+    assert lines["aen.1.267"]["metre"].endswith("|—◡◡|—×")        # Iulus has three syllables
+    words = {t["id"]: t for ln in lines.values() for t in ln["tokens"]}
+    assert words["aen.1.656.3"]["surface"] == "iter"                # the printed book has a misprint
+    assert words["aen.1.30.3"]["sound"]["classical"]["ipa"] == "ˈda.na.ʊm"      # Danaum: a and u stay apart
+    assert "“" in lines["aen.1.37"]["text"]                        # speeches are marked
 
 
 def test_ovid_draft_and_check():
@@ -904,6 +927,34 @@ def test_kaddish_prayer_book_pointing():
         assert "KHOL" not in he.phonemize(w, "modern-israeli", stress=1)["respell"].upper(), w
     assert he.phonemize("בְּרֵאשִׁ֖ית", "tiberian", stress=1)["respell"] == "ba-ray-SHEETH"   # an accent wins
     r = check.run(REPO, "kaddish")
+    assert r["ok"], r["problems"]
+
+
+def test_elephantine_petition_supplied_vowels():
+    """The petition of 407 BC and its answer: one line per papyrus line, the scribe's additions and Cowley's one
+    restored letter marked, and a sound read from vowels that Weft supplies, each with its ground."""
+    from weft import hebrew as he
+    say = lambda w, **k: he.phonemize(w, "imperial-aramaic", **{"stress": 1, **k})["ipa"]
+    assert say("דִּי") == "diː" and say("אֲגוּרָא") == "ʔa.ɡuː.ˈraː"
+    assert say("אָמְרִֽן") == say("אָמְרִין") == "ʔaː.mə.ˈriːn"      # a meteg: a long vowel the scribe left unwritten
+    assert say("עֲבַדוּ", stress=2) == "ʕa.ˈba.duː"                   # no softening of b and d after a vowel
+    # the sensors: a form without a ground, a form with other consonants; written ז may stand for d
+    grp = {"vocalization": {"דִּי": "a ground"}}
+    assert he.token_fields("זי", {"n": "דִּי"}, grp)[1] == []
+    assert [f[0] for f in he.token_fields("זך", {"n": "דֵּךְ"}, grp)[1]] == ["vocalization-without-basis"]
+    assert [f[0] for f in he.token_fields("זך", {"n": "דִּי"}, grp)[1]] == ["vocalization-consonants-differ"]
+    assert he.token_fields("רַבָּא", {}, {}) == ({}, [])                # a pointed text is left alone
+    lines = yaml.safe_load((REPO / "texts/elephantine-petition/gen/sections.yaml").read_text())["lines"]
+    by = {l["id"]: l for l in lines}
+    toks = [t for l in lines for t in l["tokens"]]
+    assert len(lines) == 41 and len(toks) == 510
+    assert by["elep.mourning.16"]["text"].startswith("זי החוין בוידרנג זך כלביא הנפקו כבלא מן רגלוהי")
+    assert "ולבו[נ]ה" in by["elep.unanswered.21"]["text"] and "((אלהא))" in by["elep.plot.5"]["text"]
+    assert all(t["conf"]["sound"] == 0.3 and t["prov"]["sound"].startswith("reconstructed") for t in toks)
+    # the petition asks for three offerings, the answer grants two
+    said = lambda i: [t["norm"] for t in by[i]["tokens"]]
+    assert "וַעֲלָוְתָא" in said("elep.request.25") and "וַעֲלָוְתָא" not in said("elep.answer.9")
+    r = check.run(REPO, "elephantine-petition")
     assert r["ok"], r["problems"]
 
 
@@ -1727,6 +1778,30 @@ def test_chaucer_franklins_tale_checks():
     assert "translation of 1912" in at("1005") and "Boccaccio" in at("710") and "Wife of Bath" in at("747") and "Free" in at("1622")
 
 
+def test_chaucer_merchants_tale_checks():
+    """The Merchant's Prologue, Tale and Epilogue pass their check, whole, and the lines cut in 1912 have a plain translation."""
+    r = check.run(REPO, "chaucer-merchants-tale")
+    assert r["ok"], r["problems"]
+    data = yaml.safe_load((REPO / "texts/chaucer-merchants-tale/gen/sections.yaml").read_text())
+    lines = data["lines"]
+    assert len(lines) == 1228 and sum(len(l["tokens"]) for l in lines) == 9515
+    assert [int(l["id"].split(".")[2]) for l in lines] == list(range(1213, 2441))
+    assert [lines[i]["id"] for i in (0, 32, 1206, -1)] == ["ct.mrp.1213", "ct.mrt.1245", "ct.mre.2419", "ct.mre.2440"]
+    assert all(l.get("metre") for l in lines)
+    by = {l["id"].split(".")[2]: l for l in lines}
+    # the printed readings, where the transcription has Justin and fill
+    for n, word in (("1689", "Iustin"), ("2326", "ful")):
+        assert word in by[n]["text"].replace(",", " ").split(), n
+    say = lambda line, word: [t["sound"]["london-1390"]["ipa"] for t in by[line]["tokens"] if t["surface"].lower() == word]
+    # to see has the close vowel, whatever the lexicon gives for the sea
+    assert say("1923", "see") == ["seː"] and set(say("1598", "see") + say("2387", "see")) == {"seː"}
+    plain = yaml.safe_load((REPO / "texts/chaucer-merchants-tale/sense/weft-editorial.yaml").read_text())
+    assert plain["translation"] == "weft-editorial"
+    ends = lambda e: [int(i.split(".")[2]) for i in e["lines"]]
+    covered = {n for e in plain["spans"] for n in range(ends(e)[0], ends(e)[-1] + 1)}
+    assert {1305, 1821, 1841, 1958, 2353, 2363, 2376, 2394} <= covered
+
+
 def test_greek_scan_line_other_measures():
     """The declared measures beside the hexameter: pentameter, Sapphic line, adonic, and their failures."""
     from weft import greek
@@ -2192,7 +2267,7 @@ def test_odyssey_books_one_and_nine():
     assert len(b1) == 444 and len(b9) == 566 and b9[365]["id"] == "od.9.366"
     assert b9[365]["text"] == "Οὖτις ἐμοί γʼ ὄνομα· Οὖτιν δέ με κικλήσκουσι"        # Nobody is my name
     data = assemble(WORK)
-    assert len(data["lines"]) == 444 + 566 + 573 + 640 + 453 + 434 + 501 + 371 and r["tokens"] == 3175 + 4041 + 4145 + 4533 + 3256 + 3117 + 3555 + 2683
+    assert len(data["lines"]) == 444 + 566 + 573 + 640 + 453 + 434 + 501 + 371 + 548 and r["tokens"] == 3175 + 4041 + 4145 + 4533 + 3256 + 3117 + 3555 + 2683 + 3906
     by = {l["id"]: l for l in data["lines"]}
     # every word of book 9 has a gloss, a lemma and a whole tag, also in 9.521-535 and 9.566, which the treebank lacks
     for l in data["lines"][444:]:
@@ -2214,7 +2289,8 @@ def test_odyssey_books_one_and_nine():
         ("Book 1", "homer-odyssey.html", ["1"]), ("Book 9", "homer-odyssey-9.html", ["9"]),
         ("Book 10", "homer-odyssey-10.html", ["10"]), ("Book 11", "homer-odyssey-11.html", ["11"]),
         ("Book 12", "homer-odyssey-12.html", ["12"]), ("Book 21", "homer-odyssey-21.html", ["21"]),
-        ("Book 22", "homer-odyssey-22.html", ["22"]), ("Book 23", "homer-odyssey-23.html", ["23"])]
+        ("Book 22", "homer-odyssey-22.html", ["22"]), ("Book 23", "homer-odyssey-23.html", ["23"]),
+        ("Book 24", "homer-odyssey-24.html", ["24"])]
     assert sorted(s["tr"] for s in data["sense"]) == ["butcher-lang1879", "butler1900"]
     for s in data["sense"]:
         books = [sp["lines"][0].split(".")[1] for sp in s["spans"]]
@@ -2410,6 +2486,39 @@ def test_odyssey_book_twenty_three():
     assert any(n["attach"].startswith("od.23.296") for n in notes)
 
 
+def test_odyssey_book_twenty_four():
+    """Odyssey 24, the last book, whole on its own page (548 lines): every word glossed and parsed (also 24.530, where the
+    treebank lacks δʼ), both translations under every line, and nothing of the translators' notes or
+    closing sonnet read as part of the poem."""
+    from weft.build import assemble
+    m = yaml.safe_load((WORK / "manifest.yaml").read_text())
+    assert {"book": 24, "first": 1, "last": 548} in m["pilot"]["also"]
+    data = assemble(WORK)
+    b24 = [l for l in data["lines"] if l["id"].startswith("od.24.")]
+    assert [l["id"] for l in b24] == [f"od.24.{n}" for n in range(1, 549)] and data["lines"][-1]["id"] == "od.24.548"
+    by = {l["id"]: l for l in b24}
+    assert by["od.24.340"]["text"] == "ὄγχνας μοι δῶκας τρισκαίδεκα καὶ δέκα μηλέας,"      # the trees Laertes gave his son
+    for l in b24:
+        for t in l["tokens"]:
+            assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
+    # the line where the treebank lacks a word, and the lines after it, keep their own parses
+    assert [by[f"od.24.{n}"]["tokens"][k]["lemma"] for n, k in ((530, 3), (531, 0), (548, 0))] == ["δέ", "ἴσχω", "Μέντωρ"]
+    # Laertes' farm is worked by slaves, and the gloss says so
+    slaves = [t["gloss"] for l in b24 for t in l["tokens"] if t["lemma"] in ("δμώς", "δμωή", "δμῳή")]
+    assert slaves and all("slave" in g for g in slaves)
+    for s in data["sense"]:
+        spans = [sp for sp in s["spans"] if sp["lines"][0].startswith("od.24.")]
+        n = [i for sp in spans for i in range(int(sp["lines"][0].split(".")[2]), int(sp["lines"][1].split(".")[2]) + 1)]
+        assert n == list(range(1, 549)), s["tr"]
+        assert not any(c.isdigit() for sp in spans for c in sp["text"])        # no printed footnote numbers
+    end = {s["tr"]: s["spans"][-1]["text"] for s in data["sense"]}
+    assert end["butler1900"].endswith("between the two contending parties.") and end["butcher-lang1879"].endswith("both in fashion and in voice.")
+    text = {s["tr"]: " ".join(sp["text"] for sp in s["spans"]) for s in data["sense"]}
+    assert "to thee shall there be a fair renown" in text["butcher-lang1879"] and "Out of his good will he made harangue" in text["butcher-lang1879"]
+    notes = [n for n in data["notes"] if n["attach"].startswith("od.24.")]
+    assert len(notes) >= 30 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
+
+
 def test_treebank_lines_read_past_a_sentence_with_no_citation(tmp_path):
     """The AGDT's Odyssey 9 holds a sentence that is only a stray mark (after 9.408) and sentences whose words cite
     no line (9.521-535). The reader passes over them; it once stopped there and lost the rest of the book."""
@@ -2551,6 +2660,28 @@ def test_tale_of_sinuhe():
     assert all(t.get("script") or t["prov"].get("text") for l in lines for t in l["tokens"])
     r = check.run(REPO, "sinuhe")
     assert r["ok"], r["problems"]
+
+
+def test_margery_brews_valentines_and_norfolk_sounds():
+    """Four letters of February 1477, each whole: the counts, the verses set apart, the page's own Margrery, and the
+    1477 sounds made by rule from the Chaucer lexicon, which leave Chaucer's own scheme as it was."""
+    from weft import middleenglish as me
+    r = check.run(REPO, "paston-margery-brews")
+    assert r["ok"], r["problems"]
+    work = REPO / "texts" / "paston-margery-brews"
+    lines = yaml.safe_load((work / "gen" / "sections.yaml").read_text())["lines"]
+    by = {l["id"]: l for l in lines}
+    assert len(lines) == 138 and sum(len(l["tokens"]) for l in lines) == 1057
+    assert by["pmb.897.3"]["text"] == "Ryght reverent and wurschypfull,"
+    assert by["pmb.896.8"]["tokens"][-1]["surface"] == "Margrery"
+    assert sum(bool(l.get("verse")) for l in lines) == 14 and by["pmb.897.12"]["verse"]
+    say = lambda w, scheme="norfolk-1477": me.phonemize(w, scheme)["ipa"]
+    assert [say(w) for w in ("tyme", "me", "good", "down", "ryght", "lady")] == ["teim", "miː", "guːd", "doun", "reit", "ˈlæː.di"]
+    assert say("tyme", "london-1390") == "ˈtiː.mə" and say("almyghty") == "al.ˈmei.ti"
+    # to hear, spelled here and her, and God spelled Good, take their own sounds
+    ear = {t["surface"]: t["sound"]["norfolk-1477"]["ipa"] for i in ("pmb.897.9", "pmb.897.11") for t in by[i]["tokens"]}
+    assert ear["here"] == ear["her"] == "hiːr"
+    assert [t["sound"]["norfolk-1477"]["ipa"] for t in by["pmb.898.25"]["tokens"] if t["surface"] == "Good"] == ["gɔd"]
 
 
 def test_readme_counts_the_works():

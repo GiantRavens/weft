@@ -1,0 +1,71 @@
+run:
+  weft: 0.1.0
+  book: 24
+  lines: 1-548
+counts:
+  lines: 548
+  tokens: 3906
+failures:
+  form-mismatch: 5
+  morph-empty-declinable: 15
+  metre-no-fit: 1
+  metre-ambiguous: 1
+  count-mismatch: 1
+  no-treebank-word: 7
+metre_licences:
+  metre-lengthening-before-liquid: 4
+  metre-dichronon-long: 48
+  metre-lengthening-final-consonant: 14
+  metre-internal-correption: 1
+  metre-synizesis-assumed: 14
+  metre-position-ignored: 1
+  metre-lengthening: 1
+quantity_sources:
+  none-needed: 1946
+  table: 5
+  unmarked: 1784
+  lexicon: 171
+phrase_links:
+  elision: 363
+  correption: 164
+  proclitic: 149
+  enclitic: 176
+samples:
+  form-mismatch:
+  - 24.18 Πηλεΐωνα|Πηλεΐδαο
+  - 24.383 οἱ|οἷ
+  - 24.465 γάρ|γὰρ
+  - 24.493 εἴσιδε|ἔσιδε
+  - 24.501 ἦρχε|ἄρχε
+  morph-empty-declinable:
+  - 24.60 ἐννέα (m--------)
+  - 24.63 ἑπτὰ (m--------)
+  - 24.63 δέκα (m--------)
+  - 24.79 τῶν (l--------)
+  - 24.232 πολύτλας (---------)
+  metre-no-fit:
+  - 24.115 ἦ οὐ μέμνῃ ὅτε κεῖσε κατήλυθον ὑμέτερον δῶ,
+  metre-ambiguous:
+  - 24.188 ——|——|—◡◡|—◡◡|—◡◡|—× or ——|—◡◡|——|—◡◡|—◡◡|—×
+  count-mismatch:
+  - 24.530 7vs6
+  no-treebank-word:
+  - 24.530 ἤϋσεν
+  - 24.530 φωνῇ
+  - 24.530 κατὰ
+  - 24.530 δʼ
+  - 24.530 ἔσχεθε
+failure_rate:
+  form-mismatch: 0.001
+  morph-empty-declinable: 0.004
+  metre-no-fit: 0.0
+  metre-ambiguous: 0.0
+  count-mismatch: 0.0
+  no-treebank-word: 0.002
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology

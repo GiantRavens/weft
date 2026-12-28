@@ -1,8 +1,8 @@
-"""Middle English sound layer (weft.middleenglish): Chaucer's London English, about 1390.
+"""Middle English sound layer (weft.middleenglish): Chaucer's London English, about 1390, and Norfolk English of 1477.
 
-Scope. Nine works use this module so far: the General Prologue, the Knight's Tale, the Miller's, the Reeve's and the Cook's
+Scope. Ten works use the first scheme so far: the General Prologue, the Knight's Tale, the Miller's, the Reeve's and the Cook's
 Prologues and Tales, the Wife of Bath's Prologue and Tale,
-the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, and the Franklin's Prologue and Tale of the Canterbury Tales, in Skeat's text. The one scheme, `london-1390`, is the pronunciation scholars reconstruct for educated London
+the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Franklin's Prologue and Tale, and the Merchant's Prologue, Tale and Epilogue of the Canterbury Tales, in Skeat's text. That scheme, `london-1390`, is the pronunciation scholars reconstruct for educated London
 speech in Chaucer's last years, before the Great Vowel Shift. It is approximate. What it assumes:
 
 - Long vowels keep their older, continental values: the i of ryde is [iː] (as in machine), the ou
@@ -29,6 +29,33 @@ final -e that the rule above may drop written `(ə)` after the consonant it foll
 `ˈsoːt(ə)`: sounded, that is soː.tə, and dropped, soːt. A final -e that is always
 sounded is written plain `ə`; one that is never sounded is left out. A word missing from the
 lexicon is read letter by letter with short vowels and reported as pron-not-in-lexicon.
+
+The second scheme, `norfolk-1477`, is for the letters of Margery Brews and those around them
+(paston-margery-brews). It is a short list of changes made to the same lexicon, not a second lexicon:
+the spellings of those letters are entered in the notation above, with the sound the word had for
+Chaucer (they end `# 1477`), and `later` carries each one forward some eighty years. The rules and
+their grounds, most of them from H. C. Wyld, A History of Modern Colloquial English (1920), who read
+the letters of Margery's mother-in-law, Margaret Paston, also of Norfolk:
+
+- Final -e is never sounded (lost from ordinary speech by Chaucer's time; these letters add it and
+  leave it off without a rule: welefar beside welefare, wold beside wolde).
+- Close long e is [iː] and close long o is [uː], as today: Margaret writes agryed, symed, wypyng, and
+  must, Munday (Wyld p. 67).
+- Old long i is a glide [ei] and old long u a glide [ou]. For i Wyld has Margaret's abeyd 'bide'
+  (p. 223). For u the spellings are few (abaught, faunde in the Paston Letters, which he takes from
+  Zachrisson, p. 230) and he is careful with them, but he argues that u must have begun to move once
+  long o took its place, and that some speakers may already have had [au] (p. 231). [ou] is the
+  earlier stage, and the least certain rule here.
+- gh is silent before t, and -ight has the vowel of ryde: Margaret writes wright 'write', kawt
+  'caught' (p. 305).
+- Long a has moved forward to [æː], the first stage Wyld gives (pp. 194-195, with teke 'take' and
+  feder 'father' from the Paston Letters). He thinks it had gone further by 1477; other accounts put
+  the change later, so the first stage is a middle course.
+- Open long e and o and the diphthongs stay as they were.
+- A doubled consonant is taken to show a short vowel (grette), as Wyld takes it (p. 67), and the spelled
+  vowel of mech, kit and tryst is kept.
+- The endings -yd, -yth, -ys are said with i where they are so spelled. wh keeps its breath where the
+  scribe writes wh.
 
 Edition token fields:
   m   the number of syllables the word counts for in this line, where that differs from the word said
@@ -84,14 +111,15 @@ WEAK_H = {"he", "his", "him", "hem", "hir", "hire", "hirs", "hise", "hit", "hath
           "herberwe", "habergeoun", "haberdassher", "hardily"}
 
 # IPA units, longest first, and how each is respelled
-UNITS = [("tʃ", "ch"), ("dʒ", "j"), ("aː", "aa"), ("ɛː", "eh"), ("eː", "ay"), ("iː", "ee"), ("ɔː", "aw"),
+UNITS = [("ei", "ey"), ("ou", "oh"), ("æː", "ae"),     # norfolk-1477 only
+         ("tʃ", "ch"), ("dʒ", "j"), ("aː", "aa"), ("ɛː", "eh"), ("eː", "ay"), ("iː", "ee"), ("ɔː", "aw"),
          ("oː", "oh"), ("uː", "oo"), ("ai", "ai"), ("au", "ow"), ("ɔu", "ou"), ("ɛu", "eu"), ("iu", "ew"),
          ("ɔi", "oy"), ("ui", "ooy"),
          ("a", "a"), ("ɛ", "e"), ("i", "i"), ("ɔ", "o"), ("u", "u"), ("ə", "uh"),
          ("p", "p"), ("b", "b"), ("t", "t"), ("d", "d"), ("k", "k"), ("g", "g"), ("ɡ", "g"), ("f", "f"), ("v", "v"),
          ("θ", "th"), ("ð", "dh"), ("s", "s"), ("z", "z"), ("ʃ", "sh"), ("ʒ", "zh"), ("h", "h"), ("x", "kh"), ("ç", "kh"),
          ("m", "m"), ("n", "n"), ("ŋ", "ng"), ("l", "l"), ("r", "r"), ("w", "w"), ("ʍ", "hw"), ("j", "y")]
-VOWEL_UNITS = {u for u, _ in UNITS[2:22]}
+VOWEL_UNITS = {u for u, _ in UNITS[:3] + UNITS[5:25]}
 _UNIT_RE = re.compile("|".join(re.escape(u) for u, _ in UNITS))
 _RESP = dict(UNITS)
 
@@ -206,6 +234,18 @@ def resolve(word: str, etok: dict | None = None, nxt: dict | None = None, table:
     return ipa.split("."), known
 
 
+# the sounds of london-1390 that norfolk-1477 changes, all at once (so that e does not end where i began)
+_LATER = {"eː": "iː", "oː": "uː", "iː": "ei", "uː": "ou", "aː": "æː"}
+
+
+def later(syls: list[str]) -> list[str]:
+    """The word as the scheme norfolk-1477 has it, from its syllables in london-1390 (see the top of the file)."""
+    s = ".".join(syls)
+    s = re.sub(r"iç(\.?)t", r"iː\1t", s)                    # right, almighty: the vowel of ryde
+    s = re.sub(r"[xç](\.?)t", r"\1t", s)                    # thought, taught: gh is lost
+    return "".join(_LATER.get(u, u) for u in re.findall(_UNIT_RE.pattern + r"|[.ˈ]", s)).split(".")
+
+
 def _respell(syls: list[str]) -> str:
     out = []
     for s in syls:
@@ -219,7 +259,11 @@ def phonemize(word: str, scheme: str = "london-1390", quantities=None, etok: dic
     nxt = _next_token(etok, group) if etok is not None else None
     if etok is None:
         nxt = {"t": "x"}                # a word on its own (the sound key, a test): the -e is sounded
-    syls, known = resolve(word, etok, nxt)
+    if scheme == "norfolk-1477":
+        syls, known = resolve(word, {"e": "-"}, nxt)       # a final -e is never sounded
+        syls = later(syls)
+    else:
+        syls, known = resolve(word, etok, nxt)
     syls = [s for s in syls if s]
     if not syls:
         return {"ipa": "", "respell": "", "syllables": 0}
@@ -316,5 +360,27 @@ KEY = {
         ("k, g, w, l, r", "always sounded: knight, gnawe, write, folk, and r wherever it is written"),
         ("ng", "as in sing; before g or k the g or k follows"),
     ],
+    "norfolk-1477": [
+        ("", "How a gentry household in Norfolk may have spoken in 1477, some eighty years after Chaucer, when the long "
+             "vowels had begun to move and had not finished. Worked out from Chaucer's sounds and from the spellings of "
+             "Norfolk letters, above all Margaret Paston's. Approximate: the oh of down is the least certain sound."),
+        ("CAPS", "the stressed syllable"),
+        ("a / ae", "short a, as in German Mann / the a of bad, held long (lady = LAE-di)"),
+        ("e / eh", "short e, as in pet / the same sound held long (please = plehz)"),
+        ("ee", "as in machine: me, ye and kepe already have the vowel they have today"),
+        ("i / ey", "short i, as in pit / a glide, as in they: my, lyfe, tyme (tyme = teym)"),
+        ("o / aw", "short o, as in British pot / the same sound held long, as in law (more = mawr)"),
+        ("u / oo", "short u, as in put / long u, as in goose (good and moder have this vowel)"),
+        ("oh", "a glide, as in go (down = dohn, you = yoh)"),
+        ("uh", "the weak vowel of an unstressed syllable, as in sofa; a final -e is not spoken"),
+        ("ai, ow", "the diphthongs of aisle and cow (day = dai, cause = kowz)"),
+        ("ou, ew", "aw gliding to oo (knowe) / as in few (trewe)"),
+        ("gh", "silent before t (ryght = reyt, nyght = neyt)"),
+        ("hw", "wh, with the breath first (whech = hwech)"),
+        ("th / dh", "as in thin / as in this"),
+        ("k, w, l, r", "sounded: knowe, wroth, halfe, and r wherever it is written"),
+        ("ng", "as in sing; before g or k the g or k follows"),
+    ],
 }
-SCHEME_LABELS = {"london-1390": "London English of about 1390 (approximate)"}
+SCHEME_LABELS = {"london-1390": "London English of about 1390 (approximate)",
+                 "norfolk-1477": "Norfolk English of about 1477 (approximate)"}

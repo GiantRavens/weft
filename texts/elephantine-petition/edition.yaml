@@ -1,0 +1,1043 @@
+# The petition of Yedoniah and the priests of Elephantine to Bagohi, governor of Judah (Papyrus Berlin P. 13495), and the
+# memorandum of the answer (P. 13497), as A. E. Cowley printed them in Aramaic Papyri of the Fifth Century B.C. (Oxford,
+# 1923), nos. 30 and 32, pages 111-113 and 123. A model read the text from page images of two different scans of the book.
+# It is set beside a machine reading of the same pages (gen/ocr, made by weft ocr with Tesseract's Hebrew model), and
+# weft draft checks each line against that reading.
+#
+# One Weft line is one line of the papyrus, and the line numbers are the papyrus's own.
+#   t       the word as Cowley prints it, in the square letters modern editions use for this script
+#           [ ]    a letter lost and restored by Cowley (one, in line 21)
+#           (( ))  letters or a word the scribe added above the line
+#           𐡘 𐡙 𐡚 𐡛 𐡜  the scribe's numerals, 1 2 3 10 20; Cowley prints strokes and hooks for them
+#   n       Weft's pointed form: every vowel in it is supplied, on the ground named under `vocalization`. ד stands
+#           there for a written ז that goes back to an old dh; a meteg marks a long vowel the scribe did not write
+#   stress  syllables from the end, where the stress is not on the last one (supplied by rule, like the vowels)
+#   src     the machine's reading, where it differs from the print
+#   glue    the scribe wrote this word and the next as one
+#
+# Changed here: Cowley puts a bar over letters he finds doubtful; the bars are not shown, and the letters are: the last ן of
+# עקהן in line 11, ו and ס of
+# אוסתן in line 18, the י of משחין in line 20, the last ו of עבדו in line 22, the added ין of אמרין in line 22,
+# ח of חזי in line 23 and the numeral 20 in line 30. In line 5 he prints the word above the line as אהלא, which is
+# taken here as a misprint: the photograph of the papyrus shows אלהא, 'the god', and that is what stands in the text.
+#
+# verify_strip sets aside the line numbers, stray marks and words above the line in the machine's reading; the words above
+# the line that it reads out of place are put back by verify_corrections.
+work: elephantine-petition
+joiner: " "
+stress_default: 1
+verify_strip: '(?m)^(?:אהלא|זי|ז|בשמן|ח|בלא \.|:)[ ]*$|^(?:[0-9]+|:[0-9]?|ו(?= הוה מתעבד))[ ]+|[ ]+:(?:[ ]2)?[ ]*$'
+verify_corrections:
+- {ocr: 'כמריא זי חנוב', print: 'כמריא זי ((אהלא)) חנוב', in: gen/ocr/p112.txt}
+- {ocr: 'הברו א הוה', print: 'תברו ((המו)) אף הוה', in: gen/ocr/p112.txt}
+- {ocr: 'עקהן ארז', print: 'עקהן ((זי)) ארז', in: gen/ocr/p112.txt}
+- {ocr: 'ורחמיך תנה', print: 'ורחמיך ((זי)) תנה', in: gen/ocr/p113.txt}
+- {ocr: 'שלחן על דליה', print: 'שלחן ((בשמן)) על דליה', in: gen/ocr/p113.txt}
+- {ocr: 'לן ארשם', print: 'לן ((כלא)) ארשם', in: gen/ocr/p113.txt}
+sections:
+  - id: address
+    title: "To the governor of Judah"
+    first: 1
+    verify_in: [gen/ocr/p111.txt, gen/ocr/p112.txt]
+    vocalization:
+      "אֶל": "an old preposition, already rare; the vowel is that of Hebrew אֶל"
+      "מָרְאַןָ": "Biblical Aramaic מָרֵא 'lord' (Daniel 5:23), with 'our' as in אֱלָהַנָא 'our God' (Daniel 3:17); the scribe leaves the last vowel unwritten"
+      "בַּגוֹהִי": "an Iranian name; o and i from the letters ו and י, the first vowel from Greek Bagōas (Cowley, page 108); stress unknown"
+      "פַּחַת": "Biblical Aramaic פַּחַת (Ezra 5:3)"
+      "יְהוּד": "Biblical Aramaic יְהוּד (Daniel 2:25)"
+      "עַבְדָיךְ": "the spelling of the written text in Biblical Aramaic, עַבְדָיךְ (Ezra 4:11); the reading tradition leaves the y out"
+      "יְדֹנְיָה": "the ending is the one Hebrew names in -yah have (דְּלָיָה, Nehemiah 6:10); the vowels before it are a guess and follow Cowley's Yedoniah"
+      "וּכְנָוָתֵהּ": "Biblical Aramaic וּכְנָוָתֵהּ (Ezra 5:6)"
+      "כָּהֲנַיָּא": "Biblical Aramaic כָּהֲנַיָּא (Ezra 6:9)"
+      "דִּי": "Biblical Aramaic דִּי (Daniel 2:8)"
+      "בְּיֵב": "the Egyptian name Ibw in Aramaic letters, Yb (Encyclopaedia Iranica, 'Elephantine'); the vowel is a convention, Yeb"
+      "בִּירְתָא": "Biblical Aramaic בְּבִירְתָא (Ezra 6:2), here without the prefix"
+      "שְׁלָם": "Biblical Aramaic שְׁלָם (Ezra 4:17)"
+      "אֱלָהּ": "Biblical Aramaic אֱלָהּ (Daniel 2:18)"
+      "שְׁמַיָּא": "Biblical Aramaic שְׁמַיָּא (Daniel 2:18)"
+      "יִשְׁאַל": "Biblical Aramaic יִשְׁאֲלֶנְכוֹן 'he will ask you' (Ezra 7:21), without its suffix"
+      "שַׂגִּיא": "Biblical Aramaic שַׂגִּיא (Daniel 2:6)"
+      "בְּכָל": "Biblical Aramaic בְּכָל (Daniel 2:39)"
+      "עִדָּן": "Biblical Aramaic עִדָּן (Daniel 7:25)"
+      "וּלְרַחֲמִֽן": "Biblical Aramaic רַחֲמִין 'mercies' (Daniel 2:18); the scribe writes -īn without its vowel letter"
+      "יְשִׂימִנָּךְ": "the verb of Biblical Aramaic שִׂימוּ (Ezra 4:21); the ending -innāk is that of verbs with a suffix, a guess here"
+      "קֳדָם": "Biblical Aramaic קֳדָם (Daniel 2:10)"
+      "דָּרְיַוְהוּשׁ": "Old Persian Dārayavaʰuš (Wikipedia, 'Darius II') fitted to the letters; Biblical Aramaic has the shorter דָּרְיָוֶשׁ (Daniel 6:2)"
+      "מַלְכָּא": "Biblical Aramaic מַלְכָּא (Daniel 2:4)"
+      "וּבְנֵי": "Biblical Aramaic וּבְנֵי (Ezra 6:9)"
+      "בַּיְתָא": "Biblical Aramaic בַּיְתָא (Ezra 5:3)"
+      "יַתִּיר": "Biblical Aramaic יַתִּיר (Daniel 2:31)"
+      "מִן": "Biblical Aramaic מִן (Daniel 2:6)"
+      "כְּעַן": "Biblical Aramaic כְּעַן (Daniel 3:15)"
+      "חַד": "Biblical Aramaic חַד (Daniel 2:31)"
+      "אֲלַף": "Biblical Aramaic אֲלַף (Daniel 5:1)"
+      "וְחַיִּֽן": "the noun of Biblical Aramaic לְחַיֵּי 'for the life of' (Ezra 6:10); the scribe writes -īn without its second vowel letter"
+      "אֲרִיכִֽן": "the pattern of Biblical Aramaic אֲרִיךְ (Ezra 4:14), with the plural -īn written without its vowel letter"
+      "יִנְתֵּן": "Biblical Aramaic יִנְתֵּן (Daniel 2:16)"
+      "לָךְ": "Biblical Aramaic לָךְ (Daniel 2:23)"
+      "וְחָדֵה": "the pattern of a participle like חָזֵה (Daniel 2:31), from the root of חֶדְוָה 'joy' (Ezra 6:16)"
+      "וְשַׁרִּיר": "the letters give ī; the first vowel and the double r follow adjectives like שַׂגִּיא and יַתִּיר, a guess"
+      "הֱוֵי": "the singular beside the Biblical Aramaic plural הֱווֹ 'be' (Ezra 4:22); the last vowel is a guess"
+    lines:
+      - tokens:   # Cowley 30, line 1
+          - {t: "אל", n: "אֶל"}
+          - {t: "מראן", n: "מָרְאַןָ", stress: 2}
+          - {t: "בגוהי", n: "בַּגוֹהִי"}
+          - {t: "פחת", n: "פַּחַת", stress: 2}
+          - {t: "יהוד", n: "יְהוּד"}
+          - {t: "עבדיך", n: "עַבְדָיךְ"}
+          - {t: "ידניה", n: "יְדֹנְיָה"}
+          - {t: "וכנותה", n: "וּכְנָוָתֵהּ"}
+          - {t: "כהניא", n: "כָּהֲנַיָּא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "ביב", n: "בְּיֵב"}
+          - {t: "בירתא", n: "בִּירְתָא"}
+          - {t: "שלם", n: "שְׁלָם"}
+      - tokens:   # Cowley 30, line 2
+          - {t: "מראן", n: "מָרְאַןָ", stress: 2}
+          - {t: "אלה", n: "אֱלָהּ"}
+          - {t: "שמיא", n: "שְׁמַיָּא"}
+          - {t: "ישאל", n: "יִשְׁאַל"}
+          - {t: "שגיא", n: "שַׂגִּיא"}
+          - {t: "בכל", n: "בְּכָל", src: "בבל"}
+          - {t: "עדן", n: "עִדָּן"}
+          - {t: "ולרחמן", n: "וּלְרַחֲמִֽן"}
+          - {t: "ישימנך", n: "יְשִׂימִנָּךְ"}
+          - {t: "קדם", n: "קֳדָם"}
+          - {t: "דריוהוש", n: "דָּרְיַוְהוּשׁ"}
+          - {t: "מלכא", n: "מַלְכָּא"}
+      - tokens:   # Cowley 30, line 3
+          - {t: "ובני", n: "וּבְנֵי"}
+          - {t: "ביתא", n: "בַּיְתָא"}
+          - {t: "יתיר", n: "יַתִּיר"}
+          - {t: "מן", n: "מִן"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "כען", n: "כְּעַן"}
+          - {t: "חד", n: "חַד"}
+          - {t: "אלף", n: "אֲלַף"}
+          - {t: "וחין", n: "וְחַיִּֽן"}
+          - {t: "אריכן", n: "אֲרִיכִֽן"}
+          - {t: "ינתן", n: "יִנְתֵּן"}
+          - {t: "לך", n: "לָךְ"}
+          - {t: "וחדה", n: "וְחָדֵה"}
+          - {t: "ושריר", n: "וְשַׁרִּיר"}
+          - {t: "הוי", n: "הֱוֵי"}
+          - {t: "בכל", n: "בְּכָל", src: "בבל"}
+          - {t: "עדן", n: "עִדָּן"}
+  - id: plot
+    title: "The plot against the temple, summer 410 BC"
+    first: 4
+    verify_in: [gen/ocr/p112.txt]
+    vocalization:
+      "כְּעַן": "Biblical Aramaic כְּעַן (Daniel 3:15)"
+      "עַבְדָךְ": "Biblical Aramaic לְעַבְדָךְ (Daniel 2:4), here without the prefix"
+      "יְדֹנְיָה": "the ending is the one Hebrew names in -yah have (דְּלָיָה, Nehemiah 6:10); the vowels before it are a guess and follow Cowley's Yedoniah"
+      "וּכְנָוָתֵהּ": "Biblical Aramaic וּכְנָוָתֵהּ (Ezra 5:6)"
+      "כֵּן": "Biblical Aramaic כֵּן (Daniel 7:23)"
+      "אָמְרִֽן": "Biblical Aramaic אָמְרִין (Daniel 3:4); the scribe writes -īn without its vowel letter"
+      "בִּירַח": "Biblical Aramaic לִירַח 'of the month' (Ezra 6:15), with the preposition בְּ"
+      "תַּמּוּז": "the name of the month as pointed in Hebrew, תַּמּוּז (Ezekiel 8:14, of the god)"
+      "שְׁנַת": "Biblical Aramaic שְׁנַת (Ezra 4:24)"
+      "אַרְבַּע עֶשְׂרֵה": "the numeral read as a word: Hebrew אַרְבַּע עֶשְׂרֵה 'fourteen' (Genesis 14:5), which Aramaic must have said in much the same way; a guess"
+      "דָּרְיַוְהוּשׁ": "Old Persian Dārayavaʰuš (Wikipedia, 'Darius II') fitted to the letters; Biblical Aramaic has the shorter דָּרְיָוֶשׁ (Daniel 6:2)"
+      "מַלְכָּא": "Biblical Aramaic מַלְכָּא (Daniel 2:4)"
+      "כְּדִי": "Biblical Aramaic כְדִי 'as' (Daniel 2:43) and וּכְדִי 'and when' (Daniel 5:20)"
+      "אַרְשָׁם": "Old Persian Aršāma (Wikipedia, 'Arsames (satrap of Egypt)'), without its last vowel, which the scribe does not show"
+      "נְפַק": "Biblical Aramaic נְפַק (Daniel 2:14)"
+      "וַאֲזַל": "Biblical Aramaic אֲזַל (Daniel 2:17), with 'and'"
+      "עַל": "Biblical Aramaic עַל (Daniel 2:10)"
+      "כְּמָרַיָּא": "Hebrew כְּמָרִים, 'priests' of a foreign god (2 Kings 23:5), with the Aramaic ending -ayyā"
+      "דִּי": "Biblical Aramaic דִּי (Daniel 2:8)"
+      "אֱלָהָא": "Biblical Aramaic אֱלָהָא (Daniel 2:20)"
+      "חְנוּב": "Greek Chnoubis (Wikipedia, 'Khnum'), without its Greek ending"
+      "בְּיֵב": "the Egyptian name Ibw in Aramaic letters, Yb (Encyclopaedia Iranica, 'Elephantine'); the vowel is a convention, Yeb"
+      "בִּירְתָא": "Biblical Aramaic בְּבִירְתָא (Ezra 6:2), here without the prefix"
+      "הַמוֹנִית": "a rare word, thought to be a loan; ī is written, the other vowels are guesses"
+      "עִם": "Biblical Aramaic עִם (Daniel 2:11)"
+      "וִידרַנְג": "the Iranian name now written Vidranga (Encyclopaedia Iranica, 'Elephantine'); the scribe shows no last vowel"
+      "פְּרַתַּרַךְ": "an Iranian title written fratarak by modern scholars (Encyclopaedia Iranica, 'Elephantine'); p stands for its f"
+      "תַּנָּה": "the vowels are a guess, on the model of תַּמָּה 'there' (Ezra 5:17)"
+      "הֲוָה": "Biblical Aramaic הֲוָה (Daniel 4:26)"
+      "לֵם": "a particle that marks reported speech; its vowel is not known and e is a guess"
+      "אֲגוּרָא": "a loan from Akkadian (Encyclopaedia Iranica, 'Elephantine'); ו gives the long vowel, the first vowel is a guess"
+      "יָהוּ": "the vowels of the ending -yāhū in Hebrew names; how the name was said here is not known, and modern books also write Yaho or YHW"
+      "יְהַעְדּוֹ": "Biblical Aramaic יְהַעְדּוֹן 'they will take away' (Daniel 7:26); a wish drops the final n"
+      "מִן": "Biblical Aramaic מִן (Daniel 2:6)"
+      "תַּמָּה": "Biblical Aramaic תַמָּה (Ezra 5:17)"
+      "אַחַר": "Biblical Aramaic אַחֲרֵי 'after' (Daniel 2:29); as a separate word it is pointed as in Hebrew"
+      "דֵּךְ": "Biblical Aramaic דֵּךְ (Ezra 5:16)"
+      "לַחְיָא": "taken with Cowley as a word from the root lḥh; the vowels are a guess"
+      "אִגְּרַת": "Biblical Aramaic אִגְּרָה (Ezra 4:8), with the ending -at that this scribe writes here"
+      "שְׁלַח": "Biblical Aramaic שְׁלַח (Daniel 3:2)"
+      "נַפָּיָן": "an Iranian name written Nephayan, Naphaina or Nefaina in modern books; the vowels are a guess"
+      "בְּרֵהּ": "Biblical Aramaic בְּרֵהּ (Daniel 5:22)"
+      "רַבְחַיִל": "two Biblical Aramaic words written as one, רַב 'great, chief' (Daniel 2:48) and חַיִל 'force' (Daniel 3:20)"
+      "בִּסְוֵן": "Hebrew סְוֵנֵה (Ezekiel 29:10) and Greek Syēnē"
+      "לֵאמַר": "Hebrew לֵאמֹר, with the Aramaic a of לְמֵמַר (Ezra 5:11)"
+      "יִנְדְּשׁוּ": "a verb the Bible does not have; the pattern of a simple verb, which for a wish drops the final n"
+      "דְּבַר": "the pattern of שְׁלַח 'he sent' (Daniel 3:2); the verb is not in Biblical Aramaic"
+      "מִצְרָיֵא": "Hebrew מִצְרִי 'Egyptian' (Genesis 39:1), with the ending of יְהוּדָיֵא 'the Jews' (Daniel 3:8)"
+      "חַיְלָא": "Biblical Aramaic חַיִל 'force' (Daniel 3:20), with the article -ā"
+      "אׇחֳרָנִֽן": "Biblical Aramaic אָחֳרָן 'another' (Daniel 2:44), with the plural -īn written without its vowel letter"
+      "אֲתוֹ": "Biblical Aramaic אֲתוֹ (Ezra 4:12)"
+      "לְבִירַת": "the construct of Biblical Aramaic בִּירְתָא (Ezra 6:2), with the ending -at as in שְׁנַת (Ezra 4:24)"
+      "יֵב": "the Egyptian name Ibw in Aramaic letters, Yb (Encyclopaedia Iranica, 'Elephantine'); the vowel is a convention, Yeb"
+      "תְּלֵיהֹם": "a rare word; 'their' as in עֲלֵיהֹם (Ezra 7:24), the first vowels a guess"
+    lines:
+      - tokens:   # Cowley 30, line 4
+          - {t: "כען", n: "כְּעַן"}
+          - {t: "עבדך", n: "עַבְדָךְ"}
+          - {t: "ידניה", n: "יְדֹנְיָה"}
+          - {t: "וכנותה", n: "וּכְנָוָתֵהּ"}
+          - {t: "כן", n: "כֵּן"}
+          - {t: "אמרן", n: "אָמְרִֽן"}
+          - {t: "בירח", n: "בִּירַח"}
+          - {t: "תמוז", n: "תַּמּוּז"}
+          - {t: "שנת", n: "שְׁנַת"}
+          - {t: "𐡛𐡚𐡘", n: "אַרְבַּע עֶשְׂרֵה", src: "=///!"}
+          - {t: "דריוהוש", n: "דָּרְיַוְהוּשׁ"}
+          - {t: "מלכא", n: "מַלְכָּא"}
+          - {t: "כזי", n: "כְּדִי", src: "זי"}
+          - {t: "ארשם", n: "אַרְשָׁם"}
+      - tokens:   # Cowley 30, line 5
+          - {t: "נפק", n: "נְפַק"}
+          - {t: "ואזל", n: "וַאֲזַל"}
+          - {t: "על", n: "עַל"}
+          - {t: "מלכא", n: "מַלְכָּא"}
+          - {t: "כמריא", n: "כְּמָרַיָּא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "((אלהא))", n: "אֱלָהָא", src: "((אהלא))"}
+          - {t: "חנוב", n: "חְנוּב"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "ביב", n: "בְּיֵב"}
+          - {t: "בירתא", n: "בִּירְתָא"}
+          - {t: "המונית", n: "הַמוֹנִית", src: "המונית."}
+          - {t: "עם", n: "עִם"}
+          - {t: "וידרנג", n: "וִידרַנְג", src: "וידרנג."}
+          - {t: "זי", n: "דִּי"}
+          - {t: "פרתרך", n: "פְּרַתַּרַךְ"}
+          - {t: "תנה", n: "תַּנָּה"}
+      - tokens:   # Cowley 30, line 6
+          - {t: "הוה", n: "הֲוָה"}
+          - {t: "לם", n: "לֵם"}
+          - {t: "אגורא", n: "אֲגוּרָא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "יהו", n: "יָהוּ"}
+          - {t: "אלהא", n: "אֱלָהָא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "ביב", n: "בְּיֵב"}
+          - {t: "בירתא", n: "בִּירְתָא"}
+          - {t: "יהעדו", n: "יְהַעְדּוֹ"}
+          - {t: "מן", n: "מִן"}
+          - {t: "תמה", n: "תַּמָּה"}
+          - {t: "אחר", n: "אַחַר", stress: 2}
+          - {t: "וידרנג", n: "וִידרַנְג"}
+          - {t: "זך", n: "דֵּךְ"}
+      - tokens:   # Cowley 30, line 7
+          - {t: "לחיא", n: "לַחְיָא"}
+          - {t: "אגרת", n: "אִגְּרַת"}
+          - {t: "שלח", n: "שְׁלַח"}
+          - {t: "על", n: "עַל"}
+          - {t: "נפין", n: "נַפָּיָן"}
+          - {t: "ברה", n: "בְּרֵהּ"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "רבחיל", n: "רַבְחַיִל", stress: 2}
+          - {t: "הוה", n: "הֲוָה"}
+          - {t: "בסון", n: "בִּסְוֵן"}
+          - {t: "בירתא", n: "בִּירְתָא"}
+          - {t: "לאמר", n: "לֵאמַר"}
+          - {t: "אגורא", n: "אֲגוּרָא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "ביב", n: "בְּיֵב"}
+      - tokens:   # Cowley 30, line 8
+          - {t: "בירתא", n: "בִּירְתָא"}
+          - {t: "ינדשו", n: "יִנְדְּשׁוּ"}
+          - {t: "אחר", n: "אַחַר", stress: 2}
+          - {t: "נפין", n: "נַפָּיָן"}
+          - {t: "דבר", n: "דְּבַר"}
+          - {t: "מצריא", n: "מִצְרָיֵא"}
+          - {t: "עם", n: "עִם"}
+          - {t: "חילא", n: "חַיְלָא"}
+          - {t: "אחרנן", n: "אׇחֳרָנִֽן"}
+          - {t: "אתו", n: "אֲתוֹ"}
+          - {t: "לבירת", n: "לְבִירַת"}
+          - {t: "יב", n: "יֵב"}
+          - {t: "עם", n: "עִם"}
+          - {t: "תליהם", n: "תְּלֵיהֹם"}
+  - id: destruction
+    title: "What was destroyed, and how old the temple was"
+    first: 9
+    verify_in: [gen/ocr/p112.txt]
+    vocalization:
+      "עַלּוּ": "the plural beside Biblical Aramaic עַלַּת 'she entered' (Daniel 5:10)"
+      "בַּאֲגוּרָא": "a loan from Akkadian (Encyclopaedia Iranica, 'Elephantine'); ו gives the long vowel, the first vowel is a guess"
+      "דֵּךְ": "Biblical Aramaic דֵּךְ (Ezra 5:16)"
+      "נַדְשׁוּהִי": "a verb the Bible does not have; the suffix is that of חַבְּלוּהִי 'destroy it' (Daniel 4:20)"
+      "עַד": "Biblical Aramaic עַד (Daniel 2:9)"
+      "אַרְעָא": "Biblical Aramaic אַרְעָא (Daniel 2:35)"
+      "וְעַמּוּדַיָּא": "Hebrew עַמּוּד 'pillar' (1 Kings 7:15), with the Aramaic ending -ayyā"
+      "דִּי": "Biblical Aramaic דִּי (Daniel 2:8)"
+      "אַבְנָא": "Biblical Aramaic וְאַבְנָא (Daniel 2:35), here without the prefix"
+      "הֲווֹ": "Biblical Aramaic הֲווֹ (Daniel 5:19)"
+      "תַּמָּה": "Biblical Aramaic תַמָּה (Ezra 5:17)"
+      "תְּבַרוּ": "the pattern of עֲבַדוּ 'they did' (Ezra 6:13); the root is that of תְּבִירָה 'broken' (Daniel 2:42)"
+      "הִמּוֹ": "Biblical Aramaic הִמּוֹ (Ezra 4:10)"
+      "אַף": "Biblical Aramaic וְאַף (Daniel 6:23), here without the prefix"
+      "הֲוָה": "Biblical Aramaic הֲוָה (Daniel 4:26)"
+      "תַּרְעִֽן": "Biblical Aramaic תְּרַע 'gate' (Daniel 2:49), with the plural -īn written without its vowel letter"
+      "אֶבֶן": "Biblical Aramaic אֶבֶן (Daniel 2:34)"
+      "חַמְשָׁה": "the numeral read as a word: Hebrew חֲמִשָּׁה 'five', in the shape of Biblical Aramaic שִׁבְעָה 'seven' (Daniel 3:19); a guess"
+      "בִּנְיַן": "Biblical Aramaic בִנְיָנָא 'the building' (Ezra 5:4), in the construct"
+      "פְּסִילָה": "a passive participle pattern like תְּבִירָה 'broken' (Daniel 2:42), from the root of Hebrew פָּסַל 'to hew'"
+      "נְדַשׁוּ": "a verb the Bible does not have; the pattern of עֲבַדוּ 'they did' (Ezra 6:13)"
+      "וְדַשֵּׁיהֹם": "the double sh is Cowley's inference from the plural דששיא; 'their' as in עֲלֵיהֹם (Ezra 7:24)"
+      "קַיִּמוּ": "Cowley's reading, taken as a Pael like לְקַיָּמָה 'to establish' (Daniel 6:8)"
+      "וְצִירֵיהֹם": "Hebrew צִירָהּ 'its hinge' (Proverbs 26:14); 'their' as in עֲלֵיהֹם (Ezra 7:24)"
+      "דַּשְׁשַׁיָּא": "sh is written twice, as m is in עַֽמְמַיָּא 'the peoples' (Daniel 3:4); the vowels follow that word"
+      "אִלֵּךְ": "Biblical Aramaic אִלֵּךְ (Daniel 3:12)"
+      "נְחָשׁ": "Biblical Aramaic נְחָשׁ (Daniel 2:32)"
+      "וּמַטְלַל": "a noun in ma-; the root is that of תַּטְלֵל 'finds shade' (Daniel 4:9), the vowels a guess"
+      "עָקְהֵן": "the older form of אָע 'wood' (Ezra 5:8), read with an ending 'their' that has no clear noun to refer to; Cowley calls the spelling impossible and thinks the last letter may be a blot, so the vowels are a guess"
+      "אֲרַז": "Hebrew אֶרֶז 'cedar', in the shape Aramaic gives such nouns (אֲלַף, Daniel 5:1)"
+      "כֹּלָּא": "Biblical Aramaic כֹּלָּא (Daniel 2:40)"
+      "עִם": "Biblical Aramaic עִם (Daniel 2:11)"
+      "שֵׁירִית": "Hebrew שְׁאֵרִית 'remnant', without the aleph, which the scribe does not write"
+      "אֻשַּׁרְנָא": "Biblical Aramaic וְאֻשַּׁרְנָא (Ezra 5:3), here without the prefix"
+      "וְאׇחֳרָן": "Biblical Aramaic וְאָחֳרָן (Daniel 2:11)"
+      "בְּאֶשָּׁה": "Biblical Aramaic אֶשָּׁא 'fire' (Daniel 7:11), with the preposition בְּ"
+      "שְׂרַפוּ": "Hebrew שָׂרַף 'to burn', in the pattern of עֲבַדוּ 'they did' (Ezra 6:13)"
+      "וּמִזְרְקַיָּא": "Hebrew מִזְרָק 'basin' (Numbers 7:13), with the Aramaic ending -ayyā"
+      "דַּהֲבָא": "Biblical Aramaic דַהֲבָא (Daniel 2:38)"
+      "וּכְסַף": "Biblical Aramaic כְּסַף (Ezra 7:15), with 'and'"
+      "וּמִנְדַּעְמָתָא": "the word 'something' with a plural ending; the vowels are a guess"
+      "לְקַחוּ": "Hebrew לָקַח 'to take', in the pattern of שְׁלַחוּ 'they sent' (Ezra 4:11)"
+      "וּלְנַפְשְׁהוֹם": "Hebrew נַפְשׁ- 'self' before a suffix; 'their' as in עֲלֵיהֹם (Ezra 7:24)"
+      "עֲבַדוּ": "Biblical Aramaic עֲבַדוּ (Ezra 6:13)"
+      "וּמִן": "Biblical Aramaic וּמִן (Daniel 2:41)"
+      "יוֹמֵי": "the noun of Biblical Aramaic יוֹמִין 'days' (Daniel 6:8), with the ending -ē of בְּנֵי (Daniel 2:25)"
+      "מֶלֶךְ": "Biblical Aramaic מֶלֶךְ (Daniel 2:10); Cowley takes the word as a slip for the plural, 'the kings of'"
+      "מִצְרַיִן": "Hebrew מִצְרַיִם 'Egypt', with the Aramaic ending -n that the scribe writes"
+      "אֲבָהַיְןָ": "the plural stem of אֲבָהָתִי 'my fathers' (Daniel 2:23); Cowley calls the ending strange, so its vowels are a guess"
+      "בְּנוֹ": "Biblical Aramaic וּבְנוֹ (Ezra 6:14), here without the prefix"
+      "אֲגוּרָא": "a loan from Akkadian (Encyclopaedia Iranica, 'Elephantine'); ו gives the long vowel, the first vowel is a guess"
+      "בְּיֵב": "the Egyptian name Ibw in Aramaic letters, Yb (Encyclopaedia Iranica, 'Elephantine'); the vowel is a convention, Yeb"
+      "בִּירְתָא": "Biblical Aramaic בְּבִירְתָא (Ezra 6:2), here without the prefix"
+      "וּכְדִי": "Biblical Aramaic וּכְדִי (Daniel 5:20)"
+      "כַּנְבּוּזִי": "Akkadian Kambuziya (Encyclopaedia Iranica, 'Cambyses')"
+      "עַל": "Biblical Aramaic עַל 'he went in' (Daniel 2:16), a verb that is spelled like the preposition 'on'"
+      "לְמִצְרַיִן": "Hebrew מִצְרַיִם 'Egypt', with the Aramaic ending -n that the scribe writes"
+      "בְּנֵה": "Biblical Aramaic בְנֵה (Ezra 5:11)"
+      "הַשְׁכַּח": "the stem of Biblical Aramaic הַשְׁכַּחַת 'I have found' (Daniel 2:25)"
+      "וַאֲגוּרֵי": "a loan from Akkadian (Encyclopaedia Iranica, 'Elephantine'); ו gives the long vowel, the first vowel is a guess"
+      "אֱלָהֵי": "Biblical Aramaic אֱלָהּ 'god' (Daniel 2:18), with the plural ending -ē of nouns like בְּנֵי (Daniel 2:25)"
+      "כֹּל": "Biblical Aramaic כֹּל (Daniel 5:8)"
+      "מַגַּרוּ": "the root and stem of Biblical Aramaic יְמַגַּר 'may he overthrow' (Ezra 6:12)"
+      "וְאִישׁ": "Hebrew אִישׁ 'man'; the word is not in Biblical Aramaic"
+      "מִנְדַּעַם": "a word the Bible does not have; the vowels are a guess"
+      "לָא": "Biblical Aramaic לָא (Daniel 2:5)"
+      "חַבֵּל": "the stem of Biblical Aramaic חַבְּלוּנִי 'they have hurt me' (Daniel 6:23)"
+    lines:
+      - tokens:   # Cowley 30, line 9
+          - {t: "עלו", n: "עַלּוּ", stress: 2}
+          - {t: "באגורא", n: "בַּאֲגוּרָא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "נדשוהי", n: "נַדְשׁוּהִי", stress: 2}
+          - {t: "עד", n: "עַד"}
+          - {t: "ארעא", n: "אַרְעָא"}
+          - {t: "ועמודיא", n: "וְעַמּוּדַיָּא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "אבנא", n: "אַבְנָא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "הוו", n: "הֲווֹ"}
+          - {t: "תמה", n: "תַּמָּה"}
+          - {t: "תברו", n: "תְּבַרוּ", stress: 2}
+          - {t: "((המו))", n: "הִמּוֹ"}
+          - {t: "אף", n: "אַף"}
+          - {t: "הוה", n: "הֲוָה"}
+          - {t: "תרען", n: "תַּרְעִֽן"}
+      - tokens:   # Cowley 30, line 10
+          - {t: "זי", n: "דִּי"}
+          - {t: "אבן", n: "אֶבֶן", stress: 2}
+          - {t: "𐡚𐡙", n: "חַמְשָׁה", src: "/7/ /\\"}
+          - {t: "בנין", n: "בִּנְיַן"}
+          - {t: "פסילה", n: "פְּסִילָה"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "אבן", n: "אֶבֶן", stress: 2}
+          - {t: "זי", n: "דִּי"}
+          - {t: "הוו", n: "הֲווֹ"}
+          - {t: "באגורא", n: "בַּאֲגוּרָא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "נדשו", n: "נְדַשׁוּ", stress: 2}
+          - {t: "ודשיהם", n: "וְדַשֵּׁיהֹם"}
+          - {t: "קימו", n: "קַיִּמוּ", stress: 2}
+          - {t: "וציריהם", n: "וְצִירֵיהֹם"}
+      - tokens:   # Cowley 30, line 11
+          - {t: "זי", n: "דִּי"}
+          - {t: "דששיא", n: "דַּשְׁשַׁיָּא", src: "רששיא"}
+          - {t: "אלך", n: "אִלֵּךְ"}
+          - {t: "נחש", n: "נְחָשׁ"}
+          - {t: "ומטלל", n: "וּמַטְלַל"}
+          - {t: "עקהן", n: "עָקְהֵן"}
+          - {t: "((זי))", n: "דִּי"}
+          - {t: "ארז", n: "אֲרַז"}
+          - {t: "כלא", n: "כֹּלָּא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "עם", n: "עִם"}
+          - {t: "שירית", n: "שֵׁירִית"}
+          - {t: "אשרנא", n: "אֻשַּׁרְנָא"}
+          - {t: "ואחרן", n: "וְאׇחֳרָן"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "תמה", n: "תַּמָּה"}
+      - tokens:   # Cowley 30, line 12
+          - {t: "הוה", n: "הֲוָה"}
+          - {t: "כלא", n: "כֹּלָּא", src: "בלא"}
+          - {t: "באשה", n: "בְּאֶשָּׁה"}
+          - {t: "שרפו", n: "שְׂרַפוּ", stress: 2}
+          - {t: "ומזרקיא", n: "וּמִזְרְקַיָּא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "זהבא", n: "דַּהֲבָא"}
+          - {t: "וכסף", n: "וּכְסַף"}
+          - {t: "ומנדעמתא", n: "וּמִנְדַּעְמָתָא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "הוה", n: "הֲוָה"}
+          - {t: "באגורא", n: "בַּאֲגוּרָא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "כלא", n: "כֹּלָּא"}
+          - {t: "לקח((ו))", n: "לְקַחוּ", stress: 2, src: "ל"}
+      - tokens:   # Cowley 30, line 13
+          - {t: "ולנפשהום", n: "וּלְנַפְשְׁהוֹם"}
+          - {t: "עבדו", n: "עֲבַדוּ", stress: 2}
+          - {t: "ומן", n: "וּמִן", src: "ון"}
+          - {t: "יומי", n: "יוֹמֵי"}
+          - {t: "מלך", n: "מֶלֶךְ", stress: 2}
+          - {t: "מצרין", n: "מִצְרַיִן", stress: 2}
+          - {t: "אבהין", n: "אֲבָהַיְןָ", stress: 2}
+          - {t: "בנו", n: "בְּנוֹ"}
+          - {t: "אגורא", n: "אֲגוּרָא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "ביב", n: "בְּיֵב"}
+          - {t: "בירתא", n: "בִּירְתָא"}
+          - {t: "וכזי", n: "וּכְדִי"}
+          - {t: "כנבוזי", n: "כַּנְבּוּזִי", src: "בנבוזי"}
+          - {t: "על", n: "עַל"}
+          - {t: "למצר((ין))", n: "לְמִצְרַיִן", stress: 2, src: "למצר"}
+      - tokens:   # Cowley 30, line 14
+          - {t: "אגורא", n: "אֲגוּרָא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "בנה", n: "בְּנֵה"}
+          - {t: "השכח", n: "הַשְׁכַּח"}
+          - {t: "ואגורי", n: "וַאֲגוּרֵי", src: "ואנורי"}
+          - {t: "אלהי", n: "אֱלָהֵי"}
+          - {t: "מצרין", n: "מִצְרַיִן", stress: 2}
+          - {t: "כל", n: "כֹּל"}
+          - {t: "מגרו", n: "מַגַּרוּ", stress: 2}
+          - {t: "ואיש", n: "וְאִישׁ"}
+          - {t: "מנדעם", n: "מִנְדַּעַם", stress: 2}
+          - {t: "באגורא", n: "בַּאֲגוּרָא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "לא", n: "לָא"}
+          - {t: "חבל", n: "חַבֵּל", src: "חכל"}
+  - id: mourning
+    title: "Fasting and sackcloth, and the fall of Vidranga"
+    first: 15
+    verify_in: [gen/ocr/p112.txt]
+    vocalization:
+      "וּכְדִי": "Biblical Aramaic וּכְדִי (Daniel 5:20)"
+      "כִּדְנָה": "Biblical Aramaic כִדְנָה (Daniel 2:10)"
+      "עֲבִיד": "the passive of a simple verb, with ī as in קְטִיל 'was killed' (Daniel 5:30); it can be read as a participle or as a finite 'was done'"
+      "אֲנַחְנָה": "Biblical Aramaic אֲנַחְנָה (Daniel 3:16)"
+      "עִם": "Biblical Aramaic עִם (Daniel 2:11)"
+      "נְשֵׁיןָ": "Biblical Aramaic נְשֵׁיהוֹן 'their wives' (Daniel 6:25), with 'our' as in עֲלֶינָא (Ezra 4:12), but with long ē before it"
+      "וּבְנֵיןָ": "Biblical Aramaic בְּנֵיהוֹן 'their children' (Daniel 6:25), with 'our' as in עֲלֶינָא (Ezra 4:12), but with long ē before it"
+      "שַׂקְקִֽן": "Hebrew שַׂק 'sackcloth' (Genesis 37:34); q is written twice, as m is in עַֽמְמַיָּא 'the peoples' (Daniel 3:4)"
+      "לָבְשִֽׁן": "a participle like אָמְרִין (Daniel 3:4), from the verb of יִלְבַּשׁ 'he will wear' (Daniel 5:7)"
+      "הֲוֵיןָ": "the pattern of Biblical Aramaic רְמֵינָא 'we threw' (Daniel 3:24); the scribe leaves the last vowel unwritten"
+      "וְצָיְמִין": "a participle like קָיְמִין 'standing' (Daniel 3:3), from the root of Hebrew צוּם 'to fast'"
+      "וּמְצַלַּיִן": "Biblical Aramaic וּמְצַלַּיִן (Ezra 6:10)"
+      "לְיָהוּ": "the vowels of the ending -yāhū in Hebrew names; how the name was said here is not known, and modern books also write Yaho or YHW"
+      "מָרֵא": "Biblical Aramaic מָרֵא (Daniel 5:23)"
+      "שְׁמַיָּא": "Biblical Aramaic שְׁמַיָּא (Daniel 2:18)"
+      "דִּי": "Biblical Aramaic דִּי (Daniel 2:8)"
+      "הַחֲוְיַןָ": "the stem of Biblical Aramaic נְהַחֲוֵה 'we will show' (Daniel 2:7), with 'us'; the last vowels are a guess"
+      "בְּוִידרַנְג": "the Iranian name now written Vidranga (Encyclopaedia Iranica, 'Elephantine'); the scribe shows no last vowel"
+      "דֵּךְ": "Biblical Aramaic דֵּךְ (Ezra 5:16)"
+      "כַּלְבַיָּא": "Hebrew כֶּלֶב 'dog', in the shape of Aramaic מַלְכַיָּא 'the kings' (Daniel 2:44)"
+      "הַנְפִּקוּ": "Biblical Aramaic הַנְפִּקוּ (Daniel 5:3)"
+      "כַּבְלָא": "Hebrew כֶּבֶל 'fetter' (Psalm 105:18), in the shape of Aramaic מַלְכָּא"
+      "מִן": "Biblical Aramaic מִן (Daniel 2:6)"
+      "רַגְלוֹהִי": "Biblical Aramaic רַגְלוֹהִי (Daniel 2:33)"
+      "וְכָל": "Biblical Aramaic וְכָל (Daniel 2:35)"
+      "נִכְסִין": "Biblical Aramaic נִכְסִין (Ezra 7:26)"
+      "קְנָה": "the pattern of בְּנָה 'he built'; Hebrew קָנָה 'to acquire'"
+      "אֲבַדוּ": "the pattern of עֲבַדוּ 'they did' (Ezra 6:13); the root is that of לְהוֹבָדָה 'to destroy' (Daniel 2:12)"
+      "גֻּבְרִין": "Biblical Aramaic גֻּבְרִין (Daniel 3:8)"
+      "בְּעוֹ": "Biblical Aramaic וּבְעוֹ (Daniel 2:13), here without the prefix"
+      "בְּאִישׁ": "the word of Biblical Aramaic 'evil' (Ezra 4:12), where the written text has the aleph too and the reading, בִישְׁתָּא, drops it"
+      "לַאֲגוּרָא": "a loan from Akkadian (Encyclopaedia Iranica, 'Elephantine'); ו gives the long vowel, the first vowel is a guess"
+      "כֹּל": "Biblical Aramaic כֹּל (Daniel 5:8)"
+      "קְטִילוּ": "the plural of Biblical Aramaic קְטִיל 'was killed' (Daniel 5:30)"
+      "וַחֲזֵיןָ": "the pattern of Biblical Aramaic רְמֵינָא 'we threw' (Daniel 3:24); the scribe leaves the last vowel unwritten"
+      "בְּהוֹם": "the suffix of לְהוֹם 'to them' (Jeremiah 10:11)"
+      "אַף": "Biblical Aramaic וְאַף (Daniel 6:23), here without the prefix"
+      "קַדְמַת": "Biblical Aramaic קַדְמַת (Daniel 6:11)"
+      "דְּנָה": "Biblical Aramaic דְּנָה (Daniel 2:12)"
+      "בְּעִדָּן": "Biblical Aramaic עִדָּן 'time' (Daniel 7:25), with the preposition בְּ"
+      "דָּא": "Biblical Aramaic דָא (Daniel 4:27)"
+      "בְּאִישְׁתָּא": "Biblical Aramaic 'evil' (Ezra 4:12), where the written text has the aleph too and the reading, בִישְׁתָּא, drops it"
+    lines:
+      - tokens:   # Cowley 30, line 15
+          - {t: "וכזי", n: "וּכְדִי"}
+          - {t: "כזנה", n: "כִּדְנָה"}
+          - {t: "עביד", n: "עֲבִיד"}
+          - {t: "אנחנה", n: "אֲנַחְנָה", stress: 2}
+          - {t: "עם", n: "עִם"}
+          - {t: "נשין", n: "נְשֵׁיןָ", stress: 2}
+          - {t: "ובנין", n: "וּבְנֵיןָ", stress: 2}
+          - {t: "שקקן", n: "שַׂקְקִֽן"}
+          - {t: "לבשן", n: "לָבְשִֽׁן"}
+          - {t: "הוין", n: "הֲוֵיןָ", stress: 2}
+          - {t: "וצימין", n: "וְצָיְמִין"}
+          - {t: "ומצלין", n: "וּמְצַלַּיִן", stress: 2}
+          - {t: "ליהו", n: "לְיָהוּ"}
+          - {t: "מרא", n: "מָרֵא"}
+          - {t: "שמיא", n: "שְׁמַיָּא"}
+      - tokens:   # Cowley 30, line 16
+          - {t: "זי", n: "דִּי"}
+          - {t: "החוין", n: "הַחֲוְיַןָ", stress: 2}
+          - {t: "בוידרנג", n: "בְּוִידרַנְג"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "כלביא", n: "כַּלְבַיָּא", src: "בלביא"}
+          - {t: "הנפקו", n: "הַנְפִּקוּ", stress: 2}
+          - {t: "כבלא", n: "כַּבְלָא"}
+          - {t: "מן", n: "מִן"}
+          - {t: "רגלוהי", n: "רַגְלוֹהִי", stress: 2}
+          - {t: "וכל", n: "וְכָל", src: "ובל"}
+          - {t: "נכסין", n: "נִכְסִין"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "קנה", n: "קְנָה"}
+          - {t: "אבדו", n: "אֲבַדוּ", stress: 2}
+          - {t: "וכל", n: "וְכָל"}
+          - {t: "גברין", n: "גֻּבְרִין"}
+      - tokens:   # Cowley 30, line 17
+          - {t: "זי", n: "דִּי"}
+          - {t: "בעו", n: "בְּעוֹ"}
+          - {t: "באיש", n: "בְּאִישׁ"}
+          - {t: "לאגורא", n: "לַאֲגוּרָא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "כל", n: "כֹּל"}
+          - {t: "קטילו", n: "קְטִילוּ", stress: 2}
+          - {t: "וחזין", n: "וַחֲזֵיןָ", stress: 2}
+          - {t: "בהום", n: "בְּהוֹם"}
+          - {t: "אף", n: "אַף"}
+          - {t: "קדמת", n: "קַדְמַת"}
+          - {t: "זנה", n: "דְּנָה"}
+          - {t: "בעדן", n: "בְּעִדָּן"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "זא", n: "דָּא"}
+          - {t: "באיש((תא))", n: "בְּאִישְׁתָּא", src: "באיש"}
+  - id: unanswered
+    title: "The letters that were not answered"
+    first: 18
+    verify_in: [gen/ocr/p112.txt]
+    vocalization:
+      "עֲבִיד": "the passive of a simple verb, with ī as in קְטִיל 'was killed' (Daniel 5:30); it can be read as a participle or as a finite 'was done'"
+      "לַןָ": "Biblical Aramaic לַנָא (Ezra 4:14); the scribe leaves the last vowel unwritten"
+      "אִגְּרָה": "Biblical Aramaic אִגְּרָה (Ezra 4:8)"
+      "שְׁלַחְןָ": "Biblical Aramaic שְׁלַחְנָא (Ezra 4:14); the scribe leaves the last vowel unwritten"
+      "מָרְאַןָ": "Biblical Aramaic מָרֵא 'lord' (Daniel 5:23), with 'our' as in אֱלָהַנָא 'our God' (Daniel 3:17); the scribe leaves the last vowel unwritten"
+      "וְעַל": "Biblical Aramaic וְעַל (Daniel 4:33)"
+      "יְהוֹחָנָן": "Hebrew וִיהוֹחָנָן 'and Johanan' (Nehemiah 6:18)"
+      "כָּהֲנָא": "Biblical Aramaic כָהֲנָא (Ezra 7:12)"
+      "רַבָּא": "Biblical Aramaic רַבָּא (Daniel 7:2)"
+      "וּכְנָוָתֵהּ": "Biblical Aramaic וּכְנָוָתֵהּ (Ezra 5:6)"
+      "כָּהֲנַיָּא": "Biblical Aramaic כָּהֲנַיָּא (Ezra 6:9)"
+      "דִּי": "Biblical Aramaic דִּי (Daniel 2:8)"
+      "בִּירוּשְׁלֶם": "Biblical Aramaic בִירוּשְׁלֶם (Daniel 5:2)"
+      "אוֹסְתָּן": "Greek Ostanēs (Wikipedia, 'Ostanes'), without its Greek ending; the second and third letters are doubtful on the papyrus"
+      "אֲחוּהִי": "Biblical Aramaic אֲבוּהִי 'his father' (Daniel 5:2), a noun of the same type"
+      "עֲנָנִי": "Hebrew עֲנָנִי (1 Chronicles 3:24)"
+      "וְחֹרֵי": "Hebrew חֹרֵי 'nobles of' (Nehemiah 6:17)"
+      "יְהוּדָיֵא": "Biblical Aramaic יְהוּדָיֵא (Daniel 3:8)"
+      "חֲדָה": "Biblical Aramaic חֲדָה (Daniel 2:9)"
+      "לָא": "Biblical Aramaic לָא (Daniel 2:5)"
+      "שְׁלַחוּ": "Biblical Aramaic שְׁלַחוּ (Ezra 4:11)"
+      "עֲלֵיןָ": "Biblical Aramaic עֲלֶינָא (Ezra 4:12), here with long ē, as in 'our wives' and 'our children'; the scribe leaves the last vowel unwritten"
+      "אַף": "Biblical Aramaic וְאַף (Daniel 6:23), here without the prefix"
+      "מִן": "Biblical Aramaic מִן (Daniel 2:6)"
+      "יְרַח": "Biblical Aramaic לִירַח 'of the month' (Ezra 6:15), without its preposition"
+      "תַּמּוּז": "the name of the month as pointed in Hebrew, תַּמּוּז (Ezekiel 8:14, of the god)"
+      "שְׁנַת": "Biblical Aramaic שְׁנַת (Ezra 4:24)"
+      "אַרְבַּע עֶשְׂרֵה": "the numeral read as a word: Hebrew אַרְבַּע עֶשְׂרֵה 'fourteen' (Genesis 14:5), which Aramaic must have said in much the same way; a guess"
+      "דָּרְיַהוּשׁ": "a shorter spelling of the king's name: Old Persian Dārayavaʰuš (Wikipedia, 'Darius II') fitted to the letters"
+      "מַלְכָּא": "Biblical Aramaic מַלְכָּא (Daniel 2:4)"
+      "וְעַד": "Biblical Aramaic וְעַד (Daniel 2:20)"
+      "דְּנָה": "Biblical Aramaic דְּנָה (Daniel 2:12)"
+      "יוֹמָא": "Biblical Aramaic יוֹם 'day' (Ezra 6:9), with the article -ā"
+      "אֲנַחְנָה": "Biblical Aramaic אֲנַחְנָה (Daniel 3:16)"
+      "שַׂקְקִֽן": "Hebrew שַׂק 'sackcloth' (Genesis 37:34); q is written twice, as m is in עַֽמְמַיָּא 'the peoples' (Daniel 3:4)"
+      "לָבְשִֽׁן": "a participle like אָמְרִין (Daniel 3:4), from the verb of יִלְבַּשׁ 'he will wear' (Daniel 5:7)"
+      "וְצָיְמִין": "a participle like קָיְמִין 'standing' (Daniel 3:3), from the root of Hebrew צוּם 'to fast'"
+      "נְשַׁיָּא": "Biblical Aramaic נְשֵׁיהוֹן 'their wives' (Daniel 6:25), with the plural article -ayyā"
+      "דִּילַןָ": "the word for 'which' with לַנָא 'to us' (Ezra 4:14); the scribe leaves the last vowel unwritten"
+      "כְּאַרְמְלָה": "not in Biblical Aramaic, and Hebrew has the related אַלְמָנָה; the vowels are a guess"
+      "עֲבִידִין": "the passive of a simple verb, with ī as in קְטִיל 'was killed' (Daniel 5:30), as a participle in the plural"
+      "מְשַׁח": "Biblical Aramaic מְשַׁח (Ezra 7:22)"
+      "מָשְׁחִין": "a participle like אָמְרִין (Daniel 3:4), from the root of מְשַׁח 'oil' (Ezra 7:22)"
+      "וַחֲמַר": "Biblical Aramaic חֲמַר (Ezra 6:9), with 'and'"
+      "שָׁתַיִן": "Biblical Aramaic שָׁתַיִן (Daniel 5:23)"
+      "דָּכִי": "Biblical Aramaic feminine דָךְ 'that' (Ezra 4:13), with the final ī the scribe writes; Cowley thinks it a mistake, because the form belongs to speech addressed to a woman"
+      "יוֹם": "Biblical Aramaic יוֹם (Ezra 6:9)"
+      "שְׁבַע עֶשְׂרֵה": "the numeral read as a word: Hebrew שְׁבַע עֶשְׂרֵה 'seventeen' (1 Kings 14:21), which Aramaic must have said in much the same way; a guess"
+      "מִנְחָה": "Biblical Aramaic וּמִנְחָה (Daniel 2:46), without 'and'"
+      "וּלְבוֹנָה": "Hebrew לְבוֹנָה (Isaiah 43:23)"
+      "וַעֲלָוָה": "the singular of Biblical Aramaic עֲלָוָן 'burnt offerings' (Ezra 6:9)"
+      "עֲבַדוּ": "Biblical Aramaic עֲבַדוּ (Ezra 6:13)"
+      "בַּאֲגוּרָא": "a loan from Akkadian (Encyclopaedia Iranica, 'Elephantine'); ו gives the long vowel, the first vowel is a guess"
+      "דֵּךְ": "Biblical Aramaic דֵּךְ (Ezra 5:16)"
+      "כְּעַן": "Biblical Aramaic כְּעַן (Daniel 3:15)"
+      "עַבְדָיךְ": "the spelling of the written text in Biblical Aramaic, עַבְדָיךְ (Ezra 4:11); the reading tradition leaves the y out"
+      "יְדֹנְיָה": "the ending is the one Hebrew names in -yah have (דְּלָיָה, Nehemiah 6:10); the vowels before it are a guess and follow Cowley's Yedoniah"
+      "וִיהוּדָיֵא": "Biblical Aramaic יְהוּדָיֵא (Daniel 3:8), with 'and'"
+      "כֹּל": "Biblical Aramaic כֹּל (Daniel 5:8)"
+      "בַּעֲלֵי": "Hebrew בַּעֲלֵי 'the masters of, the men of' (Joshua 24:11)"
+      "יֵב": "the Egyptian name Ibw in Aramaic letters, Yb (Encyclopaedia Iranica, 'Elephantine'); the vowel is a convention, Yeb"
+      "כֵּן": "Biblical Aramaic כֵּן (Daniel 7:23)"
+      "אָמְרִין": "Biblical Aramaic אָמְרִין (Daniel 3:4)"
+    lines:
+      - tokens:   # Cowley 30, line 18
+          - {t: "עביד", n: "עֲבִיד"}
+          - {t: "לן", n: "לַןָ", stress: 2}
+          - {t: "אגרה", n: "אִגְּרָה"}
+          - {t: "שלחן", n: "שְׁלַחְןָ", stress: 2}
+          - {t: "מראן", n: "מָרְאַןָ", stress: 2}
+          - {t: "ועל", n: "וְעַל"}
+          - {t: "יהוחנן", n: "יְהוֹחָנָן"}
+          - {t: "כהנא", n: "כָּהֲנָא"}
+          - {t: "רבא", n: "רַבָּא"}
+          - {t: "וכנותה", n: "וּכְנָוָתֵהּ"}
+          - {t: "כהניא", n: "כָּהֲנַיָּא", src: "בהניא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "בירושלם", n: "בִּירוּשְׁלֶם"}
+          - {t: "ועל", n: "וְעַל"}
+          - {t: "אוסתן", n: "אוֹסְתָּן", src: "אוםתן"}
+          - {t: "אחוה((י))", n: "אֲחוּהִי", stress: 2, src: "אחוה"}
+      - tokens:   # Cowley 30, line 19
+          - {t: "זי", n: "דִּי"}
+          - {t: "ענני", n: "עֲנָנִי"}
+          - {t: "וחרי", n: "וְחֹרֵי"}
+          - {t: "יהודיא", n: "יְהוּדָיֵא"}
+          - {t: "אגרה", n: "אִגְּרָה"}
+          - {t: "חדה", n: "חֲדָה"}
+          - {t: "לא", n: "לָא"}
+          - {t: "שלחו", n: "שְׁלַחוּ", stress: 2}
+          - {t: "עלין", n: "עֲלֵיןָ", stress: 2}
+          - {t: "אף", n: "אַף"}
+          - {t: "מן", n: "מִן"}
+          - {t: "ירח", n: "יְרַח"}
+          - {t: "תמוז", n: "תַּמּוּז"}
+          - {t: "שנת", n: "שְׁנַת"}
+          - {t: "𐡛𐡚𐡘", n: "אַרְבַּע עֶשְׂרֵה", src: "///\\"}
+          - {t: "דריהוש", n: "דָּרְיַהוּשׁ", src: "רריחוש"}
+          - {t: "מלכא", n: "מַלְכָּא", src: "מלבא"}
+      - tokens:   # Cowley 30, line 20
+          - {t: "וע((ד))", n: "וְעַד", glue: true, src: "ו"}
+          - {t: "זנה", n: "דְּנָה", src: "גה"}
+          - {t: "יומא", n: "יוֹמָא"}
+          - {t: "אנחנה", n: "אֲנַחְנָה", stress: 2}
+          - {t: "שקקן", n: "שַׂקְקִֽן"}
+          - {t: "לבשן", n: "לָבְשִֽׁן"}
+          - {t: "וצימין", n: "וְצָיְמִין"}
+          - {t: "נשיא", n: "נְשַׁיָּא"}
+          - {t: "זילן", n: "דִּילַןָ", stress: 2}
+          - {t: "כארמלה", n: "כְּאַרְמְלָה"}
+          - {t: "עבידין", n: "עֲבִידִין", src: "עבירין"}
+          - {t: "משח", n: "מְשַׁח", src: "משת"}
+          - {t: "לא", n: "לָא"}
+          - {t: "משחין", n: "מָשְׁחִין"}
+      - tokens:   # Cowley 30, line 21
+          - {t: "וחמר", n: "וַחֲמַר"}
+          - {t: "לא", n: "לָא"}
+          - {t: "שתין", n: "שָׁתַיִן", stress: 2}
+          - {t: "אף", n: "אַף"}
+          - {t: "מן", n: "מִן"}
+          - {t: "זכי", n: "דָּכִי"}
+          - {t: "ועד", n: "וְעַד"}
+          - {t: "יום", n: "יוֹם"}
+          - {t: "שנת", n: "שְׁנַת"}
+          - {t: "𐡛𐡚𐡚𐡘", n: "שְׁבַע עֶשְׂרֵה", src: "=/// ///\\"}
+          - {t: "דריהוש", n: "דָּרְיַהוּשׁ", src: "רריהוש"}
+          - {t: "מלכא", n: "מַלְכָּא", src: "מלבא"}
+          - {t: "מנחה", n: "מִנְחָה"}
+          - {t: "ולבו[נ]ה", n: "וּלְבוֹנָה"}
+          - {t: "ועלוה", n: "וַעֲלָוָה"}
+      - tokens:   # Cowley 30, line 22
+          - {t: "לא", n: "לָא"}
+          - {t: "עבדו", n: "עֲבַדוּ", stress: 2, src: "עברו"}
+          - {t: "באגורא", n: "בַּאֲגוּרָא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "כען", n: "כְּעַן"}
+          - {t: "עבדיך", n: "עַבְדָיךְ", src: "עבריך"}
+          - {t: "ידניה", n: "יְדֹנְיָה", src: "ירניה"}
+          - {t: "וכנותה", n: "וּכְנָוָתֵהּ"}
+          - {t: "ויהודיא", n: "וִיהוּדָיֵא", src: "ויהוריא"}
+          - {t: "כל", n: "כֹּל", src: "בל"}
+          - {t: "בעלי", n: "בַּעֲלֵי"}
+          - {t: "יב", n: "יֵב"}
+          - {t: "כן", n: "כֵּן"}
+          - {t: "אמר((ין))", n: "אָמְרִין", src: "אמר"}
+  - id: request
+    title: "The request, and what they promise"
+    first: 23
+    verify_in: [gen/ocr/p112.txt, gen/ocr/p113.txt]
+    vocalization:
+      "הֵן": "Biblical Aramaic הֵן (Daniel 2:5)"
+      "עַל": "Biblical Aramaic עַל (Daniel 2:10)"
+      "מָרְאַןָ": "Biblical Aramaic מָרֵא 'lord' (Daniel 5:23), with 'our' as in אֱלָהַנָא 'our God' (Daniel 3:17); the scribe leaves the last vowel unwritten"
+      "טָב": "Biblical Aramaic טָב (Daniel 2:32)"
+      "אִתְעַשַּׁת": "the root of Biblical Aramaic עֲשִׁית 'planned' (Daniel 6:4), in the reflexive stem; the vowels are a guess"
+      "אֲגוּרָא": "a loan from Akkadian (Encyclopaedia Iranica, 'Elephantine'); ו gives the long vowel, the first vowel is a guess"
+      "דֵּךְ": "Biblical Aramaic דֵּךְ (Ezra 5:16)"
+      "לְמִבְנֵה": "Biblical Aramaic לְמִבְנֵא (Ezra 5:2), spelled here with ה"
+      "בְּדִילָא": "three words in one, בְּ 'in', דִּי 'which' and לָא 'not', with their Biblical Aramaic vowels"
+      "שָׁבְקִֽן": "a participle like אָמְרִין (Daniel 3:4), from the verb of לְמִשְׁבַּק 'to leave' (Daniel 4:23)"
+      "לַןָ": "Biblical Aramaic לַנָא (Ezra 4:14); the scribe leaves the last vowel unwritten"
+      "לְמִבְנְיֵהּ": "Biblical Aramaic לְמִבְנְיָה (Ezra 5:9), read here with the suffix 'it'"
+      "חֱזִי": "the pattern of the Biblical Aramaic command חֱיִי 'live' (Daniel 2:4)"
+      "בַּעֲלֵי": "Hebrew בַּעֲלֵי 'the masters of, the men of' (Joshua 24:11)"
+      "טָבְתָךְ": "Biblical Aramaic טָב 'good' (Daniel 2:32) as a feminine noun, with 'your' as in עַבְדָךְ (Daniel 2:4)"
+      "וְרָחֲמָיךְ": "a participle used as a noun, 'those who love', with 'your' as in עַבְדָיךְ (Ezra 4:11)"
+      "דִּי": "Biblical Aramaic דִּי (Daniel 2:8)"
+      "תַּנָּה": "the vowels are a guess, on the model of תַּמָּה 'there' (Ezra 5:17)"
+      "בְּמִצְרַיִן": "Hebrew מִצְרַיִם 'Egypt', with the Aramaic ending -n that the scribe writes"
+      "אִגְּרָה": "Biblical Aramaic אִגְּרָה (Ezra 4:8)"
+      "מִנָּךְ": "Biblical Aramaic מִנָּךְ (Daniel 2:23)"
+      "יִשְׁתְּלַח": "the stem of Biblical Aramaic תִשְׁתְּבִק 'will be left' (Daniel 2:44), from the verb שְׁלַח 'to send'"
+      "עֲלֵיהוֹם": "Biblical Aramaic עֲלֵיהֹם (Ezra 7:24)"
+      "יָהוּ": "the vowels of the ending -yāhū in Hebrew names; how the name was said here is not known, and modern books also write Yaho or YHW"
+      "אֱלָהָא": "Biblical Aramaic אֱלָהָא (Daniel 2:20)"
+      "בְּיֵב": "the Egyptian name Ibw in Aramaic letters, Yb (Encyclopaedia Iranica, 'Elephantine'); the vowel is a convention, Yeb"
+      "בִּירְתָא": "Biblical Aramaic בְּבִירְתָא (Ezra 6:2), here without the prefix"
+      "לׇקֳבֵל": "Biblical Aramaic לָקֳבֵל (Daniel 3:3)"
+      "בְּנֵה": "Biblical Aramaic בְנֵה (Ezra 5:11)"
+      "הֲוָה": "Biblical Aramaic הֲוָה (Daniel 4:26)"
+      "קַדְמִין": "the stem of Biblical Aramaic קַדְמַת 'before' (Daniel 6:11); the ending is written, the rest is a guess"
+      "וּמִחֲתָא": "spelled without the n of מִנְחָה (Daniel 2:46), which Cowley takes as a slip; sounded as it is spelled"
+      "וּלְבוֹנְתָּא": "Hebrew לְבוֹנָה (Isaiah 43:23), with the Aramaic article"
+      "וַעֲלָוְתָא": "the singular of Biblical Aramaic עֲלָוָן 'burnt offerings' (Ezra 6:9), with the article"
+      "יְקָרְבוּן": "the stem of Biblical Aramaic וּתְקָרֵב 'and you shall offer' (Ezra 7:17)"
+      "מַדְבְּחָא": "Biblical Aramaic מַדְבְּחָה (Ezra 7:17), spelled here with א"
+      "בִּשְׁמָךְ": "Biblical Aramaic שְׁמֵהּ 'his name' (Daniel 2:20), with 'your'"
+      "וּנְצַלֵּה": "the stem of Biblical Aramaic וּמְצַלַּיִן 'and pray' (Ezra 6:10)"
+      "עֲלָיךְ": "the spelling of the written text in Biblical Aramaic, עֲלָיךְ (Daniel 4:22); the reading tradition leaves the y out"
+      "בְּכָל": "Biblical Aramaic בְּכָל (Daniel 2:39)"
+      "עִדָּן": "Biblical Aramaic עִדָּן (Daniel 7:25)"
+      "אֲנַחְנָה": "Biblical Aramaic אֲנַחְנָה (Daniel 3:16)"
+      "וּנְשֵׁיןָ": "Biblical Aramaic נְשֵׁיהוֹן 'their wives' (Daniel 6:25), with 'our' as in עֲלֶינָא (Ezra 4:12), but with long ē before it"
+      "וּבְנֵיןָ": "Biblical Aramaic בְּנֵיהוֹן 'their children' (Daniel 6:25), with 'our' as in עֲלֶינָא (Ezra 4:12), but with long ē before it"
+      "וִיהוּדָיֵא": "Biblical Aramaic יְהוּדָיֵא (Daniel 3:8), with 'and'"
+      "כֹּל": "Biblical Aramaic כֹּל (Daniel 5:8)"
+      "כֵּן": "Biblical Aramaic כֵּן (Daniel 7:23)"
+      "עֲבַדוּ": "Biblical Aramaic עֲבַדוּ (Ezra 6:13)"
+      "עַד": "Biblical Aramaic עַד (Daniel 2:9)"
+      "יִתְבְּנֵה": "Biblical Aramaic יִתְבְּנֵא (Ezra 5:15), spelled here with ה"
+      "וְצִדְקָה": "Biblical Aramaic בְּצִדְקָה 'by righteousness' (Daniel 4:24), with 'and'"
+      "יֶהֱוֵה": "the verb 'to be', as in Biblical Aramaic לֶהֱוֵה (Daniel 4:22), which has l- in place of y-"
+      "לָךְ": "Biblical Aramaic לָךְ (Daniel 2:23)"
+      "קֳדָם": "Biblical Aramaic קֳדָם (Daniel 2:10)"
+      "אֱלָהּ": "Biblical Aramaic אֱלָהּ (Daniel 2:18)"
+      "שְׁמַיָּא": "Biblical Aramaic שְׁמַיָּא (Daniel 2:18)"
+      "מִן": "Biblical Aramaic מִן (Daniel 2:6)"
+      "גְּבַר": "Biblical Aramaic גְּבַר (Daniel 2:25)"
+      "יְקָרֵב": "the stem of Biblical Aramaic וּתְקָרֵב 'and you shall offer' (Ezra 7:17)"
+      "לֵהּ": "Biblical Aramaic לֵהּ (Daniel 2:16)"
+      "עֲלָוָה": "the singular of Biblical Aramaic עֲלָוָן 'burnt offerings' (Ezra 6:9)"
+      "וְדִבְחִֽן": "Biblical Aramaic דִבְחִין (Ezra 6:3), with -īn written without its vowel letter"
+      "דָּמִֽן": "taken as the noun of the next word, 'value'; Cowley thinks it a slip, and the vowels are a guess"
+      "כִּדְמֵי": "the noun 'value, price', not in Biblical Aramaic; the vowels are a guess"
+      "כְּסַף": "Biblical Aramaic כְסַף (Daniel 2:32)"
+      "כַּנְכְּרִין": "Biblical Aramaic כַּכְּרִין (Ezra 7:22), with the n that this scribe writes for the first of the two k sounds"
+      "חַד": "Biblical Aramaic חַד (Daniel 2:31)"
+      "לַף": "Biblical Aramaic אֲלַף (Daniel 5:1); the scribe leaves out the aleph after the numeral"
+      "וְעַל": "Biblical Aramaic וְעַל (Daniel 4:33)"
+      "דְּהַב": "Biblical Aramaic דְהַב (Daniel 2:32)"
+      "דְּנָה": "Biblical Aramaic דְּנָה (Daniel 2:12)"
+    lines:
+      - tokens:   # Cowley 30, line 23
+          - {t: "הן", n: "הֵן"}
+          - {t: "על", n: "עַל"}
+          - {t: "מראן", n: "מָרְאַןָ", stress: 2}
+          - {t: "טב", n: "טָב"}
+          - {t: "אתעשת", n: "אִתְעַשַּׁת"}
+          - {t: "על", n: "עַל"}
+          - {t: "אגורא", n: "אֲגוּרָא", src: "אנורא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "למבנה", n: "לְמִבְנֵה"}
+          - {t: "בזילא", n: "בְּדִילָא"}
+          - {t: "שבקן", n: "שָׁבְקִֽן"}
+          - {t: "לן", n: "לַןָ", stress: 2}
+          - {t: "למבניה", n: "לְמִבְנְיֵהּ"}
+          - {t: "חזי", n: "חֱזִי", src: "הזי"}
+          - {t: "בעלי", n: "בַּעֲלֵי"}
+      - tokens:   # Cowley 30, line 24
+          - {t: "טבתך", n: "טָבְתָךְ"}
+          - {t: "ורחמיך", n: "וְרָחֲמָיךְ"}
+          - {t: "((זי))", n: "דִּי"}
+          - {t: "תנה", n: "תַּנָּה"}
+          - {t: "במצרין", n: "בְּמִצְרַיִן", stress: 2}
+          - {t: "אגרה", n: "אִגְּרָה"}
+          - {t: "מנך", n: "מִנָּךְ"}
+          - {t: "ישתלח", n: "יִשְׁתְּלַח"}
+          - {t: "עליהום", n: "עֲלֵיהוֹם"}
+          - {t: "על", n: "עַל"}
+          - {t: "אגורא", n: "אֲגוּרָא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "יהו", n: "יָהוּ"}
+          - {t: "אלהא", n: "אֱלָהָא"}
+      - tokens:   # Cowley 30, line 25
+          - {t: "למבניה", n: "לְמִבְנְיֵהּ"}
+          - {t: "ביב", n: "בְּיֵב"}
+          - {t: "בירתא", n: "בִּירְתָא"}
+          - {t: "לקבל", n: "לׇקֳבֵל"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "בנה", n: "בְּנֵה"}
+          - {t: "הוה", n: "הֲוָה"}
+          - {t: "קדמין", n: "קַדְמִין"}
+          - {t: "ומחתא", n: "וּמִחֲתָא"}
+          - {t: "ולבונתא", n: "וּלְבוֹנְתָּא"}
+          - {t: "ועלותא", n: "וַעֲלָוְתָא"}
+          - {t: "יקרבון", n: "יְקָרְבוּן"}
+      - tokens:   # Cowley 30, line 26
+          - {t: "על", n: "עַל"}
+          - {t: "מדבחא", n: "מַדְבְּחָא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "יהו", n: "יָהוּ"}
+          - {t: "אלהא", n: "אֱלָהָא"}
+          - {t: "בשמך", n: "בִּשְׁמָךְ"}
+          - {t: "ונצלה", n: "וּנְצַלֵּה"}
+          - {t: "עליך", n: "עֲלָיךְ"}
+          - {t: "בכל", n: "בְּכָל", src: "בבל"}
+          - {t: "עדן", n: "עִדָּן"}
+          - {t: "אנחנה", n: "אֲנַחְנָה", stress: 2}
+          - {t: "ונשין", n: "וּנְשֵׁיןָ", stress: 2}
+          - {t: "ובנין", n: "וּבְנֵיןָ", stress: 2}
+          - {t: "ויהודיא", n: "וִיהוּדָיֵא"}
+      - tokens:   # Cowley 30, line 27
+          - {t: "כל", n: "כֹּל", src: "בל"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "תנה", n: "תַּנָּה"}
+          - {t: "הן", n: "הֵן"}
+          - {t: "כן", n: "כֵּן"}
+          - {t: "עבדו", n: "עֲבַדוּ", stress: 2}
+          - {t: "עד", n: "עַד"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "אגורא", n: "אֲגוּרָא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "יתבנה", n: "יִתְבְּנֵה"}
+          - {t: "וצדקה", n: "וְצִדְקָה"}
+          - {t: "יהוה", n: "יֶהֱוֵה"}
+          - {t: "לך", n: "לָךְ"}
+          - {t: "קדם", n: "קֳדָם"}
+          - {t: "יהו", n: "יָהוּ"}
+          - {t: "אלה", n: "אֱלָהּ"}
+      - tokens:   # Cowley 30, line 28
+          - {t: "שמיא", n: "שְׁמַיָּא"}
+          - {t: "מן", n: "מִן"}
+          - {t: "גבר", n: "גְּבַר"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "יקרב", n: "יְקָרֵב", glue: true}
+          - {t: "לה", n: "לֵהּ"}
+          - {t: "עלוה", n: "עֲלָוָה"}
+          - {t: "ודבחן", n: "וְדִבְחִֽן", src: "ורבחן"}
+          - {t: "דמן", n: "דָּמִֽן"}
+          - {t: "כדמי", n: "כִּדְמֵי", src: "ברמי"}
+          - {t: "כסף", n: "כְּסַף", src: "בסף"}
+          - {t: "כנכרין", n: "כַּנְכְּרִין"}
+          - {t: "𐡘", n: "חַד", glue: true, src: "!"}
+          - {t: "לף", n: "לַף", src: "לף"}
+          - {t: "ועל", n: "וְעַל"}
+          - {t: "זהב", n: "דְּהַב"}
+          - {t: "על", n: "עַל"}
+          - {t: "זנה", n: "דְּנָה"}
+  - id: closing
+    title: "The other letter, and the date"
+    first: 29
+    verify_in: [gen/ocr/p113.txt]
+    vocalization:
+      "שְׁלַחְןָ": "Biblical Aramaic שְׁלַחְנָא (Ezra 4:14); the scribe leaves the last vowel unwritten"
+      "הוֹדַעְןָ": "Biblical Aramaic וְהוֹדַעְנָא (Ezra 4:14); the scribe leaves the last vowel unwritten"
+      "אַף": "Biblical Aramaic וְאַף (Daniel 6:23), here without the prefix"
+      "כֹּלָּא": "Biblical Aramaic כֹּלָּא (Daniel 2:40)"
+      "מִלַּיָּא": "Biblical Aramaic מִלַּיָּא (Daniel 7:11)"
+      "בְּאִגְּרָה": "Biblical Aramaic אִגְּרָה (Ezra 4:8), with the preposition בְּ"
+      "חֲדָה": "Biblical Aramaic חֲדָה (Daniel 2:9)"
+      "בִּשְׁמַןָ": "Biblical Aramaic שְׁמֵהּ 'his name' (Daniel 2:20), with 'our' as in אֱלָהַנָא (Daniel 3:17)"
+      "עַל": "Biblical Aramaic עַל (Daniel 2:10)"
+      "דְּלָיָה": "Hebrew דְּלָיָה (Nehemiah 6:10)"
+      "וְשֶׁלֶמְיָה": "Hebrew שֶׁלֶמְיָה (Nehemiah 13:13)"
+      "בְּנֵי": "Biblical Aramaic בְּנֵי (Daniel 2:25)"
+      "סִנְאֻבַלִּט": "Akkadian Sīn-uballiṭ, 'Sin gave life' (Wikipedia, 'Sanballat the Horonite'), with the aleph the scribe writes; Hebrew has סַנְבַלַּט"
+      "פַּחַת": "Biblical Aramaic פַּחַת (Ezra 5:3)"
+      "שָׁמְרָיִן": "Biblical Aramaic שָׁמְרָיִן (Ezra 4:10)"
+      "בִּדְנָה": "Biblical Aramaic דְּנָה 'this' (Daniel 2:12), with the preposition as in כִּדְנָה (Daniel 3:29)"
+      "דִּי": "Biblical Aramaic דִּי (Daniel 2:8)"
+      "עֲבִיד": "the passive of a simple verb, with ī as in קְטִיל 'was killed' (Daniel 5:30); it can be read as a participle or as a finite 'was done'"
+      "לַןָ": "Biblical Aramaic לַנָא (Ezra 4:14); the scribe leaves the last vowel unwritten"
+      "אַרְשָׁם": "Old Persian Aršāma (Wikipedia, 'Arsames (satrap of Egypt)'), without its last vowel, which the scribe does not show"
+      "לָא": "Biblical Aramaic לָא (Daniel 2:5)"
+      "יְדַע": "Biblical Aramaic יְדַע (Daniel 5:21)"
+      "בְּ": "the preposition 'on'; it leans on the numeral"
+      "עֶשְׂרִין": "the numeral read as a word: Biblical Aramaic עֶשְׂרִין 'twenty' (Daniel 6:2)"
+      "לְמַרְחֶשְׁוָן": "the later Jewish name of the month, as Cowley writes it"
+      "שְׁנַת": "Biblical Aramaic שְׁנַת (Ezra 4:24)"
+      "שְׁבַע עֶשְׂרֵה": "the numeral read as a word: Hebrew שְׁבַע עֶשְׂרֵה 'seventeen' (1 Kings 14:21), which Aramaic must have said in much the same way; a guess"
+      "דָּרְיַהוּשׁ": "a shorter spelling of the king's name: Old Persian Dārayavaʰuš (Wikipedia, 'Darius II') fitted to the letters"
+      "מַלְכָּא": "Biblical Aramaic מַלְכָּא (Daniel 2:4)"
+    lines:
+      - tokens:   # Cowley 30, line 29
+          - {t: "שלחן", n: "שְׁלַחְןָ", stress: 2}
+          - {t: "הודען", n: "הוֹדַעְןָ", stress: 2}
+          - {t: "אף", n: "אַף"}
+          - {t: "כלא", n: "כֹּלָּא"}
+          - {t: "מליא", n: "מִלַּיָּא"}
+          - {t: "באגרה", n: "בְּאִגְּרָה"}
+          - {t: "חדה", n: "חֲדָה"}
+          - {t: "שלחן", n: "שְׁלַחְןָ", stress: 2}
+          - {t: "((בשמן))", n: "בִּשְׁמַןָ", stress: 2}
+          - {t: "על", n: "עַל"}
+          - {t: "דליה", n: "דְּלָיָה"}
+          - {t: "ושלמיה", n: "וְשֶׁלֶמְיָה"}
+          - {t: "בני", n: "בְּנֵי"}
+          - {t: "סנאבלט", n: "סִנְאֻבַלִּט"}
+          - {t: "פ((ח))ת", n: "פַּחַת", stress: 2, src: "פת"}
+          - {t: "שמרין", n: "שָׁמְרָיִן", stress: 2}
+      - tokens:   # Cowley 30, line 30
+          - {t: "אף", n: "אַף"}
+          - {t: "בזנה", n: "בִּדְנָה"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "עביד", n: "עֲבִיד"}
+          - {t: "לן", n: "לַןָ", stress: 2}
+          - {t: "((כלא))", n: "כֹּלָּא"}
+          - {t: "ארשם", n: "אַרְשָׁם"}
+          - {t: "לא", n: "לָא"}
+          - {t: "ידע", n: "יְדַע"}
+          - {t: "ב", n: "בְּ", glue: true, src: "ב"}
+          - {t: "𐡜", n: "עֶשְׂרִין", src: "ב"}
+          - {t: "למרחשון", n: "לְמַרְחֶשְׁוָן"}
+          - {t: "שנת", n: "שְׁנַת"}
+          - {t: "𐡛𐡚𐡚𐡘", n: "שְׁבַע עֶשְׂרֵה", src: "</// ///\\"}
+          - {t: "דריהוש", n: "דָּרְיַהוּשׁ", src: "דריחוש"}
+          - {t: "מלכא", n: "מַלְכָּא"}
+  - id: answer
+    title: "The answer: a memorandum (Cowley 32)"
+    first: 1
+    verify_in: [gen/ocr/p123.txt]
+    vocalization:
+      "דׇּכְרָן": "the singular of Biblical Aramaic דָּכְרָנַיָּא 'the records' (Ezra 4:15)"
+      "דִּי": "Biblical Aramaic דִּי (Daniel 2:8)"
+      "בַּגוֹהִי": "an Iranian name; o and i from the letters ו and י, the first vowel from Greek Bagōas (Cowley, page 108); stress unknown"
+      "וּדְלָיָה": "Hebrew דְּלָיָה (Nehemiah 6:10)"
+      "אֲמַרוּ": "Biblical Aramaic אֲמַרוּ (Daniel 4:23)"
+      "לִי": "Biblical Aramaic לִי (Daniel 2:9)"
+      "לֵם": "a particle that marks reported speech; its vowel is not known and e is a guess"
+      "יֶהֱוֵי": "the verb 'to be', as in Biblical Aramaic לֶהֱוֵה (Daniel 4:22), with y- for l-; the final y marks the wish form (Cowley), and its vowel is a guess"
+      "לָךְ": "Biblical Aramaic לָךְ (Daniel 2:23)"
+      "בְּמִצְרַיִן": "Hebrew מִצְרַיִם 'Egypt', with the Aramaic ending -n that the scribe writes"
+      "לְמֵמַר": "Biblical Aramaic לְמֵמַר (Ezra 5:11)"
+      "קֳדָם": "Biblical Aramaic קֳדָם (Daniel 2:10)"
+      "אַרְשָׁם": "Old Persian Aršāma (Wikipedia, 'Arsames (satrap of Egypt)'), without its last vowel, which the scribe does not show"
+      "עַל": "Biblical Aramaic עַל (Daniel 2:10)"
+      "בֵּית": "Biblical Aramaic בֵית (Daniel 5:3)"
+      "מַדְבְּחָא": "Biblical Aramaic מַדְבְּחָה (Ezra 7:17), spelled here with א"
+      "אֱלָהּ": "Biblical Aramaic אֱלָהּ (Daniel 2:18)"
+      "שְׁמַיָּא": "Biblical Aramaic שְׁמַיָּא (Daniel 2:18)"
+      "בְּיֵב": "the Egyptian name Ibw in Aramaic letters, Yb (Encyclopaedia Iranica, 'Elephantine'); the vowel is a convention, Yeb"
+      "בִּירְתָא": "Biblical Aramaic בְּבִירְתָא (Ezra 6:2), here without the prefix"
+      "בְּנֵה": "Biblical Aramaic בְנֵה (Ezra 5:11)"
+      "הֲוָה": "Biblical Aramaic הֲוָה (Daniel 4:26)"
+      "מִן": "Biblical Aramaic מִן (Daniel 2:6)"
+      "קַדְמִֽן": "the stem of Biblical Aramaic קַדְמַת 'before' (Daniel 6:11), with -īn written without its vowel letter"
+      "כַּנְבּוּזִי": "Akkadian Kambuziya (Encyclopaedia Iranica, 'Cambyses')"
+      "וִידרַנְג": "the Iranian name now written Vidranga (Encyclopaedia Iranica, 'Elephantine'); the scribe shows no last vowel"
+      "לַחְיָא": "taken with Cowley as a word from the root lḥh; the vowels are a guess"
+      "דֵּךְ": "Biblical Aramaic דֵּךְ (Ezra 5:16)"
+      "נְדַשׁ": "a verb the Bible does not have; the pattern of שְׁלַח 'he sent' (Daniel 3:2)"
+      "בִּשְׁנַת": "Biblical Aramaic בִּשְׁנַת (Daniel 7:1)"
+      "אַרְבַּע עֶשְׂרֵה": "the numeral read as a word: Hebrew אַרְבַּע עֶשְׂרֵה 'fourteen' (Genesis 14:5), which Aramaic must have said in much the same way; a guess"
+      "דָּרְיַוְהוּשׁ": "Old Persian Dārayavaʰuš (Wikipedia, 'Darius II') fitted to the letters; Biblical Aramaic has the shorter דָּרְיָוֶשׁ (Daniel 6:2)"
+      "מַלְכָּא": "Biblical Aramaic מַלְכָּא (Daniel 2:4)"
+      "לְמִבְנְיֵהּ": "Biblical Aramaic לְמִבְנְיָה (Ezra 5:9), read here with the suffix 'it'"
+      "בְּאַתְרֵהּ": "Biblical Aramaic אַתְרֵהּ 'its place' (Ezra 5:15), with the preposition בְּ"
+      "כְּדִי": "Biblical Aramaic כְדִי 'as' (Daniel 2:43) and וּכְדִי 'and when' (Daniel 5:20)"
+      "לְקַדְמִֽן": "the stem of Biblical Aramaic קַדְמַת 'before' (Daniel 6:11), with -īn written without its vowel letter"
+      "וּמִנְחֲתָא": "Biblical Aramaic מִנְחָה (Daniel 2:46), with the article; the vowel before the ending is a guess"
+      "וּלְבוֹנְתָּא": "Hebrew לְבוֹנָה (Isaiah 43:23), with the Aramaic article"
+      "יְקָרְבוּן": "the stem of Biblical Aramaic וּתְקָרֵב 'and you shall offer' (Ezra 7:17)"
+      "לׇקֳבֵל": "Biblical Aramaic לָקֳבֵל (Daniel 3:3)"
+      "לְקַדְמִין": "the stem of Biblical Aramaic קַדְמַת 'before' (Daniel 6:11); the ending is written, the rest is a guess"
+      "מִתְעֲבֵד": "Biblical Aramaic מִתְעֲבֵד (Ezra 7:26)"
+    lines:
+      - tokens:   # Cowley 32, line 1
+          - {t: "זכרן", n: "דׇּכְרָן"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "בגוהי", n: "בַּגוֹהִי"}
+          - {t: "ודליה", n: "וּדְלָיָה", src: "ודליה."}
+          - {t: "אמרו", n: "אֲמַרוּ", stress: 2}
+      - tokens:   # Cowley 32, line 2
+          - {t: "לי", n: "לִי"}
+          - {t: "זכרן", n: "דׇּכְרָן"}
+          - {t: "לם", n: "לֵם"}
+          - {t: "יהוי", n: "יֶהֱוֵי"}
+          - {t: "לך", n: "לָךְ"}
+          - {t: "במצרין", n: "בְּמִצְרַיִן", stress: 2}
+          - {t: "לממר", n: "לְמֵמַר"}
+      - tokens:   # Cowley 32, line 3
+          - {t: "קדם", n: "קֳדָם", glue: true}
+          - {t: "ארשם", n: "אַרְשָׁם"}
+          - {t: "על", n: "עַל", glue: true}
+          - {t: "בית", n: "בֵּית"}
+          - {t: "מדבחא", n: "מַדְבְּחָא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "אלה", n: "אֱלָהּ"}
+      - tokens:   # Cowley 32, line 4
+          - {t: "שמיא", n: "שְׁמַיָּא"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "ביב", n: "בְּיֵב"}
+          - {t: "בירתא", n: "בִּירְתָא"}
+          - {t: "בנה", n: "בְּנֵה"}
+      - tokens:   # Cowley 32, line 5
+          - {t: "הוה", n: "הֲוָה"}
+          - {t: "מן", n: "מִן"}
+          - {t: "קדמן", n: "קַדְמִֽן"}
+          - {t: "קדם", n: "קֳדָם"}
+          - {t: "כנבוזי", n: "כַּנְבּוּזִי"}
+      - tokens:   # Cowley 32, line 6
+          - {t: "זי", n: "דִּי"}
+          - {t: "וידרנג", n: "וִידרַנְג"}
+          - {t: "לחיא", n: "לַחְיָא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "נדש", n: "נְדַשׁ"}
+      - tokens:   # Cowley 32, line 7
+          - {t: "בשנת", n: "בִּשְׁנַת"}
+          - {t: "𐡛𐡚𐡘", n: "אַרְבַּע עֶשְׂרֵה", src: "-///\\"}
+          - {t: "דריוהוש", n: "דָּרְיַוְהוּשׁ"}
+          - {t: "מלכא", n: "מַלְכָּא"}
+      - tokens:   # Cowley 32, line 8
+          - {t: "למבניה", n: "לְמִבְנְיֵהּ"}
+          - {t: "באתרה", n: "בְּאַתְרֵהּ"}
+          - {t: "כזי", n: "כְּדִי"}
+          - {t: "הוה", n: "הֲוָה"}
+          - {t: "לקדמן", n: "לְקַדְמִֽן", src: "לקרמן"}
+      - tokens:   # Cowley 32, line 9
+          - {t: "ומנחתא", n: "וּמִנְחֲתָא"}
+          - {t: "ולבונתא", n: "וּלְבוֹנְתָּא"}
+          - {t: "יקרבון", n: "יְקָרְבוּן"}
+          - {t: "על", n: "עַל"}
+      - tokens:   # Cowley 32, line 10
+          - {t: "מדבחא", n: "מַדְבְּחָא"}
+          - {t: "זך", n: "דֵּךְ"}
+          - {t: "לקבל", n: "לׇקֳבֵל"}
+          - {t: "זי", n: "דִּי"}
+          - {t: "לקדמין", n: "לְקַדְמִין", src: "לקרמין"}
+      - tokens:   # Cowley 32, line 11
+          - {t: "הוה", n: "הֲוָה"}
+          - {t: "מתעבד", n: "מִתְעֲבֵד"}

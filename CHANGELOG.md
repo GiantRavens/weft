@@ -9,6 +9,117 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### A petition from Elephantine: a letter about a destroyed temple, 407 BC
+
+In 407 BC a Jewish community in the south of Egypt wrote to the Persian governor of Judah. Three years earlier their temple, on the
+island of Elephantine in the Nile, had been destroyed. They tell him who did it, what was broken, burned and stolen, and how they have
+fasted since. They say that an earlier letter to Jerusalem was never answered, and they ask for help to build the temple again. The
+letter survives on papyrus, and it is now in the library, whole.
+
+The answer is there too. It is a short memorandum of what was said by the governor and by Delaiah, a son of the governor of
+Samaria. The temple may be rebuilt, and grain and incense may be offered in it. The burnt offerings that the community had also asked for are not mentioned. Every word has its sound, a
+gloss, its dictionary form and its grammar, and A. E. Cowley's translation of 1923 stands under the lines. Twenty-six notes explain who
+the people were, why a temple outside Jerusalem is surprising, how scholars argue about the dogs and the anklet of the official
+Vidranga, and whether the temple was rebuilt. Each note says where its facts come from, and, where it matters,
+what is not known.
+
+The sound is new, and it is a careful guess. The language is Official Aramaic, which the Persian empire used for its business. Its script writes
+the consonants and only some of the vowels. The missing vowels are supplied, mostly from the Aramaic chapters of the Bible, and the
+panel for each word says what they rest on. The annotation was made by one model pass and checked by an independent reviewer pass,
+and no person has yet read it through. To try it, open the library and search for Elephantine, or go to line 16, where the
+dogs come in.
+
+### Virgil's Aeneid begins with book 1, whole
+
+The library now has the first book of Virgil's Aeneid, all 756 lines. A storm throws Aeneas and the last of the Trojans on the coast
+of Africa. He walks unseen into Carthage, a city still being built, and finds the fall of Troy pictured on a temple wall. Queen
+Dido takes the strangers in and asks for the whole story. Every word has its sound, a gloss, its dictionary form and its grammar,
+and every line shows its meter. Two translations stand under the Latin: J. W. Mackail's in prose, of 1885, and Theodore C.
+Williams's in verse, of 1910.
+
+The book has 157 notes on what a reader may stop at. They say who Aeneas was before Virgil, why Juno is angry, what "pietas" means, what
+Roman readers knew about Carthage, and how the scenes answer the Iliad and the Odyssey. Where readers disagree, the notes give the
+readings and leave the choice open: which Caesar Jupiter speaks of in line 286, and what the famous words "sunt lacrimae rerum"
+mean in line 462. A note that states a fact from outside the poem names its source.
+
+Three lines in this book stop short. Virgil died in 19 BC before he had finished correcting the poem, and the notes on lines 534 and
+560 tell what the ancient life says of the half-lines and of his wish to burn it. In line 656 the printed book we follow has a wrong word. The meter
+showed it, and two other editions confirm the right one.
+
+The Latin is J. B. Greenough's text of 1881. The grammar starts from an open treebank made by students and teachers at Tufts University, and
+was corrected where it was wrong. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and
+no person has yet read it through. The picture is the Roman mosaic of Virgil in the Bardo Museum in Tunis. To try it, open the Aeneid at
+line 198, where Aeneas speaks to his men after the storm. Later books will join it as pages of the same work.
+
+### Chaucer: the Merchant's Tale, an old man and a young wife
+
+The library now has another of the Canterbury Tales, the Merchant's, whole, with its prologue and epilogue: 1,228 lines. January, an
+old knight, decides to marry, listens only to the friend who agrees with him, and takes a young wife called May. His squire Damian
+falls in love with her. January goes blind and keeps a hand on her day and night, until the day of the pear tree in his garden. Every
+word has its sound, a gloss, its dictionary form and its grammar.
+
+Two translations stand under the lines. The prose of 1912 leaves out 44 lines, among them the whole of the wedding night, and softens
+others. For those places Weft gives a plain translation of its own, marked as editorial, and the notes say where the older one is silent.
+
+The tale has 193 notes on what a first reading trips on. They say how far the long praise of marriage can be trusted, what the names
+January, May, Placebo and Justinus tell the reader, and how the Wife of Bath comes to be named by a man inside the story. They point out
+where January borrows the words of the Song of Songs, what Pluto and Proserpina each promise, and how the pear tree story is told
+elsewhere, by Boccaccio among others. Readers do not agree on whom the tale is hardest on, and a note says so. A note that states a
+fact from outside the poem names its source.
+
+The tale is coarse in places, and the wedding night is told as May has to bear it. The glosses say what Chaucer says.
+
+The text is Walter Skeat's of 1894, and five readings in the copy we used were put right from the printed pages and from Skeat's own
+corrections. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has
+yet read it through. The picture is the Merchant himself, from the margin of the Ellesmere manuscript. To try it, open the
+Merchant's Tale at line 2328, where May says that she must have a pear.
+
+### The whole of Odyssey book 24, the end of the poem
+
+The Odyssey now has a ninth whole book, and it is the last one: book 24, all 548 lines. Books 21 to 24 stand together without a
+gap, so you can read from the contest of the bow to the last line of the poem. In book 24 the dead suitors come down to Hades, where
+Achilles and Agamemnon are talking about how each of them died. Odysseus finds his old father Laertes alone in his orchard and proves
+who he is by naming the trees he was given as a boy. Then the families of the dead men take up arms, and Athena makes peace. Every word has
+its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of 1879 stand
+under the lines.
+
+Sixty-six notes explain what a first reading trips on. They tell what the ancient critic Aristarchus objected to in the first 204
+lines and what others have answered, where the story of the web and the bow that a dead suitor tells differs from the poem, why
+Odysseus tests his father with one more lie, and what the father of a dead suitor can fairly charge him with. Where readers
+disagree, as they do about whether the same poet made this book, the notes give both sides. A note that states a fact from outside the
+passage names its source.
+
+Book 24 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one
+book to the next. The picture at the top is an etching of 1632 or 1633 by Theodoor van Thulden, in which Odysseus embraces
+Laertes in the garden. The caption says where the artist departs from the poem.
+
+We compared both translation files with scans of the printed books. No passage was missing, and six small slips are mended, three in each,
+among them "will he made harangue" where the Butcher and Lang file had "will be made harangue".
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 204 of its 3,906 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 24, and go to line 1 for the dead suitors, line 226 for Laertes
+among his trees, line 336 for the trees by name, or line 472 for the gods deciding on peace.
+
+### Margery Brews: the oldest known valentines in English
+
+In February 1477 a young woman in Norfolk, Margery Brews, sent two letters to John Paston, the man she hoped to marry. She calls him
+her right well-beloved Valentine. They are the oldest valentines known in English, and both are now in the library, whole. Her father
+would not give enough money with her to satisfy John, and she asks him not to leave her for that. In the first letter she breaks into
+rhyme. In the second she tells him that if he wants more money he should stop coming.
+
+Two more letters stand around hers and make the story plain. In the first, her mother invites John for St Valentine's Day, when
+every bird chooses a mate. The last is from Thomas Kela, the family's clerk, who also wrote out Margery's letters for her. Every word has its sound, a
+gloss, its dictionary form and its grammar, and a new translation in plain modern English stands under the lines. The translation is
+a model's draft. Twenty-four notes explain what a reader needs: how much of the letters may be Margery's own, what a valentine was then, what
+the money came to, what she could decide and what she could not, and what happened next. Each note says where its facts come from, and
+what is not known.
+
+The sound is new. It is English as it may have been spoken in Norfolk in 1477, some eighty years after Chaucer, when the long vowels were
+changing. It is worked out in part from the spellings of John Paston's mother, and it is approximate. The annotation was made by one
+model pass and checked by an independent reviewer pass, and no person has yet read it through. To try it, open the library and search for
+valentine, or go to line 12 of the first valentine, where the rhymes begin.
+
 ### The whole of Iliad book 3, Helen on the wall
 
 The Iliad now has an eighth whole book: book 3, all 461 lines, beside books 1, 6, 9, 16, 18, 22 and 24. The two armies meet, and

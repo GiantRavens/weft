@@ -219,6 +219,28 @@ def load_stream(tb_path: Path, book: int, first: int, last: int) -> list[dict]:
     return words
 
 
+def load_parts(work_dir: Path, parts: list[dict], book: int, first: int, last: int) -> list[dict]:
+    """The word stream of a book whose treebank comes in several files (`treebank.parts`: {id, file, book,
+    first, last}, in the order of the lines). The manifest says which lines a file holds, so every sentence of it
+    is read and its own citation is not used (Harrington's trees cite "1.1-7" and "1.1-1.7" alike). Left out:
+    punctuation, words the annotators supply (an insertion_id, or a form in brackets) and quotation marks set
+    apart with no parse. A tag may write an empty place as `_`; it is read as `-`."""
+    words: list[dict] = []
+    for part in parts:
+        if part["book"] != book or part["last"] < first or part["first"] > last:
+            continue
+        for el in ET.parse(work_dir / part["file"]).getroot().iter("sentence"):
+            for w in el.findall("word"):
+                form, tag = w.get("form") or "", (w.get("postag") or "").replace("_", "-")
+                if tag.startswith("u") or w.get("insertion_id") or not re.search(r"[^\W\d_]", form) or form[0] in "[(":
+                    continue
+                words.append({"sentence": f"{part['id']}:{el.get('id')}", "word": w.get("id"), "form": form.strip("“”‘’\""),
+                              "lemma": w.get("lemma") or "", "postag": tag or "---------",
+                              "relation": w.get("relation"), "head": w.get("head"),
+                              "span": ((book, part["first"]), (book, part["last"]))})
+    return words
+
+
 def load_agdt_stream(tb_path: Path) -> list[dict]:
     """Every word of an AGDT file in order, punctuation dropped, for a work matched as one run of words
     (`treebank.format: agdt-stream`). The form is made comparable with a printed edition's (the elision
