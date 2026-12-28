@@ -9,11 +9,12 @@ urn: urn:cts:greekLit:tlg0012.tlg001
 unit: line
 written: {year: -725, display: "750–700 BC", label: "composed about 750–700 BC, probably a generation before the Odyssey"}
 status: phase-0
-extent: {is: section, of: "books 1, 6, 9, 16, 18, 22 and 24, whole: 4,652 of the poem's 15,693 lines; the Iliad has 24 books"}
+extent: {is: section, of: "books 1, 3, 6, 9, 16, 18, 22 and 24, whole: 5,113 of the poem's 15,693 lines; the Iliad has 24 books"}
 # the books built: the first under pilot, each further one under also; `weft draft homer-iliad` drafts them all
-pilot: {book: 1, first: 1, last: 611, also: [{book: 6, first: 1, last: 529}, {book: 9, first: 1, last: 713}, {book: 16, first: 1, last: 867}, {book: 18, first: 1, last: 617}, {book: 22, first: 1, last: 515}, {book: 24, first: 1, last: 804}]}
+pilot: {book: 1, first: 1, last: 611, also: [{book: 3, first: 1, last: 461}, {book: 6, first: 1, last: 529}, {book: 9, first: 1, last: 713}, {book: 16, first: 1, last: 867}, {book: 18, first: 1, last: 617}, {book: 22, first: 1, last: 515}, {book: 24, first: 1, last: 804}]}
 pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
 - {label: "Book 1", first: '1', last: '1'}
+- {label: "Book 3", first: '3', last: '3', number: 3}
 - {label: "Book 6", first: '6', last: '6', number: 6}
 - {label: "Book 9", first: '9', last: '9', number: 9}
 - {label: "Book 16", first: '16', last: '16', number: 16}
@@ -65,7 +66,7 @@ translations:
     file: sources/lang-leaf-myers1883.txt
     url: https://www.gutenberg.org/cache/epub/3059/pg3059.txt
     sha256: b3053a57e162b79a0a418ef8bf8f6b8796a834acc668832f38cda804e92ac2a2
-sources_extra:                   # the printed books, read where the files above are damaged in books 16 and 18 (see the comments on those books)
+sources_extra:                   # the printed books, read where the files above are damaged in books 3, 16 and 18 (see the comments on those books)
 - id: butler1898-scan
   name: The Iliad of Homer Rendered into English Prose (Butler, first edition, 1898), scan text, Internet Archive
   file: sources/butler1898-scan.txt
@@ -87,6 +88,11 @@ sound_confidence: medium
 # tags are filled and the three scansions settled in curated/book06.yaml, which corrects 322 of the 3,755 parses:
 # split negatives, empty or partial tags, aorist and future middles, epithets tagged as nouns, the city's name tagged
 # as an adjective, headwords. φάτο is given as the imperfect of φημί in every book; the treebank has an aorist.
+# Book 3, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The draft reports
+# morph-empty-declinable 10. curated/book03.yaml corrects 198 of the 3,249 parses and rules on two scansions: 3.145, where ἵκανον
+# has a long ι and α, and 3.168, where the scanner runs together the εα of ἔασι. The pinned Lang, Leaf and Myers file lacks eleven
+# words at 3.134-135 and has eleven slips of a word or a letter; the pinned Butler file has five. All are mended from page images of
+# the 1911 printing and the 1898 first edition; the heads of sense/*-book03.yaml list each one with its page.
 # Book 9, likewise as comments. The text matches the pinned source, which leaves out 9.458-461: no manuscript has them,
 # Plutarch quotes them (Moralia 26F) and both translations print them, so their English stands under 9.457. The draft
 # reports line-missing-in-edition 4 (those lines), morph-empty-declinable 32, form-mismatch 3 (9.62, 9.260, 9.386),
@@ -98,7 +104,7 @@ sound_confidence: medium
 # The pinned Lang, Leaf and Myers file lacks 14 passages of this book, about 2,600 of its 9,300 words, and has some misprints.
 # They are put back from the page images of the 1911 printing; the head of sense/lang-leaf-myers1883-book16.yaml lists each
 # one with its page. Eight slips in the pinned Butler file are mended from the scan text of the 1898 first edition; a few other
-# words differ from that edition and are kept as the file has them. The other books have not been compared with the print.
+# words differ from that edition and are kept as the file has them. Books 1, 6, 9, 22 and 24 have not been compared with the print.
 # Book 18, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The treebank lacks the seven
 # words from μετὰ to φορμίζων (18.604-605), which editors since about 1800 have taken from Athenaeus and the Odyssey; `incomplete`,
 # above, keeps the draft from filling the gap with the next line's words. It reports count-mismatch 2 and no-treebank-word 13 for

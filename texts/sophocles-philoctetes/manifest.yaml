@@ -1,0 +1,129 @@
+work: sophocles-philoctetes
+title: "Philoctetes"
+author: Sophocles (c. 496–406 BC)
+language: grc
+kind: poetry
+wikipedia: {title: "Philoctetes (Sophocles play)", match: work}
+prefix: phil                     # phil.<line>[.<token>]: the line number is the one every edition cites (Brunck's numbering, as Storr prints it)
+urn: urn:cts:greekLit:tlg0011.tlg006
+unit: section
+section_noun: part
+written: {year: -408, display: "409 BC", label: "first played at Athens in 409 BC, where it won first prize; the date and the prize come from the ancient introduction to the play"}
+status: phase-0
+extent: {is: whole, of: "the whole play, 1,471 lines in the standard numbering (1,474 printed lines)"}
+edition:
+  id: perseus-grc2
+  name: "Perseus perseus-grc2, the Greek text of Francis Storr's Loeb edition (Sophocles, vol. 2, London and New York, 1913)"
+  format: tei-drama
+  file: sources/perseus-grc2.xml
+  url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0011/tlg006/tlg0011.tlg006.perseus-grc2.xml
+  sha256: 3e891e843a2473e369ad5ba52d92da37283977b3eac91cec0560b2c582671a67
+  license: "Storr's text (1913) is public domain; the Perseus transcription CC BY-SA 4.0"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  terms: https://github.com/PerseusDL/canonical-greekLit#license
+  speaker_once: true             # the file repeats the speaker at each stanza; the book does not
+  # the parts of the play, each from its first line to the line before the next part
+  parts:
+    - {id: prologue, first: 1, title: "Prologue (1–134): Odysseus and Neoptolemus"}
+    - {id: parodos, first: 135, title: "Parodos (135–218): the entry of the Chorus"}
+    - {id: episode-1, first: 219, title: "First episode (219–675): Philoctetes, Neoptolemus, the Merchant"}
+    - {id: stasimon, first: 676, title: "Stasimon (676–729): the song of his ten years"}
+    - {id: episode-2, first: 730, title: "Second episode (730–826): the attack of pain"}
+    - {id: kommos-1, first: 827, title: "Song over the sleeper (827–864)"}
+    - {id: episode-3, first: 865, title: "Third episode (865–1080): the truth told; Odysseus"}
+    - {id: kommos-2, first: 1081, title: "Kommos (1081–1216): the lament of Philoctetes"}
+    - {id: exodos, first: 1217, title: "Exodos (1217–1471): the bow given back; Heracles"}
+  # Places where the transcription departs from the printed page. The whole text was compared word by word with a
+  # machine reading of the page images (Internet Archive, sophocleswitheng02soph), and every place where the two
+  # differ in more than the machine's own slips was read on the image.
+  corrections:
+    - {at: "491", file: "Τραχινίαν δεράδα", print: "Τραχινίαν τε δεράδα", page: 404}
+    - {at: "560", file: "νεώτερον,", print: "νεώτερον", page: 410}
+    - {at: "572", file: "Οὑδυσσεὺς", print: "οὑδυσσεὺς", page: 410}
+    - {at: "1383", file: "φίλους·", print: "φίλους;", page: 482}
+  # Places where the file runs two printed lines together under one number: cries that stand on a line of their
+  # own, and verses divided between two speakers. Each was read on the page image.
+  splits:
+    - {at: "673", before: "χωροῖς ἂν εἴσω.", as: "674", next: "674a", page: 420}
+    - {at: "735", before: "ὦ θεοί.", as: "735a", page: 424}
+    - {at: "737", before: "ἀᾶ, ἀᾶ.", as: "739", page: 424}
+    - {at: "749", before: "ἴθʼ, ὦ παῖ.", as: "750", page: 424}
+    - {at: "795", before: "ἰώ μοι.", as: "795a", page: 430}
+    - {at: "803", before: "τί φής, παῖ;", as: "804", page: 430}
+    - {at: "1018", before: "φεῦ.", as: "1018a", page: 450}
+    - {at: "1247", before: "πάλιν μεθεῖναι ταῦτα;", as: "1248", next: "1248a", page: 470}
+    - {at: "1285", before: "ὁ Λαρτίου παῖς καὶ σύ.", as: "1286", next: "1286a", page: 474}
+  delivery:
+    - {first: 839, last: 842, as: chanted}      # four dactylic hexameters inside the song
+    - {first: 1418, last: 1444, as: spoken}     # the file runs Heracles' trimeters on with his anapaests
+  metres:
+    - {first: 736, last: 736, as: none}         # a syllable short as Storr prints it
+    - {first: 759, last: 759a, as: none}        # one verse shared by two speakers, a syllable over with the cry said twice
+    - {first: 1402, last: 1407b, as: tetrameter}
+  # the speaker labels of the edition, and the English name the page shows for each
+  speakers:
+    Ὀδυσσεύς: Odysseus
+    Νεοπτόλεμος: Neoptolemus
+    Χορός: Chorus
+    Φιλοκτήτης: Philoctetes
+    Ἔμπορος: Merchant
+    Ἡρακλῆς: Heracles
+treebank:
+  id: glaux
+  name: "GLAUx, the Greek Language Automated corpus (Keersmaekers), Philoctetes: an automatic parse, not checked word by word by its makers. It is where the annotation here began; every word was then read and corrected by model passes"
+  format: agdt-stream            # the file has the AGDT's own format; the words are matched in order
+  file: sources/glaux-philoctetes.xml
+  url: https://raw.githubusercontent.com/perseids-publications/glaux-trees/12606b3426f1e5245413f3a8e1c5e0b22348a13c/public/xml/0011-006.xml
+  sha256: e5e60b38aadcc01cc48d39dec39edc952ac4facb6ca72d9b06b742a1cbf7c418
+  license: CC BY-SA 4.0
+  license_note: "GLAUx's metadata.txt gives the license of each file: for this play (0011-006) CC BY-SA 4.0, text from Perseus, and no manual treebank behind it"
+  license_url: https://github.com/perseids-publications/glaux-trees/blob/master/TREEBANK_LICENSE
+  terms: https://github.com/alekkeersmaekers/glaux#license
+  # where the parse stands on another reading than Storr's. take: false means the token keeps no parse from the file
+  # and is annotated in curated/
+  differences:
+    - {at: phil.491.3, treebank: "δειράδ’", take: false, why: "Jebb's reading, from the file's footnote: δειράδ’ ἠδ’ ἐς for Storr's δεράδα καὶ τὸν"}
+    - {at: phil.491.4, treebank: "ἠδ’", take: false, why: "the same"}
+    - {at: phil.491.5, treebank: "ἐς", take: false, why: "the same"}
+    - {at: phil.812.5, treebank: "ἐμοῦʼστι", take: false, why: "two words in the parse (ἐμοῦ ’στι), one crasis in the edition"}
+    - {at: phil.858.1, treebank: "ἁ’λεὴς", take: false, why: "a stray mark inside the word in the parse"}
+    - {at: phil.984.6, treebank: "τολμήσατε", take: false, why: "the parse has another word where Storr prints τολμήστατε"}
+    - {at: phil.1014.3, treebank: "ἀφυῆ", why: "another spelling of the same form"}
+  extra:
+    - {before: phil.860, words: ",’"}     # a quotation mark parsed as a word
+metre: trimeter                  # spoken verses only: trimeters, and tetrameters where edition.metres says so
+schemes: [restored, erasmian]
+quantities:
+  - pipeline/weft/data/grc_quantities.yaml
+  - pipeline/weft/data/grc_quantities_ajax.yaml
+  - pipeline/weft/data/grc_quantities_antigone.yaml
+  - pipeline/weft/data/grc_quantities_philoctetes.yaml
+translations:
+  - id: jebb1904
+    translator: Richard Claverhouse Jebb
+    year: 1904
+    form: "prose; The Tragedies of Sophocles, translated into English prose (Cambridge University Press, 1904), in the printing of 1917, pages 326 to 376 of the English Wikisource scan, each page proofread there and pinned by revision. The translation first stood beside the Greek in Jebb's edition of the play (1890)"
+    license: public-domain
+    license_url: https://en.wikisource.org/wiki/Tragedies_of_Sophocles_(Jebb_1917)/Philoctetes
+    file: sources/jebb1917.json
+    url: "https://en.wikisource.org/w/api.php?action=query&prop=revisions&revids=14755541|14755544|14755549|14755553|14755555|14755560|14755562|14755566|14755568|14755570|14755571|14755573|14755576|14755583|14755587|14755593|14755598|14755602|14755605|14755609|14755615|14755619|14755622|14755623|14755626|14755627|14755629|14755658|14755659|14755661|14755662|14755663|14755664|14755669|14755670|14755672|14755676|14755680|14755682|14755684|14755694|14755695|14755698|14755700|14755703|14755707|14755710|14755712|14755714|14755717&rvprop=ids|content&rvslots=main&format=json&formatversion=2"
+    sha256: 2d1c845a9b28d81c14231a1ffff8c3c16e2f2cf23d7e72066e0b8d543d6efc80
+    note: "public domain by the translator's death (1905) plus seventy years, and by publication before 1931 in the United States; the Wikisource transcription is CC BY-SA 4.0"
+sources_extra:
+  - id: jebb1917-p376
+    name: "The last page of Jebb's translation (page 376; lines 1445 to 1471), pinned by itself because the Wikisource API gives at most fifty pages at a time"
+    file: sources/jebb1917-p376.json
+    url: "https://en.wikisource.org/w/api.php?action=query&prop=revisions&revids=14755728&rvprop=ids|content&rvslots=main&format=json&formatversion=2"
+    sha256: e4fea6518940a7724a528d0ba6c84d897d31a48dca14e45150a7b3b04f300cd7
+    license: "public domain; the Wikisource transcription CC BY-SA 4.0"
+    license_url: https://en.wikisource.org/wiki/Tragedies_of_Sophocles_(Jebb_1917)/Philoctetes
+sound_confidence: medium
+predicted_gaps:
+  - "no treebank made by people covers the play (the Ancient Greek Dependency Treebank 2.1 has not got it). Lemma and grammar began from GLAUx's automatic parse; one model pass then read every word and corrected 2,983 of the 8,830, and wrote the glosses. Independent reviewer model passes read every word again. Draft"
+  - "a sample audit by two further model passes read 2,352 words and 196 spans of the translation: 14 words were wrong and 13 doubtful, no span was wrong. The words were mended, and the kinds of error they showed were looked for through the whole play. Errors of the same rate should be expected elsewhere"
+  - "the spoken verses are scanned, the trimeters by weft.greek.scan_trimeter and the tetrameters of lines 1402 to 1407 by weft.greek.scan_tetrameter. Every one fits but lines 736 and 759, which as Storr prints them have a syllable too few and too many. Thirty-six verses are divided between speakers. Cries outside the verse, and chanted and sung verses, have no meter row"
+  - "an anceps is marked × where the length of its vowel is known neither from the spelling nor from the quantity tables; the length of alpha, iota and upsilon is read short in the sound row where no source marks it"
+  - "Storr's text of 1913 is not that of modern editions, and Jebb translates his own text: in a few lines he follows another reading. He leaves the cry of line 790 untranslated, has nothing for line 61, and renders two lines after 1365, on Ajax, that Storr leaves out"
+  - "Jebb's prose reorders within the sentence, so a span of the translation covers one to twelve lines"
+  - "the songs keep the edition's Doric alpha and its line division; verses shared by speakers and cries on a line of their own carry the letters a, b and c, so 1,474 printed lines carry the numbers 1 to 1471"
+  - "the pitch accent and the sounds are reconstructed Attic of the 5th century BC; how the songs were sung is lost"

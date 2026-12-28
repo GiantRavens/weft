@@ -141,6 +141,9 @@ already there is wrong, that is a separate change, because it alters the pages a
 
 Write the comments that open the four files in `head/edition.txt`, `head/curated.txt`, `head/notes.txt` and `head/sense.txt`.
 Take a finished tale as the pattern: they say where the text comes from, what was compared and corrected, and who annotated it.
+Copy the lines of YAML that stand between the comment and the first entry as well, because `assemble.py` adds only the entries:
+`format:` in `edition.txt`, `- by:` down to `set:` in `curated.txt`, and `translation:` and `aligned_by:` in `sense.txt`. Without
+them the draft still reports no failures, and `weft check` stops with an error.
 Then:
 
     uv run python tools/chaucer/assemble.py --dir DIR

@@ -18,8 +18,9 @@ ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", 
          "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV"]
 SHORT = {"butler1898": "butler", "lang-leaf-myers1883": "lang", "butler1900": "butler", "butcher-lang1879": "lang"}
 
-# a footnote mark: stars after a word, a number in brackets, or (Butler's Odyssey) a bare number after a word or its stop
-MARK = r"(?<=[\w.,;:!?”’])\*+|\[\d+\]|\{\d+\}|(?<=[A-Za-z.,;:!?”’])\d{1,3}(?=\s|$)"
+# a footnote mark: stars after a word, a number in brackets, or (Butler's Odyssey) a bare number after a word or its stop,
+# once with a space before it (21.145) and once with a dash behind it (21.416)
+MARK = r"(?<=[\w.,;:!?”’])\*+|\[\d+\]|\{\d+\}|(?<=[A-Za-z.,;:!?”’])\s?\d{1,3}(?=\s|—|$)"
 
 
 def book_paras(path, book):

@@ -203,7 +203,7 @@ query, and for Old English an inner quotation's single marks (`'Meaht`, `sceolde
 `Wēn'` keeps its mark. A token of dots alone is a printed gap: it has no sound, and the overlay codes it
 `lacuna`, `X`, `damaged`. The caesura (a run of three or more spaces) is counted after these merges.
 
-### A Greek play (Sophocles, Ajax and Antigone; Aeschylus, Persians)
+### A Greek play (Sophocles, Ajax, Antigone and Philoctetes; Aeschylus, Persians)
 
 `format: tei-drama` reads a play in Perseus TEI. Each `<l>` is one line, under its printed number, which may
 carry a letter (591b, the second half of a verse divided between two speakers). The manifest supplies what
@@ -222,7 +222,13 @@ fields are in `docs/schema.md`.
   counts: a name whose long alpha the spelling hides (Μενέλᾱος, Λᾱομέδων) scans as a false resolution
   until the quantity table lists it. Porson's law, which the scanner does not use, is a free check on it.
 - `edition.metres` names the runs of spoken lines that are trochaic tetrameters. In the Persians the Queen and
-  Darius change from one measure to the other, so read where each run begins and ends.
+  Darius change from one measure to the other, so read where each run begins and ends. A line
+  that fits no measure as the edition prints it is declared `as: none`, once the page has been read.
+- `edition.splits` parts two printed lines that the file runs together. In the Philoctetes these are cries on a line
+  of their own and the parts of a verse shared by several speakers. Compare the count of lines with the page.
+- A play no treebank covers can start from the automatic parse of GLAUx (`public/xml` of perseids-publications/glaux-trees),
+  which has the same format. Read the row for the play in GLAUx's `metadata.txt` first, for the license. In the Philoctetes
+  a third of the words needed a new lemma or tag, so every word has to be read, and then read again by another pass.
 - Speeches are the natural unit for aligning a prose translation: match speech to speech first, then
   sentence to line inside each.
 

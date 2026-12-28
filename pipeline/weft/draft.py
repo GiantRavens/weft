@@ -93,8 +93,14 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
     printed page it was made from, `edition.corrections` states it: {at, file, print, page}. The words `file`
     must stand once in the line `at`, and `print` takes their place.
 
+    Where the file runs two printed lines together under one number (a cry that stands on a line of its own, or
+    the first part of a divided verse), `edition.splits` parts them again: {at, before, as, next}. The words
+    from `before` on become the line `as`; `next` is the number the file's own line `as` then takes (the second
+    speaker's part, 674a).
+
     `edition.metres` names the measure of a run of spoken lines that is not the work's own: {first, last, as:
-    tetrameter}. `edition.speaker_once` names a speaker only where the voice changes, for a file that repeats the
+    tetrameter}, or says `none` of a spoken line that keeps to no measure as it is printed, which then has no
+    pattern. `edition.speaker_once` names a speaker only where the voice changes, for a file that repeats the
     name at each stanza or card where the page does not. `edition.show_supplied` prints an editor's supplement
     (<add>) in the angle brackets of the page. A line that is only a marked loss is printed as an ellipsis. A word the
     edition divides between two lines of a song (ἀν- / τίπορον) is given whole on the line where it begins."""
@@ -108,6 +114,8 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
     fixes: dict = {}
     for fix in spec.get("corrections") or []:
         fixes.setdefault(str(fix["at"]), []).append(fix)
+    splits = {str(d["at"]): d for d in spec.get("splits") or []}
+    renumber = {str(d["as"]): str(d["next"]) for d in splits.values() if d.get("next")}
     supplied, once, last_voice = bool(spec.get("show_supplied")), bool(spec.get("speaker_once")), None
     stated = [{"first": str(d["first"]), "last": str(d.get("last", d["first"])), "as": d["as"]} for d in spec.get("delivery") or []]
 
@@ -140,6 +148,8 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
                 walk(c, delivery, [names.get(who, who), who, who], song)
             elif tag == "l":
                 n = c.get("n")
+                if n in renumber and n in meta:
+                    n = renumber[n]
                 if not n or n in meta:
                     probs.append(f"line-number-missing-or-repeated:{n}")
                     continue
@@ -171,11 +181,23 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
                 if lines and re.search(r"[^\W\d_]-$", lines[-1][1]) and " " in text:
                     head, text = text.split(" ", 1)
                     lines[-1] = (lines[-1][0], lines[-1][1][:-1] + head)
+                cut = splits.pop(n, None)
+                if cut and text.count(" " + cut["before"]) != 1:
+                    probs.append(f"edition-split-not-found:{n} {cut['before']}")
+                    cut = None
+                if cut:
+                    at = text.index(" " + cut["before"])
+                    text, tail = text[:at], text[at + 1:]
                 lines.append((n, text))
                 meta[n] = rec
+                if cut:
+                    lines.append((str(cut["as"]), tail))
+                    meta[str(cut["as"])] = {k: v for k, v in rec.items() if k not in ("speaker", "speaker_printed")}
     walk(body, "spoken", None)
     for n in starts:
         probs.append(f"part-start-not-a-line:{n}")
+    for n in splits:
+        probs.append(f"edition-split-not-a-line:{n}")
     for n in fixes:
         probs.append(f"edition-correction-not-a-line:{n}")
     order = [n for n, _ in lines]
@@ -188,7 +210,7 @@ def drama_lines(xml_path: Path, spec: dict) -> tuple[list[tuple[str, str]], dict
             meta[n].pop("other_voice", None)
     for d in spec.get("metres") or []:
         a, b = str(d["first"]), str(d.get("last", d["first"]))
-        if a not in meta or b not in meta or d["as"] != "tetrameter":
+        if a not in meta or b not in meta or d["as"] not in ("tetrameter", "none"):
             probs.append(f"metre-not-a-run-of-lines:{a}-{b} {d['as']}")
             continue
         for n in order[order.index(a):order.index(b) + 1]:
@@ -696,7 +718,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         units = [(None, n, t) for n, t in d_lines]
         if m.get("metre") == "trimeter":
             # the spoken verses are iambic trimeters and are scanned; chanted and sung verses carry no meter.
-            # A verse divided between two speakers (591 and 591b) is scanned whole and the pattern divided.
+            # A verse divided between speakers (591 and 591b; 753, 753a, 753b and 753c) is scanned whole and the
+            # pattern divided.
             # In a lyric passage a line of the second voice that scans without doubt is a spoken trimeter.
             # A cry outside the verse (ἰώ μοί μοι), under six syllables, has no meter and is counted, not failed.
             texts = dict(d_lines)
@@ -708,17 +731,28 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 inside = rec["delivery"] == "lyric" and rec.pop("other_voice", False)
                 if n in done or not (rec["delivery"] == "spoken" or inside):
                     continue
+                if measures.get(n) == "none":
+                    metre_flags["metre-declared-none"] += 1
+                    continue
                 words = texts[n].split()
                 mx, mflags, mstarts = greek.scan_trimeter(words, quantities, detail=True, measure=measures.get(n, "trimeter"))
-                nb = order[k + 1] if k + 1 < len(order) else None
-                if mx is None and nb == f"{n}b" and drama[nb]["delivery"] == rec["delivery"]:
-                    mx, mflags, mstarts = greek.scan_trimeter(words + texts[nb].split(), quantities, detail=True)
+                rest = []                         # the other parts of a divided verse
+                for nb in order[k + 1:]:
+                    if not re.fullmatch(rf"{re.escape(n)}[a-z]", nb) or drama[nb]["delivery"] != rec["delivery"]:
+                        break
+                    rest.append(nb)
+                if mx is None and rest:
+                    parts = [words] + [texts[nb].split() for nb in rest]
+                    mx, mflags, mstarts = greek.scan_trimeter([w for p in parts for w in p], quantities, detail=True,
+                                                              measure=measures.get(n, "trimeter"))
                     if mx:
-                        rec["metre"], drama[nb]["metre"] = greek.split_trimeter(mx, mstarts, len(words))
-                        drama[nb].pop("other_voice", None)
-                        if inside:
-                            rec["delivery"] = drama[nb]["delivery"] = "spoken"
-                        done.add(nb)
+                        for nb, half in zip([n] + rest, greek.split_verse(mx, mstarts, [len(p) for p in parts[:-1]])):
+                            drama[nb]["metre"] = half
+                            if nb != n:
+                                drama[nb].pop("other_voice", None)
+                                done.add(nb)
+                            if inside:
+                                drama[nb]["delivery"] = "spoken"
                         metre_flags["metre-divided-verse"] += 1
                 elif mx and not (inside and any(c == "metre-ambiguous" for c, _ in mflags)):
                     rec["metre"] = mx
@@ -731,7 +765,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                     continue
                 if rec.get("metre"):
                     # counted after the second scan (below the token loop), when the lemmas are known
-                    verse_scans[n] = (nb if nb in done else None, mflags)
+                    verse_scans[n] = ([nb for nb in rest if nb in done], mflags)
                     continue
                 for cls, sample in mflags:
                     if cls in ("metre-no-fit", "metre-ambiguous"):
@@ -1300,7 +1334,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             line_rec["text"] = " ".join(((t.get("lead") or "") + t["surface"] + (t.get("punct") or "")) for t in toks)
             line_rec["printed"] = printed_text
         lines.append(line_rec)
-        if n in verse_scans or any(n == half for half, _ in verse_scans.values()):
+        if n in verse_scans or any(n in rest for rest, _ in verse_scans.values()):
             verse_marks[n] = line_marks
 
     for k in sorted(set(tb_diffs) - tb_diffs_used):
@@ -1308,22 +1342,20 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     for k in sorted(set(tb_extra) - tb_extra_used):
         fail("treebank-extra-unused", k)
     by_n = dict(zip((u[1] for u in units), lines)) if verse_scans else {}
-    for n, (half, flags) in verse_scans.items():
+    for n, (rest, flags) in verse_scans.items():
         # a play's spoken verses once more, with the lengths the lemmas give: an anceps whose vowel is long is
         # marked long. The first scan stands where the lengths would break the verse.
-        words = by_n[n]["text"].split()
-        both = words + (by_n[half]["text"].split() if half else [])
+        parts = [by_n[x]["text"].split() for x in [n] + rest]
         marks = dict(verse_marks.get(n, {}))
-        for k, v in (verse_marks.get(half, {}) if half else {}).items():
-            marks[k] = v if marks.get(k, v) == v else None
+        for half in rest:
+            for k, v in verse_marks.get(half, {}).items():
+                marks[k] = v if marks.get(k, v) == v else None
         (mx, mflags, mstarts), against = scan_marked(lambda q: greek.scan_trimeter(
-            both, q, detail=True, measure=measures.get(n, "trimeter")), quantities, marks)
+            [w for p in parts for w in p], q, detail=True, measure=measures.get(n, "trimeter")), quantities, marks)
         if against:
             fail("vowel-length-against-metre", f"{n} {against}")
-        if half:
-            by_n[n]["metre"], by_n[half]["metre"] = greek.split_trimeter(mx, mstarts, len(words))
-        else:
-            by_n[n]["metre"] = mx
+        for x, pattern in zip([n] + rest, greek.split_verse(mx, mstarts, [len(p) for p in parts[:-1]])):
+            by_n[x]["metre"] = pattern
         for cls, sample in mflags:
             if cls in ("metre-no-fit", "metre-ambiguous"):
                 fail(cls, f"{n} {sample}")

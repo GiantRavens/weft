@@ -47,6 +47,14 @@ if not (named and paged):
 r = draft.run(wdir(work), book, 1, last)
 print("draft:", r["counts"], "failures:", r["failures"], "shift_left:", r["shift_left"])
 if r["counts"]["lines"] != len(nums): print("  ! the draft does not hold every line of the edition")
+tb = {}
+for w in ET.parse(wdir(work) / m["treebank"]["file"]).getroot().iter("word"):
+    c = (w.get("cite") or "").rsplit(":", 1)[-1].split(".")
+    if len(c) == 2 and c[0] == str(book) and c[1].isdigit(): tb.setdefault(int(c[1]), []).append(w.get("form") or "")
+letters = lambda ws: len(re.sub(r"[^α-ω]", "", "".join(bare(x) for x in ws)))
+short = [n for l in gen(work, book) if (n := line_no(l["id"])) and letters(t["surface"] for t in l["tokens"]) - letters(tb.get(n, [])) > 1]
+if short: print(f"  ! the treebank lacks words of lines {short}. If the parses after one of them stand off by a word or more (many\n"
+                "    form-mismatch and tb-line-borrow), name that line under treebank: incomplete: in the manifest and run this again")
 bad = ["source-hash-drift"] if r["failures"].get("source-hash-drift") else []
 if r["failures"].get("line-missing-in-edition", 0) != len(gaps): bad.append("line-missing-in-edition")
 if bad: sys.exit(f"stop: {bad}")

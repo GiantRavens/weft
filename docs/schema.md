@@ -453,10 +453,14 @@ edition:
     - {first: 531, last: 581, as: spoken}
   metres:                      # optional: runs of spoken lines in the trochaic tetrameter, the rest being trimeters
     - {first: 155, last: 175, as: tetrameter}
+    - {first: 736, last: 736, as: none}         # a spoken line that keeps to no measure as it is printed: no pattern
   speaker_once: true           # optional: name a speaker only where the voice changes
   show_supplied: true          # optional: print an editor's supplement (<add>) in angle brackets
   corrections:                 # optional: where the transcription departs from the page it was made from
     - {at: "125", file: "ἀντιπάλῳ", print: "ἀντιπάλου", page: 324}
+  splits:                      # optional: where the file runs two printed lines together under one number
+    - {at: "735", before: "ὦ θεοί.", as: "735a", page: 424}      # the words from `before` on become the line `as`
+    - {at: "673", before: "χωροῖς ἂν εἴσω.", as: "674", next: "674a", page: 420}   # next: the number the file's own line 674 then takes
 treebank:
   format: agdt-stream          # matched in order, not by line citation
   differences:                 # take: false when it is another word, which is then parsed by hand
@@ -472,9 +476,11 @@ A line in `gen/lines.yaml` then carries `stanza` and `stanza_title` (its part), 
 for sung verses), `bracketed: true` for a verse the editor brackets, and `gap: true` for a marked loss. The page names the
 speaker above the speech and sets chanted and sung lines in from the margin. An unnamed speaker, a missing or
 repeated line number and a part that begins at no line are reported by the draft, and so is a correction, a
-delivery, a measure or a treebank entry that matches nothing. The daggers an editor prints around corrupt words (†)
+delivery, a measure, a split or a treebank entry that matches nothing. The daggers an editor prints around corrupt words (†)
 are kept as marks beside the word and take no part in its sound. A line that is only a marked loss is printed as `…`.
 A word the edition divides between two lines of a song is given whole on the first of them.
+A verse divided between speakers, into two parts or more (753, 753a, 753b, 753c), is scanned as one verse, and each part
+carries its share of the pattern.
 
 ## Meter
 

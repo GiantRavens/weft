@@ -288,6 +288,13 @@ def _crasis(tok: str, first: str, second: str) -> bool:
     the word, and the second part's letters after its first vowel end it; where that vowel opens a diphthong the
     whole diphthong merges (ἐγᾦμαι = ἐγώ- + οἶμαι)."""
     t, a, b = _letters(tok), _letters(first), _letters(second)
+    # before a rough breathing the consonant is the aspirate, and the second word may be as short as the
+    # article (χὠ = κ- + ὁ, χαἰ = κ- + αἱ, κἀκ = κ- + ἐκ)
+    rough = {"κ": "χ", "τ": "θ"}.get(a)
+    if rough and t.startswith(rough):
+        a = rough
+    if len(a) == 1 and 1 <= len(b) <= 2:
+        return t.startswith(a) and t.endswith(b[1:]) and len(a) < len(t) <= len(a) + len(b) + 1
     tail = t.endswith(b[1:]) or (len(b) > 3 and b[1] in "ιυ" and t.endswith(b[2:]))
     return bool(a) and t.startswith(a) and len(b) > 2 and tail and len(t) <= len(a) + len(b) + 1   # τοὐναντίον = τ- + ἐναντίον
 

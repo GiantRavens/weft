@@ -54,8 +54,9 @@ Your book's folder now holds:
 
 Read the draft's report, which the script prints. If it names `count-mismatch` and then many `form-mismatch` or
 `tb-line-borrow` rows, look at the lines in turn: the treebank may lack some words of a line, and the draft then takes
-them from the next line and pushes every later parse out of place. Name the lines it has only in part under `treebank` in
-the manifest, and run the script again. *Iliad* 18 needed this:
+them from the next line and pushes every later parse out of place. The script lists the lines the treebank lacks words of.
+Name those it has only in part, and the last line of a stretch it lacks altogether, under `treebank` in the manifest, and
+run the script again. *Iliad* 18 needed this:
 
 ```yaml
 treebank:

@@ -105,7 +105,7 @@ shows no invitation.
 | Old Irish | `oldirish` | Pangur Bán | old-irish (only) | low |
 | Middle Welsh | `welsh` | Y Gododdin, Pa gur, Preiddeu Annwn | middle-welsh (only) | low |
 | Old English | `oldenglish` | Beowulf, Cædmon's Hymn | west-saxon (only) | medium |
-| Middle English | `middleenglish` | Chaucer, General Prologue, Knight's Tale, Miller's Prologue and Tale, Reeve's Prologue and Tale, Cook's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale | london-1390 (only) | medium |
+| Middle English | `middleenglish` | Chaucer, General Prologue, Knight's Tale, Miller's Prologue and Tale, Reeve's Prologue and Tale, Cook's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale, Franklin's Prologue and Tale | london-1390 (only) | medium |
 | Old Norse | `norse` | Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða, Grettis saga | old-norse (first), modern-icelandic | medium |
 | | | Snorri, Gylfaginning | old-norse (first), modern-icelandic | medium |
 | Old East Slavic | `oldeastslavic` | Primary Chronicle, 859-862 | orv1100 (first), ru | low |
@@ -310,8 +310,8 @@ reports each costed choice as a failure class. `test_hexameter_scanner_matches_h
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
 62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the thirteen lines marked
 `scanner: no-fit` (Iliad 1.277, 9.537, 18.458 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116 and 12.399), where two words
-share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and seven
-lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 16.60, 16.98, 18.112 and 18.282 and Odyssey 10.349 and 23.21,
+share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and eight
+lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 3.168, 16.60, 16.98, 18.112 and 18.282 and Odyssey 10.349 and 23.21,
 where it runs together the εα of ἐάσομεν, ἔασι and ἐάσει). A genitive in -εω, told by an accent that stands before
 the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
 (ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
@@ -345,7 +345,10 @@ pass scanned 93 by hand and found one wrong, a long alpha since added to the tab
 (`grc_quantities_ajax.yaml`) with the others of its kind. The Antigone added three small rules: a light reading
 is preferred, slightly, before a stop and a liquid inside a word; a final short vowel may count as long before ῥ
 (τί δὲ ῥυθμίζεις); and μή runs into a following εἰ- (μὴ εἰδέναι). No scan of the Ajax changed by them. All 912
-spoken trimeters of the Antigone fit, and none breaks Porson's law (`grc_quantities_antigone.yaml`). Sung and
+spoken trimeters of the Antigone fit, and none breaks Porson's law (`grc_quantities_antigone.yaml`). The
+Philoctetes added three rare ones, each tried only where nothing else fits or at a cost: βλ and γλ may leave a short vowel
+short (ἔβλαστες), μή may run into α- or ε- (μὴ ἀφέλῃ), and ἐγώ into εἰμί. All its spoken verses fit, 36 of them divided
+between speakers, except 736 and 759, which are a syllable out as Storr prints them (`grc_quantities_philoctetes.yaml`). Sung and
 chanted verse is not scanned.
 
 **The trochaic tetrameter.** `greek.scan_tetrameter` (version 0.1) reads the longer spoken line of early tragedy,
@@ -353,7 +356,7 @@ fifteen places in four metra (— ◡ — ×, the last metron a place short). Fr
 trimeter, so it uses the trimeter's weights, licences and costs. A word should end after the eighth place; a line
 without that break is allowed at a cost and reported as `metre-no-median-break`. The lines are named in the
 manifest under `edition.metres`. All 114 tetrameters and all 429 trimeters of the Persians fit
-(`grc_quantities_persians.yaml`).
+(`grc_quantities_persians.yaml`), and so do the tetrameters near the end of the Philoctetes (lines 1402 to 1407).
 
 **Where it is weakest.**
 - Vowel length of α ι υ. A form in a hand quantity table takes its length from there. A form no table
@@ -771,13 +774,13 @@ declared in the edition (`extra: true`) and reported, not flagged.
 
 **Where it is weakest.** Open against close long e and o: readers and handbooks disagree on single
 words, and Chaucer himself rhymes the two now and then (the Prologue has twelve couplets that do
-not rhyme exactly as reconstructed, the Knight's Tale 20, the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not, in the Reeve's Prologue and Tale one does not, and in the Cook's Prologue and Tale all do). Whether a final -e was sounded in
+not rhyme exactly as reconstructed, the Knight's Tale 20, the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not, in the Reeve's Prologue and Tale one does not, in the Cook's Prologue and Tale all do, and in the Franklin's Prologue and Tale eleven do not). Whether a final -e was sounded in
 a given line is decided by the count, and a line can often be made to scan in two ways. Stress
 inside the line is not checked by the build, only the number of syllables; the Prologue was
-swept once for words whose stress fell off the beat, and nine were left as real inversions; the Knight's Tale was swept the same way, and 22 were left; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, the Nun's Priest's, where ten were left, the Reeve's, where four were left, and the Cook's, where none was left. French words are stressed where the
+swept once for words whose stress fell off the beat, and nine were left as real inversions; the Knight's Tale was swept the same way, and 22 were left; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, the Nun's Priest's, where ten were left, the Reeve's, where four were left, the Cook's, where none was left, and the Franklin's, where nine were left. French words are stressed where the
 rhyme or the count asks (vertú, licóur, coráge), which is a judgment in mid-line. A word not in
 the lexicon is spelled out letter by letter and reported `pron-not-in-lexicon`; the General Prologue,
-the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Reeve's Prologue and Tale and the Cook's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
+the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale and the Franklin's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
 Chaucer's rhymes on "to thee" suggest, and voiceless elsewhere; the change was under way and a
 reader of 1390 may have said either.
 
@@ -787,8 +790,8 @@ spelling `# northern`. Where a spelling is also a southern word (na, hethen), th
 speakers keep the London forms. How exactly Chaucer's readers would have said these words is not known.
 
 **What a specialist could improve.** The lexicon's long e and o, entry by entry; the 288 hand
-marks in the Prologue's edition, the 768 in the Knight's Tale, the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's, the 277 in the Nun's Priest's, the 161 in the Reeve's and the 44 in the Cook's; a foot-by-foot scansion in place of the count; a second scheme
-for a later or a northern reading. The lexicon (6,482 spellings) covers the General Prologue, the Knight's Tale, the Miller's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale and the Nun's Priest's Prologue and Tale only: each new tale
+marks in the Prologue's edition, the 768 in the Knight's Tale, the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's, the 277 in the Nun's Priest's, the 161 in the Reeve's, the 44 in the Cook's and the 486 in the Franklin's; a foot-by-foot scansion in place of the count; a second scheme
+for a later or a northern reading. The lexicon (6,872 spellings) covers the General Prologue, the Knight's Tale, the Miller's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale and the Franklin's Prologue and Tale only: each new tale
 needs its new words added (`tools/chaucer/README.md` says how a tale is made, step by step). A spelling shared by two words (see for the verb and for the sea, dede for deed and for dead, sone for son and for soon) has one
 entry, and the other word is given its sound line by line in the edition.
 

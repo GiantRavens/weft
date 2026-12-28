@@ -20,14 +20,15 @@ def stretch(scan, book):
     first = [(i, k) for k in range(60) for i in hit(k)]
     last = [(i + len(book) - k, k) for k in range(len(book) - 4, max(0, len(book) - 64), -1) for i in hit(k)]
     # of the pairs about one book apart, the one that holds the most runs of four words of the book: a formula such as
-    # "then Odysseus of many counsels" stands in many books, so the distance alone can begin at the wrong one
+    # "then Odysseus of many counsels" stands in many books, so the distance alone can begin at the wrong one. Every ten
+    # words more cost one run, or a formula in the book before or after would stretch the match into it
     pairs = {(a - ka, b) for a, ka in first for b, _ in last if 0.6 * len(book) < b - a < 1.5 * len(book)}
     if not pairs: sys.exit("the book was not found in the scan text")
     runs = {tuple(book[k:k + 4]) for k in range(len(book) - 3)}
     seen = [0]
     for i in range(len(scan) - 3): seen.append(seen[-1] + (tuple(scan[i:i + 4]) in runs))
     held = lambda a, b: seen[min(b, len(seen) - 1)] - seen[max(0, a)]
-    a, b = min(pairs, key=lambda p: (-held(*p), p[1] - p[0]))
+    a, b = min(pairs, key=lambda p: ((p[1] - p[0]) / 10 - held(*p), p[1] - p[0]))
     return max(0, a), min(len(scan), b)
 
 

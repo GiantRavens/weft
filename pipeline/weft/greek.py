@@ -702,9 +702,9 @@ def scan_line(words: list[str], name: str, quantities: dict | None = None, detai
 # hexameter scanner, with tragedy's rules in place of Homer's: no epic correption, no digamma, no metrical
 # lengthening; a short vowel before a stop and a liquid inside a word may be short or long (Attic
 # correption), before such a pair opening the next word it is short, and β γ δ before λ μ ν always make
-# position. Inside a word the light reading before a stop and a liquid is preferred, slightly, as the usual one.
+# position (but βλ and γλ may leave a short vowel short, rarely: ἔβλαστες). Inside a word the light reading before a stop and a liquid is preferred, slightly, as the usual one.
 # A final short vowel before a word that begins with ῥ may count as long (τί δὲ ῥυθμίζεις), and μή runs into
-# a following εἰ- (μὴ εἰδέναι).
+# a following εἰ- (μὴ εἰδέναι); where nothing else fits, also into α- or ε-, and ἐγώ into εἰμί.
 # An α, ι or υ the spelling and the quantity table leave open may be either.
 #
 # Resolution: a long place (2, 4, 6, 8, 10) may be two shorts, at a cost, more at the tenth place and
@@ -718,8 +718,9 @@ TRIMETER_COST = {
     "anapaest-first-foot": 1.2, "anapaest-name": 2.2,
     "synizesis-assumed": 1.5, "synecphonesis": 0.5, "internal-correption": 1.5,
     "no-median-break": 0.5, "dichronon-long": 0.05, "mcl-initial-long": 2.5, "mcl-inside-long": 0.1, "before-rho-long": 0.05,
+    "voiced-lambda-short": 4.0,
 }
-TRIMETER_FLAGGED = {"internal-correption", "mcl-initial-long"}
+TRIMETER_FLAGGED = {"internal-correption", "mcl-initial-long", "voiced-lambda-short"}
 _VOICED, _NASAL_L = set("βγδ"), set("λμν")
 
 # The trochaic tetrameter (catalectic) is the other spoken verse of early tragedy, the longer line of the Queen
@@ -759,6 +760,8 @@ def _trimeter_options(n: dict, last: bool) -> dict:
             if length == "unknown":       # ἡμέρα κλίνει: the vowel's own length decides, and it is not known
                 return {"S": (0, "dichronon"), "L": (TRIMETER_COST["dichronon-long"], "dichronon")}
             return {"S": (0, None), "L": (TRIMETER_COST["mcl-initial-long"], "mcl-initial-long")}
+        if len(cons) == 2 and cons[0][1] in "βγ" and cons[1][1] == "λ":      # ἔβλαστες, first syllable short
+            return {"L": (0, None), "S": (TRIMETER_COST["voiced-lambda-short"], "voiced-lambda-short")}
         return {"L": (0, None)}
     if length == "unknown":
         return {"S": (0, "dichronon"), "L": (TRIMETER_COST["dichronon-long"], "dichronon")}
@@ -823,6 +826,13 @@ def _trimeter_string(places: list[str]) -> str:
     return "|".join("".join(sym[p] for p in places[i:i + 4]) for i in range(0, len(places), 4))
 
 
+def _until(first: list, then: list, found: list):
+    """The items of `first`, and those of `then` only if `found` is still empty after them."""
+    yield from first
+    if not found:
+        yield from then
+
+
 _SYNECPHONESIS = {"μη", "η", "επει", "εγω"}      # μὴ οὐ, ἢ οὐ, ἐπεὶ οὐ, ἐγὼ οὐ: two words, one long syllable
 
 
@@ -837,16 +847,19 @@ def scan_trimeter(words: list[str], quantities: dict | None = None, detail: bool
     shape = _SHAPES[measure]
     words = [w.lstrip(ELISION_MARKS) or w for w in words]          # prodelision: ʼστι
     # a long final vowel run into the next word's οὐ, or μή into an εἰ- (synecphonesis), is tried as one fused word
-    variants = [(words, list(range(len(words))), set())]
+    # μή into α- or ε- (μὴ ἀφέλῃ) and ἐγώ into εἰμ- (ἐγώ εἰμʼ) are rarer, and are tried only where no other reading fits
+    whole = (words, list(range(len(words))), set())
+    variants, rare = [whole], []
     for i in range(len(words) - 1):
-        if (_bare(words[i]) in _SYNECPHONESIS and _bare(words[i + 1]).startswith("ου")
-                or _bare(words[i]) == "μη" and _bare(words[i + 1]).startswith("ει")):
+        a, b = _bare(words[i]), _bare(words[i + 1])
+        usual = a in _SYNECPHONESIS and b.startswith("ου") or a == "μη" and b.startswith("ει")
+        if usual or a == "μη" and b[:1] in ("α", "ε") or a == "εγω" and b.startswith("ειμ"):
             fused = words[:i] + [words[i] + ud.normalize("NFC", "".join(
                 c for c in ud.normalize("NFD", words[i + 1]) if c not in (PSILI, DASIA)))] + words[i + 2:]
             nv = len([x for x in nuclei_split(letters(words[i])) if isinstance(x, list)])
-            variants.append((fused, list(range(i + 1)) + list(range(i + 2, len(words))), {(i, nv - 1)}))
+            (variants if usual else rare).append((fused, list(range(i + 1)) + list(range(i + 2, len(words))), {(i, nv - 1)}))
     best = []
-    for ws, orig, fuse in variants:
+    for ws, orig, fuse in _until(variants, rare, best):
         forced, optional = _synizesis_candidates(ws, quantities, set())
         optional = sorted(optional | forced)       # -εω is not forced here: any ε before a vowel may merge
         for m in range(1 << len(optional)):
@@ -889,15 +902,27 @@ def scan_tetrameter(words: list[str], quantities: dict | None = None, detail: bo
     return scan_trimeter(words, quantities, detail, measure="tetrameter")
 
 
+def split_verse(metre: str, starts: list[int], counts: list[int]) -> list[str]:
+    """A scanned verse divided between speakers, two or more times if need be: ``counts`` is the number of
+    words in each part but the last. Each part gets the places that begin in its words; the bar between metra
+    stays with the part it closes."""
+    ends, total = [], 0
+    for c in counts:
+        total += c
+        ends.append(next((k for k, w in enumerate(starts) if w >= total), len(starts)))
+    out, k = [""] * (len(counts) + 1), 0
+    feet = [re.findall(r"◡◡|.", part) for part in metre.split("|")]
+    for f, places in enumerate(feet):
+        for i, p in enumerate(places):
+            out[sum(k >= e for e in ends)] += p + ("|" if i == len(places) - 1 and f < len(feet) - 1 else "")
+            k += 1
+    return out
+
+
 def split_trimeter(metre: str, starts: list[int], first_words: int) -> tuple[str, str]:
-    """A scanned verse divided between two speakers: the pattern up to the place where the second
-    speaker's first word begins, and the rest. The bar between metra stays with the half it closes."""
-    cut = next((k for k, w in enumerate(starts) if w >= first_words), 12)
-    places = [p for part in metre.split("|") for p in re.findall(r"◡◡|.", part)]
-    out = ["", ""]
-    for k, p in enumerate(places):
-        out[k >= cut] += p + ("|" if k in (3, 7) else "")
-    return out[0], out[1]
+    """A scanned verse divided between two speakers (split_verse with one division)."""
+    a, b = split_verse(metre, starts, [first_words])
+    return a, b
 
 
 # ---------------------------------------------------------------- long dichrona from LSJ (pin 17)

@@ -9,6 +9,96 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Iliad book 3, Helen on the wall
+
+The Iliad now has an eighth whole book: book 3, all 461 lines, beside books 1, 6, 9, 16, 18, 22 and 24. The two armies meet, and
+Paris offers to fight Menelaus alone, with Helen and her possessions for the winner. While they get ready, Helen stands on the wall of
+Troy and tells old King Priam the names of the Greek leaders below. Every word has its sound, a gloss, its dictionary form and its
+grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf and Myers of 1883 stand under the lines.
+
+Fifty-three notes explain what a first reading trips on. They say who the Pygmies are that the cranes fight, why Hector despises his
+brother, what the old men on the wall say of Helen, why Priam asks for names in the tenth year of the war, what Helen calls herself, why her
+brothers are not on the field, and how the oath and its curse work. They follow the duel to the snapped helmet strap, and then Helen's
+quarrel with Aphrodite. A note that states a fact from outside the passage names its source.
+
+Book 3 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one
+book to the next. The picture at the top is an Athenian cup of about 490 to 480 BC in the Louvre, painted by Douris: Menelaus runs
+after Paris with his sword drawn. The caption says where the artist departs from the poem.
+
+We compared both translation files with scans of the printed books. The file of Lang, Leaf and Myers had lost eleven words at lines
+134 and 135, which are put back, and eleven small slips in it and five in Butler's are mended.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 198 of its 3,249 readings corrected in this book and the reason
+recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and
+no person has yet read it through. To try it, open the Iliad, choose Book 3, and go to line 121 for Helen at her loom, line 340 for
+the duel, or line 396 for Helen and the goddess.
+
+### Chaucer: the Franklin's Tale, a promise made in play
+
+The library now has another of the Canterbury Tales, the Franklin's, whole, with its prologue: 952 lines. A knight and a lady marry
+and agree that neither will rule the other. While he is abroad, a squire begs for her love. She tells him, in play, that she
+will give it when he has cleared the black rocks from the coast of Brittany, which nobody can do. Then he finds a man who can make
+the rocks seem to be gone. Every word has its sound, a gloss, its dictionary form and its grammar, and the prose translation of 1912
+stands under the lines.
+
+The tale has 146 notes on what a first reading trips on. They say who the Franklin was, what a Breton lay is, and how Boccaccio
+tells much the same story. They explain what the marriage bargain gives to each side, what the old terms of astronomy mean, and who
+the women are whom the lady names when she thinks of killing herself. They say plainly what the promise asks of her, and they mark
+the main places where the translation softens the words. A note that states a fact from outside the poem names its source.
+
+The tale ends with a question to the reader, and the notes leave it open: which of the men was the most "fre", or generous? Two notes
+explain "trouthe", which means a promise and also the quality of keeping one.
+
+The text is Walter Skeat's of 1894, and four slips in the copy we used were put right from the printed pages. The annotation is a
+draft: it was made by one model pass and checked by an independent reviewer pass, and no person has yet read it through. The picture
+is the Franklin himself, from the margin of the Ellesmere manuscript. To try it, open the Franklin's Tale at line 989, where the lady
+makes her promise.
+
+### The whole of Odyssey book 21, the contest of the bow
+
+The Odyssey now has an eighth whole book: book 21, all 434 lines. Books 21, 22 and 23 now stand together without a gap, so you can
+read the end of the story from the bow, through the fight in the hall, to the bed. In book 21 Penelope brings out her husband's great
+bow and says that she will marry the man who can string it and shoot through twelve axes. The suitors try and fail. Then a beggar
+asks for a turn, and he is Odysseus. Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's
+translation of 1900 and the one by Butcher and Lang of 1879 stand under the lines.
+
+Fifty-five notes explain what a first reading trips on. They tell where the bow came from, how a door was unlocked with a strap
+and a hooked key, why Telemachus nearly strings the bow and then stops, what Odysseus promises the two herdsmen, and why the
+thunder matters. Some questions have no settled answer, and the notes say so: whether Penelope suspects who the beggar is, and how
+an arrow can go through twelve axes. A note that states a fact from outside the passage names its source.
+
+Book 21 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one
+book to the next. The picture at the top is Angelica Kauffmann's painting of 1768, in which Penelope reaches up for the bow. The
+caption says where the artist departs from the poem.
+
+We compared both translation files with scans of the printed books. No passage was missing, and four small slips in Butler's are
+mended, among them "think well of them" where he wrote "speak well of them".
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 313 of its 3,117 readings corrected or supplied in this
+book and the reason recorded beside each. About ninety of those are words that the treebank does not have at all, most of
+them in lines 108 to 117. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person
+has yet read it through. To try it, open the Odyssey, choose Book 21, and go to line 120 for the axes, line 285 for the beggar's
+request, or line 406 for the bow that sings like a swallow.
+
+### Sophocles: the Philoctetes, whole
+
+Sophocles' Philoctetes is in the library, complete. It is about a wounded soldier whose own army left him alone on an island. Ten
+years later the army needs him and his bow, and a young man is sent to trick him into coming back. It was first played in Athens in
+409 BC, and won first prize. With the Ajax it is one of the two Greek plays that are often read today to soldiers and veterans. Every
+word has its sound, a gloss, its dictionary form and its grammar, and Jebb's English prose stands under the lines.
+
+Each spoken line shows its meter. The cries of the sick man are part of the verse and are kept as Sophocles wrote them. Where one
+verse is shared by several speakers, as it often is in this play, each has a line of their own and the meter runs on through all of
+them. Forty-two notes explain what a first reading trips on: who left Philoctetes on Lemnos and why, what the prophet
+said about the bow and the man, why Neoptolemus stops when he has already won, and how readers differ over the god who settles the
+ending. A note that states a fact from outside the play names its source. The picture is an Athenian oil flask of
+about 420 BC with Philoctetes on his rock.
+
+The grammar is less sure here than in the other Greek plays. No treebank made by people covers this play, so the work began from an
+automatic parse, and a third of its words were corrected. The annotation is a draft: it was made by one model pass and checked by
+independent reviewer passes, and no person has yet read it through. To try it, open the library and search for Philoctetes, or go to
+line 732 for the attack of pain, line 895 for the moment Neoptolemus cannot go on, or line 1408 for Heracles.
+
 ### The whole of Odyssey book 23, Penelope and the bed
 
 The Odyssey now has a seventh whole book: book 23, all 371 lines, beside books 1, 9 to 12 and 22. The suitors are dead, and the
