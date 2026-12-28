@@ -9,6 +9,85 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Iliad book 16, the death of Patroclus
+
+The Iliad now has a sixth whole book: book 16, all 867 lines, beside books 1, 6, 9, 22 and 24. It is the turn of
+the whole story. Achilles still will not fight, but he lends his friend Patroclus his armor and his men, and tells him
+to save the ships and come back. Patroclus drives the Trojans off, kills Sarpedon, the son of Zeus, goes on toward
+Troy, and is killed by Hector. Every word has its sound, a gloss, its dictionary form and its grammar. Samuel
+Butler's translation of 1898 and the one by Lang, Leaf and Myers of 1883 stand under the lines.
+
+Ninety-five notes explain what a first reading trips on: why Achilles compares his friend to a little girl, why the poet speaks
+to Patroclus as "you", why ancient critics wanted to strike out the wish at lines 97 to 100, and what the vase painter Euphronios
+made of Sleep and Death carrying Sarpedon home. They set the last words of Patroclus beside those of Hector in book 22. A note that
+states a fact from outside the passage names its source.
+
+Book 16 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text
+leads from one book to the next. Achilles' family name Αἰακίδης is now glossed "descendant of Aeacus" in books 9 and
+16 and in Odyssey 11, since Aeacus was his grandfather.
+
+The electronic file we use for Lang, Leaf and Myers had lost 14 passages of this book, more than a quarter of it. We
+put them back from page images of the 1911 printing. Eight slips in the file for Butler are mended from his first edition.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 274 of its 6,096 readings corrected in this book
+and the reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an
+independent reviewer pass, and no person has yet read it through. To try it, open the Iliad, choose Book 16, and go to line 7
+for the little girl, line 431 where Zeus pities his son, or line 843 for the last words of Patroclus.
+
+### Chaucer: the Knight's Tale
+
+The library now has the Knight's Tale, the first story of the Canterbury Tales, whole, in 2,250 lines. Two
+cousins, Palamon and Arcite, are prisoners in a tower in Athens. They see Emelye walking in the garden below, both
+fall in love with her, and in the end a hundred knights a side fight to decide which of them she will marry. Nobody asks
+Emelye until late in the poem, and then she prays that she need not marry at all. Every word has its sound in the English
+of Chaucer's London, a gloss, its dictionary form and its grammar.
+
+The library already had the General Prologue and the Miller's Tale. With the Knight between them you can read the opening of
+the Canterbury Tales without a gap, from line 1 to line 3854, on three pages, and see how the drunken Miller answers the
+Knight's noble story with a rude one.
+
+The four parts of the tale are divided into 23 sections with plain titles, and the lines keep their standard
+numbers. The text is Walter Skeat's of 1894, with the corrections he printed later. Beside it stands the prose translation by Tatlock and
+MacKaye of 1912. It leaves out three lines and softens or changes others, and notes say where. Other notes explain what Chaucer
+took from Boccaccio and what he cut, the ideas about fortune that he found in Boethius, the three temples and the
+planets, and lines that readers still quote, such as "the smyler with the knyf under the cloke".
+
+The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has
+yet read it through. To try it, open the Knight's Tale and go to the section called The temple of Mars.
+
+### A picture for each book of the Iliad and the Odyssey
+
+Each book of the Iliad and the Odyssey after the first now opens with a picture of a scene from that book. Until
+now every page of the Iliad showed Athena and Achilles from book 1, and every page of the Odyssey showed the
+Sirens. The first pages and the library list keep those pictures.
+
+Iliad 6 has Hector lifting his son, in a painting by Eckersberg. Book 9 has the envoys before Achilles on a Greek
+water jar, book 22 has Achilles dragging the body of Hector on a small oil flask, and book 24 has Priam kissing the
+hand of Achilles on a Roman silver cup found in Denmark. Odyssey 9 has the blinding of the Cyclops on a jar of the
+7th century BC, and book 11 has Odysseus waiting for the ghost of Tiresias on a wine bowl from southern Italy.
+
+Each caption gives the lines the picture belongs to and says where the artist departs from the poem. All six come
+from Wikimedia Commons, with the license and credit under the picture. To try it, open the Iliad and choose Book 24.
+
+### The elegies of Sulpicia, a Roman woman's love poems
+
+The library now has the six short elegies of Sulpicia, forty lines in all. She is one of the few women poets of
+ancient Rome whose work survives, and her poems came down to us among those of Tibullus. She writes about her love
+for a man she calls Cerinthus: a birthday she fears she will spend without him, a fever, a rival, and a night when
+she left him alone because she was afraid to show what she felt. Every word has its sound, a gloss, its dictionary
+form and its grammar.
+
+J. P. Postgate's Latin text and his English translation stand together, from the Loeb edition first printed in 1913.
+His English softens one line about sleeping with her lover, and a note says what the Latin says. Other notes put her
+knotted sentences into plain order, name the places where editors disagree about the text, and name the
+scholars who doubt that a woman wrote the poems and those who answer them. The titles give both numbers, 3.13 to
+3.18 and the older 4.7 to 4.12.
+
+Each line shows its meter. The Latin scanner could already read the hexameter, and it now reads the pentameter, the
+second line of an elegiac couplet. The annotation is a draft: it was made by one model pass and checked by an
+independent reviewer pass, and no person has yet read it through. To try it, open Sulpicia, Elegies, and start with
+the last line of 3.13.
+
 ### Letters on birch bark from medieval Novgorod
 
 Nine documents that people in Novgorod scratched on birch bark between about 1100 and 1420 are in the library.

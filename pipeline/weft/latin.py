@@ -1342,6 +1342,7 @@ def _lexicon_hiatus(key: str, lemma: str | None) -> list[int]:
 
 
 def _morph(m: str | None) -> dict:
+    m = "" if (m or "")[:1].isupper() else m          # a Universal Dependencies tag (NOUN|...), not a 9-character one
     m = (m or "").ljust(9, "-")
     return {"pos": m[0], "person": m[1], "number": m[2], "tense": m[3], "mood": m[4], "voice": m[5],
             "gender": m[6], "case": m[7], "degree": m[8], "known": m[0] not in "-"}
@@ -1638,12 +1639,13 @@ def _scan_word(raw: str, quantities: dict | None, lemma: str | None, morph: str 
 
 
 def scan_hexameter(words: list[str], quantities: dict | None = None, lemmas: list | None = None,
-                   morphs: list | None = None, enclitics: list | None = None, detail: bool = False):
+                   morphs: list | None = None, enclitics: list | None = None, detail: bool = False, fits=None):
     """Scan one Latin dactylic hexameter. ``words`` are the line's surfaces as printed (punctuation
     tolerated); ``quantities`` is the work's merged quantity table; ``lemmas``, ``morphs`` and ``enclitics``,
     when given, are the tokens' lemma, 9-character morphology tag and enclitic record, one per word. Returns
     (metre string or None, [(failure class, sample)]); with ``detail``, a third item: the indices of the
-    words whose final syllable the winning scan elides."""
+    words whose final syllable the winning scan elides. ``fits`` puts another measure's templates in place
+    of the hexameter's (scan_line)."""
     from .greek import hexameter_fits
     C = SCAN_COST
     n = len(words)
@@ -1722,12 +1724,17 @@ def scan_hexameter(words: list[str], quantities: dict | None = None, lemmas: lis
                     opts.append({"L": (0, None), "S": (C["position-ignored"], "position-ignored")})
                 continue
             opts.append(o)
-        for cost, metre, used in hexameter_fits(opts, cost0, lambda f: C["spondaic-fifth"] if f[4] == "S" else 0):
+        if fits:
+            starts = [k == 0 or nuclei[k][0][1] != nuclei[k - 1][0][1] for k in range(len(nuclei))]
+            found = fits(opts, cost0, [{"first_in_word": x} for x in starts])
+        else:
+            found = hexameter_fits(opts, cost0, lambda f: C["spondaic-fifth"] if f[4] == "S" else 0)
+        for cost, metre, used in found:
             flags = list(flags0)
             for k, why in used:
                 if why not in SCAN_QUIET:
                     flags.append((f"metre-{why}", f"{words[nuclei[k][0][1]]} (syllable {k + 1})"))
-            if metre.split("|")[4] == "——":
+            if not fits and metre.split("|")[4] == "——":
                 flags.append(("metre-spondaic-fifth", " ".join(words)))
             best.append((round(cost, 3), metre, flags, elided))
     if not best:
@@ -1738,3 +1745,17 @@ def scan_hexameter(words: list[str], quantities: dict | None = None, lemmas: lis
     if ties:
         flags = flags + [("metre-ambiguous", f"{metre} or {ties[0][1]}")]
     return (metre, flags, elided) if detail else (metre, flags)
+
+
+def scan_line(words: list[str], name: str, quantities: dict | None = None, lemmas: list | None = None,
+              morphs: list | None = None, enclitics: list | None = None, detail: bool = False):
+    """Scan one Latin line in a declared measure: hexameter, or the pentameter of the elegiac couplet. The
+    pentameter takes the hexameter scanner's syllable weights and costs against the templates the Greek
+    scanner uses (greek.metre_templates): two feet, dactyl or spondee, and a long; a word end; then two
+    dactyls and a last syllable of either length. Returns what scan_hexameter returns; any other measure
+    is metre-unknown."""
+    from .greek import _template_fits, metre_templates
+    if name not in ("hexameter", "pentameter"):
+        return (None, [("metre-unknown", name)]) + (([],) if detail else ())
+    fits = _template_fits(metre_templates(name)) if name == "pentameter" else None
+    return scan_hexameter(words, quantities, lemmas, morphs, enclitics, detail, fits)

@@ -1514,6 +1514,29 @@ def test_chaucer_general_prologue_checks():
     assert sum(1 for l in lines if "headless" in l["metre"]) == 7             # the seven headless lines
 
 
+def test_chaucer_knights_tale_checks():
+    """The Knight's Tale passes its check, whole, numbered as Fragment A between the General Prologue and the Miller."""
+    r = check.run(REPO, "chaucer-knights-tale")
+    assert r["ok"], r["problems"]
+    data = yaml.safe_load((REPO / "texts/chaucer-knights-tale/gen/sections.yaml").read_text())
+    lines = data["lines"]
+    assert len(lines) == 2250 and sum(len(l["tokens"]) for l in lines) == 17112
+    assert [int(l["id"].split(".")[2]) for l in lines] == list(range(859, 3109))
+    assert (lines[0]["id"], lines[-1]["id"]) == ("ct.kt1a.859", "ct.kt4e.3108")
+    assert all(l.get("metre") for l in lines)
+    by = {l["id"].split(".")[2]: l for l in lines}
+    # Skeat's own corrections, and two slips of the transcription mended from the printed page
+    assert by["1248"]["text"].endswith("this:") and by["1419"]["text"].endswith("Emelye;")
+    assert "ther-to he was" in by["1424"]["text"] and "his heed ther" in by["2043"]["text"]
+    # one spelling, two words: see the verb, and the sea
+    say = lambda line, word: [t["sound"]["london-1390"]["ipa"] for t in by[line]["tokens"] if t["surface"].lower() == word]
+    assert say("1956", "see") == ["sɛː"] and say("1955", "see") == ["seː"]
+    # the translation of 1912 leaves lines out, and notes say so
+    notes = yaml.safe_load((REPO / "texts/chaucer-knights-tale/notes/knights-tale.yaml").read_text())
+    for n in ("1059", "2113", "2884"):
+        assert any(n in x["text"] + x["attach"] and "1912" in x["text"] and "leaves" in x["text"] for x in notes), n
+
+
 def test_chaucer_millers_tale_checks():
     """The Miller's Prologue and Tale pass their check, and every line carries its Fragment A number."""
     r = check.run(REPO, "chaucer-millers-tale")
@@ -1644,6 +1667,25 @@ def test_sappho_and_tyrtaeus():
     assert all(l.get("metre") for l in tyr.values())
     assert sum("‖" in l["metre"] for l in tyr.values()) == 72                    # the pentameters
     assert tyr["tyrt.10.31"]["text"].split()[1:] == tyr["tyrt.11.21"]["text"].split()[1:]   # the repeated couplet
+
+
+def test_sulpicia_elegies():
+    """All six elegies: line and word counts, a known line, and a meter row on every line, hexameter and
+    pentameter by turns. A hexameter does not pass as a pentameter."""
+    r = check.run(REPO, "sulpicia-elegies")
+    assert r["ok"], r["problems"]
+    lines = yaml.safe_load((REPO / "texts/sulpicia-elegies/gen/sections.yaml").read_text())["lines"]
+    by = {l["id"]: l for l in lines}
+    assert len(lines) == 40 and sum(len(l["tokens"]) for l in lines) == 256
+    assert by["sulp.16.4"]["text"] == "scortum quam Servi filia Sulpicia:"
+    assert by["sulp.16.4"]["metre"] == "——|——|—‖—◡◡|—◡◡|×"
+    assert all(("‖" in l["metre"]) == (int(l["id"].split(".")[2]) % 2 == 0) for l in lines)
+    # the perfect vēnit (13.1) and the present venit (15.4) share a spelling; the meter needs both lengths
+    assert by["sulp.13.1"]["metre"].startswith("——|—◡◡") and by["sulp.15.4"]["metre"].endswith("—◡◡|—◡◡|×")
+    Q = {"arma": "arma", "gravi": "gravī", "numero": "numerō", "violentaque": "violenta+que", "bella": "bella", "parabam": "parābam"}
+    assert latin.scan_line("arma gravi numero violentaque bella parabam".split(), "hexameter", Q)[0] == "—◡◡|—◡◡|—◡◡|—◡◡|—◡◡|—×"
+    assert latin.scan_line("arma gravi numero violentaque bella parabam".split(), "pentameter", Q)[0] is None
+    assert latin.scan_line(["arma"], "sapphic", Q) == (None, [("metre-unknown", "sapphic")])
 
 
 def test_herodotus_thermopylae():
@@ -1790,15 +1832,16 @@ def test_sophocles_antigone():
     assert scanned == 912                                                        # all but the two cries, 323 and 1048
 
 
-def test_iliad_books_one_six_nine_twenty_two_and_twenty_four():
-    """The Iliad holds five whole books, each on its own page: book 1 as it was, and books 6 (529 lines), 9 (709),
-    22 (515) and 24 (804) with every word glossed, their translations in files of their own, and the lines the scanner leaves open settled."""
+def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
+    """The Iliad holds six whole books, each on its own page: book 1 as it was, and books 6 (529 lines), 9 (709),
+    16 (867), 22 (515) and 24 (804) with every word glossed, their translations in files of their own, and the lines the scanner leaves open settled."""
     from weft.build import assemble, pages_of
     wd = REPO / "texts" / "homer-iliad"
     m = yaml.safe_load((wd / "manifest.yaml").read_text())
     assert m["pilot"]["book"] == 1
     assert m["pilot"]["also"] == [{"book": 6, "first": 1, "last": 529}, {"book": 9, "first": 1, "last": 713},
-                                  {"book": 22, "first": 1, "last": 515}, {"book": 24, "first": 1, "last": 804}]
+                                  {"book": 16, "first": 1, "last": 867}, {"book": 22, "first": 1, "last": 515},
+                                  {"book": 24, "first": 1, "last": 804}]
     r = check.run(REPO, "homer-iliad")
     assert r["ok"], r["problems"]
     b1 = yaml.safe_load((wd / "gen" / "book01.yaml").read_text())["lines"]
@@ -1809,6 +1852,9 @@ def test_iliad_books_one_six_nine_twenty_two_and_twenty_four():
     b9 = yaml.safe_load((wd / "gen" / "book09.yaml").read_text())["lines"]
     nums = [int(l["id"].split(".")[2]) for l in b9]
     assert len(b9) == 709 and nums == [*range(1, 458), *range(462, 714)]    # the edition has no 9.458-461 (Plutarch quotes them)
+    b16 = yaml.safe_load((wd / "gen" / "book16.yaml").read_text())["lines"]
+    assert [l["id"] for l in b16] == [f"il.16.{n}" for n in range(1, 868)]
+    assert b16[671]["text"] == "ὕπνῳ καὶ θανάτῳ διδυμάοσιν, οἵ ῥά μιν ὦκα"      # Sleep and Death, twins, carry Sarpedon home
     b22 = yaml.safe_load((wd / "gen" / "book22.yaml").read_text())["lines"]
     assert [l["id"] for l in b22] == [f"il.22.{n}" for n in range(1, 516)]
     assert b22[360]["text"] == "ὣς ἄρα μιν εἰπόντα τέλος θανάτοιο κάλυψε,"      # the end of death covered him: Hector dies
@@ -1816,12 +1862,12 @@ def test_iliad_books_one_six_nine_twenty_two_and_twenty_four():
     assert [l["id"] for l in b24] == [f"il.24.{n}" for n in range(1, 805)]
     assert b24[-1]["text"] == "ὣς οἵ γʼ ἀμφίεπον τάφον Ἕκτορος ἱπποδάμοιο."      # the last line of the poem
     data = assemble(wd)
-    assert len(data["lines"]) == 1140 + 709 + 515 + 804 and r["tokens"] == 4519 + 3755 + 5093 + 3789 + 5989
+    assert len(data["lines"]) == 1140 + 709 + 867 + 515 + 804 and r["tokens"] == 4519 + 3755 + 5093 + 6096 + 3789 + 5989
     by = {l["id"]: l for l in data["lines"]}
     for l in data["lines"]:                           # φάτο is the imperfect of φημί, as ἔφατʼ is, in every book
         for t in l["tokens"]:
             assert t["surface"] != "φάτο" or (t["lemma"], t["morph"]) == ("φημί", "v3siie---"), t["id"]
-    # every word of books 6, 9, 22 and 24 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
+    # every word of books 6, 9, 16, 22 and 24 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
     for l in data["lines"][611:]:
         for t in l["tokens"]:
             assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
@@ -1833,6 +1879,9 @@ def test_iliad_books_one_six_nine_twenty_two_and_twenty_four():
     # ἐρέω is three syllables (9.103); ἢ οὐκ is said as one, and the scanner misses it (9.537)
     assert by["il.9.103"]["metre"] == by["il.9.314"]["metre"] == "—◡◡|—◡◡|——|—◡◡|—◡◡|—×"
     assert by["il.9.537"]["metre"] == "—◡◡|—◡◡|—◡◡|—◡◡|—◡◡|—×"
+    # ἐάσομεν is four syllables and ἔασι three, each with a long α, and the scanner runs their εα together (16.60, 16.98)
+    assert by["il.16.60"]["metre"] == "—◡◡|—◡◡|—◡◡|—◡◡|—◡◡|—×"
+    assert by["il.16.98"]["metre"] == "—◡◡|——|—◡◡|—◡◡|—◡◡|—×"
     # the treebank has nothing for 22.297, "the gods have called me to death"; its nine words are supplied
     assert [t["lemma"] for t in by["il.22.297"]["tokens"]][6:] == ["θεός", "θάνατος", "καλέω"]
     # Ἴλιον has a long first ι (22.17); δινήεντος, with a long ι, ends the line in two spondees (22.148)
@@ -1845,19 +1894,23 @@ def test_iliad_books_one_six_nine_twenty_two_and_twenty_four():
     pages, fails = pages_of(m, data["lines"])
     assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
         ("Book 1", "homer-iliad.html", ["1"]), ("Book 6", "homer-iliad-6.html", ["6"]),
-        ("Book 9", "homer-iliad-9.html", ["9"]), ("Book 22", "homer-iliad-22.html", ["22"]),
+        ("Book 9", "homer-iliad-9.html", ["9"]), ("Book 16", "homer-iliad-16.html", ["16"]),
+        ("Book 22", "homer-iliad-22.html", ["22"]),
         ("Book 24", "homer-iliad-24.html", ["24"])]
     # a translation's spans lie in one file per book and are read as one alignment, in the order of the text
     assert sorted(s["tr"] for s in data["sense"]) == ["butler1898", "lang-leaf-myers1883"]
     for s in data["sense"]:
         firsts = [sp["lines"][0] for sp in s["spans"]]
         books = [f.split(".")[1] for f in firsts]
-        assert firsts[0] == "il.1.1" and {"il.6.1", "il.9.1", "il.22.1", "il.24.1"} <= set(firsts) and books == sorted(books, key=int)
+        assert firsts[0] == "il.1.1" and {"il.6.1", "il.9.1", "il.16.1", "il.22.1", "il.24.1"} <= set(firsts) and books == sorted(books, key=int)
         assert not any(a.split(".")[1] != b.split(".")[1] for a, b in (sp["lines"] for sp in s["spans"]))
         # both translations print the lines the edition leaves out; they stand under 9.457, the line before the gap
         gap = next(sp for sp in s["spans"] if sp["lines"][1] == "il.9.457")
         assert "to kill him" in gap["text"] or "to slay him" in gap["text"]
-    for b in ("6", "9", "22", "24"):
+    # the file of the Lang translation lacks passages of book 16; they are put back from the printed page (16.306-351)
+    lang = [sp for s in data["sense"] if s["tr"] == "lang-leaf-myers1883" for sp in s["spans"]]
+    assert any(sp["lines"][0] == "il.16.306" and "man slew man" in sp["text"] for sp in lang)
+    for b in ("6", "9", "16", "22", "24"):
         notes = [n for n in data["notes"] if n["attach"].startswith(f"il.{b}.")]
         assert len(notes) >= 50 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
         assert not any("kirk" in n["id"] for n in notes)    # Kirk's and Hainsworth's commentaries are in copyright and were not used

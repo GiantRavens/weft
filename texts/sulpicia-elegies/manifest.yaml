@@ -1,0 +1,51 @@
+work: sulpicia-elegies
+title: "The Elegies of Sulpicia ([Tibullus] 3.13-18)"
+short_title: Sulpicia, Elegies
+author: "Sulpicia (late first century BC, by the usual dating)"
+language: lat
+lang_name: "Latin of Augustan Rome"
+kind: poetry
+wikipedia: {title: "Sulpicia", match: author}
+prefix: sulp                       # sulp.<poem>.<line>[.<token>]: the poem number is the one in Book 3
+urn: urn:weft:lat:sulpicia.elegies
+unit: section
+section_noun: elegy
+written: {year: -20, display: "c. 20 BC", label: "Rome, in the circle of Messalla, about 20 BC by the usual dating; the poems give no year, and some scholars place them later"}
+status: phase-0
+extent: {is: whole, of: "all six elegies, 40 lines: 3.13 to 3.18 in the books that pass under Tibullus' name, numbered 4.7 to 4.12 in editions that split Book 3"}
+pilot: {sections: ["13", "14", "15", "16", "17", "18"]}
+edition:
+  id: postgate1921
+  name: "J. P. Postgate, Tibullus, in Catullus, Tibullus and Pervigilium Veneris (Loeb Classical Library; London: Heinemann; New York: Putnam; first printed 1913, this printing 1921), pages 332 to 336; read from the page images of the Internet Archive scan and checked against its OCR text"
+  format: weft-edition
+  file: edition.yaml
+  license: "public domain in the United States (published 1913, this printing 1921); Postgate died in 1926; Weft line records CC BY-SA 4.0"
+treebank: null                     # no treebank under an open license was found that covers these poems
+schemes: [classical, ecclesiastical]   # default: the restored pronunciation of Rome in Sulpicia's time
+scheme_labels:
+  classical: "As first written: the restored pronunciation of Rome in the time of Augustus"
+quantities:
+  - pipeline/weft/data/lat_quantities_sulpicia.yaml
+sources_extra:
+- id: postgate1921-ocr
+  name: Catullus, Tibullus and Pervigilium Veneris (Loeb Classical Library, 1921 printing), OCR text of the Internet Archive scan catullustibullus00catu
+  file: sources/postgate1921-ocr.txt
+  url: https://archive.org/download/catullustibullus00catu/catullustibullus00catu_djvu.txt
+  sha256: ce00ff8bc3c8c7ca93838f51c0509e3fccfc28b0c1d37452d83830adce68e3af
+  license: public-domain
+  license_url: https://archive.org/details/catullustibullus00catu
+translations:
+  - id: postgate1921
+    translator: John Percival Postgate
+    year: 1913
+    form: "prose, facing his own Latin text, in Catullus, Tibullus and Pervigilium Veneris (Loeb Classical Library, 1921 printing), pages 333 to 337; typed from the OCR of the Internet Archive scan and read against the page images"
+    license: public-domain
+    license_url: https://archive.org/details/catullustibullus00catu
+sound_confidence: medium
+predicted_gaps:
+  - "no treebank under an open license was found that covers these poems (the LASLA corpus does, under a license that bars commercial use; it was read only as a check): the gloss, lemma and grammar of every word were annotated by one model pass and checked by an independent reviewer pass; no person has read them through; draft"
+  - "one edition is shown, Postgate's. The manuscripts read differently in several places (3.14.6, 3.14.8, 3.15.2, 3.16.5), and the notes name the ones that change the sense; editors also differ at 3.13.8"
+  - "vowel lengths follow Lewis and Short's headwords and the grammar of each ending; the meter confirms the open syllables, and it cannot test a vowel before two consonants"
+  - "the sound rows give each word on its own, so they do not show the endings the verse runs together (elision); the meter row counts them that way"
+  - "the ecclesiastical reading is the later Italianate church tradition, offered for comparison; it is not how Sulpicia's Latin sounded"
+  - "Postgate's English is prose of 1913. It softens the end of 3.13 and guesses at the damaged end of 3.15; the notes say where. His headings for the poems are his, not Sulpicia's"

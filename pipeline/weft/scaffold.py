@@ -253,6 +253,17 @@ def strip_tags(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", HIDDEN.sub("", s or ""))).strip()
 
 
+def photo_license(short_name: str, categories: list[str]) -> str:
+    """The license to record for a Commons file. A photograph of an old object can carry two: the object's,
+    which Commons may give as the file's short name (public domain), and the photograph's own, which shows in
+    the file's categories (CC-BY-4.0). The photograph's is the one to follow. A flat scan of an old print is
+    the exception, for a person to decide: the entry can then be set back to public domain."""
+    if "cc by" in short_name.lower():
+        return short_name
+    own = sorted(f"CC BY{m[1] or ''} {m[2]}" for c in categories if (m := re.match(r"CC-BY(-SA)?-(\d\.\d)", c)))
+    return own[-1] if own else short_name
+
+
 def image(repo: Path, work: str, commons_file: str, caption: str | None = None, alt: str | None = None) -> dict:
     try:
         from PIL import Image
@@ -260,13 +271,14 @@ def image(repo: Path, work: str, commons_file: str, caption: str | None = None, 
         raise SystemExit("weft image needs Pillow: uv pip install -e '.[images]'")
     import io
     title = commons_file if commons_file.startswith("File:") else "File:" + commons_file
-    api = ("https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1920&format=json&titles="
+    api = ("https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo|categories&cllimit=max&iiprop=url|size|extmetadata&iiurlwidth=1920&format=json&titles="
            + urllib.parse.quote(title))
     page = next(iter(fetch_json(api)["query"]["pages"].values()))
     if "imageinfo" not in page:
         raise SystemExit(f"weft image: not found on Commons: {title}")
     ii = page["imageinfo"][0]; em = ii.get("extmetadata", {})
-    lic = strip_tags(em.get("LicenseShortName", {}).get("value", ""))
+    lic = photo_license(strip_tags(em.get("LicenseShortName", {}).get("value", "")),
+                        [c["title"].split(":", 1)[1] for c in page.get("categories", [])])
     if not (lic.lower().startswith("public domain") or lic.lower().startswith("cc0") or lic.lower().startswith("pd") or "cc by" in lic.lower()):
         raise SystemExit(f"weft image: license is {lic!r}; only public domain, CC0 and CC BY / BY-SA images are used")
     url = ii.get("thumburl") if ii.get("width", 0) > 1920 else ii["url"]

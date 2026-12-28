@@ -243,7 +243,8 @@ def age_of(year) -> tuple[str, str]:
 
 def load_illustration(repo: Path, work: str, size: str = "image", private: bool = False) -> dict | None:
     """The work's illustration from art/works/credits.yaml (and, in a private build, first from
-    private/art/credits.yaml), embedded as a data URI so the page stays one file.
+    private/art/credits.yaml), embedded as a data URI so the page stays one file. A page of a divided
+    work has a picture of its own under its address without .html (homer-iliad-24); run falls back to the work's.
     size is "image" (frontispiece) or "thumb" (library row)."""
     import base64
     rec = None
@@ -477,8 +478,8 @@ def run(repo: Path, work: str, private: bool = False) -> Path:
         part = json.loads(json.dumps(page_slice(data, pages, k) if pages else data, ensure_ascii=False))   # a copy: packing must not touch data
         compact_provenance(part)
         part["_curated_missing"] = data.get("_curated_missing")
-        part["_art"], part["_illustration"] = art, ill
         f = out_dir / (pages[k]["file"] if pages else f"{work}.html")
+        part["_art"], part["_illustration"] = art, (load_illustration(repo, f.stem, private=private) if k else None) or ill
         f.write_text(render(part, repo / "site"))
     out = out_dir / f"{work}.html"
     if data["work"].get("stewardship") and not data["work"].get("private_work"):

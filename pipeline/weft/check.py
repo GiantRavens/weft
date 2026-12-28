@@ -45,6 +45,18 @@ def check_about(wd: Path, manifest: dict, bad) -> None:
         bad("about-bad-qid", str(wdat.get("id")))
 
 
+def stray_pictures(repo: Path, work: str, pages: list[dict]) -> list[str]:
+    """Keys in art/works/credits.yaml that name a numbered page of the work (homer-iliad-24) it does not
+    have. The build would never show such a picture, so the check says so."""
+    import re
+    import yaml
+    cp = repo / "art" / "works" / "credits.yaml"
+    keys = (yaml.safe_load(cp.read_text(encoding="utf-8")) or {}) if cp.exists() else {}
+    have = {Path(p["file"]).stem for p in pages}
+    return [k for k in keys if re.fullmatch(re.escape(work) + r"-\d+", k)
+            and k not in have and not (repo / "texts" / k).is_dir()]
+
+
 def run(repo: Path, work: str) -> dict:
     from .paths import work_dir
     import yaml as _yaml
@@ -161,6 +173,8 @@ def run(repo: Path, work: str) -> dict:
                 a, b = sp["lines"]
                 if a in page_of and b in page_of and page_of[a] != page_of[b]:
                     bad("sense-crosses-page", f"{s['tr']} {a}-{b}")
+    for key in stray_pictures(repo, work, pages):
+        bad("picture-no-such-page", f"{key} in art/works/credits.yaml")
     return {"work": work, "lines": len(line_ids), "tokens": ntok,
             "about": (manifest.get("wikipedia") or {}).get("match", "unnamed"),
             "translations": len(data["sense"]), "notes": len(data["notes"]),

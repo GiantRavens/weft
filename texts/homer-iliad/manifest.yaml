@@ -9,13 +9,14 @@ urn: urn:cts:greekLit:tlg0012.tlg001
 unit: line
 written: {year: -725, display: "750–700 BC", label: "composed about 750–700 BC, probably a generation before the Odyssey"}
 status: phase-0
-extent: {is: section, of: "books 1, 6, 9, 22 and 24, whole: 3,168 of the poem's 15,693 lines; the Iliad has 24 books"}
+extent: {is: section, of: "books 1, 6, 9, 16, 22 and 24, whole: 4,035 of the poem's 15,693 lines; the Iliad has 24 books"}
 # the books built: the first under pilot, each further one under also; `weft draft homer-iliad` drafts them all
-pilot: {book: 1, first: 1, last: 611, also: [{book: 6, first: 1, last: 529}, {book: 9, first: 1, last: 713}, {book: 22, first: 1, last: 515}, {book: 24, first: 1, last: 804}]}
+pilot: {book: 1, first: 1, last: 611, also: [{book: 6, first: 1, last: 529}, {book: 9, first: 1, last: 713}, {book: 16, first: 1, last: 867}, {book: 22, first: 1, last: 515}, {book: 24, first: 1, last: 804}]}
 pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
 - {label: "Book 1", first: '1', last: '1'}
 - {label: "Book 6", first: '6', last: '6', number: 6}
 - {label: "Book 9", first: '9', last: '9', number: 9}
+- {label: "Book 16", first: '16', last: '16', number: 16}
 - {label: "Book 22", first: '22', last: '22', number: 22}
 - {label: "Book 24", first: '24', last: '24', number: 24}
 edition:
@@ -62,6 +63,21 @@ translations:
     file: sources/lang-leaf-myers1883.txt
     url: https://www.gutenberg.org/cache/epub/3059/pg3059.txt
     sha256: b3053a57e162b79a0a418ef8bf8f6b8796a834acc668832f38cda804e92ac2a2
+sources_extra:                   # the printed books, read where the files above are damaged in book 16 (see the comment on book 16)
+- id: butler1898-scan
+  name: The Iliad of Homer Rendered into English Prose (Butler, first edition, 1898), scan text, Internet Archive
+  file: sources/butler1898-scan.txt
+  url: https://archive.org/download/cu31924026468417/cu31924026468417_djvu.txt
+  sha256: 8fabf2bb8ba3705b2458547143e529f68993d562fabdf3fb69a388cd6339c7eb
+  license: public domain (published 1898)
+  license_url: https://archive.org/details/cu31924026468417
+- id: lang-leaf-myers1911-scan
+  name: The Iliad of Homer Done into English Prose, revised edition (printing of 1911), scan text, Internet Archive
+  file: sources/lang-leaf-myers1911-scan.txt
+  url: https://archive.org/download/iliadofhomerdone00home/iliadofhomerdone00home_djvu.txt
+  sha256: 5ac7fe3648e1360e2f61f32f71e8cdf5996aaa541208a2bff57ecd26a7146338
+  license: public domain (first published 1883, this printing 1911)
+  license_url: https://archive.org/details/iliadofhomerdone00home
 sound_confidence: medium
 # Book 6, beside the gaps below (kept here as comments: predicted_gaps is copied into each book's run report, and
 # book 1's report stays as published). The text matches the pinned source; the draft reports morph-empty-declinable
@@ -74,6 +90,13 @@ sound_confidence: medium
 # reports line-missing-in-edition 4 (those lines), morph-empty-declinable 32, form-mismatch 3 (9.62, 9.260, 9.386),
 # and metre-no-fit 1 (9.537). The empty tags are filled in curated/book09.yaml, which corrects 293 of the 5,093 parses
 # and rules on 12 scansions: 9.537, and eleven with a verb in -έω or θεῷ, which the scanner agrees with since version 0.2.
+# Book 16, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The draft reports
+# morph-empty-declinable 12, form-mismatch 1 and tb-line-borrow 1. curated/book16.yaml corrects 274 of the 6,096 parses and
+# rules on three scansions: 16.265, and 16.60 and 16.98, where the scanner runs together the εα of ἐάσομεν and ἔασι.
+# The pinned Lang, Leaf and Myers file lacks 14 passages of this book, about 2,600 of its 9,300 words, and has some misprints.
+# They are put back from the page images of the 1911 printing; the head of sense/lang-leaf-myers1883-book16.yaml lists each
+# one with its page. Eight slips in the pinned Butler file are mended from the scan text of the 1898 first edition; a few other
+# words differ from that edition and are kept as the file has them. The other books have not been compared with the print.
 # Book 22, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The draft reports
 # morph-empty-declinable 3 (the numeral δύο, δύω), metre-ambiguous 1 (22.17), tb-line-borrow 1 (22.300-301), count-mismatch 1
 # and no-treebank-word 9: the treebank has nothing for 22.297, so its nine words are supplied. curated/book22.yaml corrects

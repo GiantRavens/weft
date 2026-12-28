@@ -59,7 +59,11 @@ is "done" before that.
    and main subject, which search reads. With `match: none`, write `curated/about.yaml` by hand
    (`docs/schema.md`): a summary in Weft's own words and the subjects a reader would search for.
 10. **Image:** `weft image <work> "File:Name.jpg"` fetches a Commons image, writes the two sizes
-   under `art/works/`, and appends the credits record; the caption and alt text are yours.
+   under `art/works/`, and appends the credits record; the caption and alt text are yours. A page of a
+   work divided into pages can have a picture of its own: run the step with the page's address in place
+   of the work (`weft image homer-iliad-24 ...`). A page without one shows the work's picture, and the
+   library list always does. For a photograph of an old object the step records the
+   photograph's own license (CC BY), not the object's. Read the Commons page all the same.
 11. **Rows:** add the work to the table in `README.md` and to the summary table in
     `docs/languages.md` (and a language section there if the language is new).
 12. **Gate:** `weft check <work>`, `weft build <work>`, `weft build all`, then the suite. Run the
@@ -394,6 +398,8 @@ files elsewhere or lacks, add it to `pipeline/weft/data/grc_lemma_ok.yaml` with 
   every line with the same word twice in a row.
 - A Project Gutenberg translation may be a later reprint, not the first edition (Elton's Saxo is the Norroena
   reprint of 1905, which changes some words); compare it with the first edition's OCR before naming it.
+- A Project Gutenberg text can also lack whole passages (Lang, Leaf and Myers, Iliad 16: about 2,600 of 9,300 words, in
+  14 places). Compare its word count with a scan's before aligning it, and put back what is missing from the page.
 - Parallel annotators diverge on headword spelling (adfirmo and affirmo, se and sui) and on optional UD features
   (Voice on gerundives, NumType, Aspect on sum). Fix these in the convention table before the work starts, and
   harmonize afterwards with one rule per class over every token, not form by form.

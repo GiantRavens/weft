@@ -82,6 +82,7 @@ shows no invitation.
 | | | Li Bai | tang (first), mandarin, cantonese | medium |
 | Sahidic Coptic | `coptic` | Gospel of Mark 1 | sahidic (first), bohairic | medium |
 | Latin | `latin` | Ovid, Res Gestae | classical (first), ecclesiastical | medium |
+| | | Sulpicia, Elegies (about 20 BC) | classical (first), ecclesiastical | medium |
 | | | Letters from Vindolanda (about 100) | classical (approximate for soldiers from the Low Countries in Britain) | medium |
 | | | Passion of Perpetua and Felicity (about 203) | classical (first, as the nearest to Carthage), ecclesiastical | medium |
 | | | Bede, Ecclesiastical History I.15 (731) | classical (first, as Northumbrian book Latin), ecclesiastical | medium |
@@ -101,7 +102,7 @@ shows no invitation.
 | Old Irish | `oldirish` | Pangur Bán | old-irish (only) | low |
 | Middle Welsh | `welsh` | Y Gododdin, Pa gur, Preiddeu Annwn | middle-welsh (only) | low |
 | Old English | `oldenglish` | Beowulf, Cædmon's Hymn | west-saxon (only) | medium |
-| Middle English | `middleenglish` | Chaucer, General Prologue, Miller's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale | london-1390 (only) | medium |
+| Middle English | `middleenglish` | Chaucer, General Prologue, Knight's Tale, Miller's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale | london-1390 (only) | medium |
 | Old Norse | `norse` | Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða, Grettis saga | old-norse (first), modern-icelandic | medium |
 | | | Snorri, Gylfaginning | old-norse (first), modern-icelandic | medium |
 | Old East Slavic | `oldeastslavic` | Primary Chronicle, 859-862 | orv1100 (first), ru | low |
@@ -283,8 +284,9 @@ reports each costed choice as a failure class. `test_hexameter_scanner_matches_h
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
 62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the eight lines marked
 `scanner: no-fit` (Iliad 1.277, 9.537 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344 and 11.249), where two words
-share a syllable, or, in δαέρων at 24.769, two vowels inside one word, which the scanner does not model; and one line
-marked `scanner: wrong` (Iliad 24.762, the same word, whose long α it shortens). A genitive in -εω, told by an accent that stands before
+share a syllable, or, in δαέρων at 24.769, two vowels inside one word, which the scanner does not model; and three
+lines marked `scanner: wrong` (Iliad 24.762, the same word, whose long α it shortens, and Iliad 16.60 and 16.98, where it runs
+together the εα of ἐάσομεν and ἔασι). A genitive in -εω, told by an accent that stands before
 the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
 (ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
 digamma beyond a short list of stems, and lengthening before initial liquids except as a costed option.
@@ -471,6 +473,12 @@ requires it to equal the 11 hand scansions in Ovid's curated/. In a 25-line hand
 quantity table existed, 24 were right; the miss (1.193, Ovid's lengthened -que) is now scanned correctly
 through the table and kept as a hand scansion. Not modeled: lengthening in the arsis as a rule, and Greek
 names absent from Lewis and Short (32 tokens in book 1 stay `quantity-unknown`).
+
+**Elegiac couplets in Latin.** `latin.scan_line(words, "pentameter", ...)` runs the same search against the
+pentameter templates of the Greek scanner: two feet, each a dactyl or two longs, and a long; a word end; then two
+dactyls and a last syllable of either length. A section of a Weft edition that declares `metre: elegiac` is scanned
+as hexameter and pentameter by turns, as in Greek. All 40 lines of Sulpicia fit, from a quantity table that holds
+every form of her text; one line has a hiatus, after the interjection *a* (3.17.3).
 `weft quantities <work>` drafts entries for a new work's unlisted forms: each form's lemma is looked up
 in Lewis and Short (fetched by `weft lexica`), and the vowels its headword marks long are carried onto
 the form's stem. The proposals go to `gen/quantities-proposed.yaml` for review and reach no page until
@@ -482,8 +490,8 @@ ending, and a reviewer adds the endings.
 
 | Id | Label | Used by | What it represents |
 |---|---|---|---|
-| `classical` | Classical: restored pronunciation of Cicero's and Ovid's Rome | first for Ovid, the Res Gestae, the Vindolanda letters (relabeled for the garrison in Britain about 100), the Passion of Perpetua (relabeled for Carthage about 203; its manifest says what the scheme does not capture) and Bede (relabeled for Northumbria about 731); third for Luther; second elsewhere | after W. S. Allen, *Vox Latina*: c and g hard, v as w, ae as ai, length audible |
-| `ecclesiastical` | Ecclesiastical: Italianate church Latin | second for Ovid and the Res Gestae; second of three for Luther | soft c and g before front vowels, v as v, ae as e, length heard only in stress |
+| `classical` | Classical: restored pronunciation of Cicero's and Ovid's Rome | first for Ovid, Sulpicia, the Res Gestae, the Vindolanda letters (relabeled for the garrison in Britain about 100), the Passion of Perpetua (relabeled for Carthage about 203; its manifest says what the scheme does not capture) and Bede (relabeled for Northumbria about 731); third for Luther; second elsewhere | after W. S. Allen, *Vox Latina*: c and g hard, v as w, ae as ai, length audible |
+| `ecclesiastical` | Ecclesiastical: Italianate church Latin | second for Ovid, Sulpicia and the Res Gestae; second of three for Luther | soft c and g before front vowels, v as v, ae as e, length heard only in stress |
 | `anglo-norman` | As first read: Latin in Normandy and Norman England around 1070 (approximate) | Bayeux Tapestry | c before front vowels ts, g and j dʒ, h silent, u as French u, s between vowels z |
 | `danish-medieval` | As first read: Latin in Denmark around 1200 (approximate) | Saxo, Gesta Danorum (Holder 1886) | c before front vowels s, ti before a vowel s (Holder writes ci), g hard, consonantal u and w v, qu kv, h sounded but k in michi, th t, length heard only in stress |
 | `anglo-latin` | Anglo-Latin: as a clerk in England read Latin around 1215 (approximate) | Magna Carta; the Saer de Quincy charters; Henry I's Charter of Liberties (relabeled for 1100) | soft c ts, soft g and j dʒ, h silent, v as v, s between vowels z |
@@ -719,20 +727,20 @@ declared in the edition (`extra: true`) and reported, not flagged.
 
 **Where it is weakest.** Open against close long e and o: readers and handbooks disagree on single
 words, and Chaucer himself rhymes the two now and then (the Prologue has twelve couplets that do
-not rhyme exactly as reconstructed the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not). Whether a final -e was sounded in
+not rhyme exactly as reconstructed, the Knight's Tale 20, the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not). Whether a final -e was sounded in
 a given line is decided by the count, and a line can often be made to scan in two ways. Stress
 inside the line is not checked by the build, only the number of syllables; the Prologue was
-swept once for words whose stress fell off the beat, and nine were left as real inversions; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, and the Nun's Priest's, where ten were left. French words are stressed where the
+swept once for words whose stress fell off the beat, and nine were left as real inversions; the Knight's Tale was swept the same way, and 22 were left; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, and the Nun's Priest's, where ten were left. French words are stressed where the
 rhyme or the count asks (vertú, licóur, coráge), which is a judgment in mid-line. A word not in
 the lexicon is spelled out letter by letter and reported `pron-not-in-lexicon`; the General Prologue,
-the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale and the Nun's Priest's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
+the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale and the Nun's Priest's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
 Chaucer's rhymes on "to thee" suggest, and voiceless elsewhere; the change was under way and a
 reader of 1390 may have said either.
 
 **What a specialist could improve.** The lexicon's long e and o, entry by entry; the 288 hand
-marks in the Prologue's edition the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's and the 277 in the Nun's Priest's; a foot-by-foot scansion in place of the count; a second scheme
-for a later or a northern reading. The lexicon (4,782 spellings) covers the General Prologue, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale and the Nun's Priest's Prologue and Tale only: each new tale
-needs its new words added. A spelling shared by two words (see for the verb and for the sea, dede for deed and for dead, sone for son and for soon) has one
+marks in the Prologue's edition, the 768 in the Knight's Tale, the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's and the 277 in the Nun's Priest's; a foot-by-foot scansion in place of the count; a second scheme
+for a later or a northern reading. The lexicon (6,124 spellings) covers the General Prologue, the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale and the Nun's Priest's Prologue and Tale only: each new tale
+needs its new words added (`tools/chaucer/README.md` says how a tale is made, step by step). A spelling shared by two words (see for the verb and for the sea, dede for deed and for dead, sone for son and for soon) has one
 entry, and the other word is given its sound line by line in the edition.
 
 ## Old Norse

@@ -1,0 +1,114 @@
+# Weft edition of the six elegies of Sulpicia, [Tibullus] 3.13 to 3.18 (4.7 to 4.12 in editions that split Book 3), in the
+# text J. P. Postgate printed in Catullus, Tibullus and Pervigilium Veneris (Loeb Classical Library, 1921 printing), pages
+# 332, 334 and 336. The words were read from the page images of the Internet Archive scan catullustibullus00catu and are
+# checked line by line against its OCR, pinned in the manifest; verify_corrections lists the places where the OCR misreads
+# the page ({ocr: as the file has it, print: as the page has it}). The capitals of each opening word, the footnote marks
+# and the space the printer sets before a colon or question mark are not kept.
+# Sections carry the numbers of Book 3; each title gives the older number and the heading of Postgate's English.
+# n gives a word its own vowel lengths where the same spelling stands for two forms, or the meter shows the other length (tibī in 17.1).
+work: sulpicia-elegies
+joiner: " "
+verify_in: sources/postgate1921-ocr.txt
+verify_corrections:
+  - {ocr: "meis ilium Cytherea", print: "meis illum Cytherea"}   # 13.3
+  - {ocr: "deposuitque sinura.", print: "deposuitque sinum."}   # 13.4
+  - {ocr: "promissa Venus :", print: "promissa Venus:"}   # 13.5, the space before the colon
+  - {ocr: "non babuisse", print: "non habuisse"}   # 13.6
+  - {ocr: "sod peccasse", print: "sed peccasse"}   # 13.9
+  - {ocr: "mihi, Fama,^", print: "mihi, Fama,"}   # 13.2, a footnote mark
+  - {ocr: "Invisvs", print: "Invisus"}   # 14.1, small capitals with V for u
+  - {ocr: "Cerintbo", print: "Cerintho"}   # 14.2
+  - {ocr: "quid est.^", print: "quid est?"}   # 14.3
+  - {ocr: "Arrelino fiigidus", print: "Arretino frigidus"}   # 14.4
+  - {ocr: "amnis agro .'*", print: "amnis agro?"}   # 14.4
+  - {ocr: "Messalla niei studiose, quiescas :", print: "Messalla mei studiose, quiescas:"}   # 14.5
+  - {ocr: "saepe, proj^inque, viae,", print: "saepe, propinque, viae."}   # 14.6
+  - {ocr: "liic animum", print: "hic animum"}   # 14.7
+  - {ocr: "non sin it", print: "non sinit"}   # 14.8
+  - {ocr: "triste puellae ?", print: "triste puellae?"}   # 15.1
+  - {ocr: "natalis^", print: "natalis"}   # 15.3, a footnote mark
+  - {ocr: "nee opinanti", print: "nec opinanti"}   # 15.4
+  - {ocr: "Gratvm", print: "Gratum"}   # 16.1, small capitals with V for u
+  - {ocr: "Sulpicia :", print: "Sulpicia:"}   # 16.4
+  - {ocr: "quibus ilia", print: "quibus illa"}   # 16.5
+  - {ocr: "EsTNE", print: "Estne"}   # 17.1, small capitals
+  - {ocr: "fessa calor.'*", print: "fessa calor?"}   # 17.2
+  - {ocr: "pectore*ferre mala ?", print: "pectore ferre mala?"}   # 17.6
+sections:
+  - id: "13"
+    title: "3.13 (4.7): On her Love"
+    metre: elegiac
+    lines:
+      - tokens:
+          - {t: "Tandem"}
+          - {t: "venit", n: "vēnit"}
+          - {t: "amor,"}
+          - {t: "qualem"}
+          - {t: "texisse"}
+          - {t: "pudori"}
+      - "quam nudasse alicui sit mihi, Fama, magis."
+      - "exorata meis illum Cytherea Camenis"
+      - "attulit in nostrum deposuitque sinum."
+      - "exoluit promissa Venus: mea gaudia narret,"
+      - "dicetur si quis non habuisse sua."
+      - "non ego signatis quicquam mandare tabellis,"
+      - "me legat ut nemo quam meus ante, velim,"
+      - "sed peccasse iuvat, vultus componere famae"
+      - "taedet: cum digno digna fuisse ferar."
+  - id: "14"
+    title: "3.14 (4.8): Before her Birthday"
+    metre: elegiac
+    lines:
+      - "Invisus natalis adest, qui rure molesto"
+      - "et sine Cerintho tristis agendus erit."
+      - "dulcius urbe quid est? an villa sit apta puellae"
+      - "atque Arretino frigidus amnis agro?"
+      - "iam, nimium Messalla mei studiose, quiescas:"
+      - "non tempestivae saepe, propinque, viae."
+      - "hic animum sensusque meos abducta relinquo,"
+      - "arbitrio quam vis non sinit esse meo."
+  - id: "15"
+    title: "3.15 (4.9): The Journey Abandoned"
+    metre: elegiac
+    lines:
+      - "Scis iter ex animo sublatum triste puellae?"
+      - "natali Romae iam licet esse suo."
+      - "omnibus ille dies nobis natalis agatur,"
+      - "qui nec opinanti nunc tibi forte venit."
+  - id: "16"
+    title: "3.16 (4.10): Cerinthus Unfaithful"
+    metre: elegiac
+    lines:
+      - "Gratum est, securus multum quod iam tibi de me"
+      - "permittis, subito ne male inepta cadam."
+      - "sit tibi cura togae potior pressumque quasillo"
+      - "scortum quam Servi filia Sulpicia:"
+      - "solliciti sunt pro nobis, quibus illa doloris"
+      - "ne cedam ignoto maxima causa toro."
+  - id: "17"
+    title: "3.17 (4.11): From her Sick-bed"
+    metre: elegiac
+    lines:
+      - tokens:
+          - {t: "Estne"}
+          - {t: "tibi,", n: "tibī"}
+          - {t: "Cerinthe,"}
+          - {t: "tuae"}
+          - {t: "pia"}
+          - {t: "cura"}
+          - {t: "puellae,"}
+      - "quod mea nunc vexat corpora fessa calor?"
+      - "a ego non aliter tristes evincere morbos"
+      - "optarim, quam te si quoque velle putem."
+      - "at mihi quid prosit morbos evincere, si tu"
+      - "nostra potes lento pectore ferre mala?"
+  - id: "18"
+    title: "3.18 (4.12): An Apology"
+    metre: elegiac
+    lines:
+      - "Ne tibi sim, mea lux, aeque iam fervida cura"
+      - "ac videor paucos ante fuisse dies,"
+      - "si quicquam tota commisi stulta iuventa"
+      - "cuius me fatear paenituisse magis,"
+      - "hesterna quam te solum quod nocte reliqui,"
+      - "ardorem cupiens dissimulare meum."

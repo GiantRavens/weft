@@ -477,7 +477,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     repo = work_dir.parents[1]
     failures: Counter[str] = Counter()
     metre_flags: Counter[str] = Counter()   # licenses the hexameter scanner used
-    metre_kinds: Counter[str] = Counter()   # Greek sections with a declared measure: lines scanned, by measure
+    metre_kinds: Counter[str] = Counter()   # sections with a declared measure: lines scanned, by measure
     qsrc: Counter[str] = Counter()          # Greek: where each token's vowel length came from (pin 17)
     verse_marks: dict = {}                  # a play: spoken verse -> its line_marks
     verse_scans: dict = {}                  # a play: spoken verse -> (its second half or None, the scan's flags)
@@ -1165,9 +1165,16 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                     correption = set(corr)
         else:
             correption = set()
-        if lang == "lat" and m.get("metre") == "hexameter" and toks:
-            # Latin dactylic hexameter: the scan reads each token's lemma and morphology, from the treebank
-            # or, where the overlay sets them, from curated/; the licenses it used are telemetry, as for Greek
+        # Latin: the whole work in hexameters (manifest), or a section of a Weft edition with its own measure,
+        # `elegiac` (hexameter and pentameter by turns), `hexameter` or `pentameter`
+        lat_kind = m.get("metre") if lang == "lat" and m.get("metre") == "hexameter" else None
+        if lang == "lat" and ed_fmt == "weft-edition" and groups[book].get("metre"):
+            lat_kind = groups[book]["metre"]
+            if lat_kind == "elegiac":
+                lat_kind = "hexameter" if n % 2 else "pentameter"
+        if lat_kind and toks:
+            # the scan reads each token's lemma and morphology, from the treebank or, where the overlay sets
+            # them, from curated/; the licenses it used are telemetry, as for Greek
             if lat_overlay is None:
                 lat_overlay, unread = _curated_token_fields(work_dir, ("lemma", "morph", "enclitic"))
                 for f in unread:
@@ -1176,12 +1183,17 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             ltoks = [{**t, **lat_overlay.get(t["id"], {})} for t in toks] if len(words) == len(toks) else []
             if toks and not ltoks:
                 fail("phrase-words-differ-from-tokens", f"{book}.{n} {len(words)} words, {len(toks)} tokens")
-            lx, lflags = latin.scan_hexameter(words, quantities, [t.get("lemma") for t in ltoks],
-                                              [t.get("morph") for t in ltoks], [t.get("enclitic") for t in ltoks])
+            # a form the edition gives its own lengths (vēnit beside venit) is scanned with them
+            own = {unicodedata.normalize("NFC", t["surface"].lower()): t["norm"].lower() for t in ltoks if t.get("norm")}
+            lx, lflags = latin.scan_line(words, lat_kind, {**quantities, **own} if own else quantities,
+                                         [t.get("lemma") for t in ltoks], [t.get("morph") for t in ltoks],
+                                         [t.get("enclitic") for t in ltoks])
             if lx:
                 line_rec["metre"] = lx
+                if ed_fmt == "weft-edition":
+                    metre_kinds[lat_kind] += 1
             for cls, sample in lflags:
-                if cls in ("metre-no-fit", "metre-ambiguous"):
+                if cls in ("metre-no-fit", "metre-ambiguous", "metre-unknown"):
                     fail(cls, f"{book}.{n} {sample}")
                 else:
                     metre_flags[cls] += 1
@@ -1304,6 +1316,9 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         gen["layers"]["metre"] = {"src": f"weft.greek trimeter scanner {greek.TRIMETER_VERSION}: spoken verses only"}
     if lang == "lat" and m.get("metre") == "hexameter":
         gen["layers"]["metre"] = {"src": f"weft.latin hexameter scanner {latin.SCANNER_VERSION}"}
+    if lang == "lat" and metre_kinds:
+        gen["layers"]["metre"] = {"src": f"weft.latin scanner {latin.SCANNER_VERSION}, the measure declared in the edition ("
+                                         + ", ".join(sorted(metre_kinds)) + ")"}
     if lang == "grc":
         gen["layers"]["phrase"] = {"src": f"weft.greek connected speech {greek.CONNECTED_VERSION}"}
     stem = ("inscriptions" if "inscriptions" in (yaml.safe_load((work_dir / m["edition"]["file"]).read_text()) or {}) else "sections") if ed_fmt == "weft-edition" else "lines" if book is None and ed_fmt != "stanza-text" else {"stanza-text": "stanzas", "verse-text": "lines"}.get(ed_fmt) or (

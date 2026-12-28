@@ -1,0 +1,27 @@
+# Settings of one tale, for the scripts in this folder. Copy to tale.yaml in an empty working folder outside the repository.
+# A path is looked for in the repository first, then in the working folder.
+work: chaucer-reeves-tale              # the folder under texts/
+file: reeves-tale                      # the name of the files the assembly writes in curated/ and notes/
+prefix: ct                             # line ids run <prefix>.<section>.<line>
+source: texts/chaucer-reeves-tale/sources/ws-skeat-reeve.txt   # the pinned page of Skeat's text
+start: "<poem>"                        # the verse stands between these two
+end: "</poem>"
+last: 4324                             # the number of the last line
+strip: "\\{\\{Line\\|[^{}]*\\}\\}|\\{\\{anchor\\|[^{}]*\\}\\}|'{2,3}"   # markup inside a line; the edition's verify_strip
+drop: "\\{\\{c\\||^\\s*'''"            # rows that are not verse: titles, rubrics
+margin: "\\{\\{Line\\|(\\d+)\\}\\}"    # how the page marks a line number
+corrections: []                        # Skeat's own later corrections:  {line: 3016, from: "eye", to: "yë"}
+compare:                               # other transcriptions of the same print; letters: true compares letters alone
+  - {name: "Project Gutenberg 22120", file: src/pg22120.txt}
+  - {name: "Internet Archive scan, text layer", file: src/scan.txt, letters: true}
+commentary: src/commentary.txt         # optional: a commentary whose paragraphs open with the line number
+translation:
+  id: tatlock-mackaye1912
+  file: texts/chaucer-reeves-tale/sources/tatlock-mackaye1912.txt
+  start: "_The Prologue of the Reeve’s Tale._"
+  end: "_Here is ended the Reeve’s Tale._"
+  rubric: "Explicit|Sequitur"           # pieces that are headings and render no line
+sections:                              # each with the number of its first line; begin a section at the start of a couplet
+  - {id: rep, first: 3855, title: "The Reeve's Prologue"}
+  - {id: ret, first: 3921, title: "The Reeve's Tale"}
+batch: 60                              # lines in a worksheet; or name the first line of each:  batches: [3855, 3921, 3987]

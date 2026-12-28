@@ -64,3 +64,44 @@ def test_a_numbered_page_keeps_its_address_when_a_book_is_added_before_it():
     assert files([one, five, six], "1", "5", "6") == ["w.html", "w-5.html", "w-6.html"]
     clash = {"work": "w", "pages": [one, five, dict(six, number=5)]}
     assert any("one address" in f for f in build.pages_of(clash, _lines("1", "5", "6"))[1])
+
+
+def test_a_page_shows_its_own_picture_or_the_works(tmp_path):
+    """art/works/credits.yaml keys a page's picture by its address; the other pages and the library row
+    keep the work's, and check reports a picture for a page the work does not have."""
+    import base64
+    from weft import check
+    from test_golden import _link_site
+    for d in ("docs", "pipeline"):
+        (tmp_path / d).symlink_to(REPO / d)
+    _link_site(tmp_path)
+    (tmp_path / "texts").mkdir()
+    (tmp_path / "texts" / "homer-odyssey").symlink_to(REPO / "texts" / "homer-odyssey")
+    art = tmp_path / "art" / "works"
+    art.mkdir(parents=True)
+    rec = {}
+    for key in ("homer-odyssey", "homer-odyssey-9", "homer-odyssey-7"):
+        (art / f"{key}.jpg").write_bytes(key.encode())
+        (art / f"{key}-thumb.jpg").write_bytes(f"{key} thumb".encode())
+        rec[key] = {"image": f"art/works/{key}.jpg", "thumb": f"art/works/{key}-thumb.jpg", "caption": f"Caption of {key}.", "alt": key}
+    (art / "credits.yaml").write_text(yaml.dump(rec))
+    build.run(tmp_path, "homer-odyssey")
+    out = tmp_path / "site" / "build"
+    src = lambda s: f'src="data:image/jpeg;base64,{base64.b64encode(s.encode()).decode()}"'
+    for page, key in (("homer-odyssey", "homer-odyssey"), ("homer-odyssey-9", "homer-odyssey-9"), ("homer-odyssey-11", "homer-odyssey")):
+        html = (out / f"{page}.html").read_text()
+        assert src(key) in html and f"Caption of {key}.<" in html, page
+    assert src("homer-odyssey thumb") in (out / "index.html").read_text()
+    assert not (out / "homer-odyssey-7.html").exists()
+    pages = [{"file": "homer-odyssey.html"}, {"file": "homer-odyssey-9.html"}, {"file": "homer-odyssey-11.html"}]
+    assert check.stray_pictures(tmp_path, "homer-odyssey", pages) == ["homer-odyssey-7"]
+    assert check.stray_pictures(REPO, "homer-odyssey", pages) == []
+
+
+def test_a_photograph_keeps_its_own_license():
+    """An old object is public domain; the photograph of it may not be, and its category says so."""
+    from weft.scaffold import photo_license
+    assert photo_license("Public domain", ["CC-BY-4.0", "Hoby cups"]) == "CC BY 4.0"
+    assert photo_license("Public domain", ["CC-BY-SA-3.0-migrated"]) == "CC BY-SA 3.0"
+    assert photo_license("Public domain", ["PD-old-100"]) == "Public domain"
+    assert photo_license("CC BY-SA 4.0", ["CC-BY-SA-3.0"]) == "CC BY-SA 4.0"
