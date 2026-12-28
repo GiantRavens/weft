@@ -51,7 +51,7 @@ def test_draft_is_deterministic_and_matches_committed_gen():
         report = draft.run(WORK)
         after = (WORK / "gen/book01.yaml").read_text()
         assert before == after, "draft output changed: review the diff, then commit the new gen"
-        assert report["counts"] == {"lines": 444 + 566 + 573 + 640 + 453 + 501, "tokens": 3175 + 4041 + 4145 + 4533 + 3256 + 3555}   # books 1, 9 to 12 and 22, whole
+        assert report["counts"] == {"lines": 444 + 566 + 573 + 640 + 453 + 501 + 371, "tokens": 3175 + 4041 + 4145 + 4533 + 3256 + 3555 + 2683}   # books 1, 9 to 12, 22 and 23, whole
         assert report["shift_left"] == []
 
 
@@ -2120,7 +2120,7 @@ def test_odyssey_books_one_and_nine():
     assert len(b1) == 444 and len(b9) == 566 and b9[365]["id"] == "od.9.366"
     assert b9[365]["text"] == "Οὖτις ἐμοί γʼ ὄνομα· Οὖτιν δέ με κικλήσκουσι"        # Nobody is my name
     data = assemble(WORK)
-    assert len(data["lines"]) == 444 + 566 + 573 + 640 + 453 + 501 and r["tokens"] == 3175 + 4041 + 4145 + 4533 + 3256 + 3555
+    assert len(data["lines"]) == 444 + 566 + 573 + 640 + 453 + 501 + 371 and r["tokens"] == 3175 + 4041 + 4145 + 4533 + 3256 + 3555 + 2683
     by = {l["id"]: l for l in data["lines"]}
     # every word of book 9 has a gloss, a lemma and a whole tag, also in 9.521-535 and 9.566, which the treebank lacks
     for l in data["lines"][444:]:
@@ -2141,7 +2141,8 @@ def test_odyssey_books_one_and_nine():
     assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
         ("Book 1", "homer-odyssey.html", ["1"]), ("Book 9", "homer-odyssey-9.html", ["9"]),
         ("Book 10", "homer-odyssey-10.html", ["10"]), ("Book 11", "homer-odyssey-11.html", ["11"]),
-        ("Book 12", "homer-odyssey-12.html", ["12"]), ("Book 22", "homer-odyssey-22.html", ["22"])]
+        ("Book 12", "homer-odyssey-12.html", ["12"]), ("Book 22", "homer-odyssey-22.html", ["22"]),
+        ("Book 23", "homer-odyssey-23.html", ["23"])]
     assert sorted(s["tr"] for s in data["sense"]) == ["butcher-lang1879", "butler1900"]
     for s in data["sense"]:
         books = [sp["lines"][0].split(".")[1] for sp in s["spans"]]
@@ -2276,6 +2277,37 @@ def test_odyssey_book_twenty_two():
     assert "he has only lately grown up, and his mother" in text["butler1900"]  # the file lacked "up"
     notes = [n for n in data["notes"] if n["attach"].startswith("od.22.")]
     assert len(notes) >= 30 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
+
+
+def test_odyssey_book_twenty_three():
+    """Odyssey 23, Penelope and the bed, whole on its own page: 371 lines numbered to 372, every word glossed and
+    parsed (372 too, whose words the treebank lacks), both translations under every line."""
+    from weft.build import assemble
+    m = yaml.safe_load((WORK / "manifest.yaml").read_text())
+    assert {"book": 23, "first": 1, "last": 372} in m["pilot"]["also"]
+    data = assemble(WORK)
+    b23 = [l for l in data["lines"] if l["id"].startswith("od.23.")]
+    nums = [n for n in range(1, 373) if n != 49]                 # the edition leaves out a line and skips the number 49
+    assert [l["id"] for l in b23] == [f"od.23.{n}" for n in nums]
+    by = {l["id"]: l for l in b23}
+    assert by["od.23.296"]["text"] == "ἀσπάσιοι λέκτροιο παλαιοῦ θεσμὸν ἵκοντο·"      # where two ancient scholars put the end
+    for l in b23:
+        for t in l["tokens"]:
+            assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
+    assert by["od.23.372"]["tokens"][-1]["lemma"] == "πόλις"
+    # Penelope's word for the bed test, and the name she gives Troy
+    assert [t["lemma"] for t in by["od.23.181"]["tokens"] if t["gloss"] == "making-trial"] == ["πειράω"]
+    assert by["od.23.19"]["tokens"][2]["gloss"] == "Evil-Ilios"
+    for s in data["sense"]:
+        spans = [sp for sp in s["spans"] if sp["lines"][0].startswith("od.23.")]
+        n = [i for sp in spans for i in range(int(sp["lines"][0].split(".")[2]), int(sp["lines"][1].split(".")[2]) + 1) if i != 49]
+        assert n == nums, s["tr"]
+        assert not any(c.isdigit() for sp in spans for c in sp["text"])        # no printed footnote numbers
+    text = {s["tr"]: " ".join(sp["text"] for sp in s["spans"]) for s in data["sense"]}
+    assert "Ulysses had had enough both of his wife and of repose" in text["butler1900"]      # the file lacked "enough"
+    notes = [n for n in data["notes"] if n["attach"].startswith("od.23.")]
+    assert len(notes) >= 25 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
+    assert any(n["attach"].startswith("od.23.296") for n in notes)
 
 
 def test_treebank_lines_read_past_a_sentence_with_no_citation(tmp_path):

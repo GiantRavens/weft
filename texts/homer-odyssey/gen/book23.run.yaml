@@ -1,0 +1,73 @@
+run:
+  weft: 0.1.0
+  book: 23
+  lines: 1-372
+counts:
+  lines: 371
+  tokens: 2683
+failures:
+  line-missing-in-edition: 1
+  form-mismatch: 5
+  morph-empty-declinable: 5
+  tb-line-borrow: 2
+  metre-ambiguous: 1
+  count-mismatch: 1
+  no-treebank-word: 5
+metre_licences:
+  metre-dichronon-long: 40
+  metre-synizesis-assumed: 1
+  metre-lengthening-before-liquid: 4
+  metre-lengthening-final-consonant: 12
+quantity_sources:
+  unmarked: 1232
+  none-needed: 1337
+  lexicon: 111
+  table: 3
+phrase_links:
+  elision: 290
+  proclitic: 100
+  enclitic: 145
+  correption: 128
+samples:
+  line-missing-in-edition:
+  - '23.49'
+  form-mismatch:
+  - 23.1 ὑπερῷʼ|ὑπερῷ̓
+  - 23.82 μάλα|μὰλα
+  - 23.96 ὀνόμαζε|ὀνόμαξε
+  - 23.283 γήρα’|γήρας
+  - 23.364 ὑπερῷʼ|ὑπερῷ̓
+  morph-empty-declinable:
+  - 23.27 ὡς (---------)
+  - 23.36 ὡς (---------)
+  - 23.98 τίφθʼ (p--------)
+  - 23.143 ὁ (l--------)
+  - 23.233 ὡς (---------)
+  tb-line-borrow:
+  - 23.106 3 word(s) from line 107
+  - 23.174 3 word(s) from line 175
+  metre-ambiguous:
+  - 23.269 —◡◡|—◡◡|—◡◡|——|—◡◡|—× or —◡◡|—◡◡|—◡◡|—◡◡|——|—×
+  count-mismatch:
+  - 23.372 5vs0
+  no-treebank-word:
+  - 23.372 νυκτὶ
+  - 23.372 κατακρύψασα
+  - 23.372 θοῶς
+  - 23.372 ἐξῆγε
+  - 23.372 πόληος
+failure_rate:
+  line-missing-in-edition: 0.0
+  form-mismatch: 0.002
+  morph-empty-declinable: 0.002
+  tb-line-borrow: 0.001
+  metre-ambiguous: 0.0
+  count-mismatch: 0.0
+  no-treebank-word: 0.002
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology

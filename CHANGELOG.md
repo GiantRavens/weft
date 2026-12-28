@@ -9,6 +9,33 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Odyssey book 23, Penelope and the bed
+
+The Odyssey now has a seventh whole book: book 23, all 371 lines, beside books 1, 9 to 12 and 22. The suitors are dead, and the
+old nurse runs upstairs to tell Penelope that her husband is home. Penelope does not believe it. She sits across the fire from him
+and tests him with a secret that nobody else but one maid knows: he built their bed on the rooted trunk of an olive tree. Every
+word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and
+Lang of 1879 stand under the lines.
+
+Forty-two notes explain what a first reading trips on. They say why Penelope is right to be careful, how the nurse knew the scar, why
+Odysseus orders music and dancing right after the killing, how the bed was made, and how a comparison that
+starts with a shipwrecked swimmer turns out to be about her. One tells of line 296, where two scholars of ancient Alexandria put the
+end of the poem, and of what they may have meant. When Odysseus tells her his travels, the notes point to the books of the
+library that hold each part. A note that states a fact from outside the passage names its source.
+
+Book 23 has its own page. The other books keep their addresses and their text is unchanged; the bar above the text leads from one
+book to the next. The picture at the top is a clay plaque of about 460 to 450 BC in the Metropolitan Museum of Art: Odysseus, dressed
+as a beggar, takes Penelope by the arm. The caption says where the artist departs from the poem.
+
+The lines are numbered to 372, because the edition leaves out one line that several manuscripts lack. Both translators have it, and
+a note says what it is. We compared both translation files with scans of the printed books. No passage was missing, and two
+wrong or missing words in Butler's are mended.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 144 of its 2,683 readings corrected or supplied in this
+book and the reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an
+independent reviewer pass, and no person has yet read it through. To try it, open the Odyssey, choose Book 23, and go to line 177
+for the test of the bed, line 233 for the swimmer, or line 310 for the travels told in order.
+
 ### Writing on the walls of Pompeii
 
 Sixty graffiti and painted notices from Pompeii are now in the library. They were written on the plaster of the town before

@@ -310,8 +310,8 @@ reports each costed choice as a failure class. `test_hexameter_scanner_matches_h
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
 62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the thirteen lines marked
 `scanner: no-fit` (Iliad 1.277, 9.537, 18.458 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116 and 12.399), where two words
-share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and six
-lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 16.60, 16.98, 18.112 and 18.282 and Odyssey 10.349,
+share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and seven
+lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 16.60, 16.98, 18.112 and 18.282 and Odyssey 10.349 and 23.21,
 where it runs together the εα of ἐάσομεν, ἔασι and ἐάσει). A genitive in -εω, told by an accent that stands before
 the ε (Πηληϊάδεω), always counts its -εω as one syllable. Any other ε before a vowel counts as two
 (ἐρέω, θεῷ), or as one at a cost when nothing cheaper fits (εἰδέω at Iliad 1.515, χρυσέῳ at 1.15). Not modeled:
