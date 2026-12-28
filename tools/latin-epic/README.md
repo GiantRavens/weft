@@ -11,34 +11,48 @@ place. Run every script from this folder with `uv run --project ../.. python SCR
 ## What differs from book 1
 
 **Treebank.** Book 1 has a whole treebank, in four files of the Harrington Trees (CC BY-SA 4.0). For other books that
-collection has only selections, seen on 2026-12-28 in the same commit: 2.40-56, 201-249, 268-297 and 559-620; 4.160-218, 259-361 and 659-705;
-6.295-332, 384-425, 450-476 and 847-901. Name each file under `treebank.parts` with its lines. A line that no part covers is reported
-as `no-treebank-line`, and its lemmas and tags are written by the annotator.
+collection has only selections, seen on 2026-12-28 in the same commit: 2.40-56 (file 4577), 201-249 (4578), 268-297 (4600) and 559-620 (4601);
+4.160-218, 259-361 and 659-705; 6.295-332, 384-425, 450-476 and 847-901. Name each file under `treebank.parts` with its lines, and open it to
+see that it holds them. The run file counts the lines that no part covers (`lines_without_treebank`). They are not failures, but every word in
+them needs a lemma and a tag from the annotator, and one without them is reported as `no-treebank-word`. The worksheet offers a first guess
+for such a word, from the same form elsewhere in the library, marked `GUESS`. A guess takes the commonest reading of the form and is often wrong
+for *qui*, *hoc*, *quae* and the like: read each as if it were empty.
 
 **Text.** The Perseus file holds all twelve books. It has slips, and so has the book it was made from: the file and the page images of
 Greenough's edition (Internet Archive, `bucolicaaeneisge00virguoft`) must be read side by side, and each difference goes under
-`edition.corrections`. In book 1 that gave seventeen.
+`edition.corrections`. In book 1 that gave seventeen, in book 2 eleven. `text_diff.py 2` lists where the file differs from the scan texts of Greenough and
+Hirtzel, in words and in stops. Most rows are misreadings of the scan, so look at the page: its image is
+`https://archive.org/download/bucolicaaeneisge00virguoft/page/nLEAF_w1200.jpg`, where the leaf is the printed page and 21 (page 59, where book 2
+begins, is n80). The file may hold what book 1 did not: a `<note>` inside a line, which is left out, a `<choice>` of two spellings, of which the
+printed one is taken, and a passage of several lines in brackets, which gets one pair (2.567-588).
 
 **Vowel lengths.** Each book has its own table. A form that an earlier book has with the same lengths is left out of the new one, so
 the manifest lists the tables in order.
 
 ## Steps
 
-1. **Manifest.** Under `also:` add `{book: 2, first: 1, last: 804}`, add a page (`number: 2`), the treebank parts, the corrections, and the new
-   table under `quantities:`. Create the table as an empty file. Run `uv run weft draft virgil-aeneid`: this writes `gen/book02.yaml`. The only failures should be
-   `quantity-unknown` and the treebank's. Declare a word that the treebank spells or splits otherwise under `treebank.differences`.
+1. **Manifest.** Under `pilot.also` add `{book: 2, first: 1, last: 804}`, and put the book into `extent`. Add a page (`number: 2`), the treebank parts, the
+   corrections, the half-lines and the lines that run on (`line_metres`), and the new table under `quantities:`. Create the table as an empty file. Run
+   `uv run weft draft virgil-aeneid`: this writes `gen/book02.yaml`, and `gen/book01.yaml` must not change. The failures should be `quantity-unknown`,
+   `metre-ambiguous`, `no-treebank-word` and a few `form-mismatch`, and all go when step 8 has written the words. Declare a word that the
+   treebank spells or splits otherwise under `treebank.differences`.
 2. **Worksheets.** `mkws.py 2` cuts the book into batches of about 55 lines at sentence ends. `ws/bNN.txt` is for reading and `spec/bNN.txt` is
-   for filling in. The lengths in it are a proposal from Lewis and Short, the library's other tables, the endings and the verse.
+   for filling in. The lengths in it are a proposal from Lewis and Short, the library's other tables, the endings and the verse. A spec that exists is
+   not written over: after a change to the text move the old ones aside first.
 3. **Credits.** Copy `by.yaml` from book 1's folder and make it say who did what for this book.
 4. **Annotation.** One pass fills in the batches by `words.md`. `check_spec.py 2 b01` must say OK: every word has a gloss, a headword, a
    whole tag and its lengths, and every line scans, or has a row that says which licence it takes.
 5. **Review.** A second pass, which has not seen the first one's reasoning, reads every row against the Latin and corrects in place.
 6. **Translations.** `tr_units.py 2` cuts Mackail and Williams into units and compares each with a scan of the printed book. Look at each difference in
-   `tr/*.diff.txt` on the page and put slips right in `tr/<name>.fix.yaml`. Write `al/<name>.all.txt` (`1-4 = E1-E5`), have a second pass review
+   `tr/*.diff.txt` on the page and put slips right in `tr/<name>.fix.yaml`. The Williams file had 37 in book 2: a capital I for l, a word
+   misread, a first word of a line lost, a comma where the page has an apostrophe (*Pallas, grace*). Do this before the alignment: a comma ends a unit, so a later
+   fix renumbers the units. Its page images are at `neidofvirgil00virg_0`, where the leaf is the page and 35. Mackail prints three
+   points where Virgil left a line unfinished; they stay. His italics are `_marks_` in the file, and the script drops them. Write `al/<name>.all.txt` (`1-4 = E1-E5`), have a second pass review
    it, and check it with `build_sense.py 2 --check`.
 7. **Notes.** Write `notes/*.txt` by `notes.md`, with the source open. A second pass checks each fact against its source.
 8. **Build.** `finish.py 2` writes `curated/`, `notes/`, `sense/` and the table, then drafts, checks and builds the work, and runs `sensors.py`. Read every row of
-   `audit/sensors.txt` and settle it. `rows.py 2 WORD` shows a word wherever it stands, and `setrows.py 2 FILE` applies a list of fixes.
+   `audit/sensors.txt` and settle it. S13 lists each form that an earlier book reads otherwise: keep the difference only where the sense differs, and if
+   the earlier book is the one that is wrong, put that right in a commit of its own. `rows.py 2 WORD` shows a word wherever it stands, and `setrows.py 2 FILE` applies a list of fixes.
 9. **Audit.** `mkaudit.py 2` writes samples for readers who correct nothing and only count what is wrong and what is doubtful. When two errors are of one
    kind, look for that kind in the whole book, and add a sensor for it.
 10. **The rest.** The picture, `weft about`, the README row, `docs/languages.md`, a test and the changelog, as for any work.
@@ -56,10 +70,23 @@ the manifest lists the tables in order.
   the very line.
 - **Names of peoples** need one rule from the first batch on, or every batch makes its own.
 
+## What book 2 taught
+
+- **Lewis and Short quotes many lines.** S15 lists a word that the dictionary quotes from its own line under another headword, as *Hesperiam*
+  (2.781) under *Hesperius*. The sense it gives there counts too: *iamdudum* at 2.103 is "at once".
+- **One spelling can have two lengths.** The table holds one form for each spelling, so *oris* "shores" once took the short *i* of
+  *oris* "of the mouth" (1.1). After the draft, run `uv run python tools/latin-epic/endings.py virgil-aeneid`: it compares the ending
+  of every noun, adjective and pronoun with its case and number. Give the odd word its own entry, `"aen.2.171.7": "mōnstrīs"`.
+  Then read each line the scanner lengthened: *mora* that must be long is "mulberries", and *venit* with a long e is the perfect. A
+  short u in *fugit* makes it present, whatever the treebank says.
+- **One phrase, one treatment.** The audit's doubtful rows were mostly a word glossed in two ways in different batches. Read S6 and S13 with that in mind.
+- **Lines the treebank leaves out** had no more wrong words than the lines it covers, once each guess was read as if it were empty.
+
 ## The scripts
 
 | Script | What it does |
 |---|---|
+| `text_diff.py BOOK` | the Latin file against the scans of the printed editions |
 | `mkws.py BOOK` | batches, worksheets and empty specs |
 | `lengths.py` | proposes the vowel lengths of a form (used by `mkws.py`) |
 | `lookup.py` | Lewis and Short, the poem, the library's Latin works, and any source put in the work folder's `ref/` |

@@ -65,13 +65,22 @@ def edition_lines(xml_path: Path, book: int, first: int, last: int, spec: dict |
                        rend="merge"> goes on with the speech before it, on the next line or after "he said".
                        An inner speech takes single marks.
     dashes: apart      set every dash off with a space on both sides, so that a dash between two words parts them
-    show_deleted: true print a line the editor holds not to be the poet's (<del>) in square brackets
+    show_deleted: true print a line the editor holds not to be the poet's (<del>) in square brackets, and a run
+                       of such lines in one pair
     corrections        [{at, file, print, page}]: the words `file` of line `at` are printed `print` on that page;
-                       one that does not stand exactly once in its line is reported in `probs`"""
+                       one that does not stand exactly once in its line is reported in `probs`
+
+    A <note> inside a line is left out, and of a <choice> the printed spelling (<orig>) is taken."""
     spec = spec or {}
     root = ET.parse(xml_path).getroot()
     for div in root.iter(f"{TEI}div"):
         if (div.get("subtype") or "").lower() == "book" and div.get("n") == str(book):
+            for note in [x for l in div.iter(f"{TEI}l") for x in l.iter(f"{TEI}note")]:    # the file's remark to its reader is not the poem's text
+                note.text, note[:] = None, []
+            for ch in div.iter(f"{TEI}choice"):              # one word in two spellings: the printed one, not the regularized
+                if ch.find(f"{TEI}orig") is not None:
+                    for x in ch.findall(f"{TEI}reg"):
+                        x.text = None
             if spec.get("quotes"):
                 inside = {id(y) for x in div.iter(f"{TEI}q") for y in x.iter(f"{TEI}q") if y is not x}
                 for level, (left, right) in ((False, "“”"), (True, "‘’")):
@@ -86,8 +95,14 @@ def edition_lines(xml_path: Path, book: int, first: int, last: int, spec: dict |
                             else:
                                 end.tail = (end.tail or "").rstrip() + right
             if spec.get("show_deleted"):
-                for d in div.iter(f"{TEI}del"):
-                    d.text, d.tail = "[" + (d.text or ""), "]" + (d.tail or "")
+                ls = [(l, [x for x in l if x.tag == f"{TEI}del"]) for l in div.iter(f"{TEI}l")]
+                whole = [len(ds) == 1 and len(l) == 1 and not (l.text or "").strip() and not (ds[0].tail or "").strip() for l, ds in ls]
+                for k, (l, ds) in enumerate(ls):
+                    for d in ds:
+                        if not (whole[k] and k and whole[k - 1]):              # a passage of several lines has one pair of brackets
+                            d.text = "[" + (d.text or "")
+                        if not (whole[k] and k + 1 < len(ls) and whole[k + 1]):
+                            d.tail = "]" + (d.tail or "")
             out = {}
             for l in div.iter(f"{TEI}l"):
                 n = int(l.get("n"))
@@ -627,8 +642,11 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                     verse_ids.add((str(g["id"]), i))
                 # {text, speaker, ref}: plain text that names who begins to speak here (a dialogue inside a
                 # prose work) or the place in the standard citation (Stephanus 17b) that begins in the line
-                elif isinstance(ln, dict) and "tokens" in ln and ln.get("verse"):
-                    verse_ids.add((str(g["id"]), i))      # {verse: true, tokens: [...]}: a verse given token by token
+                elif isinstance(ln, dict) and "tokens" in ln and (ln.get("verse") or ln.get("ref")):
+                    if ln.get("verse"):
+                        verse_ids.add((str(g["id"]), i))  # {verse: true, tokens: [...]}: a verse given token by token
+                    if ln.get("ref"):                     # {ref: "103-104", tokens: [...]}: its place in the manuscript
+                        line_marks_ed[(str(g["id"]), i)] = {"ref": str(ln["ref"])}
                 elif isinstance(ln, dict) and "text" in ln:
                     g["lines"][i - _first(g)] = ln["text"]
                     line_marks_ed[(str(g["id"]), i)] = {k: str(ln[k]) for k in ("speaker", "ref") if ln.get(k)}
@@ -866,6 +884,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     tb_extra = {str(d["before"]): d for d in (m.get("treebank") or {}).get("extra") or []}
     tb_extra_used: set = set()
     by_hand: set = set()         # tokens that take no treebank word by declaration
+    uncovered = 0                # lines outside every part of a treebank in parts
+    lemma_set = {k for k, v in _curated_token_fields(work_dir, ("lemma", "morph"))[0].items() if len(v) == 2} if (m.get("treebank") or {}).get("parts") else set()
     # a tag the treebank left empty is a gap only until curated/ fills it
     morph_set = set(_curated_token_fields(work_dir, ("morph",))[0]) if tb_fmt in ("agdt-stream", "ldt-stream") else set()
     # Greek vowel lengths go by the lemma and tag as corrected in curated/ (μέχρι ἄν is not ἐάν), else the treebank's
@@ -942,6 +962,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             conllu_pairs = [{"lemma": r["lemma"], "postag": r["postag"], "ref": r["ref"]} for r in verses[n]]
         if ed_fmt == "conllu" and not verse_line:
             surfaces, puncts, conllu_pairs, leads = treebank.conllu_tokens(sents[n]["rows"], sents[n]["sent_id"])
+        inner_quotes = isinstance(m.get("edition"), dict) and bool(m["edition"].get("quotes"))
         for t in raw:
             ml = LEAD.search(t)
             lead = ml.group(1) if ml else ""
@@ -949,7 +970,9 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             if lang == "ang" and len(t) > 1 and t[0] == "'":   # a quotation inside a speech; Wēn' (elision) keeps its mark
                 lead, t = lead + "'", t[1:]
             leads.append(lead or None)
-            mq = re.search(r"[,.;:!?]+'[\"”]?$", t) if lang == "ang" else None
+            if inner_quotes and t.startswith("‘"):             # an inner speech, marked by edition.quotes
+                leads[-1], t = lead + "‘", t[1:]
+            mq = re.search(r"[,.;:!?]+'[\"”]?$", t) if lang == "ang" else re.search(r"[,.;:!?]*’[,.;:!?”]*$", t) if inner_quotes else None
             if mq:                                  # the close of an inner quotation goes with the punctuation
                 puncts.append(mq.group(0)); surfaces.append(t[:mq.start()]); continue
             mt = TRAIL.search(t)
@@ -1001,6 +1024,12 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                 fl.append(f"tb-token-count: line {n}: {len(tb_toks) - j} treebank tokens left over")
         elif tb_fmt == "ldt-stream" and not treebank.stream_covers(stream, book, n):
             pairs, fl = [None] * len(surfaces), [f"no-treebank-line:{book}.{n}"]
+            if m["treebank"].get("parts"):
+                # the manifest says which lines each part holds, so a line outside them is no surprise: it is counted, and its
+                # words need their lemma and tag from curated/ (a word without them is still a failure, below)
+                fl = []
+                uncovered += 1
+                by_hand |= {f"{lid(book, n)}.{k + 1}" for k in range(len(surfaces))} & lemma_set
         elif tb_fmt == "ldt-stream":
             # treebank.differences, as below: where the treebank spells a word otherwise it is matched under that
             # spelling; with take: false the treebank's words there (one or more) are passed over
@@ -1414,7 +1443,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
         if n in verse_scans or any(n in rest for rest, _ in verse_scans.values()):
             verse_marks[n] = line_marks
 
-    for k in sorted(set(tb_diffs) - tb_diffs_used):
+    for k in sorted(k for k in set(tb_diffs) - tb_diffs_used if tb_fmt != "ldt-stream" or k.startswith(f"{prefix}.{book}.")):   # one poem's list serves every book
         fail("treebank-difference-unused", k)
     for k in sorted(set(tb_extra) - tb_extra_used):
         fail("treebank-extra-unused", k)
@@ -1516,6 +1545,7 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
                                           else {"book": book, "lines": f"{first}-{last}"})},
         "counts": {"lines": len(lines), "tokens": ntok},
         "failures": dict(failures),
+        **({"lines_without_treebank": uncovered} if uncovered else {}),      # as the manifest's treebank.parts say
         **({"metre_licences": dict(metre_flags)} if metre_flags else {}),
         **({"metre_lines": dict(metre_kinds)} if metre_kinds else {}),
         **({"sensors_skipped": sensors_skipped} if sensors_skipped else {}),

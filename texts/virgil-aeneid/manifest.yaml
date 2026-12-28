@@ -9,11 +9,12 @@ urn: urn:cts:latinLit:phi0690.phi003
 unit: line
 written: {year: -19, display: "29-19 BC", label: "written in about the last eleven years of Virgil's life and left without his last corrections when he died in 19 BC"}   # the library sorts by year
 status: phase-0
-extent: {is: section, of: "book 1, whole: 756 lines, from the storm to Dido's banquet; the Aeneid has 12 books"}
-# the books built: the first under pilot; a later book goes under also: [{book: 2, first: 1, last: 804}] and gets a page below (tools/latin-epic)
-pilot: {book: 1, first: 1, last: 756}
+extent: {is: section, of: "books 1 and 2, whole: 1,560 lines, from the storm to the fall of Troy; the Aeneid has 12 books"}
+# the books built: the first under pilot, each later one under pilot.also; each has a page below (tools/latin-epic)
+pilot: {book: 1, first: 1, last: 756, also: [{book: 2, first: 1, last: 804}]}
 pages:                           # one page per book; a section is a book, named by its number; `number` fixes a later page's address
 - {label: "Book 1", first: '1', last: '1'}
+- {label: "Book 2", first: '2', last: '2', number: 2}
 edition:
   id: perseus-lat2
   name: "Perseus perseus-lat2 (J. B. Greenough, Bucolics, Aeneid, and Georgics of Vergil, Boston: Ginn, 1881)"
@@ -25,7 +26,7 @@ edition:
   terms: https://github.com/PerseusDL/canonical-latinLit#license
   quotes: true                   # the file tags speeches and leaves out the marks; Greenough prints single ones, shown here double
   dashes: apart                  # his dashes stand between spaces
-  show_deleted: true             # the two lines he brackets (1.426, 1.711)
+  show_deleted: true             # the lines he brackets (1.426, 1.711, 2.76, 2.567-588, 2.775)
   # the file against page images of the print (Internet Archive, bucolicaaeneisge00virguoft, printing of 1883); page is the printed page
   corrections:
   - {at: "1.40", file: "Argivum", print: "Argivom", page: 37}
@@ -46,9 +47,21 @@ edition:
   - {at: "1.754", file: "insidias”,", print: "insidias,”", page: 58}
   # the book itself is wrong here: with ita the line does not scan and celerans has no object; Conington (1863) and Hirtzel (1900) have iter
   - {at: "1.656", file: "ita ad", print: "iter ad", page: "55, a misprint, put right from Hirtzel 1900"}
+  # book 2; 2.319 the book prints Orthryades, a slip (it has Othryadae at 2.336), and the file's Othryades stands
+  - {at: "2.103", file: "poenas,", print: "poenas;", page: 62}
+  - {at: "2.124", file: "flagitat;", print: "flagitat:", page: 63}
+  - {at: "2.280", file: "Compellare", print: "compellare", page: 67}
+  - {at: "2.522", file: "eget,", print: "eget;", page: 74}
+  - {at: "2.535", file: "scelere”,", print: "scelere,”", page: 75}
+  - {at: "2.581", file: "Priamus, Troia", print: "Priamus? Troia", page: 76}
+  - {at: "2.609", file: "fumum.", print: "fumum,", page: 77}
+  - {at: "2.733", file: "prospiciens;", print: "prospiciens,", page: 81}
+  - {at: "2.733", file: "propinquant.”", print: "propinquant.", page: 81}
+  - {at: "2.734", file: "“Ardentis", print: "Ardentis", page: 81}
+  - {at: "2.775", file: "dictis :", print: "dictis:", page: 82}
 treebank:
   id: harrington-trees
-  name: "Harrington Trees, Tufts University Treebanked Commentaries: Aeneid, Book 1 (J. Matthew Harrington, Elizabeth A. Andrews, L. Bryce Bancroft, Brian Clark, Jeanna Cook, Michal H. Sagal), doi 10.5281/zenodo.4465073"
+  name: "Harrington Trees, Tufts University Treebanked Commentaries: Aeneid, Book 1 (J. Matthew Harrington, Elizabeth A. Andrews, L. Bryce Bancroft, Brian Clark, Jeanna Cook, Michal H. Sagal), and selections of book 2 (J. Matthew Harrington, Elizabeth A. Andrews, L. Bryce Bancroft, Michal H. Sagal), doi 10.5281/zenodo.4465073"
   format: ldt-stream             # no word is cited to its line: the words are matched to the edition in order
   license: CC BY-SA 4.0
   license_url: https://creativecommons.org/licenses/by-sa/4.0/
@@ -82,6 +95,35 @@ treebank:
     file: sources/harrington-7424.tb.xml
     url: https://raw.githubusercontent.com/perseids-publications/harrington-trees/bef859dc41fd5e62104a6752d979770035468fd2/public/xml/CITE_TREEBANK_XML/perseus/lattb/7424/lattb.7424.1.tb.xml
     sha256: 62b415bce7491daabc3dfd819587daea363c090dcd17fcff11d75a7fff33e5c7
+  # book 2: the collection has these selections, 158 of its 804 lines; the other lines have no treebank
+  - id: "4577"
+    book: 2
+    first: 40
+    last: 56
+    file: sources/harrington-4577.tb.xml
+    url: https://raw.githubusercontent.com/perseids-publications/harrington-trees/bef859dc41fd5e62104a6752d979770035468fd2/public/xml/CITE_TREEBANK_XML/perseus/lattb/4577/lattb.4577.1.tb.xml
+    sha256: 2af2fa3a5048217aeb7d3a59b2bd3a358b89a2ab7e9f39a2f4ec608332ca3782
+  - id: "4578"
+    book: 2
+    first: 201
+    last: 249
+    file: sources/harrington-4578.tb.xml
+    url: https://raw.githubusercontent.com/perseids-publications/harrington-trees/bef859dc41fd5e62104a6752d979770035468fd2/public/xml/CITE_TREEBANK_XML/perseus/lattb/4578/lattb.4578.1.tb.xml
+    sha256: 4e0f984c7e175940a963a58a4e0a6343dd6895f275da45501f76a7fa73d36767
+  - id: "4600"
+    book: 2
+    first: 268
+    last: 297
+    file: sources/harrington-4600.tb.xml
+    url: https://raw.githubusercontent.com/perseids-publications/harrington-trees/bef859dc41fd5e62104a6752d979770035468fd2/public/xml/CITE_TREEBANK_XML/perseus/lattb/4600/lattb.4600.1.tb.xml
+    sha256: 3eb9580a88e911d5f87ae3eb76e1b9965c6c6bdbc30148033b6452a194d35b53
+  - id: "4601"
+    book: 2
+    first: 559
+    last: 620
+    file: sources/harrington-4601.tb.xml
+    url: https://raw.githubusercontent.com/perseids-publications/harrington-trees/bef859dc41fd5e62104a6752d979770035468fd2/public/xml/CITE_TREEBANK_XML/perseus/lattb/4601/lattb.4601.1.tb.xml
+    sha256: 3c4a19a9f51286b772f538d06e96e2232b077ed5a2047176e3cc407d5747e61a
   differences:                   # where the treebank's words are not the edition's; take: false, its parse is not used
   - {at: aen.1.25.1, treebank: "ne -c- -dum", take: false, why: "one word, split in three"}
   - {at: aen.1.40.1, treebank: "Argivum", why: "spelling"}
@@ -97,9 +139,11 @@ treebank:
   - {at: aen.1.540.5, treebank: "harenae", why: "spelling"}
   - {at: aen.1.549.1, treebank: "paeniteat", why: "spelling"}
   - {at: aen.1.656.3, treebank: "ita", take: false, why: "the misprint ita, left without a parse"}
+  - {at: aen.2.223.1, treebank: "qualis", why: "the other spelling of the accusative plural, parsed there as a nominative singular"}
 schemes: [classical, ecclesiastical]   # see pipeline/weft/latin.py
 quantities:                      # every form of the text is here, so the work needs no other table
   - pipeline/weft/data/lat_quantities_aeneid-1.yaml
+  - pipeline/weft/data/lat_quantities_aeneid-2.yaml
 metre: hexameter                 # meter row generated by the scanner in latin.py
 line_metres:                     # the lines that are not one whole hexameter
   "1.332": hexameter~            # runs on: the last vowel of locorumque is elided before erramus
@@ -107,6 +151,17 @@ line_metres:                     # the lines that are not one whole hexameter
   "1.534": hexameter-part        # half-line
   "1.560": hexameter-part        # half-line
   "1.636": hexameter-part        # half-line
+  "2.66": hexameter-part         # half-line
+  "2.233": hexameter-part        # half-line
+  "2.346": hexameter-part        # half-line
+  "2.468": hexameter-part        # half-line
+  "2.614": hexameter-part        # half-line
+  "2.623": hexameter-part        # half-line
+  "2.640": hexameter-part        # half-line
+  "2.720": hexameter-part        # half-line
+  "2.745": hexameter~            # runs on: deorumque / aut
+  "2.767": hexameter-part        # half-line
+  "2.787": hexameter-part        # half-line
 translations:
   - id: mackail1885
     translator: J. W. Mackail
@@ -157,13 +212,14 @@ sources_extra:                   # the printed books, as scan text, used to chec
   license_url: https://archive.org/details/neidofvirgil00virg_0
 sound_confidence: medium
 predicted_gaps:
-  - "treebank has no per-word line cites; stream alignment against the edition. Fourteen words where its text is not the edition's are declared under treebank.differences"
+  - "treebank has no per-word line cites; stream alignment against the edition. Fifteen words where its text is not the edition's are declared under treebank.differences"
+  - "book 2: the treebank has only selections, 158 of the 804 lines (40-56, 201-249, 268-297, 559-620); the lemmas and tags of the other 646 lines were made for this edition by one model pass and checked by an independent reviewer pass"
   - "the treebank is the work of students and their teachers; its lemmas and tags were read word by word against Lewis and Short and changed where wrong, each change with its reason in curated/"
   - "gloss, corrections to the treebank, vowel lengths, notes and the alignment of the translations were made by one model pass and checked by an independent reviewer pass; no person has yet read them through"
   - "the four lines Ille ego qui quondam, which the ancient life of Virgil and Servius give as an opening before line 1, are not in Greenough's text and are not shown; a note on line 1 tells of them"
-  - "disputed lines are shown where the edition has them: 426 and 711, which Greenough brackets, 367-368 and 755-756, which some editors have doubted, and 479-482 in the order of the manuscripts"
+  - "disputed lines are shown where the edition has them: 1.426, 1.711, 2.76, 2.567-588 and 2.775, which Greenough brackets, 1.367-368 and 1.755-756, which some editors have doubted, and 1.479-482 in the order of the manuscripts"
   - "Greenough's spelling is kept (Argivom, volgus, arenis, poeniteat, hiemps, Lybiae); the file does not carry his diaereses (Deïopea, Simoïs, aënis, Troïa), and they are not restored: the sound row and the meter show the syllables"
-  - "1.290 the book prints accipes, which does not scan, and the file has accipies, as other editions do; 1.656 the book and the file have ita, a misprint for iter"
+  - "1.290 the book prints accipes, which does not scan, and the file has accipies, as other editions do; 1.656 the book and the file have ita, a misprint for iter; 2.319 the book prints Orthryades, a slip, and the file has Othryades"
   - "vowels before two consonants cannot be tested by the meter; their lengths follow the usual teaching and are in places disputed"
   - "classical is the restored pronunciation of Virgil's own time; the ecclesiastical reading is the later Italianate church tradition, offered for comparison"
-  - "Mackail and Williams each leave out a few words of the Latin (Mackail 93, 276-277, 470; Williams 222, 274, 277, 448-449, 697-698); the lines stay in the span they belong to"
+  - "Mackail and Williams each leave out a few words of the Latin (book 1: Mackail 93, 276-277, 470; Williams 222, 274, 277, 448-449, 697-698; book 2: Mackail 76, a line Greenough brackets, and Williams a few words of 167-168, 288, 455 and 765); the lines stay in the span they belong to"

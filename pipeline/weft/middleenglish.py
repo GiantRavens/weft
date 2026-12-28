@@ -1,8 +1,8 @@
 """Middle English sound layer (weft.middleenglish): Chaucer's London English, about 1390, and Norfolk English of 1477.
 
-Scope. Eleven works use the first scheme so far: the General Prologue, the Knight's Tale, the Miller's, the Reeve's and the Cook's
+Scope. Thirteen works use the first scheme so far: the General Prologue, the Knight's Tale, the Miller's, the Reeve's and the Cook's
 Prologues and Tales, the Wife of Bath's Prologue and Tale,
-the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Franklin's Prologue and Tale, the Merchant's Prologue, Tale and Epilogue, and the Clerk's Prologue and Tale of the Canterbury Tales, in Skeat's text. That scheme, `london-1390`, is the pronunciation scholars reconstruct for educated London
+the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Franklin's Prologue and Tale, the Merchant's Prologue, Tale and Epilogue, the Clerk's Prologue and Tale, the Friar's Prologue and Tale, and the Summoner's Prologue and Tale of the Canterbury Tales, in Skeat's text. That scheme, `london-1390`, is the pronunciation scholars reconstruct for educated London
 speech in Chaucer's last years, before the Great Vowel Shift. It is approximate. What it assumes:
 
 - Long vowels keep their older, continental values: the i of ryde is [iː] (as in machine), the ou

@@ -9,6 +9,93 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Chaucer: the Summoner's Tale, and the whole of Fragment III
+
+The library now has the Summoner's Tale, whole, with its prologue: 630 lines. It is the answer to the Friar's Tale. A friar in Yorkshire
+goes from house to house, begging, and preaches a long sermon against anger to a sick man who has given him money before. The sick man
+is now angry himself, and he promises the friar a gift to be shared out equally among all his brothers. With the Wife of Bath's Prologue
+and Tale and the Friar's, readers now have the whole of Fragment III of the Canterbury Tales, 2,294 lines, in Chaucer's order.
+
+The tale is coarse, and the translation of 1912 hides it. It leaves out the gift, the squire's answer and the end of the story, 84 lines
+in two gaps and 15 more without a mark, and softens the prologue, in which twenty thousand friars live in the devil's arse. For all these places Weft gives a plain
+translation of its own, marked as editorial. The glosses say what Chaucer says.
+
+There are 117 notes. They tell what friars were and what people complained of, what a trental was, how the friar explains the Bible to suit
+himself, where the three stories in his sermon come from, and how the gift can be divided with a cartwheel. Some readers see a picture of
+Christ and his apostles in that wheel, and a note says who and why. A note that states a fact from outside the poem names its source.
+
+The text is Walter Skeat's of 1894, and four readings in the copy we used were put right from the printed pages and from Skeat's own
+corrections. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has
+yet read it through. The picture is the Summoner himself, from the margin of the Ellesmere manuscript. To try it, open the Summoner's Tale
+at line 1765, where the friar comes into the sick man's house and moves the cat.
+
+### Chaucer: the Friar's Tale, a summoner who swears brotherhood with a devil
+
+The library now has another of the Canterbury Tales, the Friar's, whole, with its prologue: 400 lines. A summoner calls people before a
+church court and takes money to leave them alone. He is on his way to rob an old widow when he meets a yeoman in green, and he swears to
+be the man's brother before he asks who he is. The yeoman says that he is a devil from hell. Every word has its sound, a gloss, its
+dictionary form and its grammar.
+
+The tale turns on a question: does a curse count if it is not meant? A carter curses his horses and does not mean it. The widow curses
+the summoner, and does. The notes point out the places where the answer is being prepared. They also explain what a summoner did, what
+the archdeacon's court was, why friars and summoners were rivals, what devils were thought to be able to do, and where the story comes
+from. There are 98 notes, and a note that states a fact from outside the poem names its source.
+
+The prose translation of 1912 stands under the lines. It leaves out one line, softens a few others and changes the names of three saints.
+For those places Weft gives a plain translation of its own, marked as editorial.
+
+The text is Walter Skeat's of 1894, and two slips in the copy we used were put right from the printed pages. The annotation is a draft:
+it was made by one model pass and checked by an independent reviewer pass, and no person has yet read it through. The picture is the
+Friar himself, from the margin of the Ellesmere manuscript. To try it, open the Friar's Tale at line 1539, where the cart is stuck in
+the mud.
+
+### Vowel lengths corrected in Ovid and Virgil
+
+Fifty-two words in Ovid's Metamorphoses book 1 and Virgil's Aeneid book 1 now have the right long and short vowels. The last word of
+the Aeneid's first line, *oris*, "from the shores", now reads OH-rees, where it read OH-ris. Most of the others are in Ovid, where
+each spelling had been given one sound, so that *unda*, "a wave", and *undā*, "by a wave", sounded alike. The word *frustra*, "in
+vain", also has its long u. One word changed its meaning a little: at Metamorphoses 1.232 the short u of *fugit* shows that Lycaon
+"flees" in the present tense, where the page said "fled". A new check compares each noun, adjective and participle ending with the
+word's grammar before a book is published. To see the change, read the respelling under the last word of the Aeneid's first line.
+
+### The Man Weary of Life: four songs from Egypt, about 1850 BC
+
+The library now has the four songs of the Egyptian work called the Man Weary of Life, or the Dispute of a Man with His Ba. A man in
+despair talks with his own ba, the part of a person that lives on after death. In the songs he says that his name has become hateful,
+that he has nobody left to speak to, that death seems to him like getting well or coming home, and that the dead stand near the sun
+god. The ba answers him. It asks him to put his lament aside and to hold fast to life, and that answer is on the page too.
+
+The songs come from the only known copy, a papyrus in Berlin whose beginning is lost. All four are here whole, 99 verses in 33 stanzas,
+and every stanza of a song opens with the same line. The debate before the songs is not included. Every word has its sound, a gloss,
+its dictionary form and its grammar, and the hieroglyphs stand above it unless the scribe left the word out. Adolf Erman's translation
+in Aylward M. Blackman's English of 1927 stands under the songs, with the German of the Berlin dictionary project, the Thesaurus
+Linguae Aegyptiae. The notes explain what a ba is, what the pictures of myrrh, the lotus, the sail and the road home mean, and why
+readers disagree about whether the man wants to die or fears it.
+
+The sound is the same guess as in the Tale of Sinuhe, because Egyptian writing leaves out the vowels. The annotation was made by one
+model pass and checked by an independent reviewer pass, and no person has yet read it through. To try it, open the library and search
+for Weary, or go to the third song.
+
+### Aeneid book 2: the fall of Troy, as Aeneas tells it
+
+The second book of Virgil's Aeneid is now in the library, all 804 lines, on a page of its own. Aeneas tells Queen Dido how his city fell. The Greeks
+leave a wooden horse on the shore, a liar called Sinon talks the Trojans into taking it inside, and serpents from the sea kill the
+priest who warned them. In the night the horse is opened. Aeneas fights, sees King Priam killed at an altar, and then carries his old father
+out of the burning city with his small son at his side. His wife Creusa is lost on the way.
+
+Every word has its sound, a gloss, its dictionary form and its grammar, and every line shows its meter. The translations are the two that book 1
+has, by J. W. Mackail (1885) and Theodore C. Williams (1910). The book has 127 notes. They say what Homer already tells of the horse, what
+ancient writers told of Laocoon and of Priam's death, and where Virgil answers the Iliad and the Odyssey. A note that states a fact from outside the poem names its source.
+
+Lines 567 to 588, in which Aeneas finds Helen hiding and thinks of killing her, stand in brackets. The oldest manuscripts do not have them,
+and we know them because the ancient commentator Servius quotes them. The notes say what he reports and how later editors have judged. Ten
+lines of the book stop short, because Virgil died before he had finished the poem.
+
+For this book the open treebank that gave book 1 its grammar has only 158 lines. The grammar of the other 646 lines was made for this edition. The
+annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has yet read it through. The
+picture is an Athenian jar of about 510 BC on which Aeneas carries his father. To try it, open the Aeneid, choose Book 2, and go to line 707, where he
+asks his father to climb on his shoulders.
+
 ### The whole of Odyssey book 19, Penelope and the beggar
 
 The Odyssey now has a tenth whole book: book 19, all 604 lines. It is the night before the contest of the bow. Odysseus sits in his own

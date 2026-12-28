@@ -1,0 +1,66 @@
+work: man-weary-of-life
+title: The Man Weary of Life, his four songs
+author: Unknown author; written in Egypt in the Twelfth Dynasty
+language: egy
+lang_name: Middle Egyptian
+kind: poetry
+wikipedia: {title: "Dispute Between a Man and His Ba", match: work}
+prefix: mw                       # mw.<section>.<verse>[.<token>]
+urn: urn:weft:egy:man-weary-of-life   # Weft-local identifier
+unit: section
+section_noun: part
+written: {year: -1850, display: "c. 1850 BC", label: "the one papyrus is dated by its handwriting to about the middle of the Twelfth Dynasty (German Wikipedia) or to the reign of Amenemhat III (Wikipedia, after J. P. Allen); it is a copy, so the work itself is somewhat older"}
+status: phase-0
+extent: {is: excerpt, of: "lines 85 to 155 of papyrus Berlin P 3024: the man's four songs, whole, the ba's last answer and the scribe's closing line. The debate before them, lines 1 to 84, is not included, and the beginning of the work is lost apart from fragments"}
+pilot: {sections: [reply, name, today, death, yonder, ba]}
+edition:
+  id: tla-2018
+  name: "Thesaurus Linguae Aegyptiae, text XZIG534KFVGODK6N7G5RP7SSDE (pBerlin P 3024 and pAmherst 3; ed. Peter Dils), from the TLA database excerpt of January 2018 as distributed in the AES corpus (Simon D. Schweitzer), checked verbatim by `weft draft` and read by a model pass beside the text and transliteration in Adolf Erman, Gespräch eines Lebensmüden mit seiner Seele (Berlin, 1896), pages 50-77, on page images"
+  format: weft-edition
+  file: edition.yaml
+  license: "TLA data CC BY-SA 4.0 (Berlin-Brandenburgische Akademie der Wissenschaften and Sächsische Akademie der Wissenschaften zu Leipzig); Weft vocalization and sound CC BY-SA 4.0"
+treebank:
+  id: tla-2018
+  name: "Thesaurus Linguae Aegyptiae, database excerpt of January 2018 (urn:nbn:de:kobv:b4-opus4-29190), literary subcorpus (sawlit) in the AES JSON of S. D. Schweitzer: lemma, part of speech, morphological features and Gardiner sign codes, read by weft.egyptian"
+  format: keyed
+  key: tla
+  file: sources/aes_sawlit.json
+  url: "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawlit.json"
+  sha256: b3d5eb695584be976b9981392eb4e149d13f447f677cf445b5a954898bc82ef4
+  license: "CC BY-SA 4.0 (AES README: All files CC-BY-SA 4.0; the underlying TLA excerpt is published under CC BY-SA 4.0)"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+schemes: [middle-egyptian, egyptological]   # default = reconstructed Middle Egyptian (conjectural word by word)
+sound_confidence: low
+translations:
+  - id: erman1927
+    translator: Aylward M. Blackman, after Adolf Erman
+    year: 1927
+    partial: true       # the scribe's closing line, which the book does not print, has no English
+    form: "English, in Adolf Erman, The Literature of the Ancient Egyptians, translated by Aylward M. Blackman (London, Methuen, 1927), pages 89-92: the four songs in verse, the ba's answer in prose"
+    license: "public domain in the United States (first published in London in 1927, so its 95-year term ended with 2022); Erman died in 1937 and Blackman in 1956, so in countries that count 70 years from the author's death the English is in copyright until the end of 2026"
+    license_url: https://archive.org/details/literatureofanci0000adol_d8q3
+    file: sources/erman1927.txt
+    url: "https://archive.org/download/literatureofanci0000adol_d8q3/literatureofanci0000adol_d8q3_djvu.txt"
+    sha256: 50bed125bad3bf057f72c1ad7677a65efea4c3bd73e93ce3fc76288e7fd41ed8
+  - id: tla-dils
+    translator: Peter Dils, Thesaurus Linguae Aegyptiae (German)
+    year: 2018
+    form: "German, sentence by sentence, from the TLA database excerpt of January 2018"
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/
+    file: sources/aes_sawlit.json
+    url: "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawlit.json"
+    sha256: b3d5eb695584be976b9981392eb4e149d13f447f677cf445b5a954898bc82ef4
+predicted_gaps:
+  - "the papyrus is written in hieratic, the cursive script; the hieroglyph row is the modern transcription into hieroglyphs that the TLA records, in a line, without the grouping of signs. It shows the signs the scribe wrote, slips included, except where a gap below says otherwise"
+  - "14 words have no hieroglyphs because the scribe left them out, or wrote another word, and the TLA's editor supplied them; five of them are the whole refrain of the third stanza of the second song (today.7). Each says so in its provenance"
+  - "the TLA writes two strokes with the code 2, which has no Unicode sign, and it is left out of the hieroglyph row (sign-not-in-unicode, today.6 and today.18); the variant G51A is shown as its base sign G51 (sign-variant-shown-as-base, name.11 and name.12)"
+  - "the TLA's reading differs from Erman's of 1896 in places: the second mk of the first song (read here as 'because of you'), the criminal or the sick man (today.20), the trodden road or the road of rain (death.11), the expedition or the warship (death.12), and the place of a word added between lines 141 and 142 (death.18). Notes say so where it changes the sense"
+  - "at today.20 and death.11 the TLA prints only its corrected word; what the scribe wrote is described in the note and does not stand in the hieroglyph row"
+  - "in the first song and the first four stanzas of the third the TLA's signs differ from Erman's hieroglyphs of 1896 in five more places: he prints a repeated jw before the repeated =f (name.21), an extra m before 'today' (death.1), one r where the TLA has two (name.15), no bird in the verb 'to fish' (name.12), and another sign in the word for suffering (death.3). The row follows the TLA. The other songs were not compared sign by sign"
+  - "no reconstruction for most words: Egyptian vowels are unknown, and Weft vocalizes only words that texts/sinuhe vocalizes from their Coptic descendants, and the suffixes =f, =s and =k as bare consonants; the rest fall back to the Egyptological convention in the first scheme, flagged per token"
+  - "the sound scheme is the Old Egyptian one with z read as s. It does not show j weakening to a glottal stop or the loss of final t and r"
+  - "Blackman's English prints dots or dashes where Erman left a word untranslated, and leaves out the ba's sentence on the offering and on holding fast to life (ba.4 and ba.5). The TLA's German has it"
+  - "no published English translation stands under the scribe's closing line (ba.10), which Blackman does not print"
+  - "the TLA 2018 excerpt predates later TLA revisions of this text; readings may differ from the current TLA website"
+  - "the study of the lost beginning (Escolano-Poveda 2017) was known here only from its abstract and from Wikipedia"

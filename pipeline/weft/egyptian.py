@@ -100,6 +100,16 @@ def tla_index(rel: str) -> dict[str, tuple[str, dict]]:
     return _TLA[rel]
 
 
+_ORDER: dict[str, dict[str, int]] = {}
+
+
+def _tla_order(rel: str) -> dict[str, int]:
+    """token id -> its place in the TLA file, which gives the sentences and words of a text in order."""
+    if rel not in _ORDER:
+        _ORDER[rel] = {tid: i for i, tid in enumerate(tla_index(rel))}
+    return _ORDER[rel]
+
+
 UPOS = {"verb": "VERB", "substantive": "NOUN", "entity_name": "PROPN", "pronoun": "PRON",
         "preposition": "ADP", "particle": "PART", "adjective": "ADJ", "epitheton_title": "NOUN",
         "adverb": "ADV", "numeral": "NUM", "interjection": "INTJ"}
@@ -270,8 +280,10 @@ def token_fields(surface: str, et: dict, group: dict, tb_row: dict | None = None
 
 
 def line_checks(text: str, etoks: list[dict], edition: dict) -> list[tuple[str, str]]:
-    """Sensor: one Weft line is one column of the wall; every token must come from that column. The TLA
-    file is the one the manifest names (treebank.file)."""
+    """Sensor: one Weft line is one column of the wall or one line of the papyrus; every token must come
+    from it. An edition set out in verses (`line_unit: verse`) crosses the lines of the papyrus, so there the
+    tokens of a verse must instead follow one another in the TLA file, with none skipped. The TLA file is the
+    one the manifest names (treebank.file)."""
     from .paths import work_dir
     import yaml
     wd = work_dir(REPO, edition["work"])
@@ -279,7 +291,12 @@ def line_checks(text: str, etoks: list[dict], edition: dict) -> list[tuple[str, 
     if not tb.get("file"):
         return []
     idx = tla_index(str(wd / tb["file"]))
-    cols = {idx[et["tla"]][1].get("lineCount", "").strip() for et in etoks if et.get("tla") in idx}
+    ids = [et["tla"] for et in etoks if et.get("tla") in idx]
+    if edition.get("line_unit") == "verse":
+        order = _tla_order(str(wd / tb["file"]))
+        at = [order[i] for i in ids]
+        return [("verse-not-continuous", text[:30])] if any(b != a + 1 for a, b in zip(at, at[1:])) else []
+    cols = {idx[i][1].get("lineCount", "").strip() for i in ids}
     return [("column-split", f"{text[:30]}: {sorted(cols)}")] if len(cols) > 1 else []
 
 

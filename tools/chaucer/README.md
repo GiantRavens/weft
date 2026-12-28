@@ -45,7 +45,8 @@ pin the page and the translation by revision and hash (`docs/building.md`, steps
 Give `compare.py` a second transcription, such as Project Gutenberg eBook 22120, and the text layer of a scan from the Internet
 Archive. Most of what the scan reports is misread type. For the rest, open the image of the printed page and read it: the page
 decides, not the number of copies that agree. Two transcriptions can share a slip, in a letter or in a stop: the Reeve's Tale had
-one of each. So look at the stops in the scan as well, line by line, which `letters: true` passes over.
+one of each. The Friar's and the Summoner's Tales had "shall" for the printed "shalt" in three places, in both
+copies: search the lines for "thou shall" and "thou" with other verbs, and read the page. So look at the stops in the scan as well, line by line, which `letters: true` passes over.
 `letters: true` also takes i, j and l as one letter, so it cannot show "Justin" where Skeat prints "Iustin", or "fill" where he prints
 "ful": both stood in the Merchant's Tale. `compare.py` lists every word with a j for that reason. For the rest, read the words that
 `worksheets.py` finds new, and look up on the page each one that does not suit its sentence.

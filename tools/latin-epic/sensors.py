@@ -3,6 +3,7 @@ error, not one error: read every row it prints and settle it."""
 from llib import *
 from check_spec import parse
 from weft import lexica
+from weft.build import assemble
 LS = next(lexica.CACHE.glob("lat.ls.perseus-eng2.xml")).read_text(errors="ignore"); key = lambda x: x.lower().replace("v", "u").replace("j", "i"); AT = collections.defaultdict(list)
 for m in re.finditer(r'<(entryFree|div2)\b[^>]*?\bkey="([^"]*?)\d*"', LS): AT[key(m[2])].append(m)
 entries = lambda lem: [" ".join(re.sub(r"<[^>]+>", "", LS[m.start():LS.find(f"</{m[1]}>", m.start())]).split()) for m in AT.get(key(lem), [])]
@@ -69,3 +70,41 @@ for r in rows:
     if re.match(r"(e|pro|intro)(gr|sp|st|sc)", r["q"]) and r["lem"] not in ("sum",): show(r)
 head("S12", "reasons, by class"); cls = collections.Counter(re.sub(r"\W+", " ", r["why"].lower()).strip()[:28] for r in rows if r["why"])
 print(f"  {sum(cls.values())} changes with a reason, of {len(rows)} words: " + "; ".join(f"{k} {v}" for k, v in cls.most_common(25)))
+head("S13", "read otherwise in an earlier book of this work: the same form with a new headword, lengths or gloss, a headword with a new part of speech or gender")
+SEEN = collections.defaultdict(lambda: collections.defaultdict(list)); table = {}
+for f in sorted((REPO / "pipeline/weft/data").glob(table_path(work, 0).name.replace("-0.", "-*."))):
+    if int(f.stem.rsplit("-", 1)[1]) < book: table.update(load(f))
+for l in assemble(wdir(work))["lines"]:
+    if int(l["id"].split(".")[1]) >= book: continue
+    for t in l["tokens"]:
+        s, lem, tag, at = nfc(t["surface"].lower()), t.get("lemma") or "", t.get("morph") or "-" * 9, t["id"].split(".", 1)[1]
+        for k, v in ((("lemma", bare(s)), lem), (("lengths", s, lem, tag), table.get(t["id"], table.get(s))), (("gloss", s, lem, tag), t.get("gloss")), (("part of speech", lem), tag[0]), (("gender", lem) if tag[0] == "n" else None, tag[6])):
+            if k: SEEN[k][v].append(at)
+for name, key_of, val in (("lemma", lambda r: ("lemma", bare(r["s"])), lambda r: r["lem"]), ("lengths", lambda r: ("lengths", nfc(r["s"].lower()), r["lem"], r["tag"]), lambda r: r["q"]),
+                          ("part of speech", lambda r: ("part of speech", r["lem"]), lambda r: r["tag"][0]), ("gender", lambda r: ("gender", r["lem"]) if r["tag"][0] == "n" else None, lambda r: r["tag"][6]),
+                          ("gloss", lambda r: ("gloss", nfc(r["s"].lower()), r["lem"], r["tag"]), lambda r: r["gl"])):
+    print(f"  -- {name}"); g = collections.defaultdict(list)
+    for r in rows:
+        old = SEEN.get(key_of(r))
+        if old and val(r) not in old: g[(r["s"].lower(), r["lem"], r["tag"], val(r), "; ".join(f"{v} ({', '.join(i[:3])})" for v, i in old.items()))].append(r["id"])
+    for (s, lem, tag, v, old), ids in sorted(g.items()): print(f"  {s} [{lem} {tag}]: {v} {', '.join(ids[:6])} | earlier: {old}")
+head("S14", "mihi, tibi, sibi, ubi, ibi: the scanner takes either length of the last i without a word, but this verse allows only the other one")
+from check_spec import unquiet
+from weft import latin
+latin._AMBI_I = set(); man = manifest(work)
+def clean(ln, i, v):
+    q = ln[i]["q"]; b = [(r["s"], q[:-1] + v if k == i else r["q"], r["lem"], r["tag"]) for k, r in enumerate(ln)]
+    m, f = scan(ln[0]["text"], b, lid=ln[0]["id"].rsplit(".", 1)[0], man=man); return m is not None and not unquiet(f)
+for ln in lines:
+    for i, r in enumerate(ln):
+        if bare(r["s"]) in ("mihi", "tibi", "sibi", "ubi", "ibi") and not clean(ln, i, r["q"][-1]) and clean(ln, i, "ī" if r["q"][-1] == "i" else "i"): show(r, "the other length")
+head("S15", "Lewis and Short quotes this very line under another headword than the word's own (entry | the words quoted)")
+sp = lambda s: bare(s).replace("v", "u").replace("j", "i"); urn = man["urn"].split(":")[-1]
+by = {int(l[0]["id"].split(".")[1]): l for l in lines}
+for m in re.finditer(r'<(entryFree|div2)\b[^>]*?\bkey="([^"]+?)\d*"', LS):
+    e = LS[m.end():LS.find(f"</{m[1]}>", m.end())]; k = sp(m[2].replace("^", "").replace("_", "").replace("-", ""))
+    for c in re.finditer(rf'<bibl n="[^"]*{urn}[^"]*:{book}:(\d+)', e):
+        ln = by.get(int(c[1])); q = re.sub(r"<[^>]+>", "", e[max(0, e.rfind("</bibl>", 0, c.start())):c.start()])[-320:]
+        if not ln or any(sp(r["lem"]) == k for r in ln): continue
+        hit = [r for r in ln if sp(r["s"])[:3] == k[:3] and sp(r["s"]) in [sp(w) for w in re.findall(r"\w+", q)]]
+        if hit: show(hit[0], f"entry {m[2]} | {' '.join(q.split())[-90:]}")

@@ -28,8 +28,8 @@ One row in `notes/<your file>.txt`, three fields:
 - A summary of a later book of this poem: open the lines (`lookup.py text 6.791 6.807`) or Mackail's translation in the pinned file `texts/virgil-aeneid/sources/`.
 - The scans of old books are machine read. If a word in one looks wrong, do not quote it.
 - Quote no modern translation or commentary. A short quotation from a public-domain book is fine, with its name.
-- A pointer to the library: `The Iliad in this library has the passage` only when `lookup.py lib` shows it: Iliad 1, 6, 9, 16, 18, 22, 24 and Odyssey 1, 9 to 12, 21 to 23
-  are built, and the Res Gestae of Augustus, Ovid's Metamorphoses 1, Catullus.
+- A pointer to the library: `The Iliad in this library has the passage` only when `lookup.py lib` shows it: Iliad 1, 3, 6, 9, 16, 18, 22, 24 and Odyssey 1, 9 to 12, 21 to 24
+  are built (look in `texts/homer-*/gen` for later ones), and the Res Gestae of Augustus, Ovid's Metamorphoses 1, Catullus.
 
 ## What needs a note
 

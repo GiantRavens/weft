@@ -7,6 +7,8 @@ spells out, where the lengths come from, and how the library's other Latin works
 never overwritten. What the script settles before a person or a model reads a word:
   lemma      homograph numbers off, j written i, nec and its kin under their own headword, a name given its capital
   tag        an empty place written `_` read as `-`; tot, fas, septem and the like given their part of speech
+  guesses    a line that no treebank covers takes the lemma and tag that the same form has most often in this poem, or else in
+             Ovid, Catullus and Sulpicia. The worksheet marks each one GUESS, with the number of readings the form has there
   lengths    lengths.py proposes; then the line is scanned, and a vowel the verse needs long (or short) is changed when
              one change in one word makes the line scan with no licence. Such a word is marked `verse` in the worksheet."""
 import itertools
@@ -76,7 +78,7 @@ def settle(ln, rows, m, work, book):
 if __name__ == "__main__":
     work, book, rest = args(0, "[NBATCH]")
     m = manifest(work); lines = gen(work, book); d = bdir(work, book)
-    hints = collections.defaultdict(collections.Counter)
+    hints, parse = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     for w in sorted((REPO / "texts").glob("*/manifest.yaml")):
         n = w.parent.name
         if n not in ("ovid-metamorphoses", "catullus-poems", "sulpicia-elegies") and n != work: continue
@@ -84,6 +86,7 @@ if __name__ == "__main__":
             if n == work and l["id"].split(".")[1] == str(book): continue
             for t in l["tokens"]:
                 if t.get("gloss"): hints[nfc(t["surface"].lower())][f"{t['gloss']} [{t['lemma']}]"] += 1
+                if t.get("lemma") and tag_ok(t.get("morph")) is None: parse[nfc(t["surface"].lower())][(t["lemma"], t["morph"])] += 100 if n == work else 1    # this poem's reading first
     last = len(lines); nb = int(rest[0]) if rest else max(1, round(last / 54)); cuts, at = [], 0
     for k in range(1, nb):
         want = round(k * last / nb)
@@ -93,9 +96,12 @@ if __name__ == "__main__":
     for k in range(nb):
         ws, spec, ntok = [], [], 0
         for ln in lines[b[k]:b[k + 1]]:
-            rows, srcs = [], []
+            rows, srcs, guesses = [], [], []
             for t in ln["tokens"]:
-                lem, tag = tidy(t); q, src = propose(t["surface"], lem.rstrip("?"), tag, enc_of(t))
+                lem, tag = tidy(t); guess = ""
+                if not lem and tag_ok(tag):           # no treebank here: the same form elsewhere in the library is a first guess
+                    if (c := parse[nfc(t["surface"].lower())]): (lem, tag), guess = c.most_common(1)[0][0], "GUESS" + (" of " + str(len(c)) if len(c) > 1 else "")
+                guesses.append(guess); q, src = propose(t["surface"], lem.rstrip("?"), tag, enc_of(t))
                 if nfc(t["surface"].lower()) in SOUND: q, src = SOUND[nfc(t["surface"].lower())], "sound"
                 rows.append((t["surface"], q, lem, tag)); srcs.append(src)
             rows, fl, ch = settle(ln, rows, m, work, book)
@@ -104,7 +110,7 @@ if __name__ == "__main__":
             if fl: left += 1; ws.append("   !! the line does not scan cleanly with these lengths: " + "; ".join(f"{a} {c}" for a, c in fl))
             for i, (t, (s, q, lem, tag), src) in enumerate(zip(ln["tokens"], rows, srcs), start=1):
                 h = ", ".join(f"{g} x{c}" for g, c in hints[nfc(s.lower())].most_common(4))
-                flag = " ".join(x for x in ("!TAG" if tag_ok(tag) else "", "!LEMMA" if not lem or "?" in lem else "") if x)
+                flag = " ".join(x for x in (guesses[i - 1], "!TAG" if tag_ok(tag) else "", "!LEMMA" if not lem or "?" in lem else "") if x)
                 ws.append(f"  {i:>2} {s:<15} {q:<17} {src:<7} {lem:<13} {tag:<10} {decode(tag)} {flag}" + (f"   [elsewhere: {h}]" if h else ""))
                 spec.append(f"{i} {s} | {q} |  | {lem} | {tag} |"); ntok += 1
             ws.append(""); spec.append("")

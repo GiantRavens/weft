@@ -7,7 +7,8 @@ Writes in the book's tr/ folder:
   <short>.units.txt           one unit in a row, `E12 | text`, cut at sentence ends, semicolons, colons, commas and dashes. In the verse
                               ` / ` is a line end, and a unit that starts with `/ ` begins a line. `# Latin 1.20` marks an anchor of the file:
                               a hint only, true to within a line or two
-  <short>.diff.txt            every place where the file and the scan text of the printed book differ. The scan text is read by a
+  <short>.diff.txt            every place where the file and the scan text of the printed book differ in a word (a stop set apart by
+                              the scan is passed over, so compare the stops of doubtful places on the page). The scan text is read by a
                               machine: look at the page image before you change anything
 A slip of the file is put right with a row in tr/<short>.fix.yaml: {line: "1.70", page: 5, old: ..., new: ..., why: ...}; `old` must stand
 exactly once in the book. build_sense.py repeats the cut from the pinned file and names the fixes at the head of what it writes."""
@@ -36,6 +37,7 @@ def raw(path, book):
     end = rows.index(f"BOOK {ORD[book]}") if book < 12 else next(i for i, r in enumerate(rows) if r.strip() == "NOTES")
     paras = [" ".join(p.split()) for p in "\n".join(rows[start + 1:end]).split("\n\n")]
     paras = [p for p in paras if p and not re.fullmatch(r"[* ]+", p)][1:]            # the first is the book's title
+    paras = [p.replace("_", "") for p in paras]            # the plain-text file's _marks_ for the print's italics
     return "\n\n".join(re.sub(r"\[(\d+)-\d+\]", lambda m: f"{{{book}.{m[1]}}}", p) for p in paras)
 
 
@@ -89,6 +91,7 @@ if __name__ == "__main__":
         z = next(last[tuple(g[i:i + 5])] + len(g) - i for i in range(len(g) - 5, 0, -1) if tuple(g[i:i + 5]) in last)
         P, p = P[max(0, a):z], p[max(0, a):z]; df = []
         for op, i, j, k, l in difflib.SequenceMatcher(None, p, g, autojunk=False).get_opcodes():
-            if op != "equal": df.append(f"after “{' '.join(G[max(0, k - 5):k])}” | print: {' '.join(P[i:j]) or '-'} | file: {' '.join(G[k:l]) or '-'}")
+            if op != "equal" and (op != "delete" or re.search("[a-z]", re.sub("digitized|by|google", "", "".join(p[i:j])))): df.append(f"after “{' '.join(G[max(0, k - 5):k])}” | print: {' '.join(P[i:j]) or '-'} | file: {' '.join(G[k:l]) or '-'}")
+            if op == "equal": df += [f"after “{' '.join(G[max(0, y - 5):y])}” | print: {P[x]} {P[x + 1] if x + 1 < len(P) else ''} | file: {G[y]} | an apostrophe" for x, y in zip(range(i, j), range(k, l)) if re.search(r"s[’'‘]$", P[x]) and not re.search(r"s[’'‘]\W*$", G[y])]
         (d / "tr" / f"{n}.diff.txt").write_text("\n".join(df) + "\n")
         print(f"{n}: {len(us)} units, {len(G)} words; {len(rows)} fixes; {len(df)} places differ from the scan text")

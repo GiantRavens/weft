@@ -12,6 +12,11 @@ ALPHA = r"A-Za-z"
 FORM = re.compile(r"[a-z+\u0304\u0308\u0361]+")
 
 
+def plain(q):
+    """the letters as the text has them: without marks, the doubled c of hocc and hicc, a doubled j, or the j that is said and not written in objiciunt"""
+    return re.sub(r"(?<=[bdns])ji(?=[ce])", "i", re.sub(r"^(hoc|hic)c$", r"\1", bare(q).replace("+", "").replace("jj", "j"))).replace("j", "i").replace("v", "u")
+
+
 def parse(path):
     """-> (lines: [(line_id, text, [(n, surface, lengths, gloss, lemma, tag, why)])], licences {line_id: reason}, problems)"""
     lines, lic, bad = [], {}, []
@@ -49,7 +54,7 @@ def check(work, book, batch):
             if not re.fullmatch(r"[A-Za-z]+", lem): bad.append(f"{tid}: lemma {lem!r} must be letters only (a dictionary headword, no marks)")
             if "j" in lem.lower(): bad.append(f"{tid}: lemma {lem!r}: write i, not j")
             if tag_ok(tag): bad.append(f"{tid}: {tag_ok(tag)}")
-            if not FORM.fullmatch(unicodedata.normalize("NFD", q)) or bare(q).replace("+", "").replace("jj", "j").replace("hocc", "hoc").replace("j", "i").replace("v", "u") != bare(s).replace("v", "u").replace("j", "i"):
+            if not FORM.fullmatch(unicodedata.normalize("NFD", q)) or plain(q) != bare(s).replace("v", "u").replace("j", "i"):
                 bad.append(f"{tid}: lengths {q!r} do not spell the word")
             t0 = tidy(t); t0 = (t0[0].rstrip("?"), t0[1])
             if (lem.lower(), tag) != (t0[0].lower(), t0[1]) and not tag_ok(t0[1]) and t0[0]:

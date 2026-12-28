@@ -357,6 +357,11 @@ under the line number. Both are optional (plato-apology).
 A line of verse inside prose is written `{v: "..."}` as plain text, or `{verse: true, tokens: [...]}` where its words need fields of
 their own (paston-margery-brews). The page sets it in, with a rule beside it.
 
+A line of tokens may carry a `ref` too, `{ref: "87", tokens: [...]}`: the line of the manuscript that begins in it. It is of use
+where an edition is set out in verses that the manuscript does not mark. In an Egyptian work whose lines are verses,
+`line_unit: verse` in the edition file changes the check on a line. Its words need not come from one line of the papyrus, but they
+must follow one another in the TLA file with none skipped (`verse-not-continuous`) (man-weary-of-life).
+
 ## A long Latin poem in books
 
 `texts/virgil-aeneid` adds these keys to those above. All are optional.
@@ -365,7 +370,7 @@ their own (paston-margery-brews). The page sets it in, with a rule beside it.
 edition:
   quotes: true                 # the file tags speeches and leaves out the marks: set double ones around each <q>
   dashes: apart                # a dash that stands between two words is a mark, not a joint
-  show_deleted: true           # print the lines the editor brackets
+  show_deleted: true           # print the lines the editor brackets; several in a row share one pair of brackets
   corrections:                 # the file put right from the printed page: text of the line, text in print, printed page
     - {at: "1.40", file: "Argivum", print: "Argivom", page: 37}
 treebank:
@@ -381,7 +386,8 @@ line_metres:                   # the lines that are not one whole hexameter
 A quantity table may hold a word's id as a key (`"aen.1.8.6": ...`): that word then has these lengths and not those of its form.
 In a table a tie, U+0361, joins two vowels that
 the verse runs into one syllable (`aure͡is`), and a diaeresis, U+0308, keeps two vowels apart (`danaüm`). A correction that matches nothing is
-reported as `edition-correction-not-found`.
+reported as `edition-correction-not-found`. A line outside every part of the treebank is counted in the run file as `lines_without_treebank`. Its
+words take lemma and morph from curated/, and a word that has not both there is reported as `no-treebank-word`.
 
 ## Keyed treebanks
 

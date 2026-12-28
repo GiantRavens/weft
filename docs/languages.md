@@ -67,7 +67,7 @@ shows no invitation.
 | Language | Module | Works | Schemes | Confidence |
 |---|---|---|---|---|
 | Old Egyptian | `egyptian` | Pyramid Texts of Unas | old-egyptian (first), egyptological | low |
-| Middle Egyptian | `egyptian` | Tale of Sinuhe | middle-egyptian (first), egyptological | low |
+| Middle Egyptian | `egyptian` | Tale of Sinuhe, Man Weary of Life | middle-egyptian (first), egyptological | low |
 | Sumerian | `sumerian` | Enheduanna, Temple Hymn 5 | recon-2300 (first), classroom | low |
 | Akkadian | `akkadian` | Hammurabi, prologue | ob-1750 (first), classroom | low |
 | Vedic Sanskrit | `sanskrit` | Rigveda 1.1 | vedic (first), modern | medium |
@@ -108,7 +108,7 @@ shows no invitation.
 | Old Irish | `oldirish` | Pangur Bán | old-irish (only) | low |
 | Middle Welsh | `welsh` | Y Gododdin, Pa gur, Preiddeu Annwn | middle-welsh (only) | low |
 | Old English | `oldenglish` | Beowulf, Cædmon's Hymn | west-saxon (only) | medium |
-| Middle English | `middleenglish` | Chaucer, General Prologue, Knight's Tale, Miller's Prologue and Tale, Reeve's Prologue and Tale, Cook's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale, Franklin's Prologue and Tale, Merchant's Prologue, Tale and Epilogue, Clerk's Prologue and Tale | london-1390 (only) | medium |
+| Middle English | `middleenglish` | Chaucer, General Prologue, Knight's Tale, Miller's Prologue and Tale, Reeve's Prologue and Tale, Cook's Prologue and Tale, Wife of Bath's Prologue and Tale, Pardoner's Prologue and Tale, Nun's Priest's Prologue and Tale, Franklin's Prologue and Tale, Merchant's Prologue, Tale and Epilogue, Clerk's Prologue and Tale, Friar's Prologue and Tale, Summoner's Prologue and Tale | london-1390 (only) | medium |
 | Old Norse | `norse` | Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða, Grettis saga | old-norse (first), modern-icelandic | medium |
 | | | Snorri, Gylfaginning | old-norse (first), modern-icelandic | medium |
 | Old East Slavic | `oldeastslavic` | Primary Chronicle, 859-862 | orv1100 (first), ru | low |
@@ -198,7 +198,7 @@ alternative consonant system as a second reconstruction.
 1393228701), section Middle Egyptian. The other consonant values are those given for Old Egyptian.
 The `vocalization` map of `texts/sinuhe/edition.yaml` names a Coptic word for each of the twenty
 vocalized forms (for example ⲙⲟⲟⲩ, water, and ⲣⲟⲙⲡⲉ, year). The Coptic forms were checked in
-Wiktionary's Egyptian entries.
+Wiktionary's Egyptian entries. `texts/man-weary-of-life` uses nine of the same forms and adds none.
 
 **Where it is weakest.** The vowels are mostly unknown. Every word outside those twenty forms falls back
 to the Egyptological convention and says so. The scheme does not show two changes that were under way
@@ -537,14 +537,15 @@ quantity table existed, 24 were right; the miss (1.193, Ovid's lengthened -que) 
 through the table and kept as a hand scansion. Not modeled: lengthening in the arsis as a rule, and Greek
 names absent from Lewis and Short (32 tokens in book 1 stay `quantity-unknown`).
 
-**The Aeneid.** Book 1 has a table of its own (`lat_quantities_aeneid-1.yaml`) that holds every form in it, and each line is
+**The Aeneid.** Each book has a table of its own (`lat_quantities_aeneid-1.yaml`, `-2.yaml`) that holds every form in it, and each line is
 scanned from the lengths printed there. Where one form has two sets of lengths (*rēgīna* and *rēgīnā*), the commoner stands under
 the form and the other under the word's id. `line_metres` in the manifest names the lines that are not one whole hexameter:
-`hexameter-part` for a line Virgil left unfinished (1.534, 1.560, 1.636), and `hexameter~` for one whose last vowel is elided
-before the next line (1.332, 1.448). A tie, U+0361, joins two vowels that the verse runs into one syllable, as in *aure͡is*
-(1.726; also 1.41 and 1.698), and a diaeresis, U+0308, keeps two apart, as in *danaüm* or *iǖlus*, which has three syllables. All 756 lines fit. Seven need
+`hexameter-part` for a line Virgil left unfinished (three in book 1, ten in book 2), and `hexameter~` for one whose last vowel is elided
+before the next line (1.332, 1.448, 2.745). A tie, U+0361, joins two vowels that the verse runs into one syllable, as in *aure͡is*
+(1.726; also 1.41 and 1.698), and a diaeresis, U+0308, keeps two apart, as in *danaüm* or *iǖlus*, which has three syllables. All 1,560 lines of books 1 and 2 fit. Seven in book 1 need
 a licence that a note on the line explains: a vowel left standing before another (1.16, 1.405, 1.617) and a short ending lengthened under the beat (1.308, 1.478,
-1.651, 1.668). 1.617 has a spondee in the fifth foot. A later book is made with `tools/latin-epic`.
+1.651, 1.668). Three in book 2 need one, a short ending lengthened in the same way (2.369, 2.411, 2.563). 1.617 has a spondee in the fifth foot.
+A consonantal *i* is written `j`, as in *abjete* (2.16; also 2.442 and 2.492), and `cc` makes *hic* and *hoc* heavy before a vowel (*hicc*, 2.554). A later book is made with `tools/latin-epic`.
 
 **Elegiac couplets in Latin.** `latin.scan_line(words, "pentameter", ...)` runs the same search against the
 pentameter templates of the Greek scanner: two feet, each a dactyl or two longs, and a long; a word end; then two
@@ -810,13 +811,13 @@ declared in the edition (`extra: true`) and reported, not flagged.
 
 **Where it is weakest.** Open against close long e and o: readers and handbooks disagree on single
 words, and Chaucer himself rhymes the two now and then (the Prologue has twelve couplets that do
-not rhyme exactly as reconstructed, the Knight's Tale 20, the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not, in the Reeve's Prologue and Tale one does not, in the Cook's Prologue and Tale all do, in the Franklin's Prologue and Tale eleven do not, in the Merchant's Prologue, Tale and Epilogue two do not, and in the Clerk's Prologue and Tale all do; there the check follows the stanza, ABABBCC in the Tale and ABABCB in the Envoy). Whether a final -e was sounded in
+not rhyme exactly as reconstructed, the Knight's Tale 20, the Miller's Prologue and Tale eleven, and the Wife of Bath's Prologue and Tale eight; they are left as they are. In the Pardoner's Prologue and Tale every couplet rhymes, because a word with two recorded sounds, such as rede or lere, takes the one the rhyme asks for; in the Nun's Priest's Prologue and Tale four couplets do not, in the Reeve's Prologue and Tale one does not, in the Cook's Prologue and Tale all do, in the Franklin's Prologue and Tale eleven do not, in the Merchant's Prologue, Tale and Epilogue two do not, in the Clerk's Prologue and Tale all do (there the check follows the stanza, ABABBCC in the Tale and ABABCB in the Envoy), in the Friar's Prologue and Tale two do not, and in the Summoner's Prologue and Tale one does not). Whether a final -e was sounded in
 a given line is decided by the count, and a line can often be made to scan in two ways. Stress
 inside the line is not checked by the build, only the number of syllables; the Prologue was
-swept once for words whose stress fell off the beat, and nine were left as real inversions; the Knight's Tale was swept the same way, and 22 were left; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, the Nun's Priest's, where ten were left, the Reeve's, where four were left, the Cook's, where none was left, the Franklin's, where nine were left, the Merchant's, where 30 were left, and the Clerk's, where 21 were left. French words are stressed where the
+swept once for words whose stress fell off the beat, and nine were left as real inversions; the Knight's Tale was swept the same way, and 22 were left; the Miller's Prologue and Tale was swept the same way, and twelve were left, and so was the Wife of Bath's, where fifteen were left, the Pardoner's, where 20 were left, the Nun's Priest's, where ten were left, the Reeve's, where four were left, the Cook's, where none was left, the Franklin's, where nine were left, the Merchant's, where 30 were left, the Clerk's, where 21 were left, the Friar's, where eight were left, and the Summoner's, where twelve were left. French words are stressed where the
 rhyme or the count asks (vertú, licóur, coráge), which is a judgment in mid-line. A word not in
 the lexicon is spelled out letter by letter and reported `pron-not-in-lexicon`; the General Prologue,
-the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Franklin's Prologue and Tale, the Merchant's Prologue, Tale and Epilogue and the Clerk's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
+the Knight's Tale, the Miller's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Franklin's Prologue and Tale, the Merchant's Prologue, Tale and Epilogue, the Clerk's Prologue and Tale, the Friar's Prologue and Tale and the Summoner's Prologue and Tale report none. Initial th is voiced in the small words (the, that, this, ther, they), as
 Chaucer's rhymes on "to thee" suggest, and voiceless elsewhere; the change was under way and a
 reader of 1390 may have said either.
 
@@ -826,8 +827,8 @@ spelling `# northern`. Where a spelling is also a southern word (na, hethen), th
 speakers keep the London forms. How exactly Chaucer's readers would have said these words is not known.
 
 **What a specialist could improve.** The lexicon's long e and o, entry by entry; the 288 hand
-marks in the Prologue's edition, the 768 in the Knight's Tale, the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's, the 277 in the Nun's Priest's, the 161 in the Reeve's, the 44 in the Cook's, the 486 in the Franklin's, the 485 in the Merchant's and the 427 in the Clerk's; a foot-by-foot scansion in place of the count; a second scheme
-for a later or a northern reading. The lexicon (7,875 spellings, the Norfolk letters' among them) covers the General Prologue, the Knight's Tale, the Miller's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Franklin's Prologue and Tale, the Merchant's Prologue, Tale and Epilogue and the Clerk's Prologue and Tale only: each new tale
+marks in the Prologue's edition, the 768 in the Knight's Tale, the 236 in the Miller's, the 549 in the Wife of Bath's, the 267 in the Pardoner's, the 277 in the Nun's Priest's, the 161 in the Reeve's, the 44 in the Cook's, the 486 in the Franklin's, the 485 in the Merchant's, the 427 in the Clerk's, the 180 in the Friar's and the 283 in the Summoner's; a foot-by-foot scansion in place of the count; a second scheme
+for a later or a northern reading. The lexicon (8,286 spellings, the Norfolk letters' among them) covers the General Prologue, the Knight's Tale, the Miller's Prologue and Tale, the Reeve's Prologue and Tale, the Cook's Prologue and Tale, the Wife of Bath's Prologue and Tale, the Pardoner's Prologue and Tale, the Nun's Priest's Prologue and Tale, the Franklin's Prologue and Tale, the Merchant's Prologue, Tale and Epilogue, the Clerk's Prologue and Tale, the Friar's Prologue and Tale and the Summoner's Prologue and Tale only: each new tale
 needs its new words added (`tools/chaucer/README.md` says how a tale is made, step by step). A spelling shared by two words (see for the verb and for the sea, dede for deed and for dead, sone for son and for soon) has one
 entry, and the other word is given its sound line by line in the edition.
 

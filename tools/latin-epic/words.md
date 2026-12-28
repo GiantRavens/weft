@@ -104,7 +104,7 @@ These go before anything above.
 - A supine is `v---u--b-` (`dictu`) or `v---u--a-`. summus, imus, plurimus, maximus, optimus carry `s` in the ninth place; their lemma is `superus`, `inferus`, `multus`, `magnus`, `bonus`.
 - A new mark: a diaeresis, U+0308, says that a vowel begins a syllable of its own where the scanner would join it to the one before: `danaüm`, `simoëntis`, `trōïus`, `trōïa` (the adjective), `typhōïa`, `dēïopēa`.
   Troianus has the consonant: `trojjān-`.
-- `hocc` is accepted. Write `suādet`, not `svādet`; the scanner knows the sw.
+- `hocc` is accepted, and `hicc` for *hic*, 'this man', where it is heavy before a vowel (2.554). A compound of *iacio* that is written with one i has its j in the lengths where the verse needs it: `objiciunt` (2.444). Write `suādet`, not `svādet`; the scanner knows the sw.
 - Hidden lengths, the same in every batch: long in `flūctus`, `lūstrō`, `cīnxit`, `vīnctus`, `vīctus` (conquered; food), `dīlēctus`, `collēctus`, `lēctus`, `tēxī`, `vēxī`, `trāxī`, `flūxī`, `frūctus`, `lūctus`, `strūctus`, `īnstrūctus`, `ūnctus`,
   `cūnctus`, `ūndecimus`, `quīntus`, `rēgnum`, `pāscō`, `vāstus`, `ōstium`, `ōsculum`, `vēndō`, `nūntius`; short in `signum`, `iussus`, `cessit`, `mixtus`, `gessit`, `pressus`, `dictus`, `captus`, `factus`, `raptus`, `victor`, `victōria`.
 - The prefixes ē-, prō-, intrō- and dē- keep their long vowel before two consonants, where the meter hides it: `ēgressus`, `ēgregius`, `prōspectus`, `intrōgressus`.

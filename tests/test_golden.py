@@ -107,27 +107,33 @@ def test_latin_expectations():
     assert latin.phonemize("agnus", "ecclesiastical", {})["respell"] == "A-nyoos"
 
 
-def test_virgil_aeneid_book_1():
-    """The first book whole: 756 lines, every one scanned from its own table of lengths, three of them half-lines."""
+def test_virgil_aeneid():
+    """Books 1 and 2 whole, each a page: every line scanned from the poem's own tables of lengths, thirteen of them half-lines."""
     from weft.build import assemble
     work = REPO / "texts" / "virgil-aeneid"
     if sources_present(work):   # draft needs the pinned sources; CI has none
-        before = (work / "gen/book01.yaml").read_text()
+        before = [(work / f"gen/book0{b}.yaml").read_text() for b in (1, 2)]
         report = draft.run(work)
-        assert (work / "gen/book01.yaml").read_text() == before
-        assert report["counts"] == {"lines": 756, "tokens": 4880} and report["failures"] == {}
+        assert [(work / f"gen/book0{b}.yaml").read_text() for b in (1, 2)] == before
+        assert report["counts"] == {"lines": 756 + 804, "tokens": 4880 + 5179} and report["failures"] == {}
     r = check.run(REPO, "virgil-aeneid")
     assert r["ok"], r["problems"]
     lines = {ln["id"]: ln for ln in assemble(work)["lines"]}
     assert lines["aen.1.1"]["text"] == "Arma virumque cano, Troiae qui primus ab oris"
     assert lines["aen.1.1"]["metre"] == "—◡◡|—◡◡|——|——|—◡◡|—×"
     assert all(ln.get("metre") for ln in lines.values())
-    assert [i for i, ln in lines.items() if ln["metre"].count("|") < 5] == ["aen.1.534", "aen.1.560", "aen.1.636"]
+    assert [i for i, ln in lines.items() if ln["metre"].count("|") < 5] == [
+        "aen.1.534", "aen.1.560", "aen.1.636", *(f"aen.2.{n}" for n in (66, 233, 346, 468, 614, 623, 640, 720, 767, 787))]
     assert lines["aen.1.267"]["metre"].endswith("|—◡◡|—×")        # Iulus has three syllables
     words = {t["id"]: t for ln in lines.values() for t in ln["tokens"]}
     assert words["aen.1.656.3"]["surface"] == "iter"                # the printed book has a misprint
     assert words["aen.1.30.3"]["sound"]["classical"]["ipa"] == "ˈda.na.ʊm"      # Danaum: a and u stay apart
     assert "“" in lines["aen.1.37"]["text"]                        # speeches are marked
+    # book 2: a passage in brackets has one pair, an inner speech single marks, and lines without a treebank word are whole
+    assert lines["aen.2.567"]["text"].startswith("[") and lines["aen.2.588"]["text"].endswith("]")
+    assert not any(c in lines[f"aen.2.{n}"]["text"] for n in range(568, 588) for c in "[]")
+    assert (words["aen.2.116.1"]["surface"], words["aen.2.116.1"]["lead"]) == ("Sanguine", "‘")
+    assert not words["aen.2.1.1"].get("tb") and words["aen.2.1.1"]["lemma"] == "conticesco" and all(words[w].get("morph") for w in words)
 
 
 def test_ovid_draft_and_check():
@@ -1826,6 +1832,51 @@ def test_chaucer_clerks_tale_checks():
     assert plain["translation"] == "weft-editorial" and {ends(e)[0] for e in plain["spans"]} >= {"161.1177", "167.1"}
 
 
+def test_chaucer_friars_tale_checks():
+    """The Friar's Prologue and Tale pass their check, whole, and the line left out in 1912 has a plain translation."""
+    r = check.run(REPO, "chaucer-friars-tale")
+    assert r["ok"], r["problems"]
+    data = yaml.safe_load((REPO / "texts/chaucer-friars-tale/gen/sections.yaml").read_text())
+    lines = data["lines"]
+    assert len(lines) == 400 and sum(len(l["tokens"]) for l in lines) == 3137
+    assert [int(l["id"].split(".")[2]) for l in lines] == list(range(1265, 1665))
+    assert [lines[i]["id"] for i in (0, 34, -1)] == ["ct.frp.1265", "ct.frt.1299", "ct.frt.1664"]
+    assert all(l.get("metre") for l in lines)
+    by = {l["id"].split(".")[2]: l for l in lines}
+    # the printed readings, where the transcription has shall and them
+    assert "thou shalt see" in by["1558"]["text"] and "though thou" in by["1611"]["text"]
+    say = lambda line, word: [t["sound"]["london-1390"]["ipa"] for t in by[line]["tokens"] if t["surface"].lower() == word]
+    # to see and here have the close vowel; dede is "dead" at 1508
+    assert say("1414", "see") == ["seː"] and say("1567", "heer") == ["heːr"] and say("1508", "dede") == ["ˈdɛː.də"]
+    plain = yaml.safe_load((REPO / "texts/chaucer-friars-tale/sense/weft-editorial.yaml").read_text())
+    assert plain["translation"] == "weft-editorial"
+    assert any(s["lines"][0].endswith(".1441") for s in plain["spans"])
+
+
+def test_chaucer_summoners_tale_checks():
+    """The Summoner's Prologue and Tale pass their check, whole, and the passages cut in 1912 have a plain translation."""
+    r = check.run(REPO, "chaucer-summoners-tale")
+    assert r["ok"], r["problems"]
+    data = yaml.safe_load((REPO / "texts/chaucer-summoners-tale/gen/sections.yaml").read_text())
+    lines = data["lines"]
+    assert len(lines) == 630 and sum(len(l["tokens"]) for l in lines) == 4939
+    assert [int(l["id"].split(".")[2]) for l in lines] == list(range(1665, 2295))
+    assert [lines[i]["id"] for i in (0, 44, -1)] == ["ct.sup.1665", "ct.sut.1709", "ct.sut.2294"]
+    assert all(l.get("metre") for l in lines)
+    by = {l["id"].split(".")[2]: l for l in lines}
+    # the printed readings, where the transcription has shall and faithfully
+    for n, word in (("2090", "shalt"), ("2203", "feithfully"), ("2251", "shalt")):
+        assert word in by[n]["text"].replace(".", " ").split(), n
+    say = lambda line, word: [t["sound"]["london-1390"]["ipa"] for t in by[line]["tokens"] if t["surface"].lower() == word]
+    # sone is "soon" at 1853 and "son" at 1996; "their" at 1939 is the air
+    assert say("1853", "sone") == ["soːn"] and say("1996", "sone") == ["sun"] and say("1939", "their") == ["ðair"]
+    plain = yaml.safe_load((REPO / "texts/chaucer-summoners-tale/sense/weft-editorial.yaml").read_text())
+    assert plain["translation"] == "weft-editorial"
+    ends = lambda e: [int(i.split(".")[2]) for i in e["lines"]]
+    covered = {n for e in plain["spans"] for n in range(ends(e)[0], ends(e)[-1] + 1)}
+    assert set(range(2124, 2156)) | set(range(2243, 2295)) | {1690, 1694, 2226, 2233} <= covered
+
+
 def test_greek_scan_line_other_measures():
     """The declared measures beside the hexameter: pentameter, Sapphic line, adonic, and their failures."""
     from weft import greek
@@ -2743,6 +2794,35 @@ def test_tale_of_sinuhe():
     # a word without hieroglyphs says why
     assert all(t.get("script") or t["prov"].get("text") for l in lines for t in l["tokens"])
     r = check.run(REPO, "sinuhe")
+    assert r["ok"], r["problems"]
+
+
+def test_man_weary_of_life_songs():
+    """The man's four songs and the ba's answer in papyrus Berlin P 3024: whole stanzas, each opening with its refrain,
+    in verses that cross the lines of the papyrus and leave out no word of it."""
+    from weft import egyptian as egy
+    work = REPO / "texts" / "man-weary-of-life"
+    lines = yaml.safe_load((work / "gen" / "sections.yaml").read_text())["lines"]
+    assert len(lines) == 110 and sum(len(l["tokens"]) for l in lines) == 571
+    by = {l["id"]: l for l in lines}
+    # eight, sixteen, six and three stanzas of three verses
+    for song, stanzas, refrain in (("name", 8, "m =k bꜥḥ rn =j m-ꜥ =k"), ("today", 16, "ḏd =j n m mjn"),
+                                   ("death", 6, "jw m(w)t m ḥr =j mjn"), ("yonder", 3, "wnn ms n,tj-jm")):
+        verses = [l for l in lines if l["stanza"] == song]
+        assert len(verses) == 3 * stanzas
+        # the scribe left one refrain out, and the TLA's marks stand round what its editor supplied
+        assert {re.sub(r"[()\u2329\u232a\u3008\u3009]", "", l["text"]) for l in verses[::3]} == {re.sub(r"[()]", "", refrain)}
+    assert [t.get("script") for t in by["mw.today.7"]["tokens"]] == [None] * 5
+    assert by["mw.death.5"]["text"].startswith("mj st(j)") and [t["lemma"] for t in by["mw.death.5"]["tokens"]] == ["mj", "sṯj", "ꜥnt.w"]
+    assert by["mw.name.1"]["ref"] == "87" and by["mw.ba.5"]["text"].startswith("dmj =k ḥr ꜥnḫ")     # "hold fast to life"
+    # a verse that skips a word of the papyrus is reported; one that runs over two of its lines is not
+    ed = yaml.safe_load((work / "edition.yaml").read_text()) | {"work": "man-weary-of-life"}
+    toks = ed["sections"][1]["lines"][0]["tokens"]
+    if (work / "sources" / "aes_sawlit.json").exists():
+        assert egy.line_checks("", toks, ed) == []
+        assert egy.line_checks("", toks[:2] + toks[3:], ed)[0][0] == "verse-not-continuous"
+        assert egy.line_checks("", toks, {**ed, "line_unit": None})[0][0] == "column-split"
+    r = check.run(REPO, "man-weary-of-life")
     assert r["ok"], r["problems"]
 
 

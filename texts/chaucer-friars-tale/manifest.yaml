@@ -1,0 +1,63 @@
+work: chaucer-friars-tale
+title: "The Canterbury Tales: The Friar's Prologue and Tale"
+author: "Geoffrey Chaucer (c. 1343–1400)"
+language: enm
+kind: poetry
+wikipedia: {title: "The Friar's Tale", match: work}
+prefix: ct                            # ct.frp.<line>, ct.frt.<line>[.<token>]: the line number is the standard one (Skeat's D 1265-1664)
+urn: urn:weft:enm:chaucer.canterbury-tales.friars-tale   # Weft-local identifier
+unit: section
+section_noun: part
+pilot: {sections: ["frp", "frt"]}
+written: {year: 1390, display: "c. 1387–1400", label: "Chaucer began the Canterbury Tales about 1387 and left them unfinished at his death in 1400"}
+status: phase-0
+extent: {is: section, of: "the Friar's Prologue and Tale, all 400 lines (Fragment III, or D, 1265-1664); the Wife of Bath's Prologue and Tale, the Friar's and the Summoner's make the whole of Fragment III of the Canterbury Tales, which run to about 17,000 lines of verse and two tales in prose"}
+edition:
+  id: skeat1894
+  name: "The Complete Works of Geoffrey Chaucer, edited by Walter W. Skeat, volume 4, The Canterbury Tales: Text (Oxford: Clarendon Press, 1894), Group D, The Freres Prologue and The Freres Tale, as transcribed on English Wikisource"
+  format: weft-edition
+  file: edition.yaml
+  license: "public domain (1894; Skeat died in 1912); Wikisource transcription CC BY-SA 4.0; Weft token division CC BY-SA 4.0"
+treebank: null                        # no openly licensed treebank of the Canterbury Tales; model annotation, draft
+schemes: [london-1390]
+scheme_labels:
+  london-1390: "London English as Chaucer and his first hearers likely spoke it, about 1390 (approximate)"
+sources_extra:
+  - id: ws-skeat-friar
+    name: "English Wikisource, 'Canterbury Tales (ed. Skeat)/Friar', revision 14775885"
+    file: sources/ws-skeat-friar.txt
+    url: "https://en.wikisource.org/w/index.php?oldid=14775885&action=raw"
+    sha256: 3fcb8996834a85be15ff63c984c2244a1c15144fe6085f70a9fe878d13583e69
+    license: "Wikisource CC BY-SA 4.0"
+    license_url: "https://en.wikisource.org/wiki/Wikisource:Copyright_policy"
+translations:
+  - id: tatlock-mackaye1912
+    translator: John S. P. Tatlock and Percy MacKaye
+    year: 1912
+    form: "prose, close to Chaucer's wording and order, The Complete Poetical Works of Geoffrey Chaucer, Now First Put into Modern English (New York: Macmillan, 1912); Project Gutenberg eBook 79952"
+    license: public-domain
+    license_url: https://www.gutenberg.org/policy/license.html
+    file: sources/tatlock-mackaye1912.txt
+    url: https://www.gutenberg.org/cache/epub/79952/pg79952.txt
+    sha256: d7ab5559eb9e65abd4fc7ef47eb4b639f802cd5e6dd2656a7d8c87e61bc6d55e
+    partial: "leaves out one line, 1441; the Weft translation stands there"
+  - id: weft-editorial
+    kind: editorial
+    translator: "Weft editorial translation, a model's draft"
+    year: 2026
+    form: "plain prose, only the lines the 1912 translation leaves out, softens or changes"
+    partial: "covers only the places that the 1912 translation leaves out, softens or changes"
+    license: CC BY-SA 4.0
+sound_confidence: medium
+predicted_gaps:
+  - "the translation of 1912 leaves out line 1441, in which the summoner says he has no pity and no conscience. It softens or changes a few other places, among them 1334-1335, 1346-1347, 1355, 1430 and 1465, and the names of three saints at 1443, 1564 and 1613. A plain Weft translation, labelled editorial, is set under these places, and notes mark most of them"
+  - "two readings differ from the Wikisource page. At 1558 and 1611 the edition has \"shalt\" and \"thou\", as Skeat's pages print them (pp. 366 and 368), for \"shall\" and \"them\""
+  - "lines 1307-1308 stand after 1294 in most manuscripts; the edition prints them where Skeat does. At 1647 the word \"[and]\" is Skeat's addition"
+  - "the London English of about 1390 is reconstructed from spelling, rhyme, the sources of each word and later sound changes; which long e or o a word has (open or close) is a judgment, word by word, and readers differ"
+  - "the sound of the French, Latin and biblical words and names is the least certain part: it is worked out from the meter and the rhymes"
+  - "final -e is sounded unless the next word begins with a vowel or a weak h; where the line needs otherwise the edition marks the token, and another reader may scan a line differently"
+  - "the meter is counted, not scanned foot by foot: a line is ten syllables, or nine when it opens on the stress, with an unstressed eleventh allowed at the end"
+  - "lemma, grammar and gloss were annotated by one model pass and checked by an independent reviewer pass; they are a draft that no person has read through, and no treebank stands behind them"
+  - "Skeat's text of 1894 is not the text of modern editions; his spelling is regularised and he prints I for J."
+  - "the notes rest mostly on Skeat's commentary of 1894, Root's chapter of 1922, Neuse's chapter of 1991 and the Bible; they do not survey recent scholarship"
+  - "the Wikisource page writes every quotation mark as a straight one where Skeat's page has curved ones; the edition follows the transcription"
