@@ -9,6 +9,18 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Six more books for your e-reader, and the notes that were missing
+
+Six more finished works can be downloaded as EPUB books: the Persians of Aeschylus, the Ajax, Antigone and Philoctetes of Sophocles, Plato's
+Apology of Socrates, and the Passion of Perpetua and Felicity. In the plays the name of the speaker stands above each speech, and the lines that
+were chanted or sung are set in from the margin.
+
+This also mends a fault in the books already here. A note can belong to a whole line or to a single word, and the books left out every note
+that belonged to a word. Beowulf had 6 of its 63 notes, and The Prince 122 of its 511. All the notes are now in the books, each with its number
+after the word it explains. If you have a copy, download it again: the date on its About page tells you which one you have.
+
+To get a book, open a work's page or the front page of the library and choose its EPUB link.
+
 ### The whole of Iliad book 2, the testing of the army and the list of the ships
 
 The Iliad now has a fourteenth whole book: book 2, all 877 lines. Books 1, 2 and 3 now stand together, from the quarrel to the duel of

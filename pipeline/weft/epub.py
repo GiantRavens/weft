@@ -30,7 +30,10 @@ TEXTS = REPO / "texts"          # public works only: this module never reads pri
 W, H = 1600, 2560
 ART_H, SEAM = 1480, 44
 CREAM = (243, 236, 220)
-LICENSE_URLS = {"CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+LICENSE_URLS = {"CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
+                "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+                "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/",
+                "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
                 "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
                 "CC0": "https://creativecommons.org/publicdomain/zero/1.0/"}
 
@@ -60,6 +63,12 @@ SPEC = {
         sound={"百": "hyaku", "人": "nin", "一": "is", "首": "shu"},      # a title in kanji has no kana to compute the sound from
         author="FUJIWARA NO TEIKA, COMPILER", extent="All 100 poems"),
     "machiavelli-prince": dict(crop=(0.0, 0.03, 1.0, 0.80), focus=(0.5, 0.3), title=S("Il|the", "Principe|prince"), author="NICCOLÒ MACHIAVELLI", extent="The dedication and all 26 chapters"),
+    "aeschylus-persians": dict(crop=(0.0, 0.02, 1.0, 0.72), focus=(0.4, 0.4), title=S("Πέρσαι|Persians"), author="AESCHYLUS", extent="The whole play"),
+    "sophocles-ajax": dict(crop=(0.05, 0.02, 0.86, 0.88), focus=(0.4, 0.5), title=S("Αἴας|Ajax"), author="SOPHOCLES", extent="The whole play"),
+    "sophocles-antigone": dict(crop=(0.03, 0.04, 0.97, 0.96), focus=(0.5, 0.5), title=S("Ἀντιγόνη|Antigone"), author="SOPHOCLES", extent="The whole play"),
+    "sophocles-philoctetes": dict(crop=(0.06, 0.05, 0.96, 0.95), focus=(0.5, 0.35), title=S("Φιλοκτήτης|Philoctetes"), author="SOPHOCLES", extent="The whole play"),
+    "plato-apology": dict(crop=(0.0, 0.0, 1.0, 0.92), focus=(0.5, 0.35), title=S("Ἀπολογία|defense", "Σωκράτους|of-Socrates"), lang="Ancient Greek", author="PLATO", extent="The whole work"),
+    "passio-perpetuae": dict(crop=(0.045, 0.05, 0.955, 0.955), focus=(0.3, 0.5), title=S("Passiō|the-passion", "Sānctārum|of-the-saints", "Perpetuae|Perpetua", "et|and", "Fēlīcitātis|Felicity"), lang="Latin", author="PERPETUA, SATURUS AND AN UNNAMED EDITOR", extent="All 21 chapters"),
     "krakumal": dict(crop=(0.06, 0.06, 0.95, 0.93), focus=(0.4, 0.6), title=S("Krákumál|Kraka's-lay"), author="ANONYMOUS  ·  12TH CENTURY", extent="All 29 stanzas"),
 }
 
@@ -86,6 +95,9 @@ p.about { font-size: 0.85em; margin: 0 0 1.4em; }
 div.span { margin: 0 0 1.3em; }
 div.line { margin: 0 0 0.35em; }
 div.verse { margin-left: 1.2em; }
+div.sung { margin-left: 2.6em; }
+p.speaker { font-weight: bold; font-size: 0.9em; margin: 0.8em 0 0.25em; page-break-after: avoid; break-after: avoid; }
+p.speaker span.orig { font-weight: normal; color: #555; margin-left: 0.4em; }
 span.w { display: inline-block; vertical-align: top; margin: 0 0.45em 0.4em 0; text-align: left; }
 span.w span { display: block; white-space: nowrap; }
 span.src { font-size: 1.05em; }
@@ -93,7 +105,8 @@ span.snd { font-size: 0.72em; font-style: italic; color: #555; }
 span.gls { font-size: 0.72em; color: #333; }
 p.tr { white-space: pre-line; margin: 0.2em 0 0 0; padding-left: 0.6em; border-left: 2px solid #bbb; font-size: 0.92em; }
 p.trby { font-size: 0.75em; color: #666; margin-top: -0.6em; }
-a.nref { font-size: 0.7em; vertical-align: super; text-decoration: none; }
+a.nref { font-size: 0.7em; vertical-align: super; text-decoration: none; margin: 0 0.65em 0 -0.55em; }
+a.nref + a.nref { margin-left: -0.2em; }
 aside.note { font-size: 0.85em; }
 section.colophon { font-size: 0.85em; }
 section.colophon h1 { font-size: 1.3em; }
@@ -242,7 +255,7 @@ def cover_text(work, spec, d, scheme):
         except Exception: snd = ""
         out += [(w, CJK_FONT if cjk else gent), (snd, ital), (g, gent)]
     out += [("WEFT LIBRARY", gent), (spec["author"], gent), (spec["extent"].upper(), gent),
-            (f"An interlinear reader in {d['work']['lang_name']} and English", ital)]
+            (f"An interlinear reader in {spec.get('lang') or d['work']['lang_name']} and English", ital)]
     return out
 
 def missing_glyphs(work, spec, d, scheme):
@@ -304,7 +317,7 @@ def cover(work, spec, d, scheme, out_jpg):
     ay = max(ty + 20, top + 360)
     d2.line((W / 2 - 70, ay, W / 2 + 70, ay), fill=pal["thread"], width=3)
     centred(d2, ay + 44, spec["author"], font("Regular", 40), CREAM, 10)
-    centred(d2, H - 196, f"An interlinear reader in {d['work']['lang_name']} and English", font("Italic", 44), pal["soft"])
+    centred(d2, H - 196, f"An interlinear reader in {spec.get('lang') or d['work']['lang_name']} and English", font("Italic", 44), pal["soft"])
     centred(d2, H - 128, spec["extent"].upper(), font("Regular", 32), pal["soft"], 10)
     img.save(out_jpg, "JPEG", quality=88, optimize=True)
 
@@ -435,7 +448,17 @@ def render(work, d, m, tr, scheme):
     out, seen_sec = [], set()
     for fi, fblocks in enumerate(files):
         if not fblocks: continue
-        body, asides, secs, nn = [], [], [], 0
+        body, asides, secs = [], [], []
+
+        def refs_for(target):
+            """the note numbers for a line or a word, their notes laid by for the end of the file"""
+            refs = ""
+            for nt in notes.get(target, []):
+                nn = len(asides) + 1
+                refs += f'<a class="nref" epub:type="noteref" href="#n{nn}">{nn}</a>'
+                asides.append(f'<aside class="note" epub:type="footnote" id="n{nn}"><p>{nn}. {esc(nt["text"])}</p></aside>')
+            return refs
+
         for a, b, text in fblocks:
             inner = []
             for i in range(a, b + 1):
@@ -444,17 +467,18 @@ def render(work, d, m, tr, scheme):
                     seen_sec.add(s); kind, title = heading(l, noun); anchor = f"s{len(seen_sec)}"
                     secs.append((anchor, title))
                     inner.append(f'<h3 class="{kind}" id="{anchor}">{esc(title)}</h3>')
+                if l.get("speaker"):        # a play: the speaker stands above the first line of each speech
+                    own = f' <span class="orig" lang="{lang}">{esc(l["speaker_printed"])}</span>' if l.get("speaker_printed") else ""
+                    inner.append(f'<p class="speaker">{esc(l["speaker"])}{own}</p>')
                 ws = []
                 for t in l["tokens"]:
                     snd = ((t.get("sound") or {}).get(scheme) or {}).get("respell", "")
                     ws.append(f'<span class="w"><span class="src" lang="{lang}">{esc(t["surface"])}</span>'
-                              f'<span class="snd">{esc(snd) or "&#160;"}</span><span class="gls">{esc(t.get("gloss")) or "&#160;"}</span></span>')
-                refs = ""
-                for nt in notes.get(l["id"], []):
-                    nn += 1
-                    refs += f'<a class="nref" epub:type="noteref" href="#n{nn}">{nn}</a>'
-                    asides.append(f'<aside class="note" epub:type="footnote" id="n{nn}"><p>{nn}. {esc(nt["text"])}</p></aside>')
+                              f'<span class="snd">{esc(snd) or "&#160;"}</span><span class="gls">{esc(t.get("gloss")) or "&#160;"}</span></span>'
+                              + refs_for(t["id"]))
+                refs = refs_for(l["id"])
                 verse = " verse" if (l.get("verse") or "line" in str(d["work"].get("unit"))) else ""
+                if l.get("delivery") in ("chanted", "lyric"): verse += " sung"
                 inner.append(f'<div class="line{verse}">{"".join(ws)}{refs}</div>')
             tr_html = f'<p class="tr">{esc(text)}</p>' if text else ""
             body.append(f'<div class="span">{"".join(inner)}{tr_html}</div>')
@@ -468,8 +492,9 @@ def render(work, d, m, tr, scheme):
         if fi == 0:
             sl = d["scheme_labels"].get(scheme, scheme)
             tline = f' The translation under each passage is {esc(tr["translator"])} ({tr["year"]}).' if tr else ""
+            sung = " Lines set in from the margin are chanted or sung." if any(l.get("delivery") in ("chanted", "lyric") for l in lines) else ""
             intro = (f'<h1>{esc(m.get("title"))}</h1><p class="about">{esc(d["work"]["lang_name"])} text from '
-                     f'{esc(m["edition"].get("name"))}. Under each word: its sound ({esc(sl)}) and a word-for-word gloss.{tline}</p>')
+                     f'{esc(m["edition"].get("name"))}. Under each word: its sound ({esc(sl)}) and a word-for-word gloss.{tline}{sung}</p>')
         name = f"part{fi + 1:02d}.xhtml"
         x = f"""<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
@@ -612,7 +637,12 @@ def is_draft(d) -> bool:
 def seen(d, tr) -> dict:
     """What a reader sees of the text: the version of a book changes only when this does."""
     scheme = d["schemes"][0]
-    return {"lines": [[l["id"], str(l.get("stanza")), str(l.get("stanza_title") or ""),
+    # only a play has speakers: the key is left out elsewhere, so the other books keep their versions
+    said = [[l["id"], l.get("speaker") or "", l.get("delivery") or ""] for l in d["lines"] if l.get("speaker") or l.get("delivery")]
+    # books made before 2026-12-30 left out the notes that hang on a word: the key gives those books a new version
+    ids = {l["id"] for l in d["lines"]}
+    on_words = {"word_notes": True} if any(n.get("attach") not in ids for n in d["notes"]) else {}
+    return {**({"speakers": said} if said else {}), **on_words, "lines": [[l["id"], str(l.get("stanza")), str(l.get("stanza_title") or ""),
                        [[t["surface"], ((t.get("sound") or {}).get(scheme) or {}).get("respell", ""), t.get("gloss") or ""]
                         for t in l["tokens"]]] for l in d["lines"]],
             "translation": [[tr["id"], sp["lines"][0], sp["lines"][-1], sp["text"]]
@@ -701,7 +731,7 @@ def build_work(work, spec, outdir, idx, idx_p, today, force) -> str:
                     fp, version[:10], tr["id"] if tr else None, is_draft(d))
     title = m.get("title").split(":")[0]
     package(out, title, parts, cj, f"{title}: cover", fonts_ttf(), colo, version, d["work"]["lang_html"],
-            byline=f"{m.get('author')}. {spec['extent']}, in {d['work']['lang_name']} with English.")
+            byline=f"{m.get('author')}. {spec['extent']}, in {spec.get('lang') or d['work']['lang_name']} with English.")
     idx[work] = {"fp": fp, "build_fp": bfp, "version": version, "file": out.name, "title": title, "lines": len(d["lines"]),
                  "translation": tr["id"] if tr else None, "parts": len(parts)}
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False))
