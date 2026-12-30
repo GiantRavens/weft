@@ -90,7 +90,7 @@ Each finished major work, and two collections, can be downloaded as an EPUB from
 
 ## Status
 
-One hundred and forty-six works built across thirty-three languages, oldest first in the library:
+One hundred and forty-seven works built across thirty-three languages, oldest first in the library:
 
 | Work | Passage | Schemes | Translations |
 |---|---|---|---|
@@ -191,6 +191,7 @@ One hundred and forty-six works built across thirty-three languages, oldest firs
 | Chaucer, The Canterbury Tales: The Franklin's Prologue and Tale | the words of the Franklin and the Host, the Prologue and the Tale, whole, 952 lines (F 673-1624), from Skeat's text of 1894; lemma, grammar and gloss annotated by a model (draft) | London English (about 1390), with each line's syllable count | Tatlock and MacKaye 1912 (prose, softened in places; the main ones are noted) |
 | Chaucer, The Canterbury Tales: The Pardoner's Prologue and Tale | the words of the Host, the Prologue and the Tale, whole, 682 lines (C 287-968), from Skeat's text of 1894; lemma, grammar and gloss annotated by a model (draft); the coarse words glossed plainly | London English (about 1390), with each line's syllable count | Tatlock and MacKaye 1912 (prose, softened in places; the places are noted) |
 | Chaucer, The Canterbury Tales: The Nun's Priest's Prologue and Tale | the Prologue, the Tale and the Epilogue, whole, 696 lines (B 3957-4652, or VII 2767-3462), from Skeat's text of 1894; lemma, grammar and gloss annotated by a model (draft) | London English (about 1390), with each line's syllable count | Tatlock and MacKaye 1912 (prose, softened and cut in places; the places are noted) |
+| Christine de Pizan, six pieces | 157 lines, 1,030 words: ballade 11 "Seulete suy", rondeau 7, a ballade on marriage, 44 lines of the God of Love's Letter (1399), stanzas 1-3 and 34-36 of the Poem of Joan of Arc (1429); syllables and rhymes counted | Paris about 1400 (approximate) | Butler 1907, Costello 1835, Hoccleve 1402, Fleming 1913 (each for one part), Weft editorial |
 | Margery Brews, two valentines to John Paston | both letters whole (February 1477), with her mother's letter before them and the clerk Thomas Kela's after them, from Gairdner's edition of the Paston Letters (nos. 896 to 899); lemma, grammar and gloss annotated by a model (draft) | Norfolk English of 1477 (approximate) | Weft editorial (draft) |
 | Pico della Mirandola, Oration on the Dignity of Man | opening and God's speech to Adam | Italian humanist Latin (1480s), classical | Greswell 1805 (partial), Weft editorial; Forbes 1948 and Caponigri 1956 cited |
 | Alexander VI, the bull Inter caetera | 4 May 1493, complete: the address, Columbus's voyage, the grant and the line, the mandate, the closing clauses and the chancery notes | Latin of the papal chancery (Italian manner, 1493), classical | Davenport 1917, Blair and Robertson 1903 |
@@ -249,7 +250,7 @@ modern one exists. The Rigveda page reads the accent strokes of the Devanagari b
 accents, checks them against the transliteration, and computes the gāyatrī meter.
 
 Each page and library card carries an extent pill: complete work (57 works, among them the seven
-Eddic poems, the Zhouyi and the Wilhelmus), complete section (a canto, a chapter, a hymn: 54 works) or excerpt (35
+Eddic poems, the Zhouyi and the Wilhelmus), complete section (a canto, a chapter, a hymn: 54 works) or excerpt (36
 works). Every built line is glossed; the pill says how much of the work is built, and it changes as
 more lands. The field is `extent` in the manifest (`docs/schema.md`).
 

@@ -457,3 +457,14 @@ files elsewhere or lacks, add it to `pipeline/weft/data/grc_lemma_ok.yaml` with 
 - A Wikipedia title that names a namesake (the journal Itinerario, not Linschoten's book) fetches cleanly and
   wrongly; `weft check` cannot tell. Read the lead of `about.yaml` once after `weft about`. Where no article on the
   text exists, name the author article with `match: author` and write `curated/about.yaml` for search.
+
+## A first pass at Greek glosses
+
+`weft gloss <work> <first> <last>` proposes a gloss for each treebank word from the LSJ entry for
+its lemma, after `weft lexica`. The pick is LSJ's first translation and does not read the context,
+so a word with several senses or two entries goes to a review queue with its candidates. The
+output is `gen/gloss/<range>.yaml`; no page reads it, and it is not committed. On the Odyssey
+proem (74 words) 67 are queued. Of 64 words that could be compared with the hand glosses, 53
+share a word with some LSJ translation of the lemma and 29 share one with the pick. It can help
+an annotator find candidates. It does not replace the hand gloss.
+

@@ -1,0 +1,1201 @@
+# Human-readable overlay for the six pieces by Christine de Pizan. No treebank covers them: lemma, part of speech in UD
+# form and the English gloss were made by a model and checked by an independent model review; draft.
+# Lemmas are Middle French headwords in the spelling nearest to hers, as in Frédéric Godefroy, Dictionnaire de l'ancienne
+# langue française (1880-1902). Words looked up there on the page: chienin, content (dispute), desriver, desver, hivernage,
+# moree, rover, tire (de tire). Morphology follows the Universal Dependencies features of the French treebanks; a joined
+# preposition and article is two lemmas with ' + '. The gloss keeps the word order of the French. A question mark in a
+# gloss marks a doubtful word; the note at the place gives the reason. estre that says there is (1.12, 4.382) is VERB;
+# the copula and the helper are AUX.
+- by: "Claude Opus 5.6 (Weft), for review by a scholar of Middle French"
+  date: "2026-12-28"
+  why: "no treebank exists for these texts; lemma, part of speech and grammar in UD form, and the English gloss, draft"
+  status: draft
+  set:
+    # 1.1 Seulete suy et seulete vueil estre,
+    cdp.1.1.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.1.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.1.3: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.1.1.4: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # seulete
+    cdp.1.1.5: {lemma: "vouloir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-want"}   # vueil
+    cdp.1.1.6: {lemma: "estre", morph: "AUX|VerbForm=Inf", gloss: "to-be"}   # estre,
+    # 1.2 Seulete m’ a mon doulz ami laissiée,
+    cdp.1.2.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.2.2: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # m’
+    cdp.1.2.3: {lemma: "avoir", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "has"}   # a
+    cdp.1.2.4: {lemma: "mon", morph: "DET|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=1|Poss=Yes|PronType=Prs", gloss: "my"}   # mon
+    cdp.1.2.5: {lemma: "doulz", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "sweet"}   # doulz
+    cdp.1.2.6: {lemma: "ami", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "friend"}   # ami
+    cdp.1.2.7: {lemma: "laissier", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "left"}   # laissiée,
+    # 1.3 Seulete suy, sanz compaignon ne maistre,
+    cdp.1.3.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.3.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy,
+    cdp.1.3.3: {lemma: "sanz", morph: "ADP", gloss: "without"}   # sanz
+    cdp.1.3.4: {lemma: "compaignon", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "companion"}   # compaignon
+    cdp.1.3.5: {lemma: "ne", morph: "CCONJ", gloss: "nor"}   # ne
+    cdp.1.3.6: {lemma: "maistre", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "master"}   # maistre,
+    # 1.4 Seulete suy, dolente et courrouciée,
+    cdp.1.4.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.4.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy,
+    cdp.1.4.3: {lemma: "dolent", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "sorrowful"}   # dolente
+    cdp.1.4.4: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.1.4.5: {lemma: "courroucier", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "troubled"}   # courrouciée,
+    # 1.5 Seulete suy en languour mesaisiée,
+    cdp.1.5.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.5.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.5.3: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    cdp.1.5.4: {lemma: "languour", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "languor"}   # languour
+    cdp.1.5.5: {lemma: "mesaisier", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "ill-at-ease"}   # mesaisiée,
+    # 1.6 Seulete suy plus que nulle esgarée,
+    cdp.1.6.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.6.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.6.3: {lemma: "plus", morph: "ADV", gloss: "more"}   # plus
+    cdp.1.6.4: {lemma: "que", morph: "SCONJ", gloss: "than"}   # que
+    cdp.1.6.5: {lemma: "nul", morph: "PRON|Gender=Fem|Number=Sing|PronType=Ind", gloss: "any"}   # nulle
+    cdp.1.6.6: {lemma: "esgarer", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "gone-astray"}   # esgarée,
+    # 1.7 Seulete suy sanz ami demourée.
+    cdp.1.7.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.7.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.7.3: {lemma: "sanz", morph: "ADP", gloss: "without"}   # sanz
+    cdp.1.7.4: {lemma: "ami", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "friend"}   # ami
+    cdp.1.7.5: {lemma: "demourer", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "left-behind"}   # demourée.
+    # 1.8 Seulete suy a huis ou a fenestre,
+    cdp.1.8.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.8.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.8.3: {lemma: "à", morph: "ADP", gloss: "at"}   # a
+    cdp.1.8.4: {lemma: "huis", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "door"}   # huis
+    cdp.1.8.5: {lemma: "ou", morph: "CCONJ", gloss: "or"}   # ou
+    cdp.1.8.6: {lemma: "à", morph: "ADP", gloss: "at"}   # a
+    cdp.1.8.7: {lemma: "fenestre", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "window"}   # fenestre,
+    # 1.9 Seulete suy en un anglet muciée,
+    cdp.1.9.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.9.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.9.3: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    cdp.1.9.4: {lemma: "un", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    cdp.1.9.5: {lemma: "anglet", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "little-corner"}   # anglet
+    cdp.1.9.6: {lemma: "mucier", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "hidden"}   # muciée,
+    # 1.10 Seulete suy pour moy de plours repaistre,
+    cdp.1.10.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.10.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.10.3: {lemma: "pour", morph: "ADP", gloss: "to"}   # pour
+    cdp.1.10.4: {lemma: "moy", morph: "PRON|Number=Sing|Person=1|PronType=Prs|Reflex=Yes", gloss: "myself"}   # moy
+    cdp.1.10.5: {lemma: "de", morph: "ADP", gloss: "on"}   # de
+    cdp.1.10.6: {lemma: "plour", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "tears"}   # plours
+    cdp.1.10.7: {lemma: "repaistre", morph: "VERB|VerbForm=Inf", gloss: "feed"}   # repaistre,
+    # 1.11 Seulete suy, dolente ou apaisiée,
+    cdp.1.11.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.11.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy,
+    cdp.1.11.3: {lemma: "dolent", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "sorrowful"}   # dolente
+    cdp.1.11.4: {lemma: "ou", morph: "CCONJ", gloss: "or"}   # ou
+    cdp.1.11.5: {lemma: "apaisier", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "calmed"}   # apaisiée,
+    # 1.12 Seulete suy, riens n’ est qui tant me siée,
+    cdp.1.12.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.12.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy,
+    cdp.1.12.3: {lemma: "rien", morph: "PRON|PronType=Neg", gloss: "nothing"}   # riens
+    cdp.1.12.4: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # n’
+    cdp.1.12.5: {lemma: "estre", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is"}   # est
+    cdp.1.12.6: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "that"}   # qui
+    cdp.1.12.7: {lemma: "tant", morph: "ADV", gloss: "so-much"}   # tant
+    cdp.1.12.8: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # me
+    cdp.1.12.9: {lemma: "seoir", morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "suits"}   # siée,
+    # 1.13 Seulete suy en ma chambre enserrée,
+    cdp.1.13.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.13.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.13.3: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    cdp.1.13.4: {lemma: "mon", morph: "DET|Gender=Fem|Number=Sing|Number[psor]=Sing|Person=1|Poss=Yes|PronType=Prs", gloss: "my"}   # ma
+    cdp.1.13.5: {lemma: "chambre", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "room"}   # chambre
+    cdp.1.13.6: {lemma: "enserrer", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "shut-in"}   # enserrée,
+    # 1.14 Seulete suy sanz ami demourée.
+    cdp.1.14.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.14.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.14.3: {lemma: "sanz", morph: "ADP", gloss: "without"}   # sanz
+    cdp.1.14.4: {lemma: "ami", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "friend"}   # ami
+    cdp.1.14.5: {lemma: "demourer", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "left-behind"}   # demourée.
+    # 1.15 Seulete suy partout et en tout estre.
+    cdp.1.15.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.15.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.15.3: {lemma: "partout", morph: "ADV", gloss: "everywhere"}   # partout
+    cdp.1.15.4: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.1.15.5: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    cdp.1.15.6: {lemma: "tout", morph: "DET|Gender=Masc|Number=Sing|PronType=Tot", gloss: "every"}   # tout
+    cdp.1.15.7: {lemma: "estre", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "place"}   # estre.
+    # 1.16 Seulete suy, ou je voise ou je siée,
+    cdp.1.16.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.16.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy,
+    cdp.1.16.3: {lemma: "ou", morph: "CCONJ", gloss: "whether"}   # ou
+    cdp.1.16.4: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.1.16.5: {lemma: "aler", morph: "VERB|Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "go"}   # voise
+    cdp.1.16.6: {lemma: "ou", morph: "CCONJ", gloss: "or"}   # ou
+    cdp.1.16.7: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.1.16.8: {lemma: "seoir", morph: "VERB|Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "sit"}   # siée,
+    # 1.17 Seulete suy plus qu’ autre riens terrestre,
+    cdp.1.17.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.17.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.17.3: {lemma: "plus", morph: "ADV", gloss: "more"}   # plus
+    cdp.1.17.4: {lemma: "que", morph: "SCONJ", gloss: "than"}   # qu’
+    cdp.1.17.5: {lemma: "autre", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "other"}   # autre
+    cdp.1.17.6: {lemma: "rien", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "thing"}   # riens
+    cdp.1.17.7: {lemma: "terrestre", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "earthly"}   # terrestre,
+    # 1.18 Seulete suy de chascun delaissiée,
+    cdp.1.18.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.18.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.18.3: {lemma: "de", morph: "ADP", gloss: "by"}   # de
+    cdp.1.18.4: {lemma: "chascun", morph: "PRON|Gender=Masc|Number=Sing|PronType=Ind", gloss: "everyone"}   # chascun
+    cdp.1.18.5: {lemma: "delaissier", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "forsaken"}   # delaissiée,
+    # 1.19 Seulete suy durement abaissiée,
+    cdp.1.19.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.19.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.19.3: {lemma: "durement", morph: "ADV", gloss: "harshly"}   # durement
+    cdp.1.19.4: {lemma: "abaissier", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "brought-low"}   # abaissiée,
+    # 1.20 Seulete suy souvent toute esplourée,
+    cdp.1.20.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.20.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.20.3: {lemma: "souvent", morph: "ADV", gloss: "often"}   # souvent
+    cdp.1.20.4: {lemma: "tout", morph: "ADV", gloss: "all"}   # toute
+    cdp.1.20.5: {lemma: "esplouré", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "in-tears"}   # esplourée,
+    # 1.21 Seulete suy sanz ami demourée.
+    cdp.1.21.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.21.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.21.3: {lemma: "sanz", morph: "ADP", gloss: "without"}   # sanz
+    cdp.1.21.4: {lemma: "ami", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "friend"}   # ami
+    cdp.1.21.5: {lemma: "demourer", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "left-behind"}   # demourée.
+    # 1.22 Princes, or est ma doulour commenciée:
+    cdp.1.22.1: {lemma: "prince", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "prince"}   # Princes,
+    cdp.1.22.2: {lemma: "ore", morph: "ADV", gloss: "now"}   # or
+    cdp.1.22.3: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is"}   # est
+    cdp.1.22.4: {lemma: "mon", morph: "DET|Gender=Fem|Number=Sing|Number[psor]=Sing|Person=1|Poss=Yes|PronType=Prs", gloss: "my"}   # ma
+    cdp.1.22.5: {lemma: "doulour", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "sorrow"}   # doulour
+    cdp.1.22.6: {lemma: "commencier", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "begun"}   # commenciée:
+    # 1.23 Seulete suy de tout dueil menaciée,
+    cdp.1.23.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.23.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.23.3: {lemma: "de", morph: "ADP", gloss: "with"}   # de
+    cdp.1.23.4: {lemma: "tout", morph: "DET|Gender=Masc|Number=Sing|PronType=Tot", gloss: "every"}   # tout
+    cdp.1.23.5: {lemma: "dueil", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "grief"}   # dueil
+    cdp.1.23.6: {lemma: "menacier", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "threatened"}   # menaciée,
+    # 1.24 Seulete suy plus tainte que morée,
+    cdp.1.24.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.24.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.24.3: {lemma: "plus", morph: "ADV", gloss: "more"}   # plus
+    cdp.1.24.4: {lemma: "taindre", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "dyed"}   # tainte
+    cdp.1.24.5: {lemma: "que", morph: "SCONJ", gloss: "than"}   # que
+    cdp.1.24.6: {lemma: "morée", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "dark-cloth"}   # morée,
+    # 1.25 Seulete suy sanz ami demourée.
+    cdp.1.25.1: {lemma: "seulet", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "all-alone"}   # Seulete
+    cdp.1.25.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-am"}   # suy
+    cdp.1.25.3: {lemma: "sanz", morph: "ADP", gloss: "without"}   # sanz
+    cdp.1.25.4: {lemma: "ami", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "friend"}   # ami
+    cdp.1.25.5: {lemma: "demourer", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "left-behind"}   # demourée.
+    # 2.1 Je ne sçay comment je dure;
+    cdp.2.1.1: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # Je
+    cdp.2.1.2: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.2.1.3: {lemma: "savoir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "know"}   # sçay
+    cdp.2.1.4: {lemma: "comment", morph: "ADV|PronType=Int", gloss: "how"}   # comment
+    cdp.2.1.5: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.2.1.6: {lemma: "durer", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "last"}   # dure;
+    # 2.2 Car mon dolent cuer font d’ yre,
+    cdp.2.2.1: {lemma: "car", morph: "CCONJ", gloss: "for"}   # Car
+    cdp.2.2.2: {lemma: "mon", morph: "DET|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=1|Poss=Yes|PronType=Prs", gloss: "my"}   # mon
+    cdp.2.2.3: {lemma: "dolent", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "sorrowful"}   # dolent
+    cdp.2.2.4: {lemma: "cuer", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "heart"}   # cuer
+    cdp.2.2.5: {lemma: "fondre", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "melts"}   # font
+    cdp.2.2.6: {lemma: "de", morph: "ADP", gloss: "with"}   # d’
+    cdp.2.2.7: {lemma: "ire", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "grief"}   # yre,
+    # 2.3 Et plaindre n’ oze, ne dire
+    cdp.2.3.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.2.3.2: {lemma: "plaindre", morph: "VERB|VerbForm=Inf", gloss: "lament"}   # plaindre
+    cdp.2.3.3: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # n’
+    cdp.2.3.4: {lemma: "oser", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-dare"}   # oze,
+    cdp.2.3.5: {lemma: "ne", morph: "CCONJ", gloss: "nor"}   # ne
+    cdp.2.3.6: {lemma: "dire", morph: "VERB|VerbForm=Inf", gloss: "tell"}   # dire
+    # 2.4 Ma doulereuse aventure,
+    cdp.2.4.1: {lemma: "mon", morph: "DET|Gender=Fem|Number=Sing|Number[psor]=Sing|Person=1|Poss=Yes|PronType=Prs", gloss: "my"}   # Ma
+    cdp.2.4.2: {lemma: "doulereux", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "painful"}   # doulereuse
+    cdp.2.4.3: {lemma: "aventure", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "lot"}   # aventure,
+    # 2.5 Ma dolente vie obscure,
+    cdp.2.5.1: {lemma: "mon", morph: "DET|Gender=Fem|Number=Sing|Number[psor]=Sing|Person=1|Poss=Yes|PronType=Prs", gloss: "my"}   # Ma
+    cdp.2.5.2: {lemma: "dolent", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "sorrowful"}   # dolente
+    cdp.2.5.3: {lemma: "vie", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "life"}   # vie
+    cdp.2.5.4: {lemma: "obscur", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "dark"}   # obscure,
+    # 2.6 Riens, fors la mort, ne desire;
+    cdp.2.6.1: {lemma: "rien", morph: "PRON|PronType=Neg", gloss: "nothing"}   # Riens,
+    cdp.2.6.2: {lemma: "fors", morph: "ADP", gloss: "except"}   # fors
+    cdp.2.6.3: {lemma: "le", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    cdp.2.6.4: {lemma: "mort", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "death"}   # mort,
+    cdp.2.6.5: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.2.6.6: {lemma: "desirer", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "desires"}   # desire;
+    # 2.7 Je ne sçay comment je dure.
+    cdp.2.7.1: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # Je
+    cdp.2.7.2: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.2.7.3: {lemma: "savoir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "know"}   # sçay
+    cdp.2.7.4: {lemma: "comment", morph: "ADV|PronType=Int", gloss: "how"}   # comment
+    cdp.2.7.5: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.2.7.6: {lemma: "durer", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "last"}   # dure.
+    # 2.8 Et me fault par couverture
+    cdp.2.8.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.2.8.2: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "to-me"}   # me
+    cdp.2.8.3: {lemma: "falloir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "it-is-necessary"}   # fault
+    cdp.2.8.4: {lemma: "par", morph: "ADP", gloss: "by-way-of"}   # par
+    cdp.2.8.5: {lemma: "couverture", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "cover"}   # couverture
+    # 2.9 Chanter quant mon cuer souspire,
+    cdp.2.9.1: {lemma: "chanter", morph: "VERB|VerbForm=Inf", gloss: "to-sing"}   # Chanter
+    cdp.2.9.2: {lemma: "quant", morph: "SCONJ", gloss: "when"}   # quant
+    cdp.2.9.3: {lemma: "mon", morph: "DET|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=1|Poss=Yes|PronType=Prs", gloss: "my"}   # mon
+    cdp.2.9.4: {lemma: "cuer", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "heart"}   # cuer
+    cdp.2.9.5: {lemma: "souspirer", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "sighs"}   # souspire,
+    # 2.10 Et faire semblant de rire;
+    cdp.2.10.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.2.10.2: {lemma: "faire", morph: "VERB|VerbForm=Inf", gloss: "to-make"}   # faire
+    cdp.2.10.3: {lemma: "semblant", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "appearance"}   # semblant
+    cdp.2.10.4: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.2.10.5: {lemma: "rire", morph: "VERB|VerbForm=Inf", gloss: "laughing"}   # rire;
+    # 2.11 Mais Dieux scet ce que j’ endure;
+    cdp.2.11.1: {lemma: "mais", morph: "CCONJ", gloss: "but"}   # Mais
+    cdp.2.11.2: {lemma: "dieu", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "God"}   # Dieux
+    cdp.2.11.3: {lemma: "savoir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "knows"}   # scet
+    cdp.2.11.4: {lemma: "ce", morph: "PRON|Gender=Masc|Number=Sing|PronType=Dem", gloss: "that"}   # ce
+    cdp.2.11.5: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "which"}   # que
+    cdp.2.11.6: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # j’
+    cdp.2.11.7: {lemma: "endurer", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "endure"}   # endure;
+    # 2.12 Je ne sçay comment je dure.
+    cdp.2.12.1: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # Je
+    cdp.2.12.2: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.2.12.3: {lemma: "savoir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "know"}   # sçay
+    cdp.2.12.4: {lemma: "comment", morph: "ADV|PronType=Int", gloss: "how"}   # comment
+    cdp.2.12.5: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.2.12.6: {lemma: "durer", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "last"}   # dure.
+    # 3.1 Doulce chose est que mariage,
+    cdp.3.1.1: {lemma: "doulz", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "sweet"}   # Doulce
+    cdp.3.1.2: {lemma: "chose", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "thing"}   # chose
+    cdp.3.1.3: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is"}   # est
+    cdp.3.1.4: {lemma: "que", morph: "SCONJ", gloss: "(namely)"}   # que
+    cdp.3.1.5: {lemma: "mariage", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "marriage"}   # mariage,
+    # 3.2 Je le puis bien par moy prouver,
+    cdp.3.2.1: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # Je
+    cdp.3.2.2: {lemma: "le", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # le
+    cdp.3.2.3: {lemma: "pouvoir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "can"}   # puis
+    cdp.3.2.4: {lemma: "bien", morph: "ADV", gloss: "well"}   # bien
+    cdp.3.2.5: {lemma: "par", morph: "ADP", gloss: "by"}   # par
+    cdp.3.2.6: {lemma: "moy", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "myself"}   # moy
+    cdp.3.2.7: {lemma: "prouver", morph: "VERB|VerbForm=Inf", gloss: "prove"}   # prouver,
+    # 3.3 Voire a qui mary bon et sage
+    cdp.3.3.1: {lemma: "voire", morph: "ADV", gloss: "truly"}   # Voire
+    cdp.3.3.2: {lemma: "à", morph: "ADP", gloss: "for"}   # a
+    cdp.3.3.3: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "whoever"}   # qui
+    cdp.3.3.4: {lemma: "mary", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "husband"}   # mary
+    cdp.3.3.5: {lemma: "bon", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "good"}   # bon
+    cdp.3.3.6: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.3.3.7: {lemma: "sage", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "wise"}   # sage
+    # 3.4 A, comme Dieu m’ a fait trouver.
+    cdp.3.4.1: {lemma: "avoir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "has"}   # A,
+    cdp.3.4.2: {lemma: "comme", morph: "SCONJ", gloss: "as"}   # comme
+    cdp.3.4.3: {lemma: "dieu", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "God"}   # Dieu
+    cdp.3.4.4: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # m’
+    cdp.3.4.5: {lemma: "avoir", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "has"}   # a
+    cdp.3.4.6: {lemma: "faire", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "made"}   # fait
+    cdp.3.4.7: {lemma: "trouver", morph: "VERB|VerbForm=Inf", gloss: "find"}   # trouver.
+    # 3.5 Louez en soit il qui sauver
+    cdp.3.5.1: {lemma: "louer", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "praised"}   # Louez
+    cdp.3.5.2: {lemma: "en", morph: "PRON|Person=3|PronType=Prs", gloss: "for-it"}   # en
+    cdp.3.5.3: {lemma: "estre", morph: "AUX|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "be"}   # soit
+    cdp.3.5.4: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "he"}   # il
+    cdp.3.5.5: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "who"}   # qui
+    cdp.3.5.6: {lemma: "sauver", morph: "VERB|VerbForm=Inf", gloss: "keep-safe"}   # sauver
+    # 3.6 Le me vueille, car son grant bien
+    cdp.3.6.1: {lemma: "le", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "him"}   # Le
+    cdp.3.6.2: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "for-me"}   # me
+    cdp.3.6.3: {lemma: "vouloir", morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "may-will"}   # vueille,
+    cdp.3.6.4: {lemma: "car", morph: "CCONJ", gloss: "for"}   # car
+    cdp.3.6.5: {lemma: "son", morph: "DET|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs", gloss: "his"}   # son
+    cdp.3.6.6: {lemma: "grant", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "great"}   # grant
+    cdp.3.6.7: {lemma: "bien", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "goodness"}   # bien
+    # 3.7 De fait je puis bien esprouver,
+    cdp.3.7.1: {lemma: "de", morph: "ADP", gloss: "in"}   # De
+    cdp.3.7.2: {lemma: "fait", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "deed"}   # fait
+    cdp.3.7.3: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.3.7.4: {lemma: "pouvoir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "can"}   # puis
+    cdp.3.7.5: {lemma: "bien", morph: "ADV", gloss: "well"}   # bien
+    cdp.3.7.6: {lemma: "esprouver", morph: "VERB|VerbForm=Inf", gloss: "experience"}   # esprouver,
+    # 3.8 Et certes le doulz m’ aime bien.
+    cdp.3.8.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.3.8.2: {lemma: "certes", morph: "ADV", gloss: "certainly"}   # certes
+    cdp.3.8.3: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # le
+    cdp.3.8.4: {lemma: "doulz", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "sweet-one"}   # doulz
+    cdp.3.8.5: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # m’
+    cdp.3.8.6: {lemma: "aimer", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "loves"}   # aime
+    cdp.3.8.7: {lemma: "bien", morph: "ADV", gloss: "well"}   # bien.
+    # 3.9 La premiere nuit du mariage
+    cdp.3.9.1: {lemma: "le", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # La
+    cdp.3.9.2: {lemma: "premier", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "first"}   # premiere
+    cdp.3.9.3: {lemma: "nuit", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "night"}   # nuit
+    cdp.3.9.4: {lemma: "de + le", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "of-the"}   # du
+    cdp.3.9.5: {lemma: "mariage", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "marriage"}   # mariage
+    # 3.10 Très lors poz je bien esprouver
+    cdp.3.10.1: {lemma: "très", morph: "ADP", gloss: "from"}   # Très
+    cdp.3.10.2: {lemma: "lors", morph: "ADV", gloss: "then"}   # lors
+    cdp.3.10.3: {lemma: "pouvoir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin", gloss: "could"}   # poz
+    cdp.3.10.4: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.3.10.5: {lemma: "bien", morph: "ADV", gloss: "well"}   # bien
+    cdp.3.10.6: {lemma: "esprouver", morph: "VERB|VerbForm=Inf", gloss: "experience"}   # esprouver
+    # 3.11 Son grant bien, car oncques oultrage
+    cdp.3.11.1: {lemma: "son", morph: "DET|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs", gloss: "his"}   # Son
+    cdp.3.11.2: {lemma: "grant", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "great"}   # grant
+    cdp.3.11.3: {lemma: "bien", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "goodness"}   # bien,
+    cdp.3.11.4: {lemma: "car", morph: "CCONJ", gloss: "for"}   # car
+    cdp.3.11.5: {lemma: "oncques", morph: "ADV", gloss: "ever"}   # oncques
+    cdp.3.11.6: {lemma: "oultrage", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "outrage"}   # oultrage
+    # 3.12 Ne me fist, dont me deust grever,
+    cdp.3.12.1: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # Ne
+    cdp.3.12.2: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "to-me"}   # me
+    cdp.3.12.3: {lemma: "faire", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "he-did"}   # fist,
+    cdp.3.12.4: {lemma: "dont", morph: "PRON|PronType=Rel", gloss: "by-which"}   # dont
+    cdp.3.12.5: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # me
+    cdp.3.12.6: {lemma: "devoir", morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin", gloss: "it-should"}   # deust
+    cdp.3.12.7: {lemma: "grever", morph: "VERB|VerbForm=Inf", gloss: "hurt"}   # grever,
+    # 3.13 Mais, ains qu’ il fust temps de lever,
+    cdp.3.13.1: {lemma: "mais", morph: "CCONJ", gloss: "but"}   # Mais,
+    cdp.3.13.2: {lemma: "ains", morph: "ADV", gloss: "before"}   # ains
+    cdp.3.13.3: {lemma: "que", morph: "SCONJ", gloss: "that"}   # qu’
+    cdp.3.13.4: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # il
+    cdp.3.13.5: {lemma: "estre", morph: "AUX|Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin", gloss: "was"}   # fust
+    cdp.3.13.6: {lemma: "temps", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "time"}   # temps
+    cdp.3.13.7: {lemma: "de", morph: "ADP", gloss: "to"}   # de
+    cdp.3.13.8: {lemma: "lever", morph: "VERB|VerbForm=Inf", gloss: "rise"}   # lever,
+    # 3.14 Cent fois baisa, si com je tien,
+    cdp.3.14.1: {lemma: "cent", morph: "NUM|NumType=Card", gloss: "hundred"}   # Cent
+    cdp.3.14.2: {lemma: "fois", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "times"}   # fois
+    cdp.3.14.3: {lemma: "baisier", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "he-kissed"}   # baisa,
+    cdp.3.14.4: {lemma: "si", morph: "ADV", gloss: "so"}   # si
+    cdp.3.14.5: {lemma: "com", morph: "SCONJ", gloss: "as"}   # com
+    cdp.3.14.6: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.3.14.7: {lemma: "tenir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "hold"}   # tien,
+    # 3.15 Sanz villennie autre rouver,
+    cdp.3.15.1: {lemma: "sanz", morph: "ADP", gloss: "without"}   # Sanz
+    cdp.3.15.2: {lemma: "villennie", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "baseness"}   # villennie
+    cdp.3.15.3: {lemma: "autre", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "other"}   # autre
+    cdp.3.15.4: {lemma: "rover", morph: "VERB|VerbForm=Inf", gloss: "asking"}   # rouver,
+    # 3.16 Et certes le doulz m’ aime bien.
+    cdp.3.16.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.3.16.2: {lemma: "certes", morph: "ADV", gloss: "certainly"}   # certes
+    cdp.3.16.3: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # le
+    cdp.3.16.4: {lemma: "doulz", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "sweet-one"}   # doulz
+    cdp.3.16.5: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # m’
+    cdp.3.16.6: {lemma: "aimer", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "loves"}   # aime
+    cdp.3.16.7: {lemma: "bien", morph: "ADV", gloss: "well"}   # bien.
+    # 3.17 Et disoit, par si doulz langage;
+    cdp.3.17.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.3.17.2: {lemma: "dire", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin", gloss: "he-said"}   # disoit,
+    cdp.3.17.3: {lemma: "par", morph: "ADP", gloss: "with"}   # par
+    cdp.3.17.4: {lemma: "si", morph: "ADV", gloss: "so"}   # si
+    cdp.3.17.5: {lemma: "doulz", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "sweet"}   # doulz
+    cdp.3.17.6: {lemma: "langage", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "speech"}   # langage;
+    # 3.18 «Dieux m’ a fait a vous arriver,
+    cdp.3.18.1: {lemma: "dieu", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "God"}   # «Dieux
+    cdp.3.18.2: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # m’
+    cdp.3.18.3: {lemma: "avoir", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "has"}   # a
+    cdp.3.18.4: {lemma: "faire", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "made"}   # fait
+    cdp.3.18.5: {lemma: "à", morph: "ADP", gloss: "to"}   # a
+    cdp.3.18.6: {lemma: "vous", morph: "PRON|Number=Plur|Person=2|PronType=Prs", gloss: "you"}   # vous
+    cdp.3.18.7: {lemma: "arriver", morph: "VERB|VerbForm=Inf", gloss: "come"}   # arriver,
+    # 3.19 Doulce amie, et pour vostre usage
+    cdp.3.19.1: {lemma: "doulz", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "sweet"}   # Doulce
+    cdp.3.19.2: {lemma: "amie", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "friend"}   # amie,
+    cdp.3.19.3: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.3.19.4: {lemma: "pour", morph: "ADP", gloss: "for"}   # pour
+    cdp.3.19.5: {lemma: "vostre", morph: "DET|Gender=Masc|Number=Sing|Number[psor]=Plur|Person=2|Poss=Yes|PronType=Prs", gloss: "your"}   # vostre
+    cdp.3.19.6: {lemma: "usage", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "service"}   # usage
+    # 3.20 Je croy qu’ il me fist eslever.»
+    cdp.3.20.1: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # Je
+    cdp.3.20.2: {lemma: "croire", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "believe"}   # croy
+    cdp.3.20.3: {lemma: "que", morph: "SCONJ", gloss: "that"}   # qu’
+    cdp.3.20.4: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "he"}   # il
+    cdp.3.20.5: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # me
+    cdp.3.20.6: {lemma: "faire", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "made"}   # fist
+    cdp.3.20.7: {lemma: "eslever", morph: "VERB|VerbForm=Inf", gloss: "raised"}   # eslever.»
+    # 3.21 Ainsi ne fina de resver
+    cdp.3.21.1: {lemma: "ainsi", morph: "ADV", gloss: "so"}   # Ainsi
+    cdp.3.21.2: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.3.21.3: {lemma: "finer", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "he-ceased"}   # fina
+    cdp.3.21.4: {lemma: "de", morph: "ADP", gloss: "from"}   # de
+    cdp.3.21.5: {lemma: "resver", morph: "VERB|VerbForm=Inf", gloss: "raving"}   # resver
+    # 3.22 Toute nuit en si fait maintien
+    cdp.3.22.1: {lemma: "tout", morph: "DET|Gender=Fem|Number=Sing|PronType=Tot", gloss: "all"}   # Toute
+    cdp.3.22.2: {lemma: "nuit", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "night"}   # nuit
+    cdp.3.22.3: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    cdp.3.22.4: {lemma: "si", morph: "ADV", gloss: "so"}   # si
+    cdp.3.22.5: {lemma: "faire", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "made"}   # fait
+    cdp.3.22.6: {lemma: "maintien", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "bearing"}   # maintien
+    # 3.23 Sanz autrement soy desriver,
+    cdp.3.23.1: {lemma: "sanz", morph: "ADP", gloss: "without"}   # Sanz
+    cdp.3.23.2: {lemma: "autrement", morph: "ADV", gloss: "otherwise"}   # autrement
+    cdp.3.23.3: {lemma: "soy", morph: "PRON|Person=3|PronType=Prs|Reflex=Yes", gloss: "himself"}   # soy
+    cdp.3.23.4: {lemma: "desriver", morph: "VERB|VerbForm=Inf", gloss: "letting-go"}   # desriver,
+    # 3.24 Et certes le doulz m’ aime bien.
+    cdp.3.24.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.3.24.2: {lemma: "certes", morph: "ADV", gloss: "certainly"}   # certes
+    cdp.3.24.3: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # le
+    cdp.3.24.4: {lemma: "doulz", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "sweet-one"}   # doulz
+    cdp.3.24.5: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # m’
+    cdp.3.24.6: {lemma: "aimer", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "loves"}   # aime
+    cdp.3.24.7: {lemma: "bien", morph: "ADV", gloss: "well"}   # bien.
+    # 3.25 Princes, d’ amours me fait desver
+    cdp.3.25.1: {lemma: "prince", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "prince"}   # Princes,
+    cdp.3.25.2: {lemma: "de", morph: "ADP", gloss: "with"}   # d’
+    cdp.3.25.3: {lemma: "amour", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "love"}   # amours
+    cdp.3.25.4: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # me
+    cdp.3.25.5: {lemma: "faire", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "he-makes"}   # fait
+    cdp.3.25.6: {lemma: "desver", morph: "VERB|VerbForm=Inf", gloss: "go-mad"}   # desver
+    # 3.26 Quant il me dit qu’ il est tout mien;
+    cdp.3.26.1: {lemma: "quant", morph: "SCONJ", gloss: "when"}   # Quant
+    cdp.3.26.2: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "he"}   # il
+    cdp.3.26.3: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "to-me"}   # me
+    cdp.3.26.4: {lemma: "dire", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "says"}   # dit
+    cdp.3.26.5: {lemma: "que", morph: "SCONJ", gloss: "that"}   # qu’
+    cdp.3.26.6: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "he"}   # il
+    cdp.3.26.7: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is"}   # est
+    cdp.3.26.8: {lemma: "tout", morph: "ADV", gloss: "all"}   # tout
+    cdp.3.26.9: {lemma: "mien", morph: "PRON|Gender=Masc|Number=Sing|Person=1|Poss=Yes|PronType=Prs", gloss: "mine"}   # mien;
+    # 3.27 De doulçour me fera crever,
+    cdp.3.27.1: {lemma: "de", morph: "ADP", gloss: "with"}   # De
+    cdp.3.27.2: {lemma: "doulçour", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "sweetness"}   # doulçour
+    cdp.3.27.3: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # me
+    cdp.3.27.4: {lemma: "faire", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin", gloss: "he-will-make"}   # fera
+    cdp.3.27.5: {lemma: "crever", morph: "VERB|VerbForm=Inf", gloss: "burst"}   # crever,
+    # 3.28 Et certes le doulz m’ aime bien.
+    cdp.3.28.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.3.28.2: {lemma: "certes", morph: "ADV", gloss: "certainly"}   # certes
+    cdp.3.28.3: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # le
+    cdp.3.28.4: {lemma: "doulz", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "sweet-one"}   # doulz
+    cdp.3.28.5: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "me"}   # m’
+    cdp.3.28.6: {lemma: "aimer", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "loves"}   # aime
+    cdp.3.28.7: {lemma: "bien", morph: "ADV", gloss: "well"}   # bien.
+    # 4.379 Et comment donc quant fresles et legieres,
+    cdp.4.379.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.4.379.2: {lemma: "comment", morph: "ADV|PronType=Int", gloss: "how"}   # comment
+    cdp.4.379.3: {lemma: "donc", morph: "ADV", gloss: "then"}   # donc
+    cdp.4.379.4: {lemma: "quant", morph: "SCONJ", gloss: "since"}   # quant
+    cdp.4.379.5: {lemma: "fresle", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "frail"}   # fresles
+    cdp.4.379.6: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.4.379.7: {lemma: "legier", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "light"}   # legieres,
+    # 4.380 Et tournables, nyces et pou entieres
+    cdp.4.380.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.4.380.2: {lemma: "tournable", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "changeable"}   # tournables,
+    cdp.4.380.3: {lemma: "nyce", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "simple"}   # nyces
+    cdp.4.380.4: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.4.380.5: {lemma: "pou", morph: "ADV", gloss: "little"}   # pou
+    cdp.4.380.6: {lemma: "entier", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "steadfast"}   # entieres
+    # 4.381 Sont les femmes, si com aucuns clers dient,
+    cdp.4.381.1: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "are"}   # Sont
+    cdp.4.381.2: {lemma: "le", morph: "DET|Definite=Def|Gender=Fem|Number=Plur|PronType=Art", gloss: "the"}   # les
+    cdp.4.381.3: {lemma: "femme", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "women"}   # femmes,
+    cdp.4.381.4: {lemma: "si", morph: "ADV", gloss: "so"}   # si
+    cdp.4.381.5: {lemma: "com", morph: "SCONJ", gloss: "as"}   # com
+    cdp.4.381.6: {lemma: "aucun", morph: "DET|Gender=Masc|Number=Plur|PronType=Ind", gloss: "some"}   # aucuns
+    cdp.4.381.7: {lemma: "clerc", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "clerks"}   # clers
+    cdp.4.381.8: {lemma: "dire", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "say"}   # dient,
+    # 4.382 Quel besoing donc est il a ceulz qui prient
+    cdp.4.382.1: {lemma: "quel", morph: "DET|Gender=Masc|Number=Sing|PronType=Int", gloss: "what"}   # Quel
+    cdp.4.382.2: {lemma: "besoing", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "need"}   # besoing
+    cdp.4.382.3: {lemma: "donc", morph: "ADV", gloss: "then"}   # donc
+    cdp.4.382.4: {lemma: "estre", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is"}   # est
+    cdp.4.382.5: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # il
+    cdp.4.382.6: {lemma: "à", morph: "ADP", gloss: "for"}   # a
+    cdp.4.382.7: {lemma: "celui", morph: "PRON|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # ceulz
+    cdp.4.382.8: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "who"}   # qui
+    cdp.4.382.9: {lemma: "prier", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "plead"}   # prient
+    # 4.383 De tant pour ce pourchacier de cautelles?
+    cdp.4.383.1: {lemma: "de", morph: "ADP", gloss: "of"}   # De
+    cdp.4.383.2: {lemma: "tant", morph: "ADV", gloss: "so-many"}   # tant
+    cdp.4.383.3: {lemma: "pour", morph: "ADP", gloss: "for"}   # pour
+    cdp.4.383.4: {lemma: "ce", morph: "PRON|Gender=Masc|Number=Sing|PronType=Dem", gloss: "this"}   # ce
+    cdp.4.383.5: {lemma: "pourchacier", morph: "VERB|VerbForm=Inf", gloss: "seek-out"}   # pourchacier
+    cdp.4.383.6: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.4.383.7: {lemma: "cautelle", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "wiles"}   # cautelles?
+    # 4.384 Et pour quoy tost ne s’ i accordent elles
+    cdp.4.384.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.4.384.2: {lemma: "pour", morph: "ADP", gloss: "for"}   # pour
+    cdp.4.384.3: {lemma: "quoy", morph: "PRON|PronType=Int", gloss: "what"}   # quoy
+    cdp.4.384.4: {lemma: "tost", morph: "ADV", gloss: "quickly"}   # tost
+    cdp.4.384.5: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.4.384.6: {lemma: "se", morph: "PRON|Person=3|PronType=Prs|Reflex=Yes", gloss: "themselves"}   # s’
+    cdp.4.384.7: {lemma: "y", morph: "PRON|Person=3|PronType=Prs", gloss: "to-it"}   # i
+    cdp.4.384.8: {lemma: "accorder", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "agree"}   # accordent
+    cdp.4.384.9: {lemma: "elle", morph: "PRON|Gender=Fem|Number=Plur|Person=3|PronType=Prs", gloss: "they"}   # elles
+    # 4.385 Sanz qu’ il faille art n’ engin a elles prendre?
+    cdp.4.385.1: {lemma: "sanz", morph: "ADP", gloss: "without"}   # Sanz
+    cdp.4.385.2: {lemma: "que", morph: "SCONJ", gloss: "that"}   # qu’
+    cdp.4.385.3: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # il
+    cdp.4.385.4: {lemma: "falloir", morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "be-needed"}   # faille
+    cdp.4.385.5: {lemma: "art", morph: "NOUN|Number=Sing", gloss: "art"}   # art
+    cdp.4.385.6: {lemma: "ne", morph: "CCONJ", gloss: "nor"}   # n’
+    cdp.4.385.7: {lemma: "engin", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "cunning"}   # engin
+    cdp.4.385.8: {lemma: "à", morph: "ADP", gloss: "for"}   # a
+    cdp.4.385.9: {lemma: "elle", morph: "PRON|Gender=Fem|Number=Plur|Person=3|PronType=Prs", gloss: "them"}   # elles
+    cdp.4.385.10: {lemma: "prendre", morph: "VERB|VerbForm=Inf", gloss: "taking"}   # prendre?
+    # 4.386 Car pour chastel pris ne fault guerre emprendre.
+    cdp.4.386.1: {lemma: "car", morph: "CCONJ", gloss: "for"}   # Car
+    cdp.4.386.2: {lemma: "pour", morph: "ADP", gloss: "for"}   # pour
+    cdp.4.386.3: {lemma: "chastel", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "castle"}   # chastel
+    cdp.4.386.4: {lemma: "prendre", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "taken"}   # pris
+    cdp.4.386.5: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.4.386.6: {lemma: "falloir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is-needed"}   # fault
+    cdp.4.386.7: {lemma: "guerre", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "war"}   # guerre
+    cdp.4.386.8: {lemma: "emprendre", morph: "VERB|VerbForm=Inf", gloss: "undertake"}   # emprendre.
+    # 4.387 Et meismement pouëte si soubtil
+    cdp.4.387.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.4.387.2: {lemma: "meismement", morph: "ADV", gloss: "especially"}   # meismement
+    cdp.4.387.3: {lemma: "pouëte", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "poet"}   # pouëte
+    cdp.4.387.4: {lemma: "si", morph: "ADV", gloss: "so"}   # si
+    cdp.4.387.5: {lemma: "soubtil", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "subtle"}   # soubtil
+    # 4.388 Comme Ovide, qui puis fu en exil,
+    cdp.4.388.1: {lemma: "comme", morph: "SCONJ", gloss: "as"}   # Comme
+    cdp.4.388.2: {lemma: "Ovide", morph: "PROPN", gloss: "Ovid"}   # Ovide,
+    cdp.4.388.3: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "who"}   # qui
+    cdp.4.388.4: {lemma: "puis", morph: "ADV", gloss: "afterwards"}   # puis
+    cdp.4.388.5: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "was"}   # fu
+    cdp.4.388.6: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    cdp.4.388.7: {lemma: "exil", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "exile"}   # exil,
+    # 4.389 Et Jehan de Meun ou Romant de la Rose,
+    cdp.4.389.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.4.389.2: {lemma: "Jehan", morph: "PROPN", gloss: "Jean"}   # Jehan
+    cdp.4.389.3: {lemma: "de", morph: "ADP", gloss: "de"}   # de
+    cdp.4.389.4: {lemma: "Meun", morph: "PROPN", gloss: "Meun"}   # Meun
+    cdp.4.389.5: {lemma: "en + le", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "in-the"}   # ou
+    cdp.4.389.6: {lemma: "romant", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "Romance"}   # Romant
+    cdp.4.389.7: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.4.389.8: {lemma: "le", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    cdp.4.389.9: {lemma: "rose", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "Rose"}   # Rose,
+    # 4.390 Quel long procès! quel difficile chose!
+    cdp.4.390.1: {lemma: "quel", morph: "DET|Gender=Masc|Number=Sing|PronType=Exc", gloss: "what"}   # Quel
+    cdp.4.390.2: {lemma: "long", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "long"}   # long
+    cdp.4.390.3: {lemma: "procès", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "proceeding"}   # procès!
+    cdp.4.390.4: {lemma: "quel", morph: "DET|Gender=Fem|Number=Sing|PronType=Exc", gloss: "what"}   # quel
+    cdp.4.390.5: {lemma: "difficile", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "difficult"}   # difficile
+    cdp.4.390.6: {lemma: "chose", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "thing"}   # chose!
+    # 4.391 Et sciences et cleres et obscures
+    cdp.4.391.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.4.391.2: {lemma: "science", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "kinds-of-learning"}   # sciences
+    cdp.4.391.3: {lemma: "et", morph: "CCONJ", gloss: "both"}   # et
+    cdp.4.391.4: {lemma: "cler", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "clear"}   # cleres
+    cdp.4.391.5: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.4.391.6: {lemma: "obscur", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "obscure"}   # obscures
+    # 4.392 Y met il la et de grans aventures!
+    cdp.4.392.1: {lemma: "y", morph: "PRON|Person=3|PronType=Prs", gloss: "there"}   # Y
+    cdp.4.392.2: {lemma: "mettre", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "puts"}   # met
+    cdp.4.392.3: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "he"}   # il
+    cdp.4.392.4: {lemma: "la", morph: "ADV", gloss: "there"}   # la
+    cdp.4.392.5: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.4.392.6: {lemma: "de", morph: "ADP", gloss: "(some)"}   # de
+    cdp.4.392.7: {lemma: "grant", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "great"}   # grans
+    cdp.4.392.8: {lemma: "aventure", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "adventures"}   # aventures!
+    # 4.393 Et que de gent soupploiez et rovez
+    cdp.4.393.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.4.393.2: {lemma: "que", morph: "ADV", gloss: "how-many"}   # que
+    cdp.4.393.3: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.4.393.4: {lemma: "gent", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "people"}   # gent
+    cdp.4.393.5: {lemma: "soupploier", morph: "VERB|Gender=Masc|Number=Plur|Tense=Past|VerbForm=Part", gloss: "entreated"}   # soupploiez
+    cdp.4.393.6: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.4.393.7: {lemma: "rover", morph: "VERB|Gender=Masc|Number=Plur|Tense=Past|VerbForm=Part", gloss: "asked"}   # rovez
+    # 4.394 Et de peines et de baraz trouvez
+    cdp.4.394.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.4.394.2: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.4.394.3: {lemma: "peine", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "efforts"}   # peines
+    cdp.4.394.4: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.4.394.5: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.4.394.6: {lemma: "barat", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "tricks"}   # baraz
+    cdp.4.394.7: {lemma: "trouver", morph: "VERB|Gender=Masc|Number=Plur|Tense=Past|VerbForm=Part", gloss: "found"}   # trouvez
+    # 4.395 Pour decepvoir sanz plus une pucelle,
+    cdp.4.395.1: {lemma: "pour", morph: "ADP", gloss: "for"}   # Pour
+    cdp.4.395.2: {lemma: "decepvoir", morph: "VERB|VerbForm=Inf", gloss: "deceiving"}   # decepvoir
+    cdp.4.395.3: {lemma: "sanz", morph: "ADP", gloss: "without"}   # sanz
+    cdp.4.395.4: {lemma: "plus", morph: "ADV", gloss: "more"}   # plus
+    cdp.4.395.5: {lemma: "un", morph: "DET|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art", gloss: "a"}   # une
+    cdp.4.395.6: {lemma: "pucelle", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "maiden"}   # pucelle,
+    # 4.396 S’ en est la fin, par fraude et par cautelle!
+    cdp.4.396.1: {lemma: "si", morph: "ADV", gloss: "so"}   # S’
+    cdp.4.396.2: {lemma: "en", morph: "PRON|Person=3|PronType=Prs", gloss: "of-it"}   # en
+    cdp.4.396.3: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is"}   # est
+    cdp.4.396.4: {lemma: "le", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    cdp.4.396.5: {lemma: "fin", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "end"}   # fin,
+    cdp.4.396.6: {lemma: "par", morph: "ADP", gloss: "by"}   # par
+    cdp.4.396.7: {lemma: "fraude", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "fraud"}   # fraude
+    cdp.4.396.8: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.4.396.9: {lemma: "par", morph: "ADP", gloss: "by"}   # par
+    cdp.4.396.10: {lemma: "cautelle", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "wile"}   # cautelle!
+    # 4.397 A foible lieu faut il donc grant assault?
+    cdp.4.397.1: {lemma: "à", morph: "ADP", gloss: "for"}   # A
+    cdp.4.397.2: {lemma: "foible", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "weak"}   # foible
+    cdp.4.397.3: {lemma: "lieu", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "place"}   # lieu
+    cdp.4.397.4: {lemma: "falloir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is-needed"}   # faut
+    cdp.4.397.5: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # il
+    cdp.4.397.6: {lemma: "donc", morph: "ADV", gloss: "then"}   # donc
+    cdp.4.397.7: {lemma: "grant", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "great"}   # grant
+    cdp.4.397.8: {lemma: "assault", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "assault"}   # assault?
+    # 4.398 Comment peut on de près faire grant saut?
+    cdp.4.398.1: {lemma: "comment", morph: "ADV|PronType=Int", gloss: "how"}   # Comment
+    cdp.4.398.2: {lemma: "pouvoir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "can"}   # peut
+    cdp.4.398.3: {lemma: "on", morph: "PRON|Gender=Masc|Number=Sing|PronType=Ind", gloss: "one"}   # on
+    cdp.4.398.4: {lemma: "de", morph: "ADP", gloss: "from"}   # de
+    cdp.4.398.5: {lemma: "près", morph: "ADV", gloss: "near"}   # près
+    cdp.4.398.6: {lemma: "faire", morph: "VERB|VerbForm=Inf", gloss: "make"}   # faire
+    cdp.4.398.7: {lemma: "grant", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "great"}   # grant
+    cdp.4.398.8: {lemma: "saut", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "leap"}   # saut?
+    # 4.399 Je ne sçay pas ce veoir ne comprendre
+    cdp.4.399.1: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # Je
+    cdp.4.399.2: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.4.399.3: {lemma: "savoir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "am-able"}   # sçay
+    cdp.4.399.4: {lemma: "pas", morph: "ADV|Polarity=Neg", gloss: "(not)"}   # pas
+    cdp.4.399.5: {lemma: "ce", morph: "PRON|Gender=Masc|Number=Sing|PronType=Dem", gloss: "this"}   # ce
+    cdp.4.399.6: {lemma: "veoir", morph: "VERB|VerbForm=Inf", gloss: "see"}   # veoir
+    cdp.4.399.7: {lemma: "ne", morph: "CCONJ", gloss: "nor"}   # ne
+    cdp.4.399.8: {lemma: "comprendre", morph: "VERB|VerbForm=Inf", gloss: "understand"}   # comprendre
+    # 4.400 Que grant peine faille a foible lieu prendre,
+    cdp.4.400.1: {lemma: "que", morph: "SCONJ", gloss: "that"}   # Que
+    cdp.4.400.2: {lemma: "grant", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "great"}   # grant
+    cdp.4.400.3: {lemma: "peine", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "effort"}   # peine
+    cdp.4.400.4: {lemma: "falloir", morph: "VERB|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "be-needed"}   # faille
+    cdp.4.400.5: {lemma: "à", morph: "ADP", gloss: "for"}   # a
+    cdp.4.400.6: {lemma: "foible", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "weak"}   # foible
+    cdp.4.400.7: {lemma: "lieu", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "place"}   # lieu
+    cdp.4.400.8: {lemma: "prendre", morph: "VERB|VerbForm=Inf", gloss: "taking"}   # prendre,
+    # 4.401 Ne art n’ engin, ne grant soubtiveté.
+    cdp.4.401.1: {lemma: "ne", morph: "CCONJ", gloss: "nor"}   # Ne
+    cdp.4.401.2: {lemma: "art", morph: "NOUN|Number=Sing", gloss: "art"}   # art
+    cdp.4.401.3: {lemma: "ne", morph: "CCONJ", gloss: "nor"}   # n’
+    cdp.4.401.4: {lemma: "engin", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "cunning"}   # engin,
+    cdp.4.401.5: {lemma: "ne", morph: "CCONJ", gloss: "nor"}   # ne
+    cdp.4.401.6: {lemma: "grant", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "great"}   # grant
+    cdp.4.401.7: {lemma: "soubtiveté", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "subtlety"}   # soubtiveté.
+    # 4.402 Dont convient il tout de neccessité,
+    cdp.4.402.1: {lemma: "dont", morph: "ADV", gloss: "therefore"}   # Dont
+    cdp.4.402.2: {lemma: "convenir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "must-be"}   # convient
+    cdp.4.402.3: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # il
+    cdp.4.402.4: {lemma: "tout", morph: "ADV", gloss: "all"}   # tout
+    cdp.4.402.5: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.4.402.6: {lemma: "neccessité", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "necessity"}   # neccessité,
+    # 4.403 Puis qu’ art convient, grant engin et grant peine,
+    cdp.4.403.1: {lemma: "puis", morph: "ADV", gloss: "since"}   # Puis
+    cdp.4.403.2: {lemma: "que", morph: "SCONJ", gloss: "that"}   # qu’
+    cdp.4.403.3: {lemma: "art", morph: "NOUN|Number=Sing", gloss: "art"}   # art
+    cdp.4.403.4: {lemma: "convenir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is-needed"}   # convient,
+    cdp.4.403.5: {lemma: "grant", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "great"}   # grant
+    cdp.4.403.6: {lemma: "engin", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "cunning"}   # engin
+    cdp.4.403.7: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.4.403.8: {lemma: "grant", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "great"}   # grant
+    cdp.4.403.9: {lemma: "peine", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "effort"}   # peine,
+    # 4.404 A decevoir femme noble ou villaine,
+    cdp.4.404.1: {lemma: "à", morph: "ADP", gloss: "for"}   # A
+    cdp.4.404.2: {lemma: "decevoir", morph: "VERB|VerbForm=Inf", gloss: "deceiving"}   # decevoir
+    cdp.4.404.3: {lemma: "femme", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "woman"}   # femme
+    cdp.4.404.4: {lemma: "noble", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "noble"}   # noble
+    cdp.4.404.5: {lemma: "ou", morph: "CCONJ", gloss: "or"}   # ou
+    cdp.4.404.6: {lemma: "villain", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "lowborn"}   # villaine,
+    # 4.405 Qu’ elz ne soient mie si variables,
+    cdp.4.405.1: {lemma: "que", morph: "SCONJ", gloss: "that"}   # Qu’
+    cdp.4.405.2: {lemma: "elle", morph: "PRON|Gender=Fem|Number=Plur|Person=3|PronType=Prs", gloss: "they"}   # elz
+    cdp.4.405.3: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.4.405.4: {lemma: "estre", morph: "AUX|Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "are"}   # soient
+    cdp.4.405.5: {lemma: "mie", morph: "ADV|Polarity=Neg", gloss: "at-all"}   # mie
+    cdp.4.405.6: {lemma: "si", morph: "ADV", gloss: "so"}   # si
+    cdp.4.405.7: {lemma: "variable", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "variable"}   # variables,
+    # 4.406 Comme aucun dit, n’ en leur fait si muables.
+    cdp.4.406.1: {lemma: "comme", morph: "SCONJ", gloss: "as"}   # Comme
+    cdp.4.406.2: {lemma: "aucun", morph: "PRON|Gender=Masc|Number=Sing|PronType=Ind", gloss: "someone"}   # aucun
+    cdp.4.406.3: {lemma: "dire", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "says"}   # dit,
+    cdp.4.406.4: {lemma: "ne", morph: "CCONJ", gloss: "nor"}   # n’
+    cdp.4.406.5: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    cdp.4.406.6: {lemma: "leur", morph: "DET|Gender=Masc|Number=Sing|Number[psor]=Plur|Person=3|Poss=Yes|PronType=Prs", gloss: "their"}   # leur
+    cdp.4.406.7: {lemma: "fait", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "conduct"}   # fait
+    cdp.4.406.8: {lemma: "si", morph: "ADV", gloss: "so"}   # si
+    cdp.4.406.9: {lemma: "muable", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "changeable"}   # muables.
+    # 4.407 Et s’ on me dit li livre en sont tuit plein,
+    cdp.4.407.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.4.407.2: {lemma: "se", morph: "SCONJ", gloss: "if"}   # s’
+    cdp.4.407.3: {lemma: "on", morph: "PRON|Gender=Masc|Number=Sing|PronType=Ind", gloss: "one"}   # on
+    cdp.4.407.4: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "to-me"}   # me
+    cdp.4.407.5: {lemma: "dire", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "says"}   # dit
+    cdp.4.407.6: {lemma: "le", morph: "DET|Case=Nom|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # li
+    cdp.4.407.7: {lemma: "livre", morph: "NOUN|Case=Nom|Gender=Masc|Number=Plur", gloss: "books"}   # livre
+    cdp.4.407.8: {lemma: "en", morph: "PRON|Person=3|PronType=Prs", gloss: "of-it"}   # en
+    cdp.4.407.9: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "are"}   # sont
+    cdp.4.407.10: {lemma: "tout", morph: "ADJ|Case=Nom|Gender=Masc|Number=Plur", gloss: "all"}   # tuit
+    cdp.4.407.11: {lemma: "plein", morph: "ADJ|Case=Nom|Gender=Masc|Number=Plur", gloss: "full"}   # plein,
+    # 4.408 C’ est le respons a maint dont je me plain,
+    cdp.4.408.1: {lemma: "ce", morph: "PRON|Gender=Masc|Number=Sing|PronType=Dem", gloss: "it"}   # C’
+    cdp.4.408.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is"}   # est
+    cdp.4.408.3: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # le
+    cdp.4.408.4: {lemma: "respons", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "answer"}   # respons
+    cdp.4.408.5: {lemma: "à", morph: "ADP", gloss: "of"}   # a
+    cdp.4.408.6: {lemma: "maint", morph: "PRON|Gender=Masc|Number=Sing|PronType=Ind", gloss: "many-a-one"}   # maint
+    cdp.4.408.7: {lemma: "dont", morph: "PRON|PronType=Rel", gloss: "of-whom"}   # dont
+    cdp.4.408.8: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.4.408.9: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs|Reflex=Yes", gloss: "me"}   # me
+    cdp.4.408.10: {lemma: "plaindre", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "complain"}   # plain,
+    # 4.409 Je leur respons que les livres ne firent
+    cdp.4.409.1: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # Je
+    cdp.4.409.2: {lemma: "leur", morph: "PRON|Number=Plur|Person=3|PronType=Prs", gloss: "to-them"}   # leur
+    cdp.4.409.3: {lemma: "respondre", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "answer"}   # respons
+    cdp.4.409.4: {lemma: "que", morph: "SCONJ", gloss: "that"}   # que
+    cdp.4.409.5: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # les
+    cdp.4.409.6: {lemma: "livre", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "books"}   # livres
+    cdp.4.409.7: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.4.409.8: {lemma: "faire", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin", gloss: "made"}   # firent
+    # 4.410 Pas les femmes, ne les choses n’ i mirent
+    cdp.4.410.1: {lemma: "pas", morph: "ADV|Polarity=Neg", gloss: "(not)"}   # Pas
+    cdp.4.410.2: {lemma: "le", morph: "DET|Definite=Def|Gender=Fem|Number=Plur|PronType=Art", gloss: "the"}   # les
+    cdp.4.410.3: {lemma: "femme", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "women"}   # femmes,
+    cdp.4.410.4: {lemma: "ne", morph: "CCONJ", gloss: "nor"}   # ne
+    cdp.4.410.5: {lemma: "le", morph: "DET|Definite=Def|Gender=Fem|Number=Plur|PronType=Art", gloss: "the"}   # les
+    cdp.4.410.6: {lemma: "chose", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "things"}   # choses
+    cdp.4.410.7: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # n’
+    cdp.4.410.8: {lemma: "y", morph: "PRON|Person=3|PronType=Prs", gloss: "there"}   # i
+    cdp.4.410.9: {lemma: "mettre", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin", gloss: "they-put"}   # mirent
+    # 4.411 Que l’ en y list contre elles et leurs meurs;
+    cdp.4.411.1: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "that"}   # Que
+    cdp.4.411.2: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "(the)"}   # l’
+    cdp.4.411.3: {lemma: "on", morph: "PRON|Gender=Masc|Number=Sing|PronType=Ind", gloss: "one"}   # en
+    cdp.4.411.4: {lemma: "y", morph: "PRON|Person=3|PronType=Prs", gloss: "there"}   # y
+    cdp.4.411.5: {lemma: "lire", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "reads"}   # list
+    cdp.4.411.6: {lemma: "contre", morph: "ADP", gloss: "against"}   # contre
+    cdp.4.411.7: {lemma: "elle", morph: "PRON|Gender=Fem|Number=Plur|Person=3|PronType=Prs", gloss: "them"}   # elles
+    cdp.4.411.8: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.4.411.9: {lemma: "leur", morph: "DET|Gender=Fem|Number=Plur|Number[psor]=Plur|Person=3|Poss=Yes|PronType=Prs", gloss: "their"}   # leurs
+    cdp.4.411.10: {lemma: "meurs", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "ways"}   # meurs;
+    # 4.412 Si devisent a l’ aise de leurs cuers
+    cdp.4.412.1: {lemma: "si", morph: "ADV", gloss: "so"}   # Si
+    cdp.4.412.2: {lemma: "deviser", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "they-talk"}   # devisent
+    cdp.4.412.3: {lemma: "à", morph: "ADP", gloss: "at"}   # a
+    cdp.4.412.4: {lemma: "le", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # l’
+    cdp.4.412.5: {lemma: "aise", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "ease"}   # aise
+    cdp.4.412.6: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.4.412.7: {lemma: "leur", morph: "DET|Gender=Masc|Number=Plur|Number[psor]=Plur|Person=3|Poss=Yes|PronType=Prs", gloss: "their"}   # leurs
+    cdp.4.412.8: {lemma: "cuer", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "hearts"}   # cuers
+    # 4.413 Ceulz qui plaident leur cause sanz partie,
+    cdp.4.413.1: {lemma: "celui", morph: "PRON|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # Ceulz
+    cdp.4.413.2: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "who"}   # qui
+    cdp.4.413.3: {lemma: "plaider", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "plead"}   # plaident
+    cdp.4.413.4: {lemma: "leur", morph: "DET|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=3|Poss=Yes|PronType=Prs", gloss: "their"}   # leur
+    cdp.4.413.5: {lemma: "cause", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "cause"}   # cause
+    cdp.4.413.6: {lemma: "sanz", morph: "ADP", gloss: "without"}   # sanz
+    cdp.4.413.7: {lemma: "partie", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "opposing-party"}   # partie,
+    # 4.414 Sanz rabatre content, et grant partie
+    cdp.4.414.1: {lemma: "sanz", morph: "ADP", gloss: "without"}   # Sanz
+    cdp.4.414.2: {lemma: "rabatre", morph: "VERB|VerbForm=Inf", gloss: "allowing-for(?)"}   # rabatre
+    cdp.4.414.3: {lemma: "content", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "dispute(?)"}   # content,
+    cdp.4.414.4: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.4.414.5: {lemma: "grant", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "great"}   # grant
+    cdp.4.414.6: {lemma: "partie", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "share"}   # partie
+    # 4.415 Prenent pour eulx, car de legier offendent
+    cdp.4.415.1: {lemma: "prendre", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "they-take"}   # Prenent
+    cdp.4.415.2: {lemma: "pour", morph: "ADP", gloss: "for"}   # pour
+    cdp.4.415.3: {lemma: "il", morph: "PRON|Gender=Masc|Number=Plur|Person=3|PronType=Prs", gloss: "themselves"}   # eulx,
+    cdp.4.415.4: {lemma: "car", morph: "CCONJ", gloss: "for"}   # car
+    cdp.4.415.5: {lemma: "de", morph: "ADP", gloss: "with"}   # de
+    cdp.4.415.6: {lemma: "legier", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "ease"}   # legier
+    cdp.4.415.7: {lemma: "offendre", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "attack"}   # offendent
+    # 4.416 Les batailleux ceulz qui ne se deffendent.
+    cdp.4.416.1: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # Les
+    cdp.4.416.2: {lemma: "batailleux", morph: "ADJ|Gender=Masc|Number=Plur", gloss: "quarrelsome"}   # batailleux
+    cdp.4.416.3: {lemma: "celui", morph: "PRON|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # ceulz
+    cdp.4.416.4: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "who"}   # qui
+    cdp.4.416.5: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.4.416.6: {lemma: "se", morph: "PRON|Person=3|PronType=Prs|Reflex=Yes", gloss: "themselves"}   # se
+    cdp.4.416.7: {lemma: "deffendre", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "defend"}   # deffendent.
+    # 4.417 Mais se femmes eussent les livres fait
+    cdp.4.417.1: {lemma: "mais", morph: "CCONJ", gloss: "but"}   # Mais
+    cdp.4.417.2: {lemma: "se", morph: "SCONJ", gloss: "if"}   # se
+    cdp.4.417.3: {lemma: "femme", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "women"}   # femmes
+    cdp.4.417.4: {lemma: "avoir", morph: "AUX|Mood=Sub|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin", gloss: "had"}   # eussent
+    cdp.4.417.5: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # les
+    cdp.4.417.6: {lemma: "livre", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "books"}   # livres
+    cdp.4.417.7: {lemma: "faire", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "made"}   # fait
+    # 4.418 Je sçay de vray qu’ autrement fust du fait,
+    cdp.4.418.1: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # Je
+    cdp.4.418.2: {lemma: "savoir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "know"}   # sçay
+    cdp.4.418.3: {lemma: "de", morph: "ADP", gloss: "for"}   # de
+    cdp.4.418.4: {lemma: "vray", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "true"}   # vray
+    cdp.4.418.5: {lemma: "que", morph: "SCONJ", gloss: "that"}   # qu’
+    cdp.4.418.6: {lemma: "autrement", morph: "ADV", gloss: "otherwise"}   # autrement
+    cdp.4.418.7: {lemma: "estre", morph: "AUX|Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin", gloss: "it-would-be"}   # fust
+    cdp.4.418.8: {lemma: "de + le", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "with-the"}   # du
+    cdp.4.418.9: {lemma: "fait", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "matter"}   # fait,
+    # 4.419 Car bien scevent qu’ a tort sont encoulpées,
+    cdp.4.419.1: {lemma: "car", morph: "CCONJ", gloss: "for"}   # Car
+    cdp.4.419.2: {lemma: "bien", morph: "ADV", gloss: "well"}   # bien
+    cdp.4.419.3: {lemma: "savoir", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "they-know"}   # scevent
+    cdp.4.419.4: {lemma: "que", morph: "SCONJ", gloss: "that"}   # qu’
+    cdp.4.419.5: {lemma: "à", morph: "ADP", gloss: "by"}   # a
+    cdp.4.419.6: {lemma: "tort", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "wrong"}   # tort
+    cdp.4.419.7: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "they-are"}   # sont
+    cdp.4.419.8: {lemma: "encoulper", morph: "VERB|Gender=Fem|Number=Plur|Tense=Past|VerbForm=Part", gloss: "blamed"}   # encoulpées,
+    # 4.420 Si ne sont pas a droit les pars coupées,
+    cdp.4.420.1: {lemma: "si", morph: "ADV", gloss: "and"}   # Si
+    cdp.4.420.2: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.4.420.3: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "are"}   # sont
+    cdp.4.420.4: {lemma: "pas", morph: "ADV|Polarity=Neg", gloss: "(not)"}   # pas
+    cdp.4.420.5: {lemma: "à", morph: "ADP", gloss: "by"}   # a
+    cdp.4.420.6: {lemma: "droit", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "right"}   # droit
+    cdp.4.420.7: {lemma: "le", morph: "DET|Definite=Def|Gender=Fem|Number=Plur|PronType=Art", gloss: "the"}   # les
+    cdp.4.420.8: {lemma: "part", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "shares"}   # pars
+    cdp.4.420.9: {lemma: "couper", morph: "VERB|Gender=Fem|Number=Plur|Tense=Past|VerbForm=Part", gloss: "cut"}   # coupées,
+    # 4.421 Car les plus fors prenent la plus grant part,
+    cdp.4.421.1: {lemma: "car", morph: "CCONJ", gloss: "for"}   # Car
+    cdp.4.421.2: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # les
+    cdp.4.421.3: {lemma: "plus", morph: "ADV", gloss: "most"}   # plus
+    cdp.4.421.4: {lemma: "fort", morph: "ADJ|Gender=Masc|Number=Plur", gloss: "strong"}   # fors
+    cdp.4.421.5: {lemma: "prendre", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "take"}   # prenent
+    cdp.4.421.6: {lemma: "le", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    cdp.4.421.7: {lemma: "plus", morph: "ADV", gloss: "most"}   # plus
+    cdp.4.421.8: {lemma: "grant", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "great"}   # grant
+    cdp.4.421.9: {lemma: "part", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "share"}   # part,
+    # 4.422 Et le meilleur pour soy qui pieces part.
+    cdp.4.422.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.4.422.2: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # le
+    cdp.4.422.3: {lemma: "meilleur", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "best"}   # meilleur
+    cdp.4.422.4: {lemma: "pour", morph: "ADP", gloss: "for"}   # pour
+    cdp.4.422.5: {lemma: "soy", morph: "PRON|Person=3|PronType=Prs|Reflex=Yes", gloss: "himself"}   # soy
+    cdp.4.422.6: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "whoever"}   # qui
+    cdp.4.422.7: {lemma: "piece", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "pieces"}   # pieces
+    cdp.4.422.8: {lemma: "partir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "divides"}   # part.
+    # 5.1 Je, Christine, qui ay plouré
+    cdp.5.1.1: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # Je,
+    cdp.5.1.2: {lemma: "Christine", morph: "PROPN", gloss: "Christine"}   # Christine,
+    cdp.5.1.3: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "who"}   # qui
+    cdp.5.1.4: {lemma: "avoir", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "have"}   # ay
+    cdp.5.1.5: {lemma: "plourer", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "wept"}   # plouré
+    # 5.2 Unze ans en abbaye close,
+    cdp.5.2.1: {lemma: "unze", morph: "NUM|NumType=Card", gloss: "eleven"}   # Unze
+    cdp.5.2.2: {lemma: "an", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "years"}   # ans
+    cdp.5.2.3: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    cdp.5.2.4: {lemma: "abbaye", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "abbey"}   # abbaye
+    cdp.5.2.5: {lemma: "clore", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "closed"}   # close,
+    # 5.3 Où j’ ay tousjours puis demouré
+    cdp.5.3.1: {lemma: "où", morph: "PRON|PronType=Rel", gloss: "where"}   # Où
+    cdp.5.3.2: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # j’
+    cdp.5.3.3: {lemma: "avoir", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "have"}   # ay
+    cdp.5.3.4: {lemma: "tousjours", morph: "ADV", gloss: "always"}   # tousjours
+    cdp.5.3.5: {lemma: "puis", morph: "ADV", gloss: "since"}   # puis
+    cdp.5.3.6: {lemma: "demourer", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "stayed"}   # demouré
+    # 5.4 Que Charles (c’ est estrange chose!),
+    cdp.5.4.1: {lemma: "que", morph: "SCONJ", gloss: "that"}   # Que
+    cdp.5.4.2: {lemma: "Charles", morph: "PROPN", gloss: "Charles"}   # Charles
+    cdp.5.4.3: {lemma: "ce", morph: "PRON|Gender=Masc|Number=Sing|PronType=Dem", gloss: "it"}   # (c’
+    cdp.5.4.4: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is"}   # est
+    cdp.5.4.5: {lemma: "estrange", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "strange"}   # estrange
+    cdp.5.4.6: {lemma: "chose", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "thing"}   # chose!),
+    # 5.5 Le filz du roy, se dire l’ ose,
+    cdp.5.5.1: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # Le
+    cdp.5.5.2: {lemma: "filz", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "son"}   # filz
+    cdp.5.5.3: {lemma: "de + le", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "of-the"}   # du
+    cdp.5.5.4: {lemma: "roy", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "king"}   # roy,
+    cdp.5.5.5: {lemma: "se", morph: "SCONJ", gloss: "if"}   # se
+    cdp.5.5.6: {lemma: "dire", morph: "VERB|VerbForm=Inf", gloss: "say"}   # dire
+    cdp.5.5.7: {lemma: "le", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # l’
+    cdp.5.5.8: {lemma: "oser", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-dare"}   # ose,
+    # 5.6 S’ en fouy de Paris, de tire,
+    cdp.5.6.1: {lemma: "se", morph: "PRON|Person=3|PronType=Prs|Reflex=Yes", gloss: "himself"}   # S’
+    cdp.5.6.2: {lemma: "en", morph: "PRON|Person=3|PronType=Prs", gloss: "away"}   # en
+    cdp.5.6.3: {lemma: "fuir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "fled"}   # fouy
+    cdp.5.6.4: {lemma: "de", morph: "ADP", gloss: "from"}   # de
+    cdp.5.6.5: {lemma: "Paris", morph: "PROPN", gloss: "Paris"}   # Paris,
+    cdp.5.6.6: {lemma: "de", morph: "ADP", gloss: "at"}   # de
+    cdp.5.6.7: {lemma: "tire", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "one-stretch"}   # tire,
+    # 5.7 Par la traïson là enclose:
+    cdp.5.7.1: {lemma: "par", morph: "ADP", gloss: "by"}   # Par
+    cdp.5.7.2: {lemma: "le", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    cdp.5.7.3: {lemma: "traïson", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "treason"}   # traïson
+    cdp.5.7.4: {lemma: "là", morph: "ADV", gloss: "there"}   # là
+    cdp.5.7.5: {lemma: "enclore", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "shut-in"}   # enclose:
+    # 5.8 Ore à prime me prens à rire.
+    cdp.5.8.1: {lemma: "ore", morph: "ADV", gloss: "now"}   # Ore
+    cdp.5.8.2: {lemma: "à", morph: "ADP", gloss: "at"}   # à
+    cdp.5.8.3: {lemma: "prime", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "first"}   # prime
+    cdp.5.8.4: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs|Reflex=Yes", gloss: "myself"}   # me
+    cdp.5.8.5: {lemma: "prendre", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-take"}   # prens
+    cdp.5.8.6: {lemma: "à", morph: "ADP", gloss: "to"}   # à
+    cdp.5.8.7: {lemma: "rire", morph: "VERB|VerbForm=Inf", gloss: "laughing"}   # rire.
+    # 5.9 A rire bonement de joie
+    cdp.5.9.1: {lemma: "à", morph: "ADP", gloss: "to"}   # A
+    cdp.5.9.2: {lemma: "rire", morph: "VERB|VerbForm=Inf", gloss: "laughing"}   # rire
+    cdp.5.9.3: {lemma: "bonement", morph: "ADV", gloss: "heartily"}   # bonement
+    cdp.5.9.4: {lemma: "de", morph: "ADP", gloss: "for"}   # de
+    cdp.5.9.5: {lemma: "joie", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "joy"}   # joie
+    # 5.10 Me prens pour le temps, por vernage
+    cdp.5.10.1: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs|Reflex=Yes", gloss: "myself"}   # Me
+    cdp.5.10.2: {lemma: "prendre", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-take"}   # prens
+    cdp.5.10.3: {lemma: "pour", morph: "ADP", gloss: "for"}   # pour
+    cdp.5.10.4: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # le
+    cdp.5.10.5: {lemma: "temps", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "time"}   # temps,
+    cdp.5.10.6: {lemma: "pour", morph: "ADP", gloss: "for(?)"}   # por
+    cdp.5.10.7: {lemma: "yvernage", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "winter(?)"}   # vernage
+    # 5.11 Qui se départ, où je souloie
+    cdp.5.11.1: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "which"}   # Qui
+    cdp.5.11.2: {lemma: "se", morph: "PRON|Person=3|PronType=Prs|Reflex=Yes", gloss: "itself"}   # se
+    cdp.5.11.3: {lemma: "departir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "departs"}   # départ,
+    cdp.5.11.4: {lemma: "où", morph: "PRON|PronType=Rel", gloss: "where"}   # où
+    cdp.5.11.5: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.5.11.6: {lemma: "soloir", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Imp|VerbForm=Fin", gloss: "was-wont"}   # souloie
+    # 5.12 Me tenir tristement en cage;
+    cdp.5.12.1: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs|Reflex=Yes", gloss: "myself"}   # Me
+    cdp.5.12.2: {lemma: "tenir", morph: "VERB|VerbForm=Inf", gloss: "to-keep"}   # tenir
+    cdp.5.12.3: {lemma: "tristement", morph: "ADV", gloss: "sadly"}   # tristement
+    cdp.5.12.4: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    cdp.5.12.5: {lemma: "cage", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "cage"}   # cage;
+    # 5.13 Mais or changeray mon langage
+    cdp.5.13.1: {lemma: "mais", morph: "CCONJ", gloss: "but"}   # Mais
+    cdp.5.13.2: {lemma: "ore", morph: "ADV", gloss: "now"}   # or
+    cdp.5.13.3: {lemma: "changier", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin", gloss: "I-shall-change"}   # changeray
+    cdp.5.13.4: {lemma: "mon", morph: "DET|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=1|Poss=Yes|PronType=Prs", gloss: "my"}   # mon
+    cdp.5.13.5: {lemma: "langage", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "language"}   # langage
+    # 5.14 De pleur en chant, quant recouvré
+    cdp.5.14.1: {lemma: "de", morph: "ADP", gloss: "from"}   # De
+    cdp.5.14.2: {lemma: "pleur", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "weeping"}   # pleur
+    cdp.5.14.3: {lemma: "en", morph: "ADP", gloss: "into"}   # en
+    cdp.5.14.4: {lemma: "chant", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "song"}   # chant,
+    cdp.5.14.5: {lemma: "quant", morph: "SCONJ", gloss: "when"}   # quant
+    cdp.5.14.6: {lemma: "recouvrer", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "recovered"}   # recouvré
+    # 5.15 Ay bon temps …
+    cdp.5.15.1: {lemma: "avoir", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-have"}   # Ay
+    cdp.5.15.2: {lemma: "bon", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "good"}   # bon
+    cdp.5.15.3: {lemma: "temps", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "time"}   # temps
+    cdp.5.15.4: {lemma: "…", morph: "X", gloss: "(gap)"}   # …
+    # 5.16 Bien me part avoir enduré.
+    cdp.5.16.1: {lemma: "bien", morph: "ADV", gloss: "well"}   # Bien
+    cdp.5.16.2: {lemma: "mon", morph: "DET|Gender=Fem|Number=Sing|Number[psor]=Sing|Person=1|Poss=Yes|PronType=Prs", gloss: "my(?)"}   # me
+    cdp.5.16.3: {lemma: "part", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "share(?)"}   # part
+    cdp.5.16.4: {lemma: "avoir", morph: "AUX|VerbForm=Inf", gloss: "to-have"}   # avoir
+    cdp.5.16.5: {lemma: "endurer", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "borne"}   # enduré.
+    # 5.17 L’ an mil quatre cens vingt et neuf,
+    cdp.5.17.1: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # L’
+    cdp.5.17.2: {lemma: "an", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "year"}   # an
+    cdp.5.17.3: {lemma: "mil", morph: "NUM|NumType=Card", gloss: "thousand"}   # mil
+    cdp.5.17.4: {lemma: "quatre", morph: "NUM|NumType=Card", gloss: "four"}   # quatre
+    cdp.5.17.5: {lemma: "cent", morph: "NUM|NumType=Card", gloss: "hundred"}   # cens
+    cdp.5.17.6: {lemma: "vingt", morph: "NUM|NumType=Card", gloss: "twenty"}   # vingt
+    cdp.5.17.7: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.5.17.8: {lemma: "neuf", morph: "NUM|NumType=Card", gloss: "nine"}   # neuf,
+    # 5.18 Reprint à luire li soleil;
+    cdp.5.18.1: {lemma: "reprendre", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "began-again"}   # Reprint
+    cdp.5.18.2: {lemma: "à", morph: "ADP", gloss: "to"}   # à
+    cdp.5.18.3: {lemma: "luire", morph: "VERB|VerbForm=Inf", gloss: "shining"}   # luire
+    cdp.5.18.4: {lemma: "le", morph: "DET|Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # li
+    cdp.5.18.5: {lemma: "soleil", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "sun"}   # soleil;
+    # 5.19 Il ramene le bon temps neuf
+    cdp.5.19.1: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # Il
+    cdp.5.19.2: {lemma: "ramener", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "brings-back"}   # ramene
+    cdp.5.19.3: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # le
+    cdp.5.19.4: {lemma: "bon", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "good"}   # bon
+    cdp.5.19.5: {lemma: "temps", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "season"}   # temps
+    cdp.5.19.6: {lemma: "neuf", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "new"}   # neuf
+    # 5.20 Que on [n’] avoit veu du droit œil
+    cdp.5.20.1: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "which"}   # Que
+    cdp.5.20.2: {lemma: "on", morph: "PRON|Gender=Masc|Number=Sing|PronType=Ind", gloss: "one"}   # on
+    cdp.5.20.3: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # [n’]
+    cdp.5.20.4: {lemma: "avoir", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin", gloss: "had"}   # avoit
+    cdp.5.20.5: {lemma: "veoir", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "seen"}   # veu
+    cdp.5.20.6: {lemma: "de + le", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "with-the"}   # du
+    cdp.5.20.7: {lemma: "droit", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "straight"}   # droit
+    cdp.5.20.8: {lemma: "œil", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "eye"}   # œil
+    # 5.21 Puis longtemps; dont plusieurs en deuil
+    cdp.5.21.1: {lemma: "puis", morph: "ADP", gloss: "since"}   # Puis
+    cdp.5.21.2: {lemma: "longtemps", morph: "ADV", gloss: "long"}   # longtemps;
+    cdp.5.21.3: {lemma: "dont", morph: "PRON|PronType=Rel", gloss: "for-which"}   # dont
+    cdp.5.21.4: {lemma: "plusieurs", morph: "PRON|Gender=Masc|Number=Plur|PronType=Ind", gloss: "many"}   # plusieurs
+    cdp.5.21.5: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    cdp.5.21.6: {lemma: "deuil", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "mourning"}   # deuil
+    # 5.22 Orent vesqui. J’ en suis de ceulx;
+    cdp.5.22.1: {lemma: "avoir", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin", gloss: "had"}   # Orent
+    cdp.5.22.2: {lemma: "vivre", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "lived"}   # vesqui.
+    cdp.5.22.3: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # J’
+    cdp.5.22.4: {lemma: "en", morph: "PRON|Person=3|PronType=Prs", gloss: "of-them"}   # en
+    cdp.5.22.5: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "am"}   # suis
+    cdp.5.22.6: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.5.22.7: {lemma: "celui", morph: "PRON|Gender=Masc|Number=Plur|PronType=Dem", gloss: "those"}   # ceulx;
+    # 5.23 Mais plus de rien je ne me deuil,
+    cdp.5.23.1: {lemma: "mais", morph: "CCONJ", gloss: "but"}   # Mais
+    cdp.5.23.2: {lemma: "plus", morph: "ADV", gloss: "more"}   # plus
+    cdp.5.23.3: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.5.23.4: {lemma: "rien", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "anything"}   # rien
+    cdp.5.23.5: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.5.23.6: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.5.23.7: {lemma: "me", morph: "PRON|Number=Sing|Person=1|PronType=Prs|Reflex=Yes", gloss: "myself"}   # me
+    cdp.5.23.8: {lemma: "douloir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "grieve"}   # deuil,
+    # 5.24 Quant ores voy [ce] que je veulx.
+    cdp.5.24.1: {lemma: "quant", morph: "SCONJ", gloss: "when"}   # Quant
+    cdp.5.24.2: {lemma: "ore", morph: "ADV", gloss: "now"}   # ores
+    cdp.5.24.3: {lemma: "veoir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "I-see"}   # voy
+    cdp.5.24.4: {lemma: "ce", morph: "PRON|Gender=Masc|Number=Sing|PronType=Dem", gloss: "that"}   # [ce]
+    cdp.5.24.5: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "which"}   # que
+    cdp.5.24.6: {lemma: "je", morph: "PRON|Number=Sing|Person=1|PronType=Prs", gloss: "I"}   # je
+    cdp.5.24.7: {lemma: "vouloir", morph: "VERB|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin", gloss: "want"}   # veulx.
+    # 6.265 Hée! quel honneur au féminin
+    cdp.6.265.1: {lemma: "hée", morph: "INTJ", gloss: "ah"}   # Hée!
+    cdp.6.265.2: {lemma: "quel", morph: "DET|Gender=Masc|Number=Sing|PronType=Exc", gloss: "what"}   # quel
+    cdp.6.265.3: {lemma: "honneur", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "honor"}   # honneur
+    cdp.6.265.4: {lemma: "à + le", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "to-the"}   # au
+    cdp.6.265.5: {lemma: "féminin", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "female"}   # féminin
+    # 6.266 Sexe! Que [Dieu] l’ ayme, il appert,
+    cdp.6.266.1: {lemma: "sexe", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "sex"}   # Sexe!
+    cdp.6.266.2: {lemma: "que", morph: "SCONJ", gloss: "that"}   # Que
+    cdp.6.266.3: {lemma: "dieu", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "God"}   # [Dieu]
+    cdp.6.266.4: {lemma: "le", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # l’
+    cdp.6.266.5: {lemma: "aimer", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "loves"}   # ayme,
+    cdp.6.266.6: {lemma: "il", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # il
+    cdp.6.266.7: {lemma: "apparoir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is-plain"}   # appert,
+    # 6.267 Quant tout ce grant peuple chenin
+    cdp.6.267.1: {lemma: "quant", morph: "SCONJ", gloss: "when"}   # Quant
+    cdp.6.267.2: {lemma: "tout", morph: "DET|Gender=Masc|Number=Sing|PronType=Tot", gloss: "all"}   # tout
+    cdp.6.267.3: {lemma: "ce", morph: "DET|Gender=Masc|Number=Sing|PronType=Dem", gloss: "this"}   # ce
+    cdp.6.267.4: {lemma: "grant", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "great"}   # grant
+    cdp.6.267.5: {lemma: "peuple", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "people"}   # peuple
+    cdp.6.267.6: {lemma: "chienin", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "dog-like"}   # chenin
+    # 6.268 Par qui tout le règne ert désert,
+    cdp.6.268.1: {lemma: "par", morph: "ADP", gloss: "by"}   # Par
+    cdp.6.268.2: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "whom"}   # qui
+    cdp.6.268.3: {lemma: "tout", morph: "DET|Gender=Masc|Number=Sing|PronType=Tot", gloss: "all"}   # tout
+    cdp.6.268.4: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # le
+    cdp.6.268.5: {lemma: "regne", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "kingdom"}   # règne
+    cdp.6.268.6: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin", gloss: "was"}   # ert
+    cdp.6.268.7: {lemma: "desert", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "laid-waste"}   # désert,
+    # 6.269 Par femme est sours et recouvert,
+    cdp.6.269.1: {lemma: "par", morph: "ADP", gloss: "by"}   # Par
+    cdp.6.269.2: {lemma: "femme", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "woman"}   # femme
+    cdp.6.269.3: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is"}   # est
+    cdp.6.269.4: {lemma: "sourdre", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "raised-up"}   # sours
+    cdp.6.269.5: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.6.269.6: {lemma: "recouvrer", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "recovered"}   # recouvert,
+    # 6.270 Ce que pas hommes fait n’ eüssent,
+    cdp.6.270.1: {lemma: "ce", morph: "PRON|Gender=Masc|Number=Sing|PronType=Dem", gloss: "that"}   # Ce
+    cdp.6.270.2: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "which"}   # que
+    cdp.6.270.3: {lemma: "pas", morph: "ADV|Polarity=Neg", gloss: "(not)"}   # pas
+    cdp.6.270.4: {lemma: "homme", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "men"}   # hommes
+    cdp.6.270.5: {lemma: "faire", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "done"}   # fait
+    cdp.6.270.6: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # n’
+    cdp.6.270.7: {lemma: "avoir", morph: "AUX|Mood=Sub|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin", gloss: "would-have"}   # eüssent,
+    # 6.271 Et les traittres mis à désert;
+    cdp.6.271.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.6.271.2: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # les
+    cdp.6.271.3: {lemma: "traitre", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "traitors"}   # traittres
+    cdp.6.271.4: {lemma: "mettre", morph: "VERB|Gender=Masc|Number=Plur|Tense=Past|VerbForm=Part", gloss: "put"}   # mis
+    cdp.6.271.5: {lemma: "à", morph: "ADP", gloss: "to"}   # à
+    cdp.6.271.6: {lemma: "desert", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "ruin"}   # désert;
+    # 6.272 A peine devant ne le crussent.
+    cdp.6.272.1: {lemma: "à", morph: "ADP", gloss: "with"}   # A
+    cdp.6.272.2: {lemma: "peine", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "difficulty"}   # peine
+    cdp.6.272.3: {lemma: "devant", morph: "ADV", gloss: "before"}   # devant
+    cdp.6.272.4: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.6.272.5: {lemma: "le", morph: "PRON|Gender=Masc|Number=Sing|Person=3|PronType=Prs", gloss: "it"}   # le
+    cdp.6.272.6: {lemma: "croire", morph: "VERB|Mood=Sub|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin", gloss: "they-would-have-believed"}   # crussent.
+    # 6.273 Une fillete de seize ans
+    cdp.6.273.1: {lemma: "un", morph: "DET|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art", gloss: "a"}   # Une
+    cdp.6.273.2: {lemma: "fillete", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "little-girl"}   # fillete
+    cdp.6.273.3: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.6.273.4: {lemma: "seize", morph: "NUM|NumType=Card", gloss: "sixteen"}   # seize
+    cdp.6.273.5: {lemma: "an", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "years"}   # ans
+    # 6.274 (N’ est -ce pas chose fors nature?)
+    cdp.6.274.1: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # (N’
+    cdp.6.274.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is"}   # est
+    cdp.6.274.3: {lemma: "ce", morph: "PRON|Gender=Masc|Number=Sing|PronType=Dem", gloss: "this"}   # -ce
+    cdp.6.274.4: {lemma: "pas", morph: "ADV|Polarity=Neg", gloss: "(not)"}   # pas
+    cdp.6.274.5: {lemma: "chose", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "thing"}   # chose
+    cdp.6.274.6: {lemma: "fors", morph: "ADP", gloss: "beyond"}   # fors
+    cdp.6.274.7: {lemma: "nature", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "nature"}   # nature?)
+    # 6.275 A qui armes ne sont pesans,
+    cdp.6.275.1: {lemma: "à", morph: "ADP", gloss: "to"}   # A
+    cdp.6.275.2: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "whom"}   # qui
+    cdp.6.275.3: {lemma: "arme", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "arms"}   # armes
+    cdp.6.275.4: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.6.275.5: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "are"}   # sont
+    cdp.6.275.6: {lemma: "pesant", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "heavy"}   # pesans,
+    # 6.276 Ains semble que sa norriture
+    cdp.6.276.1: {lemma: "ains", morph: "ADV", gloss: "rather"}   # Ains
+    cdp.6.276.2: {lemma: "sembler", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "it-seems"}   # semble
+    cdp.6.276.3: {lemma: "que", morph: "SCONJ", gloss: "that"}   # que
+    cdp.6.276.4: {lemma: "son", morph: "DET|Gender=Fem|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs", gloss: "her"}   # sa
+    cdp.6.276.5: {lemma: "norriture", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "upbringing"}   # norriture
+    # 6.277 Y soit, tant y est fort et dure;
+    cdp.6.277.1: {lemma: "y", morph: "PRON|Person=3|PronType=Prs", gloss: "there"}   # Y
+    cdp.6.277.2: {lemma: "estre", morph: "AUX|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "be"}   # soit,
+    cdp.6.277.3: {lemma: "tant", morph: "ADV", gloss: "so-much"}   # tant
+    cdp.6.277.4: {lemma: "y", morph: "PRON|Person=3|PronType=Prs", gloss: "there"}   # y
+    cdp.6.277.5: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "she-is"}   # est
+    cdp.6.277.6: {lemma: "fort", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "strong"}   # fort
+    cdp.6.277.7: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.6.277.8: {lemma: "dur", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "hard"}   # dure;
+    # 6.278 Et devant elle vont fuyant
+    cdp.6.278.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.6.278.2: {lemma: "devant", morph: "ADP", gloss: "before"}   # devant
+    cdp.6.278.3: {lemma: "elle", morph: "PRON|Gender=Fem|Number=Sing|Person=3|PronType=Prs", gloss: "her"}   # elle
+    cdp.6.278.4: {lemma: "aler", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "go"}   # vont
+    cdp.6.278.5: {lemma: "fuir", morph: "VERB|Tense=Pres|VerbForm=Part", gloss: "fleeing"}   # fuyant
+    # 6.279 Les ennemis, ne nul n’ y dure.
+    cdp.6.279.1: {lemma: "le", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # Les
+    cdp.6.279.2: {lemma: "ennemi", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "enemies"}   # ennemis,
+    cdp.6.279.3: {lemma: "ne", morph: "CCONJ", gloss: "nor"}   # ne
+    cdp.6.279.4: {lemma: "nul", morph: "PRON|Gender=Masc|Number=Sing|PronType=Neg", gloss: "no-one"}   # nul
+    cdp.6.279.5: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # n’
+    cdp.6.279.6: {lemma: "y", morph: "PRON|Person=3|PronType=Prs", gloss: "there"}   # y
+    cdp.6.279.7: {lemma: "durer", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "holds-out"}   # dure.
+    # 6.280 Elle fait ce, mains yeulx voiant.
+    cdp.6.280.1: {lemma: "elle", morph: "PRON|Gender=Fem|Number=Sing|Person=3|PronType=Prs", gloss: "she"}   # Elle
+    cdp.6.280.2: {lemma: "faire", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "does"}   # fait
+    cdp.6.280.3: {lemma: "ce", morph: "PRON|Gender=Masc|Number=Sing|PronType=Dem", gloss: "this"}   # ce,
+    cdp.6.280.4: {lemma: "maint", morph: "DET|Gender=Masc|Number=Plur|PronType=Ind", gloss: "many"}   # mains
+    cdp.6.280.5: {lemma: "œil", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "eyes"}   # yeulx
+    cdp.6.280.6: {lemma: "veoir", morph: "VERB|Tense=Pres|VerbForm=Part", gloss: "seeing"}   # voiant.
+    # 6.281 Et d’ eulx va France descombrant,
+    cdp.6.281.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.6.281.2: {lemma: "de", morph: "ADP", gloss: "of"}   # d’
+    cdp.6.281.3: {lemma: "il", morph: "PRON|Gender=Masc|Number=Plur|Person=3|PronType=Prs", gloss: "them"}   # eulx
+    cdp.6.281.4: {lemma: "aler", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "she-goes"}   # va
+    cdp.6.281.5: {lemma: "France", morph: "PROPN", gloss: "France"}   # France
+    cdp.6.281.6: {lemma: "descombrer", morph: "VERB|Tense=Pres|VerbForm=Part", gloss: "clearing"}   # descombrant,
+    # 6.282 En recouvrant chasteaulx et villes.
+    cdp.6.282.1: {lemma: "en", morph: "ADP", gloss: "in"}   # En
+    cdp.6.282.2: {lemma: "recouvrer", morph: "VERB|Tense=Pres|VerbForm=Part", gloss: "recovering"}   # recouvrant
+    cdp.6.282.3: {lemma: "chastel", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "castles"}   # chasteaulx
+    cdp.6.282.4: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.6.282.5: {lemma: "ville", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "towns"}   # villes.
+    # 6.283 Jamais force ne fu si grant,
+    cdp.6.283.1: {lemma: "jamais", morph: "ADV", gloss: "never"}   # Jamais
+    cdp.6.283.2: {lemma: "force", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "force"}   # force
+    cdp.6.283.3: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # ne
+    cdp.6.283.4: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "was"}   # fu
+    cdp.6.283.5: {lemma: "si", morph: "ADV", gloss: "so"}   # si
+    cdp.6.283.6: {lemma: "grant", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "great"}   # grant,
+    # 6.284 Soient à cens, soient à miles.
+    cdp.6.284.1: {lemma: "estre", morph: "AUX|Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "be-they"}   # Soient
+    cdp.6.284.2: {lemma: "à", morph: "ADP", gloss: "by"}   # à
+    cdp.6.284.3: {lemma: "cent", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "hundreds"}   # cens,
+    cdp.6.284.4: {lemma: "estre", morph: "AUX|Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "be-they"}   # soient
+    cdp.6.284.5: {lemma: "à", morph: "ADP", gloss: "by"}   # à
+    cdp.6.284.6: {lemma: "mil", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "thousands"}   # miles.
+    # 6.285 Et de noz gens preux et abiles
+    cdp.6.285.1: {lemma: "et", morph: "CCONJ", gloss: "and"}   # Et
+    cdp.6.285.2: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    cdp.6.285.3: {lemma: "nostre", morph: "DET|Gender=Fem|Number=Plur|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs", gloss: "our"}   # noz
+    cdp.6.285.4: {lemma: "gent", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "people"}   # gens
+    cdp.6.285.5: {lemma: "preux", morph: "ADJ|Gender=Masc|Number=Plur", gloss: "valiant"}   # preux
+    cdp.6.285.6: {lemma: "et", morph: "CCONJ", gloss: "and"}   # et
+    cdp.6.285.7: {lemma: "abile", morph: "ADJ|Gender=Masc|Number=Plur", gloss: "able"}   # abiles
+    # 6.286 Elle est principal chevetaine.
+    cdp.6.286.1: {lemma: "elle", morph: "PRON|Gender=Fem|Number=Sing|Person=3|PronType=Prs", gloss: "she"}   # Elle
+    cdp.6.286.2: {lemma: "estre", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "is"}   # est
+    cdp.6.286.3: {lemma: "principal", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "chief"}   # principal
+    cdp.6.286.4: {lemma: "chevetaine", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "captain"}   # chevetaine.
+    # 6.287 Tel force n’ ot Hector, ne Achilles;
+    cdp.6.287.1: {lemma: "tel", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "such"}   # Tel
+    cdp.6.287.2: {lemma: "force", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "strength"}   # force
+    cdp.6.287.3: {lemma: "ne", morph: "ADV|Polarity=Neg", gloss: "not"}   # n’
+    cdp.6.287.4: {lemma: "avoir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "had"}   # ot
+    cdp.6.287.5: {lemma: "Hector", morph: "PROPN", gloss: "Hector"}   # Hector,
+    cdp.6.287.6: {lemma: "ne", morph: "CCONJ", gloss: "nor"}   # ne
+    cdp.6.287.7: {lemma: "Achilles", morph: "PROPN", gloss: "Achilles"}   # Achilles;
+    # 6.288 Mais tout ce fait Dieu qui la menne.
+    cdp.6.288.1: {lemma: "mais", morph: "CCONJ", gloss: "but"}   # Mais
+    cdp.6.288.2: {lemma: "tout", morph: "DET|Gender=Masc|Number=Sing|PronType=Tot", gloss: "all"}   # tout
+    cdp.6.288.3: {lemma: "ce", morph: "PRON|Gender=Masc|Number=Sing|PronType=Dem", gloss: "this"}   # ce
+    cdp.6.288.4: {lemma: "faire", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "does"}   # fait
+    cdp.6.288.5: {lemma: "dieu", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "God"}   # Dieu
+    cdp.6.288.6: {lemma: "qui", morph: "PRON|PronType=Rel", gloss: "who"}   # qui
+    cdp.6.288.7: {lemma: "le", morph: "PRON|Gender=Fem|Number=Sing|Person=3|PronType=Prs", gloss: "her"}   # la
+    cdp.6.288.8: {lemma: "mener", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "leads"}   # menne.

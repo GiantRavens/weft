@@ -1497,6 +1497,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     }
     if hasattr(phon, "LAYERS"):
         gen["layers"].update(getattr(phon, "KEYED_LAYERS", phon.LAYERS) if tb_fmt == "keyed" else phon.LAYERS)
+    if hasattr(phon, "VERSE_LAYER") and any(ln.get("metre") for ln in gen["lines"]):
+        gen["layers"]["metre"] = phon.VERSE_LAYER
     if lang == "grc" and m.get("metre") == "hexameter":
         gen["layers"]["metre"] = {"src": f"weft.greek hexameter scanner {greek.SCANNER_VERSION}"}
     if lang == "grc" and metre_kinds:

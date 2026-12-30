@@ -122,6 +122,7 @@ shows no invitation.
 | | | The Pillow Book of Sei Shōnagon | heian-1008 (first), hepburn | low |
 | | | Ogura Hyakunin Isshu | teika-1235 (first), hepburn | medium |
 | Franco-Italian | `oldfrench` | Marco Polo, Cipangu | fr1300 (first), it1300 | medium |
+| Middle French (early) | `oldfrench` | Christine de Pizan | fr1400 (only) | medium |
 | Italian | `italian` | Dante, Petrarch, Machiavelli | florentine (first), modern | medium |
 | | | Da Ponte, Le nozze di Figaro (1786) | florentine (first), modern | medium |
 | | | Verdi, Brindisi and Credo (1853, 1887) | florentine (first), modern | medium |
@@ -1128,19 +1129,31 @@ period source supports it; the kana readings in `texts/basho-furuike/edition.yam
   [wɛ], affricate ch and j, nasal vowels with the nasal still sounded, tongue-tip r.
 - `it1300`, "Franco-Italian read by an Italian about 1300 (hypothesis)": every letter sounded with
   its Tuscan value, no nasal vowels, French stress kept.
+- `fr1400`, "Paris about 1400 (approximate)": for the verse of Christine de Pizan. It differs from `fr1300` in ch and
+  j, now [ʃ] and [ʒ]. It reads the printed word itself, from `pipeline/weft/data/fro1400_lexicon.yaml`.
+
+**Verse.** A section may state its measure: the syllables of a line, the break, and the order of the rhymes. The module
+counts each line by its own sounds and compares the rhymes, and shows the result on the page ("10 syllables, 4 + 6 · rhyme
+b (-iée)"). A line that does not fit is a failure unless the edition names it with a reason. In Christine's 157 lines
+three are named: line 9 of the marriage ballade has nine syllables for eight, one line of the poem on Joan of Arc is
+incomplete, and one rhyme there (soleil with œil) is not exact. The fields are described at the top of `oldfrench.py`.
 
 **What it rests on.** Nyrop, *Grammaire historique de la langue française*, vol. 1 (1899), and Pope,
 *From Latin to Modern French* (1934) (module and notes). The sound comes from
 `pipeline/weft/data/fro_lexicon.yaml`, keyed by a hand normalization into central French spelling.
 For `it1300`, the spelling of Franco-Italian manuscripts; the module states that no grammarian of the
-period describes such a reading.
+period describes such a reading. For `fr1400`, Nyrop vol. 1 in the edition of 1914, section by section, and Kastner,
+*A History of French Versification* (1903); each rule in the module names its section. The count of syllables and the rhymes of the
+poems are a check on it.
 
 **Where it is weakest.** When final consonants fell silent before consonants, and whether ch and j
 were still affricates (manifest; the module calls the first "the weakest point of the scheme").
-`it1300` is a hypothesis. The speech of the writers (a Venetian and a Pisan) is not modeled.
+`it1300` is a hypothesis. The speech of the writers (a Venetian and a Pisan) is not modeled. In `fr1400`: whether au was
+still a diphthong in 1400 (Nyrop places the change between the 13th century and 1500), how far final consonants were heard,
+and a written s or x in learned words.
 
 **What a specialist could improve.** Lexicon entries; the final-consonant rule in `oldfrench.py`;
-evidence for or against the Italian reading.
+evidence for or against the Italian reading; the date of au in Paris; the reading of vernage in the poem on Joan of Arc.
 
 ## Italian
 

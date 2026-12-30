@@ -9,6 +9,29 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Christine de Pizan: alone in grief, and an answer to the books
+
+Six pieces by Christine de Pizan are now in the library, in the French of Paris about 1400. She was left a widow at twenty-five, with three
+children, and made her living as a writer. The page opens with the poem she is best known for, "Seulete suy": twenty-four of its twenty-five
+lines begin with the word seulete, "all alone". After it come a short poem on having to sing for others while her heart sighs, and a ballade in which
+a wife praises her husband.
+
+Then she turns to the books that speak ill of women. In a passage of the God of Love's Letter, of 1399, the god answers the learned men:
+women did not write those books, and if they had, the matter would stand otherwise. The last two pieces come from her poem on Joan of Arc, finished
+on 31 July 1429, while Joan was alive.
+
+There are 157 lines, 1,030 words, each with its sound, a gloss, its dictionary form and its grammar. The sound is a reconstruction for Paris
+about 1400, new in the library. Under each line stand its count of syllables and its rhyme. Three lines do not fit, and the page says so.
+
+Older English stands under the parts that have it: Thomas Hoccleve's version of the Letter from 1402, Louisa Costello's of the short poem from
+1835, and two others for a stanza or three. A new, close translation by Weft covers every line.
+
+The 30 notes say who she was, what a ballade is, what the quarrel over the Romance of the Rose was about, and what she did and did not argue. They
+also mark the doubtful words. The picture is a page of the book of her works made for the queen of France, with Christine writing at her desk.
+
+The annotation and the new translation are drafts: they were made by one model pass and checked by an independent reviewer pass, and no person
+has yet read them through. Open `christine-de-pizan` and start with section 1, or go to section 4 for the answer to the books.
+
 ### The whole of Odyssey book 7, the palace of Alcinous
 
 The Odyssey now has book 7, all 347 lines, on its own page. Odysseus walks through the city of the Phaeacians in a mist that the goddess

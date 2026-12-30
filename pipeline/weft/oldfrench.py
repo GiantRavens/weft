@@ -45,6 +45,33 @@ it1300   The same text read by an Italian reader about 1300, letter by letter wi
          syllable count and rhyme on the final stressed syllable. The evidence is the spelling of
          Franco-Italian manuscripts, which writes Italian letter values into French words; no
          grammarian of the period describes such a reading.
+fr1400   Paris about 1400, for verse; approximate. Built for Christine de Pizan. It reads the printed
+         word itself (no n), from pipeline/weft/data/fro1400_lexicon.yaml. The rules, each with the
+         section of Kr. Nyrop, Grammaire historique de la langue française, vol. 1 (3rd ed., 1914),
+         that states it, or the page of L. E. Kastner, A History of French Versification (1903):
+         - ch is [ʃ] and j, g before e or i are [ʒ]: the affricates of fr1300 lost their first part in
+           the 13th century (Nyrop 402, 425).
+         - oi is [wɛ], from the end of the 13th century (158); ai is [ɛ], but [e] at the end of a verb,
+           ay, sçay, changeray (200); eu and ue are one sound (178), written [ø] here, open or close.
+         - au, and al before a consonant, are given as [aw]. Nyrop (241) puts the change to [o] between
+           the 13th century and 1500, so 1400 stands in the middle: the least certain vowel here. eau
+           is given as [jaw], the Paris form he records in a remark to 239.
+         - s before a consonant is silent (462, "tous les dialectes" by the 13th century); the vowel is
+           given long (est, a light word, is kept short). The rhyme of terrestre with estre and maistre in the ballade agrees.
+         - an and en are one nasal vowel (215); on, ain, ein and ien are nasal, and so is a vowel before
+           a doubled m or n and the stressed vowel of plaine, aime (211, 222); in and un are given as
+           oral, because their nasal vowels cannot be dated so early (213, 227). The n or m after a nasal
+           vowel is still given; its loss is not dated here.
+         - a final consonant is sounded at a pause and before a vowel (s then as z), and s, t, p, k and f
+           are silent before a consonant (315, with the grammarians of the early 16th century). The t of
+           et is never sounded (Kastner 121). Final r is always given.
+         - iee after a palatal is [jeə], not the [e.ə] it was becoming (193), because the ballade keeps
+           laissiée, siée and esgarée, demourée as two rhymes.
+         - the final e is a syllable, also after a vowel (vie, 273); inside a line it is dropped before a
+           vowel, even across a comma (282). The short words ne, que, je, se, ce written in full may keep
+           it (Kastner 6); a token that drops it says so with `elide`.
+         line_metre counts each line and tests its rhyme by these sounds (see below). A written s or x
+         in learned words (Christine, tristement, exil, sexe) is given as heard, which is a guess.
 
 Edition token fields (texts/<work>/edition.yaml)
 -----------------------------------------------
@@ -52,6 +79,15 @@ t      the word as printed, with punctuation attached (ysle,); the punctuation i
 n      the normalized central-French spelling; the key into pipeline/weft/data/fro_lexicon.yaml
 glue   no space follows (the elided d’ l’ qu’ s’)
 ipa    {scheme: ipa} override for this occurrence
+elide  true: a one-syllable word written in full (ne) that loses its e before a vowel here (fr1400)
+
+Verse (fr1400): a section may carry `metre: {syllables: 10, caesura: 4, rhyme: "ababbcC ...",
+endings: {a: -estre}, loose: {<line>: {count: 9, why: ...}}}`. The rhyme letters run over the lines of
+the section, a capital marking the refrain; `rhyme: couplets` pairs the lines. line_metre counts the
+syllables as the sounds give them, looks for the break after the caesura syllable, and compares rhymes
+by sound. What does not fit is a failure unless the line is declared under `loose`, with its reason (`count`, or `rhyme`
+with the words to show in place of the rhyme). Where every stanza takes new rhymes, `stanza: 8` keeps the letters to
+the stanza, and `endings` is a list, one for each stanza.
 
 The edition may also carry `ocr_verify`: the printed source exists openly only as a scan with an
 uncorrected OCR text, so `line_checks` checks each line against that OCR text after applying a
@@ -70,6 +106,7 @@ SHOW_TRANSLIT = True
 TRANSLIT_LABEL = "Central French spelling"
 
 _LEX: dict | None = None
+_LEX14: dict | None = None
 _OCR: dict = {}
 
 LEAD_P = re.compile(r"^([(\[«“]+)")
@@ -93,6 +130,19 @@ def entry(word: str) -> dict | None:
     lx = lexicon()
     k = key(word)
     return lx.get(k) or lx.get(k.lower())
+
+
+def lexicon1400() -> dict:
+    global _LEX14
+    if _LEX14 is None:
+        p = Path(__file__).parent / "data" / "fro1400_lexicon.yaml"
+        _LEX14 = {ud.normalize("NFC", k): v for k, v in (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).items()}
+    return _LEX14
+
+
+def base1400(printed: str) -> str | None:
+    """The sound of a printed word alone, about 1400: brackets and case set aside."""
+    return lexicon1400().get(key(_strip(printed)[0]).strip("[]").lower())
 
 
 def base_ipa(word: str, scheme: str = "fr1300") -> str | None:
@@ -318,7 +368,9 @@ def token_fields(surface: str, et: dict, group: dict) -> tuple[dict, list[tuple[
         fields["surface"] = word
     n = et.get("n")
     if not n:
-        fails.append(("normalized-spelling-missing", surface))
+        # a word without n is read as printed, about 1400 (fr1400); a printed gap (…) has no sound
+        if base1400(surface) is None and not et.get("ipa") and word != "…":
+            fails.append(("normalized-spelling-missing", surface))
     elif entry(n) is None and not et.get("ipa"):
         fails.append(("lexicon-missing", n))
     return fields, fails
@@ -368,6 +420,38 @@ def in_context(word: str, scheme: str, ctx: dict | None = None) -> str:
     return ipa
 
 
+def _line_of(group: dict, etok: dict) -> list[dict]:
+    return next((ln["tokens"] for ln in group.get("lines", []) if not isinstance(ln, str)
+                 and any(t is etok for t in ln["tokens"])), [etok])
+
+
+def line1400(toks: list[dict]) -> list[str]:
+    """The sounds of one line of verse about 1400, word by word, each beside the next. The end of the line
+    is a pause; so is a punctuation mark, for consonants, though not for a final e before a vowel."""
+    base = [(t.get("ipa") or {}).get("fr1400") or base1400(t["t"]) for t in toks]
+    out = []
+    for i, (t, ipa) in enumerate(zip(toks, base)):
+        if ipa is None:
+            out.append("…" if _strip(t["t"])[0] == "…" else "?")
+            continue
+        nxt = base[i + 1] if i + 1 < len(toks) else None
+        if t.get("glue") and not any(c in VOWELS for c in ipa):         # l’, qu’, s’: part of the next word
+            out.append(ipa)
+            continue
+        vowel = nxt is not None and (begins_with_vowel(nxt) or nxt.startswith("j"))
+        if vowel and ipa.endswith("ə") and ("." in ipa or t.get("elide")):
+            out.append("".join(ipa[:-1].rsplit(".", 1)) + "‿")
+        elif nxt is None or _strip(t["t"])[2] or LEAD_P.search(toks[i + 1]["t"]):
+            out.append(ipa)
+        elif vowel:
+            last = ud.normalize("NFD", ipa)[-1]
+            out.append(ipa if last in VOWELS or last in "̃ː" else
+                       ipa[:-1] + {"s": "z", "f": "v"}.get(ipa[-1], ipa[-1]) + "‿")
+        else:
+            out.append(ipa[:-1] if ipa[-1] in "stpkf" and len(ipa) > 1 else ipa)
+    return out
+
+
 def syllables(ipa: str) -> int:
     if ipa in ("?", ""):
         return 0
@@ -381,10 +465,92 @@ WANTS_TOKEN = True        # draft passes the edition token, its group and its pr
 
 def phonemize(word: str, scheme: str = "fr1300", quantities=None, etok: dict | None = None, group: dict | None = None,
               surface: str | None = None, **_) -> dict:
-    """`word` is the token's normalized spelling (n); the Italian reading uses the printed form."""
+    """`word` is the token's normalized spelling (n); the Italian reading uses the printed form, and so does
+    the reading of about 1400, which goes by the whole line."""
+    if scheme == "fr1400":
+        toks = _line_of(group or {}, etok) if etok is not None else [{"t": surface or word}]
+        k = next((i for i, t in enumerate(toks) if t is etok), 0)
+        ipa = line1400(toks)[k]
+        return {"ipa": ipa, "respell": respell(ipa) if ipa not in "?…" else ipa, "syllables": syllables(ipa)}
     ctx = context(surface if surface is not None else word, etok, group or {}) if etok is not None else None
     ipa = in_context(word, scheme, ctx)
     return {"ipa": ipa, "respell": respell(ipa) if ipa != "?" else "?", "syllables": syllables(ipa)}
+
+
+# ---------------------------------------------------------------- verse (fr1400)
+def _rime(ipa: str) -> str:
+    """From the stressed vowel to the end, with a glide j before it (-iée is not -ée): the rhyme, by sound."""
+    s = ud.normalize("NFD", ipa.replace("‿", ""))
+    s = s[s.index("ˈ") + 1:] if "ˈ" in s else s
+    k = next((i for i, c in enumerate(s) if c in VOWELS and c not in "ɥ"), 0)
+    k -= s[:k].endswith("j")
+    return s[k:].replace(".", "")
+
+
+def scan1400(etoks: list[dict]) -> tuple[int, set[int], str]:
+    """(syllables without a final weak one, the counts at which a word ends, the rhyme by sound)."""
+    said = line1400(etoks)
+    count, ends = 0, set()
+    for t, ipa in zip(etoks, said):
+        count += syllables(ipa)
+        if not t.get("glue"):
+            ends.add(count)
+    last = said[-1]
+    if "." in last and "ə" in last.rsplit(".", 1)[1]:
+        count -= 1
+    return count, ends, _rime(last)
+
+
+def line_metre(etoks: list[dict], edition: dict):
+    sec = next((g for g in edition.get("sections") or [] if g.get("metre")
+                and any(not isinstance(ln, str) and ln["tokens"] is etoks for ln in g["lines"])), None)
+    if sec is None:
+        return None, []
+    spec, first = sec["metre"], int(sec.get("first") or 1)
+    lines = [ln["tokens"] for ln in sec["lines"]]
+    i = next(k for k, toks in enumerate(lines) if toks is etoks)
+    loose = (spec.get("loose") or {}).get(first + i) or {}
+    count, ends, rime = scan1400(etoks)
+    want, fails = spec["syllables"], []
+    if count != loose.get("count", want):
+        fails.append(("verse-syllable-count", f"{count}, not {want}"))
+    out = f"{count} syllables" + (f" (the others have {want})" if count != want else "")
+    cut = spec.get("caesura")
+    if cut and count == want:
+        if cut in ends:
+            out += f", {cut} + {want - cut}"
+        elif not loose.get("caesura"):
+            fails.append(("verse-no-caesura", f"no word ends on syllable {cut}"))
+    if spec.get("rhyme") == "couplets":
+        j = i + 1 if i % 2 == 0 else i - 1
+        out += f" · rhymes with line {first + j}"
+        pairs = [(j, True)]
+    else:
+        letters = spec["rhyme"].replace(" ", "")
+        if len(letters) != len(lines):
+            fails.append(("verse-rhyme-scheme-length", f"{len(letters)} letters, {len(lines)} lines"))
+        me = letters[i]
+        size = spec.get("stanza") or len(letters)     # a poem that takes new rhymes in every stanza names its length
+        ends_as = spec.get("endings") or {}
+        ends_as = (ends_as[i // size] if isinstance(ends_as, list) else ends_as).get(me.lower())
+        out += (" · refrain" if me.isupper() else "") + (
+            f" · {loose['rhyme']}" if loose.get("rhyme") else f" · rhyme {me.lower()}" + (f" ({ends_as})" if ends_as else ""))
+        pairs = [(j, letters[j].lower() == me.lower()) for j in range(min(len(lines), len(letters)))
+                 if j != i and j // size == i // size]
+        if me.isupper():
+            strip = lambda toks: [key(_strip(t["t"])[0]).lower() for t in toks]
+            if any(strip(lines[j]) != strip(etoks) for j in range(len(letters)) if letters[j] == me):
+                fails.append(("verse-refrain-differs", " ".join(strip(etoks))))
+    for j, same in pairs:
+        other = scan1400(lines[j])[2]
+        if (other == rime) != same and not loose.get("rhyme") and not ((spec.get("loose") or {}).get(first + j) or {}).get("rhyme"):
+            fails.append(("verse-rhyme", f"-{rime} with line {first + j} -{other}"))
+            break
+    return out, fails
+
+
+# added to the page data only where a line has a meter, so a prose work does not name it
+VERSE_LAYER = {"src": f"weft.oldfrench {VERSION}: syllables and rhyme counted from the sounds of about 1400"}
 
 
 # ---------------------------------------------------------------- sensors
@@ -430,10 +596,10 @@ def line_checks(text: str, etoks: list[dict], edition: dict) -> list[tuple[str, 
     verbatim in the corrected OCR text of its printed source."""
     out = []
     for t in etoks:
-        el = t["t"].endswith(("’", "'"))
+        el = t["t"].rstrip("]").endswith(("’", "'"))
         if el and not t.get("glue"):
             out.append(("elision-not-glued", t["t"]))
-        if t.get("glue") and not el:
+        if t.get("glue") and not el and not any(b is t and a["t"].startswith("-") for b, a in zip(etoks, etoks[1:])):
             out.append(("glue-without-elision", t["t"]))
     spec = edition.get("ocr_verify")
     if spec:
@@ -453,6 +619,22 @@ def line_checks(text: str, etoks: list[dict], edition: dict) -> list[tuple[str, 
 
 
 KEY = {
+    "fr1400": [
+        ("", "Paris about 1400, as the verse may have been read aloud; approximate. Rebuilt from the history of French sounds and checked against the count of syllables and the rhymes."),
+        ("", "Hyphens divide syllables; CAPS mark the stressed syllable of a word of two or more syllables, the last one that is not a final uh."),
+        ("uh", "the final e (ə): a light syllable of its own, dropped before a vowel. At the end of a line it is sounded and not counted"),
+        ("‿", "linked to the next word: a final consonant sounded before a vowel (s then as z), or a final uh dropped before one"),
+        ("", "a final s, t, p, c or f is silent before a word beginning with a consonant, and sounded at a pause and at the end of a line"),
+        ("ahⁿn ohⁿn ehⁿn", "nasal vowels (an and en alike), with the n or m still sounded after them; in and un are not yet nasal"),
+        ("weh", "oi, as in moy (mweh) and voise (VWEH-zuh)"),
+        ("ow", "au: a diphthong, as in cow (autre). It was on its way to oh, and may already have been there"),
+        ("sh zh", "ch as in ship; j and soft g as in measure"),
+        ("ü", "French u: say ee with rounded lips (suy, süee)"),
+        ("ö", "eu and ue (cuer, dueil): say ay with rounded lips"),
+        ("aa ehh ooo", "long vowels, left where an s before a consonant fell silent (estre, EHH-truh)"),
+        ("ly ny", "the palatal l of vueil and the palatal n of compaignon"),
+        ("r", "a trilled r with the tip of the tongue"),
+    ],
     "fr1300": [
         ("", "French of about 1300 in the Paris norm, as a French-trained reader would have said this text; approximate. The book was dictated and written down by Italians, whose own reading is modeled in the second scheme."),
         ("", "Hyphens divide syllables; CAPS mark the stressed syllable of a word of two or more syllables, the last one that is not a final uh."),
@@ -480,5 +662,6 @@ KEY = {
         ("ay ee oh oo", "the vowels e, i, o, u; y is ee; ou is oo"),
     ],
 }
-SCHEME_LABELS = {"fr1300": "French about 1300 (approximate)",
+SCHEME_LABELS = {"fr1400": "Paris about 1400 (approximate)",
+                 "fr1300": "French about 1300 (approximate)",
                  "it1300": "Read by an Italian about 1300 (hypothesis)"}

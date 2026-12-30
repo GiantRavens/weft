@@ -72,6 +72,8 @@ def main(argv: list[str] | None = None) -> int:
     qu = sub.add_parser("quantities", help="draft quantity-table entries for a Latin work's unlisted forms from Lewis and Short, for review (gen/quantities-proposed.yaml)")
     qu.add_argument("work")
     sub.add_parser("lexica", help="fetch the pinned LSJ (Perseus, CC BY-SA) once into ~/.cache/weft and write the headword list the lemma-not-in-lexicon sensor reads")
+    gl = sub.add_parser("gloss", help="propose glosses for a Greek range from the LSJ entry of each treebank lemma, with a review queue (gen/gloss/; needs weft lexica)")
+    gl.add_argument("work"); gl.add_argument("first", help="first line ID, e.g. od.1.1"); gl.add_argument("last", help="last line ID")
     ab = sub.add_parser("about", help="fetch the Wikipedia lead and Wikidata subjects named in the manifest into about.yaml")
     ab.add_argument("work", help="a work's folder name, or 'all' for every public work")
     ab.add_argument("--suggest", action="store_true", help="write nothing: list article candidates for works without a wikipedia field")
@@ -167,6 +169,9 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "lexica":
         from . import lexica
         lexica.fetch()
+    elif a.cmd == "gloss":
+        from . import gloss
+        show(gloss.run(paths.work_dir(repo, a.work), a.first, a.last))
     elif a.cmd == "about":
         from . import about
         dirs = (sorted(d for d in (repo / "texts").iterdir() if (d / "manifest.yaml").exists())

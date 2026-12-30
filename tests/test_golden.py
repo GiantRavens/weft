@@ -806,6 +806,25 @@ def test_pillow_book_text_seasons_and_honors():
     assert decode_morph("VERB|Polite=Elev") == "verb"
 
 
+def test_christine_de_pizan_verse_counts_and_rhymes():
+    """Christine de Pizan passes its checks; every line has its measure except the ones the edition names, and the
+    scheme of about 1400 leaves Marco Polo's page without a meter."""
+    r = check.run(REPO, "christine-de-pizan")
+    assert r["ok"], r["problems"]
+    d = REPO / "texts" / "christine-de-pizan"
+    g = yaml.safe_load((d / "gen" / "sections.yaml").read_text())
+    by = {l["id"]: l for l in g["lines"]}
+    assert len(by) == 157
+    assert by["cdp.1.7"]["metre"] == "10 syllables, 4 + 6 · refrain · rhyme c (-ée)"
+    assert by["cdp.3.9"]["metre"].startswith("9 syllables (the others have 8)")
+    want = {"1": 10, "2": 7, "3": 8, "4": 10, "5": 8, "6": 8}
+    odd = {k for k, l in by.items() if not l["metre"].startswith(f"{want[k.split('.')[1]]} syllables")}
+    assert odd == {"cdp.3.9", "cdp.5.15"}
+    assert sum(l["tokens"][0]["surface"].startswith("Seulete") for k, l in by.items() if k.startswith("cdp.1.")) == 24
+    polo = yaml.safe_load((REPO / "texts" / "polo-cipangu" / "gen" / "sections.yaml").read_text())
+    assert "metre" not in polo["layers"] and not any("metre" in l for l in polo["lines"])
+
+
 def test_mongol_rus_coptic_swahili_and_charters_check():
     """Middle Mongolian, Old East Slavic, Sahidic Coptic, Swahili, and the Berlin Act's 1885 French pass their checks."""
     for work in ("secret-history-mongols", "primary-chronicle-varangians", "coptic-mark", "swahili-tales-steere", "berlin-act-1885", "saer-de-quincy-charters"):

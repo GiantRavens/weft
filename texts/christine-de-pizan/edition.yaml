@@ -1,0 +1,273 @@
+# Weft edition of six pieces by Christine de Pizan, made by a model and checked line by line against its sources.
+#
+# Sections 1 to 3 follow Maurice Roy, Oeuvres poétiques de Christine de Pisan, volume 1 (Paris, 1886), as French
+# Wikisource carries it, read against the page images (pages 12, 151, 237 and 238). Section 4 follows volume 2 (1891),
+# pages 13 and 14, which Wikisource has not transcribed: it is transcribed from the page images and checked against the
+# scan's OCR text. Sections 5 and 6 follow Jules Quicherat, Procès de condamnation et de réhabilitation de Jeanne d'Arc,
+# volume 5 (Paris, 1849), pages 4, 13 and 14, in the same way. Every slip of a transcription or an OCR is declared below in
+# verify_corrections and was read on the page image; `weft draft` reports a line that is not in its source, and a
+# correction that matches nothing.
+#
+# The spelling and the punctuation are the editors'. The space the prints set before some marks is not kept. The square
+# brackets in 5.20, 5.24 and 6.266 are Quicherat's. In 5.15 the edition he reprints had a gap, which he marks with dots; it
+# stands here as one sign.
+#
+#   t        the word as printed, with its punctuation; an elided word (m’, qu’) is a token of its own, glued to the next
+#   elide    a short word written in full that loses its e before a vowel, as the count of syllables needs
+#   metre    the syllables of a line, the break, and the rhyme; `loose` names each line that does not fit, with the reason
+joiner: " "
+# templates and notes of the Wikisource pages, line numbers, footnote numbers, and spaces before punctuation
+verify_strip: '<ref.*?</ref>|\{\{NumVers\|\d+\}\}\s*|\{\{PM\||\|(?=eulete)|\|2\}\}|\{\{sc\||\}\}|\s+(?=[,.;:!?)])|(?<=\()\s+'
+# the sources write the apostrophe in two shapes
+verify_wildcard: {"’": "['’]", "«": "« ?", "»": " ?»"}
+verify_corrections:
+  - {ocr: "désire", print: "desire", in: sources/ws-roy1-p201.txt}
+  - {ocr: "première", print: "premiere", in: sources/ws-roy1-p287.txt}
+  - {ocr: "Trés", print: "Très", in: sources/ws-roy1-p287.txt}
+  - {ocr: "doulçouir", print: "doulçour", in: sources/ws-roy1-p288.txt}
+  - {ocr: "pou entières", print: "pou entieres", in: sources/roy2-ocr.txt}
+  - {ocr: "s 'i accordent", print: "s'i accordent", in: sources/roy2-ocr.txt}
+  - {ocr: "n'cngin a elles", print: "n'engin a elles", in: sources/roy2-ocr.txt}
+  - {ocr: "fu en exil.", print: "fu en exil,", in: sources/roy2-ocr.txt}
+  - {ocr: "sanz plus une pucelle.", print: "sanz plus une pucelle,", in: sources/roy2-ocr.txt}
+  - {ocr: "est la tin, par", print: "est la fin, par", in: sources/roy2-ocr.txt}
+  - {ocr: "grant sautl*", print: "grant saut?", in: sources/roy2-ocr.txt}
+  - {ocr: "tout de neccessité.", print: "tout de neccessité,", in: sources/roy2-ocr.txt}
+  - {ocr: "A décevoir femme noble ou villaine.", print: "A decevoir femme noble ou villaine,", in: sources/roy2-ocr.txt}
+  - {ocr: "livres ne tirent", print: "livres ne firent", in: sources/roy2-ocr.txt}
+  - {ocr: "Pas les femmes^ ne", print: "Pas les femmes, ne", in: sources/roy2-ocr.txt}
+  - {ocr: "Prencnt pour", print: "Prenent pour", in: sources/roy2-ocr.txt}
+  - {ocr: "deft'endent", print: "deffendent", in: sources/roy2-ocr.txt}
+  - {ocr: "la plus grant part.", print: "la plus grant part,", in: sources/roy2-ocr.txt}
+  - {ocr: "qui pièces part", print: "qui pieces part", in: sources/roy2-ocr.txt}
+  - {ocr: "Jï^t s'on", print: "Et s'on", in: sources/roy2-ocr.txt}
+  - {ocr: "qui ay plourë", print: "qui ay plouré", in: sources/quicherat5-ocr.txt}
+  - {ocr: "Où) av tousjours puis drmour»'", print: "Où j'ay tousjours puis demouré", in: sources/quicherat5-ocr.txt}
+  - {ocr: "Que (^harlt's (c'est", print: "Que Charles (c'est", in: sources/quicherat5-ocr.txt}
+  - {ocr: "Par la traison là cnrlosc", print: "Par la traïson là enclose", in: sources/quicherat5-ocr.txt}
+  - {ocr: "à prinn' me |)rons", print: "à prime me prens", in: sources/quicherat5-ocr.txt}
+  - {ocr: "por vcrnage", print: "por vernage", in: sources/quicherat5-ocr.txt}
+  - {ocr: "Qui se di'parl,", print: "Qui se départ,", in: sources/quicherat5-ocr.txt}
+  - {ocr: "changcray", print: "changeray", in: sources/quicherat5-ocr.txt}
+  - {ocr: "pleur en rliant", print: "pleur en chant", in: sources/quicherat5-ocr.txt}
+  - {ocr: "mil (juatre cens vingt et neill", print: "mil quatre cens vingt et neuf", in: sources/quicherat5-ocr.txt}
+  - {ocr: "11 ramené le bon temps neuf", print: "Il ramene le bon temps neuf", in: sources/quicherat5-ocr.txt}
+  - {ocr: "[n'Javoil veu du droit o'il", print: "[n']avoit veu du droit œil", in: sources/quicherat5-ocr.txt}
+  - {ocr: "en (Imil", print: "en deuil", in: sources/quicherat5-ocr.txt}
+  - {ocr: "fait n'eussent (1),", print: "fait n'eüssent,", in: sources/quicherat5-ocr.txt}
+  - {ocr: "Kt les traittrcs mis à déscrl", print: "Et les traittres mis à désert", in: sources/quicherat5-ocr.txt}
+  - {ocr: "(lovant ne le cnisseni", print: "devant ne le crussent", in: sources/quicherat5-ocr.txt}
+  - {ocr: "Une lillcle de »ci/.e ans", print: "Une fillete de seize ans", in: sources/quicherat5-ocr.txt}
+  - {ocr: "fors nature.'", print: "fors nature?)", in: sources/quicherat5-ocr.txt}
+  - {ocr: "Ains semMe (|ue sa", print: "Ains semble que sa", in: sources/quicherat5-ocr.txt}
+  - {ocr: "est fort et dure \\", print: "est fort et dure;", in: sources/quicherat5-ocr.txt}
+  - {ocr: "elle vont fuvant", print: "elle vont fuyant", in: sources/quicherat5-ocr.txt}
+  - {ocr: "Elle lait ce,", print: "Elle fait ce,", in: sources/quicherat5-ocr.txt}
+  - {ocr: "El d'eulx va France dcscombranl", print: "Et d'eulx va France descombrant", in: sources/quicherat5-ocr.txt}
+  - {ocr: "ne fu si grant.", print: "ne fu si grant,", in: sources/quicherat5-ocr.txt}
+  - {ocr: "El de noz gens preux et abtles", print: "Et de noz gens preux et abiles", in: sources/quicherat5-ocr.txt}
+  - {ocr: "principal ehcvelaine", print: "principal chevetaine", in: sources/quicherat5-ocr.txt}
+  - {ocr: "Tel force n ol Hector, ne Achilles^", print: "Tel force n'ot Hector, ne Achilles;", in: sources/quicherat5-ocr.txt}
+  - {ocr: "Dieu qui la menue", print: "Dieu qui la menne", in: sources/quicherat5-ocr.txt}
+sections:
+  - id: "1"
+    title: "Ballade 11 of the Hundred Ballades: Seulete suy"
+    verify_in: sources/ws-roy1-p62.txt
+    metre: {syllables: 10, caesura: 4, rhyme: "ababbcC ababbcC ababbcC bbcC", endings: {a: "-estre", b: "-iée", c: "-ée"}}
+    lines:
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "et"}, {t: "seulete"}, {t: "vueil"}, {t: "estre,"}]
+      - tokens: [{t: "Seulete"}, {t: "m’", glue: true}, {t: "a"}, {t: "mon"}, {t: "doulz"}, {t: "ami"}, {t: "laissiée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy,"}, {t: "sanz"}, {t: "compaignon"}, {t: "ne"}, {t: "maistre,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy,"}, {t: "dolente"}, {t: "et"}, {t: "courrouciée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "en"}, {t: "languour"}, {t: "mesaisiée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "plus"}, {t: "que"}, {t: "nulle"}, {t: "esgarée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "sanz"}, {t: "ami"}, {t: "demourée."}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "a"}, {t: "huis"}, {t: "ou"}, {t: "a"}, {t: "fenestre,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "en"}, {t: "un"}, {t: "anglet"}, {t: "muciée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "pour"}, {t: "moy"}, {t: "de"}, {t: "plours"}, {t: "repaistre,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy,"}, {t: "dolente"}, {t: "ou"}, {t: "apaisiée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy,"}, {t: "riens"}, {t: "n’", glue: true}, {t: "est"}, {t: "qui"}, {t: "tant"}, {t: "me"}, {t: "siée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "en"}, {t: "ma"}, {t: "chambre"}, {t: "enserrée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "sanz"}, {t: "ami"}, {t: "demourée."}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "partout"}, {t: "et"}, {t: "en"}, {t: "tout"}, {t: "estre."}]
+      - tokens: [{t: "Seulete"}, {t: "suy,"}, {t: "ou"}, {t: "je"}, {t: "voise"}, {t: "ou"}, {t: "je"}, {t: "siée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "plus"}, {t: "qu’", glue: true}, {t: "autre"}, {t: "riens"}, {t: "terrestre,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "de"}, {t: "chascun"}, {t: "delaissiée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "durement"}, {t: "abaissiée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "souvent"}, {t: "toute"}, {t: "esplourée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "sanz"}, {t: "ami"}, {t: "demourée."}]
+      - tokens: [{t: "Princes,"}, {t: "or"}, {t: "est"}, {t: "ma"}, {t: "doulour"}, {t: "commenciée:"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "de"}, {t: "tout"}, {t: "dueil"}, {t: "menaciée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "plus"}, {t: "tainte"}, {t: "que"}, {t: "morée,"}]
+      - tokens: [{t: "Seulete"}, {t: "suy"}, {t: "sanz"}, {t: "ami"}, {t: "demourée."}]
+  - id: "2"
+    title: "Rondeau 7: Je ne sçay comment je dure"
+    verify_in: sources/ws-roy1-p201.txt
+    metre: {syllables: 7, rhyme: "Abba abA abbaA", endings: {a: "-ure", b: "-ire"}}
+    lines:
+      - tokens: [{t: "Je"}, {t: "ne"}, {t: "sçay"}, {t: "comment"}, {t: "je"}, {t: "dure;"}]
+      - tokens: [{t: "Car"}, {t: "mon"}, {t: "dolent"}, {t: "cuer"}, {t: "font"}, {t: "d’", glue: true}, {t: "yre,"}]
+      - tokens: [{t: "Et"}, {t: "plaindre"}, {t: "n’", glue: true}, {t: "oze,"}, {t: "ne"}, {t: "dire"}]
+      - tokens: [{t: "Ma"}, {t: "doulereuse"}, {t: "aventure,"}]
+      - tokens: [{t: "Ma"}, {t: "dolente"}, {t: "vie"}, {t: "obscure,"}]
+      - tokens: [{t: "Riens,"}, {t: "fors"}, {t: "la"}, {t: "mort,"}, {t: "ne"}, {t: "desire;"}]
+      - tokens: [{t: "Je"}, {t: "ne"}, {t: "sçay"}, {t: "comment"}, {t: "je"}, {t: "dure."}]
+      - tokens: [{t: "Et"}, {t: "me"}, {t: "fault"}, {t: "par"}, {t: "couverture"}]
+      - tokens: [{t: "Chanter"}, {t: "quant"}, {t: "mon"}, {t: "cuer"}, {t: "souspire,"}]
+      - tokens: [{t: "Et"}, {t: "faire"}, {t: "semblant"}, {t: "de"}, {t: "rire;"}]
+      - tokens: [{t: "Mais"}, {t: "Dieux"}, {t: "scet"}, {t: "ce"}, {t: "que"}, {t: "j’", glue: true}, {t: "endure;"}]
+      - tokens: [{t: "Je"}, {t: "ne"}, {t: "sçay"}, {t: "comment"}, {t: "je"}, {t: "dure."}]
+  - id: "3"
+    title: "Autres balades 26: Doulce chose est que mariage"
+    verify_in: [sources/ws-roy1-p287.txt, sources/ws-roy1-p288.txt]
+    metre:
+      syllables: 8
+      rhyme: "ababbcbC ababbcbC ababbcbC bcbC"
+      endings: {a: "-age", b: "-ver", c: "-ien"}
+      loose:
+        9: {count: 9, why: "as printed, after the manuscript of the Duke of Berry; the Harley manuscript has du mesnage, which makes eight (Roy's note)"}
+    lines:
+      - tokens: [{t: "Doulce"}, {t: "chose"}, {t: "est"}, {t: "que"}, {t: "mariage,"}]
+      - tokens: [{t: "Je"}, {t: "le"}, {t: "puis"}, {t: "bien"}, {t: "par"}, {t: "moy"}, {t: "prouver,"}]
+      - tokens: [{t: "Voire"}, {t: "a"}, {t: "qui"}, {t: "mary"}, {t: "bon"}, {t: "et"}, {t: "sage"}]
+      - tokens: [{t: "A,"}, {t: "comme"}, {t: "Dieu"}, {t: "m’", glue: true}, {t: "a"}, {t: "fait"}, {t: "trouver."}]
+      - tokens: [{t: "Louez"}, {t: "en"}, {t: "soit"}, {t: "il"}, {t: "qui"}, {t: "sauver"}]
+      - tokens: [{t: "Le"}, {t: "me"}, {t: "vueille,"}, {t: "car"}, {t: "son"}, {t: "grant"}, {t: "bien"}]
+      - tokens: [{t: "De"}, {t: "fait"}, {t: "je"}, {t: "puis"}, {t: "bien"}, {t: "esprouver,"}]
+      - tokens: [{t: "Et"}, {t: "certes"}, {t: "le"}, {t: "doulz"}, {t: "m’", glue: true}, {t: "aime"}, {t: "bien."}]
+      - tokens: [{t: "La"}, {t: "premiere"}, {t: "nuit"}, {t: "du"}, {t: "mariage"}]
+      - tokens: [{t: "Très"}, {t: "lors"}, {t: "poz"}, {t: "je"}, {t: "bien"}, {t: "esprouver"}]
+      - tokens: [{t: "Son"}, {t: "grant"}, {t: "bien,"}, {t: "car"}, {t: "oncques"}, {t: "oultrage"}]
+      - tokens: [{t: "Ne"}, {t: "me"}, {t: "fist,"}, {t: "dont"}, {t: "me"}, {t: "deust"}, {t: "grever,"}]
+      - tokens: [{t: "Mais,"}, {t: "ains"}, {t: "qu’", glue: true}, {t: "il"}, {t: "fust"}, {t: "temps"}, {t: "de"}, {t: "lever,"}]
+      - tokens: [{t: "Cent"}, {t: "fois"}, {t: "baisa,"}, {t: "si"}, {t: "com"}, {t: "je"}, {t: "tien,"}]
+      - tokens: [{t: "Sanz"}, {t: "villennie"}, {t: "autre"}, {t: "rouver,"}]
+      - tokens: [{t: "Et"}, {t: "certes"}, {t: "le"}, {t: "doulz"}, {t: "m’", glue: true}, {t: "aime"}, {t: "bien."}]
+      - tokens: [{t: "Et"}, {t: "disoit,"}, {t: "par"}, {t: "si"}, {t: "doulz"}, {t: "langage;"}]
+      - tokens: [{t: "«Dieux"}, {t: "m’", glue: true}, {t: "a"}, {t: "fait"}, {t: "a"}, {t: "vous"}, {t: "arriver,"}]
+      - tokens: [{t: "Doulce"}, {t: "amie,"}, {t: "et"}, {t: "pour"}, {t: "vostre"}, {t: "usage"}]
+      - tokens: [{t: "Je"}, {t: "croy"}, {t: "qu’", glue: true}, {t: "il"}, {t: "me"}, {t: "fist"}, {t: "eslever.»"}]
+      - tokens: [{t: "Ainsi"}, {t: "ne"}, {t: "fina"}, {t: "de"}, {t: "resver"}]
+      - tokens: [{t: "Toute"}, {t: "nuit"}, {t: "en"}, {t: "si"}, {t: "fait"}, {t: "maintien"}]
+      - tokens: [{t: "Sanz"}, {t: "autrement"}, {t: "soy"}, {t: "desriver,"}]
+      - tokens: [{t: "Et"}, {t: "certes"}, {t: "le"}, {t: "doulz"}, {t: "m’", glue: true}, {t: "aime"}, {t: "bien."}]
+      - tokens: [{t: "Princes,"}, {t: "d’", glue: true}, {t: "amours"}, {t: "me"}, {t: "fait"}, {t: "desver"}]
+      - tokens: [{t: "Quant"}, {t: "il"}, {t: "me"}, {t: "dit"}, {t: "qu’", glue: true}, {t: "il"}, {t: "est"}, {t: "tout"}, {t: "mien;"}]
+      - tokens: [{t: "De"}, {t: "doulçour"}, {t: "me"}, {t: "fera"}, {t: "crever,"}]
+      - tokens: [{t: "Et"}, {t: "certes"}, {t: "le"}, {t: "doulz"}, {t: "m’", glue: true}, {t: "aime"}, {t: "bien."}]
+  - id: "4"
+    title: "The God of Love’s Letter, lines 379 to 422"
+    first: 379
+    verify_in: sources/roy2-ocr.txt
+    metre: {syllables: 10, caesura: 4, rhyme: "couplets"}
+    lines:
+      - tokens: [{t: "Et"}, {t: "comment"}, {t: "donc"}, {t: "quant"}, {t: "fresles"}, {t: "et"}, {t: "legieres,"}]
+      - tokens: [{t: "Et"}, {t: "tournables,"}, {t: "nyces"}, {t: "et"}, {t: "pou"}, {t: "entieres"}]
+      - tokens: [{t: "Sont"}, {t: "les"}, {t: "femmes,"}, {t: "si"}, {t: "com"}, {t: "aucuns"}, {t: "clers"}, {t: "dient,"}]
+      - tokens: [{t: "Quel"}, {t: "besoing"}, {t: "donc"}, {t: "est"}, {t: "il"}, {t: "a"}, {t: "ceulz"}, {t: "qui"}, {t: "prient"}]
+      - tokens: [{t: "De"}, {t: "tant"}, {t: "pour"}, {t: "ce"}, {t: "pourchacier"}, {t: "de"}, {t: "cautelles?"}]
+      - tokens: [{t: "Et"}, {t: "pour"}, {t: "quoy"}, {t: "tost"}, {t: "ne"}, {t: "s’", glue: true}, {t: "i"}, {t: "accordent"}, {t: "elles"}]
+      - tokens: [{t: "Sanz"}, {t: "qu’", glue: true}, {t: "il"}, {t: "faille"}, {t: "art"}, {t: "n’", glue: true}, {t: "engin"}, {t: "a"}, {t: "elles"}, {t: "prendre?"}]
+      - tokens: [{t: "Car"}, {t: "pour"}, {t: "chastel"}, {t: "pris"}, {t: "ne"}, {t: "fault"}, {t: "guerre"}, {t: "emprendre."}]
+      - tokens: [{t: "Et"}, {t: "meismement"}, {t: "pouëte"}, {t: "si"}, {t: "soubtil"}]
+      - tokens: [{t: "Comme"}, {t: "Ovide,"}, {t: "qui"}, {t: "puis"}, {t: "fu"}, {t: "en"}, {t: "exil,"}]
+      - tokens: [{t: "Et"}, {t: "Jehan"}, {t: "de"}, {t: "Meun"}, {t: "ou"}, {t: "Romant"}, {t: "de"}, {t: "la"}, {t: "Rose,"}]
+      - tokens: [{t: "Quel"}, {t: "long"}, {t: "procès!"}, {t: "quel"}, {t: "difficile"}, {t: "chose!"}]
+      - tokens: [{t: "Et"}, {t: "sciences"}, {t: "et"}, {t: "cleres"}, {t: "et"}, {t: "obscures"}]
+      - tokens: [{t: "Y"}, {t: "met"}, {t: "il"}, {t: "la"}, {t: "et"}, {t: "de"}, {t: "grans"}, {t: "aventures!"}]
+      - tokens: [{t: "Et"}, {t: "que"}, {t: "de"}, {t: "gent"}, {t: "soupploiez"}, {t: "et"}, {t: "rovez"}]
+      - tokens: [{t: "Et"}, {t: "de"}, {t: "peines"}, {t: "et"}, {t: "de"}, {t: "baraz"}, {t: "trouvez"}]
+      - tokens: [{t: "Pour"}, {t: "decepvoir"}, {t: "sanz"}, {t: "plus"}, {t: "une"}, {t: "pucelle,"}]
+      - tokens: [{t: "S’", glue: true}, {t: "en"}, {t: "est"}, {t: "la"}, {t: "fin,"}, {t: "par"}, {t: "fraude"}, {t: "et"}, {t: "par"}, {t: "cautelle!"}]
+      - tokens: [{t: "A"}, {t: "foible"}, {t: "lieu"}, {t: "faut"}, {t: "il"}, {t: "donc"}, {t: "grant"}, {t: "assault?"}]
+      - tokens: [{t: "Comment"}, {t: "peut"}, {t: "on"}, {t: "de"}, {t: "près"}, {t: "faire"}, {t: "grant"}, {t: "saut?"}]
+      - tokens: [{t: "Je"}, {t: "ne"}, {t: "sçay"}, {t: "pas"}, {t: "ce"}, {t: "veoir"}, {t: "ne"}, {t: "comprendre"}]
+      - tokens: [{t: "Que"}, {t: "grant"}, {t: "peine"}, {t: "faille"}, {t: "a"}, {t: "foible"}, {t: "lieu"}, {t: "prendre,"}]
+      - tokens: [{t: "Ne"}, {t: "art"}, {t: "n’", glue: true}, {t: "engin,"}, {t: "ne"}, {t: "grant"}, {t: "soubtiveté."}]
+      - tokens: [{t: "Dont"}, {t: "convient"}, {t: "il"}, {t: "tout"}, {t: "de"}, {t: "neccessité,"}]
+      - tokens: [{t: "Puis"}, {t: "qu’", glue: true}, {t: "art"}, {t: "convient,"}, {t: "grant"}, {t: "engin"}, {t: "et"}, {t: "grant"}, {t: "peine,"}]
+      - tokens: [{t: "A"}, {t: "decevoir"}, {t: "femme"}, {t: "noble"}, {t: "ou"}, {t: "villaine,"}]
+      - tokens: [{t: "Qu’", glue: true}, {t: "elz"}, {t: "ne"}, {t: "soient"}, {t: "mie"}, {t: "si"}, {t: "variables,"}]
+      - tokens: [{t: "Comme"}, {t: "aucun"}, {t: "dit,"}, {t: "n’", glue: true}, {t: "en"}, {t: "leur"}, {t: "fait"}, {t: "si"}, {t: "muables."}]
+      - tokens: [{t: "Et"}, {t: "s’", glue: true}, {t: "on"}, {t: "me"}, {t: "dit"}, {t: "li"}, {t: "livre"}, {t: "en"}, {t: "sont"}, {t: "tuit"}, {t: "plein,"}]
+      - tokens: [{t: "C’", glue: true}, {t: "est"}, {t: "le"}, {t: "respons"}, {t: "a"}, {t: "maint"}, {t: "dont"}, {t: "je"}, {t: "me"}, {t: "plain,"}]
+      - tokens: [{t: "Je"}, {t: "leur"}, {t: "respons"}, {t: "que"}, {t: "les"}, {t: "livres"}, {t: "ne"}, {t: "firent"}]
+      - tokens: [{t: "Pas"}, {t: "les"}, {t: "femmes,"}, {t: "ne"}, {t: "les"}, {t: "choses"}, {t: "n’", glue: true}, {t: "i"}, {t: "mirent"}]
+      - tokens: [{t: "Que"}, {t: "l’", glue: true}, {t: "en"}, {t: "y"}, {t: "list"}, {t: "contre"}, {t: "elles"}, {t: "et"}, {t: "leurs"}, {t: "meurs;"}]
+      - tokens: [{t: "Si"}, {t: "devisent"}, {t: "a"}, {t: "l’", glue: true}, {t: "aise"}, {t: "de"}, {t: "leurs"}, {t: "cuers"}]
+      - tokens: [{t: "Ceulz"}, {t: "qui"}, {t: "plaident"}, {t: "leur"}, {t: "cause"}, {t: "sanz"}, {t: "partie,"}]
+      - tokens: [{t: "Sanz"}, {t: "rabatre"}, {t: "content,"}, {t: "et"}, {t: "grant"}, {t: "partie"}]
+      - tokens: [{t: "Prenent"}, {t: "pour"}, {t: "eulx,"}, {t: "car"}, {t: "de"}, {t: "legier"}, {t: "offendent"}]
+      - tokens: [{t: "Les"}, {t: "batailleux"}, {t: "ceulz"}, {t: "qui"}, {t: "ne"}, {t: "se"}, {t: "deffendent."}]
+      - tokens: [{t: "Mais"}, {t: "se"}, {t: "femmes"}, {t: "eussent"}, {t: "les"}, {t: "livres"}, {t: "fait"}]
+      - tokens: [{t: "Je"}, {t: "sçay"}, {t: "de"}, {t: "vray"}, {t: "qu’", glue: true}, {t: "autrement"}, {t: "fust"}, {t: "du"}, {t: "fait,"}]
+      - tokens: [{t: "Car"}, {t: "bien"}, {t: "scevent"}, {t: "qu’", glue: true}, {t: "a"}, {t: "tort"}, {t: "sont"}, {t: "encoulpées,"}]
+      - tokens: [{t: "Si"}, {t: "ne"}, {t: "sont"}, {t: "pas"}, {t: "a"}, {t: "droit"}, {t: "les"}, {t: "pars"}, {t: "coupées,"}]
+      - tokens: [{t: "Car"}, {t: "les"}, {t: "plus"}, {t: "fors"}, {t: "prenent"}, {t: "la"}, {t: "plus"}, {t: "grant"}, {t: "part,"}]
+      - tokens: [{t: "Et"}, {t: "le"}, {t: "meilleur"}, {t: "pour"}, {t: "soy"}, {t: "qui"}, {t: "pieces"}, {t: "part."}]
+  - id: "5"
+    title: "The Poem of Joan of Arc, stanzas 1 to 3"
+    verify_in: sources/quicherat5-ocr.txt
+    metre:
+      syllables: 8
+      rhyme: "ababbcbc ababbcbc ababbcbc"
+      stanza: 8
+      endings: [{a: "-é", b: "-ose", c: "-ire"}, {a: "-oie", b: "-age", c: "-é"}, {a: "-euf", b: "-ueil", c: "-eulx"}]
+      loose:
+        15: {count: 3, rhyme: "the rhyme word is missing", why: "the line is incomplete in the edition Quicherat reprints"}
+        18: {rhyme: "rhyme b, not exact (-eil with -ueil)", why: "soleil against œil, deuil: not an exact rhyme by these sounds"}
+    lines:
+      - tokens: [{t: "Je,"}, {t: "Christine,"}, {t: "qui"}, {t: "ay"}, {t: "plouré"}]
+      - tokens: [{t: "Unze"}, {t: "ans"}, {t: "en"}, {t: "abbaye"}, {t: "close,"}]
+      - tokens: [{t: "Où"}, {t: "j’", glue: true}, {t: "ay"}, {t: "tousjours"}, {t: "puis"}, {t: "demouré"}]
+      - tokens: [{t: "Que"}, {t: "Charles"}, {t: "(c’", glue: true}, {t: "est"}, {t: "estrange"}, {t: "chose!),"}]
+      - tokens: [{t: "Le"}, {t: "filz"}, {t: "du"}, {t: "roy,"}, {t: "se"}, {t: "dire"}, {t: "l’", glue: true}, {t: "ose,"}]
+      - tokens: [{t: "S’", glue: true}, {t: "en"}, {t: "fouy"}, {t: "de"}, {t: "Paris,"}, {t: "de"}, {t: "tire,"}]
+      - tokens: [{t: "Par"}, {t: "la"}, {t: "traïson"}, {t: "là"}, {t: "enclose:"}]
+      - tokens: [{t: "Ore"}, {t: "à"}, {t: "prime"}, {t: "me"}, {t: "prens"}, {t: "à"}, {t: "rire."}]
+      - tokens: [{t: "A"}, {t: "rire"}, {t: "bonement"}, {t: "de"}, {t: "joie"}]
+      - tokens: [{t: "Me"}, {t: "prens"}, {t: "pour"}, {t: "le"}, {t: "temps,"}, {t: "por"}, {t: "vernage"}]
+      - tokens: [{t: "Qui"}, {t: "se"}, {t: "départ,"}, {t: "où"}, {t: "je"}, {t: "souloie"}]
+      - tokens: [{t: "Me"}, {t: "tenir"}, {t: "tristement"}, {t: "en"}, {t: "cage;"}]
+      - tokens: [{t: "Mais"}, {t: "or"}, {t: "changeray"}, {t: "mon"}, {t: "langage"}]
+      - tokens: [{t: "De"}, {t: "pleur"}, {t: "en"}, {t: "chant,"}, {t: "quant"}, {t: "recouvré"}]
+      - tokens: [{t: "Ay"}, {t: "bon"}, {t: "temps"}, {t: "…", src: "(1)"}]
+      - tokens: [{t: "Bien"}, {t: "me"}, {t: "part"}, {t: "avoir"}, {t: "enduré."}]
+      - tokens: [{t: "L’", glue: true}, {t: "an"}, {t: "mil"}, {t: "quatre"}, {t: "cens"}, {t: "vingt"}, {t: "et"}, {t: "neuf,"}]
+      - tokens: [{t: "Reprint"}, {t: "à"}, {t: "luire"}, {t: "li"}, {t: "soleil;"}]
+      - tokens: [{t: "Il"}, {t: "ramene"}, {t: "le"}, {t: "bon"}, {t: "temps"}, {t: "neuf"}]
+      - tokens: [{t: "Que"}, {t: "on"}, {t: "[n’]", glue: true}, {t: "avoit"}, {t: "veu"}, {t: "du"}, {t: "droit"}, {t: "œil"}]
+      - tokens: [{t: "Puis"}, {t: "longtemps;"}, {t: "dont"}, {t: "plusieurs"}, {t: "en"}, {t: "deuil"}]
+      - tokens: [{t: "Orent"}, {t: "vesqui."}, {t: "J’", glue: true}, {t: "en"}, {t: "suis"}, {t: "de"}, {t: "ceulx;"}]
+      - tokens: [{t: "Mais"}, {t: "plus"}, {t: "de"}, {t: "rien"}, {t: "je"}, {t: "ne"}, {t: "me"}, {t: "deuil,"}]
+      - tokens: [{t: "Quant"}, {t: "ores"}, {t: "voy"}, {t: "[ce]"}, {t: "que"}, {t: "je"}, {t: "veulx."}]
+  - id: "6"
+    title: "The Poem of Joan of Arc, stanzas 34 to 36"
+    first: 265
+    verify_in: sources/quicherat5-ocr.txt
+    metre: {syllables: 8, rhyme: "ababbcbc ababbcbc ababbcbc", stanza: 8, endings: [{a: "-in", b: "-ert", c: "-ussent"}, {a: "-ans", b: "-ure", c: "-yant"}, {a: "-ant", b: "-illes", c: "-aine"}]}
+    lines:
+      - tokens: [{t: "Hée!"}, {t: "quel"}, {t: "honneur"}, {t: "au"}, {t: "féminin"}]
+      - tokens: [{t: "Sexe!"}, {t: "Que"}, {t: "[Dieu]"}, {t: "l’", glue: true}, {t: "ayme,"}, {t: "il"}, {t: "appert,"}]
+      - tokens: [{t: "Quant"}, {t: "tout"}, {t: "ce"}, {t: "grant"}, {t: "peuple"}, {t: "chenin"}]
+      - tokens: [{t: "Par"}, {t: "qui"}, {t: "tout"}, {t: "le"}, {t: "règne"}, {t: "ert"}, {t: "désert,"}]
+      - tokens: [{t: "Par"}, {t: "femme"}, {t: "est"}, {t: "sours"}, {t: "et"}, {t: "recouvert,"}]
+      - tokens: [{t: "Ce"}, {t: "que"}, {t: "pas"}, {t: "hommes"}, {t: "fait"}, {t: "n’", glue: true}, {t: "eüssent,"}]
+      - tokens: [{t: "Et"}, {t: "les"}, {t: "traittres"}, {t: "mis"}, {t: "à"}, {t: "désert;"}]
+      - tokens: [{t: "A"}, {t: "peine"}, {t: "devant"}, {t: "ne"}, {t: "le"}, {t: "crussent."}]
+      - tokens: [{t: "Une"}, {t: "fillete"}, {t: "de"}, {t: "seize"}, {t: "ans"}]
+      - tokens: [{t: "(N’", glue: true}, {t: "est", glue: true}, {t: "-ce"}, {t: "pas"}, {t: "chose"}, {t: "fors"}, {t: "nature?)"}]
+      - tokens: [{t: "A"}, {t: "qui"}, {t: "armes"}, {t: "ne"}, {t: "sont"}, {t: "pesans,"}]
+      - tokens: [{t: "Ains"}, {t: "semble"}, {t: "que"}, {t: "sa"}, {t: "norriture"}]
+      - tokens: [{t: "Y"}, {t: "soit,"}, {t: "tant"}, {t: "y"}, {t: "est"}, {t: "fort"}, {t: "et"}, {t: "dure;"}]
+      - tokens: [{t: "Et"}, {t: "devant"}, {t: "elle"}, {t: "vont"}, {t: "fuyant"}]
+      - tokens: [{t: "Les"}, {t: "ennemis,"}, {t: "ne"}, {t: "nul"}, {t: "n’", glue: true}, {t: "y"}, {t: "dure."}]
+      - tokens: [{t: "Elle"}, {t: "fait"}, {t: "ce,"}, {t: "mains"}, {t: "yeulx"}, {t: "voiant."}]
+      - tokens: [{t: "Et"}, {t: "d’", glue: true}, {t: "eulx"}, {t: "va"}, {t: "France"}, {t: "descombrant,"}]
+      - tokens: [{t: "En"}, {t: "recouvrant"}, {t: "chasteaulx"}, {t: "et"}, {t: "villes."}]
+      - tokens: [{t: "Jamais"}, {t: "force"}, {t: "ne"}, {t: "fu"}, {t: "si"}, {t: "grant,"}]
+      - tokens: [{t: "Soient"}, {t: "à"}, {t: "cens,"}, {t: "soient"}, {t: "à"}, {t: "miles."}]
+      - tokens: [{t: "Et"}, {t: "de"}, {t: "noz"}, {t: "gens"}, {t: "preux"}, {t: "et"}, {t: "abiles"}]
+      - tokens: [{t: "Elle"}, {t: "est"}, {t: "principal"}, {t: "chevetaine."}]
+      - tokens: [{t: "Tel"}, {t: "force"}, {t: "n’", glue: true}, {t: "ot"}, {t: "Hector,"}, {t: "ne", elide: true}, {t: "Achilles;"}]
+      - tokens: [{t: "Mais"}, {t: "tout"}, {t: "ce"}, {t: "fait"}, {t: "Dieu"}, {t: "qui"}, {t: "la"}, {t: "menne."}]
