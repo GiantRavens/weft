@@ -51,9 +51,9 @@ def test_draft_is_deterministic_and_matches_committed_gen():
         report = draft.run(WORK)
         after = (WORK / "gen/book01.yaml").read_text()
         assert before == after, "draft output changed: review the diff, then commit the new gen"
-        # books 1, 5, 6, 9 to 12 and 19 to 24, whole
-        assert report["counts"] == {"lines": 444 + 493 + 331 + 566 + 573 + 640 + 453 + 604 + 394 + 434 + 501 + 371 + 548,
-                                    "tokens": 3175 + 3624 + 2418 + 4041 + 4145 + 4533 + 3256 + 4368 + 2805 + 3117 + 3555 + 2683 + 3906}
+        # books 1, 5 to 7, 9 to 12 and 19 to 24, whole
+        assert report["counts"] == {"lines": 444 + 493 + 331 + 347 + 566 + 573 + 640 + 453 + 604 + 394 + 434 + 501 + 371 + 548,
+                                    "tokens": 3175 + 3624 + 2418 + 2473 + 4041 + 4145 + 4533 + 3256 + 4368 + 2805 + 3117 + 3555 + 2683 + 3906}
         assert report["shift_left"] == []
 
 
@@ -2606,8 +2606,8 @@ def test_odyssey_books_one_and_nine():
     assert len(b1) == 444 and len(b9) == 566 and b9[365]["id"] == "od.9.366"
     assert b9[365]["text"] == "Οὖτις ἐμοί γʼ ὄνομα· Οὖτιν δέ με κικλήσκουσι"        # Nobody is my name
     data = assemble(WORK)
-    assert len(data["lines"]) == 444 + 493 + 331 + 566 + 573 + 640 + 453 + 604 + 394 + 434 + 501 + 371 + 548
-    assert r["tokens"] == 3175 + 3624 + 2418 + 4041 + 4145 + 4533 + 3256 + 4368 + 2805 + 3117 + 3555 + 2683 + 3906
+    assert len(data["lines"]) == 444 + 493 + 331 + 347 + 566 + 573 + 640 + 453 + 604 + 394 + 434 + 501 + 371 + 548
+    assert r["tokens"] == 3175 + 3624 + 2418 + 2473 + 4041 + 4145 + 4533 + 3256 + 4368 + 2805 + 3117 + 3555 + 2683 + 3906
     by = {l["id"]: l for l in data["lines"]}
     # every word of book 9 has a gloss, a lemma and a whole tag, also in 9.521-535 and 9.566, which the treebank lacks
     for l in data["lines"][444:]:
@@ -2628,6 +2628,7 @@ def test_odyssey_books_one_and_nine():
     assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
         ("Book 1", "homer-odyssey.html", ["1"]), ("Book 5", "homer-odyssey-5.html", ["5"]),
         ("Book 6", "homer-odyssey-6.html", ["6"]),
+        ("Book 7", "homer-odyssey-7.html", ["7"]),
         ("Book 9", "homer-odyssey-9.html", ["9"]),
         ("Book 10", "homer-odyssey-10.html", ["10"]), ("Book 11", "homer-odyssey-11.html", ["11"]),
         ("Book 12", "homer-odyssey-12.html", ["12"]), ("Book 19", "homer-odyssey-19.html", ["19"]),
@@ -2703,6 +2704,38 @@ def test_odyssey_book_six():
     butler = " ".join(sp["text"] for s in data["sense"] if s["tr"] == "butler1900" for sp in s["spans"])
     assert "have been tossing" in butler and "endeavours" in butler
     notes = [n for n in data["notes"] if n["attach"].startswith("od.6.")]
+    assert len(notes) >= 30 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
+
+
+def test_odyssey_book_seven():
+    """Odyssey 7, the palace of Alcinous, whole on its own page (347 lines): every word glossed and parsed (also 117 and 347, where
+    the treebank lacks words), both translations under every line, and the five slips of the two files mended."""
+    from weft.build import assemble
+    m = yaml.safe_load((WORK / "manifest.yaml").read_text())
+    assert {"book": 7, "first": 1, "last": 347} in m["pilot"]["also"]
+    data = assemble(WORK)
+    b7 = [l for l in data["lines"] if l["id"].startswith("od.7.")]
+    assert [l["id"] for l in b7] == [f"od.7.{n}" for n in range(1, 348)]
+    by = {l["id"]: l for l in b7}
+    assert by["od.7.100"]["text"].startswith("χρύσειοι δʼ ἄρα κοῦροι")      # the young men of gold with torches
+    for l in b7:
+        for t in l["tokens"]:
+            assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
+    # the enslaved women of the house are called so
+    slaves = [t["gloss"] for l in b7 for t in l["tokens"] if t["lemma"] in ("δμώς", "δμωή", "δμῳή")]
+    assert slaves and all("slave" in g for g in slaves)
+    # δὴ and the first vowel of ὀγδόατον are one syllable, which the scanner does not model
+    assert by["od.7.261"]["metre"] == "—◡◡|—◡◡|—◡◡|—◡◡|—◡◡|—×"
+    # λύει has a long first vowel here, though mostly a short one in Homer
+    assert next(t for t in by["od.7.74"]["tokens"] if t["surface"] == "λύει")["sound"]["restored"]["ipa"].split(".")[0].endswith("ː")
+    for s in data["sense"]:
+        spans = [sp for sp in s["spans"] if sp["lines"][0].startswith("od.7.")]
+        n = [i for sp in spans for i in range(int(sp["lines"][0].split(".")[2]), int(sp["lines"][1].split(".")[2]) + 1)]
+        assert n == list(range(1, 348)), s["tr"]
+        assert not any(c.isdigit() for sp in spans for c in sp["text"])        # no printed footnote numbers
+    text = {s["tr"]: " ".join(sp["text"] for sp in s["spans"] if sp["lines"][0].startswith("od.7.")) for s in data["sense"]}
+    assert "faint outlines" in text["butler1900"] and "of four ploughgates" in text["butcher-lang1879"]
+    notes = [n for n in data["notes"] if n["attach"].startswith("od.7.")]
     assert len(notes) >= 30 and all(n["kind"] == "editorial" and n["status"] == "draft" for n in notes)
 
 

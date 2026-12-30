@@ -65,7 +65,8 @@ q = quantities(work); todo = []
 for l in lines:
     mt, fl = greek.scan_hexameter(l["text"].split(), q)[:2]
     todo += [f"{line_no(l['id'])}: {l['text']}  | {c} {s}" for c, s in greek.scan_hexameter(l["text"].split(), q, detail=True)[1] if c in ("metre-ambiguous", "metre-no-fit")]
-    todo += [f"{line_no(l['id'])}: {l['text']}  | synizesis-assumed {s}: scanner has {mt}" for c, s in fl if c == "metre-synizesis-assumed"]
+    own = "" if l.get("metre") in (None, mt) else f"; the draft, which has the lengths by lemma too, reads {l['metre']}"
+    todo += [f"{line_no(l['id'])}: {l['text']}  | synizesis-assumed {s}: scanner has {mt}{own}" for c, s in fl if c == "metre-synizesis-assumed"]
 (d / "metre-todo.txt").write_text("\n".join(todo) + "\n")
 print(f"meter: {len(todo)} lines to look at, listed in metre-todo.txt; rule on them in metre.yaml")
 for cmd in (["tr_units.py", str(book)], ["mkws.py", str(book), *rest]):

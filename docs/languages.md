@@ -402,8 +402,8 @@ dactyls or spondees plus a final foot, with a cost for each rule it leans on (ep
 cum liquida, metrical lengthening, an unlisted long α ι υ, synizesis, neglected digamma), and
 reports each costed choice as a failure class. `test_hexameter_scanner_matches_hand_scansion` in
 `tests/test_golden.py` requires its output to equal every hand scansion in the curated overlays:
-62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the twenty-one lines marked
-`scanner: no-fit` (Iliad 1.277, 9.537, 17.259, 17.450, 18.458, 20.188, 21.396, 23.670 and 24.769, Odyssey 1.226, 1.298, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116, 12.399, 19.314, 20.227 and 24.115), where two words
+62 lines (Odyssey 1.1-10 and Iliad 1.1-52) and the lines ruled on since. It skips the twenty-two lines marked
+`scanner: no-fit` (Iliad 1.277, 9.537, 17.259, 17.450, 18.458, 20.188, 21.396, 23.670 and 24.769, Odyssey 1.226, 1.298, 7.261, 9.311, 9.344, 10.251, 10.281, 11.249, 12.116, 12.399, 19.314, 20.227 and 24.115), where two words
 share a syllable, or, in δαέρων at 24.769 and ἤιομεν at Odyssey 10.251, two vowels inside one word, which the scanner does not model; and seventeen
 lines marked `scanner: wrong` (Iliad 24.762, the same word as 24.769, whose long α it shortens, and Iliad 3.168, 16.60, 16.98, 18.112, 18.282, 19.65, 21.221, 21.556 and 23.480 and Odyssey 10.349, 19.135, 19.345, 23.21 and 24.343,
 where it runs together the εα of ἐάσομεν, ἔασι, ἐάσει, ἔασον and ἐάσω; Iliad 23.680, where it reads the long final α of ἐνίκα short; and Iliad 20.74, where it says θεοί as one syllable). Those marks are for the scanner with the hand tables alone. The draft also gives it

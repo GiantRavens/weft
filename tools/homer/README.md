@@ -297,6 +297,7 @@ words with `setrows.py` and notes with `notefix.py`. Have someone else check you
 
 ## Step 9. Finish
 
+- Do not write in a note that another book is not in the library: the remark goes stale when that book arrives. Give the book and line only.
 - Extend the book's test in `tests/test_golden.py`: number of lines and words, one known line, the list of pages.
 - Add the book's lines and words to the poem's totals in `test_draft_is_deterministic_and_matches_committed_gen`, and run
   that test. It needs the sources, so it is skipped online, and a stale total shows only here.

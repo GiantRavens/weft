@@ -9,6 +9,31 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Odyssey book 7, the palace of Alcinous
+
+The Odyssey now has book 7, all 347 lines, on its own page. Odysseus walks through the city of the Phaeacians in a mist that the goddess
+Athena has put around him. He sees the palace of King Alcinous, with its bronze walls, its gold and silver dogs and a garden where fruit
+never fails. He kneels before Queen Arete, asks for a way home, and sits down in the ashes of the hearth. Books 5 and 6 were already here,
+so his way from Calypso's island to this palace can now be read without a gap.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of
+1879 stand under the lines. Forty-five notes explain what a first reading trips on. Are the king and queen brother and sister, as one line seems
+to say? Why must a stranger turn to the queen? Why did critics think that the lines about the garden were added? The notes also show
+where the queen asks the stranger's name and he does not give it, and where he tells a small lie to protect her daughter. The women who grind
+and weave in the palace are slaves, and the page calls them so. A note that states a fact from outside the passage names its source.
+
+The picture is a bronze youth from a house at Pompeii, who held a tray or lamps at dinner. Homer's palace has young men of gold who hold
+torches for the diners. The caption says how the two differ. In the notes of book 5, two remarks that book 7 is not in the library are
+taken out. Books 2 to 4, 8 and 13 to 18 are not in the library yet.
+
+We compared both translation files with scans of the printed books. No passage was missing, and five small slips are mended, three in
+Butler's and two in Butcher and Lang's.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 147 of its 2,473 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 7, and go to line 84 for the palace, line 146 for his
+prayer to the queen, or line 237 for the question he leaves unanswered.
+
 ### The Pillow Book: Sei Shōnagon on what delights her and what does not
 
 Six passages from the Pillow Book of Sei Shōnagon are now in the library, in the Japanese of about the year 1000. She served Empress Teishi at

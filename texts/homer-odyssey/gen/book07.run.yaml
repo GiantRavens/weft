@@ -1,0 +1,67 @@
+run:
+  weft: 0.1.0
+  book: 7
+  lines: 1-347
+counts:
+  lines: 347
+  tokens: 2473
+failures:
+  morph-empty-declinable: 6
+  tb-line-borrow: 1
+  form-mismatch: 2
+  metre-no-fit: 1
+  count-mismatch: 1
+  no-treebank-word: 8
+metre_licences:
+  metre-lengthening-final-consonant: 11
+  metre-synizesis-assumed: 5
+  metre-dichronon-long: 7
+  metre-lengthening: 1
+  metre-lengthening-before-liquid: 2
+  metre-internal-correption: 1
+quantity_sources:
+  none-needed: 1272
+  lexicon: 118
+  unmarked: 1075
+  table: 8
+phrase_links:
+  elision: 230
+  proclitic: 85
+  enclitic: 141
+  correption: 121
+samples:
+  morph-empty-declinable:
+  - 7.103 πεντήκοντα (m--------)
+  - 7.129 δύω (m--------)
+  - 7.226 οἱ (l--------)
+  - 7.238 τίς (x--------)
+  - 7.267 ἑπτὰ (m--------)
+  tb-line-borrow:
+  - 7.117 3 word(s) from line 118
+  form-mismatch:
+  - 7.140 ἔχων|ἔων
+  - 7.299 τοῦτό|τοῦτο
+  metre-no-fit:
+  - 7.261 ἀλλʼ ὅτε δὴ ὀγδόατόν μοι ἐπιπλόμενον ἔτος ἦλθεν,
+  count-mismatch:
+  - 7.347 8vs0
+  no-treebank-word:
+  - 7.347 πὰρ
+  - 7.347 δὲ
+  - 7.347 γυνὴ
+  - 7.347 δέσποινα
+  - 7.347 λέχος
+failure_rate:
+  morph-empty-declinable: 0.002
+  tb-line-borrow: 0.0
+  form-mismatch: 0.001
+  metre-no-fit: 0.0
+  count-mismatch: 0.0
+  no-treebank-word: 0.003
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology
