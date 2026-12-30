@@ -1,0 +1,75 @@
+run:
+  weft: 0.1.0
+  book: 8
+  lines: 1-586
+counts:
+  lines: 586
+  tokens: 4208
+failures:
+  form-mismatch: 6
+  morph-empty-declinable: 22
+  tb-line-borrow: 3
+  vowel-length-against-metre: 1
+  metre-no-fit: 1
+  count-mismatch: 1
+  no-treebank-word: 7
+metre_licences:
+  metre-dichronon-long: 21
+  metre-lengthening-final-consonant: 25
+  metre-synizesis-assumed: 11
+  metre-lengthening-before-liquid: 4
+  metre-lengthening: 2
+quantity_sources:
+  none-needed: 2083
+  unmarked: 1917
+  lexicon: 193
+  table: 15
+phrase_links:
+  elision: 413
+  proclitic: 154
+  enclitic: 247
+  correption: 179
+samples:
+  form-mismatch:
+  - 8.4 ἡγεμόνευʼ|ἡγεμόνεὐ
+  - 8.200 χαίρων|χαὶρων
+  - 8.224 Οἰχαλιῆι|Οιχαλιῆι
+  - 8.248 κίθαρίς|κίθαρις
+  - 8.421 ἡγεμόνευʼ|ἡγεμόνεὐ
+  morph-empty-declinable:
+  - 8.35 δύω (m--------)
+  - 8.35 πεντήκοντα (m--------)
+  - 8.48 δύω (m--------)
+  - 8.48 πεντήκοντα (m--------)
+  - 8.49 ὡς (---------)
+  tb-line-borrow:
+  - 8.176 4 word(s) from line 177
+  - 8.280 3 word(s) from line 281
+  - 8.562 4 word(s) from line 563
+  vowel-length-against-metre:
+  - 8.560 ῑ̓́σᾱσι πῑ́ονας
+  metre-no-fit:
+  - 8.574 ἀνθρώπων, αὐτούς τε πόλιάς τʼ ἐὺ ναιετοώσας,
+  count-mismatch:
+  - 8.586 7vs0
+  no-treebank-word:
+  - 8.586 γίγνεται
+  - 8.586 ὅς
+  - 8.586 κεν
+  - 8.586 ἑταῖρος
+  - 8.586 ἐὼν
+failure_rate:
+  form-mismatch: 0.001
+  morph-empty-declinable: 0.005
+  tb-line-borrow: 0.001
+  vowel-length-against-metre: 0.0
+  metre-no-fit: 0.0
+  count-mismatch: 0.0
+  no-treebank-word: 0.002
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology

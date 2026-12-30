@@ -9,14 +9,15 @@ urn: urn:cts:greekLit:tlg0012.tlg002
 unit: line
 written: {year: -700, display: "725–675 BC", label: "composed about 725–675 BC"}   # composition date; the library sorts by year
 status: phase-0
-extent: {is: section, of: "books 1, 5 to 7, 9 to 12 and 19 to 24, whole: 6,699 of the poem's 12,107 lines in this edition; the Odyssey has 24 books"}
+extent: {is: section, of: "books 1, 5 to 12 and 19 to 24, whole: 7,285 of the poem's 12,107 lines in this edition; the Odyssey has 24 books"}
 # the books built: the first under pilot, each further one under also; `weft draft homer-odyssey` drafts them all
-pilot: {book: 1, first: 1, last: 444, also: [{book: 5, first: 1, last: 493}, {book: 6, first: 1, last: 331}, {book: 7, first: 1, last: 347}, {book: 9, first: 1, last: 566}, {book: 10, first: 1, last: 574}, {book: 11, first: 1, last: 640}, {book: 12, first: 1, last: 453}, {book: 19, first: 1, last: 604}, {book: 20, first: 1, last: 394}, {book: 21, first: 1, last: 434}, {book: 22, first: 1, last: 501}, {book: 23, first: 1, last: 372}, {book: 24, first: 1, last: 548}]}
+pilot: {book: 1, first: 1, last: 444, also: [{book: 5, first: 1, last: 493}, {book: 6, first: 1, last: 331}, {book: 7, first: 1, last: 347}, {book: 8, first: 1, last: 586}, {book: 9, first: 1, last: 566}, {book: 10, first: 1, last: 574}, {book: 11, first: 1, last: 640}, {book: 12, first: 1, last: 453}, {book: 19, first: 1, last: 604}, {book: 20, first: 1, last: 394}, {book: 21, first: 1, last: 434}, {book: 22, first: 1, last: 501}, {book: 23, first: 1, last: 372}, {book: 24, first: 1, last: 548}]}
 pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
 - {label: "Book 1", first: '1', last: '1'}
 - {label: "Book 5", first: '5', last: '5', number: 5}
 - {label: "Book 6", first: '6', last: '6', number: 6}
 - {label: "Book 7", first: '7', last: '7', number: 7}
+- {label: "Book 8", first: '8', last: '8', number: 8}
 - {label: "Book 9", first: '9', last: '9', number: 9}
 - {label: "Book 10", first: '10', last: '10', number: 10}
 - {label: "Book 11", first: '11', last: '11', number: 11}
@@ -72,7 +73,7 @@ translations:
     file: sources/butcher-lang1879.txt
     url: https://www.gutenberg.org/cache/epub/1728/pg1728.txt
     sha256: 5a2a08a8ff28cf500e8196c9e95a83af146792b4948bdc635c3db46bef922b41
-sources_extra:                   # the printed books, read where the files above have slips in books 5, 6, 7, 10, 12 and 19 to 24 (see the comments on those books)
+sources_extra:                   # the printed books, read where the files above have slips in books 5, 6, 7, 8, 10, 12 and 19 to 24 (see the comments on those books)
 - id: butler1900-scan
   name: The Odyssey Rendered into English Prose (Butler, first edition, 1900), scan text, Internet Archive
   file: sources/butler1900-scan.txt
@@ -126,6 +127,15 @@ sound_confidence: medium
 # Both translation files were compared with scans of the printed books: no passage is missing, and five slips are put right from the page
 # images (Butler 7.25 "any one", 268 "faint outlines", 333 "my own country"; Butcher and Lang 7.41 "fair-tressed", 113 "of four
 # ploughgates"). The Butcher and Lang file agrees with the printing of 1906 and differs from 1887 in the wording of some places, so the file is kept.
+# Book 8, in the same way as the books after it. The text matches the pinned source, with no gaps or repeats in the line numbers.
+# The draft reports morph-empty-declinable 22, form-mismatch 6 (among them 8.4, 200, 224, 248, 421), tb-line-borrow 3 (8.176, 280, 562, where the
+# treebank puts words with the next line), count-mismatch 1 and no-treebank-word 7 (8.586, whose words the treebank lacks), metre-no-fit 1 (8.574)
+# and vowel-length-against-metre 1 (8.560). curated/book08.yaml corrects or supplies 259 of the 4,208 parses and settles those two scansions: πόλιας has
+# two syllables in both. Nine more lines (8.42, 164, 273, 284, 315, 380, 435, 480, 550) are read with a synizesis that was read through and agreed.
+# Both translation files were compared with scans of the printed books: no passage is missing, and eleven slips are put right from the page
+# images (Butler 8.32-33 "speeding him", 52-53 "and bound", 449-450 "hardly", 485 "enough"; Butcher and Lang 8.5 "stablished", 26 "Hearken", 38
+# "ashore", 47 and 471 "henchman", 106 "led", 411 "hast"). At 8.62 the printings of 1887 and 1906 have "henchmen" where the file has "henchman", as the Greek
+# does; the file is kept. The Butcher and Lang file agrees with the printing of 1906 and differs from 1887 in the wording of some places, so the file is kept.
 # Book 9, beside the gaps below (kept here as comments: predicted_gaps is copied into each book's run report, and
 # book 1's report stays as published). The text matches the pinned source; the draft reports morph-empty-declinable
 # 25, form-mismatch 3 (9.88, 9.197, 9.483), metre-no-fit 2 (9.311, 9.344), count-mismatch

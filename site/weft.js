@@ -141,7 +141,7 @@
   // the notes about the page are divs, not paragraphs: Safari's Reader counts paragraph text, and these
   // would make a work page look like an article whose text Reader then drops (the interlinear lines)
   if (E) $("#colophon").append(h("div", { class: "epub-line" },
-    ...(E.href ? [h("a", { href: E.href, download: "", text: "Download this edition as an EPUB" }), ` (version ${E.version}).`] : []),
+    ...(E.href ? [h("a", { href: E.href, download: "", text: "Download this edition as an EPUB" }), ` (version ${E.version}).${E.what ? " Its latest change: " + E.what : ""}`] : []),
     ...(E.also || []).flatMap((c) => [E.href ? " Also in " : "This work is in ", h("a", { href: c.href, download: "", text: c.title }), ", an EPUB collection."])));
   $("#colophon").append(
     h("div", { text: `Text: ${D.edition.name} (${D.edition.license}). Lemma and morphology: ${D.treebank.name} (${D.treebank.license}).` }),

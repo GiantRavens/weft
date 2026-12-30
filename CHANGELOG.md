@@ -9,6 +9,35 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Odyssey book 8, the songs of Demodocus
+
+The Odyssey now has book 8, all 586 lines, on its own page. Odysseus spends a day among the Phaeacians, who still do not know his name. A
+blind singer, Demodocus, sings three times: of a quarrel between Odysseus and Achilles, of the love of Ares and Aphrodite, and of the wooden
+horse. Between the songs there are games, an insult and a throw of the discus. The day ends with the king's question: who are you, and
+why do you weep? The answer is book 9. Books 5 to 12 can now be read without a gap.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of
+1879 stand under the lines. Sixty-nine notes explain what a first reading trips on. Why does Odysseus hide his face? What is the insult in being
+taken for a trader? Why did Plato want the song about Ares and Aphrodite kept from the young, and why did some ancient copies leave out ten lines
+of it? A note that states a fact from outside the passage names its source.
+
+The picture is Francesco Hayez's painting of 1814 to 1815: Odysseus hides his face while the old singer plays, and the king holds out a hand to
+him. The caption says what is the painter's own.
+
+We compared both translation files with scans of the printed books. No passage was missing, and eleven small slips are mended, four in Butler's
+and seven in Butcher and Lang's.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 259 of its 4,208 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 8, and go to line 62 where the singer is led in, line 266 for Ares
+and Aphrodite, or line 499 for the wooden horse.
+
+### Each e-reader book now lists its versions
+
+The About page of every EPUB book now has a list of versions, newest first. Each line gives the date and says what changed, such as "57 notes on
+single words, left out of earlier versions, were added". You can see whether a newer copy is worth downloading. The page of a work on the site
+also shows the latest change beside its EPUB link. The library keeps only the newest file of each book.
+
 ### Six more books for your e-reader, and the notes that were missing
 
 Six more finished works can be downloaded as EPUB books: the Persians of Aeschylus, the Ajax, Antigone and Philoctetes of Sophocles, Plato's

@@ -18,7 +18,9 @@ def load(out_dir: Path) -> dict:
 
 
 def _entry(v: dict) -> dict:
-    return {"href": f"epub/{v['file']}", "version": v.get("version", ""), "title": v.get("name") or v.get("title") or ""}
+    return {"href": f"epub/{v['file']}", "version": v.get("version", ""), "title": v.get("name") or v.get("title") or "",
+            # what the newest version changed; a book in its first version has nothing to say
+            "what": (v.get("history") or [{}])[-1].get("what", "") if len(v.get("history") or []) > 1 else ""}
 
 
 def for_work(out_dir: Path, work: str) -> dict | None:

@@ -259,6 +259,9 @@ The deploy runs it with `--seed`, which first fetches the published books so an 
 
 To add a work: its manifest must say `extent: whole`; add it to `SPEC` in `pipeline/weft/epub.py`; put larger cover
 art in `art/epub/<work>.jpg` with an entry in `art/epub/credits.json` if the image in `art/works/` is too small.
+A book's About page lists its versions and what each changed. A rebuild works that out by comparing the new text with the
+published file that `--seed` fetched, and stores the list in `index.json`. `art/epub/history.json` holds the versions made
+before 2026-12-30, and is used when the published index cannot be fetched. Only the newest file of a book is kept.
 A Chinese title that uses a new character fails the cover and names it: add the character to the font subset.
 
 ## The overlay

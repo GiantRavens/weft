@@ -116,6 +116,8 @@ section.colophon dl { margin: 0; }
 section.colophon dt { font-style: italic; margin-top: 0.5em; }
 section.colophon dd { margin: 0 0 0 1em; }
 p.version { font-size: 1.05em; }
+ul.versions { margin: 0 0 0.6em; padding-left: 1.2em; }
+ul.versions li { margin: 0 0 0.3em; }
 p.mark { text-align: center; letter-spacing: 0.3em; margin-top: 2em; }
 """
 
@@ -321,7 +323,7 @@ def cover(work, spec, d, scheme, out_jpg):
     centred(d2, H - 128, spec["extent"].upper(), font("Regular", 32), pal["soft"], 10)
     img.save(out_jpg, "JPEG", quality=88, optimize=True)
 
-def colophon(work_dir, work, extent, fp, built, tr_used, draft=False):
+def colophon(work_dir, work, extent, fp, built, tr_used, draft=False, history=()):
     m = yaml.safe_load((work_dir / "manifest.yaml").read_text())
     art = (yaml.safe_load((REPO / "art/works/credits.yaml").read_text()) or {}).get(work) or {}
     own = json.loads((ART / "credits.json").read_text()).get(work)          # cover art chosen for the EPUBs
@@ -355,6 +357,7 @@ def colophon(work_dir, work, extent, fp, built, tr_used, draft=False):
 <p>Weft editions change as corrections are made. The newest version of this text is at <a href="{url}">{esc(url.removeprefix("https://"))}</a>.
 The content code changes only when the text, glosses, translations or notes change, so two copies with the same code hold the same edition.
 Built with Weft {__version__}.</p>
+{history_html(history) if history else ""}
 
 <h2>The Weft Library</h2>
 <p>Weft is a library of interlinear editions. Each passage of a classical text is set in its original form, and under every word
@@ -379,6 +382,68 @@ Each source keeps its own license, listed above.</p>
 <p>Weft is an independent project by Skip Levens. It is dedicated to Neith, goddess of the loom, and to the author's mother.</p>
 <p class="mark">WEFT LIBRARY</p>
 </section></body></html>"""
+
+# ---------------------------------------------------------------- version history
+# Only the newest file of a book is published. Its About page lists the versions before it and what each one changed.
+# The history travels in index.json. art/epub/history.json holds the versions made before 2026-12-30, when it began,
+# and is also what a deploy falls back on when the published index cannot be fetched.
+def contents(epub_file) -> dict:
+    """what a reader meets in a finished book, read back from the file itself"""
+    with zipfile.ZipFile(epub_file) as z:
+        x = "".join(z.read(n).decode("utf-8") for n in sorted(z.namelist()) if re.search(r"/text/(m\d+-)?part\d+\.xhtml$", n))
+    return {"words": re.findall(r'<span class="src"[^>]*>(.*?)</span>', x), "sounds": re.findall(r'<span class="snd">(.*?)</span>', x),
+            "glosses": re.findall(r'<span class="gls">(.*?)</span>', x), "translation": re.findall(r'<p class="tr">(.*?)</p>', x, re.S),
+            "notes": re.findall(r'<aside class="note"[^>]*><p>\d+\. (.*?)</p></aside>', x, re.S),
+            "speakers": re.findall(r'<p class="speaker">(.*?)</p>', x)}
+
+
+def describe(old: dict, new: dict) -> str:
+    """The difference between two versions of a book, in plain words."""
+    from collections import Counter
+    def say(n, one, many, did): return f"{n:,} {one if n == 1 else many} {'was' if n == 1 else 'were'} {did}."
+    out = []
+    if old["words"] != new["words"]:
+        gap = len(new["words"]) - len(old["words"])
+        out.append(say(abs(gap), "word", "words", "added to the text" if gap > 0 else "taken out of the text") if gap else
+                   say(sum(a != b for a, b in zip(old["words"], new["words"])), "word of the text", "words of the text", "corrected"))
+    same = len(old["words"]) == len(new["words"])
+    for k, one in (("glosses", "gloss"), ("sounds", "sound")):
+        if old[k] != new[k]:
+            n = sum(a != b for a, b in zip(old[k], new[k])) if same else 0
+            if same: out.append(say(n, one, k, "changed"))
+    for k, one, many in (("notes", "note", "notes"), ("translation", "passage of the translation", "passages of the translation"), ("speakers", "speaker's name", "speakers' names")):
+        a, b = Counter(old[k]), Counter(new[k])
+        came, went = (b - a).total(), (a - b).total()
+        for n, did in ((min(came, went), "revised"), (came - went, "added"), (went - came, "taken out")):
+            if n > 0: out.append(say(n, one, many, did))
+    return " ".join(out) or "Small corrections."
+
+
+def next_history(key, old, fp, today, out) -> tuple[str, list[dict], bool]:
+    """(version, the versions before it, whether it is new) for a book about to be written"""
+    past = json.loads((ART / "history.json").read_text()).get(key, [])
+    past = list(old.get("history") or past)
+    if old.get("version") and old["version"] not in [h["version"] for h in past]:
+        past.append({"version": old["version"], "what": "An earlier version."})
+    if past and past[-1]["version"].endswith("-" + fp):
+        return past[-1]["version"], past, False
+    return f"{today}-{fp}", past, True
+
+
+def change(out: Path, parts, had_versions: bool) -> str:
+    """what the new version changes: the parts about to be written against the published file they replace"""
+    if not out.exists():
+        return "A new version." if had_versions else "The first version."
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for name, _, _, x in parts: z.writestr(f"OEBPS/text/{name}", x)
+    return describe(contents(out), contents(buf))
+
+
+def history_html(history) -> str:
+    rows = "".join(f'<li><b>{esc(h["version"][:10])}</b> ({esc(h["version"][11:])}). {esc(h["what"])}</li>' for h in reversed(history))
+    return f'<h2>Versions</h2>\n<ul class="versions">{rows}</ul>'
+
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 
@@ -579,7 +644,7 @@ def member_data(work):
     d = assemble(wd); tr = choose_translation(d)
     return wd, m, d, tr, d["schemes"][0]
 
-def collection_colophon(key, spec, members, fp, built):
+def collection_colophon(key, spec, members, fp, built, history=()):
     """the About page of the first member, with the sources of every member listed under its title"""
     import re
     blocks = []
@@ -589,7 +654,7 @@ def collection_colophon(key, spec, members, fp, built):
         dl = re.sub(r"<dt>(Cover|Type)</dt><dd>.*?</dd>", "", dl, flags=re.S)
         blocks.append(f'<h3 class="sec">{esc(m.get("title").split(":")[0].replace(" (Poetic Edda)", ""))}</h3><dl>{dl}</dl>')
     first = next(iter(members)); wd, m, d, tr, scheme = members[first]
-    base = colophon(wd, key, "", fp, built, None, any(is_draft(mm[2]) for mm in members.values()))                     # cover and type credits, keyed to the collection
+    base = colophon(wd, key, "", fp, built, None, any(is_draft(mm[2]) for mm in members.values()), history)                     # cover and type credits, keyed to the collection
     cover_type = "".join(re.findall(r"<dt>(?:Cover|Type)</dt><dd>.*?</dd>", re.search(r"<dl>(.*?)</dl>", base, re.S).group(1), re.S))
     base = re.sub(r"<dl>.*?</dl>", lambda _: "".join(blocks) + f'<h3 class="sec">This volume</h3><dl>{cover_type}</dl>', base, count=1, flags=re.S)
     names = ", ".join(mm[1].get("title").split(":")[0].replace(" (Poetic Edda)", "") for mm in members.values())
@@ -612,7 +677,7 @@ def build_collection(key, spec, outdir, idx, idx_p, today, force):
     old = idx.get(key, {})
     if not force and old.get("build_fp") == bfp and out.exists():
         return f"unchanged ({old.get('version')}): skipped"
-    version = old["version"] if old.get("fp") == fp and old.get("version") else f"{today}-{fp}"
+    version, history, new = next_history(key, old, fp, today, out)
     fonts = fonts_ttf()
     parts, nlines = [], 0
     for k, (work, (wd, m, d, tr, scheme)) in enumerate(members.items(), 1):
@@ -621,10 +686,12 @@ def build_collection(key, spec, outdir, idx, idx_p, today, force):
             parts.append((f"m{k:02d}-{name}", t if len(ps) == 1 else (f"{t}: {label}" if j else f"{t}: {label}"), secs, x))
     first = members[spec["members"][0]]
     cj = outdir / "covers" / f"{key}.jpg"; cover(key, spec, first[2], first[4], cj)
-    colo = collection_colophon(key, spec, members, fp, version[:10])
+    if new:
+        history.append({"version": version, "what": change(out, parts, bool(history))})
+    colo = collection_colophon(key, spec, members, fp, version[:10], history)
     package(out, spec["name"], parts, cj, f'{spec["name"]}: cover', fonts, colo, version, first[2]["work"]["lang_html"],
             byline=f'{spec["extent"]}, in {first[2]["work"]["lang_name"]} with English.')
-    idx[key] = {"fp": fp, "build_fp": bfp, "version": version, "file": out.name, "name": spec["name"], "lines": nlines, "members": spec["members"], "parts": len(parts)}
+    idx[key] = {"fp": fp, "build_fp": bfp, "version": version, "file": out.name, "name": spec["name"], "lines": nlines, "members": spec["members"], "parts": len(parts), "history": history}
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False))
     return f"built {version}: {len(members)} works, {nlines} lines, {len(parts)} parts"
 
@@ -652,7 +719,7 @@ def seen(d, tr) -> dict:
 
 def build_fingerprint(key, spec, members) -> str:
     """Everything that goes into the file: when it changes the book is rewritten."""
-    parts = [Path(__file__).read_bytes(), (ART / "credits.json").read_bytes(), repr(spec).encode()]
+    parts = [Path(__file__).read_bytes(), (ART / "credits.json").read_bytes(), (ART / "history.json").read_bytes(), repr(spec).encode()]
     a = art_file(key)
     if a:
         parts.append(a.read_bytes())
@@ -724,15 +791,17 @@ def build_work(work, spec, outdir, idx, idx_p, today, force) -> str:
     old = idx.get(work, {})
     if not force and old.get("build_fp") == bfp and out.exists():
         return f"unchanged ({old.get('version')}): skipped"
-    version = old["version"] if old.get("fp") == fp and old.get("version") else f"{today}-{fp}"
+    version, history, new = next_history(work, old, fp, today, out)
     parts = render(work, d, m, tr, scheme)
     cj = outdir / "covers" / f"{work}.jpg"; cover(work, spec, d, scheme, cj)
+    if new:
+        history.append({"version": version, "what": change(out, parts, bool(history))})
     colo = colophon(wd, work, spec["extent"].lower() if spec["extent"].startswith("All") else "the whole work",
-                    fp, version[:10], tr["id"] if tr else None, is_draft(d))
+                    fp, version[:10], tr["id"] if tr else None, is_draft(d), history)
     title = m.get("title").split(":")[0]
     package(out, title, parts, cj, f"{title}: cover", fonts_ttf(), colo, version, d["work"]["lang_html"],
             byline=f"{m.get('author')}. {spec['extent']}, in {spec.get('lang') or d['work']['lang_name']} with English.")
     idx[work] = {"fp": fp, "build_fp": bfp, "version": version, "file": out.name, "title": title, "lines": len(d["lines"]),
-                 "translation": tr["id"] if tr else None, "parts": len(parts)}
+                 "translation": tr["id"] if tr else None, "parts": len(parts), "history": history}
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False))
     return f"built {version}: {len(d['lines'])} lines, {len(parts)} parts, translation {tr['id'] if tr else 'none'}"
