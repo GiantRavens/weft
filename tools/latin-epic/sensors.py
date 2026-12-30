@@ -23,7 +23,7 @@ head("S1", "one form, two lemmas"); split(lambda r: bare(r["s"]), lambda r: r["l
 head("S2", "one lemma, two parts of speech"); split(lambda r: r["lem"], lambda r: r["tag"][0])
 head("S3", "one noun, two genders"); split(lambda r: r["lem"] if r["tag"][0] == "n" else None, lambda r: r["tag"][6])
 head("S4", "one form, lemma and tag, two sets of lengths"); split(lambda r: (bare(r["s"]), r["lem"], r["tag"]), lambda r: r["q"])
-head("S5", "one name, two English forms"); split(lambda r: r["lem"] if r["lem"][0].isupper() else None, lambda r: re.sub(r"^(and-|O-|of-|to-|for-|from-|in-|at-|by-|with-|than-)+(?=[A-Z])", "", r["gl"]))
+head("S5", "one name, two English forms"); split(lambda r: r["lem"] if r["lem"][:1].isupper() else None, lambda r: re.sub(r"^(and-|O-|of-|to-|for-|from-|in-|at-|by-|with-|than-)+(?=[A-Z])", "", r["gl"]))
 head("S6", "one form and tag, several glosses (forms that come three times or more)"); split(lambda r: (bare(r["s"]), r["tag"]), lambda r: r["gl"], lambda k, c: len(c) > 1 and sum(map(len, c.values())) > 2)
 head("S7", "the gloss does not show the tag")
 for ln in lines:
@@ -43,7 +43,7 @@ for ln in lines:
         if t[0] == "v" and t[4] == "n" and not g.startswith("to-"): w = "infinitive without to-"
         if t[0] == "v" and t[4] == "m" and re.match(r"(he|she|they|i)-", g): w = "imperative with a pronoun"
         if enclitic_of(r["q"]) and enclitic_of(r["q"])["lemma"] == "que" and not r["gl"].startswith(("and-", "both-")): w = "-que without and-"
-        if t[0] == "n" and r["lem"][0].isupper() and r["gl"] == r["gl"].lower(): w = "a name with no capital"
+        if t[0] == "n" and r["lem"][:1].isupper() and r["gl"] == r["gl"].lower(): w = "a name with no capital"
         if w: show(r, w)
 head("S8", "lengths against the ending")
 LONG = [(r"^n-s...b-", r"(?<![āēīōū]|a͡|ū|\w[e]|[ie]r)[aou]$"), (r"^.-p...[a]-", r"[ao]s$"), (r"^.-p...[bd]-", r"is$"), (r"^n-p...g", r"[ao]rum$"), (r"^d", r"[^aeiou]e$"), (r"^v2s", r"[ae]s$"), (r"^v1p", r"[aei]mus$")]

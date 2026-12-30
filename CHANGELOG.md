@@ -9,6 +9,47 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Iliad book 2, the testing of the army and the list of the ships
+
+The Iliad now has a fourteenth whole book: book 2, all 877 lines. Books 1, 2 and 3 now stand together, from the quarrel to the duel of
+Paris and Menelaus. In book 2 Zeus sends Agamemnon a false dream that says Troy can be taken now. Agamemnon tries his army by telling
+them to go home, and they run for the ships. Odysseus turns them back and beats Thersites, a soldier who speaks against the king. The
+book ends with the long list of the Greek ships and their leaders, and then of the Trojans and their allies. Every word has its sound, a
+gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf and Myers of 1883 stand under
+the lines.
+
+A hundred notes explain what a first reading trips on. They say why the dream takes the shape of old Nestor, who Thersites is and how
+readers have taken his beating, and what the list of ships has in it. A note that states a fact from outside the passage names its
+source.
+
+Book 2 has its own page. The other books keep their addresses and their text is unchanged. The picture at the top is a long ship with
+many oars, painted on a large bowl made in Athens in about 775 BC and now in the Metropolitan Museum of Art. It is not a scene from the
+poem, and the caption says so.
+
+We compared both translation files with page images of the printed books and mended 34 places, 24 in Lang, Leaf and Myers and 10 in
+Butler. The grammar starts from the Ancient Greek Dependency Treebank, with 251 of its 6,031 readings corrected in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Iliad, choose Book 2, and go to line 87 for the army that swarms like bees, line 212
+for Thersites, line 308 for the snake and the sparrows, or line 484 where the poet calls on the Muses before the list.
+
+### Aeneid book 5: the funeral games
+
+The fifth book of Virgil's Aeneid is now in the library, all 871 lines, on a page of its own. The Trojans put in to Sicily, a year after Aeneas
+buried his father there, and hold games in his memory: a race of ships, a foot race, a boxing match, archery and a parade of boys on horseback.
+Then the Trojan women, tired of wandering, set fire to the ships. On the night voyage to Italy Sleep overcomes the helmsman Palinurus, and he falls
+overboard. Books 1 to 6, the first half of the poem, can now be read without a break.
+
+Every word has its sound, a gloss, its dictionary form and its grammar, and every line shows its meter. The translations are the two that the
+other books have, by J. W. Mackail (1885) and Theodore C. Williams (1910). The book has 139 notes. They explain the customs of the games and the
+Roman families that traced their names to the captains, show where Virgil follows the games in Homer's Iliad, and mark the six lines that he left
+unfinished. A note that states a fact from outside the poem names its source.
+
+The open treebank that gave book 1 its grammar has nothing of this book, so the grammar of every line was made for this edition. The annotation
+is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person has yet read it through. We compared the
+Latin with images of the printed edition and corrected 34 places in our file, and we mended 42 small slips in the Williams translation. The
+picture is a Roman floor mosaic of about AD 175 to 200 that shows the end of the boxing match. To try it, open the Aeneid, choose Book 5, and go
+to line 362, where Aeneas calls for boxers.
+
 ### Christine de Pizan: alone in grief, and an answer to the books
 
 Six pieces by Christine de Pizan are now in the library, in the French of Paris about 1400. She was left a widow at twenty-five, with three
@@ -180,7 +221,7 @@ parade is, which philosophers stand behind the speech about rebirth, and where V
 also in this library. Some questions about this book are still open. Where did Virgil find the golden bough? Why does Aeneas leave by the gate
 of false dreams? The notes give the different answers and say who gave them. A note that states a fact from outside the poem names its source.
 
-Book 5 is not in the library yet, so the page follows book 4. Two lines of the book stop short, because Virgil died before he had
+Two lines of the book stop short, because Virgil died before he had
 finished the poem. Five lines stand in brackets, as in the printed edition, because editors have doubted that they belong here.
 
 The open treebank that gave book 1 its grammar has 162 lines of this book. The grammar of the other 739 was made for this edition. The
