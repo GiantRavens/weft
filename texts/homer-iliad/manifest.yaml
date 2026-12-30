@@ -9,13 +9,15 @@ urn: urn:cts:greekLit:tlg0012.tlg001
 unit: line
 written: {year: -725, display: "750–700 BC", label: "composed about 750–700 BC, probably a generation before the Odyssey"}
 status: phase-0
-extent: {is: section, of: "books 1 to 3, 6, 9 and 16 to 24, whole: 9,186 of the poem's 15,693 lines; the Iliad has 24 books"}
+extent: {is: section, of: "books 1 to 6, 9 and 16 to 24, whole: 10,639 of the poem's 15,693 lines; the Iliad has 24 books"}
 # the books built: the first under pilot, each further one under also; `weft draft homer-iliad` drafts them all
-pilot: {book: 1, first: 1, last: 611, also: [{book: 2, first: 1, last: 877}, {book: 3, first: 1, last: 461}, {book: 6, first: 1, last: 529}, {book: 9, first: 1, last: 713}, {book: 16, first: 1, last: 867}, {book: 17, first: 1, last: 761}, {book: 18, first: 1, last: 617}, {book: 19, first: 1, last: 424}, {book: 20, first: 1, last: 503}, {book: 21, first: 1, last: 611}, {book: 22, first: 1, last: 515}, {book: 23, first: 1, last: 897}, {book: 24, first: 1, last: 804}]}
+pilot: {book: 1, first: 1, last: 611, also: [{book: 2, first: 1, last: 877}, {book: 3, first: 1, last: 461}, {book: 4, first: 1, last: 544}, {book: 5, first: 1, last: 909}, {book: 6, first: 1, last: 529}, {book: 9, first: 1, last: 713}, {book: 16, first: 1, last: 867}, {book: 17, first: 1, last: 761}, {book: 18, first: 1, last: 617}, {book: 19, first: 1, last: 424}, {book: 20, first: 1, last: 503}, {book: 21, first: 1, last: 611}, {book: 22, first: 1, last: 515}, {book: 23, first: 1, last: 897}, {book: 24, first: 1, last: 804}]}
 pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
 - {label: "Book 1", first: '1', last: '1'}
 - {label: "Book 2", first: 2, last: 2, number: 2}
 - {label: "Book 3", first: '3', last: '3', number: 3}
+- {label: "Book 4", first: '4', last: '4', number: 4}
+- {label: "Book 5", first: '5', last: '5', number: 5}
 - {label: "Book 6", first: '6', last: '6', number: 6}
 - {label: "Book 9", first: '9', last: '9', number: 9}
 - {label: "Book 16", first: '16', last: '16', number: 16}
@@ -72,7 +74,7 @@ translations:
     file: sources/lang-leaf-myers1883.txt
     url: https://www.gutenberg.org/cache/epub/3059/pg3059.txt
     sha256: b3053a57e162b79a0a418ef8bf8f6b8796a834acc668832f38cda804e92ac2a2
-sources_extra:                   # the printed books, read where the files above are damaged in books 2, 3, 16 to 21 and 23 (see the comments on those books)
+sources_extra:                   # the printed books, read where the files above are damaged in books 2, 3, 4, 5, 16 to 21 and 23 (see the comments on those books)
 - id: butler1898-scan
   name: The Iliad of Homer Rendered into English Prose (Butler, first edition, 1898), scan text, Internet Archive
   file: sources/butler1898-scan.txt
@@ -107,6 +109,20 @@ sound_confidence: medium
 # has a long ι and α, and 3.168, where the scanner runs together the εα of ἔασι. The pinned Lang, Leaf and Myers file lacks eleven
 # words at 3.134-135 and has eleven slips of a word or a letter; the pinned Butler file has five. All are mended from page images of
 # the 1911 printing and the 1898 first edition; the heads of sense/*-book03.yaml list each one with its page.
+# Book 4, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The draft reports
+# morph-empty-declinable 16, form-mismatch 2 (4.178 and 4.482) and tb-line-borrow 1 (4.302-303). curated/book04.yaml corrects 284 of the
+# 3,823 parses and settles three scansions that the scanner reads two ways: 4.105 (ἐσύλα, long υ and α), 4.132 (ἴθυνεν, long ι and υ) and
+# 4.210 (ἵκανον, long ι and α). The long vowels of its forms are in grc_quantities_iliad.yaml, keyed by form where no other book has the
+# form and by word id elsewhere. The pinned Lang, Leaf and Myers file is mended in 13 places from page images of the 1911 printing and the
+# pinned Butler file in eight from page images of the 1898 first edition; where the file has another word than the print, the print is
+# followed. The heads of the two sense/ files for book 4 list them.
+# Book 5, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The draft reports
+# morph-empty-declinable 17, form-mismatch 2 (elided forms whose elision mark the treebank writes another way, 5.252 and 5.731) and
+# metre-no-fit 2. curated/book05.yaml corrects 331 of the 6,441 parses and rules on five scansions: 5.267, 5.465 and 5.717,
+# where the scanner runs together the εα of ἔασιν, ἐάσετε and ἐάσομεν; and 5.349 and 5.466, where two words share a syllable (ἦ οὐχ, ἦ εἰς). The vowel lengths of 29 words are in grc_quantities_iliad.yaml, keyed by form
+# where no other book has the form and by word id elsewhere. The pinned Lang, Leaf and Myers file is mended in two places (a word at
+# 5.721, and a footnote set in the text at 5.854) from page images of the 1911 printing, and the pinned Butler file in eleven from page
+# images of the 1898 first edition. The heads of the two sense/ files for book 5 list them.
 # Book 9, likewise as comments. The text matches the pinned source, which leaves out 9.458-461: no manuscript has them,
 # Plutarch quotes them (Moralia 26F) and both translations print them, so their English stands under 9.457. The draft
 # reports line-missing-in-edition 4 (those lines), morph-empty-declinable 32, form-mismatch 3 (9.62, 9.260, 9.386),

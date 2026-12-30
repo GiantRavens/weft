@@ -9,6 +9,50 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Iliad book 5, the day Diomedes wounds two gods
+
+The Iliad now has book 5, all 909 lines, on its own page. Achilles is out of the war, and this day belongs to another Greek, Diomedes.
+The goddess Athena gives him strength and takes the mist from his eyes, so that he can tell gods from men. He kills the archer
+Pandarus, wounds Aphrodite as she carries her son Aeneas from the field, and at the end drives his spear into Ares, the god of war.
+The story goes straight on into book 6, and with book 4, published on the same day, books 1 to 6 can now be read without a gap.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf
+and Myers of 1883 stand under the lines. A hundred and four notes explain what a first reading trips on. Why do the gods have no blood? Who was Stentor,
+whose name we still use for a loud voice? How can a man who is killed here walk behind his son's body in book 13? A note that states a fact
+from outside the passage names its source.
+
+The picture is a painting of 1831 by the Spaniard Rafael Tegeo: Diomedes stands in the chariot with Athena, and Ares rises from the field in
+a cloud with a hand on his belly. The caption says where the painter leaves the poem.
+
+We compared both translation files with scans of the printed books. No passage was missing. Thirteen small slips are mended from page
+images, eleven in Butler's and two in Lang, Leaf and Myers.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 331 of its 6,441 readings corrected in this book and the reason
+recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person
+has yet read it through. To try it, open the Iliad, choose Book 5, and go to line 127 for the mist, line 330 for Aphrodite, line 720 for the
+chariot of the goddess Hera, or line 846 for Ares.
+
+### The whole of Iliad book 4, the arrow that breaks the truce
+
+The Iliad now has book 4, all 544 lines, on its own page. In book 3 the two armies swore a truce and Paris and Menelaus fought a duel for
+Helen. In book 4 the gods decide that the truce must be broken. Athena talks the archer Pandarus into shooting Menelaus, and a healer named
+Machaon treats the wound. Agamemnon then goes round his army, praising some of the leaders and scolding others, and the first battle of
+the poem begins.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf and
+Myers of 1883 stand under the lines. Sixty-five notes explain what a first reading trips on. If the gods want the oath broken, is Pandarus to blame?
+How was his bow made? Why does Diomedes say nothing when the king insults him? A note that states a fact from outside the passage names
+its source.
+
+The picture at the top is a print from an edition of 1805, drawn by John Flaxman. It shows the opening of the book, with Hebe bringing the cup to
+Zeus among the gods.
+
+We compared both translation files with scans of the printed books. No passage was missing, and 21 small slips are mended, 13 in
+Lang, Leaf and Myers and 8 in Butler. The grammar starts from the Ancient Greek Dependency Treebank, with 284 of its 3,823 readings corrected
+or supplied in this book and the reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an
+independent reviewer pass, and no person has yet read it through. To try it, open the Iliad, choose Book 4, and go to line 105 for the bow, line
+141 for the stained ivory, line 422 for the wave, or line 473 for the short life of Simoeisius.
+
 ### The whole of Odyssey book 8, the songs of Demodocus
 
 The Odyssey now has book 8, all 586 lines, on its own page. Odysseus spends a day among the Phaeacians, who still do not know his name. A
