@@ -9,6 +9,55 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Iliad book 7, the duel of Hector and Ajax
+
+The Iliad now has book 7, all 482 lines, on its own page. Hector challenges the best of the Greeks to fight him alone. Nine men offer
+themselves, the lot falls on Ajax, and the two fight until night comes and the heralds step between them. They part with gifts. Then both
+armies stop the war to burn their dead, and the Greeks build a wall and dig a ditch in front of their ships.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf and
+Myers of 1883 stand under the lines. Sixty-five notes explain what a first reading trips on. Why do the Greeks pray in silence? What did later poets
+make of the sword and the belt that the two men exchange? Why is no trace of the great wall to be seen? A note that states a fact from
+outside the passage names its source.
+
+The picture is an engraving of 1710 from the workshop of Bernard Picart. The heralds stop the duel, and Athena and Apollo watch from the oak in
+the shape of two large birds.
+
+We compared both translation files with scans of the printed books. No passage was missing. Eleven small slips are mended from page
+images, eight in Butler and three in Lang, Leaf and Myers.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 229 of its 3,396 readings corrected or supplied in this book and the reason
+recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person
+has yet read it through. To try it, open the Iliad, choose Book 7, and go to line 87 for the sailor and the tomb, line 171 for the lots, line
+219 for the shield of Ajax, or line 459 for the end of the wall.
+
+### The whole of Iliad book 8, the day Zeus lets the Trojans win
+
+The Iliad now has book 8, all 565 lines, on its own page. Zeus forbids the other gods to help either side, weighs the fates of the two
+armies on golden scales, and drives the Greeks back to their ships with thunder. Teucer shoots from behind the shield of his brother
+Ajax, and the goddesses Hera and Athena set out to help the Greeks and are turned back. Night ends the fighting, and the Trojans camp on
+the plain, where their fires are compared to the stars around the moon. The story goes straight on into book 9, and with book 7, published on the
+same day, books 1 to 9 can now be read without a gap.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf
+and Myers of 1883 stand under the lines. Seventy-four notes explain what a first reading trips on. Did Odysseus hear the call for help and run on? Why
+does a dying man's head hang like a poppy? How did a rope in a boast of Zeus become the golden chain of later thinkers? A note that states
+a fact from outside the passage names its source.
+
+Four lines near the end, 548 and 550 to 552, are in no manuscript of the Iliad. A dialogue handed down under Plato's name quotes them, and
+an editor added them in the 18th century. The edition we follow marks them as not Homer's. They stand here in square brackets, and a note says where they come from.
+
+The picture is a leaf of an illustrated Iliad made about 500 AD, now in Milan. Under a battle scene it has nine lines of this very book in
+the Greek capitals of its time.
+
+We compared both translation files with scans of the printed books. No passage was missing. Seventeen small slips are mended from page
+images, thirteen in Butler's and four in Lang, Leaf and Myers.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 335 of the 4,027 readings in this book corrected or supplied and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Iliad, choose Book 8, and go to line 19 for the golden rope, line 69 for the scales, line
+306 for the poppy, or line 555 for the fires.
+
 ### The whole of Iliad book 5, the day Diomedes wounds two gods
 
 The Iliad now has book 5, all 909 lines, on its own page. Achilles is out of the war, and this day belongs to another Greek, Diomedes.
