@@ -9,6 +9,64 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Iliad book 11, the day the best Greeks are wounded
+
+The Iliad now has book 11, all 847 lines, on its own page. Agamemnon arms and drives the Trojans back to their city, until a spear
+in the arm sends him out of the battle. Diomedes, Odysseus and the healer Machaon are wounded after him, and Ajax alone holds up the
+retreat. From the stern of his ship Achilles watches, and he sends his friend Patroclus to ask who has been hurt. When Patroclus
+comes out at his call, the poet says that this was the beginning of evil for him. The old man Nestor keeps him with a long story and a
+plan: if Achilles will not fight, let Patroclus go out in his armor. With book 10, published on the same day, books 1 to 11 can now be read
+without a gap.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf
+and Myers of 1883 stand under the lines. Ninety-six notes explain what a first reading trips on. What went into the drink of wine,
+cheese and barley that Nestor's guests are given? Why is the retreating Ajax compared to a donkey? What did a man pay for a bride? A
+note that states a fact from outside the passage names its source.
+
+The lines are numbered to 848, but there is no line 543. None of the manuscripts that Walter Leaf used for his edition of 1900 has it. Aristotle and Plutarch quote it, and later editors
+put it in. The edition we follow leaves it out, both translations print it, and a note at line 542 says what it says.
+
+The picture is a cup made in Athens about 500 BC, now in Berlin. Achilles bandages the arm of Patroclus, who has been hit by an arrow.
+The Iliad does not tell that scene, but at the end of this book it says that Achilles taught Patroclus how to treat a wound.
+
+We compared both translation files with scans of the printed books. No passage was missing. Eleven small slips are mended from page
+images, six in Butler and five in Lang, Leaf and Myers.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 327 of the 6,020 readings in this book corrected or supplied and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Iliad, choose Book 11, and go to line 32 for the shield of Agamemnon, line 401 for Odysseus
+alone, line 558 for the donkey, or line 632 for the cup of Nestor.
+
+### One word, one gender in Homer
+
+The Greek word aither, the upper air, is feminine in the Iliad and the Odyssey, as the Liddell-Scott-Jones lexicon says. The treebank had it as
+masculine in thirteen places, and so did our pages. They are corrected, with the four adjectives that go with it.
+
+### The whole of Iliad book 10, the night raid
+
+The Iliad now has book 10, all 579 lines, on its own page. It is the night after the Trojans have driven the Greeks back to their ships.
+Agamemnon cannot sleep and wakes his captains, and Diomedes and Odysseus go out as spies. They catch a Trojan spy named Dolon, make him talk
+and kill him. Then they kill the Thracian king Rhesus and twelve of his men in their sleep and drive off his white horses.
+
+Some readers in antiquity already doubted that this book belongs to the poem. A note at its first line reports what an ancient commentator
+says about it and what a modern editor found on each side. It does not decide the question.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf and
+Myers of 1883 stand under the lines. Seventy-six notes explain what a first reading trips on. What is a helmet made of boar's tusks, and how old was
+that kind of helmet when the poem was made? How far is "as far as mules outplow oxen"? Why is Dolon called the thirteenth man when he should be the
+fourteenth? A note that states a fact from outside the passage names its source.
+
+The picture is an engraving of 1710 from the workshop of Bernard Picart. Athena comes down on a cloud and tells Diomedes to stop, and Odysseus
+leads the horses away.
+
+We compared both translation files with scans of the printed books. No passage was missing. Fifteen small slips are mended from page images,
+eight in Butler and seven in Lang, Leaf and Myers.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 234 of its 4,164 readings in this book corrected or supplied and the reason
+recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no person
+has yet read it through. To try it, open the Iliad, choose Book 10, and go to line 224 for "when two go together", line 263 for the helmet,
+line 314 for Dolon, or line 474 for Rhesus.
+
 ### The whole of Iliad book 7, the duel of Hector and Ajax
 
 The Iliad now has book 7, all 482 lines, on its own page. Hector challenges the best of the Greeks to fight him alone. Nine men offer

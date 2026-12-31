@@ -2384,7 +2384,8 @@ def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
     assert m["pilot"]["book"] == 1
     assert m["pilot"]["also"] == [{"book": 2, "first": 1, "last": 877}, {"book": 3, "first": 1, "last": 461}, {"book": 4, "first": 1, "last": 544},
                                   {"book": 5, "first": 1, "last": 909},
-                                  {"book": 6, "first": 1, "last": 529}, {"book": 7, "first": 1, "last": 482}, {"book": 8, "first": 1, "last": 565}, {"book": 9, "first": 1, "last": 713},
+                                  {"book": 6, "first": 1, "last": 529}, {"book": 7, "first": 1, "last": 482}, {"book": 8, "first": 1, "last": 565}, {"book": 9, "first": 1, "last": 713}, {"book": 10, "first": 1, "last": 579},
+                                  {"book": 11, "first": 1, "last": 848},
                                   {"book": 16, "first": 1, "last": 867}, {"book": 17, "first": 1, "last": 761}, {"book": 18, "first": 1, "last": 617},
                                   {"book": 19, "first": 1, "last": 424},
                                   {"book": 20, "first": 1, "last": 503}, {"book": 21, "first": 1, "last": 611},
@@ -2413,13 +2414,13 @@ def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
     assert [l["id"] for l in b24] == [f"il.24.{n}" for n in range(1, 805)]
     assert b24[-1]["text"] == "ὣς οἵ γʼ ἀμφίεπον τάφον Ἕκτορος ἱπποδάμοιο."      # the last line of the poem
     data = assemble(wd)
-    assert len(data["lines"]) == 1140 + 877 + 461 + 544 + 909 + 482 + 565 + 709 + 867 + 761 + 617 + 424 + 503 + 611 + 515 + 897 + 804
-    assert r["tokens"] == 4519 + 6031 + 3249 + 3823 + 6441 + 3396 + 3755 + 4027 + 5093 + 6096 + 5425 + 4420 + 3047 + 3577 + 4426 + 3789 + 6352 + 5989
+    assert len(data["lines"]) == 1140 + 877 + 461 + 544 + 909 + 482 + 565 + 709 + 579 + 847 + 867 + 761 + 617 + 424 + 503 + 611 + 515 + 897 + 804
+    assert r["tokens"] == 4519 + 6031 + 3249 + 3823 + 6441 + 3396 + 3755 + 4027 + 5093 + 4164 + 6020 + 6096 + 5425 + 4420 + 3047 + 3577 + 4426 + 3789 + 6352 + 5989
     by = {l["id"]: l for l in data["lines"]}
     for l in data["lines"]:                           # φάτο is the imperfect of φημί, as ἔφατʼ is, in every book
         for t in l["tokens"]:
             assert t["surface"] != "φάτο" or (t["lemma"], t["morph"]) == ("φημί", "v3siie---"), t["id"]
-    # every word of books 2 to 9 and 16 to 24 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
+    # every word of books 2 to 11 and 16 to 24 has a gloss, a lemma and a whole tag; the treebank's split negatives are one word
     for l in data["lines"][611:]:
         for t in l["tokens"]:
             assert t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-", t["id"]
@@ -2452,7 +2453,7 @@ def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
     pages, fails = pages_of(m, data["lines"])
     assert not fails and [(p["label"], p["file"], p["sections"]) for p in pages] == [
         ("Book 1", "homer-iliad.html", ["1"]), ("Book 2", "homer-iliad-2.html", ["2"]), ("Book 3", "homer-iliad-3.html", ["3"]), ("Book 4", "homer-iliad-4.html", ["4"]), ("Book 5", "homer-iliad-5.html", ["5"]), ("Book 6", "homer-iliad-6.html", ["6"]), ("Book 7", "homer-iliad-7.html", ["7"]), ("Book 8", "homer-iliad-8.html", ["8"]),
-        ("Book 9", "homer-iliad-9.html", ["9"]), ("Book 16", "homer-iliad-16.html", ["16"]),
+        ("Book 9", "homer-iliad-9.html", ["9"]), ("Book 10", "homer-iliad-10.html", ["10"]), ("Book 11", "homer-iliad-11.html", ["11"]), ("Book 16", "homer-iliad-16.html", ["16"]),
         ("Book 17", "homer-iliad-17.html", ["17"]), ("Book 18", "homer-iliad-18.html", ["18"]), ("Book 19", "homer-iliad-19.html", ["19"]), ("Book 20", "homer-iliad-20.html", ["20"]),
         ("Book 21", "homer-iliad-21.html", ["21"]), ("Book 22", "homer-iliad-22.html", ["22"]),
         ("Book 23", "homer-iliad-23.html", ["23"]), ("Book 24", "homer-iliad-24.html", ["24"])]
@@ -2461,7 +2462,7 @@ def test_iliad_books_one_six_nine_sixteen_twenty_two_and_twenty_four():
     for s in data["sense"]:
         firsts = [sp["lines"][0] for sp in s["spans"]]
         books = [f.split(".")[1] for f in firsts]
-        assert firsts[0] == "il.1.1" and {f"il.{b}.1" for b in (2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18, 19, 20, 21, 22, 23, 24)} <= set(firsts) and books == sorted(books, key=int)
+        assert firsts[0] == "il.1.1" and {f"il.{b}.1" for b in (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 19, 20, 21, 22, 23, 24)} <= set(firsts) and books == sorted(books, key=int)
         assert not any(a.split(".")[1] != b.split(".")[1] for a, b in (sp["lines"] for sp in s["spans"]))
         # both translations print the lines the edition leaves out; they stand under 9.457, the line before the gap
         gap = next(sp for sp in s["spans"] if sp["lines"][1] == "il.9.457")
@@ -2623,6 +2624,57 @@ def test_iliad_book_eight():
     notes = [n for n in data["notes"] if n["attach"].startswith("il.8.")]
     assert len(notes) >= 50 and all(n["kind"] == "editorial" and n["status"] == "draft" and n["leans_on"] for n in notes)
     assert any(n["attach"].startswith("il.8.548") for n in notes)
+
+
+def test_iliad_book_ten():
+    """Iliad 10, the night raid of Odysseus and Diomedes: 579 lines on a page of its own, every word glossed, with a note on the ancient
+    doubt whether the book belongs to the poem, and both translations as the printed books have them."""
+    from weft.build import assemble
+    data = assemble(REPO / "texts" / "homer-iliad")
+    b10 = [l for l in data["lines"] if l["id"].startswith("il.10.")]
+    assert [l["id"] for l in b10] == [f"il.10.{n}" for n in range(1, 580)]
+    assert sum(len(l["tokens"]) for l in b10) == 4164
+    assert b10[223]["text"] == "σύν τε δύʼ ἐρχομένω καί τε πρὸ ὃ τοῦ ἐνόησεν"      # when two go together, one sees before the other
+    for l in b10:
+        assert l["metre"].count("|") == 5, l["id"]
+        assert all(t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-" for t in l["tokens"]), l["id"]
+    # ἔασι is three syllables (10.165); δὴ and οὕτως share one (10.385)
+    assert b10[164]["metre"] == "—◡◡|—◡◡|—◡◡|—◡◡|—◡◡|—×" and b10[384]["metre"] == "——|—◡◡|—◡◡|—◡◡|—◡◡|—×"
+    # words the two electronic texts lost are back
+    text = {s["tr"]: " ".join(sp["text"] for sp in s["spans"] if sp["lines"][0].startswith("il.10.")) for s in data["sense"]}
+    assert "any way of saving the Achaeans" in text["butler1898"] and "But as now he awoke" in text["lang-leaf-myers1883"]
+    notes = [n for n in data["notes"] if n["attach"].startswith("il.10.")]
+    assert len(notes) >= 50 and all(n["kind"] == "editorial" and n["status"] == "draft" and n["leans_on"] for n in notes)
+    doubt = next(n for n in notes if "Peisistratus" in n["text"] and n["attach"].startswith("il.10.1."))
+    assert "scholia" in doubt["leans_on"]
+
+
+def test_iliad_book_eleven():
+    """Iliad 11, the day the best of the Greeks are wounded: 847 lines on a page of its own, every word glossed. The edition leaves out line
+    543, which editors took from quotations and both translations print."""
+    from weft.build import assemble
+    data = assemble(REPO / "texts" / "homer-iliad")
+    b11 = [l for l in data["lines"] if l["id"].startswith("il.11.")]
+    assert [l["id"] for l in b11] == [f"il.11.{n}" for n in range(1, 849) if n != 543]
+    assert sum(len(l["tokens"]) for l in b11) == 6020
+    by = {l["id"]: l for l in b11}
+    assert by["il.11.784"]["text"] == "αἰὲν ἀριστεύειν καὶ ὑπείροχον ἔμμεναι ἄλλων·"      # Peleus to Achilles: always be the best
+    for l in b11:
+        assert l["metre"].count("|") == 5, l["id"]
+        assert all(t["gloss"] and t["lemma"] and len(t["morph"]) == 9 and t["morph"][0] != "-" for t in l["tokens"]), l["id"]
+    # ἐσύλα has a long υ, which settles the third and fourth feet (11.110)
+    assert by["il.11.110"]["metre"] == "—◡◡|—◡◡|—◡◡|——|—◡◡|—×"
+    # the English of the line that is not there stands under the line before it
+    for s in data["sense"]:
+        gap = next(sp for sp in s["spans"] if sp["lines"][1] == "il.11.542")
+        assert "better man than himself" in gap["text"]
+    # a word missing from the file of Butler and a misprint in the file of Lang are mended from the printed books
+    text = {s["tr"]: " ".join(sp["text"] for sp in s["spans"] if sp["lines"][0].startswith("il.11.")) for s in data["sense"]}
+    assert "when he gets into a field" in text["butler1898"]
+    assert "maugre the Argives" in text["lang-leaf-myers1883"] and "Archives" not in text["lang-leaf-myers1883"]
+    notes = [n for n in data["notes"] if n["attach"].startswith("il.11.")]
+    assert len(notes) >= 70 and all(n["kind"] == "editorial" and n["status"] == "draft" and n["leans_on"] for n in notes)
+    assert any(n["attach"].startswith("il.11.542") for n in notes)
 
 
 def test_iliad_book_seventeen():
