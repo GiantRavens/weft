@@ -9,6 +9,60 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Odyssey book 14, the swineherd's hut
+
+The Odyssey now has book 14, all 533 lines, on its own page. Odysseus is back on Ithaca after twenty years, disguised as an old beggar. The first man
+he goes to is Eumaeus, the slave who keeps his pigs. Eumaeus feeds him, gives him a bed by the fire, and will not believe the one true thing the stranger tells
+him: that Odysseus is coming home. In between, Odysseus tells a long false story of his life, with a war, a raid on Egypt and a shipwreck in it.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of
+1879 stand under the lines. Seventy-seven notes explain what a first reading trips on. Why does a man sit down when dogs attack him? How could a slave own a slave?
+What does Eumaeus think a good master owes him? What did Aristotle admire in the line about the stubble? A note that states a fact from outside the passage names its source.
+
+Our glosses and notes say slave where the Greek does. Butler mostly says servant, and Butcher and Lang say thrall.
+
+The picture is a drawing by Louis-Frédéric Schützenberger, reproduced in a book on the Paris Salon of 1886: Odysseus sits on the ground in front of the swineherd's dogs.
+
+We compared both translation files with scans of the printed books. No passage was missing, and twenty-one small slips are mended, seventeen in Butler's
+and four in Butcher and Lang's.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 256 of its 3,875 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 14, and go to line 29 for the dogs, line 55 where the poet speaks to the swineherd,
+line 199 for the false story, or line 462 for the tale of the cloak.
+
+### Slaves are called slaves throughout Homer
+
+The Greek word dmoe is a woman enslaved in war who works in the house. Most books of the Iliad and the Odyssey gloss it as slave-woman, but eight
+places in older books had maid or handmaid. All of them now say slave-woman. Another word, amphipolos, means an attendant, and is still
+glossed as handmaid.
+
+### The whole of Odyssey book 13, Odysseus is home and does not know it
+
+The Odyssey now has book 13, all 440 lines, on its own page. The Phaeacians carry Odysseus home in one night. He sleeps the whole way, and they
+lay him on the sand of Ithaca without waking him. When he wakes there is a mist, and he does not know his own island. The goddess Athena comes to
+him as a young shepherd. He tells her a lie about who he is, and she is delighted with it. Then they plan the death of the suitors, and she makes him
+an old beggar. The book follows straight on from books 5 to 12, and with book 14, published on the same day, books 5 to 14 can now be read
+without a gap.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of
+1879 stand under the lines. Sixty-one notes explain what a first reading trips on. Why do the Phaeacians not wake him? Why does he count his
+gifts? What did an ancient philosopher see in the cave of the nymphs? A note that states a fact from outside the passage names its source.
+
+Ancient critics rejected three short passages of this book. The edition we follow prints every line without a mark, and notes say which lines were
+doubted and why.
+
+The picture is a painting by Giuseppe Bottani from the 18th century: Athena clears the mist and shows Odysseus where he is. The caption says what
+is the painter's own.
+
+We compared both translation files with scans of the printed books. No passage was missing, and seven small slips are mended, four in Butler's and
+three in Butcher and Lang's.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 233 of its 3,157 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 13, and go to line 79 for the sleep on the ship, line 102 for the cave, line
+187 where he wakes, or line 291 for what Athena says to a liar.
+
 ### The Iliad is complete
 
 All 24 books of the Iliad are now in the library, from the anger of Achilles to the funeral of Hector: 15,687 lines and 111,895 words. Every

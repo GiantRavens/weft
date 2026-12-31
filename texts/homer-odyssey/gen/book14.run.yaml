@@ -1,0 +1,77 @@
+run:
+  weft: 0.1.0
+  book: 14
+  lines: 1-533
+counts:
+  lines: 533
+  tokens: 3875
+failures:
+  morph-empty-declinable: 21
+  form-mismatch: 4
+  phrase-words-differ-from-tokens: 3
+  tb-line-borrow: 1
+  count-mismatch: 2
+  no-treebank-word: 17
+  vowel-length-against-metre: 1
+metre_licences:
+  metre-lengthening-before-liquid: 4
+  metre-internal-correption: 1
+  metre-dichronon-long: 11
+  metre-lengthening-final-consonant: 13
+  metre-synizesis-assumed: 4
+  metre-position-ignored: 3
+  metre-lengthening: 1
+quantity_sources:
+  unmarked: 1750
+  none-needed: 1941
+  table: 14
+  lexicon: 170
+phrase_links:
+  proclitic: 128
+  elision: 352
+  enclitic: 246
+  correption: 178
+samples:
+  morph-empty-declinable:
+  - 14.13 δυοκαίδεκα (m--------)
+  - 14.15 πεντήκοντα (m--------)
+  - 14.20 ἑξήκοντα (m--------)
+  - 14.26 τρεῖς (m--------)
+  - 14.74 δύʼ (m--------)
+  form-mismatch:
+  - 14.31 κερδοσύνῃ|κερδοσύνη
+  - 14.109 φάθʼ|φύθ̓
+  - 14.208 ἐδάσαντο|ἐδύσαντο
+  - 14.329 νοστήσειʼ|νοστήσεἰ
+  phrase-words-differ-from-tokens:
+  - 14.68 7 words, 8 tokens
+  - 14.274 6 words, 7 tokens
+  - 14.282 5 words, 6 tokens
+  tb-line-borrow:
+  - 14.97 4 word(s) from line 98
+  count-mismatch:
+  - 14.325 10vs9
+  - 14.533 7vs0
+  no-treebank-word:
+  - 14.325 καί
+  - 14.325 νύ
+  - 14.325 κεν
+  - 14.325 ἐς
+  - 14.325 δεκάτην
+  vowel-length-against-metre:
+  - 14.500 φοινῑκόεσσαν
+failure_rate:
+  morph-empty-declinable: 0.005
+  form-mismatch: 0.001
+  phrase-words-differ-from-tokens: 0.001
+  tb-line-borrow: 0.0
+  count-mismatch: 0.001
+  no-treebank-word: 0.004
+  vowel-length-against-metre: 0.0
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology
