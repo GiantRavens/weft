@@ -1,0 +1,56 @@
+run:
+  weft: 0.1.0
+  book: 14
+  lines: 1-522
+counts:
+  lines: 521
+  tokens: 3723
+failures:
+  line-missing-in-edition: 1
+  morph-empty-declinable: 5
+  form-mismatch: 1
+metre_licences:
+  metre-lengthening-final-consonant: 24
+  metre-dichronon-long: 21
+  metre-lengthening: 2
+  metre-synizesis-assumed: 2
+  metre-lengthening-before-liquid: 9
+quantity_sources:
+  unmarked: 1632
+  none-needed: 1839
+  lexicon: 207
+  table: 45
+phrase_links:
+  elision: 350
+  enclitic: 180
+  proclitic: 95
+  correption: 148
+samples:
+  line-missing-in-edition:
+  - '14.269'
+  morph-empty-declinable:
+  - 14.43 τίπτε (p--------)
+  - 14.115 τρεῖς (m--------)
+  - 14.181 ἑκατὸν (m--------)
+  - 14.298 πῇ (p--------)
+  - 14.404 δύω (m--------)
+  form-mismatch:
+  - 14.240 τεύξειʼ|τεύξεἰ
+failure_rate:
+  line-missing-in-edition: 0.0
+  morph-empty-declinable: 0.001
+  form-mismatch: 0.0
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked in the spelling; the two quantity tables cover the words they list (long by LSJ and confirmed by the metre), others take the lengths LSJ gives for their lemma (conf 0.8),
+  and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form and elision-mark differences
+- both translations are prose paragraphs; spans follow sentences, or clauses where a long sentence covers many lines (one span still covers the whole proem, 1.1-7, and the longest later spans run to seven
+  or eight lines)
+- the editor's accentuation of Πηληϊάδεω and the synizesis of -εω are not modeled by the sound layer
+- 'treebank tags are empty for Ἄϊδι (1.3), τίς (1.8) and δύω (1.16): morph-empty-declinable 3; Ἄϊδι and τίς are filled in curated/, δύω is left as the indeclinable Homeric numeral'
+- meter for 1.8-52 is the hexameter scanner's output (weft.greek.scan_hexameter), checked by hand and stored in curated/; for 1.53-611 it is the scanner's output, read by hand only where the scanner found
+  no fit (1.277, synecphonesis) or two (1.583)
+- the AGDT parse of 1.53-611 was read token by token and 136 tokens corrected in curated/ (οὐδέ and οὔτε, which the treebank splits, given the whole word's parse; the directional -δε, which it reads as
+  the particle δέ; lemma, degree and voice slips)
+- the treebank cites a few words to the neighboring line at 1.154-155 and 1.526-527; the draft moves them back (tb-line-borrow)

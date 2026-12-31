@@ -42,6 +42,7 @@ S = lambda *ws: [tuple(w.split("|")) for w in ws]
 SPEC = {
     "marcus-meditations": dict(crop=(0.12, 0.10, 0.88, 0.56), focus=(0.5, 0.45), title=S("Τὰ|the-things", "εἰς|to", "ἑαυτόν|himself"), author="MARCUS AURELIUS", extent="All twelve books"),
     "snorri-gylfaginning": dict(title=S("Gylfaginning|the-beguiling-of-Gylfi"), author="SNORRI STURLUSON", extent="All 54 chapters"),
+    "homer-iliad": dict(focus=(0.5, 0.78), title=S("Ἰλιάς|the-poem-of-Ilion"), author="HOMER", extent="All 24 books"),
     "beowulf": dict(title=S("Bēowulf|Beowulf"), author="ANONYMOUS  ·  OLD ENGLISH", extent="The whole poem"),
     "ragnars-saga": dict(title=S("Ragnars|Ragnar's", "saga|saga", "loðbrókar|of-hairy-breeches"), author="ANONYMOUS  ·  ICELAND, 13TH CENTURY", extent="All 20 chapters"),
     "sunzi-art-of-war": dict(crop=(0.0, 0.18, 1.0, 0.92), title=S("孫|Sun", "子|master", "兵|war", "法|method"), author="SUNZI", extent="All 13 chapters"),
@@ -101,6 +102,7 @@ p.speaker span.orig { font-weight: normal; color: #555; margin-left: 0.4em; }
 span.w { display: inline-block; vertical-align: top; margin: 0 0.45em 0.4em 0; text-align: left; }
 span.w span { display: block; white-space: nowrap; }
 span.src { font-size: 1.05em; }
+span.num { font-size: 0.65em; color: #777; margin: 0 0.6em 0 0; vertical-align: top; }
 span.snd { font-size: 0.72em; font-style: italic; color: #555; }
 span.gls { font-size: 0.72em; color: #333; }
 p.tr { white-space: pre-line; margin: 0.2em 0 0 0; padding-left: 0.6em; border-left: 2px solid #bbb; font-size: 0.92em; }
@@ -470,9 +472,16 @@ def heading(l, noun):
     s = str(l.get("stanza"))
     return ("sec", f"{noun.capitalize()} {s}") if noun else ("num", s)
 
+def line_number(line_id: str) -> str:
+    """every fifth line of a poem or a play carries its number, as printed editions do; other lines carry none"""
+    n = line_id.rsplit(".", 1)[-1]
+    return f'<span class="num">{n}</span>' if n.isdigit() and int(n) % 5 == 0 else ""
+
+
 def render(work, d, m, tr, scheme):
     """the files of the book: [(name, label, sections[(anchor, title)], xhtml)]"""
     lines = d["lines"]; lang = d["work"]["lang_html"]; noun = d["work"].get("section_noun")
+    number = (lambda l: line_number(l["id"])) if d["work"].get("unit") == "line" or any(l.get("delivery") for l in lines) else (lambda l: "")
     pos = {l["id"]: k for k, l in enumerate(lines)}
     spans = []
     if tr:
@@ -544,7 +553,7 @@ def render(work, d, m, tr, scheme):
                 refs = refs_for(l["id"])
                 verse = " verse" if (l.get("verse") or "line" in str(d["work"].get("unit"))) else ""
                 if l.get("delivery") in ("chanted", "lyric"): verse += " sung"
-                inner.append(f'<div class="line{verse}">{"".join(ws)}{refs}</div>')
+                inner.append(f'<div class="line{verse}">{number(l)}{"".join(ws)}{refs}</div>')
             tr_html = f'<p class="tr">{esc(text)}</p>' if text else ""
             body.append(f'<div class="span">{"".join(inner)}{tr_html}</div>')
         if labels[fi]:

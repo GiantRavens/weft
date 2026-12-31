@@ -9,6 +9,76 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The Iliad is complete
+
+All 24 books of the Iliad are now in the library, from the anger of Achilles to the funeral of Hector: 15,687 lines and 111,895 words. Every
+word has its sound, a gloss, its dictionary form and its grammar, and more than two thousand notes explain what a first reading trips
+on. Two English translations stand under the Greek, Samuel Butler's of 1898 and the one by Lang, Leaf and Myers of 1883.
+
+The whole poem can also be downloaded as one EPUB book for an e-reader, with Butler's translation, the notes, and a line number at every fifth
+line. Open the Iliad's page or the front page of the library and choose its EPUB link.
+
+The edition we follow leaves out six of the numbered lines: 9.458 to 461, 11.543 and 14.269. Notes at those places say so. The dictionary
+forms were also compared across the Iliad and the Odyssey, and 59 words that stood under two spellings now have one.
+
+The annotation is a draft. It was made by one model pass and checked by an independent reviewer pass, book by book, and no person has yet
+read the whole of it. Corrections from readers of Greek are welcome.
+
+### The whole of Iliad book 15, the Trojans reach the ships
+
+The Iliad now has book 15, all 746 lines, on its own page. Zeus wakes on Mount Ida and sees that he has been tricked: Hera had him put to sleep, and
+Poseidon has been helping the Greeks. He sends Poseidon away and has Apollo bring the wounded Hector back into the fight. Apollo kicks in the wall of the
+Greek camp as a child kicks over a sand castle. At the end Ajax stands on a ship with a long pike and keeps off the men who come with
+fire.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf
+and Myers of 1883 stand under the lines. Ninety-four notes explain what a first reading trips on. How did three brothers come to share out the
+world? Why did Zeus once hang Hera from the sky? Why does Zeus tell the rest of the story before it happens? A note that states a fact from outside the
+passage names its source.
+
+Ancient critics thought that some passages did not belong in the book, among them the speech in which Zeus foretells the deaths of Patroclus and Hector. The
+edition we follow prints every line without a mark, and notes say which lines were doubted and why.
+
+The picture is a drawing by John Flaxman, as printed in the 1890s in Alfred Church's Story of the Iliad. Ajax fights from a ship with an archer, probably his brother Teucer, behind him, and
+the Trojans come with torches.
+
+We compared both translation files with scans of the printed books. No passage was missing. Twenty small slips are mended from page
+images, eight in Butler and twelve in Lang, Leaf and Myers.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 257 of the 5,328 readings in this book corrected or supplied and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Iliad, choose Book 15, and go to line 18 for Hera and the two anvils, line 187 for the three
+brothers, line 362 for the sand castle, or line 674 for Ajax on the ships.
+
+### Line numbers in the e-reader books
+
+The EPUB books of Beowulf and of the four Greek plays now carry a line number at every fifth line, as printed editions do, so a line that a note
+or another book names can be found. The books of prose and of the poems in stanzas are as they were.
+
+### The whole of Iliad book 14, Hera puts Zeus to sleep
+
+The Iliad now has book 14, all 521 lines, on its own page. The Trojans are at the Greek ships, and Zeus has forbidden the gods to help. His wife Hera wants
+the Greeks to win, so she sets out to deceive him. She washes and dresses, borrows an embroidered strap with love and desire in it from Aphrodite, and wins over the
+god Sleep. Zeus falls asleep on Mount Ida with her in his arms. Meanwhile the sea god Poseidon leads the Greeks, Ajax knocks Hector down with a stone,
+and the Trojans run.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf
+and Myers of 1883 stand under the lines. Ninety-two notes explain what a first reading trips on. How can Nestor still be drinking, with two whole
+books of fighting since he sat down? Why does Zeus tell his wife about seven others he has loved? What bird is Sleep when he sits in the tree? A note that states a fact from outside the passage names its source.
+
+The count goes from line 268 to line 270. The edition we follow leaves out a line that only some manuscripts have. Both translations render it, and a note
+says where its English stands.
+
+The picture is part of a painting by Andries Cornelis Lens of 1775, now in Vienna. Zeus sleeps with his arm around Hera, and she is wide awake.
+
+We compared both translation files with scans of the printed books. No passage was missing. Thirteen small slips are mended from page
+images, nine in Butler and four in Lang, Leaf and Myers. Most are commas and full stops.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 170 of the 3,723 readings in this book corrected or supplied and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Iliad, choose Book 14, and go to line 82 for the king who is scolded, line 170 for the
+goddess getting dressed, line 214 for the strap, or line 346 for the flowers on the mountain.
+
 ### The whole of Iliad book 13, the battle at the ships
 
 The Iliad now has book 13, all 837 lines, on its own page. The Trojans have broken through the wall of the Greek camp, and Zeus looks away

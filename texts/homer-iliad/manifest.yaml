@@ -9,9 +9,9 @@ urn: urn:cts:greekLit:tlg0012.tlg001
 unit: line
 written: {year: -725, display: "750–700 BC", label: "composed about 750–700 BC, probably a generation before the Odyssey"}
 status: phase-0
-extent: {is: section, of: "books 1 to 13 and 16 to 24, whole: 14,420 of the poem's 15,693 lines; the Iliad has 24 books"}
+extent: {is: whole, of: "the whole poem, all 24 books: 15,687 lines; the edition leaves out six of the numbered lines, 9.458-461, 11.543 and 14.269"}
 # the books built: the first under pilot, each further one under also; `weft draft homer-iliad` drafts them all
-pilot: {book: 1, first: 1, last: 611, also: [{book: 2, first: 1, last: 877}, {book: 3, first: 1, last: 461}, {book: 4, first: 1, last: 544}, {book: 5, first: 1, last: 909}, {book: 6, first: 1, last: 529}, {book: 7, first: 1, last: 482}, {book: 8, first: 1, last: 565}, {book: 9, first: 1, last: 713}, {book: 10, first: 1, last: 579}, {book: 11, first: 1, last: 848}, {book: 12, first: 1, last: 471}, {book: 13, first: 1, last: 837}, {book: 16, first: 1, last: 867}, {book: 17, first: 1, last: 761}, {book: 18, first: 1, last: 617}, {book: 19, first: 1, last: 424}, {book: 20, first: 1, last: 503}, {book: 21, first: 1, last: 611}, {book: 22, first: 1, last: 515}, {book: 23, first: 1, last: 897}, {book: 24, first: 1, last: 804}]}
+pilot: {book: 1, first: 1, last: 611, also: [{book: 2, first: 1, last: 877}, {book: 3, first: 1, last: 461}, {book: 4, first: 1, last: 544}, {book: 5, first: 1, last: 909}, {book: 6, first: 1, last: 529}, {book: 7, first: 1, last: 482}, {book: 8, first: 1, last: 565}, {book: 9, first: 1, last: 713}, {book: 10, first: 1, last: 579}, {book: 11, first: 1, last: 848}, {book: 12, first: 1, last: 471}, {book: 13, first: 1, last: 837}, {book: 14, first: 1, last: 522}, {book: 15, first: 1, last: 746}, {book: 16, first: 1, last: 867}, {book: 17, first: 1, last: 761}, {book: 18, first: 1, last: 617}, {book: 19, first: 1, last: 424}, {book: 20, first: 1, last: 503}, {book: 21, first: 1, last: 611}, {book: 22, first: 1, last: 515}, {book: 23, first: 1, last: 897}, {book: 24, first: 1, last: 804}]}
 pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
 - {label: "Book 1", first: '1', last: '1'}
 - {label: "Book 2", first: 2, last: 2, number: 2}
@@ -26,6 +26,8 @@ pages:                           # one page per book; a section is a book, named
 - {label: "Book 11", first: '11', last: '11', number: 11}
 - {label: "Book 12", first: '12', last: '12', number: 12}
 - {label: "Book 13", first: '13', last: '13', number: 13}
+- {label: "Book 14", first: '14', last: '14', number: 14}
+- {label: "Book 15", first: '15', last: '15', number: 15}
 - {label: "Book 16", first: '16', last: '16', number: 16}
 - {label: "Book 17", first: '17', last: '17', number: 17}
 - {label: "Book 18", first: '18', last: '18', number: 18}
@@ -81,7 +83,7 @@ translations:
     file: sources/lang-leaf-myers1883.txt
     url: https://www.gutenberg.org/cache/epub/3059/pg3059.txt
     sha256: b3053a57e162b79a0a418ef8bf8f6b8796a834acc668832f38cda804e92ac2a2
-sources_extra:                   # the printed books, read where the files above are damaged in books 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 16 to 21 and 23 (see the comments on those books)
+sources_extra:                   # the printed books, read where the files above are damaged in books 2, 3, 4, 5, 7, 8, 10, 11, 12, 13 to 21 and 23 (see the comments on those books)
 - id: butler1898-scan
   name: The Iliad of Homer Rendered into English Prose (Butler, first edition, 1898), scan text, Internet Archive
   file: sources/butler1898-scan.txt
@@ -192,6 +194,27 @@ sound_confidence: medium
 # 13.749 in square brackets, because some good manuscripts leave them out; the pinned edition prints them without a mark, and notes there tell the reader. The pinned
 # Butler file is mended in seven places from page images of the 1898 first edition and the pinned Lang, Leaf and Myers file in eight from
 # page images of the 1911 printing. The heads of the two sense/ files for book 13 list them.
+# Book 14, likewise as comments. The text matches the pinned source, which has 521 lines and numbers them 1 to 522: it leaves out 14.269, and the
+# numbers run 268, 270. Some manuscripts have that line, almost the same as 14.276 (Walter Leaf, 1900, lists them and thinks it was put in from there). Both
+# translations render it (Lang, Leaf and Myers in square brackets), so its English stands under 14.268, and a note there tells the reader. Lang, Leaf and
+# Myers bracket 14.70 too; the pinned edition prints it without a mark, and a note says so. The draft reports line-missing-in-edition 1 (that
+# line), morph-empty-declinable 5 and form-mismatch 1 (14.240, an elision mark written another way). curated/book14.yaml corrects or supplies 170 of the
+# 3,723 parses and rules on two scansions, 14.162 and 14.290, where the scanner offers two readings. The vowel lengths of 17 words are in
+# grc_quantities_iliad.yaml, keyed by form where no other published book has the form and by word id elsewhere. The pinned edition prints Πορθεῖ, a
+# man's name, with a small letter (14.115); it is kept on the page and read as the name. The pinned Butler file is mended in nine places from page images of
+# the 1898 first edition and the pinned Lang, Leaf and Myers file in four from page images of the 1911 printing; most are marks of punctuation.
+# The heads of the two sense/ files for book 14 list them.
+# Book 15, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The draft reports
+# morph-empty-declinable 5, tb-line-borrow 1 (15.98-99) and metre-no-fit 1 (15.18). At 15.350 the treebank takes πυρὸς for the word for wheat; it is
+# corrected to πῦρ, fire. curated/book15.yaml corrects or supplies 257 of the 5,328 parses and rules on two scansions:
+# 15.18, where ἦ οὐ is one syllable, and 15.256 (χρυσάορον, long α), where the scanner offers two readings. The vowel lengths of 23 words are in
+# grc_quantities_iliad.yaml, keyed by form where no other published book has the form and by word id elsewhere. The pinned edition prints every line without a
+# mark. Ancient critics rejected or left out some of them, above all 15.18-31 (left out by Zenodotus), 15.56-77 (Zenodotus did not write 64-77), 15.610-614 and 15.668-673, and Lang, Leaf and Myers
+# print 15.481 in square brackets; notes there tell the reader. The pinned Butler file is mended in eight places from page images of the 1898 first
+# edition and the pinned Lang, Leaf and Myers file in twelve from page images of the 1911 printing; nine of the twenty are marks of punctuation. At 15.379 the Butler file has "they" where
+# the first edition and the Shrewsbury edition of 1925 (archive.org, dli.ernet.235354, read in its scan text) have "the Trojans"; the print is followed. The Lang,
+# Leaf and Myers file was also compared with the scan text of a second copy of the 1911 printing (archive.org, iliadhomerdonein00home), because the pinned scan
+# is cut at the edge of many pages. The heads of the two sense/ files for book 15 list the mended places.
 # Book 16, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The draft reports
 # morph-empty-declinable 12, form-mismatch 1 and tb-line-borrow 1. curated/book16.yaml corrects 274 of the 6,096 parses and
 # rules on three scansions: 16.265, and 16.60 and 16.98, where the scanner runs together the εα of ἐάσομεν and ἔασι.

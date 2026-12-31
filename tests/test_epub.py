@@ -52,3 +52,13 @@ def test_a_version_is_kept_while_the_text_is_and_the_history_grows_when_it_chang
 def test_the_about_page_lists_the_versions_newest_first():
     x = epub.history_html([{"version": "2026.12.25-aaaaaaaa", "what": "Old."}, {"version": "2026.12.30-bbbbbbbb", "what": "New <b>."}])
     assert x.index("2026.12.30") < x.index("2026.12.25") and "New &lt;b&gt;." in x
+
+
+def test_every_fifth_line_of_verse_has_its_number_and_prose_has_none():
+    def numbers(work):
+        d = epub.assemble(epub.TEXTS / work)
+        m = yaml.safe_load((epub.TEXTS / work / "manifest.yaml").read_text())
+        return re.findall(r'<span class="num">(\d+)</span>', "".join(x for *_, x in epub.render(work, d, m, epub.choose_translation(d), d["schemes"][0])))
+    assert numbers("beowulf") == [str(n) for n in range(5, 3185, 5)]
+    assert numbers("sophocles-antigone")[:3] == ["5", "10", "15"] and numbers("sophocles-antigone")[-1] == "1350"
+    assert numbers("epictetus-enchiridion") == []

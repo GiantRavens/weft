@@ -1,0 +1,57 @@
+run:
+  weft: 0.1.0
+  book: 15
+  lines: 1-746
+counts:
+  lines: 746
+  tokens: 5328
+failures:
+  metre-no-fit: 1
+  morph-empty-declinable: 5
+  tb-line-borrow: 1
+metre_licences:
+  metre-synizesis-assumed: 9
+  metre-dichronon-long: 24
+  metre-lengthening-final-consonant: 17
+  metre-lengthening: 4
+  metre-lengthening-before-liquid: 6
+  metre-internal-correption: 3
+quantity_sources:
+  unmarked: 2343
+  none-needed: 2627
+  table: 48
+  lexicon: 310
+phrase_links:
+  enclitic: 234
+  elision: 475
+  correption: 214
+  proclitic: 135
+samples:
+  metre-no-fit:
+  - 15.18 ἦ οὐ μέμνῃ ὅτε τʼ ἐκρέμω ὑψόθεν, ἐκ δὲ ποδοῖιν
+  morph-empty-declinable:
+  - 15.19 δύω (m--------)
+  - 15.187 τρεῖς (m--------)
+  - 15.324 δύω (m--------)
+  - 15.680 πίσυρας (m--------)
+  - 15.746 δώδεκα (m--------)
+  tb-line-borrow:
+  - 15.98 3 word(s) from line 99
+failure_rate:
+  metre-no-fit: 0.0
+  morph-empty-declinable: 0.001
+  tb-line-borrow: 0.0
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked in the spelling; the two quantity tables cover the words they list (long by LSJ and confirmed by the metre), others take the lengths LSJ gives for their lemma (conf 0.8),
+  and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form and elision-mark differences
+- both translations are prose paragraphs; spans follow sentences, or clauses where a long sentence covers many lines (one span still covers the whole proem, 1.1-7, and the longest later spans run to seven
+  or eight lines)
+- the editor's accentuation of Πηληϊάδεω and the synizesis of -εω are not modeled by the sound layer
+- 'treebank tags are empty for Ἄϊδι (1.3), τίς (1.8) and δύω (1.16): morph-empty-declinable 3; Ἄϊδι and τίς are filled in curated/, δύω is left as the indeclinable Homeric numeral'
+- meter for 1.8-52 is the hexameter scanner's output (weft.greek.scan_hexameter), checked by hand and stored in curated/; for 1.53-611 it is the scanner's output, read by hand only where the scanner found
+  no fit (1.277, synecphonesis) or two (1.583)
+- the AGDT parse of 1.53-611 was read token by token and 136 tokens corrected in curated/ (οὐδέ and οὔτε, which the treebank splits, given the whole word's parse; the directional -δε, which it reads as
+  the particle δέ; lemma, degree and voice slips)
+- the treebank cites a few words to the neighboring line at 1.154-155 and 1.526-527; the draft moves them back (tb-line-borrow)
