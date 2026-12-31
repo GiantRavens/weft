@@ -9,6 +9,63 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Iliad book 13, the battle at the ships
+
+The Iliad now has book 13, all 837 lines, on its own page. The Trojans have broken through the wall of the Greek camp, and Zeus looks away
+to the north. The sea god Poseidon sees his chance. He drives over the waves to the ships and goes among the Greeks in the shape of men
+they know, to give them heart. The gray-haired Idomeneus, king of Crete, has his great day in the fighting, and Aeneas and Hector meet it from
+the other side. No one wins. With book 12, published on the same day,
+books 1 to 13 can now be read without a gap.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf
+and Myers of 1883 stand under the lines. One hundred and sixteen notes explain what a first reading trips on. Can Troy be seen from the mountain of
+Samothrace? How does Ajax know that he has talked with a god? How can a father walk in tears behind his dead son, when he was killed
+himself in book 5? A note that states a fact from outside the passage names its source.
+
+Three lines (255, 731 and 749) are missing from some good manuscripts, and Lang, Leaf and Myers print them in square brackets. The edition we follow
+prints them without a mark, and each has a note.
+
+The picture is a piece of a painted clay tablet, given to Poseidon near Corinth in the sixth century BC and now in Berlin. It shows the god in his chariot, with his name
+written beside him.
+
+We compared both translation files with scans of the printed books. No passage was missing. Fifteen small slips are mended from page
+images, seven in Butler and eight in Lang, Leaf and Myers.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 367 of the 5,904 readings in this book corrected or supplied and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Iliad, choose Book 13, and go to line 17 for Poseidon's ride over the sea, line 126 for the
+wall of shields, line 276 for the brave man and the coward in ambush, or line 795 for the storm.
+
+### One dictionary form for an epithet of the earth
+
+The word poulyboteira, "feeding many", stood under two dictionary forms in the Iliad and the Odyssey. It now has one, polyboteira, in all
+the places where it comes.
+
+### The whole of Iliad book 12, the battle at the wall
+
+The Iliad now has book 12, all 471 lines, on its own page. The Trojans leave their chariots at the ditch and attack the wall that the
+Greeks have built around their ships. An eagle drops a snake among them, and Polydamas reads it as a warning. Hector will not turn back: one
+omen is best, he says, to fight for your country. The Lycian king Sarpedon tells his friend Glaucus why the two of them have to fight in front, and
+tears down a piece of the wall. At the end Hector breaks the gate with a stone.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1898 and the one by Lang, Leaf
+and Myers of 1883 stand under the lines. Sixty-four notes explain what a first reading trips on. Why does the poet tell how the wall was washed away
+after the war? How many gates did the camp have? Which British minister recited Sarpedon's speech a few days before he died? A note
+that states a fact from outside the passage names its source.
+
+Ancient scholars rejected lines 175 to 181 and line 450. The edition we follow prints them without a mark, and a note at each place says who
+rejected them and why.
+
+The picture is an engraving of 1710 from the workshop of Bernard Picart. Hector carries the stone toward the gate while his men climb the wall.
+
+We compared both translation files with scans of the printed books. No passage was missing. Eight small slips are mended from page
+images, seven in Butler and one in Lang, Leaf and Myers.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 185 of the 3,301 readings in this book corrected or supplied and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Iliad, choose Book 12, and go to line 200 for the eagle, line 243 for Hector's answer, line
+278 for the snowfall, or line 310 for the speech of Sarpedon.
+
 ### The whole of Iliad book 11, the day the best Greeks are wounded
 
 The Iliad now has book 11, all 847 lines, on its own page. Agamemnon arms and drives the Trojans back to their city, until a spear

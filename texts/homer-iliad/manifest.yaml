@@ -9,9 +9,9 @@ urn: urn:cts:greekLit:tlg0012.tlg001
 unit: line
 written: {year: -725, display: "750–700 BC", label: "composed about 750–700 BC, probably a generation before the Odyssey"}
 status: phase-0
-extent: {is: section, of: "books 1 to 11 and 16 to 24, whole: 13,112 of the poem's 15,693 lines; the Iliad has 24 books"}
+extent: {is: section, of: "books 1 to 13 and 16 to 24, whole: 14,420 of the poem's 15,693 lines; the Iliad has 24 books"}
 # the books built: the first under pilot, each further one under also; `weft draft homer-iliad` drafts them all
-pilot: {book: 1, first: 1, last: 611, also: [{book: 2, first: 1, last: 877}, {book: 3, first: 1, last: 461}, {book: 4, first: 1, last: 544}, {book: 5, first: 1, last: 909}, {book: 6, first: 1, last: 529}, {book: 7, first: 1, last: 482}, {book: 8, first: 1, last: 565}, {book: 9, first: 1, last: 713}, {book: 10, first: 1, last: 579}, {book: 11, first: 1, last: 848}, {book: 16, first: 1, last: 867}, {book: 17, first: 1, last: 761}, {book: 18, first: 1, last: 617}, {book: 19, first: 1, last: 424}, {book: 20, first: 1, last: 503}, {book: 21, first: 1, last: 611}, {book: 22, first: 1, last: 515}, {book: 23, first: 1, last: 897}, {book: 24, first: 1, last: 804}]}
+pilot: {book: 1, first: 1, last: 611, also: [{book: 2, first: 1, last: 877}, {book: 3, first: 1, last: 461}, {book: 4, first: 1, last: 544}, {book: 5, first: 1, last: 909}, {book: 6, first: 1, last: 529}, {book: 7, first: 1, last: 482}, {book: 8, first: 1, last: 565}, {book: 9, first: 1, last: 713}, {book: 10, first: 1, last: 579}, {book: 11, first: 1, last: 848}, {book: 12, first: 1, last: 471}, {book: 13, first: 1, last: 837}, {book: 16, first: 1, last: 867}, {book: 17, first: 1, last: 761}, {book: 18, first: 1, last: 617}, {book: 19, first: 1, last: 424}, {book: 20, first: 1, last: 503}, {book: 21, first: 1, last: 611}, {book: 22, first: 1, last: 515}, {book: 23, first: 1, last: 897}, {book: 24, first: 1, last: 804}]}
 pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
 - {label: "Book 1", first: '1', last: '1'}
 - {label: "Book 2", first: 2, last: 2, number: 2}
@@ -24,6 +24,8 @@ pages:                           # one page per book; a section is a book, named
 - {label: "Book 9", first: '9', last: '9', number: 9}
 - {label: "Book 10", first: '10', last: '10', number: 10}
 - {label: "Book 11", first: '11', last: '11', number: 11}
+- {label: "Book 12", first: '12', last: '12', number: 12}
+- {label: "Book 13", first: '13', last: '13', number: 13}
 - {label: "Book 16", first: '16', last: '16', number: 16}
 - {label: "Book 17", first: '17', last: '17', number: 17}
 - {label: "Book 18", first: '18', last: '18', number: 18}
@@ -79,7 +81,7 @@ translations:
     file: sources/lang-leaf-myers1883.txt
     url: https://www.gutenberg.org/cache/epub/3059/pg3059.txt
     sha256: b3053a57e162b79a0a418ef8bf8f6b8796a834acc668832f38cda804e92ac2a2
-sources_extra:                   # the printed books, read where the files above are damaged in books 2, 3, 4, 5, 7, 8, 10, 11, 16 to 21 and 23 (see the comments on those books)
+sources_extra:                   # the printed books, read where the files above are damaged in books 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 16 to 21 and 23 (see the comments on those books)
 - id: butler1898-scan
   name: The Iliad of Homer Rendered into English Prose (Butler, first edition, 1898), scan text, Internet Archive
   file: sources/butler1898-scan.txt
@@ -171,6 +173,25 @@ sound_confidence: medium
 # of 34 words are in grc_quantities_iliad.yaml, keyed by form where no other published book has the form and by word id elsewhere. The pinned Butler
 # file is mended in six places from page images of the 1898 first edition and the pinned Lang, Leaf and Myers file in five from
 # page images of the 1911 printing. The heads of the two sense/ files for book 11 list them.
+# Book 12, likewise as comments. The text matches the pinned source, with no gap in the line numbers. Ancient critics rejected 12.175-180 or 181
+# and 12.450, and Lang, Leaf and Myers print 12.175-181 in square brackets; the pinned edition prints all of them without a mark, and notes on 12.175 and
+# 12.450 tell the reader. The draft reports morph-empty-declinable 14 and nothing else. curated/book12.yaml corrects
+# or supplies 185 of the 3,301 parses; no scansion had to be ruled on. The vowel lengths of 11 words are in grc_quantities_iliad.yaml, keyed by form where no
+# other published book has the form and by word id elsewhere. The pinned Butler file is mended in seven places from page images of the 1898 first
+# edition, and the pinned Lang, Leaf and Myers file in one from a page image of the 1911 printing. In each of the seven the Shrewsbury edition of 1925
+# (archive.org, dli.ernet.235354, read in its scan text) agrees with the first edition against the file. At 12.438 the file has words that
+# the first edition lacks, and here they are kept: Hector is first "to spring towards the wall"; the first edition has "to leap within the wall", which
+# is changed in ink to the other wording in the scanned copy, and the edition of 1925 prints it so. The heads of the two sense/ files for book 12 list the mended places.
+# Book 13, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The draft reports
+# morph-empty-declinable 19, form-mismatch 1 (13.60, where the treebank has κεκόπων for κεκοπώς) and
+# metre-no-fit 1 (13.777). curated/book13.yaml corrects or supplies 367 of the 5,904 parses and rules on three
+# scansions: 13.175, where the scanner offers two readings; 13.639, where it runs together the εα of ἔασιν; and 13.777, where ἐπεὶ and the first
+# syllable of οὐδʼ are one. The vowel lengths of 19 words are in grc_quantities_iliad.yaml, keyed by form where no other published book
+# has the form and by word id elsewhere. Four slips in the printing of the pinned edition are kept on the page and read by the sense: a stop after ἑόν (13.513),
+# τροίην with a small letter (13.645), a full stop after γναθμοῖο (13.671) and οἶος for οἰός (13.716). Lang, Leaf and Myers print 13.255, 13.731 and
+# 13.749 in square brackets, because some good manuscripts leave them out; the pinned edition prints them without a mark, and notes there tell the reader. The pinned
+# Butler file is mended in seven places from page images of the 1898 first edition and the pinned Lang, Leaf and Myers file in eight from
+# page images of the 1911 printing. The heads of the two sense/ files for book 13 list them.
 # Book 16, likewise as comments. The text matches the pinned source, with no gap in the line numbers. The draft reports
 # morph-empty-declinable 12, form-mismatch 1 and tb-line-borrow 1. curated/book16.yaml corrects 274 of the 6,096 parses and
 # rules on three scansions: 16.265, and 16.60 and 16.98, where the scanner runs together the εα of ἐάσομεν and ἔασι.
