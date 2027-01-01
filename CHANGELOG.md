@@ -9,6 +9,105 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The Odyssey is complete, and with it both poems of Homer
+
+All 24 books of the Odyssey are now in the library: 12,107 lines and 87,193 words, from the young Telemachus and the suitors in his house to the
+peace on Ithaca. Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one
+by Butcher and Lang of 1879 stand under the Greek, and 1,618 notes explain what a first reading trips on. With the Iliad, which was
+completed on 31 December 2026, a reader can now go through the whole of both poems word by word.
+
+The whole Odyssey can also be downloaded as one EPUB book for an e-reader, with Butler's translation, the notes, and a line number at every
+fifth line. Open the Odyssey's page or the front page of the library and choose its EPUB link.
+
+The edition we follow leaves out three of the numbered lines: 10.456, 16.101 and 23.49.
+
+The annotation is a draft. It was made by one model pass and checked by an independent reviewer pass, book by book, and no person has yet
+read the whole of it. Corrections from readers of Greek are welcome.
+
+### The whole of Odyssey book 4, at the house of Helen
+
+The Odyssey now has book 4, all 847 lines, on its own page. It is the longest book of the poem. Telemachus is looking for news of his father Odysseus, who sailed to war twenty years
+ago. He comes to Sparta, to the house of Menelaus and of Helen, for whom the war was fought. She knows at once whose son he is. Over supper the two of them tell what they remember of
+Odysseus at Troy, and the next day Menelaus tells how he caught Proteus, a god of the sea who can turn into a lion, water or a tree, and learned from him that Odysseus is alive. At home
+in Ithaca, meanwhile, the men who want to marry Penelope find out that her son has gone, and they sail to kill him on his way back.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of
+1879 stand under the lines. Ninety-six notes explain what a first reading trips on. What was the drug that Helen put in the wine? Why does each of the two, wife and husband, tell a different story about her?
+How far is the island of Pharos from Egypt? Who goes to the Elysian plain? A note that states a fact from outside the passage names its source.
+
+The picture is a painting of 1795 by Jean-Jacques Lagrenée, now in the Hermitage Museum: Helen points at Telemachus, who hides his tears behind his cloak.
+
+We compared both translation files with scans of the printed books. No passage was missing, and thirty small slips are mended, twelve in Butler's
+and eighteen in Butcher and Lang's.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 404 of its 6,107 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 4, and go to line 120 for Helen, line 220 for the drug, line 271 for the wooden horse,
+line 384 for Proteus, or line 561 for the Elysian plain.
+
+### Odyssey book 1, read again
+
+Book 1 of the Odyssey was the first book made for this library, before the way of working had settled. It has now been read again from line 11 to the end, every word, note and line
+of translation, and brought into step with the later books. A reader who goes on from book 1 to book 2 now meets the same English for the same Greek.
+
+Of the 3,101 words after the opening ten lines, 219 changed: 173 have a better gloss, and 52 have a corrected dictionary form or grammar (some have both). Most of the changes are of a few
+kinds. Words that read "if would you hear" now read "if may you hear". A verb no longer says "they" when the line has already named who acts. The word for "his own" now has the
+same dictionary entry as in every other book. Lines and phrases that Homer repeats now read alike: what escapes the barrier of the teeth is a fence here too, not a bulwark. A few
+glosses had missed the sense. In line 411 the visitor did not wait "to know" his hosts, where we had "to be known".
+
+Fourteen of the twenty notes after the opening are reworded. Ilus refuses Odysseus the arrow poison because he stands in awe of the gods, not because he fears their anger, and the woman who pours the
+water is a handmaid, not a maid. Two places where Butler's English stood beside the wrong lines are joined to the right ones, and a slip in Butcher and Lang, "they beauteous eyes",
+is mended to "thy". In books 5 and 11 twelve notes no longer stop to say what else this library holds.
+
+The opening ten lines were checked earlier and are unchanged. One model pass read the book and another, independent pass read every correction; no person has yet read
+it through. To try it, open the Odyssey and go to line 64 for the fence of the teeth or line 259 for the poison.
+
+### The whole of Odyssey book 3, Telemachus visits Nestor
+
+The Odyssey now has book 3, all 497 lines, on its own page. Telemachus is about twenty years old. His father Odysseus went to the war at Troy and never came back. The goddess Athena goes with
+the young man, looking like an old friend of the family, and at sunrise they land at Pylos. King Nestor is on the beach with thousands of his people, giving bulls to the god Poseidon. He fought at Troy beside Odysseus,
+and he tells what he knows: how the Greeks quarreled on the way home, and how Agamemnon was murdered when he got there. He does not know where Odysseus is.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of
+1879 stand under the lines. Sixty-one notes explain what a first reading trips on. Why did three towns claim to be Nestor's Pylos? Why does the goddess pray to another god? Who was left to guard
+Agamemnon's wife, and what happened to him? What are the steps of a great sacrifice? A note that states a fact from outside the passage names its source.
+
+Our glosses and notes say slave where the Greek does. Butler says maids, and Butcher and Lang say handmaids.
+
+The picture is a drawing by Jean-Jacques-François Le Barbier from about 1780: Athena flies away as a bird, and Nestor stretches out his arms after her.
+
+We compared both translation files with scans of the printed books. No passage was missing, and eight small slips are mended, five in Butler's
+and three in Butcher and Lang's. One was a lost word: Nestor asks whether he has "so few cloaks and rugs" that he cannot put up a guest, and the file had "so few cloaks and".
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 344 of its 3,584 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 3, and go to line 48 for a famous line about gods and men, line 267 for the singer on the island, line 371 for the bird,
+or line 430 for the sacrifice.
+
+### The whole of Odyssey book 2, the son asks for help
+
+The Odyssey now has book 2, all 434 lines, on its own page. Odysseus has been away for nearly twenty years, and a crowd of men who want to marry his wife Penelope are
+eating up his property. His son Telemachus, who has just grown up, calls the people of Ithaca together and asks for help. Two old friends of the family speak up for him, but the
+meeting breaks up and nothing is done. So he leaves in the night to look for news of his father. The goddess Athena finds him a ship and sails with him, and in the house
+only his old nurse knows.
+
+This is also where the poem first tells the story of Penelope's web: she said that she would marry when her weaving was done, and every night she
+undid what she had woven in the day.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of
+1879 stand under the lines. Sixty-two notes explain what a first reading trips on. Why does a speaker hold a staff? What does it mean when two eagles fight over a
+crowd? Who has to pay whom when a woman marries? Why does he keep the journey secret from his mother? A note that states a fact from outside the passage names its source.
+
+The picture is a wall painting of about 1509 by Pinturicchio, now in the National Gallery in London: Penelope sits at her loom and the suitors crowd in.
+
+We compared both translation files with scans of the printed books. No passage was missing, and fourteen small slips are mended, ten in Butler's
+and four in Butcher and Lang's.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 290 of its 3,183 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 2, and go to line 40 for his speech, line 94 for the web, line 146 for the eagles, or
+line 416 for the ship.
+
 ### The whole of Odyssey book 18, the two beggars
 
 The Odyssey now has book 18, all 428 lines, on its own page, and with book 17, published on the same day, books 5 to 24 can be read without a gap to the end of the poem. Odysseus sits in his own hall, dressed as an old

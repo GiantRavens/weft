@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import pickle
 import re
 from pathlib import Path
 
@@ -21,10 +22,25 @@ RTL = {"hbo", "arc", "fa"}
 LANG_NAMES = {"enm": "Middle English", "grc": "Ancient Greek", "lat": "Latin", "non": "Old Norse", "ang": "Old English", "hbo": "Biblical Hebrew", "arc": "Biblical Aramaic", "lzh": "Classical Chinese", "runic": "Runic Norse", "ja": "Early modern Japanese", "san": "Vedic Sanskrit", "akk": "Akkadian", "fa": "Classical Persian", "ta": "Old Tamil", "it": "Renaissance Italian", "fr": "Middle French", "es": "Early Modern Spanish", "nl": "Early Modern Dutch", "fro": "Old French", "de": "German", "egy": "Old Egyptian", "sux": "Sumerian", "orv": "Old East Slavic", "xng": "Middle Mongolian", "cop": "Sahidic Coptic", "sw": "Swahili", "qya": "Quenya", "sjn": "Sindarin", "pt": "Portuguese", "eo": "Esperanto", "chr": "Cherokee", "sga": "Old Irish", "wlm": "Middle Welsh", "pra": "Ashokan Prakrit"}
 
 
+_PARSED: dict[Path, tuple[int, int, bytes]] = {}
+
+
+def load_yaml(p: Path):
+    """The file's data, parsed once in a process: a work of 24 books is read again by every page, test and index that asks for it,
+    and parsing is nearly all the cost. Kept pickled, so each caller gets a copy of its own to change; a file that has changed on
+    disk (time or size) is parsed again."""
+    st = p.stat(); key = p.resolve(); got = _PARSED.get(key)
+    if got is None or got[:2] != (st.st_mtime_ns, st.st_size):
+        data = yaml.safe_load(p.read_text())
+        _PARSED[key] = (st.st_mtime_ns, st.st_size, pickle.dumps(data, pickle.HIGHEST_PROTOCOL))
+        return data
+    return pickle.loads(got[2])
+
+
 def _load_yaml_dir(d: Path) -> list[tuple[Path, object]]:
     if not d.is_dir():
         return []
-    return [(p, yaml.safe_load(p.read_text())) for p in sorted(d.glob("*.yaml")) if not p.name.endswith(".run.yaml")]
+    return [(p, load_yaml(p)) for p in sorted(d.glob("*.yaml")) if not p.name.endswith(".run.yaml")]
 
 
 def inside(repo: Path, rel: str, what: str) -> Path:

@@ -105,3 +105,16 @@ def test_a_photograph_keeps_its_own_license():
     assert photo_license("Public domain", ["CC-BY-SA-3.0-migrated"]) == "CC BY-SA 3.0"
     assert photo_license("Public domain", ["PD-old-100"]) == "Public domain"
     assert photo_license("CC BY-SA 4.0", ["CC-BY-SA-3.0"]) == "CC BY-SA 4.0"
+
+
+def test_a_data_file_is_parsed_once_but_never_read_stale(tmp_path):
+    """The build keeps what it has parsed: a caller may change its copy without changing the next one's, and a file written again is read again."""
+    from weft import build
+    f = tmp_path / "a.yaml"
+    f.write_text("lines: [1, 2]\n")
+    first = build.load_yaml(f)
+    first["lines"].append(3)
+    assert build.load_yaml(f) == {"lines": [1, 2]}
+    f.write_text("lines: [1, 2, 9]\n")
+    assert build.load_yaml(f) == {"lines": [1, 2, 9]}
+

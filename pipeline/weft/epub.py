@@ -43,6 +43,7 @@ SPEC = {
     "marcus-meditations": dict(crop=(0.12, 0.10, 0.88, 0.56), focus=(0.5, 0.45), title=S("Τὰ|the-things", "εἰς|to", "ἑαυτόν|himself"), author="MARCUS AURELIUS", extent="All twelve books"),
     "snorri-gylfaginning": dict(title=S("Gylfaginning|the-beguiling-of-Gylfi"), author="SNORRI STURLUSON", extent="All 54 chapters"),
     "homer-iliad": dict(focus=(0.5, 0.78), title=S("Ἰλιάς|the-poem-of-Ilion"), author="HOMER", extent="All 24 books"),
+    "homer-odyssey": dict(title=S("Ὀδύσσεια|the-poem-of-Odysseus"), author="HOMER", extent="All 24 books"),
     "beowulf": dict(title=S("Bēowulf|Beowulf"), author="ANONYMOUS  ·  OLD ENGLISH", extent="The whole poem"),
     "ragnars-saga": dict(title=S("Ragnars|Ragnar's", "saga|saga", "loðbrókar|of-hairy-breeches"), author="ANONYMOUS  ·  ICELAND, 13TH CENTURY", extent="All 20 chapters"),
     "sunzi-art-of-war": dict(crop=(0.0, 0.18, 1.0, 0.92), title=S("孫|Sun", "子|master", "兵|war", "法|method"), author="SUNZI", extent="All 13 chapters"),

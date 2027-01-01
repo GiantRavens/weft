@@ -1,0 +1,69 @@
+run:
+  weft: 0.1.0
+  book: 2
+  lines: 1-434
+counts:
+  lines: 434
+  tokens: 3183
+failures:
+  morph-empty-declinable: 24
+  form-mismatch: 6
+  tb-line-borrow: 2
+  metre-no-fit: 1
+  count-mismatch: 1
+  no-treebank-word: 9
+metre_licences:
+  metre-lengthening-before-liquid: 1
+  metre-lengthening-final-consonant: 8
+  metre-dichronon-long: 8
+  metre-synizesis-assumed: 4
+quantity_sources:
+  none-needed: 1657
+  unmarked: 1357
+  lexicon: 155
+  table: 14
+phrase_links:
+  elision: 324
+  proclitic: 107
+  enclitic: 185
+  correption: 178
+samples:
+  morph-empty-declinable:
+  - 2.11 δύω (m--------)
+  - 2.21 τρεῖς (m--------)
+  - 2.21 οἱ (l--------)
+  - 2.22 δύο (m--------)
+  - 2.51 τῶν (l--------)
+  form-mismatch:
+  - 2.226 καί|καὶ
+  - 2.248 μενοινήσειʼ|μενοινήσεἰ
+  - 2.263 καί|καὶ
+  - 2.347 Εὐρύκλειʼ|Εὐρύκλεἰ
+  - 2.358 ὑπερῷʼ|ὑπερῷ̓
+  tb-line-borrow:
+  - 2.278 3 word(s) from line 279
+  - 2.282 3 word(s) from line 283
+  metre-no-fit:
+  - 2.312 ἦ οὐχ ἅλις ὡς τὸ πάροιθεν ἐκείρετε πολλὰ καὶ ἐσθλὰ
+  count-mismatch:
+  - 2.434 9vs0
+  no-treebank-word:
+  - 2.434 παννυχίη
+  - 2.434 μέν
+  - 2.434 ῥʼ
+  - 2.434 ἥ
+  - 2.434 γε
+failure_rate:
+  morph-empty-declinable: 0.008
+  form-mismatch: 0.002
+  tb-line-borrow: 0.001
+  metre-no-fit: 0.0
+  count-mismatch: 0.0
+  no-treebank-word: 0.003
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology

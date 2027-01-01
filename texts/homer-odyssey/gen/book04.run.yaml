@@ -1,0 +1,72 @@
+run:
+  weft: 0.1.0
+  book: 4
+  lines: 1-847
+counts:
+  lines: 847
+  tokens: 6107
+failures:
+  morph-empty-declinable: 24
+  count-mismatch: 6
+  no-treebank-word: 46
+  form-mismatch: 16
+  metre-no-fit: 3
+metre_licences:
+  metre-lengthening-final-consonant: 29
+  metre-lengthening: 2
+  metre-synizesis-assumed: 18
+  metre-lengthening-before-liquid: 4
+  metre-position-ignored: 3
+  metre-dichronon-long: 22
+quantity_sources:
+  none-needed: 3101
+  unmarked: 2690
+  lexicon: 297
+  table: 19
+phrase_links:
+  elision: 573
+  proclitic: 205
+  correption: 278
+  enclitic: 361
+samples:
+  morph-empty-declinable:
+  - 4.27 δύω (m--------)
+  - 4.32 τὸ (l--------)
+  - 4.71 τῷ (l--------)
+  - 4.111 ὁ (l--------)
+  - 4.128 δύʼ (m--------)
+  count-mismatch:
+  - 4.75 8vs14
+  - 4.77 6vs10
+  - 4.78 10vs8
+  - 4.79 8vs0
+  - 4.616 7vs6
+  no-treebank-word:
+  - 4.75 ὅσσα
+  - 4.75 τάδʼ
+  - 4.75 ἄσπετα
+  - 4.75 πολλά
+  - 4.75 σέβας
+  form-mismatch:
+  - 4.76 τοῦ|καί
+  - 4.76 δʼ|σφεας
+  - 4.76 ἀγορεύοντος|φωνήσας
+  - 4.76 ξύνετο|ἔπεα
+  - 4.76 ξανθὸς|πτερόεντα
+  metre-no-fit:
+  - 4.165 ἐν μεγάροις, ᾧ μὴ ἄλλοι ἀοσσητῆρες ἔωσιν,
+  - 4.352 ἔσχον, ἐπεὶ οὔ σφιν ἔρεξα τεληέσσας ἑκατόμβας.
+  - 4.682 ἦ εἰπέμεναι δμῳῇσιν Ὀδυσσῆος θείοιο
+failure_rate:
+  morph-empty-declinable: 0.004
+  count-mismatch: 0.001
+  no-treebank-word: 0.008
+  form-mismatch: 0.003
+  metre-no-fit: 0.0
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology
