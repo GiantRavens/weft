@@ -9,6 +9,31 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### German words that had the wrong sound
+
+About twenty German words had a wrong vowel length or a wrong ch in the sound row, and now have the right one. They include machen, Mädchen, natürlich, solche, Energie, Prinzip and Relativität.
+The corrections are in Einstein's paper of 1905, Luther's Bible, the Communist Manifesto and the Magic Flute. The list of German words was made by hand, and we found these while preparing Kafka;
+the rest of the list is still to be compared with a dictionary. To see one, open `einstein-1905-energieinhalt` and look at Energie.
+
+### Kafka's first book, whole
+
+Franz Kafka's first book, Betrachtung, is in the library, whole: eighteen short pieces, in the German of 1912, word by word. The shortest has 41 words. They are about children on a country
+road at night, a merchant in the lift of his house, a passenger on a tram, and a wish to be an Indian. You need no German: each of the 5,868 words has its sound, its meaning, its dictionary form
+and its grammar, with an English sentence under each German one. The book is on three pages.
+
+The German is that of the first printing, 800 copies made in Leipzig in November 1912. We compared the online transcription with a scan of the copy at Yale and undid three small changes that
+it had made. We found no English translation of these pieces from before 1932, so we made our own, from the German alone. Kafka's long sentences are left whole. One of them has 228 words, and
+the main clause comes only after the first 195.
+
+The sound is new on this site: educated German of Prague about 1912, after a description of Prague speech printed in 1893 and one of Austrian speech from 1904. Tag ends in a k, sie begins with a
+plain s, and the e at the end of Gasse is a full vowel. How much of this an educated reader kept is not certain. Today's standard German is the second choice.
+
+Eighty-two notes are written for a first reader. What does the title mean? Which words mislead, because they are Austrian? Which pieces are older than the book? What did Kafka cut, and which sentence
+did he want to take out that was printed all the same?
+
+The annotation and the English are drafts. One model pass made them, and another, independent pass checked every word; no person has yet read them through. To try it, open `kafka-betrachtung` and
+begin with piece 16, which is one sentence long.
+
 ### Cavafy's Ithaka, the first poem in Modern Greek
 
 The library now has a poem that answers the Odyssey. C. P. Cavafy, a Greek of Alexandria in Egypt, printed "Ithaka" in 1911. It speaks to someone who is about to

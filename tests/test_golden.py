@@ -3983,6 +3983,32 @@ def test_rashomon_text_ending_and_tokyo_1915():
     assert japanese.phonemize("ながい", "tokyo-1915")["ipa"] == "na.ŋa.i"
 
 
+def test_kafka_betrachtung_whole_and_prague_1912():
+    """Kafka's first book is whole, in the text of the first printing; the Prague sound of about 1912 has a stop for g at the end
+    of a syllable, a voiceless s at the start of a word and no murmured vowel, and leaves the other German schemes as they were."""
+    from weft import german
+    r = check.run(REPO, "kafka-betrachtung")
+    assert r["ok"], r["problems"]
+    d = REPO / "texts" / "kafka-betrachtung"
+    g = yaml.safe_load((d / "gen" / "sections.yaml").read_text())
+    text = {l["id"]: l["text"] for l in g["lines"]}
+    assert len(text) == 436 and sum(len(l["tokens"]) for l in g["lines"]) == 5868
+    assert {i.split(".")[1] for i in text} == {str(n) for n in range(19)}                  # the title page and eighteen pieces
+    assert text["kb.16.3"] == "denn es gab keine Sporen, bis man die Zügel wegwarf, denn es gab keine Zügel,"
+    assert text["kb.5.2"] == "„Ich weiß nicht“, rief ich ohne Klang „ich weiß ja nicht."       # no comma after Klang, as printed
+    assert text["kb.1.30"].endswith("wenn Du nicht mitwillst“. —")
+    assert sum(1 for l in g["lines"] if l.get("ref")) > 80                                  # the printed pages
+    # the sentence of 228 words has one English sentence under its last line
+    spans = yaml.safe_load((d / "sense" / "weft-editorial.yaml").read_text())["spans"]
+    walk = next(s for s in spans if s["lines"] == ["kb.3.2", "kb.3.12"])
+    assert walk["text"].count(".") == 1
+    say = lambda w, scheme: german.word_ipa(w, scheme)[0]
+    for w, prague, north in (("wenig", "ˈveː.nɪk", "ˈveː.nɪç"), ("Tag", "ˈtaːk", "ˈtaːx"), ("sie", "siː", "ziː"), ("Hause", "ˈhaʊ.zɛ", "ˈhaʊ.zə"),
+                             ("leben", "ˈleː.bm\u0329", "ˈleː.bən"), ("Abend", "ˈaː.bn\u0329t", "ˈaː.bənt"), ("kommen", "ˈkɔ.mɛn", "ˈkɔ.mən"),
+                             ("unser", "ˈʊn.zr\u0329", "ˈʊn.zər"), ("gesagt", "gɛ.ˈsaːkt", "gə.ˈzaːxt")):
+        assert (say(w, "prague1912"), say(w, "northern")) == (prague, north), w
+
+
 def test_japanese_particle_he_is_said_e():
     """The particle written へ, "to", is said e (ye in Edo about 1700), and fe only before the h row changed inside words."""
     from weft import japanese
@@ -4018,3 +4044,11 @@ def test_cavafy_ithaka_and_its_links_to_homer():
     names = {"od.1.18": "Ἰθάκην", "od.10.82": "Λαιστρυγονίην", "od.9.106": "Κυκλώπων", "od.1.20": "Ποσειδάωνος", "od.9.528": "Ποσείδαον", "od.15.415": "Φοίνικες", "od.13.272": "Φοίνικας",
              "od.14.288": "Φοῖνιξ", "od.15.460": "ἠλέκτροισιν", "od.18.296": "ἠλέκτροισιν", "od.14.286": "Αἰγυπτίους", "od.4.127": "Αἰγυπτίῃς", "od.9.27": "τρηχεῖʼ"}
     assert set(names) <= set(links) and [i for i, w in names.items() if w not in homer[i]] == []
+
+
+def test_german_vowel_lengths_that_were_wrong():
+    """Words whose vowel length or ch was wrong in the shared word list until January 2027; the rest of the list is still to be compared with a dictionary."""
+    from weft import german
+    for word, ipa in {"machen": "ˈmax.ən", "solche": "ˈzɔlç.ə", "werde": "ˈveːɐ.də", "natürlich": "na.ˈtyːɐ.lɪç", "Mädchen": "ˈmɛːt.çən",
+                      "Energie": "e.nɛʁ.ˈɡiː", "Prinzip": "pʁɪn.ˈtsiːp", "Tatsache": "ˈtaːt.zax.ə", "Relativität": "ʁe.la.ti.vi.ˈtɛːt"}.items():
+        assert german.word_ipa(word, "modern")[0].replace("g", "ɡ") == ipa

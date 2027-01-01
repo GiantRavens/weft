@@ -151,6 +151,7 @@ shows no invitation.
 | German | `german` | Kant, Nietzsche | northern (first), modern | medium |
 | | | Marx and Engels, Manifest (1848) | northern (first), modern | medium |
 | | | Einstein, inertia and energy content (1905) | northern (first), modern | medium |
+| | | Kafka, Betrachtung (1912) | prague1912 (first), modern | medium |
 | | | Schikaneder, Die Zauberflöte (1791) | northern (first), modern | medium |
 | | | Luther's Bible | ecg1545 (first), modern | medium |
 | Swahili | `swahili` | Steere, The Kites and the Crows | z1870 (first), modern | medium |
@@ -1434,6 +1435,9 @@ liaison exceptions (`nz`) and formal liaisons (`zf`) in the editions; the length
 - `ecg1545`, "East Central German of the 1540s, Wittenberg (approximate)", for Luther's Bible:
   new diphthongs, ie as long [iː], lenis p and t, bilabial w, final -e said. Computed from the
   1545 form of each word.
+- `prague1912`, "Prague, about 1912: educated German read aloud (approximate)", for Kafka's Betrachtung: g at the end of a syllable is
+  k, also in -ig (Tag, wenig); s at the start of a word or stem is voiceless; the vowel of an unstressed syllable is a full e, not a
+  murmur; in -er, -el, -en the r, l or n is the syllable; r is the tongue-tip r.
 - `modern`, "Modern Standard German" (Duden).
 
 **What it rests on.** For `northern`: Viëtor, *Die Aussprache des Schriftdeutschen* (1885); Siebs,
@@ -1443,8 +1447,17 @@ Frangk, *Orthographia* (1531); von Polenz, vol. 1; Besch, *Luther und die deutsc
 (module). Syllables and stress come from `pipeline/weft/data/de_lexicon.yaml`. Kant's Latin phrases
 are given in the German school pronunciation of Latin (manifest).
 
+For `prague1912`: Augustin Ritschel, *Das Prager Deutsch* (Phonetische Studien 6, 1893, pages 129 to 133, with texts in phonetic script), and
+Karl Luick, *Deutsche Lautlehre mit besonderer Berücksichtigung der Sprechweise Wiens und der österreichischen Alpenländer* (1904).
+Ritschel describes people born in Prague, and says that their consonants agree closely with those of Austria, which Luick describes.
+The northern scheme could not stand for this speech: its fricative in Tag and its voiced s in sie are what both authors say
+Austrians do not have. Theodor Siebs's stage norm also has the k in Tag, but the voiced s and -ig with ch. Ritschel adds that
+the upper circles kept close to the stage, and that anyone with schooling could read a sentence as correctly as a North German, so the
+features he gives to easy talk alone are left out.
+
 **Where it is weakest.** `northern`: postvocalic r and long ä (manifests); no description of either
-author's speech; regional features not modeled. `ecg1545`: the diphthong values, the extent of the
+author's speech; regional features not modeled. `prague1912`: how much of the local sound an
+educated reader kept, the ending -ig, which Luick finds wavering, and long ä. `ecg1545`: the diphthong values, the extent of the
 p/b and t/d merger, the value of w, and whether unrounding of ü and ö reached a reading of
 Scripture (manifest). Dauid with f is a judgment (manifest).
 

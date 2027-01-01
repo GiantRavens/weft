@@ -107,6 +107,32 @@ ecg1545   East Central German as spoken and read in Wittenberg in the 1540s (the
           Vowel length follows the modern word unless the old form says otherwise. There is no
           description of Luther's own speech specific enough to model.
 
+Kafka's Betrachtung (kafka-betrachtung, Leipzig 1912)
+---------------------------------------------------
+prague1912  Educated German of Prague about 1912, read aloud, approximate. The northern scheme cannot stand for it: the two
+          descriptions that fit the place say the opposite of its g and of its s. They are Augustin Ritschel, Das Prager
+          Deutsch (Phonetische Studien 6, 1893, pages 129 to 133, with texts in phonetic script), on the German of people
+          born in Prague; and Karl Luick, Deutsche Lautlehre mit besonderer Berücksichtigung der Sprechweise Wiens und der
+          österreichischen Alpenländer (1904), on the educated speech of Austria, with which Ritschel says the consonants of
+          Prague agree. The modern spelling in n is read by the rules of the northern scheme, with these changes:
+          - g at the end of a syllable is the stop [k] (Ritschel: tāk, vek; Luick, section 162), and so in the ending -ig
+            (Ritschel: lustik). Luick, section 163, finds -ig wavering between [k] and [ç]; the stage had [ç].
+          - s is voiceless at the start of a word or a stem (Ritschel: never voiced there; Luick, section 118). Inside a
+            word, between vowels, l, m, n, r, it is voiced (lesen, unser).
+          - r is the tongue-tip r everywhere. Ritschel: the uvular r is rare and is noticed.
+          - the vowel of an unstressed syllable is a full e, not a murmur (Gasse, gesagt). Ritschel hears an e that leans to
+            the open one, which is followed; Luick, section 143, calls the Austrian one close.
+          - in -er, -el, -en and -em the r, l, n or m makes the syllable alone, except that -en and -em keep their e after
+            m, n, ng (both authors) or a vowel (Ritschel's šmaiçelaien). After b and p the n is said m (Ritschel: lēbms, but ābnt).
+          Ritschel says that the upper circles kept close to the stage pronunciation, and that anyone with schooling could
+          read a sentence as correctly as a North German. So the features that he gives to easy talk and not to reading are
+          left out: b d g said as unaspirated p t k at the start of a word, ü ö eu said as i e ai. Also left out: that the ch
+          of ach and the ch of ich lie close together, that p and t have no breath after them, final ng as [ŋk] (Ritschel:
+          frīliŋk), and the two qualities of Austrian e (Luick, sections 138 to 141). Long ä is [ɛː] by the spelling, as in
+          the northern scheme; Ritschel writes täglich with a close e. No recording of Kafka exists. A letter of his (Meran,
+          10 April 1920) says that an Austrian general was not satisfied with the sound of his German; it does not say what
+          he heard.
+
 A ˌ before a syllable in the lexicon keeps its full vowel without the main stress (the second
 element of a compound: ˈsin.nen.ˌwelt); such syllables are not written in capitals.
 
@@ -124,6 +150,7 @@ n      the modern spelling of the same form, German capitalization kept (Mut, Ge
 src    the source's reading of this token where it differs from t: an OCR misreading, or a
        transcription that prints a space the edition does not (see line_checks)
 ipa    {scheme: ipa} override for this occurrence
+A lexicon entry in IPA (a loan) may give prague1912 too; without it the form is made from the northern one.
 
 Section field (edition.yaml): `check: {file, format}` names the source the section's lines are
 compared against, for sources that verify_in cannot read: `dta-tei` (a Deutsches Textarchiv TEI
@@ -151,6 +178,7 @@ ABBR = re.compile(r"^\w(\.\w)+\.$")          # u.s.w. keeps its points
 
 _LEX: dict | None = None
 NORTHLIKE = ("northern", "ecg1545")   # trilled r, fricative g at the end of a syllable
+TRILL = NORTHLIKE + ("prague1912",)   # the tongue-tip r in every position
 
 # monosyllables said without stress in running text; every other monosyllable is stressed
 UNSTRESSED = {"der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer",
@@ -239,7 +267,9 @@ def lex_entry(word: str) -> tuple[list[str], int | None, dict]:
     e = lexicon().get(k)
     over = {}
     if isinstance(e, dict):
-        over = {s: v for s, v in e.items() if s in ("northern", "modern", "ecg1545")}
+        over = {s: v for s, v in e.items() if s in ("northern", "modern", "ecg1545", "prague1912")}
+        if "northern" in over and "prague1912" not in over:      # a loan given in IPA: Prague's is made from the northern form
+            over["prague1912"] = prague_endings(re.sub(r"^(ˈ?)z", r"\1s", over["northern"]))
         e = e.get("syl")
     if isinstance(e, str):
         sylls = e.split(".")
@@ -294,7 +324,7 @@ def consonant(c: str, scheme: str, coda: bool, prev_v: str, nxt: str, morph_init
     if c == "s":
         return "s" if coda or nxt in ("", "C") else "z"
     if c == "r":
-        return "r" if scheme in NORTHLIKE else "ʁ"
+        return "r" if scheme in TRILL else "ʁ"
     m = {"sch": "ʃ", "tsch": "tʃ", "ck": "k", "tz": "ts", "z": "ts", "ph": "f", "th": "t", "qu": "kv",
          "ng": "ŋ", "pf": "pf", "dt": "t", "ß": "s", "ss": "s", "v": "f", "w": "v", "x": "ks",
          "j": "j", "-": "", "'": ""}
@@ -306,7 +336,7 @@ def consonant(c: str, scheme: str, coda: bool, prev_v: str, nxt: str, morph_init
 
 def syllable_ipa(syl: str, scheme: str, stressed: bool, first: bool, last: bool, prev_v: str,
                  prev_stressed: bool, prev_open: bool, nxt_onset: str, mono: bool = False,
-                 prev_long: bool = False) -> tuple[str, str]:
+                 prev_long: bool = False, prev_sonant: bool = False) -> tuple[str, str]:
     """IPA of one syllable, and its vowel grapheme (for ch and g in the next syllable)."""
     gs = graphemes(syl)
     vi = next((k for k, (_, t) in enumerate(gs) if t == "V"), None)
@@ -335,7 +365,10 @@ def syllable_ipa(syl: str, scheme: str, stressed: bool, first: bool, last: bool,
             out += "ʃ"; continue          # st, sp at the start of a morpheme
         if g == "r" and scheme == "modern":
             out += "ʁ"; continue
-        out += consonant(g, scheme, False, prev_v, "V" if nx == v else "C", k == 0)
+        c = consonant(g, scheme, False, prev_v, "V" if nx == v else "C", k == 0)
+        if c == "z" and g == "s" and scheme == "prague1912" and (first or stressed or not prev_sonant or not SUFFIX_S.match(syl)):
+            c = "s"                       # Prague: s is voiceless at the start of a word or stem, voiced only inside one
+        out += c
     nuc = nucleus(v, stressed, long_mark, bool(coda), first, coda_s, scheme)
     if nuc == "i" and not stressed and v == "i" and nxt_onset[:1] not in ("", "a", "e", "i", "o", "u", "ä", "ö", "ü"):
         nuc = "ɪ"                         # ruhigen, heiligen: lax, except before a vowel (Materie)
@@ -346,7 +379,7 @@ def syllable_ipa(syl: str, scheme: str, stressed: bool, first: bool, last: bool,
         if g == "n" and (nx in ("k", "ck") or (not nx and nxt_onset[:1] == "k")):
             cod += "ŋ"; continue
         if g == "r":
-            if scheme in NORTHLIKE:
+            if scheme in TRILL:
                 cod += "r"
             elif nuc == "ə":
                 out = out[:-1] + "ɐ"      # -er: one vocalized vowel
@@ -358,6 +391,8 @@ def syllable_ipa(syl: str, scheme: str, stressed: bool, first: bool, last: bool,
         if g == "g":
             if scheme == "modern":
                 cod += "ç" if (v == "i" and not stressed) else "k"
+            elif scheme == "prague1912":
+                cod += "k"                # a stop everywhere, in -ig too (Ritschel's tāk, lustik)
             else:
                 cod += "k" if k > 0 and coda[k - 1] in ("l", "r", "n") else ("x" if v in BACK_V else "ç")
             continue
@@ -393,7 +428,7 @@ def word_ipa(word: str, scheme: str) -> tuple[str, int, bool]:
         # a function word written without stress keeps the vowels of its citation form
         vst = st if st is not None else 0
         ip, v = syllable_ipa(s, scheme, i == vst or mono or i in sec, i == 0, i == len(sylls) - 1, prev_v, prev_stressed,
-                             prev_open, nxt, mono, prev_long)
+                             prev_open, nxt, mono, prev_long, i > 0 and sylls[i - 1].rstrip(":h")[-1:] in "aeiouäöüylmnr")
         # a doubled consonant letter (Mutter, hatten) is one consonant: said once, at the start
         # of the next syllable
         if nxt and (s[-1:] == nxt[:1] or (s[-1:] == "s" and nxt[:1] == "ß")) and s[-1:] not in "aeiouäöüy" and len(ip) > 1 and ip[-1] != "ɐ":
@@ -406,7 +441,32 @@ def word_ipa(word: str, scheme: str) -> tuple[str, int, bool]:
     ipa = ".".join(parts)
     if scheme == "ecg1545":
         ipa = ecg_lenis(ipa)
+    if scheme == "prague1912":
+        ipa = prague_endings(ipa)
     return ipa, len(sylls), k in lexicon()
+
+
+SUFFIX_S = re.compile(r"s(?:e(?:[rlnm]|s|st|t|nd|rn|ln|ns|rs|ls|lt|rt|nds)?|ig|isch|ung|i)(?:$|(?=[a-z]$))")
+
+
+def prague_endings(ipa: str) -> str:
+    """Prague German: the vowel of an unstressed syllable is a full open e, [ɛ] (Gasse, Besuch); in -er, -el,
+    -en and -em the r, l, n or m is the syllable, except that -en and -em keep their vowel after m, n, ng or a
+    vowel (kommen, einem, schauen). After b and p the n is said m (leben), but not
+    before t (Abend)."""
+    out: list[str] = []
+    for s in ipa.split("."):
+        if "ə" in s:
+            a, b = s.split("ə", 1)
+            last = (a.lstrip("ˈ") or (out[-1] if out else ""))[-1:]
+            if b[:1] == "l" or (b[:1] == "r" and last != "r"):
+                s = a + b[0] + "\u0329" + b[1:]
+            elif b[:1] in ("n", "m") and last and last not in "mnŋːaeiouɪʊɛɔœøʏy":
+                s = a + ("m" if last in "bp" and b[1:2] not in ("t", "d") else b[0]) + "\u0329" + b[1:]
+            else:
+                s = a + "ɛ" + b
+        out.append(s)
+    return ".".join(out)
 
 
 def ecg_lenis(ipa: str) -> str:
@@ -418,7 +478,7 @@ def ecg_lenis(ipa: str) -> str:
 
 
 # ---------------------------------------------------------------- IPA -> respelling
-RESPELL = [("aːɐ", "aa"), ("aɪ", "ai"), ("aʊ", "ow"), ("ɔʏ", "oy"), ("tʃ", "tch"), ("ts", "ts"), ("pf", "pf"),
+RESPELL = [("n\u0329", "'n"), ("m\u0329", "'m"), ("l\u0329", "'l"), ("r\u0329", "'r"), ("aːɐ", "aa"), ("aɪ", "ai"), ("aʊ", "ow"), ("ɔʏ", "oy"), ("tʃ", "tch"), ("ts", "ts"), ("pf", "pf"),
            ("aː", "aa"), ("eː", "ay"), ("ɛː", "eh"), ("iː", "ee"), ("oː", "oh"), ("uː", "oo"),
            ("yː", "üü"), ("øː", "öö"), ("a", "ah"), ("ɛ", "e"), ("e", "ay"), ("ɪ", "i"), ("i", "ee"),
            ("ɔ", "o"), ("o", "oh"), ("ʊ", "u"), ("u", "oo"), ("ʏ", "ü"), ("y", "ü"), ("œ", "ö"),
@@ -622,6 +682,27 @@ KEY = {
         ("r", "a trilled r with the tip of the tongue, in every position"),
         ("y", "j before a vowel (Jesus); j before a consonant is the vowel i (jm, IM)"),
     ],
+    "prague1912": [
+        ("", "Educated German of Prague about 1912, read aloud, approximate: after two descriptions printed in 1893 and 1904."),
+        ("CAPS", "the stressed syllable; hyphens divide syllables. Small words (der, und, zu, ich) are unstressed"),
+        ("e", "the vowel of an unstressed syllable (Gasse, GAH-se): a full short e, as in bed, where the north of Germany has the a of about; also the short e of a stressed one"),
+        ("'n 'm 'l 'r", "the endings -en, -em, -el, -er: no vowel, the consonant is the syllable, as in button and bottle (lesen, LAY-z'n). After b and p the n is said m (leben, LAY-b'm)"),
+        ("aa ay eh ee oh oo", "long vowels: a as in father, ay as in say without a glide, eh a long e as in bed, ee as in see, oh as in so without a glide, oo as in too"),
+        ("ah i o u", "short vowels: ah a short a, i as in bit, o as in pot, u as in put"),
+        ("ü üü", "say ee with rounded lips (short and long). In easy talk many people in Prague said ee"),
+        ("ö öö", "say ay with rounded lips (short and long). In easy talk many people in Prague said ay"),
+        ("ai ow oy", "ei (as in aisle), au (as in how), eu and äu (as in boy)"),
+        ("k", "also g at the end of a syllable (Weg, VAYK), and in the ending -ig (wenig, VAY-nik)"),
+        ("s", "s at the start of a word is voiceless, as in see, where the stage had z (sie, SEE)"),
+        ("z", "s inside a word before a vowel (Hause), as in zoo"),
+        ("hy", "ch after front vowels (ich): the h of huge"),
+        ("kh", "ch after a, o, u (auch): the ch of Scottish loch, said further forward in Prague"),
+        ("sh", "sch, and the s of st and sp at the start of a word or word part (Stadt, verstehen)"),
+        ("ts", "z and tz"),
+        ("v", "w (Welt, wenn); the letter v is f"),
+        ("r", "a trilled r with the tip of the tongue, in every position"),
+        ("y", "j (ja, jeder)"),
+    ],
     "northern": [
         ("", "Educated northern German before the stage norm of 1898, approximate: reconstructed from the grammarians and pronunciation handbooks of the period. The label above gives the time and place modeled for this work."),
         ("CAPS", "the stressed syllable; hyphens divide syllables. Small words (der, und, zu, ich) are unstressed"),
@@ -663,4 +744,5 @@ KEY = {
 }
 SCHEME_LABELS = {"northern": "Educated northern German before the stage norm (approximate)",
                  "modern": "Modern Standard German",
-                 "ecg1545": "East Central German of the 1540s, Wittenberg (approximate)"}
+                 "ecg1545": "East Central German of the 1540s, Wittenberg (approximate)",
+                 "prague1912": "Prague, about 1912: educated German read aloud (approximate)"}

@@ -90,7 +90,7 @@ Each finished major work, and two collections, can be downloaded as an EPUB from
 
 ## Status
 
-One hundred and forty-nine works built across thirty-four languages, oldest first in the library:
+One hundred and fifty works built across thirty-four languages, oldest first in the library:
 
 | Work | Passage | Schemes | Translations |
 |---|---|---|---|
@@ -233,6 +233,7 @@ One hundred and forty-nine works built across thirty-four languages, oldest firs
 | Swahili tales from Zanzibar: The Kites and the Crows | the whole tale (Steere 1870) | Zanzibar Swahili about 1870, modern standard | Steere 1870 |
 | Nietzsche, Die fröhliche Wissenschaft | §125, the madman (1882) | northern German before 1898, modern German | Common 1910 |
 | Nietzsche, Also sprach Zarathustra | the Vorrede, section 1 (1883) | northern German before 1898, modern German | Tille 1896, Common 1909 |
+| Kafka, Betrachtung (Contemplation) | the whole of his first book (1912), eighteen pieces: 436 lines, 5,868 words, on three pages | educated German of Prague about 1912, modern | Weft editorial (draft) |
 | General Act of the Berlin Conference | the preamble, chapter I (free trade in the Congo basin) and articles 34-35 (effective occupation) | diplomatic French of 1885, modern | Hertslet's Foreign Office translation, American Journal of International Law 1909 |
 | Zamenhof, the Unua Libro specimens | the Lord's Prayer, Mi'a pens'o, El Heine and Ho, mi'a kor’ (1887), in the print's divided spelling; the first invented language in the public library | as Zamenhof described it | Weft editorial (draft); the King James prayer |
 | Haiku of Bashō | 9 haiku, 1680-1694 | Edo (1680s-90s), modern | Chamberlain 1902, Aston 1899, Hearn 1898 and 1900, Noguchi 1914; Yuasa 1966 cited |
@@ -251,7 +252,7 @@ row, generated from the transliteration, and a labeled Weft translation where no
 modern one exists. The Rigveda page reads the accent strokes of the Devanagari back into pitch
 accents, checks them against the transliteration, and computes the gāyatrī meter.
 
-Each page and library card carries an extent pill: complete work (61 works, among them the seven
+Each page and library card carries an extent pill: complete work (62 works, among them the seven
 Eddic poems, the Zhouyi and the Wilhelmus), complete section (a canto, a chapter, a hymn: 52 works) or excerpt (36
 works). Every built line is glossed; the pill says how much of the work is built, and it changes as
 more lands. The field is `extent` in the manifest (`docs/schema.md`).
