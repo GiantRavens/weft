@@ -4052,3 +4052,50 @@ def test_german_vowel_lengths_that_were_wrong():
     for word, ipa in {"machen": "ˈmax.ən", "solche": "ˈzɔlç.ə", "werde": "ˈveːɐ.də", "natürlich": "na.ˈtyːɐ.lɪç", "Mädchen": "ˈmɛːt.çən",
                       "Energie": "e.nɛʁ.ˈɡiː", "Prinzip": "pʁɪn.ˈtsiːp", "Tatsache": "ˈtaːt.zax.ə", "Relativität": "ʁe.la.ti.vi.ˈtɛːt"}.items():
         assert german.word_ipa(word, "modern")[0].replace("g", "ɡ") == ipa
+
+
+def test_quiroga_tortuga_and_the_river_plate_of_1918():
+    """Quiroga's La tortuga gigante is whole, in the text of the 1918 book with its own slip on page 8; the River Plate scheme has seseo, the s of
+    measure for y and ll and a breath for s before a consonant, and the older Spanish schemes stay as they were."""
+    from weft import spanish
+    r = check.run(REPO, "quiroga-selva")
+    assert r["ok"], r["problems"]
+    d = REPO / "texts" / "quiroga-selva"
+    g = yaml.safe_load((d / "gen" / "sections.yaml").read_text())
+    by = {l["id"]: l for l in g["lines"]}
+    assert len(by) == 168 and sum(len(l["tokens"]) for l in by.values()) == 1709
+    assert by["tort.1.1"]["text"] == "Había una vez un hombre que vivía en Buenos Aires,"
+    slip = by["tort.3.6"]["tokens"][-1]
+    assert slip["surface"] == "enfermó" and slip["sound"]["rioplata-1918"]["ipa"] == "enˈfeɾ.mo"     # printed so, sounded as it was meant
+    assert [l["ref"] for l in g["lines"] if l.get("ref")] == [f"p. {n}" for n in range(5, 16)]
+    liv = yaml.safe_load((d / "sense" / "livingston1922.yaml").read_text())["spans"]
+    assert liv[0]["lines"][0] == "tort.1.1" and liv[-1]["lines"][1] == "tort.6.21" and liv[-1]["text"].endswith("and that’s the man!")
+
+    def say(word, scheme, nxt="p"):
+        return spanish.phonemize(word, scheme, etok={"n": word, "next": nxt})["ipa"]
+    want = {("lluvia", "c"): "ˈʒu.bja", ("yuyitos", "c"): "ʒuˈʒi.toh", ("yuyitos", "v"): "ʒuˈʒi.tos", ("luz", "p"): "ˈlus", ("luz", "c"): "ˈluh",
+            ("estaba", "c"): "ehˈta.ba", ("trescientas", "p"): "tɾeˈsjen.tas", ("gigante", "p"): "xiˈgan.te", ("solamente", "c"): "ˈso.laˈmen.te"}
+    assert {k: say(k[0], "rioplata-1918", k[1]) for k in want} == want
+    assert say("caballo", "modern") == "kaˈba.ʝo" and say("luz", "modern", "c") == "ˈluθ"
+
+
+def test_lorca_cante_jondo_first_edition_and_granada_1931():
+    """Two parts of Poema del cante jondo as the first edition of 1931 prints them, with its line breaks and its slip on page 25; the scheme of Granada
+    has seseo, a breath for j and for s at the end of a syllable, and leaves the other Spanish schemes as they were."""
+    from weft import spanish
+    r = check.run(REPO, "lorca-cante-jondo")
+    assert r["ok"], r["problems"]
+    g = yaml.safe_load((REPO / "texts" / "lorca-cante-jondo" / "gen" / "sections.yaml").read_text())
+    by = {l["id"]: l for l in g["lines"]}
+    assert len(by) == 150 and sum(len(l["tokens"]) for l in by.values()) == 512
+    assert by["lor.1.8"]["text"] == "que se fué y no vino!" and by["lor.9.15"]["text"] == "Sólo queda"
+    assert (by["lor.4.8"]["text"], by["lor.4.9"]["text"]) == ("Es inútil", "callarla.")              # two lines in 1931
+    slip = by["lor.7.15"]["tokens"][2]
+    assert by["lor.7.15"]["text"] == "tu dolor del cal y adelfa?" and slip["norm"] == "de"
+
+    def say(word, scheme, nxt="p"):
+        return spanish.phonemize(word, scheme, etok={"n": word, "next": nxt})["ipa"]
+    want = {("los", "c"): "loh", ("los", "v"): "los", ("ríos", "p"): "ˈri.oh", ("naranjos", "v"): "naˈɾan.hos", ("gitana", "p"): "hiˈta.na", ("luz", "p"): "ˈluh",
+            ("corazón", "p"): "ko.ɾaˈson", ("ascienden", "p"): "ahˈsjen.den", ("lluvia", "v"): "ˈʝu.bja"}
+    assert {k: say(k[0], "granada-1931", k[1]) for k in want} == want
+    assert say("naranjos", "rioplata-1918", "c") == "naˈɾan.xoh" and say("luz", "modern") == "ˈluθ"

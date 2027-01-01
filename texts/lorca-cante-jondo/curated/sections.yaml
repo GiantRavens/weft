@@ -1,0 +1,672 @@
+# Word by word for the two parts of Poema del cante jondo. No treebank covers them: lemma, part of speech and grammar in UD form (the
+# features of UD Spanish-AnCora) and the English gloss were made by a model and checked by an independent model review; draft. Lemmas are the
+# headwords of the Diccionario de la lengua española (RAE, dle.rae.es); siguiriya keeps the book's spelling, which the dictionary refers to
+# seguiriya. In the glosses (self) marks a reflexive pronoun that English leaves out, and a verb is given its pronoun (it-weeps) where its own
+# sentence does not name the subject.
+- by: "Claude Opus 5.6 (Weft), for review by a reader of Spanish"
+  date: "2027-01-01"
+  why: "no treebank covers these poems; lemma, grammar in UD form and the English gloss, draft"
+  status: draft
+  set:
+    # lor.1.1 Baladilla de los tres ríos
+    lor.1.1.1: {lemma: "balada", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "little-ballad"}   # Baladilla
+    lor.1.1.2: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.1.1.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # los
+    lor.1.1.4: {lemma: "tres", morph: "NUM|NumType=Card", gloss: "three"}   # tres
+    lor.1.1.5: {lemma: "río", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "rivers"}   # ríos
+    # lor.1.2 A Salvador Quintero.
+    lor.1.2.1: {lemma: "a", morph: "ADP", gloss: "to"}   # A
+    lor.1.2.2: {lemma: "Salvador Quintero", morph: "PROPN", gloss: "Salvador"}   # Salvador
+    lor.1.2.3: {lemma: "Salvador Quintero", morph: "PROPN", gloss: "Quintero"}   # Quintero
+    # lor.1.3 El río Guadalquivir
+    lor.1.3.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # El
+    lor.1.3.2: {lemma: "río", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "river"}   # río
+    lor.1.3.3: {lemma: "Guadalquivir", morph: "PROPN", gloss: "Guadalquivir"}   # Guadalquivir
+    # lor.1.4 va entre naranjos y olivos.
+    lor.1.4.1: {lemma: "ir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "goes"}   # va
+    lor.1.4.2: {lemma: "entre", morph: "ADP", gloss: "between"}   # entre
+    lor.1.4.3: {lemma: "naranjo", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "orange-trees"}   # naranjos
+    lor.1.4.4: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.1.4.5: {lemma: "olivo", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "olive-trees"}   # olivos
+    # lor.1.5 Los dos ríos de Granada
+    lor.1.5.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # Los
+    lor.1.5.2: {lemma: "dos", morph: "NUM|NumType=Card", gloss: "two"}   # dos
+    lor.1.5.3: {lemma: "río", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "rivers"}   # ríos
+    lor.1.5.4: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.1.5.5: {lemma: "Granada", morph: "PROPN", gloss: "Granada"}   # Granada
+    # lor.1.6 bajan de la nieve al trigo.
+    lor.1.6.1: {lemma: "bajar", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "go-down"}   # bajan
+    lor.1.6.2: {lemma: "de", morph: "ADP", gloss: "from"}   # de
+    lor.1.6.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.1.6.4: {lemma: "nieve", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "snow"}   # nieve
+    lor.1.6.5: {lemma: "a + el", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "to-the"}   # al
+    lor.1.6.6: {lemma: "trigo", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "wheat"}   # trigo
+    # lor.1.7 ¡Ay, amor
+    lor.1.7.1: {lemma: "ay", morph: "INTJ", gloss: "ay"}   # Ay
+    lor.1.7.2: {lemma: "amor", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "love"}   # amor
+    # lor.1.8 que se fué y no vino!
+    lor.1.8.1: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "that"}   # que
+    lor.1.8.2: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.1.8.3: {lemma: "ir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "went-away"}   # fué
+    lor.1.8.4: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.1.8.5: {lemma: "no", morph: "ADV|Polarity=Neg", gloss: "not"}   # no
+    lor.1.8.6: {lemma: "venir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "came"}   # vino
+    # lor.1.9 El río Guadalquivir
+    lor.1.9.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # El
+    lor.1.9.2: {lemma: "río", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "river"}   # río
+    lor.1.9.3: {lemma: "Guadalquivir", morph: "PROPN", gloss: "Guadalquivir"}   # Guadalquivir
+    # lor.1.10 tiene las barbas granates.
+    lor.1.10.1: {lemma: "tener", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "has"}   # tiene
+    lor.1.10.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Plur|PronType=Art", gloss: "the"}   # las
+    lor.1.10.3: {lemma: "barba", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "beards"}   # barbas
+    lor.1.10.4: {lemma: "granate", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "garnet-red"}   # granates
+    # lor.1.11 Los dos ríos de Granada
+    lor.1.11.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # Los
+    lor.1.11.2: {lemma: "dos", morph: "NUM|NumType=Card", gloss: "two"}   # dos
+    lor.1.11.3: {lemma: "río", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "rivers"}   # ríos
+    lor.1.11.4: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.1.11.5: {lemma: "Granada", morph: "PROPN", gloss: "Granada"}   # Granada
+    # lor.1.12 uno llanto y otro sangre.
+    lor.1.12.1: {lemma: "uno", morph: "PRON|Gender=Masc|Number=Sing|PronType=Ind", gloss: "one"}   # uno
+    lor.1.12.2: {lemma: "llanto", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "weeping"}   # llanto
+    lor.1.12.3: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.1.12.4: {lemma: "otro", morph: "PRON|Gender=Masc|Number=Sing|PronType=Ind", gloss: "other"}   # otro
+    lor.1.12.5: {lemma: "sangre", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "blood"}   # sangre
+    # lor.1.13 ¡Ay, amor
+    lor.1.13.1: {lemma: "ay", morph: "INTJ", gloss: "ay"}   # Ay
+    lor.1.13.2: {lemma: "amor", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "love"}   # amor
+    # lor.1.14 que se fué por el aire!
+    lor.1.14.1: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "that"}   # que
+    lor.1.14.2: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.1.14.3: {lemma: "ir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "went-away"}   # fué
+    lor.1.14.4: {lemma: "por", morph: "ADP", gloss: "through"}   # por
+    lor.1.14.5: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.1.14.6: {lemma: "aire", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "air"}   # aire
+    # lor.1.15 Para los barcos de vela,
+    lor.1.15.1: {lemma: "para", morph: "ADP", gloss: "for"}   # Para
+    lor.1.15.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # los
+    lor.1.15.3: {lemma: "barco", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "ships"}   # barcos
+    lor.1.15.4: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.1.15.5: {lemma: "vela", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "sail"}   # vela
+    # lor.1.16 Sevilla tiene un camino;
+    lor.1.16.1: {lemma: "Sevilla", morph: "PROPN", gloss: "Seville"}   # Sevilla
+    lor.1.16.2: {lemma: "tener", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "has"}   # tiene
+    lor.1.16.3: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.1.16.4: {lemma: "camino", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "road"}   # camino
+    # lor.1.17 por el agua de Granada
+    lor.1.17.1: {lemma: "por", morph: "ADP", gloss: "through"}   # por
+    lor.1.17.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.1.17.3: {lemma: "agua", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "water"}   # agua
+    lor.1.17.4: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.1.17.5: {lemma: "Granada", morph: "PROPN", gloss: "Granada"}   # Granada
+    # lor.1.18 sólo reman los suspiros.
+    lor.1.18.1: {lemma: "solo", morph: "ADV", gloss: "only"}   # sólo
+    lor.1.18.2: {lemma: "remar", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "row"}   # reman
+    lor.1.18.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # los
+    lor.1.18.4: {lemma: "suspiro", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "sighs"}   # suspiros
+    # lor.1.19 ¡Ay, amor
+    lor.1.19.1: {lemma: "ay", morph: "INTJ", gloss: "ay"}   # Ay
+    lor.1.19.2: {lemma: "amor", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "love"}   # amor
+    # lor.1.20 que se fué y no vino!
+    lor.1.20.1: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "that"}   # que
+    lor.1.20.2: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.1.20.3: {lemma: "ir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "went-away"}   # fué
+    lor.1.20.4: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.1.20.5: {lemma: "no", morph: "ADV|Polarity=Neg", gloss: "not"}   # no
+    lor.1.20.6: {lemma: "venir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "came"}   # vino
+    # lor.1.21 Guadalquivir, alta torre
+    lor.1.21.1: {lemma: "Guadalquivir", morph: "PROPN", gloss: "Guadalquivir"}   # Guadalquivir
+    lor.1.21.2: {lemma: "alto", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "high"}   # alta
+    lor.1.21.3: {lemma: "torre", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "tower"}   # torre
+    # lor.1.22 y viento en los naranjales.
+    lor.1.22.1: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.1.22.2: {lemma: "viento", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "wind"}   # viento
+    lor.1.22.3: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    lor.1.22.4: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # los
+    lor.1.22.5: {lemma: "naranjal", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "orange-groves"}   # naranjales
+    # lor.1.23 Dauro y Genil, torrecillas
+    lor.1.23.1: {lemma: "Dauro", morph: "PROPN", gloss: "Dauro"}   # Dauro
+    lor.1.23.2: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.1.23.3: {lemma: "Genil", morph: "PROPN", gloss: "Genil"}   # Genil
+    lor.1.23.4: {lemma: "torre", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "little-towers"}   # torrecillas
+    # lor.1.24 muertas sobre los estanques,
+    lor.1.24.1: {lemma: "muerto", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "dead"}   # muertas
+    lor.1.24.2: {lemma: "sobre", morph: "ADP", gloss: "over"}   # sobre
+    lor.1.24.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # los
+    lor.1.24.4: {lemma: "estanque", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "pools"}   # estanques
+    # lor.1.25 ¡Ay, amor
+    lor.1.25.1: {lemma: "ay", morph: "INTJ", gloss: "ay"}   # Ay
+    lor.1.25.2: {lemma: "amor", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "love"}   # amor
+    # lor.1.26 que se fué por el aire!
+    lor.1.26.1: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "that"}   # que
+    lor.1.26.2: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.1.26.3: {lemma: "ir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "went-away"}   # fué
+    lor.1.26.4: {lemma: "por", morph: "ADP", gloss: "through"}   # por
+    lor.1.26.5: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.1.26.6: {lemma: "aire", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "air"}   # aire
+    # lor.1.27 ¡Quién dirá que el agua lleva
+    lor.1.27.1: {lemma: "quién", morph: "PRON|Number=Sing|PronType=Int", gloss: "who"}   # Quién
+    lor.1.27.2: {lemma: "decir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin", gloss: "will-say"}   # dirá
+    lor.1.27.3: {lemma: "que", morph: "SCONJ", gloss: "that"}   # que
+    lor.1.27.4: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.1.27.5: {lemma: "agua", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "water"}   # agua
+    lor.1.27.6: {lemma: "llevar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "carries"}   # lleva
+    # lor.1.28 un fuego fatuo de gritos!
+    lor.1.28.1: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.1.28.2: {lemma: "fuego", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "fire"}   # fuego
+    lor.1.28.3: {lemma: "fatuo", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "foolish"}   # fatuo
+    lor.1.28.4: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.1.28.5: {lemma: "grito", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "cries"}   # gritos
+    # lor.1.29 ¡Ay, amor
+    lor.1.29.1: {lemma: "ay", morph: "INTJ", gloss: "ay"}   # Ay
+    lor.1.29.2: {lemma: "amor", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "love"}   # amor
+    # lor.1.30 que se fué y no vino!
+    lor.1.30.1: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "that"}   # que
+    lor.1.30.2: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.1.30.3: {lemma: "ir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "went-away"}   # fué
+    lor.1.30.4: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.1.30.5: {lemma: "no", morph: "ADV|Polarity=Neg", gloss: "not"}   # no
+    lor.1.30.6: {lemma: "venir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "came"}   # vino
+    # lor.1.31 Lleva azahar, lleva olivas,
+    lor.1.31.1: {lemma: "llevar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "it-carries"}   # Lleva
+    lor.1.31.2: {lemma: "azahar", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "orange-blossom"}   # azahar
+    lor.1.31.3: {lemma: "llevar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "it-carries"}   # lleva
+    lor.1.31.4: {lemma: "oliva", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "olives"}   # olivas
+    # lor.1.32 Andalucía, a tus mares.
+    lor.1.32.1: {lemma: "Andalucía", morph: "PROPN", gloss: "Andalusia"}   # Andalucía
+    lor.1.32.2: {lemma: "a", morph: "ADP", gloss: "to"}   # a
+    lor.1.32.3: {lemma: "tu", morph: "DET|Number=Plur|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs", gloss: "your"}   # tus
+    lor.1.32.4: {lemma: "mar", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "seas"}   # mares
+    # lor.1.33 ¡Ay, amor
+    lor.1.33.1: {lemma: "ay", morph: "INTJ", gloss: "ay"}   # Ay
+    lor.1.33.2: {lemma: "amor", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "love"}   # amor
+    # lor.1.34 que se fué por el aire!
+    lor.1.34.1: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "that"}   # que
+    lor.1.34.2: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.1.34.3: {lemma: "ir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", gloss: "went-away"}   # fué
+    lor.1.34.4: {lemma: "por", morph: "ADP", gloss: "through"}   # por
+    lor.1.34.5: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.1.34.6: {lemma: "aire", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "air"}   # aire
+    # lor.2.1 Poema de la siguiriya gitana
+    lor.2.1.1: {lemma: "poema", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "poem"}   # Poema
+    lor.2.1.2: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.2.1.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.2.1.4: {lemma: "siguiriya", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "siguiriya"}   # siguiriya
+    lor.2.1.5: {lemma: "gitano", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "Gypsy"}   # gitana
+    # lor.2.2 A Carlos Morla Vicuña.
+    lor.2.2.1: {lemma: "a", morph: "ADP", gloss: "to"}   # A
+    lor.2.2.2: {lemma: "Carlos Morla Vicuña", morph: "PROPN", gloss: "Carlos"}   # Carlos
+    lor.2.2.3: {lemma: "Carlos Morla Vicuña", morph: "PROPN", gloss: "Morla"}   # Morla
+    lor.2.2.4: {lemma: "Carlos Morla Vicuña", morph: "PROPN", gloss: "Vicuña"}   # Vicuña
+    # lor.3.1 Paisaje
+    lor.3.1.1: {lemma: "paisaje", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "landscape"}   # Paisaje
+    # lor.3.2 El campo
+    lor.3.2.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # El
+    lor.3.2.2: {lemma: "campo", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "field"}   # campo
+    # lor.3.3 de olivos
+    lor.3.3.1: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.3.3.2: {lemma: "olivo", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "olive-trees"}   # olivos
+    # lor.3.4 se abre y se cierra
+    lor.3.4.1: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.3.4.2: {lemma: "abrir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "opens"}   # abre
+    lor.3.4.3: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.3.4.4: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.3.4.5: {lemma: "cerrar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "closes"}   # cierra
+    # lor.3.5 como un abanico.
+    lor.3.5.1: {lemma: "como", morph: "SCONJ", gloss: "like"}   # como
+    lor.3.5.2: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.3.5.3: {lemma: "abanico", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "fan"}   # abanico
+    # lor.3.6 Sobre el olivar
+    lor.3.6.1: {lemma: "sobre", morph: "ADP", gloss: "over"}   # Sobre
+    lor.3.6.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.3.6.3: {lemma: "olivar", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "olive-grove"}   # olivar
+    # lor.3.7 hay un cielo hundido
+    lor.3.7.1: {lemma: "haber", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "there-is"}   # hay
+    lor.3.7.2: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.3.7.3: {lemma: "cielo", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "sky"}   # cielo
+    lor.3.7.4: {lemma: "hundir", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "sunken"}   # hundido
+    # lor.3.8 y una lluvia oscura
+    lor.3.8.1: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.3.8.2: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art", gloss: "a"}   # una
+    lor.3.8.3: {lemma: "lluvia", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "rain"}   # lluvia
+    lor.3.8.4: {lemma: "oscuro", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "dark"}   # oscura
+    # lor.3.9 de luceros fríos.
+    lor.3.9.1: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.3.9.2: {lemma: "lucero", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "bright-stars"}   # luceros
+    lor.3.9.3: {lemma: "frío", morph: "ADJ|Gender=Masc|Number=Plur", gloss: "cold"}   # fríos
+    # lor.3.10 Tiembla junco y penumbra
+    lor.3.10.1: {lemma: "temblar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "trembles"}   # Tiembla
+    lor.3.10.2: {lemma: "junco", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "rush"}   # junco
+    lor.3.10.3: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.3.10.4: {lemma: "penumbra", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "half-light"}   # penumbra
+    # lor.3.11 a la orilla del río.
+    lor.3.11.1: {lemma: "a", morph: "ADP", gloss: "at"}   # a
+    lor.3.11.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.3.11.3: {lemma: "orilla", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "bank"}   # orilla
+    lor.3.11.4: {lemma: "de + el", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "of-the"}   # del
+    lor.3.11.5: {lemma: "río", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "river"}   # río
+    # lor.3.12 Se riza el aire gris.
+    lor.3.12.1: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # Se
+    lor.3.12.2: {lemma: "rizar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "curls"}   # riza
+    lor.3.12.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.3.12.4: {lemma: "aire", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "air"}   # aire
+    lor.3.12.5: {lemma: "gris", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "gray"}   # gris
+    # lor.3.13 Los olivos,
+    lor.3.13.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # Los
+    lor.3.13.2: {lemma: "olivo", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "olive-trees"}   # olivos
+    # lor.3.14 están cargados
+    lor.3.14.1: {lemma: "estar", morph: "AUX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "are"}   # están
+    lor.3.14.2: {lemma: "cargar", morph: "VERB|Gender=Masc|Number=Plur|Tense=Past|VerbForm=Part", gloss: "laden"}   # cargados
+    # lor.3.15 de gritos.
+    lor.3.15.1: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.3.15.2: {lemma: "grito", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "cries"}   # gritos
+    # lor.3.16 Una bandada
+    lor.3.16.1: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art", gloss: "a"}   # Una
+    lor.3.16.2: {lemma: "bandada", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "flock"}   # bandada
+    # lor.3.17 de pájaros cautivos,
+    lor.3.17.1: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.3.17.2: {lemma: "pájaro", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "birds"}   # pájaros
+    lor.3.17.3: {lemma: "cautivo", morph: "ADJ|Gender=Masc|Number=Plur", gloss: "captive"}   # cautivos
+    # lor.3.18 que mueven sus larguísimas
+    lor.3.18.1: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "that"}   # que
+    lor.3.18.2: {lemma: "mover", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "move"}   # mueven
+    lor.3.18.3: {lemma: "su", morph: "DET|Number=Plur|Person=3|Poss=Yes|PronType=Prs", gloss: "their"}   # sus
+    lor.3.18.4: {lemma: "largo", morph: "ADJ|Degree=Sup|Gender=Fem|Number=Plur", gloss: "very-long"}   # larguísimas
+    # lor.3.19 colas en lo sombrío.
+    lor.3.19.1: {lemma: "cola", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "tails"}   # colas
+    lor.3.19.2: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    lor.3.19.3: {lemma: "lo", morph: "DET|Definite=Def|Gender=Neut|Number=Sing|PronType=Art", gloss: "the"}   # lo
+    lor.3.19.4: {lemma: "sombrío", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "dark"}   # sombrío
+    # lor.4.1 La guitarra
+    lor.4.1.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # La
+    lor.4.1.2: {lemma: "guitarra", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "guitar"}   # guitarra
+    # lor.4.2 Empieza el llanto
+    lor.4.2.1: {lemma: "empezar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "begins"}   # Empieza
+    lor.4.2.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.4.2.3: {lemma: "llanto", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "weeping"}   # llanto
+    # lor.4.3 de la guitarra.
+    lor.4.3.1: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.4.3.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.4.3.3: {lemma: "guitarra", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "guitar"}   # guitarra
+    # lor.4.4 Se rompen las copas
+    lor.4.4.1: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # Se
+    lor.4.4.2: {lemma: "romper", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "break"}   # rompen
+    lor.4.4.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Plur|PronType=Art", gloss: "the"}   # las
+    lor.4.4.4: {lemma: "copa", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "cups"}   # copas
+    # lor.4.5 de la madrugada.
+    lor.4.5.1: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.4.5.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.4.5.3: {lemma: "madrugada", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "small-hours"}   # madrugada
+    # lor.4.6 Empieza el llanto
+    lor.4.6.1: {lemma: "empezar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "begins"}   # Empieza
+    lor.4.6.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.4.6.3: {lemma: "llanto", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "weeping"}   # llanto
+    # lor.4.7 de la guitarra.
+    lor.4.7.1: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.4.7.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.4.7.3: {lemma: "guitarra", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "guitar"}   # guitarra
+    # lor.4.8 Es inútil
+    lor.4.8.1: {lemma: "ser", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "it-is"}   # Es
+    lor.4.8.2: {lemma: "inútil", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "useless"}   # inútil
+    # lor.4.9 callarla.
+    lor.4.9.1: {lemma: "callar + él", morph: "VERB|VerbForm=Inf + PRON|Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs", gloss: "to-silence-it"}   # callarla
+    # lor.4.10 Es imposible
+    lor.4.10.1: {lemma: "ser", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "it-is"}   # Es
+    lor.4.10.2: {lemma: "imposible", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "impossible"}   # imposible
+    # lor.4.11 callarla.
+    lor.4.11.1: {lemma: "callar + él", morph: "VERB|VerbForm=Inf + PRON|Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs", gloss: "to-silence-it"}   # callarla
+    # lor.4.12 Llora monótona
+    lor.4.12.1: {lemma: "llorar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "it-weeps"}   # Llora
+    lor.4.12.2: {lemma: "monótono", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "monotonous"}   # monótona
+    # lor.4.13 como llora el agua,
+    lor.4.13.1: {lemma: "como", morph: "SCONJ", gloss: "as"}   # como
+    lor.4.13.2: {lemma: "llorar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "weeps"}   # llora
+    lor.4.13.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.4.13.4: {lemma: "agua", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "water"}   # agua
+    # lor.4.14 como llora el viento
+    lor.4.14.1: {lemma: "como", morph: "SCONJ", gloss: "as"}   # como
+    lor.4.14.2: {lemma: "llorar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "weeps"}   # llora
+    lor.4.14.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.4.14.4: {lemma: "viento", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "wind"}   # viento
+    # lor.4.15 sobre la nevada.
+    lor.4.15.1: {lemma: "sobre", morph: "ADP", gloss: "over"}   # sobre
+    lor.4.15.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.4.15.3: {lemma: "nevada", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "snowfall"}   # nevada
+    # lor.4.16 Es imposible
+    lor.4.16.1: {lemma: "ser", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "it-is"}   # Es
+    lor.4.16.2: {lemma: "imposible", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "impossible"}   # imposible
+    # lor.4.17 callarla.
+    lor.4.17.1: {lemma: "callar + él", morph: "VERB|VerbForm=Inf + PRON|Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs", gloss: "to-silence-it"}   # callarla
+    # lor.4.18 Llora por cosas
+    lor.4.18.1: {lemma: "llorar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "it-weeps"}   # Llora
+    lor.4.18.2: {lemma: "por", morph: "ADP", gloss: "for"}   # por
+    lor.4.18.3: {lemma: "cosa", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "things"}   # cosas
+    # lor.4.19 lejanas.
+    lor.4.19.1: {lemma: "lejano", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "distant"}   # lejanas
+    # lor.4.20 Arena del Sur caliente
+    lor.4.20.1: {lemma: "arena", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "sand"}   # Arena
+    lor.4.20.2: {lemma: "de + el", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "of-the"}   # del
+    lor.4.20.3: {lemma: "sur", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "South"}   # Sur
+    lor.4.20.4: {lemma: "caliente", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "hot"}   # caliente
+    # lor.4.21 que pide camelias blancas.
+    lor.4.21.1: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "that"}   # que
+    lor.4.21.2: {lemma: "pedir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "asks-for"}   # pide
+    lor.4.21.3: {lemma: "camelia", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "camellias"}   # camelias
+    lor.4.21.4: {lemma: "blanco", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "white"}   # blancas
+    # lor.4.22 Llora flecha sin blanco,
+    lor.4.22.1: {lemma: "llorar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "it-weeps"}   # Llora
+    lor.4.22.2: {lemma: "flecha", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "arrow"}   # flecha
+    lor.4.22.3: {lemma: "sin", morph: "ADP", gloss: "without"}   # sin
+    lor.4.22.4: {lemma: "blanco", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "target"}   # blanco
+    # lor.4.23 la tarde sin mañana,
+    lor.4.23.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.4.23.2: {lemma: "tarde", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "evening"}   # tarde
+    lor.4.23.3: {lemma: "sin", morph: "ADP", gloss: "without"}   # sin
+    lor.4.23.4: {lemma: "mañana", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "morning"}   # mañana
+    # lor.4.24 y el primer pájaro muerto
+    lor.4.24.1: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.4.24.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.4.24.3: {lemma: "primero", morph: "ADJ|Gender=Masc|Number=Sing|NumType=Ord", gloss: "first"}   # primer
+    lor.4.24.4: {lemma: "pájaro", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "bird"}   # pájaro
+    lor.4.24.5: {lemma: "muerto", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "dead"}   # muerto
+    # lor.4.25 sobre la rama.
+    lor.4.25.1: {lemma: "sobre", morph: "ADP", gloss: "upon"}   # sobre
+    lor.4.25.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.4.25.3: {lemma: "rama", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "branch"}   # rama
+    # lor.4.26 ¡Oh guitarra!
+    lor.4.26.1: {lemma: "oh", morph: "INTJ", gloss: "oh"}   # Oh
+    lor.4.26.2: {lemma: "guitarra", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "guitar"}   # guitarra
+    # lor.4.27 Corazón malherido
+    lor.4.27.1: {lemma: "corazón", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "heart"}   # Corazón
+    lor.4.27.2: {lemma: "malherir", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "badly-wounded"}   # malherido
+    # lor.4.28 por cinco espadas.
+    lor.4.28.1: {lemma: "por", morph: "ADP", gloss: "by"}   # por
+    lor.4.28.2: {lemma: "cinco", morph: "NUM|NumType=Card", gloss: "five"}   # cinco
+    lor.4.28.3: {lemma: "espada", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "swords"}   # espadas
+    # lor.5.1 El grito
+    lor.5.1.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # El
+    lor.5.1.2: {lemma: "grito", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "cry"}   # grito
+    # lor.5.2 La elipse de un grito,
+    lor.5.2.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # La
+    lor.5.2.2: {lemma: "elipse", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "ellipse"}   # elipse
+    lor.5.2.3: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.5.2.4: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.5.2.5: {lemma: "grito", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "cry"}   # grito
+    # lor.5.3 va de monte
+    lor.5.3.1: {lemma: "ir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "goes"}   # va
+    lor.5.3.2: {lemma: "de", morph: "ADP", gloss: "from"}   # de
+    lor.5.3.3: {lemma: "monte", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "hill"}   # monte
+    # lor.5.4 a monte.
+    lor.5.4.1: {lemma: "a", morph: "ADP", gloss: "to"}   # a
+    lor.5.4.2: {lemma: "monte", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "hill"}   # monte
+    # lor.5.5 Desde los olivos,
+    lor.5.5.1: {lemma: "desde", morph: "ADP", gloss: "from"}   # Desde
+    lor.5.5.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # los
+    lor.5.5.3: {lemma: "olivo", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "olive-trees"}   # olivos
+    # lor.5.6 será un arco iris negro
+    lor.5.6.1: {lemma: "ser", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin", gloss: "it-will-be"}   # será
+    lor.5.6.2: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.5.6.3: {lemma: "arco", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "bow"}   # arco
+    lor.5.6.4: {lemma: "iris", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "iris"}   # iris
+    lor.5.6.5: {lemma: "negro", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "black"}   # negro
+    # lor.5.7 sobre la noche azul.
+    lor.5.7.1: {lemma: "sobre", morph: "ADP", gloss: "over"}   # sobre
+    lor.5.7.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.5.7.3: {lemma: "noche", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "night"}   # noche
+    lor.5.7.4: {lemma: "azul", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "blue"}   # azul
+    # lor.5.8 ¡Ay!
+    lor.5.8.1: {lemma: "ay", morph: "INTJ", gloss: "ay"}   # Ay
+    # lor.5.9 Como un arco de viola,
+    lor.5.9.1: {lemma: "como", morph: "SCONJ", gloss: "like"}   # Como
+    lor.5.9.2: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.5.9.3: {lemma: "arco", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "bow"}   # arco
+    lor.5.9.4: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.5.9.5: {lemma: "viola", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "viola"}   # viola
+    # lor.5.10 el grito ha hecho vibrar
+    lor.5.10.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.5.10.2: {lemma: "grito", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "cry"}   # grito
+    lor.5.10.3: {lemma: "haber", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "has"}   # ha
+    lor.5.10.4: {lemma: "hacer", morph: "VERB|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part", gloss: "made"}   # hecho
+    lor.5.10.5: {lemma: "vibrar", morph: "VERB|VerbForm=Inf", gloss: "vibrate"}   # vibrar
+    # lor.5.11 largas cuerdas del viento.
+    lor.5.11.1: {lemma: "largo", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "long"}   # largas
+    lor.5.11.2: {lemma: "cuerda", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "strings"}   # cuerdas
+    lor.5.11.3: {lemma: "de + el", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "of-the"}   # del
+    lor.5.11.4: {lemma: "viento", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "wind"}   # viento
+    # lor.5.12 ¡Ay!
+    lor.5.12.1: {lemma: "ay", morph: "INTJ", gloss: "ay"}   # Ay
+    # lor.5.13 (Las gentes de las cuevas
+    lor.5.13.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Plur|PronType=Art", gloss: "the"}   # Las
+    lor.5.13.2: {lemma: "gente", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "people"}   # gentes
+    lor.5.13.3: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.5.13.4: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Plur|PronType=Art", gloss: "the"}   # las
+    lor.5.13.5: {lemma: "cueva", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "caves"}   # cuevas
+    # lor.5.14 asoman sus velones.)
+    lor.5.14.1: {lemma: "asomar", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "hold-out"}   # asoman
+    lor.5.14.2: {lemma: "su", morph: "DET|Number=Plur|Person=3|Poss=Yes|PronType=Prs", gloss: "their"}   # sus
+    lor.5.14.3: {lemma: "velón", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "oil-lamps"}   # velones
+    # lor.5.15 ¡Ay!
+    lor.5.15.1: {lemma: "ay", morph: "INTJ", gloss: "ay"}   # Ay
+    # lor.6.1 El silencio
+    lor.6.1.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # El
+    lor.6.1.2: {lemma: "silencio", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "silence"}   # silencio
+    # lor.6.2 Oye, hijo mío, el silencio.
+    lor.6.2.1: {lemma: "oír", morph: "VERB|Mood=Imp|Number=Sing|Person=2|VerbForm=Fin", gloss: "hear"}   # Oye
+    lor.6.2.2: {lemma: "hijo", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "son"}   # hijo
+    lor.6.2.3: {lemma: "mío", morph: "ADJ|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=1|Poss=Yes|PronType=Prs", gloss: "mine"}   # mío
+    lor.6.2.4: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.6.2.5: {lemma: "silencio", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "silence"}   # silencio
+    # lor.6.3 Es un silencio ondulado,
+    lor.6.3.1: {lemma: "ser", morph: "AUX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "it-is"}   # Es
+    lor.6.3.2: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.6.3.3: {lemma: "silencio", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "silence"}   # silencio
+    lor.6.3.4: {lemma: "ondulado", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "rippling"}   # ondulado
+    # lor.6.4 un silencio,
+    lor.6.4.1: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.6.4.2: {lemma: "silencio", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "silence"}   # silencio
+    # lor.6.5 donde resbalan valles y ecos
+    lor.6.5.1: {lemma: "donde", morph: "ADV|PronType=Rel", gloss: "where"}   # donde
+    lor.6.5.2: {lemma: "resbalar", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "slide"}   # resbalan
+    lor.6.5.3: {lemma: "valle", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "valleys"}   # valles
+    lor.6.5.4: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.6.5.5: {lemma: "eco", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "echoes"}   # ecos
+    # lor.6.6 y que inclina las frentes
+    lor.6.6.1: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.6.6.2: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "which"}   # que
+    lor.6.6.3: {lemma: "inclinar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "bends"}   # inclina
+    lor.6.6.4: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Plur|PronType=Art", gloss: "the"}   # las
+    lor.6.6.5: {lemma: "frente", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "foreheads"}   # frentes
+    # lor.6.7 hacia el suelo.
+    lor.6.7.1: {lemma: "hacia", morph: "ADP", gloss: "toward"}   # hacia
+    lor.6.7.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.6.7.3: {lemma: "suelo", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "ground"}   # suelo
+    # lor.7.1 El paso de la siguiriya
+    lor.7.1.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # El
+    lor.7.1.2: {lemma: "paso", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "passing"}   # paso
+    lor.7.1.3: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.7.1.4: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.7.1.5: {lemma: "siguiriya", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "siguiriya"}   # siguiriya
+    # lor.7.2 Entre mariposas negras,
+    lor.7.2.1: {lemma: "entre", morph: "ADP", gloss: "among"}   # Entre
+    lor.7.2.2: {lemma: "mariposa", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "butterflies"}   # mariposas
+    lor.7.2.3: {lemma: "negro", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "black"}   # negras
+    # lor.7.3 va una muchacha morena
+    lor.7.3.1: {lemma: "ir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "goes"}   # va
+    lor.7.3.2: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art", gloss: "a"}   # una
+    lor.7.3.3: {lemma: "muchacho", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "girl"}   # muchacha
+    lor.7.3.4: {lemma: "moreno", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "dark"}   # morena
+    # lor.7.4 junto a una blanca serpiente
+    lor.7.4.1: {lemma: "junto", morph: "ADV", gloss: "beside"}   # junto
+    lor.7.4.2: {lemma: "a", morph: "ADP", gloss: "(to)"}   # a
+    lor.7.4.3: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art", gloss: "a"}   # una
+    lor.7.4.4: {lemma: "blanco", morph: "ADJ|Gender=Fem|Number=Sing", gloss: "white"}   # blanca
+    lor.7.4.5: {lemma: "serpiente", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "serpent"}   # serpiente
+    # lor.7.5 de niebla.
+    lor.7.5.1: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.7.5.2: {lemma: "niebla", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "mist"}   # niebla
+    # lor.7.6 Tierra de luz,
+    lor.7.6.1: {lemma: "tierra", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "land"}   # Tierra
+    lor.7.6.2: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.7.6.3: {lemma: "luz", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "light"}   # luz
+    # lor.7.7 cielo de tierra.
+    lor.7.7.1: {lemma: "cielo", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "sky"}   # cielo
+    lor.7.7.2: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.7.7.3: {lemma: "tierra", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "earth"}   # tierra
+    # lor.7.8 Va encadenada al temblor
+    lor.7.8.1: {lemma: "ir", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "she-goes"}   # Va
+    lor.7.8.2: {lemma: "encadenar", morph: "VERB|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part", gloss: "chained"}   # encadenada
+    lor.7.8.3: {lemma: "a + el", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "to-the"}   # al
+    lor.7.8.4: {lemma: "temblor", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "trembling"}   # temblor
+    # lor.7.9 de un ritmo que nunca llega;
+    lor.7.9.1: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.7.9.2: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.7.9.3: {lemma: "ritmo", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "rhythm"}   # ritmo
+    lor.7.9.4: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "that"}   # que
+    lor.7.9.5: {lemma: "nunca", morph: "ADV|Polarity=Neg", gloss: "never"}   # nunca
+    lor.7.9.6: {lemma: "llegar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "arrives"}   # llega
+    # lor.7.10 tiene el corazón de plata
+    lor.7.10.1: {lemma: "tener", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "she-has"}   # tiene
+    lor.7.10.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.7.10.3: {lemma: "corazón", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "heart"}   # corazón
+    lor.7.10.4: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.7.10.5: {lemma: "plata", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "silver"}   # plata
+    # lor.7.11 y un puñal en la diestra.
+    lor.7.11.1: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.7.11.2: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.7.11.3: {lemma: "puñal", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "dagger"}   # puñal
+    lor.7.11.4: {lemma: "en", morph: "ADP", gloss: "in"}   # en
+    lor.7.11.5: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.7.11.6: {lemma: "diestro", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "right-hand"}   # diestra
+    # lor.7.12 ¿Adónde vas siguiriya
+    lor.7.12.1: {lemma: "adónde", morph: "ADV|PronType=Int", gloss: "to-where"}   # Adónde
+    lor.7.12.2: {lemma: "ir", morph: "VERB|Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin", gloss: "are-you-going"}   # vas
+    lor.7.12.3: {lemma: "siguiriya", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "siguiriya"}   # siguiriya
+    # lor.7.13 con un ritmo sin cabeza?
+    lor.7.13.1: {lemma: "con", morph: "ADP", gloss: "with"}   # con
+    lor.7.13.2: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.7.13.3: {lemma: "ritmo", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "rhythm"}   # ritmo
+    lor.7.13.4: {lemma: "sin", morph: "ADP", gloss: "without"}   # sin
+    lor.7.13.5: {lemma: "cabeza", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "head"}   # cabeza
+    # lor.7.14 ¿Qué luna recogerá
+    lor.7.14.1: {lemma: "qué", morph: "DET|PronType=Int", gloss: "what"}   # Qué
+    lor.7.14.2: {lemma: "luna", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "moon"}   # luna
+    lor.7.14.3: {lemma: "recoger", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin", gloss: "will-gather-up"}   # recogerá
+    # lor.7.15 tu dolor del cal y adelfa?
+    lor.7.15.1: {lemma: "tu", morph: "DET|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs", gloss: "your"}   # tu
+    lor.7.15.2: {lemma: "dolor", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "pain"}   # dolor
+    lor.7.15.3: {lemma: "de", morph: "ADP", gloss: "of"}   # del, a misprint for de
+    lor.7.15.4: {lemma: "cal", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "lime"}   # cal
+    lor.7.15.5: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.7.15.6: {lemma: "adelfa", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "oleander"}   # adelfa
+    # lor.7.16 Tierra de luz,
+    lor.7.16.1: {lemma: "tierra", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "land"}   # Tierra
+    lor.7.16.2: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.7.16.3: {lemma: "luz", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "light"}   # luz
+    # lor.7.17 cielo de tierra.
+    lor.7.17.1: {lemma: "cielo", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "sky"}   # cielo
+    lor.7.17.2: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.7.17.3: {lemma: "tierra", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "earth"}   # tierra
+    # lor.8.1 Después de pasar
+    lor.8.1.1: {lemma: "después", morph: "ADV", gloss: "after"}   # Después
+    lor.8.1.2: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.8.1.3: {lemma: "pasar", morph: "VERB|VerbForm=Inf", gloss: "to-pass"}   # pasar
+    # lor.8.2 Los niños miran
+    lor.8.2.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # Los
+    lor.8.2.2: {lemma: "niño", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "children"}   # niños
+    lor.8.2.3: {lemma: "mirar", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "look-at"}   # miran
+    # lor.8.3 un punto lejano.
+    lor.8.3.1: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.8.3.2: {lemma: "punto", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "point"}   # punto
+    lor.8.3.3: {lemma: "lejano", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "distant"}   # lejano
+    # lor.8.4 Los candiles se apagan.
+    lor.8.4.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # Los
+    lor.8.4.2: {lemma: "candil", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "oil-lamps"}   # candiles
+    lor.8.4.3: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.8.4.4: {lemma: "apagar", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "go-out"}   # apagan
+    # lor.8.5 Unas muchachas ciegas
+    lor.8.5.1: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Fem|Number=Plur|PronType=Art", gloss: "some"}   # Unas
+    lor.8.5.2: {lemma: "muchacho", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "girls"}   # muchachas
+    lor.8.5.3: {lemma: "ciego", morph: "ADJ|Gender=Fem|Number=Plur", gloss: "blind"}   # ciegas
+    # lor.8.6 preguntan a la luna,
+    lor.8.6.1: {lemma: "preguntar", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "ask"}   # preguntan
+    lor.8.6.2: {lemma: "a", morph: "ADP", gloss: "(to)"}   # a
+    lor.8.6.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.8.6.4: {lemma: "luna", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "moon"}   # luna
+    # lor.8.7 y por el aire ascienden
+    lor.8.7.1: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.8.7.2: {lemma: "por", morph: "ADP", gloss: "through"}   # por
+    lor.8.7.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.8.7.4: {lemma: "aire", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "air"}   # aire
+    lor.8.7.5: {lemma: "ascender", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "rise"}   # ascienden
+    # lor.8.8 espirales de llanto.
+    lor.8.8.1: {lemma: "espiral", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "spirals"}   # espirales
+    lor.8.8.2: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.8.8.3: {lemma: "llanto", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "weeping"}   # llanto
+    # lor.8.9 Las montañas miran
+    lor.8.9.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Plur|PronType=Art", gloss: "the"}   # Las
+    lor.8.9.2: {lemma: "montaña", morph: "NOUN|Gender=Fem|Number=Plur", gloss: "mountains"}   # montañas
+    lor.8.9.3: {lemma: "mirar", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "look-at"}   # miran
+    # lor.8.10 un punto lejano.
+    lor.8.10.1: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # un
+    lor.8.10.2: {lemma: "punto", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "point"}   # punto
+    lor.8.10.3: {lemma: "lejano", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "distant"}   # lejano
+    # lor.9.1 Y después
+    lor.9.1.1: {lemma: "y", morph: "CCONJ", gloss: "and"}   # Y
+    lor.9.1.2: {lemma: "después", morph: "ADV", gloss: "afterward"}   # después
+    # lor.9.2 Los laberintos
+    lor.9.2.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # Los
+    lor.9.2.2: {lemma: "laberinto", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "labyrinths"}   # laberintos
+    # lor.9.3 que crea el tiempo,
+    lor.9.3.1: {lemma: "que", morph: "PRON|PronType=Rel", gloss: "that"}   # que
+    lor.9.3.2: {lemma: "crear", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "creates"}   # crea
+    lor.9.3.3: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.9.3.4: {lemma: "tiempo", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "time"}   # tiempo
+    # lor.9.4 se desvanecen.
+    lor.9.4.1: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.9.4.2: {lemma: "desvanecer", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "fade-away"}   # desvanecen
+    # lor.9.5 (Sólo queda
+    lor.9.5.1: {lemma: "solo", morph: "ADV", gloss: "only"}   # Sólo
+    lor.9.5.2: {lemma: "quedar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "remains"}   # queda
+    # lor.9.6 el desierto.)
+    lor.9.6.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.9.6.2: {lemma: "desierto", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "desert"}   # desierto
+    # lor.9.7 El corazón
+    lor.9.7.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # El
+    lor.9.7.2: {lemma: "corazón", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "heart"}   # corazón
+    # lor.9.8 fuente del deseo,
+    lor.9.8.1: {lemma: "fuente", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "fountain"}   # fuente
+    lor.9.8.2: {lemma: "de + el", morph: "ADP + DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "of-the"}   # del
+    lor.9.8.3: {lemma: "deseo", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "desire"}   # deseo
+    # lor.9.9 se desvanece.
+    lor.9.9.1: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.9.9.2: {lemma: "desvanecer", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "fades-away"}   # desvanece
+    # lor.9.10 (Sólo queda
+    lor.9.10.1: {lemma: "solo", morph: "ADV", gloss: "only"}   # Sólo
+    lor.9.10.2: {lemma: "quedar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "remains"}   # queda
+    # lor.9.11 el desierto.)
+    lor.9.11.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.9.11.2: {lemma: "desierto", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "desert"}   # desierto
+    # lor.9.12 La ilusión de la aurora
+    lor.9.12.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # La
+    lor.9.12.2: {lemma: "ilusión", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "illusion"}   # ilusión
+    lor.9.12.3: {lemma: "de", morph: "ADP", gloss: "of"}   # de
+    lor.9.12.4: {lemma: "el", morph: "DET|Definite=Def|Gender=Fem|Number=Sing|PronType=Art", gloss: "the"}   # la
+    lor.9.12.5: {lemma: "aurora", morph: "NOUN|Gender=Fem|Number=Sing", gloss: "dawn"}   # aurora
+    # lor.9.13 y los besos,
+    lor.9.13.1: {lemma: "y", morph: "CCONJ", gloss: "and"}   # y
+    lor.9.13.2: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Plur|PronType=Art", gloss: "the"}   # los
+    lor.9.13.3: {lemma: "beso", morph: "NOUN|Gender=Masc|Number=Plur", gloss: "kisses"}   # besos
+    # lor.9.14 se desvanecen.
+    lor.9.14.1: {lemma: "se", morph: "PRON|Case=Acc|Person=3|PronType=Prs|Reflex=Yes", gloss: "(self)"}   # se
+    lor.9.14.2: {lemma: "desvanecer", morph: "VERB|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin", gloss: "fade-away"}   # desvanecen
+    # lor.9.15 Sólo queda
+    lor.9.15.1: {lemma: "solo", morph: "ADV", gloss: "only"}   # Sólo
+    lor.9.15.2: {lemma: "quedar", morph: "VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin", gloss: "remains"}   # queda
+    # lor.9.16 el desierto.
+    lor.9.16.1: {lemma: "el", morph: "DET|Definite=Def|Gender=Masc|Number=Sing|PronType=Art", gloss: "the"}   # el
+    lor.9.16.2: {lemma: "desierto", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "desert"}   # desierto
+    # lor.9.17 Un ondulado
+    lor.9.17.1: {lemma: "uno", morph: "DET|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art", gloss: "a"}   # Un
+    lor.9.17.2: {lemma: "ondulado", morph: "ADJ|Gender=Masc|Number=Sing", gloss: "rippling"}   # ondulado
+    # lor.9.18 desierto.
+    lor.9.18.1: {lemma: "desierto", morph: "NOUN|Gender=Masc|Number=Sing", gloss: "desert"}   # desierto

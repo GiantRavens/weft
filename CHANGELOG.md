@@ -9,6 +9,37 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### García Lorca: three rivers and a deep song
+
+Two parts of Federico García Lorca's Poema del cante jondo are in the library, in the text of its first edition (Madrid, 1931). The book became free in the United States on 1 January 2027. The first is the little
+ballad of the three rivers, the great one of Seville and the two small ones of Granada. The second is the whole Poema de la siguiriya gitana, seven short poems that follow one song of the
+Gitanos of Andalusia: the olive trees, the guitar, the cry, the silence, and what is left afterward. There are 512 words, each with its sound, a gloss, its dictionary form and its grammar.
+
+We read the Spanish letter by letter on photographs of the book. The copy on Spanish Wikisource differs from it in small ways. One line that it prints whole is broken in two in the book, and the book has a slip of its own, which we keep and explain.
+
+No English version printed before 1932 was found, so the English is our own, close and plain, line by line. The notes tell what a siguiriya, a soleá and cante jondo are, who the Gitanos are and what the word says,
+which rivers are meant and which towers may be, and what Lorca said about this music in a lecture in Granada in 1922. Where the poem leaves a question open, so do they.
+
+The sound is that of an educated reader of Granada about 1931, and it is approximate. It is not the poet's voice: no recording is known for certain to be his. The standard speech of Spain is the second choice.
+
+The annotation, the translation and the notes were made by one model pass and checked by independent reviewer passes; no person has yet read them through. To try it, open `lorca-cante-jondo` and go to La guitarra.
+
+### The Giant Tortoise, a story by Horacio Quiroga, whole
+
+A man in Buenos Aires falls ill, and a friend sends him to live in the forest. There he finds a tiger about to eat a tortoise as high as a chair. He is hungry too. What he does then, and what
+the tortoise does later, is the story. Horacio Quiroga wrote it for children. A magazine in Buenos Aires printed it in 1916, and in 1918 it became the first story of his book Cuentos de la selva, Tales of the Jungle. It is now in
+the library, whole, 1,709 words in short and simple sentences. It is a good first story in Spanish, for a child or for a grown person.
+
+The Spanish is that of the book of 1918, and we read all eleven pages again on a scan of it. Two English versions stand under the lines. Arthur Livingston's of 1922 is lively but retells the story: he moves the
+forest to the Andes, gives the man five orphaned brothers and the tortoise a house with a tank of water. So there is also a new, close translation of our own, line by line. The notes say where
+the two part.
+
+The sound is new on this site: the speech of Buenos Aires and Montevideo about 1918, after descriptions printed in 1921 and 1926. Yo is zhoh, with the s of measure. The standard speech of Spain is the second choice.
+Notes explain the words of the place, such as monte, mate and yuyito, and why the mouse in the story is a famous one.
+
+The annotation, the new translation and the notes were made by one model pass and checked by independent reviewer passes; no person has yet read them through. To try it, open `quiroga-selva` and start at the first
+line.
+
 ### German words that had the wrong sound
 
 About twenty German words had a wrong vowel length or a wrong ch in the sound row, and now have the right one. They include machen, Mädchen, natürlich, solche, Energie, Prinzip and Relativität.

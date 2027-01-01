@@ -90,7 +90,7 @@ Each finished major work, and two collections, can be downloaded as an EPUB from
 
 ## Status
 
-One hundred and fifty works built across thirty-four languages, oldest first in the library:
+One hundred and fifty-two works built across thirty-four languages, oldest first in the library:
 
 | Work | Passage | Schemes | Translations |
 |---|---|---|---|
@@ -177,6 +177,8 @@ One hundred and fifty works built across thirty-four languages, oldest first in 
 | Dante, Inferno 1 | the whole canto, 136 lines | Florentine (about 1307), modern Italian; lemma and form from UD Italian-Old | Longfellow 1867, Cary 1814 |
 | Pero Vaz de Caminha, letter on the finding of Brazil | folios 1r-3r (1 May 1500): the salutation, the sighting of Monte Pascoal, the first men on the beach, the reef harbor, and the description of the people, with their lip-plugs and feather head-dress; the manuscript's spelling | Lisbon about 1500-1540, modern European, modern Brazilian | Weft editorial (draft); Greenlee 1938 cited |
 | Columbus, letter of 1493 | the landfall and first description | Castilian of about 1492, modern Spanish | Major 1870, Quaritch 1893 |
+| Quiroga, La tortuga gigante | the whole story, the first of the eight in Cuentos de la selva (Buenos Aires, 1918): 168 lines, 1,709 words | the River Plate about 1918 (Buenos Aires and Montevideo), modern Castilian | Weft editorial (draft); Livingston 1922 |
+| García Lorca, Poema del cante jondo | the opening ballad of the three rivers and the whole Poema de la siguiriya gitana, seven poems, from the first edition (Madrid, 1931): 150 lines, 512 words | Granada about 1931 (approximate), modern Castilian | Weft editorial (draft) |
 | Petrarch, Canzoniere 1 | sonnet, 14 lines | Florentine (about 1350), modern Italian | Nott in Bohn 1859, Higginson 1903; Auslander 1931 cited |
 | Chaucer, The Canterbury Tales: General Prologue | the whole Prologue, 858 lines, from Skeat's text of 1894; lemma, grammar and gloss hand-annotated (draft) | London English (about 1390), with each line's syllable count | Tatlock and MacKaye 1912 (prose) |
 | Chaucer, The Canterbury Tales: The Knight's Tale | the whole tale in its four parts, 2,250 lines (A 859-3108), from Skeat's text of 1894; lemma, grammar and gloss annotated by a model (draft); with the Prologue above and the Miller below, lines 1 to 3854 of Fragment A | London English (about 1390), with each line's syllable count | Tatlock and MacKaye 1912 (prose, a few lines left out or softened; the places are noted) |
@@ -252,8 +254,8 @@ row, generated from the transliteration, and a labeled Weft translation where no
 modern one exists. The Rigveda page reads the accent strokes of the Devanagari back into pitch
 accents, checks them against the transliteration, and computes the gāyatrī meter.
 
-Each page and library card carries an extent pill: complete work (62 works, among them the seven
-Eddic poems, the Zhouyi and the Wilhelmus), complete section (a canto, a chapter, a hymn: 52 works) or excerpt (36
+Each page and library card carries an extent pill: complete work (63 works, among them the seven
+Eddic poems, the Zhouyi and the Wilhelmus), complete section (a canto, a chapter, a hymn: 53 works) or excerpt (36
 works). Every built line is glossed; the pill says how much of the work is built, and it changes as
 more lands. The field is `extent` in the manifest (`docs/schema.md`).
 

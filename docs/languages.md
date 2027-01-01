@@ -129,6 +129,8 @@ shows no invitation.
 | | | Da Ponte, Le nozze di Figaro (1786) | florentine (first), modern | medium |
 | | | Verdi, Brindisi and Credo (1853, 1887) | florentine (first), modern | medium |
 | Spanish | `spanish` | Columbus, 1493 | c1492 (first), modern | medium |
+| | | Quiroga, La tortuga gigante (1918) | rioplata-1918 (first), modern | medium |
+| | | García Lorca, Poema del cante jondo (1931) | granada-1931 (first), modern | medium |
 | Portuguese | `portuguese` | Camões, Os Lusíadas I.1-3 | lisboa1540 (first), europeu, brasileiro | medium |
 | | | Caminha, letter of 1500 | lisboa1540 (first), europeu, brasileiro | medium |
 | Old Dutch | `middledutch` | Hebban olla vogala (about 1100) | odt1100 (first), classroom | low |
@@ -1253,14 +1255,33 @@ modeled since each word is sounded alone (manifest). Camões's own speech is not
 **Schemes.**
 - `c1492`, "Castilian about 1492: Nebrija's day (approximate)": six sibilants (ts, dz, s, z, ʃ, ʒ),
   aspirated h from Latin f, b and v distinct, modern stress.
+- `rioplata-1918`, "The River Plate about 1918: educated speech of Buenos Aires and Montevideo", for Quiroga's La tortuga gigante:
+  s, z and soft c are one sound; y and ll are one sound, the s of measure; s before a consonant is a light breath (written ʰ: estaba is
+  ehʰ-TAH-bah).
+- `granada-1931`, "Granada about 1931: an educated reader of the city (approximate)", for Lorca's Poema del cante jondo: s, z and soft c are one
+  sound; s at the end of a syllable is a light breath, before a pause too (los ríos is lohʰ RREE-ohʰ); j is h; y and ll are one sound, as in yes.
 - `modern`, "Modern Castilian".
 
-**What it rests on.** Nebrija, *Gramática de la lengua castellana* (1492) and *Reglas de
+**What it rests on.** For `c1492`, Nebrija, *Gramática de la lengua castellana* (1492) and *Reglas de
 orthographía* (1517), and his *Vocabulario* for aspirated h; Lapesa, *Historia de la lengua
 española*; Penny, *A History of the Spanish Language* (module). The sound comes from
 `pipeline/weft/data/es_lexicon.yaml`, a normalized period spelling per word.
 
-**Where it is weakest.** The value of h from Latin f, the b and v distinction, and the quality of the
+For `rioplata-1918`, two descriptions close to the time: Pedro Henríquez Ureña, *Observaciones sobre el español en América* (1921), who
+calls a y like the French j characteristic of Argentina and Uruguay and names Argentina where s is weakened at the end of a syllable, and
+Tomás Navarro Tomás, *Manual de pronunciación española* (3rd edition, 1926), whose list of unstressed words is used too. The history of the y is taken from
+Canale and Coll (2016): a witness of 1867-1868 already heard the French j, and the voiceless sound of Buenos Aires today is dated from about 1930. The
+sound comes from the modern spelling by rule, and the edition marks what follows each word, because a final s depends on it.
+
+For `granada-1931`, Navarro Tomás again, for Andalusian speech in general, and for the city Moya Corral and Sosiński, *La distinción s/θ en
+Granada* (2021), who quote the survey of 1933: the common people said z for s, and seseo and the distinction of s and z were gaining on them.
+The same authors treat the Castilian j as a later arrival in Granada.
+
+**Where it is weakest.** For `granada-1931`, how much of the Andalusian sound an educated reader kept in verse. It is a judgment, and some will
+have kept z apart from s. Navarro Tomás says that the reading of verse asks for that distinction, and he does not accept the breathed final s in correct speech. The scheme is not Lorca's voice, of which no confirmed recording is known. For `rioplata-1918`, the s: that an educated reader of 1918 let it go to a breath when reading aloud is likely
+and not proved, since Navarro Tomás calls the habit popular. Schools taught ll apart from y, and some readers may have kept it.
+
+For `c1492`, the value of h from Latin f, the b and v distinction, and the quality of the
 sibilants (manifest). How far ts and dz had lost their stop element by 1492 is uncertain (module).
 Columbus's own Genoese and Portuguese-colored speech is not modeled.
 

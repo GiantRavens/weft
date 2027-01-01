@@ -1,0 +1,775 @@
+# Weft edition of two parts of Federico García Lorca's Poema del cante jondo (Madrid: Ediciones Ulises, Compañía Ibero-Americana de
+# Publicaciones, 1931), pages 11 to 30: the Baladilla de los tres ríos, which opens the book, and the whole Poema de la siguiriya gitana,
+# its seven poems with their title page.
+# The text is that of the first edition, read letter by letter on the page images of the Biblioteca Nacional de España (bdh0000274164, on
+# Wikimedia Commons, images 7 to 17). The transcription on Spanish Wikisource, which names no edition, was used as a check: each
+# place where it has other words, letters or marks is declared below, and the page of 1931 is followed. One line break differs too:
+# 'Es inútil / callarla.' (4.8 and 4.9) is two lines in 1931 and one on Wikisource.
+#   t      the word as printed in 1931, with its marks. Titles, printed there in spaced capitals, are set in small letters
+#   n      today's spelling, only where it is another: fué; and the misprint del for de on p. 25. (sólo is still allowed today and has none)
+#   next   what follows the word: v a vowel, c a consonant, s the sound s, p a pause (pipeline/weft/spanish.py)
+#   weak   true: said without stress here; false: stressed
+# Each section is one poem (section 2 is the title page of the siguiriya poems) and its first line is the title. `ref` gives the page
+# of the book and marks where a stanza begins; the refrains are in italics in the book.
+work: lorca-cante-jondo
+joiner: " "
+verify_strip: "''"
+verify_corrections:
+  - {ocr: "A Salvador Quintero", print: "A Salvador Quintero.", in: sources/ws-baladilla.txt}
+  - {ocr: "que se fue y no vino", print: "que se fué y no vino", in: sources/ws-baladilla.txt}
+  - {ocr: "que se fue por el aire", print: "que se fué por el aire", in: sources/ws-baladilla.txt}
+  - {ocr: "Los dos ríos de Granada, uno llanto", print: "Los dos ríos de Granada uno llanto", in: sources/ws-baladilla.txt}
+  - {ocr: "barcos de vela Sevilla", print: "barcos de vela, Sevilla", in: sources/ws-baladilla.txt}
+  - {ocr: "sobre los estanques. ¡Ay", print: "sobre los estanques, ¡Ay", in: sources/ws-baladilla.txt}
+  - {ocr: "A Carlos Morla Vicuña", print: "A Carlos Morla Vicuña.", in: sources/ws-siguiriya.txt}
+  - {ocr: "Los olivos están cargados", print: "Los olivos, están cargados", in: sources/ws-siguiriya.txt}
+  - {ocr: "¡Oh, guitarra", print: "¡Oh guitarra", in: sources/ws-siguiriya.txt}
+  - {ocr: "sera un arco iris", print: "será un arco iris", in: sources/ws-siguiriya.txt}
+  - {ocr: "arco de viola el grito", print: "arco de viola, el grito", in: sources/ws-siguiriya.txt}
+  - {ocr: "que nunca llega, tiene", print: "que nunca llega; tiene", in: sources/ws-siguiriya.txt}
+  - {ocr: "¿A dónde vas, siguiriya, con", print: "¿Adónde vas siguiriya con", in: sources/ws-siguiriya.txt}
+  - {ocr: "tu dolor de cal", print: "tu dolor del cal", in: sources/ws-siguiriya.txt}
+  - {ocr: "que crea el tiempo se desvanecen", print: "que crea el tiempo, se desvanecen", in: sources/ws-siguiriya.txt}
+  - {ocr: "El corazón, fuente", print: "El corazón fuente", in: sources/ws-siguiriya.txt}
+sections:
+  - id: "1"
+    title: "Baladilla de los tres ríos: Little Ballad of the Three Rivers"
+    verify_in: sources/ws-baladilla.txt
+    lines:
+      - ref: "p. 11"
+        tokens:
+          - {t: "Baladilla", next: c}
+          - {t: "de", next: c}
+          - {t: "los", next: c}
+          - {t: "tres", next: c}
+          - {t: "ríos", next: p}
+      - tokens:
+          - {t: "A", next: s}
+          - {t: "Salvador", next: c}
+          - {t: "Quintero.", next: p}
+      - ref: "p. 13, stanza 1"
+        tokens:
+          - {t: "El", next: c}
+          - {t: "río", next: c}
+          - {t: "Guadalquivir", next: p}
+      - tokens:
+          - {t: "va", next: v}
+          - {t: "entre", next: c, weak: true}
+          - {t: "naranjos", next: v}
+          - {t: "y", next: v}
+          - {t: "olivos.", next: p}
+      - tokens:
+          - {t: "Los", next: c}
+          - {t: "dos", next: c}
+          - {t: "ríos", next: c}
+          - {t: "de", next: c}
+          - {t: "Granada", next: p}
+      - tokens:
+          - {t: "bajan", next: c}
+          - {t: "de", next: c}
+          - {t: "la", next: c}
+          - {t: "nieve", next: v}
+          - {t: "al", next: c}
+          - {t: "trigo.", next: p}
+      - ref: "refrain"
+        tokens:
+          - {t: "¡Ay,", next: p}
+          - {t: "amor", next: p}
+      - tokens:
+          - {t: "que", next: s}
+          - {t: "se", next: c}
+          - {t: "fué", n: "fue", next: v}
+          - {t: "y", next: c}
+          - {t: "no", next: c}
+          - {t: "vino!", next: p}
+      - ref: "stanza 2"
+        tokens:
+          - {t: "El", next: c}
+          - {t: "río", next: c}
+          - {t: "Guadalquivir", next: p}
+      - tokens:
+          - {t: "tiene", next: c}
+          - {t: "las", next: c}
+          - {t: "barbas", next: c}
+          - {t: "granates.", next: p}
+      - tokens:
+          - {t: "Los", next: c}
+          - {t: "dos", next: c}
+          - {t: "ríos", next: c}
+          - {t: "de", next: c}
+          - {t: "Granada", next: p}
+      - tokens:
+          - {t: "uno", next: c}
+          - {t: "llanto", next: v}
+          - {t: "y", next: v}
+          - {t: "otro", next: s}
+          - {t: "sangre.", next: p}
+      - ref: "refrain"
+        tokens:
+          - {t: "¡Ay,", next: p}
+          - {t: "amor", next: p}
+      - tokens:
+          - {t: "que", next: s}
+          - {t: "se", next: c}
+          - {t: "fué", n: "fue", next: c}
+          - {t: "por", next: v}
+          - {t: "el", next: v}
+          - {t: "aire!", next: p}
+      - ref: "stanza 3"
+        tokens:
+          - {t: "Para", next: c}
+          - {t: "los", next: c}
+          - {t: "barcos", next: c}
+          - {t: "de", next: c}
+          - {t: "vela,", next: p}
+      - tokens:
+          - {t: "Sevilla", next: c}
+          - {t: "tiene", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "camino;", next: p}
+      - tokens:
+          - {t: "por", next: v}
+          - {t: "el", next: v}
+          - {t: "agua", next: c}
+          - {t: "de", next: c}
+          - {t: "Granada", next: p}
+      - tokens:
+          - {t: "sólo", next: c}
+          - {t: "reman", next: c}
+          - {t: "los", next: s}
+          - {t: "suspiros.", next: p}
+      - ref: "p. 14, refrain"
+        tokens:
+          - {t: "¡Ay,", next: p}
+          - {t: "amor", next: p}
+      - tokens:
+          - {t: "que", next: s}
+          - {t: "se", next: c}
+          - {t: "fué", n: "fue", next: v}
+          - {t: "y", next: c}
+          - {t: "no", next: c}
+          - {t: "vino!", next: p}
+      - ref: "stanza 4"
+        tokens:
+          - {t: "Guadalquivir,", next: p}
+          - {t: "alta", next: c}
+          - {t: "torre", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "viento", next: v}
+          - {t: "en", next: c}
+          - {t: "los", next: c}
+          - {t: "naranjales.", next: p}
+      - tokens:
+          - {t: "Dauro", next: v}
+          - {t: "y", next: c}
+          - {t: "Genil,", next: p}
+          - {t: "torrecillas", next: p}
+      - tokens:
+          - {t: "muertas", next: s}
+          - {t: "sobre", next: c, weak: true}
+          - {t: "los", next: v}
+          - {t: "estanques,", next: p}
+      - ref: "refrain"
+        tokens:
+          - {t: "¡Ay,", next: p}
+          - {t: "amor", next: p}
+      - tokens:
+          - {t: "que", next: s}
+          - {t: "se", next: c}
+          - {t: "fué", n: "fue", next: c}
+          - {t: "por", next: v}
+          - {t: "el", next: v}
+          - {t: "aire!", next: p}
+      - ref: "stanza 5"
+        tokens:
+          - {t: "¡Quién", next: c}
+          - {t: "dirá", next: c}
+          - {t: "que", next: v}
+          - {t: "el", next: v}
+          - {t: "agua", next: c}
+          - {t: "lleva", next: p}
+      - tokens:
+          - {t: "un", next: c, weak: false}
+          - {t: "fuego", next: c}
+          - {t: "fatuo", next: c}
+          - {t: "de", next: c}
+          - {t: "gritos!", next: p}
+      - ref: "refrain"
+        tokens:
+          - {t: "¡Ay,", next: p}
+          - {t: "amor", next: p}
+      - tokens:
+          - {t: "que", next: s}
+          - {t: "se", next: c}
+          - {t: "fué", n: "fue", next: v}
+          - {t: "y", next: c}
+          - {t: "no", next: c}
+          - {t: "vino!", next: p}
+      - ref: "stanza 6"
+        tokens:
+          - {t: "Lleva", next: v}
+          - {t: "azahar,", next: p}
+          - {t: "lleva", next: v}
+          - {t: "olivas,", next: p}
+      - tokens:
+          - {t: "Andalucía,", next: p}
+          - {t: "a", next: c}
+          - {t: "tus", next: c}
+          - {t: "mares.", next: p}
+      - ref: "refrain"
+        tokens:
+          - {t: "¡Ay,", next: p}
+          - {t: "amor", next: p}
+      - tokens:
+          - {t: "que", next: s}
+          - {t: "se", next: c}
+          - {t: "fué", n: "fue", next: c}
+          - {t: "por", next: v}
+          - {t: "el", next: v}
+          - {t: "aire!", next: p}
+  - id: "2"
+    title: "Poema de la siguiriya gitana: title page"
+    verify_in: sources/ws-siguiriya.txt
+    lines:
+      - ref: "p. 15"
+        tokens:
+          - {t: "Poema", next: c}
+          - {t: "de", next: c}
+          - {t: "la", next: s}
+          - {t: "siguiriya", next: c}
+          - {t: "gitana", next: p}
+      - tokens:
+          - {t: "A", next: c}
+          - {t: "Carlos", next: c}
+          - {t: "Morla", next: c}
+          - {t: "Vicuña.", next: p}
+  - id: "3"
+    title: "Paisaje: Landscape"
+    verify_in: sources/ws-siguiriya.txt
+    lines:
+      - ref: "p. 17"
+        tokens:
+          - {t: "Paisaje", next: p}
+      - tokens:
+          - {t: "El", next: c}
+          - {t: "campo", next: p}
+      - tokens:
+          - {t: "de", next: v}
+          - {t: "olivos", next: p}
+      - tokens:
+          - {t: "se", next: v}
+          - {t: "abre", next: v}
+          - {t: "y", next: s}
+          - {t: "se", next: s}
+          - {t: "cierra", next: p}
+      - tokens:
+          - {t: "como", next: v, weak: true}
+          - {t: "un", next: v, weak: false}
+          - {t: "abanico.", next: p}
+      - tokens:
+          - {t: "Sobre", next: v, weak: true}
+          - {t: "el", next: v}
+          - {t: "olivar", next: p}
+      - tokens:
+          - {t: "hay", next: v}
+          - {t: "un", next: s, weak: false}
+          - {t: "cielo", next: v}
+          - {t: "hundido", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "una", next: c}
+          - {t: "lluvia", next: v}
+          - {t: "oscura", next: p}
+      - tokens:
+          - {t: "de", next: c}
+          - {t: "luceros", next: c}
+          - {t: "fríos.", next: p}
+      - tokens:
+          - {t: "Tiembla", next: c}
+          - {t: "junco", next: v}
+          - {t: "y", next: c}
+          - {t: "penumbra", next: p}
+      - tokens:
+          - {t: "a", next: c}
+          - {t: "la", next: v}
+          - {t: "orilla", next: c}
+          - {t: "del", next: c}
+          - {t: "río.", next: p}
+      - tokens:
+          - {t: "Se", next: c}
+          - {t: "riza", next: v}
+          - {t: "el", next: v}
+          - {t: "aire", next: c}
+          - {t: "gris.", next: p}
+      - tokens:
+          - {t: "Los", next: v}
+          - {t: "olivos,", next: p}
+      - tokens:
+          - {t: "están", next: c}
+          - {t: "cargados", next: p}
+      - tokens:
+          - {t: "de", next: c}
+          - {t: "gritos.", next: p}
+      - tokens:
+          - {t: "Una", next: c}
+          - {t: "bandada", next: p}
+      - tokens:
+          - {t: "de", next: c}
+          - {t: "pájaros", next: c}
+          - {t: "cautivos,", next: p}
+      - tokens:
+          - {t: "que", next: c}
+          - {t: "mueven", next: s}
+          - {t: "sus", next: c}
+          - {t: "larguísimas", next: p}
+      - tokens:
+          - {t: "colas", next: v}
+          - {t: "en", next: c}
+          - {t: "lo", next: s}
+          - {t: "sombrío.", next: p}
+  - id: "4"
+    title: "La guitarra: The Guitar"
+    verify_in: sources/ws-siguiriya.txt
+    lines:
+      - ref: "p. 19"
+        tokens:
+          - {t: "La", next: c}
+          - {t: "guitarra", next: p}
+      - tokens:
+          - {t: "Empieza", next: v}
+          - {t: "el", next: c}
+          - {t: "llanto", next: p}
+      - tokens:
+          - {t: "de", next: c}
+          - {t: "la", next: c}
+          - {t: "guitarra.", next: p}
+      - tokens:
+          - {t: "Se", next: c}
+          - {t: "rompen", next: c}
+          - {t: "las", next: c}
+          - {t: "copas", next: p}
+      - tokens:
+          - {t: "de", next: c}
+          - {t: "la", next: c}
+          - {t: "madrugada.", next: p}
+      - tokens:
+          - {t: "Empieza", next: v}
+          - {t: "el", next: c}
+          - {t: "llanto", next: p}
+      - tokens:
+          - {t: "de", next: c}
+          - {t: "la", next: c}
+          - {t: "guitarra.", next: p}
+      - tokens:
+          - {t: "Es", next: v}
+          - {t: "inútil", next: p}
+      - tokens:
+          - {t: "callarla.", next: p}
+      - tokens:
+          - {t: "Es", next: v}
+          - {t: "imposible", next: p}
+      - tokens:
+          - {t: "callarla.", next: p}
+      - tokens:
+          - {t: "Llora", next: c}
+          - {t: "monótona", next: p}
+      - tokens:
+          - {t: "como", next: c, weak: true}
+          - {t: "llora", next: v}
+          - {t: "el", next: v}
+          - {t: "agua,", next: p}
+      - tokens:
+          - {t: "como", next: c, weak: true}
+          - {t: "llora", next: v}
+          - {t: "el", next: c}
+          - {t: "viento", next: p}
+      - tokens:
+          - {t: "sobre", next: c, weak: true}
+          - {t: "la", next: c}
+          - {t: "nevada.", next: p}
+      - tokens:
+          - {t: "Es", next: v}
+          - {t: "imposible", next: p}
+      - tokens:
+          - {t: "callarla.", next: p}
+      - tokens:
+          - {t: "Llora", next: c}
+          - {t: "por", next: c}
+          - {t: "cosas", next: p}
+      - tokens:
+          - {t: "lejanas.", next: p}
+      - ref: "p. 20"
+        tokens:
+          - {t: "Arena", next: c}
+          - {t: "del", next: s}
+          - {t: "Sur", next: c}
+          - {t: "caliente", next: p}
+      - tokens:
+          - {t: "que", next: c}
+          - {t: "pide", next: c}
+          - {t: "camelias", next: c}
+          - {t: "blancas.", next: p}
+      - tokens:
+          - {t: "Llora", next: c}
+          - {t: "flecha", next: s}
+          - {t: "sin", next: c}
+          - {t: "blanco,", next: p}
+      - tokens:
+          - {t: "la", next: c}
+          - {t: "tarde", next: s}
+          - {t: "sin", next: c}
+          - {t: "mañana,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "el", next: c}
+          - {t: "primer", next: c}
+          - {t: "pájaro", next: c}
+          - {t: "muerto", next: p}
+      - tokens:
+          - {t: "sobre", next: c, weak: true}
+          - {t: "la", next: c}
+          - {t: "rama.", next: p}
+      - tokens:
+          - {t: "¡Oh", next: c}
+          - {t: "guitarra!", next: p}
+      - tokens:
+          - {t: "Corazón", next: c}
+          - {t: "malherido", next: p}
+      - tokens:
+          - {t: "por", next: s}
+          - {t: "cinco", next: v}
+          - {t: "espadas.", next: p}
+  - id: "5"
+    title: "El grito: The Cry"
+    verify_in: sources/ws-siguiriya.txt
+    lines:
+      - ref: "p. 21"
+        tokens:
+          - {t: "El", next: c}
+          - {t: "grito", next: p}
+      - ref: "stanza 1"
+        tokens:
+          - {t: "La", next: v}
+          - {t: "elipse", next: c}
+          - {t: "de", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "grito,", next: p}
+      - tokens:
+          - {t: "va", next: c}
+          - {t: "de", next: c}
+          - {t: "monte", next: p}
+      - tokens:
+          - {t: "a", next: c}
+          - {t: "monte.", next: p}
+      - ref: "stanza 2"
+        tokens:
+          - {t: "Desde", next: c, weak: true}
+          - {t: "los", next: v}
+          - {t: "olivos,", next: p}
+      - tokens:
+          - {t: "será", next: v}
+          - {t: "un", next: v, weak: false}
+          - {t: "arco", next: v}
+          - {t: "iris", next: c}
+          - {t: "negro", next: p}
+      - tokens:
+          - {t: "sobre", next: c, weak: true}
+          - {t: "la", next: c}
+          - {t: "noche", next: v}
+          - {t: "azul.", next: p}
+      - ref: "the cry"
+        tokens:
+          - {t: "¡Ay!", next: p}
+      - ref: "stanza 3"
+        tokens:
+          - {t: "Como", next: v, weak: true}
+          - {t: "un", next: v, weak: false}
+          - {t: "arco", next: c}
+          - {t: "de", next: c}
+          - {t: "viola,", next: p}
+      - tokens:
+          - {t: "el", next: c}
+          - {t: "grito", next: v}
+          - {t: "ha", next: v}
+          - {t: "hecho", next: c}
+          - {t: "vibrar", next: p}
+      - tokens:
+          - {t: "largas", next: c}
+          - {t: "cuerdas", next: c}
+          - {t: "del", next: c}
+          - {t: "viento.", next: p}
+      - ref: "the cry"
+        tokens:
+          - {t: "¡Ay!", next: p}
+      - ref: "stanza 4"
+        tokens:
+          - {t: "(Las", next: c}
+          - {t: "gentes", next: c}
+          - {t: "de", next: c}
+          - {t: "las", next: c}
+          - {t: "cuevas", next: p}
+      - tokens:
+          - {t: "asoman", next: s}
+          - {t: "sus", next: c}
+          - {t: "velones.)", next: p}
+      - ref: "the cry"
+        tokens:
+          - {t: "¡Ay!", next: p}
+  - id: "6"
+    title: "El silencio: The Silence"
+    verify_in: sources/ws-siguiriya.txt
+    lines:
+      - ref: "p. 23"
+        tokens:
+          - {t: "El", next: s}
+          - {t: "silencio", next: p}
+      - tokens:
+          - {t: "Oye,", next: p}
+          - {t: "hijo", next: c}
+          - {t: "mío,", next: p}
+          - {t: "el", next: s}
+          - {t: "silencio.", next: p}
+      - tokens:
+          - {t: "Es", next: v}
+          - {t: "un", next: s, weak: false}
+          - {t: "silencio", next: v}
+          - {t: "ondulado,", next: p}
+      - tokens:
+          - {t: "un", next: s, weak: false}
+          - {t: "silencio,", next: p}
+      - tokens:
+          - {t: "donde", next: c, weak: true}
+          - {t: "resbalan", next: c}
+          - {t: "valles", next: v}
+          - {t: "y", next: v}
+          - {t: "ecos", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "que", next: v}
+          - {t: "inclina", next: c}
+          - {t: "las", next: c}
+          - {t: "frentes", next: p}
+      - tokens:
+          - {t: "hacia", next: v, weak: true}
+          - {t: "el", next: s}
+          - {t: "suelo.", next: p}
+  - id: "7"
+    title: "El paso de la siguiriya: The Passing of the Siguiriya"
+    verify_in: sources/ws-siguiriya.txt
+    lines:
+      - ref: "p. 25"
+        tokens:
+          - {t: "El", next: c}
+          - {t: "paso", next: c}
+          - {t: "de", next: c}
+          - {t: "la", next: s}
+          - {t: "siguiriya", next: p}
+      - ref: "stanza 1"
+        tokens:
+          - {t: "Entre", next: c, weak: true}
+          - {t: "mariposas", next: c}
+          - {t: "negras,", next: p}
+      - tokens:
+          - {t: "va", next: v}
+          - {t: "una", next: c}
+          - {t: "muchacha", next: c}
+          - {t: "morena", next: p}
+      - tokens:
+          - {t: "junto", next: v}
+          - {t: "a", next: v}
+          - {t: "una", next: c}
+          - {t: "blanca", next: s}
+          - {t: "serpiente", next: p}
+      - tokens:
+          - {t: "de", next: c}
+          - {t: "niebla.", next: p}
+      - ref: "refrain"
+        tokens:
+          - {t: "Tierra", next: c}
+          - {t: "de", next: c}
+          - {t: "luz,", next: p}
+      - tokens:
+          - {t: "cielo", next: c}
+          - {t: "de", next: c}
+          - {t: "tierra.", next: p}
+      - ref: "stanza 2"
+        tokens:
+          - {t: "Va", next: v}
+          - {t: "encadenada", next: v}
+          - {t: "al", next: c}
+          - {t: "temblor", next: p}
+      - tokens:
+          - {t: "de", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "ritmo", next: c}
+          - {t: "que", next: c}
+          - {t: "nunca", next: c}
+          - {t: "llega;", next: p}
+      - tokens:
+          - {t: "tiene", next: v}
+          - {t: "el", next: c}
+          - {t: "corazón", next: c}
+          - {t: "de", next: c}
+          - {t: "plata", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "puñal", next: v}
+          - {t: "en", next: c}
+          - {t: "la", next: c}
+          - {t: "diestra.", next: p}
+      - ref: "stanza 3"
+        tokens:
+          - {t: "¿Adónde", next: c}
+          - {t: "vas", next: s}
+          - {t: "siguiriya", next: p}
+      - tokens:
+          - {t: "con", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "ritmo", next: s}
+          - {t: "sin", next: c}
+          - {t: "cabeza?", next: p}
+      - tokens:
+          - {t: "¿Qué", next: c}
+          - {t: "luna", next: c}
+          - {t: "recogerá", next: p}
+      - tokens:
+          - {t: "tu", next: c}
+          - {t: "dolor", next: c}
+          - {t: "del", n: "de", next: c}
+          - {t: "cal", next: v}
+          - {t: "y", next: v}
+          - {t: "adelfa?", next: p}
+      - ref: "refrain"
+        tokens:
+          - {t: "Tierra", next: c}
+          - {t: "de", next: c}
+          - {t: "luz,", next: p}
+      - tokens:
+          - {t: "cielo", next: c}
+          - {t: "de", next: c}
+          - {t: "tierra.", next: p}
+  - id: "8"
+    title: "Después de pasar: After Passing"
+    verify_in: sources/ws-siguiriya.txt
+    lines:
+      - ref: "p. 27"
+        tokens:
+          - {t: "Después", next: c}
+          - {t: "de", next: c}
+          - {t: "pasar", next: p}
+      - ref: "stanza 1"
+        tokens:
+          - {t: "Los", next: c}
+          - {t: "niños", next: c}
+          - {t: "miran", next: p}
+      - tokens:
+          - {t: "un", next: c, weak: false}
+          - {t: "punto", next: c}
+          - {t: "lejano.", next: p}
+      - ref: "stanza 2"
+        tokens:
+          - {t: "Los", next: c}
+          - {t: "candiles", next: s}
+          - {t: "se", next: v}
+          - {t: "apagan.", next: p}
+      - tokens:
+          - {t: "Unas", next: c}
+          - {t: "muchachas", next: s}
+          - {t: "ciegas", next: p}
+      - tokens:
+          - {t: "preguntan", next: v}
+          - {t: "a", next: c}
+          - {t: "la", next: c}
+          - {t: "luna,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "por", next: v}
+          - {t: "el", next: v}
+          - {t: "aire", next: v}
+          - {t: "ascienden", next: p}
+      - tokens:
+          - {t: "espirales", next: c}
+          - {t: "de", next: c}
+          - {t: "llanto.", next: p}
+      - ref: "stanza 3"
+        tokens:
+          - {t: "Las", next: c}
+          - {t: "montañas", next: c}
+          - {t: "miran", next: p}
+      - tokens:
+          - {t: "un", next: c, weak: false}
+          - {t: "punto", next: c}
+          - {t: "lejano.", next: p}
+  - id: "9"
+    title: "Y después: And Afterward"
+    verify_in: sources/ws-siguiriya.txt
+    lines:
+      - ref: "p. 29"
+        tokens:
+          - {t: "Y", next: c}
+          - {t: "después", next: p}
+      - ref: "stanza 1"
+        tokens:
+          - {t: "Los", next: c}
+          - {t: "laberintos", next: p}
+      - tokens:
+          - {t: "que", next: c}
+          - {t: "crea", next: v}
+          - {t: "el", next: c}
+          - {t: "tiempo,", next: p}
+      - tokens:
+          - {t: "se", next: c}
+          - {t: "desvanecen.", next: p}
+      - ref: "stanza 2"
+        tokens:
+          - {t: "(Sólo", next: c}
+          - {t: "queda", next: p}
+      - tokens:
+          - {t: "el", next: c}
+          - {t: "desierto.)", next: p}
+      - ref: "stanza 3"
+        tokens:
+          - {t: "El", next: c}
+          - {t: "corazón", next: p}
+      - tokens:
+          - {t: "fuente", next: c}
+          - {t: "del", next: c}
+          - {t: "deseo,", next: p}
+      - tokens:
+          - {t: "se", next: c}
+          - {t: "desvanece.", next: p}
+      - ref: "stanza 4"
+        tokens:
+          - {t: "(Sólo", next: c}
+          - {t: "queda", next: p}
+      - tokens:
+          - {t: "el", next: c}
+          - {t: "desierto.)", next: p}
+      - ref: "stanza 5"
+        tokens:
+          - {t: "La", next: v}
+          - {t: "ilusión", next: c}
+          - {t: "de", next: c}
+          - {t: "la", next: v}
+          - {t: "aurora", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "los", next: c}
+          - {t: "besos,", next: p}
+      - tokens:
+          - {t: "se", next: c}
+          - {t: "desvanecen.", next: p}
+      - ref: "p. 30, stanza 6"
+        tokens:
+          - {t: "Sólo", next: c}
+          - {t: "queda", next: p}
+      - tokens:
+          - {t: "el", next: c}
+          - {t: "desierto.", next: p}
+      - tokens:
+          - {t: "Un", next: v, weak: false}
+          - {t: "ondulado", next: p}
+      - tokens:
+          - {t: "desierto.", next: p}

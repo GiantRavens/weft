@@ -1,0 +1,1926 @@
+# Weft edition of "La tortuga gigante", the first story of Horacio Quiroga's Cuentos de la selva para los niños (Buenos Aires:
+# Cooperativa Editorial "Buenos Aires", 1918), pages 5 to 15, whole. Every line is checked verbatim against the pinned pages of
+# Spanish Wikisource, which transcribe the 1918 book, and all eleven pages were read again on a scan of it (archive.org,
+# quiroga_cuentosdelaselvaparalosninos_1918, pages 7 to 17 of the file).
+#   t      the word as printed in 1918, with its marks. The print leaves the accent off a capital (El for Él)
+#   n      today's spelling, only where it is another: fué, vió, dió, oir, and the misprint enfermó for enfermo on p. 8
+#   next   what follows the word: v a vowel, c a consonant, s the sound s, p a pause (pipeline/weft/spanish.py)
+#   weak   true: said without stress here; false: stressed
+# Lines, the six sections and their titles are Weft's; the book prints the story without a break. `ref` is the page of the book
+# that begins in the line.
+work: quiroga-selva
+joiner: " "
+verify_in: [sources/ws-selva-7.txt, sources/ws-selva-8.txt, sources/ws-selva-9.txt, sources/ws-selva-10.txt, sources/ws-selva-11.txt, sources/ws-selva-12.txt, sources/ws-selva-13.txt, sources/ws-selva-14.txt, sources/ws-selva-15.txt, sources/ws-selva-16.txt, sources/ws-selva-17.txt]
+# page heads, the break inside fuer-zas (pp. 11-12), the title, the picture of the first letter, and a layout mark
+verify_strip: '-<noinclude></noinclude>\s*<noinclude>[^\n]*?</noinclude>(?=zas)|<noinclude>.*?</noinclude>|\{\{t3\|[^{}]*\}\}|\{\{gota\|\[\[[^\]]*\]\]\}\}|\{\{nop\}\}'
+verify_corrections:
+  - {ocr: "abía una vez un hombre", print: "Había una vez un hombre"}      # the H is a picture
+  - {ocr: "por que no se daba cuenta", print: "porque no se daba cuenta"}  # a slip of the transcription; the book has one word (p. 12)
+  - {ocr: "voy... quería", print: "voy.. quería"}                          # the book prints two dots here (p. 13)
+sections:
+  - id: "1"
+    title: "A sick man goes to the forest"
+    lines:
+      - ref: "p. 5"
+        tokens:
+          - {t: "Había", next: v}
+          - {t: "una", next: c}
+          - {t: "vez", next: v}
+          - {t: "un", next: v, weak: false}
+          - {t: "hombre", next: c}
+          - {t: "que", next: c}
+          - {t: "vivía", next: v}
+          - {t: "en", next: c}
+          - {t: "Buenos", next: v, weak: true}
+          - {t: "Aires,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "estaba", next: c}
+          - {t: "muy", next: c}
+          - {t: "contento", next: c}
+          - {t: "porque", next: v, weak: true}
+          - {t: "era", next: v}
+          - {t: "un", next: v, weak: false}
+          - {t: "hombre", next: s}
+          - {t: "sano", next: v}
+          - {t: "y", next: c}
+          - {t: "trabajador.", next: p}
+      - tokens:
+          - {t: "Pero", next: v, weak: true}
+          - {t: "un", next: c, weak: false}
+          - {t: "día", next: s}
+          - {t: "se", next: v}
+          - {t: "enfermó,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "los", next: c}
+          - {t: "médicos", next: c}
+          - {t: "le", next: c}
+          - {t: "dijeron", next: c}
+          - {t: "que", next: s}
+          - {t: "solamente", next: c, ipa: {modern: "ˈso.laˈmen.te"}}
+          - {t: "yéndose", next: v}
+          - {t: "al", next: c}
+          - {t: "campo", next: c}
+          - {t: "podría", next: c}
+          - {t: "curarse.", next: p}
+      - tokens:
+          - {t: "El", n: "él", next: c}
+          - {t: "no", next: c}
+          - {t: "quería", next: v}
+          - {t: "ir,", next: p}
+          - {t: "porque", next: c, weak: true}
+          - {t: "tenía", next: v}
+          - {t: "hermanos", next: c}
+          - {t: "chicos", next: v}
+          - {t: "a", next: c}
+          - {t: "quienes", next: c, weak: true}
+          - {t: "daba", next: c}
+          - {t: "de", next: c}
+          - {t: "comer;", next: p}
+      - tokens:
+          - {t: "y", next: s}
+          - {t: "se", next: v}
+          - {t: "enfermaba", next: c}
+          - {t: "cada", next: c, weak: true}
+          - {t: "día", next: c}
+          - {t: "más.", next: p}
+      - tokens:
+          - {t: "Hasta", next: c, weak: true}
+          - {t: "que", next: v}
+          - {t: "un", next: v, weak: false}
+          - {t: "amigo", next: s}
+          - {t: "suyo,", next: p}
+          - {t: "que", next: v}
+          - {t: "era", next: c}
+          - {t: "director", next: c}
+          - {t: "del", next: s}
+          - {t: "Zoológico,", next: p}
+          - {t: "le", next: c}
+          - {t: "dijo", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "día:", next: p}
+      - tokens:
+          - {t: "—Usted", next: v}
+          - {t: "es", next: v}
+          - {t: "amigo", next: c}
+          - {t: "mío,", next: p}
+          - {t: "y", next: v}
+          - {t: "es", next: v}
+          - {t: "un", next: v, weak: false}
+          - {t: "hombre", next: c}
+          - {t: "bueno", next: v}
+          - {t: "y", next: c}
+          - {t: "trabajador.", next: p}
+      - tokens:
+          - {t: "Por", next: v}
+          - {t: "eso", next: c}
+          - {t: "quiero", next: c}
+          - {t: "que", next: s}
+          - {t: "se", next: c}
+          - {t: "vaya", next: v}
+          - {t: "a", next: c}
+          - {t: "vivir", next: v}
+          - {t: "al", next: c}
+          - {t: "monte,", next: p}
+      - tokens:
+          - {t: "a", next: v}
+          - {t: "hacer", next: c}
+          - {t: "mucho", next: v}
+          - {t: "ejercicio", next: v}
+          - {t: "al", next: v}
+          - {t: "aire", next: c}
+          - {t: "libre", next: c}
+          - {t: "para", next: c}
+          - {t: "curarse.", next: p}
+      - ref: "p. 6"
+        tokens:
+          - {t: "Y", next: c}
+          - {t: "como", next: v, weak: true}
+          - {t: "usted", next: c}
+          - {t: "tiene", next: c}
+          - {t: "mucha", next: c}
+          - {t: "puntería", next: c}
+          - {t: "con", next: c}
+          - {t: "la", next: v}
+          - {t: "escopeta,", next: p}
+      - tokens:
+          - {t: "cace", next: c}
+          - {t: "bichos", next: c}
+          - {t: "del", next: c}
+          - {t: "monte", next: c}
+          - {t: "para", next: c}
+          - {t: "traerme", next: c}
+          - {t: "los", next: c}
+          - {t: "cueros,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "yo", next: c}
+          - {t: "le", next: c}
+          - {t: "daré", next: c}
+          - {t: "plata", next: v}
+          - {t: "adelantada", next: c}
+          - {t: "para", next: c}
+          - {t: "que", next: s}
+          - {t: "sus", next: v}
+          - {t: "hermanitos", next: c}
+          - {t: "puedan", next: c}
+          - {t: "comer", next: c}
+          - {t: "bien.", next: p}
+      - tokens:
+          - {t: "El", next: v}
+          - {t: "hombre", next: v}
+          - {t: "enfermo", next: v}
+          - {t: "aceptó,", next: p}
+          - {t: "y", next: s}
+          - {t: "se", next: c}
+          - {t: "fué", n: "fue", next: v}
+          - {t: "a", next: c}
+          - {t: "vivir", next: v}
+          - {t: "al", next: c}
+          - {t: "monte,", next: p}
+      - tokens:
+          - {t: "lejos,", next: p}
+          - {t: "más", next: c}
+          - {t: "lejos", next: c}
+          - {t: "que", next: c}
+          - {t: "Misiones", next: c}
+          - {t: "todavía.", next: p}
+      - tokens:
+          - {t: "Hacía", next: v}
+          - {t: "allá", next: c}
+          - {t: "mucho", next: c}
+          - {t: "calor,", next: p}
+          - {t: "y", next: v}
+          - {t: "eso", next: c}
+          - {t: "le", next: v}
+          - {t: "hacía", next: c}
+          - {t: "bien.", next: p}
+      - tokens:
+          - {t: "Vivía", next: s}
+          - {t: "solo", next: v}
+          - {t: "en", next: v}
+          - {t: "el", next: c}
+          - {t: "bosque,", next: p}
+          - {t: "y", next: v}
+          - {t: "él", next: c}
+          - {t: "mismo", next: s}
+          - {t: "se", next: c}
+          - {t: "cocinaba.", next: p}
+      - tokens:
+          - {t: "Comía", next: c}
+          - {t: "pájaros", next: v}
+          - {t: "y", next: c}
+          - {t: "bichos", next: c}
+          - {t: "del", next: c}
+          - {t: "monte,", next: p}
+          - {t: "que", next: c}
+          - {t: "cazaba", next: c}
+          - {t: "con", next: c}
+          - {t: "la", next: v}
+          - {t: "escopeta,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "después", next: c}
+          - {t: "comía", next: c}
+          - {t: "frutas.", next: p}
+      - tokens:
+          - {t: "Dormía", next: c}
+          - {t: "bajo", next: c, weak: true}
+          - {t: "los", next: v}
+          - {t: "árboles,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "cuando", next: v, weak: true}
+          - {t: "hacía", next: c}
+          - {t: "mal", next: c}
+          - {t: "tiempo", next: c}
+          - {t: "construía", next: v}
+          - {t: "en", next: s}
+          - {t: "cinco", next: c}
+          - {t: "minutos", next: v}
+          - {t: "una", next: c}
+          - {t: "ramada", next: c}
+          - {t: "con", next: v}
+          - {t: "hojas", next: c}
+          - {t: "de", next: c}
+          - {t: "palmera,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "allí", next: c}
+          - {t: "pasaba", next: s}
+          - {t: "sentado", next: v}
+          - {t: "y", next: c}
+          - {t: "fumando,", next: p}
+      - tokens:
+          - {t: "muy", next: c}
+          - {t: "contento", next: v}
+          - {t: "en", next: c}
+          - {t: "medio", next: c}
+          - {t: "del", next: c}
+          - {t: "bosque", next: c}
+          - {t: "que", next: c}
+          - {t: "bramaba", next: c}
+          - {t: "con", next: v}
+          - {t: "el", next: c}
+          - {t: "viento", next: v}
+          - {t: "y", next: c}
+          - {t: "la", next: c}
+          - {t: "lluvia.", next: p}
+      - tokens:
+          - {t: "Había", next: v}
+          - {t: "hecho", next: v}
+          - {t: "un", next: v, weak: false}
+          - {t: "atado", next: c}
+          - {t: "con", next: c}
+          - {t: "los", next: c}
+          - {t: "cueros", next: c}
+          - {t: "de", next: c}
+          - {t: "los", next: v}
+          - {t: "animales,", next: p}
+          - {t: "y", next: c}
+          - {t: "lo", next: c}
+          - {t: "llevaba", next: v}
+          - {t: "al", next: v}
+          - {t: "hombro.", next: p}
+      - tokens:
+          - {t: "Había", next: c}
+          - {t: "también", next: v}
+          - {t: "agarrado", next: c}
+          - {t: "vivas", next: c}
+          - {t: "muchas", next: c}
+          - {t: "víboras", next: c}
+          - {t: "venenosas,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "las", next: c}
+          - {t: "llevaba", next: c}
+          - {t: "dentro", next: c}
+          - {t: "de", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "gran", next: c}
+          - {t: "mate,", next: p}
+      - tokens:
+          - {t: "porque", next: v, weak: true}
+          - {t: "allá", next: v}
+          - {t: "hay", next: c}
+          - {t: "mates", next: c}
+          - {t: "tan", next: c, weak: true}
+          - {t: "grandes", next: c}
+          - {t: "como", next: v, weak: true}
+          - {t: "una", next: c}
+          - {t: "lata", next: c}
+          - {t: "de", next: c}
+          - {t: "kerosene.", next: p}
+  - id: "2"
+    title: "The tiger and the tortoise"
+    lines:
+      - tokens:
+          - {t: "El", next: v}
+          - {t: "hombre", next: c}
+          - {t: "tenía", next: v}
+          - {t: "otra", next: c}
+          - {t: "vez", next: c}
+          - {t: "buen", next: c}
+          - {t: "color,", next: p}
+          - {t: "estaba", next: c}
+          - {t: "fuerte", next: v}
+          - {t: "y", next: c}
+          - {t: "tenía", next: v}
+          - {t: "apetito.", next: p}
+      - ref: "p. 7"
+        tokens:
+          - {t: "Precisamente", next: v, ipa: {modern: "pɾeˈθi.saˈmen.te"}}
+          - {t: "un", next: c, weak: false}
+          - {t: "día", next: c}
+          - {t: "que", next: c}
+          - {t: "tenía", next: c}
+          - {t: "mucha", next: v}
+          - {t: "hambre,", next: p}
+          - {t: "porque", next: v, weak: true}
+          - {t: "hacía", next: c}
+          - {t: "dos", next: c}
+          - {t: "días", next: c}
+          - {t: "que", next: c}
+          - {t: "no", next: c}
+          - {t: "cazaba", next: c}
+          - {t: "nada,", next: p}
+      - tokens:
+          - {t: "vió", n: "vio", next: v}
+          - {t: "a", next: c}
+          - {t: "la", next: v}
+          - {t: "orilla", next: c}
+          - {t: "de", next: v}
+          - {t: "una", next: c}
+          - {t: "gran", next: c}
+          - {t: "laguna", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "tigre", next: v}
+          - {t: "enorme", next: c}
+          - {t: "que", next: c}
+          - {t: "quería", next: c}
+          - {t: "comer", next: v}
+          - {t: "a", next: v}
+          - {t: "una", next: c}
+          - {t: "tortuga,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "la", next: c}
+          - {t: "ponía", next: c}
+          - {t: "parada", next: c}
+          - {t: "de", next: c}
+          - {t: "canto", next: c}
+          - {t: "para", next: c}
+          - {t: "meter", next: c}
+          - {t: "dentro", next: v}
+          - {t: "una", next: c}
+          - {t: "pata", next: v}
+          - {t: "y", next: s}
+          - {t: "sacar", next: c}
+          - {t: "la", next: c}
+          - {t: "carne", next: c}
+          - {t: "con", next: c}
+          - {t: "las", next: v}
+          - {t: "uñas.", next: p}
+      - tokens:
+          - {t: "Al", next: c}
+          - {t: "ver", next: v}
+          - {t: "al", next: v}
+          - {t: "hombre,", next: p}
+          - {t: "el", next: c}
+          - {t: "tigre", next: c}
+          - {t: "lanzó", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "rugido", next: v}
+          - {t: "espantoso", next: v}
+      - tokens:
+          - {t: "y", next: s}
+          - {t: "se", next: c}
+          - {t: "lanzó", next: c}
+          - {t: "de", next: v}
+          - {t: "un", next: s, weak: false}
+          - {t: "salto", next: s}
+          - {t: "sobre", next: v, weak: true}
+          - {t: "él.", next: p}
+      - tokens:
+          - {t: "Pero", next: v, weak: true}
+          - {t: "el", next: c}
+          - {t: "cazador,", next: p}
+          - {t: "que", next: c}
+          - {t: "tenía", next: v}
+          - {t: "una", next: c}
+          - {t: "gran", next: c}
+          - {t: "puntería,", next: p}
+      - tokens:
+          - {t: "le", next: v}
+          - {t: "apuntó", next: v}
+          - {t: "entre", next: c, weak: true}
+          - {t: "los", next: c}
+          - {t: "dos", next: v}
+          - {t: "ojos,", next: p}
+          - {t: "y", next: c}
+          - {t: "le", next: c}
+          - {t: "rompió", next: c}
+          - {t: "la", next: c}
+          - {t: "cabeza.", next: p}
+      - tokens:
+          - {t: "Después", next: c}
+          - {t: "le", next: s}
+          - {t: "sacó", next: v}
+          - {t: "el", next: c}
+          - {t: "cuero,", next: p}
+      - tokens:
+          - {t: "tan", next: c, weak: true}
+          - {t: "grande", next: c}
+          - {t: "que", next: v}
+          - {t: "él", next: s}
+          - {t: "solo", next: c}
+          - {t: "podía", next: s}
+          - {t: "servir", next: c}
+          - {t: "de", next: v}
+          - {t: "alfombra", next: c}
+          - {t: "para", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "cuarto.", next: p}
+      - tokens:
+          - {t: "—Ahora", next: p}
+          - {t: "—se", next: c}
+          - {t: "dijo", next: v}
+          - {t: "el", next: v}
+          - {t: "hombre,—", next: p}
+          - {t: "voy", next: v}
+          - {t: "a", next: c}
+          - {t: "comer", next: c}
+          - {t: "tortuga,", next: p}
+          - {t: "que", next: v}
+          - {t: "es", next: v}
+          - {t: "una", next: c}
+          - {t: "carne", next: c}
+          - {t: "muy", next: c}
+          - {t: "rica.", next: p}
+      - tokens:
+          - {t: "Pero", next: c, weak: true}
+          - {t: "cuando", next: s, weak: true}
+          - {t: "se", next: v}
+          - {t: "acercó", next: v}
+          - {t: "a", next: c}
+          - {t: "la", next: c}
+          - {t: "tortuga,", next: p}
+          - {t: "vió", n: "vio", next: c}
+          - {t: "que", next: v}
+          - {t: "estaba", next: c}
+          - {t: "ya", next: v}
+          - {t: "herida,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "tenía", next: c}
+          - {t: "la", next: c}
+          - {t: "cabeza", next: c}
+          - {t: "casi", next: s}
+          - {t: "separada", next: c}
+          - {t: "del", next: c}
+          - {t: "cuello,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "la", next: c}
+          - {t: "cabeza", next: c}
+          - {t: "colgaba", next: c}
+          - {t: "casi", next: c}
+          - {t: "de", next: c}
+          - {t: "dos", next: v}
+          - {t: "o", next: c}
+          - {t: "tres", next: v}
+          - {t: "hilos", next: c}
+          - {t: "de", next: c}
+          - {t: "carne.", next: p}
+      - tokens:
+          - {t: "A", next: c}
+          - {t: "pesar", next: c}
+          - {t: "del", next: v}
+          - {t: "hambre", next: c}
+          - {t: "que", next: s}
+          - {t: "sentía,", next: p}
+          - {t: "el", next: v}
+          - {t: "hombre", next: c}
+          - {t: "tuvo", next: c}
+          - {t: "lástima", next: c}
+          - {t: "de", next: c}
+          - {t: "la", next: c}
+          - {t: "pobre", next: c}
+          - {t: "tortuga,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "la", next: c}
+          - {t: "llevó", next: v}
+          - {t: "arrastrando", next: c}
+          - {t: "con", next: v}
+          - {t: "una", next: s}
+          - {t: "soga", next: v}
+          - {t: "hasta", next: s, weak: true}
+          - {t: "su", next: c}
+          - {t: "ramada", next: v}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "le", next: c}
+          - {t: "vendó", next: c}
+          - {t: "la", next: c}
+          - {t: "cabeza", next: c}
+          - {t: "con", next: c}
+          - {t: "tiras", next: c}
+          - {t: "de", next: c}
+          - {t: "género", next: c}
+          - {t: "que", next: s}
+          - {t: "sacó", next: c}
+          - {t: "de", next: s}
+          - {t: "su", next: c}
+          - {t: "camisa,", next: p}
+      - ref: "p. 8"
+        tokens:
+          - {t: "porque", next: c, weak: true}
+          - {t: "no", next: c}
+          - {t: "tenía", next: c}
+          - {t: "más", next: c, weak: true}
+          - {t: "que", next: v}
+          - {t: "una", next: s}
+          - {t: "sola", next: c}
+          - {t: "camisa,", next: p}
+          - {t: "y", next: c}
+          - {t: "no", next: c}
+          - {t: "tenía", next: c}
+          - {t: "trapos.", next: p}
+      - tokens:
+          - {t: "La", next: v}
+          - {t: "había", next: c}
+          - {t: "llevado", next: v}
+          - {t: "arrastrando", next: c}
+          - {t: "porque", next: c, weak: true}
+          - {t: "la", next: c}
+          - {t: "tortuga", next: v}
+          - {t: "era", next: v}
+          - {t: "inmensa,", next: p}
+      - tokens:
+          - {t: "tan", next: v, weak: true}
+          - {t: "alta", next: c}
+          - {t: "como", next: v, weak: true}
+          - {t: "una", next: s}
+          - {t: "silla,", next: p}
+          - {t: "y", next: c}
+          - {t: "pesaba", next: c}
+          - {t: "como", next: v, weak: true}
+          - {t: "un", next: v, weak: false}
+          - {t: "hombre.", next: p}
+      - tokens:
+          - {t: "La", next: c}
+          - {t: "tortuga", next: c}
+          - {t: "quedó", next: v}
+          - {t: "arrimada", next: v}
+          - {t: "a", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "rincón,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "allí", next: c}
+          - {t: "pasó", next: c}
+          - {t: "días", next: v}
+          - {t: "y", next: c}
+          - {t: "días", next: s}
+          - {t: "sin", next: c}
+          - {t: "moverse.", next: p}
+      - tokens:
+          - {t: "El", next: v}
+          - {t: "hombre", next: c}
+          - {t: "la", next: c}
+          - {t: "curaba", next: c}
+          - {t: "todos", next: c}
+          - {t: "los", next: c}
+          - {t: "días,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "después", next: c}
+          - {t: "le", next: c}
+          - {t: "daba", next: c}
+          - {t: "golpecitos", next: c}
+          - {t: "con", next: c}
+          - {t: "la", next: c}
+          - {t: "mano", next: s}
+          - {t: "sobre", next: v, weak: true}
+          - {t: "el", next: c}
+          - {t: "lomo.", next: p}
+  - id: "3"
+    title: "The fever"
+    lines:
+      - tokens:
+          - {t: "La", next: c}
+          - {t: "tortuga", next: s}
+          - {t: "sanó", next: c}
+          - {t: "por", next: c}
+          - {t: "fin.", next: p}
+      - tokens:
+          - {t: "Pero", next: v, weak: true}
+          - {t: "entonces", next: c}
+          - {t: "fué", n: "fue", next: v}
+          - {t: "el", next: v}
+          - {t: "hombre", next: c}
+          - {t: "quien", next: s, weak: true}
+          - {t: "se", next: v}
+          - {t: "enfermó.", next: p}
+      - tokens:
+          - {t: "Tuvo", next: c}
+          - {t: "fiebre,", next: p}
+          - {t: "y", next: c}
+          - {t: "le", next: c}
+          - {t: "dolía", next: c}
+          - {t: "todo", next: v}
+          - {t: "el", next: c}
+          - {t: "cuerpo.", next: p}
+      - tokens:
+          - {t: "Después", next: c}
+          - {t: "no", next: c}
+          - {t: "pudo", next: c}
+          - {t: "levantarse", next: c}
+          - {t: "más.", next: p}
+      - tokens:
+          - {t: "La", next: c}
+          - {t: "fiebre", next: v}
+          - {t: "aumentaba", next: s}
+          - {t: "siempre,", next: p}
+          - {t: "y", next: c}
+          - {t: "la", next: c}
+          - {t: "garganta", next: c}
+          - {t: "le", next: c}
+          - {t: "quemaba", next: c}
+          - {t: "de", next: c}
+          - {t: "tanta", next: s}
+          - {t: "sed.", next: p}
+      - tokens:
+          - {t: "El", next: v}
+          - {t: "hombre", next: c}
+          - {t: "comprendió", next: v}
+          - {t: "entonces", next: c}
+          - {t: "que", next: v}
+          - {t: "estaba", next: c}
+          - {t: "gravemente", next: v, ipa: {modern: "ˈgɾa.beˈmen.te"}}
+          - {t: "enfermó,", n: "enfermo", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "habló", next: v}
+          - {t: "en", next: c}
+          - {t: "voz", next: v}
+          - {t: "alta,", next: p}
+          - {t: "aunque", next: v, weak: true}
+          - {t: "estaba", next: s}
+          - {t: "solo,", next: p}
+          - {t: "porque", next: c, weak: true}
+          - {t: "tenía", next: c}
+          - {t: "mucha", next: c}
+          - {t: "fiebre.", next: p}
+      - tokens:
+          - {t: "—Voy", next: v}
+          - {t: "a", next: c}
+          - {t: "morir", next: p}
+          - {t: "—dijo", next: v}
+          - {t: "el", next: v}
+          - {t: "hombre.—", next: p}
+      - tokens:
+          - {t: "Estoy", next: s}
+          - {t: "solo,", next: p}
+          - {t: "ya", next: c}
+          - {t: "no", next: c}
+          - {t: "puedo", next: c}
+          - {t: "levantarme", next: c}
+          - {t: "más,", next: p}
+          - {t: "y", next: c}
+          - {t: "no", next: c}
+          - {t: "tengo", next: c}
+          - {t: "quien", next: c, weak: true}
+          - {t: "me", next: c}
+          - {t: "dé", next: v}
+          - {t: "agua,", next: p}
+          - {t: "siquiera.", next: p}
+      - tokens:
+          - {t: "Voy", next: v}
+          - {t: "a", next: c}
+          - {t: "morir", next: v}
+          - {t: "aquí", next: c}
+          - {t: "de", next: v}
+          - {t: "hambre", next: v}
+          - {t: "y", next: c}
+          - {t: "de", next: s}
+          - {t: "sed.", next: p}
+      - tokens:
+          - {t: "Y", next: v}
+          - {t: "al", next: c}
+          - {t: "poco", next: c}
+          - {t: "rato", next: c}
+          - {t: "la", next: c}
+          - {t: "fiebre", next: s}
+          - {t: "subió", next: c}
+          - {t: "más", next: v}
+          - {t: "aún,", next: p}
+          - {t: "y", next: c}
+          - {t: "perdió", next: v}
+          - {t: "el", next: c}
+          - {t: "conocimiento.", next: p}
+      - ref: "p. 9"
+        tokens:
+          - {t: "Pero", next: c, weak: true}
+          - {t: "la", next: c}
+          - {t: "tortuga", next: c}
+          - {t: "lo", next: v}
+          - {t: "había", next: v}
+          - {t: "oído,", next: p}
+          - {t: "y", next: v}
+          - {t: "entendió", next: c}
+          - {t: "lo", next: c}
+          - {t: "que", next: v}
+          - {t: "el", next: c}
+          - {t: "cazador", next: c}
+          - {t: "decía.", next: p}
+      - tokens:
+          - {t: "Y", next: v}
+          - {t: "ella", next: c}
+          - {t: "pensó", next: v}
+          - {t: "entonces:", next: p}
+      - tokens:
+          - {t: "—El", next: v}
+          - {t: "hombre", next: c}
+          - {t: "no", next: c}
+          - {t: "me", next: c}
+          - {t: "comió", next: c}
+          - {t: "la", next: v}
+          - {t: "otra", next: c}
+          - {t: "vez,", next: p}
+          - {t: "aunque", next: c, weak: true}
+          - {t: "tenía", next: c}
+          - {t: "mucha", next: v}
+          - {t: "hambre,", next: p}
+          - {t: "y", next: c}
+          - {t: "me", next: c}
+          - {t: "curó.", next: p}
+      - tokens:
+          - {t: "Yo", next: c}
+          - {t: "lo", next: c}
+          - {t: "voy", next: v}
+          - {t: "a", next: c}
+          - {t: "curar", next: v}
+          - {t: "a", next: v}
+          - {t: "él", next: v}
+          - {t: "ahora.", next: p}
+      - tokens:
+          - {t: "Fué", n: "fue", next: v}
+          - {t: "entonces", next: v}
+          - {t: "a", next: c}
+          - {t: "la", next: c}
+          - {t: "laguna,", next: p}
+          - {t: "buscó", next: v}
+          - {t: "una", next: c}
+          - {t: "cáscara", next: c}
+          - {t: "de", next: c}
+          - {t: "tortuga", next: c}
+          - {t: "chiquita,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "después", next: c}
+          - {t: "de", next: c}
+          - {t: "limpiarla", next: c}
+          - {t: "bien", next: c}
+          - {t: "con", next: v}
+          - {t: "arena", next: v}
+          - {t: "y", next: s}
+          - {t: "ceniza", next: c}
+          - {t: "la", next: c}
+          - {t: "llenó", next: c}
+          - {t: "de", next: v}
+          - {t: "agua", next: v}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "le", next: c}
+          - {t: "dió", n: "dio", next: c}
+          - {t: "de", next: c}
+          - {t: "beber", next: v}
+          - {t: "al", next: v}
+          - {t: "hombre,", next: p}
+          - {t: "que", next: v}
+          - {t: "estaba", next: c}
+          - {t: "tendido", next: s}
+          - {t: "sobre", next: s, weak: true}
+          - {t: "su", next: c}
+          - {t: "manta", next: v}
+          - {t: "y", next: s}
+          - {t: "se", next: c}
+          - {t: "moría", next: c}
+          - {t: "de", next: s}
+          - {t: "sed.", next: p}
+      - tokens:
+          - {t: "Se", next: c}
+          - {t: "puso", next: v}
+          - {t: "a", next: c}
+          - {t: "buscar", next: v}
+          - {t: "en", next: s}
+          - {t: "seguida", next: c}
+          - {t: "raíces", next: c}
+          - {t: "ricas", next: v}
+          - {t: "y", next: c}
+          - {t: "yuyitos", next: c}
+          - {t: "tiernos,", next: p}
+      - tokens:
+          - {t: "que", next: c}
+          - {t: "le", next: c}
+          - {t: "llevó", next: v}
+          - {t: "al", next: v}
+          - {t: "hombre", next: c}
+          - {t: "para", next: c}
+          - {t: "que", next: c}
+          - {t: "comiera.", next: p}
+      - tokens:
+          - {t: "El", next: v}
+          - {t: "hombre", next: c}
+          - {t: "comía", next: s}
+          - {t: "sin", next: c}
+          - {t: "darse", next: c}
+          - {t: "cuenta", next: c}
+          - {t: "de", next: c}
+          - {t: "quién", next: c}
+          - {t: "le", next: c}
+          - {t: "daba", next: c}
+          - {t: "la", next: c}
+          - {t: "comida,", next: p}
+      - tokens:
+          - {t: "porque", next: c, weak: true}
+          - {t: "tenía", next: c}
+          - {t: "delirio", next: c}
+          - {t: "con", next: c}
+          - {t: "la", next: c}
+          - {t: "fiebre", next: v}
+          - {t: "y", next: c}
+          - {t: "no", next: c}
+          - {t: "conocía", next: v}
+          - {t: "a", next: c}
+          - {t: "nadie.", next: p}
+      - tokens:
+          - {t: "Todas", next: c}
+          - {t: "las", next: c}
+          - {t: "mañanas,", next: p}
+          - {t: "la", next: c}
+          - {t: "tortuga", next: c}
+          - {t: "recorría", next: v}
+          - {t: "el", next: c}
+          - {t: "monte", next: c}
+      - tokens:
+          - {t: "buscando", next: c}
+          - {t: "raíces", next: c}
+          - {t: "cada", next: c, weak: true}
+          - {t: "vez", next: c}
+          - {t: "más", next: c}
+          - {t: "ricas", next: c}
+          - {t: "para", next: c}
+          - {t: "darle", next: v}
+          - {t: "al", next: v}
+          - {t: "hombre,", next: p}
+      - tokens:
+          - {t: "y", next: s}
+          - {t: "sentía", next: c}
+          - {t: "no", next: c}
+          - {t: "poder", next: s}
+          - {t: "subirse", next: v}
+          - {t: "a", next: c}
+          - {t: "los", next: v}
+          - {t: "árboles", next: c}
+          - {t: "para", next: c}
+          - {t: "llevarle", next: c}
+          - {t: "frutas.", next: p}
+      - tokens:
+          - {t: "El", next: c}
+          - {t: "cazador", next: c}
+          - {t: "comió", next: v}
+          - {t: "así", next: c}
+          - {t: "días", next: v}
+          - {t: "y", next: c}
+          - {t: "días", next: s}
+          - {t: "sin", next: s}
+          - {t: "saber", next: c}
+          - {t: "quién", next: c}
+          - {t: "le", next: c}
+          - {t: "daba", next: c}
+          - {t: "la", next: c}
+          - {t: "comida,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "día", next: c}
+          - {t: "recobró", next: v}
+          - {t: "el", next: c}
+          - {t: "conocimiento.", next: p}
+      - tokens:
+          - {t: "Miró", next: v}
+          - {t: "a", next: c}
+          - {t: "todos", next: c}
+          - {t: "lados,", next: p}
+          - {t: "y", next: c}
+          - {t: "vió", n: "vio", next: c}
+          - {t: "que", next: v}
+          - {t: "estaba", next: s}
+          - {t: "solo,", next: p}
+      - ref: "p. 10"
+        tokens:
+          - {t: "pues", next: v, weak: true}
+          - {t: "allí", next: c}
+          - {t: "no", next: v}
+          - {t: "había", next: c}
+          - {t: "más", next: c, weak: true}
+          - {t: "que", next: v}
+          - {t: "él", next: v}
+          - {t: "y", next: c}
+          - {t: "la", next: c}
+          - {t: "tortuga,", next: p}
+          - {t: "que", next: v}
+          - {t: "era", next: v}
+          - {t: "un", next: v, weak: false}
+          - {t: "animal.", next: p}
+      - tokens:
+          - {t: "Y", next: c}
+          - {t: "dijo", next: v}
+          - {t: "otra", next: c}
+          - {t: "vez", next: v}
+          - {t: "en", next: c}
+          - {t: "voz", next: v}
+          - {t: "alta:", next: p}
+      - tokens:
+          - {t: "—Estoy", next: s}
+          - {t: "solo", next: v}
+          - {t: "en", next: v}
+          - {t: "el", next: c}
+          - {t: "bosque,", next: p}
+          - {t: "la", next: c}
+          - {t: "fiebre", next: c}
+          - {t: "va", next: v}
+          - {t: "a", next: c}
+          - {t: "volver", next: c}
+          - {t: "de", next: c}
+          - {t: "nuevo,", next: p}
+          - {t: "y", next: c}
+          - {t: "voy", next: v}
+          - {t: "a", next: c}
+          - {t: "morir", next: v}
+          - {t: "aquí,", next: p}
+      - tokens:
+          - {t: "porque", next: s, weak: true}
+          - {t: "solamente", next: v, ipa: {modern: "ˈso.laˈmen.te"}}
+          - {t: "en", next: c}
+          - {t: "Buenos", next: v, weak: true}
+          - {t: "Aires", next: v}
+          - {t: "hay", next: c}
+          - {t: "remedios", next: c}
+          - {t: "para", next: c}
+          - {t: "curarme.", next: p}
+      - tokens:
+          - {t: "Pero", next: c, weak: true}
+          - {t: "nunca", next: c}
+          - {t: "podré", next: v}
+          - {t: "ir,", next: p}
+          - {t: "y", next: c}
+          - {t: "voy", next: v}
+          - {t: "a", next: c}
+          - {t: "morir", next: v}
+          - {t: "aquí.", next: p}
+      - tokens:
+          - {t: "Y", next: c}
+          - {t: "como", next: v, weak: true}
+          - {t: "él", next: c}
+          - {t: "lo", next: v}
+          - {t: "había", next: c}
+          - {t: "dicho,", next: p}
+          - {t: "la", next: c}
+          - {t: "fiebre", next: c}
+          - {t: "volvió", next: v}
+          - {t: "esa", next: c}
+          - {t: "tarde,", next: p}
+          - {t: "más", next: c}
+          - {t: "fuerte", next: c}
+          - {t: "que", next: v}
+          - {t: "antes,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "perdió", next: c}
+          - {t: "de", next: c}
+          - {t: "nuevo", next: v}
+          - {t: "el", next: c}
+          - {t: "conocimiento.", next: p}
+  - id: "4"
+    title: "The road"
+    lines:
+      - tokens:
+          - {t: "Pero", next: c, weak: true}
+          - {t: "también", next: v}
+          - {t: "esta", next: c}
+          - {t: "vez", next: c}
+          - {t: "la", next: c}
+          - {t: "tortuga", next: c}
+          - {t: "lo", next: v}
+          - {t: "había", next: v}
+          - {t: "oído,", next: p}
+          - {t: "y", next: s}
+          - {t: "se", next: c}
+          - {t: "dijo:", next: p}
+      - tokens:
+          - {t: "—Si", next: c, weak: true}
+          - {t: "queda", next: v}
+          - {t: "aquí", next: v}
+          - {t: "en", next: v}
+          - {t: "el", next: c}
+          - {t: "monte", next: s}
+          - {t: "se", next: c}
+          - {t: "va", next: v}
+          - {t: "a", next: c}
+          - {t: "morir,", next: p}
+          - {t: "porque", next: c, weak: true}
+          - {t: "no", next: v}
+          - {t: "hay", next: c}
+          - {t: "remedios,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "tengo", next: c}
+          - {t: "que", next: c}
+          - {t: "llevarlo", next: v}
+          - {t: "a", next: c}
+          - {t: "Buenos", next: v, weak: true}
+          - {t: "Aires.", next: p}
+      - tokens:
+          - {t: "Dicho", next: v}
+          - {t: "esto,", next: p}
+          - {t: "cortó", next: v}
+          - {t: "enredaderas", next: c}
+          - {t: "finas", next: v}
+          - {t: "y", next: c}
+          - {t: "fuertes,", next: p}
+          - {t: "que", next: s}
+          - {t: "son", next: c}
+          - {t: "como", next: c, weak: true}
+          - {t: "piolas,", next: p}
+      - tokens:
+          - {t: "acostó", next: c}
+          - {t: "con", next: c}
+          - {t: "mucho", next: c}
+          - {t: "cuidado", next: v}
+          - {t: "al", next: v}
+          - {t: "hombre", next: v}
+          - {t: "encima", next: c}
+          - {t: "de", next: s}
+          - {t: "su", next: c}
+          - {t: "lomo,", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "lo", next: s}
+          - {t: "sujetó", next: c}
+          - {t: "bien", next: c}
+          - {t: "con", next: c}
+          - {t: "las", next: v}
+          - {t: "enredaderas", next: c}
+          - {t: "para", next: c}
+          - {t: "que", next: c}
+          - {t: "no", next: s}
+          - {t: "se", next: c}
+          - {t: "cayese.", next: p}
+      - tokens:
+          - {t: "Hizo", next: c}
+          - {t: "muchas", next: c}
+          - {t: "pruebas", next: c}
+          - {t: "para", next: v}
+          - {t: "acomodar", next: c}
+          - {t: "bien", next: c}
+          - {t: "la", next: v}
+          - {t: "escopeta,", next: p}
+          - {t: "los", next: c}
+          - {t: "cueros", next: v}
+          - {t: "y", next: v}
+          - {t: "el", next: c}
+          - {t: "mate", next: c}
+          - {t: "con", next: c}
+          - {t: "víboras,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "al", next: c}
+          - {t: "fin", next: c}
+          - {t: "consiguió", next: c}
+          - {t: "lo", next: c}
+          - {t: "que", next: c}
+          - {t: "quería,", next: p}
+          - {t: "sin", next: c}
+          - {t: "molestar", next: v}
+          - {t: "al", next: c}
+          - {t: "cazador,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "emprendió", next: v}
+          - {t: "entonces", next: v}
+          - {t: "el", next: c}
+          - {t: "viaje.", next: p}
+      - ref: "p. 11"
+        tokens:
+          - {t: "La", next: c}
+          - {t: "tortuga,", next: p}
+          - {t: "cargada", next: v}
+          - {t: "así,", next: p}
+          - {t: "caminó,", next: p}
+          - {t: "caminó", next: v}
+          - {t: "y", next: c}
+          - {t: "caminó", next: c}
+          - {t: "de", next: c}
+          - {t: "día", next: v}
+          - {t: "y", next: c}
+          - {t: "de", next: c}
+          - {t: "noche.", next: p}
+      - tokens:
+          - {t: "Atravesó", next: c}
+          - {t: "montes,", next: p}
+          - {t: "campos,", next: p}
+          - {t: "cruzó", next: v}
+          - {t: "a", next: c}
+          - {t: "nado", next: c}
+          - {t: "ríos", next: c}
+          - {t: "de", next: v}
+          - {t: "una", next: c}
+          - {t: "legua", next: c}
+          - {t: "de", next: v}
+          - {t: "ancho,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "atravesó", next: c}
+          - {t: "pantanos", next: v}
+          - {t: "en", next: c}
+          - {t: "que", next: c}
+          - {t: "quedaba", next: c}
+          - {t: "casi", next: v}
+          - {t: "enterrada,", next: p}
+      - tokens:
+          - {t: "siempre", next: c}
+          - {t: "con", next: v}
+          - {t: "el", next: v}
+          - {t: "hombre", next: c}
+          - {t: "moribundo", next: v}
+          - {t: "encima.", next: p}
+      - tokens:
+          - {t: "Después", next: c}
+          - {t: "de", next: v}
+          - {t: "ocho", next: v}
+          - {t: "o", next: c}
+          - {t: "diez", next: v}
+          - {t: "horas", next: c}
+          - {t: "de", next: c}
+          - {t: "caminar", next: s}
+          - {t: "se", next: c}
+          - {t: "detenía,", next: p}
+          - {t: "deshacía", next: c}
+          - {t: "los", next: c}
+          - {t: "nudos,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "acostaba", next: v}
+          - {t: "al", next: v}
+          - {t: "hombre", next: c}
+          - {t: "con", next: c}
+          - {t: "mucho", next: c}
+          - {t: "cuidado,", next: p}
+          - {t: "en", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "lugar", next: c}
+          - {t: "donde", next: v, weak: true}
+          - {t: "hubiera", next: c}
+          - {t: "pasto", next: c}
+          - {t: "bien", next: s}
+          - {t: "seco.", next: p}
+      - tokens:
+          - {t: "Iba", next: v}
+          - {t: "entonces", next: v}
+          - {t: "a", next: c}
+          - {t: "buscar", next: v}
+          - {t: "agua", next: v}
+          - {t: "y", next: c}
+          - {t: "raíces", next: c}
+          - {t: "tiernas,", next: p}
+          - {t: "y", next: c}
+          - {t: "le", next: c}
+          - {t: "daba", next: v}
+          - {t: "al", next: v}
+          - {t: "hombre", next: v}
+          - {t: "enfermo.", next: p}
+      - tokens:
+          - {t: "Ella", next: c}
+          - {t: "comía", next: c}
+          - {t: "también,", next: p}
+          - {t: "aunque", next: v, weak: true}
+          - {t: "estaba", next: c}
+          - {t: "tan", next: c, weak: true}
+          - {t: "cansada", next: c}
+          - {t: "que", next: c}
+          - {t: "prefería", next: c}
+          - {t: "dormir.", next: p}
+      - tokens:
+          - {t: "A", next: c}
+          - {t: "veces", next: c}
+          - {t: "tenía", next: c}
+          - {t: "que", next: c}
+          - {t: "caminar", next: v}
+          - {t: "al", next: s}
+          - {t: "sol;", next: p}
+      - tokens:
+          - {t: "y", next: c}
+          - {t: "como", next: v, weak: true}
+          - {t: "era", next: c}
+          - {t: "verano,", next: p}
+          - {t: "el", next: c}
+          - {t: "cazador", next: c}
+          - {t: "tenía", next: c}
+          - {t: "tanta", next: c}
+          - {t: "fiebre", next: c}
+          - {t: "que", next: c}
+          - {t: "deliraba", next: v}
+          - {t: "y", next: s}
+          - {t: "se", next: c}
+          - {t: "moría", next: c}
+          - {t: "de", next: s}
+          - {t: "sed.", next: p}
+      - tokens:
+          - {t: "Gritaba:", next: p}
+          - {t: "¡agua!", next: p}
+          - {t: "¡agua!,", next: p}
+          - {t: "a", next: c}
+          - {t: "cada", next: c, weak: true}
+          - {t: "rato.", next: p}
+      - tokens:
+          - {t: "Y", next: c}
+          - {t: "cada", next: c, weak: true}
+          - {t: "vez", next: c}
+          - {t: "la", next: c}
+          - {t: "tortuga", next: c}
+          - {t: "tenía", next: c}
+          - {t: "que", next: c}
+          - {t: "darle", next: c}
+          - {t: "de", next: c}
+          - {t: "beber.", next: p}
+      - tokens:
+          - {t: "Así", next: v}
+          - {t: "anduvo", next: c}
+          - {t: "días", next: v}
+          - {t: "y", next: c}
+          - {t: "días,", next: p}
+          - {t: "semana", next: c}
+          - {t: "tras", next: s, weak: true}
+          - {t: "semana.", next: p}
+      - tokens:
+          - {t: "Cada", next: c, weak: true}
+          - {t: "vez", next: v}
+          - {t: "estaban", next: c}
+          - {t: "más", next: s}
+          - {t: "cerca", next: c}
+          - {t: "de", next: c}
+          - {t: "Buenos", next: v, weak: true}
+          - {t: "Aires,", next: p}
+      - tokens:
+          - {t: "pero", next: c, weak: true}
+          - {t: "también", next: c}
+          - {t: "cada", next: c, weak: true}
+          - {t: "día", next: c}
+          - {t: "la", next: c}
+          - {t: "tortuga", next: s}
+          - {t: "se", next: v}
+          - {t: "iba", next: c}
+          - {t: "debilitando,", next: p}
+      - tokens:
+          - {t: "cada", next: c, weak: true}
+          - {t: "día", next: c}
+          - {t: "tenía", next: c}
+          - {t: "menos", next: c}
+          - {t: "fuerzas,", next: p}
+          - {t: "aunque", next: v, weak: true}
+          - {t: "ella", next: c}
+          - {t: "no", next: s}
+          - {t: "se", next: c}
+          - {t: "quejaba.", next: p}
+      - ref: "p. 12"
+        tokens:
+          - {t: "A", next: c}
+          - {t: "veces", next: c}
+          - {t: "quedaba", next: c}
+          - {t: "tendida,", next: p}
+          - {t: "completamente", next: s, ipa: {modern: "komˈple.taˈmen.te"}}
+          - {t: "sin", next: c}
+          - {t: "fuerzas,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "el", next: v}
+          - {t: "hombre", next: c}
+          - {t: "recobraba", next: v}
+          - {t: "a", next: c}
+          - {t: "medias", next: v}
+          - {t: "el", next: c}
+          - {t: "conocimiento.", next: p}
+      - tokens:
+          - {t: "Y", next: c}
+          - {t: "decía,", next: p}
+          - {t: "en", next: c}
+          - {t: "voz", next: v}
+          - {t: "alta:", next: p}
+      - tokens:
+          - {t: "—Voy", next: v}
+          - {t: "a", next: c}
+          - {t: "morir,", next: p}
+          - {t: "estoy", next: c}
+          - {t: "cada", next: c, weak: true}
+          - {t: "vez", next: c}
+          - {t: "más", next: v}
+          - {t: "enfermo,", next: p}
+      - tokens:
+          - {t: "y", next: s}
+          - {t: "sólo", next: v}
+          - {t: "en", next: c}
+          - {t: "Buenos", next: v, weak: true}
+          - {t: "Aires", next: c}
+          - {t: "me", next: c}
+          - {t: "podría", next: c}
+          - {t: "curar.", next: p}
+      - tokens:
+          - {t: "Pero", next: c, weak: true}
+          - {t: "voy", next: v}
+          - {t: "a", next: c}
+          - {t: "morir", next: v}
+          - {t: "aquí,", next: p}
+          - {t: "solo", next: v}
+          - {t: "en", next: v}
+          - {t: "el", next: c}
+          - {t: "monte.", next: p}
+      - tokens:
+          - {t: "El", n: "él", next: c}
+          - {t: "creía", next: c}
+          - {t: "que", next: v}
+          - {t: "estaba", next: s}
+          - {t: "siempre", next: v}
+          - {t: "en", next: c}
+          - {t: "la", next: c}
+          - {t: "ramada,", next: p}
+          - {t: "porque", next: c, weak: true}
+          - {t: "no", next: s}
+          - {t: "se", next: c}
+          - {t: "daba", next: c}
+          - {t: "cuenta", next: c}
+          - {t: "de", next: c}
+          - {t: "nada.", next: p}
+      - tokens:
+          - {t: "La", next: c}
+          - {t: "tortuga", next: s}
+          - {t: "se", next: c}
+          - {t: "levantaba", next: v}
+          - {t: "entonces,", next: p}
+          - {t: "y", next: v}
+          - {t: "emprendía", next: c}
+          - {t: "de", next: c}
+          - {t: "nuevo", next: v}
+          - {t: "el", next: c}
+          - {t: "camino.", next: p}
+  - id: "5"
+    title: "A light in the sky"
+    lines:
+      - tokens:
+          - {t: "Pero", next: c, weak: true}
+          - {t: "llegó", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "día,", next: p}
+          - {t: "un", next: v, weak: false}
+          - {t: "atardecer,", next: p}
+          - {t: "en", next: c}
+          - {t: "que", next: c}
+          - {t: "la", next: c}
+          - {t: "pobre", next: c}
+          - {t: "tortuga", next: c}
+          - {t: "no", next: c}
+          - {t: "pudo", next: c}
+          - {t: "más.", next: p}
+      - tokens:
+          - {t: "Había", next: c}
+          - {t: "llegado", next: v}
+          - {t: "al", next: c}
+          - {t: "límite", next: c}
+          - {t: "de", next: s}
+          - {t: "sus", next: c}
+          - {t: "fuerzas,", next: p}
+          - {t: "y", next: c}
+          - {t: "no", next: c}
+          - {t: "podía", next: c}
+          - {t: "más.", next: p}
+      - tokens:
+          - {t: "No", next: v}
+          - {t: "había", next: c}
+          - {t: "comido", next: c}
+          - {t: "desde", next: v, weak: true}
+          - {t: "hacía", next: v}
+          - {t: "una", next: s}
+          - {t: "semana", next: c}
+          - {t: "para", next: c}
+          - {t: "llegar", next: c}
+          - {t: "más", next: c}
+          - {t: "pronto.", next: p}
+      - tokens:
+          - {t: "No", next: c}
+          - {t: "tenía", next: c}
+          - {t: "más", next: c}
+          - {t: "fuerza", next: c}
+          - {t: "para", next: c}
+          - {t: "nada.", next: p}
+      - tokens:
+          - {t: "Cuando", next: c, weak: true}
+          - {t: "cayó", next: c}
+          - {t: "del", next: c}
+          - {t: "todo", next: c}
+          - {t: "la", next: c}
+          - {t: "noche,", next: p}
+          - {t: "vió", n: "vio", next: v}
+          - {t: "una", next: c}
+          - {t: "luz", next: c}
+          - {t: "lejana", next: v}
+          - {t: "en", next: v}
+          - {t: "el", next: v}
+          - {t: "horizonte,", next: p}
+      - tokens:
+          - {t: "un", next: c, weak: false}
+          - {t: "resplandor", next: c}
+          - {t: "que", next: v}
+          - {t: "iluminaba", next: v}
+          - {t: "el", next: s}
+          - {t: "cielo,", next: p}
+          - {t: "y", next: c}
+          - {t: "no", next: s}
+          - {t: "supo", next: c}
+          - {t: "qué", next: v}
+          - {t: "era.", next: p}
+      - tokens:
+          - {t: "Se", next: s}
+          - {t: "sentía", next: c}
+          - {t: "cada", next: c, weak: true}
+          - {t: "vez", next: c}
+          - {t: "más", next: c}
+          - {t: "débil,", next: p}
+      - tokens:
+          - {t: "y", next: s}
+          - {t: "cerró", next: v}
+          - {t: "entonces", next: c}
+          - {t: "los", next: v}
+          - {t: "ojos", next: c}
+          - {t: "para", next: c}
+          - {t: "morir", next: c}
+          - {t: "junto", next: c}
+          - {t: "con", next: v}
+          - {t: "el", next: c}
+          - {t: "cazador,", next: p}
+      - tokens:
+          - {t: "pensando", next: c}
+          - {t: "con", next: c}
+          - {t: "tristeza", next: c}
+          - {t: "que", next: c}
+          - {t: "no", next: v}
+          - {t: "había", next: c}
+          - {t: "podido", next: s}
+          - {t: "salvar", next: v}
+          - {t: "al", next: v}
+          - {t: "hombre", next: c}
+      - tokens:
+          - {t: "que", next: v}
+          - {t: "había", next: s}
+          - {t: "sido", next: c}
+          - {t: "bueno", next: c}
+          - {t: "con", next: v}
+          - {t: "ella.", next: p}
+      - tokens:
+          - {t: "Y", next: s}
+          - {t: "sin", next: v}
+          - {t: "embargo,", next: p}
+          - {t: "estaba", next: c}
+          - {t: "ya", next: v}
+          - {t: "en", next: c}
+          - {t: "Buenos", next: v, weak: true}
+          - {t: "Aires,", next: p}
+          - {t: "y", next: v}
+          - {t: "ella", next: c}
+          - {t: "no", next: c}
+          - {t: "lo", next: s}
+          - {t: "sabía.", next: p}
+      - ref: "p. 13"
+        tokens:
+          - {t: "Aquella", next: c}
+          - {t: "luz", next: c}
+          - {t: "que", next: c}
+          - {t: "veía", next: v}
+          - {t: "en", next: v}
+          - {t: "el", next: s}
+          - {t: "cielo", next: v}
+          - {t: "era", next: v}
+          - {t: "el", next: c}
+          - {t: "resplandor", next: c}
+          - {t: "de", next: c}
+          - {t: "la", next: s}
+          - {t: "ciudad,", next: p}
+      - tokens:
+          - {t: "e", next: v}
+          - {t: "iba", next: v}
+          - {t: "a", next: c}
+          - {t: "morir", next: c}
+          - {t: "cuando", next: v, weak: true}
+          - {t: "estaba", next: c}
+          - {t: "ya", next: v}
+          - {t: "al", next: c}
+          - {t: "fin", next: c}
+          - {t: "de", next: s}
+          - {t: "su", next: v}
+          - {t: "heroico", next: c}
+          - {t: "viaje.", next: p}
+      - tokens:
+          - {t: "Pero", next: v, weak: true}
+          - {t: "un", next: c, weak: false}
+          - {t: "ratón", next: c}
+          - {t: "de", next: c}
+          - {t: "la", next: s}
+          - {t: "ciudad", next: p}
+          - {t: "—posiblemente", next: v, ipa: {modern: "poˈsi.bleˈmen.te"}}
+          - {t: "el", next: c}
+          - {t: "ratoncito", next: c}
+          - {t: "Pérez—", next: p}
+      - tokens:
+          - {t: "encontró", next: v}
+          - {t: "a", next: c}
+          - {t: "los", next: c}
+          - {t: "dos", next: c}
+          - {t: "viajeros", next: c}
+          - {t: "moribundos.", next: p}
+      - tokens:
+          - {t: "—¡Qué", next: c}
+          - {t: "tortuga!", next: p}
+          - {t: "—dijo", next: v}
+          - {t: "el", next: c}
+          - {t: "ratón.—", next: p}
+      - tokens:
+          - {t: "Nunca", next: v}
+          - {t: "he", next: c}
+          - {t: "visto", next: v}
+          - {t: "una", next: c}
+          - {t: "tortuga", next: c}
+          - {t: "tan", next: c, weak: true}
+          - {t: "grande.", next: p}
+      - tokens:
+          - {t: "¿Y", next: v}
+          - {t: "eso", next: c}
+          - {t: "que", next: c}
+          - {t: "llevas", next: v}
+          - {t: "en", next: v}
+          - {t: "el", next: c}
+          - {t: "lomo,", next: p}
+          - {t: "qué", next: v}
+          - {t: "es?", next: p}
+          - {t: "¿Es", next: c}
+          - {t: "leña?", next: p}
+      - tokens:
+          - {t: "—No", next: p}
+          - {t: "—le", next: c}
+          - {t: "respondió", next: c}
+          - {t: "con", next: c}
+          - {t: "tristeza", next: c}
+          - {t: "la", next: c}
+          - {t: "tortuga.—", next: p}
+          - {t: "Es", next: v}
+          - {t: "un", next: v, weak: false}
+          - {t: "hombre.", next: p}
+      - tokens:
+          - {t: "—¿Y", next: v}
+          - {t: "adónde", next: c}
+          - {t: "vas", next: c}
+          - {t: "con", next: v}
+          - {t: "ese", next: v}
+          - {t: "hombre?", next: p}
+          - {t: "—añadió", next: v}
+          - {t: "el", next: c}
+          - {t: "curioso", next: c}
+          - {t: "ratón.", next: p}
+      - tokens:
+          - {t: "—Voy...", next: p}
+          - {t: "voy..", next: p}
+          - {t: "quería", next: v}
+          - {t: "ir", next: v}
+          - {t: "a", next: c}
+          - {t: "Buenos", next: v, weak: true}
+          - {t: "Aires", next: p}
+      - tokens:
+          - {t: "—respondió", next: c}
+          - {t: "la", next: c}
+          - {t: "pobre", next: c}
+          - {t: "tortuga", next: v}
+          - {t: "en", next: v}
+          - {t: "una", next: c}
+          - {t: "voz", next: c}
+          - {t: "tan", next: c, weak: true}
+          - {t: "baja", next: c}
+          - {t: "que", next: v}
+          - {t: "apenas", next: s}
+          - {t: "se", next: v}
+          - {t: "oía.—", next: p}
+      - tokens:
+          - {t: "Pero", next: c, weak: true}
+          - {t: "vamos", next: v}
+          - {t: "a", next: c}
+          - {t: "morir", next: v}
+          - {t: "aquí,", next: p}
+          - {t: "porque", next: c, weak: true}
+          - {t: "nunca", next: c}
+          - {t: "llegaré...", next: p}
+      - tokens:
+          - {t: "—¡Ah,", next: p}
+          - {t: "zonza,", next: p}
+          - {t: "zonza!", next: p}
+          - {t: "—dijo", next: c}
+          - {t: "riendo", next: v}
+          - {t: "el", next: c}
+          - {t: "ratoncito.—", next: p}
+      - tokens:
+          - {t: "¡Nunca", next: c}
+          - {t: "vi", next: v}
+          - {t: "una", next: c}
+          - {t: "tortuga", next: c}
+          - {t: "más", next: s}
+          - {t: "zonza!", next: p}
+      - tokens:
+          - {t: "¡Si", next: c, weak: true}
+          - {t: "ya", next: v}
+          - {t: "has", next: c}
+          - {t: "llegado", next: v}
+          - {t: "a", next: c}
+          - {t: "Buenos", next: v, weak: true}
+          - {t: "Aires!", next: p}
+          - {t: "Esa", next: c}
+          - {t: "luz", next: c}
+          - {t: "que", next: c}
+          - {t: "ves", next: v}
+          - {t: "allá,", next: p}
+          - {t: "es", next: c}
+          - {t: "Buenos", next: v, weak: true}
+          - {t: "Aires.", next: p}
+      - tokens:
+          - {t: "Al", next: v}
+          - {t: "oir", n: "oír", next: v}
+          - {t: "esto,", next: p}
+          - {t: "la", next: c}
+          - {t: "tortuga", next: s}
+          - {t: "se", next: s}
+          - {t: "sintió", next: c}
+          - {t: "con", next: v}
+          - {t: "una", next: c}
+          - {t: "fuerza", next: v}
+          - {t: "inmensa", next: c}
+      - tokens:
+          - {t: "porque", next: v, weak: true}
+          - {t: "aún", next: c}
+          - {t: "tenía", next: c}
+          - {t: "tiempo", next: c}
+          - {t: "de", next: s}
+          - {t: "salvar", next: v}
+          - {t: "al", next: c}
+          - {t: "cazador,", next: p}
+          - {t: "y", next: v}
+          - {t: "emprendió", next: c}
+          - {t: "la", next: c}
+          - {t: "marcha.", next: p}
+  - id: "6"
+    title: "Daybreak"
+    lines:
+      - ref: "p. 14"
+        tokens:
+          - {t: "Y", next: c}
+          - {t: "cuando", next: v, weak: true}
+          - {t: "era", next: c}
+          - {t: "de", next: c}
+          - {t: "madrugada", next: c}
+          - {t: "todavía,", next: p}
+      - tokens:
+          - {t: "el", next: c}
+          - {t: "director", next: c}
+          - {t: "del", next: c}
+          - {t: "Jardín", next: s}
+          - {t: "Zoológico", next: c}
+          - {t: "vió", n: "vio", next: c}
+          - {t: "llegar", next: v}
+          - {t: "a", next: v}
+          - {t: "una", next: c}
+          - {t: "tortuga", next: v}
+          - {t: "embarrada", next: v}
+          - {t: "y", next: s}
+          - {t: "sumamente", next: c, ipa: {modern: "ˈsu.maˈmen.te"}}
+          - {t: "flaca,", next: p}
+      - tokens:
+          - {t: "que", next: c}
+          - {t: "traía", next: v}
+          - {t: "acostado", next: v}
+          - {t: "en", next: s}
+          - {t: "su", next: c}
+          - {t: "lomo", next: v}
+          - {t: "y", next: v}
+          - {t: "atado", next: c}
+          - {t: "con", next: v}
+          - {t: "enredaderas,", next: p}
+          - {t: "para", next: c}
+          - {t: "que", next: c}
+          - {t: "no", next: s}
+          - {t: "se", next: c}
+          - {t: "cayera,", next: p}
+      - tokens:
+          - {t: "a", next: v}
+          - {t: "un", next: v, weak: false}
+          - {t: "hombre", next: c}
+          - {t: "que", next: s}
+          - {t: "se", next: v}
+          - {t: "estaba", next: c}
+          - {t: "muriendo.", next: p}
+      - tokens:
+          - {t: "El", next: c}
+          - {t: "director", next: c}
+          - {t: "reconoció", next: v}
+          - {t: "a", next: s}
+          - {t: "su", next: v}
+          - {t: "amigo,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "él", next: c}
+          - {t: "mismo", next: c}
+          - {t: "fué", n: "fue", next: c}
+          - {t: "corriendo", next: v}
+          - {t: "a", next: c}
+          - {t: "buscar", next: c}
+          - {t: "remedios,", next: p}
+          - {t: "con", next: c}
+          - {t: "los", next: c}
+          - {t: "que", next: v}
+          - {t: "el", next: c}
+          - {t: "cazador", next: s}
+          - {t: "se", next: c}
+          - {t: "curó", next: v}
+          - {t: "en", next: s}
+          - {t: "seguida.", next: p}
+      - tokens:
+          - {t: "Cuando", next: v, weak: true}
+          - {t: "el", next: c}
+          - {t: "cazador", next: s}
+          - {t: "supo", next: c}
+          - {t: "cómo", next: c}
+          - {t: "lo", next: v}
+          - {t: "había", next: s}
+          - {t: "salvado", next: c}
+          - {t: "la", next: c}
+          - {t: "tortuga,", next: p}
+      - tokens:
+          - {t: "cómo", next: v}
+          - {t: "había", next: v}
+          - {t: "hecho", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "viaje", next: c}
+          - {t: "de", next: c}
+          - {t: "trescientas", next: c}
+          - {t: "leguas", next: c}
+          - {t: "para", next: c}
+          - {t: "que", next: c}
+          - {t: "tomara", next: c}
+          - {t: "remedios,", next: p}
+      - tokens:
+          - {t: "no", next: c}
+          - {t: "quiso", next: s}
+          - {t: "separarse", next: c}
+          - {t: "más", next: c}
+          - {t: "de", next: v}
+          - {t: "ella.", next: p}
+      - tokens:
+          - {t: "Y", next: c}
+          - {t: "como", next: v, weak: true}
+          - {t: "él", next: c}
+          - {t: "no", next: c}
+          - {t: "podía", next: c}
+          - {t: "tenerla", next: v}
+          - {t: "en", next: s}
+          - {t: "su", next: c}
+          - {t: "casa,", next: p}
+          - {t: "que", next: v}
+          - {t: "era", next: c}
+          - {t: "muy", next: c}
+          - {t: "chica,", next: p}
+      - tokens:
+          - {t: "el", next: c}
+          - {t: "director", next: c}
+          - {t: "del", next: s}
+          - {t: "Zoológico", next: s}
+          - {t: "se", next: c}
+          - {t: "comprometió", next: v}
+          - {t: "a", next: c}
+          - {t: "tenerla", next: v}
+          - {t: "en", next: v}
+          - {t: "el", next: c}
+          - {t: "jardín,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "a", next: c}
+          - {t: "cuidarla", next: c}
+          - {t: "como", next: s, weak: true}
+          - {t: "si", next: c, weak: true}
+          - {t: "fuera", next: s}
+          - {t: "su", next: c}
+          - {t: "propia", next: v}
+          - {t: "hija.", next: p}
+      - tokens:
+          - {t: "Y", next: v}
+          - {t: "así", next: c}
+          - {t: "pasó.", next: p}
+      - tokens:
+          - {t: "La", next: c}
+          - {t: "tortuga,", next: p}
+          - {t: "feliz", next: v}
+          - {t: "y", next: c}
+          - {t: "contenta", next: c}
+          - {t: "con", next: v}
+          - {t: "el", next: c}
+          - {t: "cariño", next: c}
+          - {t: "que", next: c}
+          - {t: "le", next: c}
+          - {t: "tienen,", next: p}
+          - {t: "pasea", next: c}
+          - {t: "por", next: c}
+          - {t: "todo", next: v}
+          - {t: "el", next: c}
+          - {t: "jardín,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "es", next: c}
+          - {t: "la", next: c}
+          - {t: "misma", next: c}
+          - {t: "gran", next: c}
+          - {t: "tortuga", next: c}
+          - {t: "que", next: c}
+          - {t: "vemos", next: c}
+          - {t: "todos", next: c}
+          - {t: "los", next: c}
+          - {t: "días", next: c}
+      - tokens:
+          - {t: "comiendo", next: v}
+          - {t: "el", next: c}
+          - {t: "pastito", next: v}
+          - {t: "alrededor", next: c}
+          - {t: "de", next: c}
+          - {t: "las", next: c}
+          - {t: "jaulas", next: c}
+          - {t: "de", next: c}
+          - {t: "los", next: c}
+          - {t: "monos.", next: p}
+      - tokens:
+          - {t: "El", next: c}
+          - {t: "cazador", next: c}
+          - {t: "la", next: c}
+          - {t: "va", next: v}
+          - {t: "a", next: c}
+          - {t: "ver", next: c}
+          - {t: "todas", next: c}
+          - {t: "las", next: c}
+          - {t: "tardes", next: v}
+      - ref: "p. 15"
+        tokens:
+          - {t: "y", next: v}
+          - {t: "ella", next: c}
+          - {t: "conoce", next: c}
+          - {t: "de", next: c}
+          - {t: "lejos", next: v}
+          - {t: "a", next: s}
+          - {t: "su", next: v}
+          - {t: "amigo,", next: p}
+          - {t: "por", next: c}
+          - {t: "los", next: c}
+          - {t: "pasos.", next: p}
+      - tokens:
+          - {t: "Pasan", next: v}
+          - {t: "un", next: c, weak: false}
+          - {t: "par", next: c}
+          - {t: "de", next: v}
+          - {t: "horas", next: c}
+          - {t: "juntos,", next: p}
+      - tokens:
+          - {t: "y", next: v}
+          - {t: "ella", next: c}
+          - {t: "no", next: c}
+          - {t: "quiere", next: c}
+          - {t: "nunca", next: c}
+          - {t: "que", next: v}
+          - {t: "él", next: s}
+          - {t: "se", next: c}
+          - {t: "vaya", next: s}
+      - tokens:
+          - {t: "sin", next: c}
+          - {t: "que", next: c}
+          - {t: "le", next: c}
+          - {t: "dé", next: v}
+          - {t: "antes", next: v}
+          - {t: "una", next: c}
+          - {t: "palmadita", next: c}
+          - {t: "de", next: c}
+          - {t: "cariño", next: v}
+          - {t: "en", next: v}
+          - {t: "el", next: c}
+          - {t: "lomo.", next: p}

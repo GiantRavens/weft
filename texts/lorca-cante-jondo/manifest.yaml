@@ -1,0 +1,61 @@
+# Federico García Lorca, Poema del cante jondo (1931): the ballad that opens the book and its first section, whole. They were chosen because they
+# belong together: the rivers of Andalusia first, then one song of the Gitanos from the first note of the guitar to the silence after it.
+work: lorca-cante-jondo
+title: "García Lorca: Poema del cante jondo, the three rivers and the siguiriya"
+short_title: Lorca, Poema del cante jondo
+author: "Federico García Lorca (1898–1936), of Granada"
+language: es
+lang_name: Spanish of Andalusia, 1931
+kind: poetry
+wikipedia: {title: "Federico García Lorca", match: author}
+prefix: lor                       # lor.<poem>.<line>[.<word>]; line 1 of a poem is its title
+urn: urn:weft:es:lorca.cantejondo # Weft-local identifier
+unit: section
+section_noun: part
+written: {year: 1931, display: "1931", label: "printed in Madrid in 1931; the publisher's preface says that the book was written in 1921"}
+status: phase-0
+extent: {is: section, of: "the opening ballad and the first of the book's sections, with its seven poems"}
+pilot: {sections: ['1', '2', '3', '4', '5', '6', '7', '8', '9']}
+edition:
+  id: ulises1931
+  name: "the first edition: Federico García Lorca, Poema del cante jondo (Madrid: Ediciones Ulises, C. I. A. P., 1931), pages 11 to 30, read from the page images of the Biblioteca Nacional de España"
+  format: weft-edition
+  file: edition.yaml
+  year: 1931
+  scan: https://commons.wikimedia.org/wiki/File:Poema_del_cante_jondo_-_bdh0000274164.pdf      # title page: image 4; "Copyright by 1931": image 5
+  license: "public domain in the United States since 1 January 2027 (published 1931), and in countries where rights end 70 years after the author's death (Lorca was killed in August 1936). Weft transcription, line numbers and annotation CC BY-SA 4.0"
+  license_url: https://commons.wikimedia.org/wiki/File:Poema_del_cante_jondo_-_bdh0000274164.pdf
+treebank: null                    # none covers the poems; annotation by model with independent model review, draft
+schemes: [granada-1931, modern]   # default = an educated reader of the poet's city in the year of the book
+scheme_labels:
+  granada-1931: "Granada, about 1931: an educated reader of the city (approximate)"
+  modern: "Modern Castilian (central and northern Spain)"
+sound_confidence: medium
+sources_extra:
+- id: ws-baladilla
+  name: "Baladilla de los tres ríos, Spanish Wikisource: a transcription that names no edition; used only to check the letters"
+  file: sources/ws-baladilla.txt
+  url: https://es.wikisource.org/w/index.php?oldid=1488537&action=raw
+  sha256: 9c9bb8b1f20ed1bcc2470317e1f4a9bff1e2fef67b5bff23b883d42db9743c10
+  license: text public domain in the United States (published 1931); Wikisource CC BY-SA 4.0
+  license_url: https://es.wikisource.org/wiki/Baladilla_de_los_tres_r%C3%ADos
+- id: ws-siguiriya
+  name: "Poema de la siguiriya gitana, Spanish Wikisource: a transcription that names no edition; used only to check the letters"
+  file: sources/ws-siguiriya.txt
+  url: https://es.wikisource.org/w/index.php?oldid=1488536&action=raw
+  sha256: 11fb0a0b5e14befd21369997993103575ed3a15bd35442ad8ca3be80ad56f470
+  license: text public domain in the United States (published 1931); Wikisource CC BY-SA 4.0
+  license_url: https://es.wikisource.org/wiki/Poema_de_la_siguiriya_gitana
+translations:
+- id: weft-editorial
+  kind: editorial
+  translator: Weft editorial translation
+  year: 2027
+  form: "line by line, close to the Spanish; made by a model, draft, for review"
+  license: CC BY-SA 4.0
+predicted_gaps:
+- "no English translation of these poems printed before 1932 was found. The first English versions of Lorca known to scholars are two of the Gypsy Ballads in the New York magazine Alhambra, August 1929 (Evelyn Scaramella, 2017). The translation here is therefore Weft's own"
+- "the Spanish follows the first edition even where it seems to have slips: 'dolor del cal' (p. 25), and the commas after 'grito' and 'olivos'. The copy on Spanish Wikisource changes some of these places. No manuscript was compared"
+- "the sound is that of an educated reader of Granada, and how much of the Andalusian sound to keep is a judgment. No confirmed recording of Lorca's voice is known. Some educated people of Granada kept z apart from s"
+- "each word is sounded by itself, apart from the s at its end. Vowels that meet between words are not run together, as a reader of verse would do, and the meter is not marked"
+- "no treebank; lemma, grammar and gloss were made by a model and reviewed by an independent model pass, draft"
