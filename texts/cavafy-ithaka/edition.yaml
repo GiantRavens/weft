@@ -1,0 +1,360 @@
+# C. P. Cavafy, Ithaka, as first printed: Grammata (Alexandria), issue 9-10, 1911, pages 286 and 287.
+# Read from the scan of the two pages by a model, accent by accent, and read again by a second pass that had not seen the first reading.
+# The letters were also checked by machine against the text on Greek Wikisource, which is in today's spelling. Where that text has
+# another word, the page of 1911 is followed and the place is declared below.
+#
+# The poet's own later printing (loose sheets for the collection Poems 1905-1915, printed 1925-1930, Onassis Cavafy Archive, item 2063, sheets
+# 9 and 10) was compared on its images. It differs from 1911 in three small things: line 15 εὐχαρίστηση for εὐχαρίστησι, a comma at the end of line 17, and ἂν for ἄν in line 34.
+#
+#   t   the word as printed, with its punctuation. An elided word (σ’, ν’, κ’) stands apart from the next, as it does in print.
+#   n   the same word with a curve under an ι that is said as y and makes no syllable of its own (γι̯ὰ). The spelling does not show
+#       this. It follows the pronunciation in the Triantafyllidis dictionary, and in ἄγριο and πρωϊὰ the count of the verse.
+# Line numbers run through the poem..
+
+work: cavafy-ithaka
+joiner: " "
+verify_in: sources/wikisource-ithaki.txt
+verify_strip: '\[\[wikt:[^|\]]*\||\]\]|</?poem>'
+# the source is in the spelling of today, with one accent and no breathings: each letter of 1911 that carries a mark is matched to the same letter there
+verify_wildcard:
+  "ά": "[αά]"
+  "έ": "[εέ]"
+  "ή": "[ηή]"
+  "ί": "[ιί]"
+  "ό": "[οό]"
+  "ύ": "[υύ]"
+  "ώ": "[ωώ]"
+  "ἀ": "α"
+  "ἂ": "[αά]"
+  "ἄ": "[αά]"
+  "ἆ": "ά"
+  "Ἀ": "Α"
+  "Ἄ": "[ΑΆ]"
+  "ἐ": "ε"
+  "ἔ": "[εέ]"
+  "Ἔ": "[ΕΈ]"
+  "ἡ": "η"
+  "ἤ": "[ηή]"
+  "Ἡ": "Η"
+  "ἰ": "ι"
+  "ἶ": "[ιί]"
+  "Ἰ": "Ι"
+  "ὁ": "ο"
+  "ὅ": "[οό]"
+  "ὐ": "υ"
+  "ὑ": "υ"
+  "ὔ": "[υύ]"
+  "ὡ": "ω"
+  "ὰ": "[αά]"
+  "ὲ": "[εέ]"
+  "ὴ": "[ηή]"
+  "ὶ": "[ιί]"
+  "ὸ": "[οό]"
+  "ὺ": "[υύ]"
+  "ᾶ": "[αά]"
+  "ῆ": "[ηή]"
+  "ῖ": "[ιί]"
+  "ῦ": "[υύ]"
+  "ῶ": "[ωώ]"
+  "’": "'"
+# the places where the source has another text than the page of 1911 (read on the scan)
+verify_corrections:
+  - {ocr: "εμπορεία Φοινικικά,", print: "εμπορεία Φοινικικά", in: sources/wikisource-ithaki.txt}
+  - {ocr: "σ' έδωσε το ωραίο", print: "σ' έδωσε τ' ωραίο", in: sources/wikisource-ithaki.txt}
+  - {ocr: "Αλλο δεν", print: "Αλλα δεν", in: sources/wikisource-ithaki.txt}
+  - {ocr: "οι Ιθάκες", print: "η Ιθάκες", in: sources/wikisource-ithaki.txt}
+  - {ocr: "ταξίδι", print: "ταξείδι", in: sources/wikisource-ithaki.txt}
+sections:
+- id: '1'
+  title: "Stanza 1 (lines 1 to 12)"
+  first: 1
+  lines:
+  - tokens:   # 1
+    - {t: "Σὰ"}
+    - {t: "βγεῖς"}
+    - {t: "στὸν"}
+    - {t: "πηγαιμὸ"}
+    - {t: "γιὰ", n: "γι̯ὰ"}
+    - {t: "τὴν"}
+    - {t: "Ἰθάκη,"}
+  - tokens:   # 2
+    - {t: "νὰ"}
+    - {t: "εὔχεσαι"}
+    - {t: "νἆναι"}
+    - {t: "μακρὺς"}
+    - {t: "ὁ"}
+    - {t: "δρόμος,"}
+  - tokens:   # 3
+    - {t: "γεμάτος"}
+    - {t: "περιπέτειες,"}
+    - {t: "γεμάτος"}
+    - {t: "γνώσεις."}
+  - tokens:   # 4
+    - {t: "Τοὺς"}
+    - {t: "Λαιστρυγόνας"}
+    - {t: "καὶ"}
+    - {t: "τοὺς"}
+    - {t: "Κύκλωπας,"}
+  - tokens:   # 5
+    - {t: "τὸν"}
+    - {t: "θυμωμένο"}
+    - {t: "Ποσειδῶνα"}
+    - {t: "μὴ"}
+    - {t: "φοβᾶσαι,"}
+  - tokens:   # 6
+    - {t: "τέτοια", n: "τέτοι̯α"}
+    - {t: "στὸν"}
+    - {t: "δρόμο"}
+    - {t: "σου"}
+    - {t: "ποτέ"}
+    - {t: "σου"}
+    - {t: "δὲν"}
+    - {t: "θὰ"}
+    - {t: "βρεῖς,"}
+  - tokens:   # 7
+    - {t: "ἂν"}
+    - {t: "μέν’"}
+    - {t: "ἡ"}
+    - {t: "σκέψις"}
+    - {t: "σου"}
+    - {t: "ὑψηλή,"}
+    - {t: "ἂν"}
+    - {t: "ἐκλεκτὴ"}
+  - tokens:   # 8
+    - {t: "συγκίνησις"}
+    - {t: "τὸ"}
+    - {t: "πνεῦμα"}
+    - {t: "καὶ"}
+    - {t: "τὸ"}
+    - {t: "σῶμα"}
+    - {t: "σου"}
+    - {t: "ἀγγίζει."}
+  - tokens:   # 9
+    - {t: "Τοὺς"}
+    - {t: "Λαιστρυγόνας"}
+    - {t: "καὶ"}
+    - {t: "τοὺς"}
+    - {t: "Κύκλωπας,"}
+  - tokens:   # 10
+    - {t: "τὸν"}
+    - {t: "ἄγριο", n: "ἄγρι̯ο"}
+    - {t: "Ποσειδῶνα"}
+    - {t: "δὲν"}
+    - {t: "θὰ"}
+    - {t: "συναντήσεις,"}
+  - tokens:   # 11
+    - {t: "ἂν"}
+    - {t: "δὲν"}
+    - {t: "τοὺς"}
+    - {t: "κουβανεῖς"}
+    - {t: "μὲς"}
+    - {t: "στὴν"}
+    - {t: "ψυχή"}
+    - {t: "σου,"}
+  - tokens:   # 12
+    - {t: "ἂν"}
+    - {t: "ἡ"}
+    - {t: "ψυχή"}
+    - {t: "σου"}
+    - {t: "δὲν"}
+    - {t: "τοὺς"}
+    - {t: "στήνει"}
+    - {t: "ἐμπρός"}
+    - {t: "σου."}
+- id: '2'
+  title: "Stanza 2 (lines 13 to 23)"
+  first: 13
+  lines:
+  - tokens:   # 13
+    - {t: "Νὰ"}
+    - {t: "εὔχεσαι"}
+    - {t: "νἆναι"}
+    - {t: "μακρὺς"}
+    - {t: "ὁ"}
+    - {t: "δρόμος."}
+  - tokens:   # 14
+    - {t: "Πολλὰ"}
+    - {t: "τὰ"}
+    - {t: "καλοκαιρινὰ"}
+    - {t: "πρωϊὰ", n: "πρωϊ̯ὰ"}
+    - {t: "νὰ"}
+    - {t: "εἶναι"}
+  - tokens:   # 15
+    - {t: "ποῦ"}
+    - {t: "μὲ"}
+    - {t: "τὶ"}
+    - {t: "εὐχαρίστησι,"}
+    - {t: "μὲ"}
+    - {t: "τὶ"}
+    - {t: "χαρὰ"}
+  - tokens:   # 16
+    - {t: "θὰ"}
+    - {t: "μπαίνεις"}
+    - {t: "σὲ"}
+    - {t: "λιμένας"}
+    - {t: "πρωτοειδωμένους·"}
+  - tokens:   # 17
+    - {t: "νὰ"}
+    - {t: "σταματήσεις"}
+    - {t: "σ’"}
+    - {t: "ἐμπορεῖα"}
+    - {t: "Φοινικικὰ"}
+  - tokens:   # 18
+    - {t: "καὶ"}
+    - {t: "τὲς"}
+    - {t: "καλὲς"}
+    - {t: "πραγμάτειες", n: "πραγμάτει̯ες"}
+    - {t: "ν’"}
+    - {t: "ἀποκτήσεις,"}
+  - tokens:   # 19
+    - {t: "σεντέφια", n: "σεντέφι̯α"}
+    - {t: "καὶ"}
+    - {t: "κοράλλια,", n: "κοράλλι̯α"}
+    - {t: "κεχριμπάρια", n: "κεχριμπάρι̯α"}
+    - {t: "κ’"}
+    - {t: "ἔβενους,"}
+  - tokens:   # 20
+    - {t: "καὶ"}
+    - {t: "ἡδονικὰ"}
+    - {t: "μυρωδικὰ"}
+    - {t: "κάθε"}
+    - {t: "λογῆς,"}
+  - tokens:   # 21
+    - {t: "ὅσο"}
+    - {t: "μπορεῖς"}
+    - {t: "πιὸ", n: "πι̯ὸ"}
+    - {t: "ἄφθονα"}
+    - {t: "ἡδονικὰ"}
+    - {t: "μυρωδικά·"}
+  - tokens:   # 22
+    - {t: "σὲ"}
+    - {t: "πόλεις"}
+    - {t: "Αἰγυπτιακὲς"}
+    - {t: "πολλὲς"}
+    - {t: "νὰ"}
+    - {t: "πᾶς,"}
+  - tokens:   # 23
+    - {t: "νὰ"}
+    - {t: "μάθεις"}
+    - {t: "καὶ"}
+    - {t: "νὰ"}
+    - {t: "μάθεις"}
+    - {t: "ἀπ’"}
+    - {t: "τοὺς"}
+    - {t: "σπουδασμένους."}
+- id: '3'
+  title: "Stanza 3 (lines 24 to 30)"
+  first: 24
+  lines:
+  - tokens:   # 24
+    - {t: "Πάντα"}
+    - {t: "στὸν"}
+    - {t: "νοῦ"}
+    - {t: "σου"}
+    - {t: "νἄχεις"}
+    - {t: "τὴν"}
+    - {t: "Ἰθάκη."}
+  - tokens:   # 25
+    - {t: "Τὸ"}
+    - {t: "φθάσιμον"}
+    - {t: "ἐκεῖ"}
+    - {t: "εἶν’"}
+    - {t: "ὁ"}
+    - {t: "προορισμός"}
+    - {t: "σου."}
+  - tokens:   # 26
+    - {t: "Ἀλλὰ"}
+    - {t: "μὴ"}
+    - {t: "βιάζεις", n: "βι̯άζεις"}
+    - {t: "τὸ"}
+    - {t: "ταξεῖδι"}
+    - {t: "διόλου.", n: "δι̯όλου"}
+  - tokens:   # 27
+    - {t: "Καλλίτερα"}
+    - {t: "χρόνια", n: "χρόνι̯α"}
+    - {t: "πολλὰ"}
+    - {t: "νὰ"}
+    - {t: "διαρκέσει·"}
+  - tokens:   # 28
+    - {t: "καὶ"}
+    - {t: "γέρος"}
+    - {t: "πιὰ", n: "πι̯ὰ"}
+    - {t: "ν’"}
+    - {t: "ἀράξεις"}
+    - {t: "στὸ"}
+    - {t: "νησί,"}
+  - tokens:   # 29
+    - {t: "πλούσιος"}
+    - {t: "μὲ"}
+    - {t: "ὅσα"}
+    - {t: "κέρδισες"}
+    - {t: "στὸν"}
+    - {t: "δρόμο,"}
+  - tokens:   # 30
+    - {t: "μὴ"}
+    - {t: "προσδοκῶντας"}
+    - {t: "πλούτη"}
+    - {t: "νὰ"}
+    - {t: "σὲ"}
+    - {t: "δώσει"}
+    - {t: "ἡ"}
+    - {t: "Ἰθάκη."}
+- id: '4'
+  title: "Stanza 4 (lines 31 to 33)"
+  first: 31
+  lines:
+  - tokens:   # 31
+    - {t: "Ἡ"}
+    - {t: "Ἰθάκη"}
+    - {t: "σ’"}
+    - {t: "ἔδωσε"}
+    - {t: "τ’"}
+    - {t: "ὡραῖο"}
+    - {t: "ταξεῖδι."}
+  - tokens:   # 32
+    - {t: "Χωρὶς"}
+    - {t: "αὐτὴν"}
+    - {t: "δὲν"}
+    - {t: "θἄβγαινες"}
+    - {t: "στὸν"}
+    - {t: "δρόμο."}
+  - tokens:   # 33
+    - {t: "Ἄλλα"}
+    - {t: "δὲν"}
+    - {t: "ἔχει"}
+    - {t: "νὰ"}
+    - {t: "σὲ"}
+    - {t: "δώσει"}
+    - {t: "πιά.", n: "πι̯ά"}
+- id: '5'
+  title: "Stanza 5 (lines 34 to 36)"
+  first: 34
+  lines:
+  - tokens:   # 34
+    - {t: "Κι"}
+    - {t: "ἄν"}
+    - {t: "πτωχικὴ"}
+    - {t: "τὴν"}
+    - {t: "βρεῖς,"}
+    - {t: "ἡ"}
+    - {t: "Ἰθάκη"}
+    - {t: "δὲν"}
+    - {t: "σὲ"}
+    - {t: "γέλασε."}
+  - tokens:   # 35
+    - {t: "Ἔτσι"}
+    - {t: "σοφὸς"}
+    - {t: "ποῦ"}
+    - {t: "ἔγινες,"}
+    - {t: "μὲ"}
+    - {t: "τόση"}
+    - {t: "πεῖρα,"}
+  - tokens:   # 36
+    - {t: "ἤδη"}
+    - {t: "θὰ"}
+    - {t: "τὸ"}
+    - {t: "κατάλαβες"}
+    - {t: "ἡ"}
+    - {t: "Ἰθάκες"}
+    - {t: "τὶ"}
+    - {t: "σημαίνουν."}

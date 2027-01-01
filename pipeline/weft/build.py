@@ -17,9 +17,9 @@ import yaml
 from . import __version__, stewardship, treebank
 from .draft import PHON, load_manifest
 
-HTML_LANG = {"enm": "enm", "grc": "grc", "lat": "la", "non": "non", "ang": "ang", "hbo": "he", "arc": "arc", "lzh": "lzh", "runic": "gmq", "ja": "ja", "san": "sa", "akk": "akk", "fa": "fa", "ta": "ta", "it": "it", "fr": "fr", "es": "es", "nl": "nl", "fro": "fro", "de": "de", "egy": "egy", "sux": "sux", "orv": "orv", "xng": "xng", "cop": "cop", "sw": "sw", "qya": "qya", "sjn": "sjn", "pt": "pt", "eo": "eo", "chr": "chr", "sga": "sga", "wlm": "wlm", "pra": "pra"}
+HTML_LANG = {"enm": "enm", "grc": "grc", "ell": "el", "lat": "la", "non": "non", "ang": "ang", "hbo": "he", "arc": "arc", "lzh": "lzh", "runic": "gmq", "ja": "ja", "san": "sa", "akk": "akk", "fa": "fa", "ta": "ta", "it": "it", "fr": "fr", "es": "es", "nl": "nl", "fro": "fro", "de": "de", "egy": "egy", "sux": "sux", "orv": "orv", "xng": "xng", "cop": "cop", "sw": "sw", "qya": "qya", "sjn": "sjn", "pt": "pt", "eo": "eo", "chr": "chr", "sga": "sga", "wlm": "wlm", "pra": "pra"}
 RTL = {"hbo", "arc", "fa"}
-LANG_NAMES = {"enm": "Middle English", "grc": "Ancient Greek", "lat": "Latin", "non": "Old Norse", "ang": "Old English", "hbo": "Biblical Hebrew", "arc": "Biblical Aramaic", "lzh": "Classical Chinese", "runic": "Runic Norse", "ja": "Early modern Japanese", "san": "Vedic Sanskrit", "akk": "Akkadian", "fa": "Classical Persian", "ta": "Old Tamil", "it": "Renaissance Italian", "fr": "Middle French", "es": "Early Modern Spanish", "nl": "Early Modern Dutch", "fro": "Old French", "de": "German", "egy": "Old Egyptian", "sux": "Sumerian", "orv": "Old East Slavic", "xng": "Middle Mongolian", "cop": "Sahidic Coptic", "sw": "Swahili", "qya": "Quenya", "sjn": "Sindarin", "pt": "Portuguese", "eo": "Esperanto", "chr": "Cherokee", "sga": "Old Irish", "wlm": "Middle Welsh", "pra": "Ashokan Prakrit"}
+LANG_NAMES = {"enm": "Middle English", "grc": "Ancient Greek", "ell": "Modern Greek", "lat": "Latin", "non": "Old Norse", "ang": "Old English", "hbo": "Biblical Hebrew", "arc": "Biblical Aramaic", "lzh": "Classical Chinese", "runic": "Runic Norse", "ja": "Early modern Japanese", "san": "Vedic Sanskrit", "akk": "Akkadian", "fa": "Classical Persian", "ta": "Old Tamil", "it": "Renaissance Italian", "fr": "Middle French", "es": "Early Modern Spanish", "nl": "Early Modern Dutch", "fro": "Old French", "de": "German", "egy": "Old Egyptian", "sux": "Sumerian", "orv": "Old East Slavic", "xng": "Middle Mongolian", "cop": "Sahidic Coptic", "sw": "Swahili", "qya": "Quenya", "sjn": "Sindarin", "pt": "Portuguese", "eo": "Esperanto", "chr": "Cherokee", "sga": "Old Irish", "wlm": "Middle Welsh", "pra": "Ashokan Prakrit"}
 
 
 _PARSED: dict[Path, tuple[int, int, bytes]] = {}
@@ -148,13 +148,16 @@ def assemble(work_dir: Path, private_dir: Path | None = None) -> dict:
     this_private = is_private_work(repo, work_dir.name)
     for n in notes:
         links, unknown = [], []
-        for w in n.get("see") or []:
+        for ref in n.get("see") or []:
+            w, _, at = str(ref).partition("#")        # homer-odyssey#od.9.106: one line of that work
             priv = is_private_work(repo, w)
             mp = (_priv_dir(repo, w) if priv else _pub_dir(repo, w)) / "manifest.yaml"
-            if mp.exists() and (this_private or not priv):
-                links.append({"href": f"{w}.html", "title": (yaml.safe_load(mp.read_text()) or {}).get("title") or w})
+            if mp.exists() and (this_private or not priv) and (not at or at in line_ids(mp.parent)):
+                wm = yaml.safe_load(mp.read_text()) or {}
+                links.append({"href": f"{w}.html" + (f"#{at}" if at else ""),      # the page sends a line on another of its pages there
+                              "title": (wm.get("title") or w) + (" " + at.removeprefix(f"{wm.get('prefix')}.") if at else "")})
             else:
-                unknown.append(w)
+                unknown.append(ref)
         if links:
             n["see_links"] = links
         if unknown:
@@ -381,6 +384,17 @@ def render(data: dict, site_dir: Path) -> str:
                .replace("/*{{CSS}}*/", css)
                .replace("/*{{DATA}}*/", f"window.WEFT = {payload};")
                .replace("/*{{JS}}*/", js))
+
+
+_LINE_IDS: dict[Path, set[str]] = {}
+
+
+def line_ids(work_dir: Path) -> set[str]:
+    """The ids of a work's lines, read from gen/ without parsing it: a note that points to a line is checked against them."""
+    if work_dir not in _LINE_IDS:
+        _LINE_IDS[work_dir] = {x for f in sorted((work_dir / "gen").glob("*.yaml")) if not f.name.endswith(".run.yaml")
+                               for x in re.findall(r"(?m)^- id: (\S+)$", f.read_text(encoding="utf-8"))}
+    return _LINE_IDS[work_dir]
 
 
 def page_file(work: str, k: int, number=None) -> str:

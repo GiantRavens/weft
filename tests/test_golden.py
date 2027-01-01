@@ -3988,3 +3988,33 @@ def test_japanese_particle_he_is_said_e():
     from weft import japanese
     says = {s: japanese.phonemize("へ", s)["respell"] for s in ("hepburn", "genroku-1703", "heian-1008")}
     assert says == {"hepburn": "e", "genroku-1703": "ye", "heian-1008": "fe"}
+
+
+def test_modern_greek_of_1911():
+    """The scheme alexandria-1911, rule by rule, in single words; ι̯ is an ι that makes no syllable."""
+    want = {"Ἰθάκη": "i.ˈθa.ci", "βγεῖς": "ˈvʝis", "εὔχεσαι": "ˈef.çe.se", "πνεῦμα": "ˈpnev.ma", "Κύκλωπας": "ˈci.klo.pas", "ἐμπορεῖα": "em.bo.ˈri.a",
+            "μπαίνεις": "ˈbe.nis", "πάντα": "ˈpan.da", "συγκίνησις": "siɲ.ˈɟi.ni.sis", "σπουδασμένους": "spu.ða.ˈzme.nus", "περιπέτειες": "pe.ri.ˈpe.ti.es",
+            "πραγμάτει̯ες": "praɣ.ˈma.tjes", "χρόνι̯α": "ˈxro.ɲa", "κοράλλι̯α": "ko.ˈra.ʎa", "γι̯ὰ": "ʝa", "πρωϊ̯ὰ": "pro.ˈʝa", "πτωχικὴ": "pto.çi.ˈci", "τὸν": "ton"}
+    assert {w: greek.phonemize(w, greek.MODERN)["ipa"] for w in want} == want
+    say = lambda line: greek.connected_modern([{"surface": w, "sound": {greek.MODERN: greek.phonemize(w, greek.MODERN)}} for w in line.split()])[0][greek.MODERN]["ipa"]
+    assert say("στὸν πηγαιμὸ") == "stom‿bi.ʝe.ˈmo" and say("στὴν ψυχή σου") == "stim‿bzi.ˈçi‿su" and say("δὲν τοὺς κουβανεῖς") == "ðen‿dus‿ku.va.ˈnis"
+    assert say("τοὺς Λαιστρυγόνας") == "tuz‿le.stri.ˈɣo.nas" and say("κ’ ἔβενους") == "c‿ˈe.ve.nus" and say("στὸν δρόμο") == "ston‿ˈðro.mo"
+
+
+def test_cavafy_ithaka_and_its_links_to_homer():
+    """The whole poem, as the page of 1911 prints it, and every link to a line of the Odyssey lands on the line that names what the note speaks of."""
+    from weft.build import assemble
+    r = check.run(REPO, "cavafy-ithaka")
+    assert r["ok"], r["problems"]
+    d = assemble(REPO / "texts" / "cavafy-ithaka")
+    by = {l["id"]: l for l in d["lines"]}
+    assert len(by) == 36 and sum(len(l["tokens"]) for l in by.values()) == 237
+    assert by["ith.4.31"]["text"] == "Ἡ Ἰθάκη σ’ ἔδωσε τ’ ὡραῖο ταξεῖδι." and by["ith.5.36"]["text"] == "ἤδη θὰ τὸ κατάλαβες ἡ Ἰθάκες τὶ σημαίνουν."
+    links = {l["href"].split("#")[1]: l for n in d["notes"] for l in n.get("see_links", [])}
+    assert all(l["href"].startswith("homer-odyssey.html#od.") for l in links.values()) and links["od.9.106"]["title"] == "Odyssey 9.106"
+    homer = {}
+    for k in {i.split(".")[1] for i in links}:
+        homer.update(re.findall(r"(?m)^- id: (\S+)\n(?:  .*\n)*?  text: (.*)$", (REPO / f"texts/homer-odyssey/gen/book{int(k):02}.yaml").read_text()))
+    names = {"od.1.18": "Ἰθάκην", "od.10.82": "Λαιστρυγονίην", "od.9.106": "Κυκλώπων", "od.1.20": "Ποσειδάωνος", "od.9.528": "Ποσείδαον", "od.15.415": "Φοίνικες", "od.13.272": "Φοίνικας",
+             "od.14.288": "Φοῖνιξ", "od.15.460": "ἠλέκτροισιν", "od.18.296": "ἠλέκτροισιν", "od.14.286": "Αἰγυπτίους", "od.4.127": "Αἰγυπτίῃς", "od.9.27": "τρηχεῖʼ"}
+    assert set(names) <= set(links) and [i for i, w in names.items() if w not in homer[i]] == []

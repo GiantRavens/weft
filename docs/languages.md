@@ -78,6 +78,7 @@ shows no invitation.
 | | | John, Beatitudes, 1 Corinthians 13 | koine (first), erasmian | medium |
 | | | Private letters on papyrus (Roman Egypt) | koine (first), erasmian | medium |
 | | | Epictetus, Marcus Aurelius | koine (first), restored, erasmian | medium |
+| Modern Greek | `greek` | Cavafy, Ithaka (1911) | alexandria-1911 (only) | medium |
 | Biblical Hebrew | `hebrew` | Genesis | tiberian (first), modern-israeli | medium |
 | | | The Shema (Deuteronomy 6:4-9) | tiberian (first), modern-israeli | medium |
 | Biblical Aramaic | `hebrew` | Daniel 5 | tiberian (first), modern-israeli | medium |
@@ -515,6 +516,35 @@ manifest under `edition.metres`. All 114 tetrameters and all 429 trimeters of th
 **What a specialist could improve.** Entries in the quantity tables; the digamma stem list and the
 costs in the scanner; the Koine vowel and consonant tables in `greek.py`; a scheme for the language
 of the Homeric poems, which the repository does not yet have.
+
+## Modern Greek
+
+**Scheme.** `alexandria-1911`, "Alexandria and Athens, about 1911: educated Modern Greek read aloud", the only one. It is used for
+Cavafy's Ithaka, and it lives in `greek.py` beside the ancient schemes, because the letters and accents are the same. Its language code is
+`ell`, so nothing in it touches a work in Ancient Greek.
+
+- *Vowels.* There are five, and none is long by nature. η, ι, υ, ει and οι are all ee; αι is e; ου is oo. αυ and ευ are av and ev, or af and ef
+  before a voiceless consonant.
+- *Consonants.* β, γ and δ are v, a soft gh and the th of this. θ, φ and χ are the th of thin, f and kh. κ, γ and χ move forward before e and ee.
+  μπ, ντ and γκ are b, d and g, with the nasal heard before them inside a word. σ is z before a voiced consonant.
+- *ι as y.* An unstressed ι before a vowel is y in everyday words (γιὰ, χρόνια) and a syllable of its own in learned ones (περιπέτειες). The
+  spelling does not tell them apart, so the edition marks the first kind with a curve under the letter, as Thumb does: γι̯ὰ.
+- *Stress.* The three written accents have one value. The article, νὰ, θὰ, δὲν, καὶ, the prepositions and the short pronouns are said without
+  stress, though most are printed with an accent.
+- *The line spoken whole.* A small word is joined to the word it leans on. There a ν takes its place in the mouth from a following κ, π, τ, ξ or ψ and
+  makes it voiced (στὸν πηγαιμὸ, stom-bee-ye-MO), except in a learned πτ or κτ, and a σ is z before a voiced consonant (τοὺς Λαιστρυγόνας, tooz).
+
+**What it rests on.** Two books of the time: Albert Thumb, *Handbook of the Modern Greek Vernacular*, translated by S. Angus (Edinburgh, 1912), and
+Hubert Pernot and Camille Polack, *Grammaire du grec moderne* (Paris, 1921), which describes the speech of Athens and marks what is learned. The
+module gives the section for each rule. Whether an ι is y was looked up, word by word, in the Triantafyllidis dictionary (1998, at
+greek-language.gr), which prints a pronunciation. In ἄγριο and πρωϊὰ the y rests on the count of the verse.
+
+**Where it is weakest.** No description was found of the Greek of Alexandria, and nothing is claimed about the poet's own voice. Pernot says that not every
+Athenian accepted the voicing after ν. Everyday speech dropped ν before θ, δ, φ and χ, and said φτ and χτ for πτ and κτ; the scheme keeps what the page prints, as
+a reader of a poem with learned words in it might. Vowels that meet between two words are all sounded, and the meter is not marked.
+
+**What a specialist could improve.** A source for Alexandria, or a description of how verse was read aloud about 1911; the list of words that take no
+stress, which the module extends by analogy to ἂν, μὴ, σὰ and ποῦ; a rule for running vowels together in verse.
 
 ## Biblical Hebrew
 

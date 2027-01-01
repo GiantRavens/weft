@@ -90,7 +90,7 @@ Each finished major work, and two collections, can be downloaded as an EPUB from
 
 ## Status
 
-One hundred and forty-eight works built across thirty-three languages, oldest first in the library:
+One hundred and forty-nine works built across thirty-four languages, oldest first in the library:
 
 | Work | Passage | Schemes | Translations |
 |---|---|---|---|
@@ -225,6 +225,7 @@ One hundred and forty-eight works built across thirty-three languages, oldest fi
 | Einstein, Is the inertia of a body dependent on its energy content? | the whole three-page note of 1905, its eight equations shown as equations, each with the words a physicist says for it | educated German of 1905, modern | Weft editorial (draft); Perrett and Jeffery 1923 cited |
 | Marais, Winternag | the whole poem: two stanzas, 18 lines (1905) | Standard Afrikaans (the handbooks of 1927 and later) | Weft editorial |
 | Celliers, Die vlakte | the title poem of Die vlakte en andere gedigte (Pretoria, 1908), all six stanzas, 96 lines, in DBNL's transcription of the first printing | standard Afrikaans (the handbooks of 1927 and later) | Weft editorial (draft) |
+| Cavafy, Ithaka | the whole poem, 36 lines, in the text of its first printing (Alexandria, 1911); its figures and places link to the lines of the Odyssey they come from | educated Modern Greek of Alexandria and Athens about 1911 (only) | Weft editorial (draft) |
 | Kant, Was ist Aufklärung? | the 1784 essay, opening | northern German before 1898, modern German | Richardson 1798 |
 | Kant, Critik der practischen Vernunft | the 1788 conclusion, first paragraph (the starry heavens) | northern German before 1898, modern German | Abbott |
 | Descartes, Principia philosophiae | part 1, section 7, the cogito (1644) | as first read (French manner), classical | Veitch 1853 |
@@ -250,7 +251,7 @@ row, generated from the transliteration, and a labeled Weft translation where no
 modern one exists. The Rigveda page reads the accent strokes of the Devanagari back into pitch
 accents, checks them against the transliteration, and computes the gāyatrī meter.
 
-Each page and library card carries an extent pill: complete work (60 works, among them the seven
+Each page and library card carries an extent pill: complete work (61 works, among them the seven
 Eddic poems, the Zhouyi and the Wilhelmus), complete section (a canto, a chapter, a hymn: 52 works) or excerpt (36
 works). Every built line is glossed; the pill says how much of the work is built, and it changes as
 more lands. The field is `extent` in the manifest (`docs/schema.md`).

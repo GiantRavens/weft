@@ -11,6 +11,10 @@ restored  Scholarly reconstruction of 5th-century Attic (after W. S. Allen, *Vox
           syllables are raised; a grave marks a suppressed rise and is not raised.
 erasmian  The traditional English-speaking classroom scheme. Every written accent,
           grave included, is read as stress.
+koine     Greek of the first century, after Randall Buth (see KEY).
+alexandria-1911  Modern Greek as an educated reader of Alexandria or Athens read it aloud about 1911
+          (language code ``ell``). Its rules and their sources stand above ``modern_word``, at the end of
+          the module. It shares the letters and accents of this module and none of its quantities.
 """
 from __future__ import annotations
 
@@ -278,6 +282,26 @@ KEY["koine"] = [
 ]
 
 
+SCHEME_LABELS["alexandria-1911"] = "Alexandria and Athens, about 1911: educated Modern Greek read aloud"
+KEY["alexandria-1911"] = [
+    ("a, e, o", "pure vowels: father, pet, pot; none is longer by nature, and the stressed one is a little longer"),
+    ("ee", "η, ι, υ, ει, οι: all five spellings are one sound, as in machine"),
+    ("oo", "ου: as in food"),
+    ("av ev / af ef", "αυ, ευ: with v before a voiced sound, with f before a voiceless one"),
+    ("v, dh, gh", "β as in van; δ as th in this; γ a soft g made with the breath, not stopped"),
+    ("y", "γ before e and ee sounds, and an unstressed ee run into the next vowel: as in yes"),
+    ("th, f, kh", "θ as in thin, φ as in fun, χ as in Bach"),
+    ("hy", "χ before e and ee sounds: as in huge"),
+    ("ky, gy", "κ, and its voiced partner, before e and ee sounds: made further forward, as in cute, argue"),
+    ("b, d, g", "μπ, ντ, γκ: plain b, d, g at the start of a word; after a vowel the m, n or ng is heard first"),
+    ("ly, ny", "λ, ν run together with a following y: million, canyon"),
+    ("z", "ζ, and σ before a voiced consonant"),
+    ("r", "tapped or trilled with the tip of the tongue"),
+    ("(silent h)", "the rough breathing is only spelling, and the three accents have one value"),
+    ("CAPS", "stressed syllable. Small words that lean on a neighbor (τὸν, νὰ, σου) have none, though most are printed with an accent"),
+]
+
+
 def _nucleus_ipa(s: Syllable, scheme: str) -> str:
     table = VOW[scheme]
     k = s.key
@@ -363,6 +387,8 @@ def phonemize(word: str, scheme: str, quantities: dict[str, str] | None = None, 
     """-> {'ipa': str, 'respell': str, 'syllables': int} for one token. With `psilosis` (a manifest's
     `psilosis: true`, for the Ionic of Asia Minor) the restored reading drops the h of a printed rough
     breathing; the Erasmian classroom reading keeps it, and an opening ῥ is left as it is."""
+    if scheme == MODERN:
+        return modern_word(word)
     w = normalize_elision(word)
     for p in PUNCT:
         w = w.replace(p, "")
@@ -1441,3 +1467,198 @@ def connected(toks: list[dict], schemes: list[str], correption: set[int] = froze
                 resp.append("‿" if link[i] else " ")
         out[sch] = {"ipa": "".join(ipa), "respell": "".join(resp)}
     return out, counts
+
+
+# ---------------------------------------------------------------- Modern Greek of about 1911
+# The scheme alexandria-1911, for Cavafy: the educated speech of the Greek cities, read aloud from the page.
+#
+# Sources, both of the time. Thumb: Albert Thumb, Handbook of the Modern Greek Vernacular, translated by S. Angus from the
+# second German edition (Edinburgh, 1912), by section. Pernot: Hubert Pernot and Camille Polack, Grammaire du grec moderne
+# (Paris, 1921), by section, which describes the speech of Athens and marks what is learned. No source was found for the
+# Greek of Alexandria itself.
+#
+#   vowels        five, without length; η ι υ ει οι are one sound (Thumb 2, 5; Pernot 7-10)
+#   αυ ευ         av ev before a vowel or a voiced consonant, af ef before a voiceless one (Thumb 2; Pernot 10, 74)
+#   β γ δ φ θ χ   fricatives; γ and χ are palatal before e and i (Thumb 2; Pernot 14, 28)
+#   κ             further forward before e and i (Thumb 2; Pernot 18)
+#   μπ ντ γκ γγ   b d g at the start of a word, mb nd ng inside it (Thumb 15; Pernot 14, 23, 26)
+#   σ             voiced before a voiced consonant, in close connection also across words (Thumb 29; Pernot 25, 76)
+#   ν             before κ π τ ξ ψ of a word it leans on it takes their place and voices them: στὸν πηγαιμὸ is stom-bi-
+#                 (Thumb 15, 34; Pernot 21-23, 75, who adds that not every Athenian grants it)
+#   ι before a vowel, unstressed, is a consonant, y, in the words of everyday speech and a syllable in learned ones (Thumb 9,
+#                 10; Pernot 66). The spelling does not tell which, so the edition marks it, with Thumb's sign, a curve under the
+#                 letter (U+032F): γι̯ὰ. λ and ν before it are palatal (Thumb 30).
+#   double consonants are single (Thumb 36)
+#   accent        acute, grave and circumflex are one stress (Thumb 4; Pernot 2). The article, the pronouns that lean, νὰ, θὰ,
+#                 δὲν, καὶ and the prepositions have none of their own (Thumb 39; Pernot 47, 48). ἂν, μὴ, σὰ, the relative ποῦ and μὲς
+#                 before στὸν are treated alike here, by analogy; Thumb's own transcriptions run ἂν into the next word (15).
+#
+# Choices. Learned groups are read as they are spelled, since the poems print them so: πτ, φθ, κτ stay, where everyday speech has
+# φτ, φτ, χτ (Thumb 14; Pernot 77, 78, who notes the learned forms). A printed ν stays before a fricative (τὸν θυμωμένο), where
+# everyday speech drops it (Thumb 34). Two vowels that meet between words are both kept; verse often runs them together
+# (Thumb 11; Pernot 55, 71).
+MODERN = "alexandria-1911"
+NONSYLLABIC = "\u032f"
+MODERN_UNSTRESSED = {_bare(_b) for _b in (
+    "ὁ", "ἡ", "τὸ", "τὸν", "τὴν", "τοῦ", "τῆς", "τῶν", "οἱ", "τοὺς", "τὲς", "τὰ", "στὸ", "στὸν", "στὴν", "στὰ", "στὲς",
+    "μὲ", "σὲ", "γιὰ", "ἀπ’", "σ’", "ν’", "τ’", "νὰ", "θὰ", "δὲν", "μὴ", "ἂν", "σὰ", "σὰν", "καὶ", "κ’", "κι", "ποῦ", "μὲς",
+    "σου", "μου", "του", "της", "μας", "σας")}
+MODERN_ENCLITIC = {_bare(_b) for _b in ("σου", "μου", "του", "της", "μας", "σας")}     # a pronoun after its noun: ἡ ψυχή σου
+_M_VOWEL = {"α": "a", "ε": "e", "η": "i", "ι": "i", "ο": "o", "υ": "i", "ω": "o", "αι": "e", "ει": "i", "οι": "i", "υι": "i",
+            "ου": "u", "αυ": "av", "ευ": "ev", "ηυ": "iv"}
+_M_CONS = {"β": "v", "γ": "ɣ", "δ": "ð", "ζ": "z", "θ": "θ", "κ": "k", "λ": "l", "μ": "m", "ν": "n", "ξ": "ks", "π": "p",
+           "ρ": "r", "σ": "s", "τ": "t", "φ": "f", "χ": "x", "ψ": "ps"}
+_M_FRONT = {"k": "c", "ɡ": "ɟ", "ɣ": "ʝ", "x": "ç"}
+_M_VOICED = set("vɣʝðzlmnrbdɡɟɲʎŋ")
+_M_ONSETS = {"pt", "kt", "fθ", "ft", "xθ", "xt", "pn", "kn", "ɣn", "mn", "xn", "θn", "vʝ", "vɣ", "vð", "ɣð", "sp", "st", "sk", "sc", "sf",
+             "sθ", "sx", "sç", "zv", "zɣ", "zʝ", "zm", "zn"} | {a + b for a in "pbvftdðθkɡɣxczs" for b in "lrʎ"} | {"str", "spr", "skr", "spl"}
+_M_RESPELL = [("ks", "ks"), ("ps", "ps"), ("θ", "th"), ("ð", "dh"), ("ɣ", "gh"), ("ʝ", "y"), ("j", "y"), ("x", "kh"), ("ç", "hy"), ("c", "ky"), ("ɟ", "gy"),
+              ("ɲ", "ny"), ("ʎ", "ly"), ("ŋ", "ng"), ("ɡ", "g"), ("i", "ee"), ("u", "oo")]
+
+
+def _modern_segments(word: str) -> list[list]:
+    """The sounds of one word in order, each [ipa, is a vowel, is stressed]."""
+    seq = nuclei_split(letters(word))
+    segs: list[list] = []
+    i = 0
+    while i < len(seq):
+        x = seq[i]
+        if isinstance(x, list):
+            v = _M_VOWEL["".join(l.base for l in x)]
+            if any(NONSYLLABIC in l.marks for l in x):
+                segs.append(["j", False, False])
+            else:
+                segs.append([v[0], True, any(m in l.marks for l in x for m in ACCENTS)])
+                if len(v) > 1:                                     # αυ, ευ: the consonant is voiced or not by what follows
+                    segs.append(["v?", False, False])
+            i += 1
+            continue
+        pair = x.base + (seq[i + 1].base if i + 1 < len(seq) and isinstance(seq[i + 1], Letter) else "")
+        if pair in ("μπ", "ντ", "γκ", "γγ"):
+            nasal, stop = {"μπ": ("m", "b"), "ντ": ("n", "d")}.get(pair, ("ŋ", "ɡ"))
+            segs += ([[nasal, False, False]] if i else []) + [[stop, False, False]]
+            i += 2
+            continue
+        if pair in ("γχ", "γξ"):
+            segs.append(["ŋ", False, False])
+        elif not (len(pair) == 2 and pair[0] == pair[1]):          # a double consonant is single
+            segs.append([_M_CONS[x.base], False, False])
+        i += 1
+    for k in range(len(segs) - 1, -1, -1):                         # from the end, so that each sound sees the one after it settled
+        s, nxt = segs[k], segs[k + 1][0] if k + 1 < len(segs) else ""
+        front = nxt in ("i", "e", "j")
+        if s[0] == "v?":
+            s[0] = "v" if not nxt or segs[k + 1][1] or nxt[0] in _M_VOICED else "f"
+        elif s[0] in _M_FRONT and front:
+            s[0] = _M_FRONT[s[0]]
+        elif s[0] == "s" and nxt and nxt in _M_VOICED:
+            s[0] = "z"
+        elif s[0] == "ŋ" and nxt == "ɟ":
+            s[0] = "ɲ"
+    out: list[list] = []
+    for s in segs:                                                 # the consonant y: lost in a palatal, and making λ and ν palatal
+        if s[0] == "j" and out and not out[-1][1]:
+            p = out[-1][0]
+            if p in ("l", "n"):
+                out[-1][0] = {"l": "ʎ", "n": "ɲ"}[p]
+                continue
+            if p in ("c", "ɟ", "ʝ", "ç"):
+                continue
+        elif s[0] == "j":
+            s[0] = "ʝ"
+        out.append(s)
+    return out
+
+
+def modern_syllables(word: str) -> list[str]:
+    """One word in IPA, syllable by syllable, the stressed one marked. A group that can begin a Greek word goes to the
+    vowel after it, so the division is ours, for the eye; the sources describe none."""
+    segs = _modern_segments(word)
+    vow = [i for i, s in enumerate(segs) if s[1]]
+    if not vow:
+        return ["".join(s[0] for s in segs)]
+    cuts = [0]
+    for a, b in zip(vow, vow[1:]):
+        cl = [s[0] for s in segs[a + 1:b]]
+        n = len(cl)
+        for k in range(n):
+            tail = "".join(cl[k:])
+            if k == n - 1 or tail.removesuffix("j") in _M_ONSETS or len(tail.removesuffix("j")) == 1:
+                n = k
+                break
+        cuts.append(a + 1 + n)
+    cuts.append(len(segs))
+    accented = [any(s[2] for s in segs[a:b]) for a, b in zip(cuts, cuts[1:])]
+    if _bare(word) in MODERN_UNSTRESSED:
+        accented = [False] * len(accented)
+    return [("ˈ" if acc else "") + "".join(s[0] for s in segs[a:b]) for acc, a, b in zip(accented, cuts, cuts[1:])]
+
+
+def modern_respell(syllables: list[str]) -> str:
+    """The respelling for an English reader, read off the IPA. At the end of a syllable ɲ is the ng before gy."""
+    out = []
+    for s in syllables:
+        t = s.replace("ˈ", "")
+        if t.endswith("ɲ"):
+            t = t[:-1] + "ŋ"
+        for a, b in _M_RESPELL:
+            t = t.replace(a, {"ee": "\x01", "oo": "\x02"}.get(b, b))
+        t = t.replace("\x01", "ee").replace("\x02", "oo")
+        out.append(t.upper() if s.startswith("ˈ") else t)
+    return "-".join(out)
+
+
+def modern_word(word: str) -> dict:
+    w = normalize_elision(word)
+    for p in PUNCT:
+        w = w.replace(p, "")
+    elided = w.endswith("’")
+    syls = modern_syllables(w if elided else w.rstrip("’"))
+    vowels = any(c in "aeiou" for c in "".join(syls))
+    return {"ipa": ".".join(syls), "respell": modern_respell(syls) + ("’" if elided else ""), "syllables": len(syls) if vowels else 0}
+
+
+def _modern_join(a: str, b: str) -> tuple[str, str]:
+    """What close connection does to the end of one word and the start of the next, both in IPA."""
+    stress = "ˈ" if b.startswith("ˈ") else ""
+    r = b[len(stress):]
+    if a in ("k", "ci") and r[:1] in ("a", "e", "i", "o", "u"):            # κ’ ἔβενους; κι ἂν is one syllable, kyan (Pernot 55)
+        return "c", b
+    if a.endswith("n"):
+        for plain, nasal, voiced in (("ks", "ŋ", "ɡz"), ("ps", "m", "bz"), ("k", "ŋ", "ɡ"), ("c", "ɲ", "ɟ"), ("p", "m", "b"), ("t", "n", "d")):
+            if r.startswith(plain):
+                if r[len(plain):len(plain) + 1] in ("t", "k"):           # πτωχικὴ: the group is learned, and only the nasal moves
+                    return a[:-1] + nasal, b
+                return a[:-1] + nasal, stress + voiced + r[len(plain):]
+        if r.startswith(("b", "m")):
+            a = a[:-1] + "m"
+    if a.endswith("s") and r[:1] in _M_VOICED:
+        a = a[:-1] + "z"
+    if a and a[-1] == r[:1] and a[-1] in "nsm":                           # στὸν νοῦ, μὲς στὴν: one consonant
+        a = a[:-1]
+    return a, b
+
+
+def connected_modern(toks: list[dict]) -> tuple[dict, dict]:
+    """The line spoken whole, in the form of ``connected``: a small word is said with the word it leans on, and there ν and σ
+    take their sound from the next word. Nothing is joined across punctuation."""
+    n = len(toks)
+    bare = [_bare(normalize_elision(t["surface"]).rstrip(PUNCT)) for t in toks]
+    elided = [normalize_elision(t["surface"].rstrip(PUNCT)).endswith("’") for t in toks]
+    ipa = [((t.get("sound") or {}).get(MODERN) or {}).get("ipa", "") for t in toks]
+    link, counts = [False] * n, {"elision": 0, "enclitic": 0, "proclitic": 0}
+    for i in range(n - 1):
+        if toks[i].get("punct") or toks[i + 1].get("lead"):
+            continue
+        kind = ("elision" if elided[i] else "enclitic" if bare[i + 1] in MODERN_ENCLITIC
+                else "proclitic" if bare[i] in MODERN_UNSTRESSED - MODERN_ENCLITIC else None)
+        if kind:
+            link[i] = True
+            counts[kind] += 1
+            ipa[i], ipa[i + 1] = _modern_join(ipa[i], ipa[i + 1])
+    parts, resp = [], []
+    for i, t in enumerate(toks):
+        end = ("‿" if link[i] else " ") if i < n - 1 else ""
+        parts.append((t.get("lead") or "") + ipa[i] + (t.get("punct") or "") + end)
+        resp.append((t.get("lead") or "") + modern_respell(ipa[i].split(".")) + (t.get("punct") or "") + end)
+    return {MODERN: {"ipa": "".join(parts), "respell": "".join(resp)}}, counts

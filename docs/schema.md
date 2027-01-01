@@ -432,8 +432,9 @@ receives the row as `tb_row` for anything else it needs from it (the TLA's sign 
   text: "..."
 ```
 
-`see` names works by their folder name. A public work's note may name only public works: a private
-work, or a name that is no work, is not linked, and `weft check` reports it as `note-see-unknown`.
+`see` names works by their folder name. A name may be followed by `#` and the id of a line, quoted for YAML:
+`see: ["homer-odyssey#od.9.106"]` becomes the link "Odyssey 9.106" to that line, on whichever page holds it. A public work's note may name only public works: a private
+work, a name that is no work, or a line the work does not have, is not linked, and `weft check` reports it as `note-see-unknown`.
 
 ## Quoting modern scholarship in notes
 

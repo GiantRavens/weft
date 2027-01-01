@@ -1,0 +1,61 @@
+# C. P. Cavafy, Ithaka (1911). One poem of 36 lines, whole. It is the first work in Modern Greek in the library, and it answers
+# the Odyssey, which the library holds complete: each figure and place in it links to the lines of Homer where it stands.
+work: cavafy-ithaka
+title: "Cavafy: Ithaka"
+short_title: Cavafy, Ithaka
+author: C. P. Cavafy (1863–1933), a Greek poet of Alexandria in Egypt
+language: ell
+lang_name: Modern Greek of Alexandria, 1911
+kind: poetry
+wikipedia: {title: "Ithaca (poem)", match: work}
+prefix: ith                       # ith.<stanza>.<line>[.<word>]; the line numbers run through the poem
+urn: urn:weft:ell:cavafy.ithaka   # Weft-local identifier
+unit: section
+section_noun: stanza
+written: {year: 1911, display: "1911", label: "first printed in the magazine Grammata, Alexandria, 1911; an earlier poem on the same subject is dated 1894"}
+status: phase-0
+extent: {is: whole, of: "the whole poem, 36 lines"}
+pilot: {sections: ['1', '2', '3', '4', '5']}
+edition:
+  id: grammata-1911
+  name: "the first printing: Γράμματα (Grammata), Alexandria, issue 9-10, 1911, pages 286 and 287, signed Κ. Π. Καβάφης, read from the scan by the University of Patras"
+  format: weft-edition
+  file: edition.yaml
+  license: "public domain in the United States (published 1911) and wherever rights end 70 years after the author's death (Cavafy died on 29 April 1933); Weft transcription, line division and markup CC BY-SA 4.0"
+  license_url: https://creativecommons.org/publicdomain/mark/1.0/
+treebank: null                    # none covers the poem; annotation by model with independent model review, draft
+schemes: [alexandria-1911]
+scheme_labels:
+  alexandria-1911: "Alexandria and Athens, about 1911: educated Modern Greek read aloud from the page"
+sound_confidence: medium
+sources_extra:
+  - id: grammata-scan
+    name: "Grammata, issue 9-10 (1911), pages 286 and 287, page images, from the Kosmopolis collection of the University of Patras, on Wikimedia Commons"
+    file: sources/grammata-1911.pdf
+    url: https://upload.wikimedia.org/wikipedia/commons/8/8c/Ithaka_by_Kavafis%2C_Grammata_magazine_vol_9-10%2C_1911.pdf
+    sha256: 926ecfefeba4fd34d7064e44b9a3ab4660cbd0bc347484fae087d56ca56283a2
+    license: "public domain (published 1911; the author died in 1933)"
+    license_url: https://commons.wikimedia.org/wiki/File:Ithaka_by_Kavafis,_Grammata_magazine_vol_9-10,_1911.pdf
+  - id: wikisource-ithaki
+    name: "Ιθάκη, Greek Wikisource, revision 152329: the poem in today's spelling, its printed source not named; used only to check the letters"
+    file: sources/wikisource-ithaki.txt
+    url: https://el.wikisource.org/w/index.php?oldid=152329&action=raw
+    sha256: 0dab72221206bfdf8055a9694c9dafaf77e567a72ffb8e5e7485bfbe722e183f
+    license: "text public domain (author d. 1933); transcription CC BY-SA 4.0"
+    license_url: https://el.wikisource.org/wiki/%CE%99%CE%B8%CE%AC%CE%BA%CE%B7
+translations:
+  - id: weft-editorial
+    kind: editorial
+    translator: Weft editorial translation
+    year: 2027
+    form: "prose, one span to a line, close to the Greek; made by a model, draft, for review"
+    license: CC BY-SA 4.0
+predicted_gaps:
+  - "an English translation by George Valassopoulo, made with the poet's knowledge, was printed in The Criterion in London in July 1924 (a clipping of 12 July 1924 advertising the issue is in the Onassis Cavafy Archive, item 340) and is public domain in the United States. The page could not be opened: the scan at HathiTrust did not show its pages here, and the other copies found are not open. The translation under the lines is therefore Weft's own"
+  - "the sound follows descriptions of the speech of Athens and of the Greek vernacular printed in 1912 and 1921; no description of the Greek of Alexandria was found, and nothing is known here of how the poet himself read"
+  - "how far an educated reader of 1911 voiced a π, τ or κ after a ν (στὸν πηγαιμὸ) is uncertain: both sources give it, and one says that not every Athenian accepted it. That ν is kept before θ, δ, φ and χ, as it is printed, is a choice; everyday speech dropped it"
+  - "vowels that meet between two words are all sounded; a reader of verse runs some of them together. The meter is not marked"
+  - "where an ι makes no syllable of its own, the sign under it is Weft's; in ἄγριο and πρωϊὰ it rests on the count of the verse"
+  - "the month of the first printing is not on the two pages that were seen; secondary sources say November 1911"
+  - "no treebank; lemma, grammar and gloss made by a model and reviewed by a second model pass, draft"
+  - "the links run from this poem to the Odyssey; the Odyssey's pages do not yet point back"

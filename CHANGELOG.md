@@ -9,6 +9,23 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Cavafy's Ithaka, the first poem in Modern Greek
+
+The library now has a poem that answers the Odyssey. C. P. Cavafy, a Greek of Alexandria in Egypt, printed "Ithaka" in 1911. It speaks to someone who is about to
+leave for the island of Odysseus, and it names the giants, the god of the sea and the Phoenician traders of Homer's poem. All 36 lines are here,
+each word with its sound, a gloss, its dictionary form and its grammar, and a new English translation stands under the lines.
+
+Where the poem takes a figure or a place from Homer, a note says what happens there in the Odyssey and links to the very line. So a reader can go from
+Cavafy's Laestrygonians to Homer's, and see what the later poet changed. Other notes show what he crossed out in his manuscript, and say where his own
+printings differ from the text on Greek Wikisource.
+
+The sound is that of educated Greek about 1911, from two descriptions printed in 1912 and 1921. It is the first scheme for Modern Greek in the library. The
+letters are Homer's and the sounds are not: η, ι, υ, ει and οι are now all ee.
+
+The text is that of the first printing, in the magazine Grammata. An English translation by George Valassopoulo was printed in London in 1924, but its page could not be
+opened, so the one here is Weft's own. The annotation, the translation and the notes were made by one model pass and checked by an independent reviewer
+pass; no person has yet read them through. Open `cavafy-ithaka` and choose the word Λαιστρυγόνας in line 4 to begin.
+
 ### Rashōmon, the story by Akutagawa, whole
 
 Akutagawa Ryūnosuke's Rashōmon is in the library, whole, word by word. It is rain and evening in the ruined capital. A servant who has lost his place sits under the great

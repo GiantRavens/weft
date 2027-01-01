@@ -20,7 +20,7 @@ from . import __version__, afrikaans, akkadian, ashokan, cherokee, chinese, copt
 
 TEI = "{http://www.tei-c.org/ns/1.0}"
 INDECLINABLE = set("dcgriebz")   # b: GLAUx coordinating conjunction
-PHON = {"grc": greek, "lat": latin, "non": norse, "ang": oldenglish, "hbo": hebrew, "arc": hebrew, "lzh": chinese, "runic": runic, "ja": japanese, "san": sanskrit,
+PHON = {"grc": greek, "ell": greek, "lat": latin, "non": norse, "ang": oldenglish, "hbo": hebrew, "arc": hebrew, "lzh": chinese, "runic": runic, "ja": japanese, "san": sanskrit,
         "akk": akkadian, "fa": persian, "ta": tamil, "it": italian, "fr": french,
         "es": spanish, "nl": dutch, "fro": oldfrench, "de": german, "egy": egyptian, "sux": sumerian, "orv": oldeastslavic, "xng": mongolian, "cop": coptic, "sw": swahili, "chr": cherokee,
         "qya": elvish, "sjn": elvish, "eo": esperanto, "sga": oldirish, "wlm": welsh,      # Quenya and Sindarin share one module; private works only
@@ -1392,6 +1392,9 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
             # the line spoken whole (pin 18): elision and clitics linked, correption from the scan
             line_rec["phrase"], links = greek.connected(toks, m["schemes"], correption)
             phrase_links.update({k: v for k, v in links.items() if v})
+        if lang == "ell" and toks:
+            line_rec["phrase"], links = greek.connected_modern(toks)
+            phrase_links.update({k: v for k, v in links.items() if v})
         if token_edition and toks and hasattr(phon, "line_metre"):
             # language hook: meter computed from the line's tokens, with its own failure classes
             m_str, mfails = phon.line_metre(etoks, edition)
@@ -1512,6 +1515,8 @@ def run(work_dir: Path, book: int | None = None, first: int | None = None, last:
     if lang == "lat" and metre_kinds:
         gen["layers"]["metre"] = {"src": f"weft.latin scanner {latin.SCANNER_VERSION}, the measure declared in the edition ("
                                          + ", ".join(sorted(metre_kinds)) + ")"}
+    if lang == "ell":
+        gen["layers"]["phrase"] = {"src": f"weft.greek connected speech, {greek.MODERN}"}
     if lang == "grc":
         gen["layers"]["phrase"] = {"src": f"weft.greek connected speech {greek.CONNECTED_VERSION}"}
     stem = ("inscriptions" if "inscriptions" in (yaml.safe_load((work_dir / m["edition"]["file"]).read_text()) or {}) else "sections") if ed_fmt == "weft-edition" else "lines" if book is None and ed_fmt != "stanza-text" else {"stanza-text": "stanzas", "verse-text": "lines"}.get(ed_fmt) or (
