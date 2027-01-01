@@ -3956,6 +3956,33 @@ def test_latin_vowels_are_long_before_nct_ns_and_nf():
     assert not short, short
 
 
+def test_rashomon_text_ending_and_tokyo_1915():
+    """Akutagawa's Rashōmon is whole, in the text of the 1917 book with its own last sentence; Tokyo speech of about 1915
+    has a nasal g inside a word and whispered i and u, and leaves the modern scheme as it was."""
+    from weft import japanese
+    r = check.run(REPO, "akutagawa-rashomon")
+    assert r["ok"], r["problems"]
+    d = REPO / "texts" / "akutagawa-rashomon"
+    g = yaml.safe_load((d / "gen" / "sections.yaml").read_text())
+    text = {l["id"]: "".join(l["text"].split()) for l in g["lines"]}
+    assert len(text) == 212 and sum(len(l["tokens"]) for l in g["lines"]) == 2690
+    assert text["rash.1.1"] == "或日の暮方の事である。"
+    assert text["rash.5.26"] == "下人は、既に、雨を冒して、京都の町へ强盜を働きに急いでゐた。――四年九月――"
+    assert "默つてゐた。" in text["rash.3.9"] and "かう罵つた" in text["rash.4.6"]      # slips of the transcription, mended from the scan
+    assert not any("silent" in s["respell"] for l in g["lines"] for t in l["tokens"] for s in t["sound"].values())
+    assert sum(1 for l in g["lines"] if l.get("ref")) == 17                              # the pages of the book
+    # Shaw's English stands whole, each sentence once and in order, and the last line has its own
+    shaw = yaml.safe_load((d / "sense" / "shaw1930.yaml").read_text())["spans"]
+    assert shaw[-1]["lines"][1] == "rash.5.26" and shaw[-1]["text"].endswith("into the streets of Kyōto to rob.")
+    say = lambda kana, scheme: japanese.phonemize(kana, scheme)["respell"]
+    for kana, tokyo, now in (("が", "nga", "ga"), ("ながい", "na-nga-i", "na-ga-i"), ("がいこく", "ga-i-ko-ku", "ga-i-ko-ku"),
+                             ("ごろ・ごろ", "go-ro-go-ro", "go-ro-go-ro"), ("した", "shĭ-ta", "shi-ta"), ("きる", "ki-ru", "ki-ru"),
+                             ("しって", "shĭt-te", "shit-te"), ("ひきとり", "hĭ-ki-to-ri", "hi-ki-to-ri"), ("くゎじ", "ka-ji", "ka-ji"),
+                             ("つう", "tsū", "tsū"), ("きょう・ふ", "kyō-fu", "kyō-fu")):
+        assert (say(kana, "tokyo-1915"), say(kana, "hepburn")) == (tokyo, now), kana
+    assert japanese.phonemize("ながい", "tokyo-1915")["ipa"] == "na.ŋa.i"
+
+
 def test_japanese_particle_he_is_said_e():
     """The particle written へ, "to", is said e (ye in Edo about 1700), and fe only before the h row changed inside words."""
     from weft import japanese

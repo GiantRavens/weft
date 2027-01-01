@@ -9,6 +9,24 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### Rashōmon, the story by Akutagawa, whole
+
+Akutagawa Ryūnosuke's Rashōmon is in the library, whole, word by word. It is rain and evening in the ruined capital. A servant who has lost his place sits under the great
+south gate and does not know how he will live through the next day. The story was written in 1915 and is short, about 2,800 words in English. You need no Japanese: each of its
+2,690 words has its sound, its meaning, its dictionary form and its grammar, and Glenn Shaw's English of 1930 stands under the lines.
+
+The Japanese is that of Akutagawa's first book, printed in 1917, in the spelling of the time. We read all 17 pages again on the scan in the National Diet Library and mended eight slips in
+the online transcription. If you know the story already, go to the end: the last sentence here is the older one. Akutagawa replaced it in 1918, and the last note gives both.
+
+The sound is a new one for Japanese on this site: educated speech in Tokyo about 1915, after two descriptions printed in 1903 and 1907. The g inside a word is a nasal, as in "singer",
+and some vowels are whispered. Pitch is not shown. Today's reading is the second choice. Each word says whether its reading is printed in the old book or supplied by us.
+
+Forty-four notes are written for a first reader. What was this gate? What are the old records that the author quotes? What is a French word doing in Latin letters in the middle of the page?
+Which old tale did he start from? They also say where Shaw's English says something else than the Japanese.
+
+The annotation is a draft. One model pass made it, and another, independent pass checked every word; no person has yet read it through. Shaw's translation is free in the United States; he died
+in 1961, so some other countries still protect it. To try it, open `akutagawa-rashomon` and start at the first line.
+
 ### More notes in Odyssey book 1, where most readers begin
 
 Odyssey book 1 has 23 new reader's notes, 65 in all. Forty-three of them now stand after the opening ten lines, where there were twenty. They are written for someone who reads the

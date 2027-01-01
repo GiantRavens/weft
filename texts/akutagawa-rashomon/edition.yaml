@@ -1,0 +1,2968 @@
+# Weft edition of 羅生門 (Rashōmon) by Akutagawa Ryūnosuke, whole. The text is that of his first book, 羅生門 (Tokyo:
+# Oranda shobō, 23 May 1917), pp. 1-17, in the old spelling and the old characters. Every line is checked verbatim against
+# the pinned pages of Japanese Wikisource, and all 17 pages were read again on the scan of the National Diet Library
+# (info:ndljp/pid/1088339, frames 6-14). Eight slips of the transcription and a date line it leaves out are declared below.
+# Two misprints of the book are left mended, as the transcription has them: 薨の先 for 甍の先 (p. 4) and 持た for 持つた (p. 15).
+#   lead / p   a mark printed before / after the word
+#   n          the reading in historical kana, with small ゃ ゅ ょ っ (the book prints them large). ・ marks a join inside a
+#              compound and ' keeps a final ふ a vowel of its own (no sound rule crosses either)
+#   mod        today's reading, in modern kana, where it is another
+#   read       where the reading comes from: the book prints small kana beside many characters, not beside all
+#   ipa        a foreign word, its sound given outright
+# Words: a particle is a word of its own. An ending that cannot be said alone stays with its verb or adjective (te, ta,
+# nai, ba, u, the passive and the causative). である, やうに, やうな, ので and the like are one word.
+# Lines and the five sections are Weft's; the book prints the story without a break. `ref` is the page of the book.
+work: akutagawa-rashomon
+joiner: ''
+prose: true                     # no count of morae under the lines
+verify_in: [sources/ws-rashomon-6.txt, sources/ws-rashomon-7.txt, sources/ws-rashomon-8.txt, sources/ws-rashomon-9.txt, sources/ws-rashomon-10.txt, sources/ws-rashomon-11.txt, sources/ws-rashomon-12.txt, sources/ws-rashomon-13.txt, sources/ws-rashomon-14.txt]
+# page headers, the small kana beside the characters, and the spaces around the one French word
+verify_strip: '\s*<noinclude>.*?</noinclude>\s*|\{\{r\||\|[^{}|]*(?:\{\{ぐ\}\}[^{}|]*)?\}\}|(?<=の) (?=Sentimentalisme)|(?<=Sentimentalisme) (?=に)'
+# slips of the transcription, each read on the scan; the last adds the date line printed under the story
+verify_corrections:
+  - {ocr: "永久に啞の如く默つていた", print: "永久に啞の如く默つてゐた"}
+  - {ocr: "其屍骸の中に蹲つている人間を見た", print: "其屍骸の中に蹲つてゐる人間を見た"}
+  - {ocr: "一本ずゝ拔けるのに從つて下人の心からは", print: "一本づゝ拔けるのに從つて下人の心からは"}
+  - {ocr: "こう罵つた", print: "かう罵つた"}
+  - {ocr: "わかつている", print: "わかつてゐる"}
+  - {ocr: "老婆を見下しながら", print: "老婆を、見下しながら"}
+  - {ocr: "そうか", print: "さうか"}
+  - {ocr: "雨を冐して", print: "雨を冒して"}
+  - {ocr: "京都の町へ强盜を働きに急いでゐた", print: "京都の町へ强盜を働きに急いでゐた。――四年九月――"}
+# the draft prints a space before a closing mark; the source has none
+verify_fold: {" 、": "、", " 。": "。", " 」": "」", " ――": "――"}
+sections:
+  - id: "1"
+    title: "Under the gate"
+    lines:
+      - ref: "p. 1"
+        tokens:
+          - {t: "或日", n: "ある・ひ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "暮方", n: "くれがた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "一人", n: "ひとり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "羅生門", n: "らしゃうもん", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "下", n: "した", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "で", n: "で"}
+          - {t: "雨やみ", n: "あめやみ", mod: "あまやみ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "待つて", n: "まって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "廣い", n: "ひろい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "下", n: "した", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "男", n: "をとこ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "外", n: "ほか", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "誰", n: "たれ", mod: "だれ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "も", n: "も"}
+          - {t: "ゐない", n: "ゐない", p: "。"}
+      - tokens:
+          - {t: "唯", n: "ただ", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "所々", n: "ところ・どころ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "丹塗", n: "に・ぬり", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "剝げた", n: "はげた", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "大きな", n: "おほきな", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "圓柱", n: "まる・ばしら", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "蟋蟀", n: "きりぎりす", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "一匹", n: "いっぴき", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "とまつて", n: "とまって"}
+          - {t: "ゐる", n: "ゐる", p: "。"}
+      - tokens:
+          - {t: "羅生門", n: "らしゃうもん", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "朱雀大路", n: "すじゃく・おほぢ", mod: "すざく・おおじ", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "ある", n: "ある"}
+          - {t: "以上", n: "いじゃう", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は", p: "、"}
+      - tokens:
+          - {t: "この", n: "この"}
+          - {t: "男", n: "をとこ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "外", n: "ほか", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "も", n: "も", p: "、"}
+          - {t: "雨やみ", n: "あめやみ", mod: "あまやみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "する", n: "する"}
+          - {t: "市女笠", n: "いちめがさ", read: "as the 1917 book prints it beside the word"}
+          - {t: "や", n: "や"}
+          - {t: "揉烏帽子", n: "もみ・えぼし", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が", p: "、"}
+      - tokens:
+          - {t: "もう", n: "もう"}
+          - {t: "二三人", n: "に・さんにん", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "は", n: "は"}
+          - {t: "ありさうな", n: "ありさうな"}
+          - {t: "もの", n: "もの"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "それが", n: "それが", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "男", n: "をとこ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "外", n: "ほか", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は"}
+          - {t: "誰", n: "たれ", mod: "だれ", read: "as the 1917 book prints it beside the word"}
+          - {t: "も", n: "も"}
+          - {t: "ゐない", n: "ゐない", p: "。"}
+      - tokens:
+          - {t: "何故", n: "なぜ", read: "as the 1917 book prints it beside the word"}
+          - {t: "か", n: "か"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "二三年", n: "に・さんねん", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "京都", n: "きゃうと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は", p: "、"}
+      - tokens:
+          - {t: "地震", n: "ぢしん", read: "as the 1917 book prints it beside the word"}
+          - {t: "とか", n: "とか"}
+          - {t: "辻風", n: "つじ・かぜ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "とか", n: "とか"}
+          - {t: "火事", n: "くゎじ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "とか", n: "とか"}
+          - {t: "饑饉", n: "ききん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "とか", n: "とか"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "災", n: "わざはひ", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "つゞいて", n: "つづいて"}
+          - {t: "起つた", n: "おこった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "そこで", n: "そこで"}
+          - {t: "洛中", n: "らくちう", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "さびれ方", n: "さびれ・かた", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は"}
+          - {t: "一通り", n: "ひと・とほり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "でない", n: "でない", p: "。"}
+      - tokens:
+          - {t: "舊記", n: "きうき", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "よる", n: "よる"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "佛像", n: "ぶつざう", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "や", n: "や"}
+          - {t: "佛具", n: "ぶつぐ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "打碎いて", n: "うち・くだいて", read: "as the 1917 book prints it beside the word", p: "、"}
+      - tokens:
+          - {t: "その", n: "その"}
+          - {t: "丹", n: "に", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "ついたり", n: "ついたり", p: "、"}
+          - {t: "金銀", n: "きんぎん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "箔", n: "はく", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "ついたり", n: "ついたり"}
+          - {t: "した", n: "した"}
+          - {t: "木", n: "き", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を", p: "、"}
+      - tokens:
+          - {t: "路ばた", n: "みち・ばた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "つみ重ねて", n: "つみ・かさねて", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "薪", n: "たきぎ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "料", n: "しろ", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "賣つて", n: "うって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "である", n: "である", p: "。"}
+      - ref: "p. 2"
+        tokens:
+          - {t: "洛中", n: "らくちう", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "その", n: "その"}
+          - {t: "始末", n: "しまつ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "である", n: "である"}
+          - {t: "から", n: "から", p: "、"}
+          - {t: "羅生門", n: "らしゃうもん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "修理", n: "しゅり", mod: "しゅうり", read: "as the 1917 book prints it beside the word"}
+          - {t: "など", n: "など"}
+          - {t: "は", n: "は", p: "、"}
+      - tokens:
+          - {t: "元より", n: "もとより", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "誰", n: "たれ", mod: "だれ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "も", n: "も"}
+          - {t: "捨てゝ", n: "すてて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "顧る", n: "かへりみる", read: "as the 1917 book prints it beside the word"}
+          - {t: "者", n: "もの", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が"}
+          - {t: "なかつた", n: "なかった", p: "。"}
+      - tokens:
+          - {t: "すると", n: "すると"}
+          - {t: "その", n: "その"}
+          - {t: "荒れ果てた", n: "あれ・はてた", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "を", n: "を"}
+          - {t: "よい", n: "よい"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "して", n: "して", p: "、"}
+          - {t: "狐狸", n: "こり", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "棲む", n: "すむ", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "盜人", n: "ぬすびと", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "棲む", n: "すむ", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "とうとう", n: "たう・とう"}
+          - {t: "しまひ", n: "しまひ"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "引取り手", n: "ひきとり・て", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "の", n: "の"}
+          - {t: "ない", n: "ない"}
+          - {t: "死人", n: "しにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を", p: "、"}
+      - tokens:
+          - {t: "この", n: "この"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "へ", n: "へ"}
+          - {t: "持つて", n: "もって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "來て", n: "きて", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "棄てゝ", n: "すてて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "行く", n: "ゆく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "習慣", n: "しふくゎん", read: "as the 1917 book prints it beside the word"}
+          - {t: "さへ", n: "さへ"}
+          - {t: "出來た", n: "できた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "そこで", n: "そこで", p: "、"}
+          - {t: "日の目", n: "ひのめ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が"}
+          - {t: "見えなく", n: "みえなく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "なる", n: "なる"}
+          - {t: "と", n: "と", p: "、"}
+      - tokens:
+          - {t: "誰でも", n: "たれでも", mod: "だれでも", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "氣味", n: "きみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "惡るがつて", n: "わるがって", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "近所", n: "きんじょ", read: "as the 1917 book prints it beside the word"}
+          - {t: "へ", n: "へ"}
+          - {t: "は", n: "は"}
+      - tokens:
+          - {t: "足ぶみ", n: "あしぶみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "しない", n: "しない"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "なつて", n: "なって"}
+          - {t: "しまつた", n: "しまった"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "その代り", n: "そのかはり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "又", n: "また", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "鴉", n: "からす", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "何處", n: "どこ", read: "as the 1917 book prints it beside the word"}
+          - {t: "から", n: "から"}
+          - {t: "か", n: "か", p: "、"}
+          - {t: "たくさん", n: "たくさん"}
+          - {t: "集つて", n: "あつまって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "來た", n: "きた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "晝間", n: "ひるま", read: "as the 1917 book prints it beside the word"}
+          - {t: "見る", n: "みる", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "鴉", n: "からす", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "何羽となく", n: "なんばとなく", read: "as the 1917 book prints it beside the word"}
+          - {t: "輪", n: "わ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "描いて", n: "ゑがいて", read: "supplied by Weft; the 1917 book prints none for this word"}
+      - tokens:
+          - {t: "高い", n: "たかい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "鴟尾", n: "しび", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "まはり", n: "まはり"}
+          - {t: "を", n: "を"}
+          - {t: "啼き", n: "なき", read: "as the 1917 book prints it beside the word"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "飛びまはつて", n: "とび・まはって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐる", n: "ゐる", p: "。"}
+      - tokens:
+          - {t: "殊に", n: "ことに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "空", n: "そら", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "夕燒け", n: "ゆふ・やけ", read: "as the 1917 book prints it beside the word"}
+          - {t: "で", n: "で"}
+          - {t: "あかく", n: "あかく"}
+          - {t: "なる", n: "なる"}
+          - {t: "時", n: "とき", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は", p: "、"}
+      - tokens:
+          - {t: "それ", n: "それ"}
+          - {t: "が", n: "が"}
+          - {t: "胡麻", n: "ごま", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "まいた", n: "まいた"}
+          - {t: "やうに", n: "やうに"}
+          - {t: "はつきり", n: "はっきり"}
+          - {t: "見えた", n: "みえた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "鴉", n: "からす", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "勿論", n: "もちろん", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "ある", n: "ある"}
+          - {t: "死人", n: "しにん", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "肉", n: "にく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "啄み", n: "ついばみ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "來る", n: "くる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "尤も", lead: "――", n: "もっとも", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "今日", n: "けふ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "刻限", n: "こくげん", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "遲い", n: "おそい", read: "as the 1917 book prints it beside the word"}
+          - {t: "せい", n: "せい"}
+          - {t: "か", n: "か", p: "、"}
+          - {t: "一羽", n: "いちは", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "も", n: "も"}
+          - {t: "見えない", n: "みえない", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - ref: "p. 3"
+        tokens:
+          - {t: "唯", n: "ただ", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "所々", n: "ところ・どころ", read: "as the 1917 book prints it beside the word", p: "、"}
+          - {t: "崩れかゝつた", n: "くづれ・かかった", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "さうして", n: "さうして"}
+          - {t: "その", n: "その"}
+          - {t: "崩れ目", n: "くづれ・め", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "に", n: "に"}
+          - {t: "長い", n: "ながい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "草", n: "くさ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "はへた", n: "はえた"}
+          - {t: "石段", n: "いし・だん", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に", p: "、"}
+      - tokens:
+          - {t: "鴉", n: "からす", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "糞", n: "くそ", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "點々と", n: "てんてんと", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "白く", n: "しろく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "こびりついて", n: "こびりついて"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "の", n: "の"}
+          - {t: "が", n: "が"}
+          - {t: "見える", n: "みえる", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は"}
+          - {t: "七段", n: "しちだん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ある", n: "ある"}
+          - {t: "石段", n: "いし・だん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "一番", n: "いちばん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "段", n: "だん", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "洗ひざらした", n: "あらひ・ざらした", read: "as the 1917 book prints it beside the word"}
+          - {t: "紺", n: "こん", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "襖", n: "あを", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "尻", n: "しり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "据ゑて", n: "すゑて", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+      - tokens:
+          - {t: "右", n: "みぎ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "頰", n: "ほほ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "出來た", n: "できた", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "大きな", n: "おほきな", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "面皰", n: "にきび", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "氣", n: "き", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "し", n: "し"}
+          - {t: "ながら", n: "ながら", p: "、"}
+      - tokens:
+          - {t: "ぼんやり", n: "ぼんやり", p: "、"}
+          - {t: "雨", n: "あめ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "ふる", n: "ふる"}
+          - {t: "の", n: "の"}
+          - {t: "を", n: "を"}
+          - {t: "眺めて", n: "ながめて", read: "as the 1917 book prints it beside the word"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "作者", n: "さくしゃ", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は"}
+          - {t: "さつき", n: "さっき", p: "、"}
+          - {t: "下人", lead: "「", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "雨やみ", n: "あめやみ", mod: "あまやみ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "待つて", n: "まって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた", p: "」"}
+          - {t: "と", n: "と"}
+          - {t: "書いた", n: "かいた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "しかし", n: "しかし", p: "、"}
+          - {t: "下人", n: "げにん", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "雨", n: "あめ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "やんで", n: "やんで"}
+          - {t: "も", n: "も"}
+          - {t: "格別", n: "かくべつ", read: "as the 1917 book prints it beside the word"}
+          - {t: "どう", n: "どう"}
+          - {t: "しよう", n: "しよう"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "當て", n: "あて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は"}
+          - {t: "ない", n: "ない", p: "。"}
+      - tokens:
+          - {t: "ふだん", n: "ふだん"}
+          - {t: "なら", n: "なら", p: "、"}
+          - {t: "勿論", n: "もちろん", read: "as the 1917 book prints it beside the word", p: "、"}
+          - {t: "主人", n: "しゅじん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "家", n: "いへ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "へ", n: "へ"}
+          - {t: "歸る", n: "かへる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "可き", n: "べき", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "筈", n: "はず", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "所が", n: "ところが", read: "as the 1917 book prints it beside the word"}
+          - {t: "その", n: "その"}
+          - {t: "主人", n: "しゅじん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "から", n: "から"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "四五日", n: "し・ごにち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "前", n: "まへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "暇", n: "ひま", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "出された", n: "だされた", read: "as the 1917 book prints it beside the word", p: "。"}
+      - tokens:
+          - {t: "前", n: "まへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "も", n: "も"}
+          - {t: "書いた", n: "かいた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "やうに", n: "やうに", p: "、"}
+          - {t: "當時", n: "たうじ", read: "as the 1917 book prints it beside the word"}
+          - {t: "京都", n: "きゃうと", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "町", n: "まち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は"}
+          - {t: "一通りならず", n: "ひと・とほりならず", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "衰微して", n: "すゐびして", read: "as the 1917 book prints it beside the word"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "今", n: "いま", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "この", n: "この"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "永年", n: "ながねん", read: "as the 1917 book prints it beside the word", p: "、"}
+          - {t: "使はれて", n: "つかはれて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "主人", n: "しゅじん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "から", n: "から", p: "、"}
+          - {t: "暇", n: "ひま", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "出された", n: "だされた", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "も", n: "も", p: "、"}
+      - tokens:
+          - {t: "この", n: "この"}
+          - {t: "衰微", n: "すゐび", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "小さな", n: "ちひさな", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "餘波", n: "よ・は", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "外ならない", n: "ほかならない", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "だから", n: "だから"}
+          - {t: "下人", lead: "「", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "雨やみ", n: "あめやみ", mod: "あまやみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "待つて", n: "まって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた", p: "」"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "as the 1917 book prints it beside the word"}
+          - {t: "より", n: "より"}
+          - {t: "も", n: "も", p: "、"}
+      - ref: "p. 4"
+        tokens:
+          - {t: "雨", lead: "「", n: "あめ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "ふりこめられた", n: "ふりこめられた"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "行き所", n: "ゆき・どころ", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "なくて", n: "なくて", p: "、"}
+          - {t: "途方", n: "と・はう", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "くれて", n: "くれて"}
+          - {t: "ゐた", n: "ゐた", p: "」"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "方", n: "はう", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "適當", n: "てきたう", read: "as the 1917 book prints it beside the word"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "その上", n: "その・うへ", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "今日", n: "けふ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "空模樣", n: "そら・もやう", read: "as the 1917 book prints it beside the word"}
+          - {t: "も", n: "も"}
+          - {t: "少からず", n: "すくなからず", read: "supplied by Weft; the 1917 book prints none for this word"}
+      - tokens:
+          - {t: "この", n: "この"}
+          - {t: "平安朝", n: "へいあんてう", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "Sentimentalisme", ipa: "sɑ̃.ti.mɑ̃.ta.lism", respell: "sahn-tee-mahn-ta-leesm"}
+          - {t: "に", n: "に"}
+          - {t: "影響した", n: "えいきゃうした", read: "as the 1917 book prints it beside the word", p: "。"}
+      - tokens:
+          - {t: "申", n: "さる", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "刻下り", n: "こく・さがり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "から", n: "から"}
+          - {t: "ふり出した", n: "ふり・だした", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "雨", n: "あめ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "未に", n: "いまだに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "上る", n: "あがる", read: "as the 1917 book prints it beside the word"}
+          - {t: "けしき", n: "けしき"}
+          - {t: "が", n: "が"}
+          - {t: "ない", n: "ない", p: "。"}
+      - tokens:
+          - {t: "そこで", n: "そこで", p: "、"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "何", n: "なに", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "措いて", n: "おいて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "も", n: "も"}
+          - {t: "差當り", n: "さし・あたり", read: "as the 1917 book prints it beside the word"}
+          - {t: "明日", n: "あす", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "暮し", n: "くらし", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "どうにか", n: "どうにか"}
+          - {t: "しよう", n: "しよう"}
+          - {t: "と", n: "と"}
+          - {t: "して", n: "して", p: "――"}
+      - tokens:
+          - {t: "云はゞ", n: "いはば", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "どう", n: "どう"}
+          - {t: "に", n: "に"}
+          - {t: "も", n: "も"}
+          - {t: "ならない", n: "ならない"}
+          - {t: "事", n: "こと", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "どうにか", n: "どうにか"}
+          - {t: "しよう", n: "しよう"}
+          - {t: "と", n: "と"}
+          - {t: "して", n: "して", p: "、"}
+      - tokens:
+          - {t: "とりとめ", n: "とりとめ"}
+          - {t: "も", n: "も"}
+          - {t: "ない", n: "ない"}
+          - {t: "考へ", n: "かんがへ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "たどり", n: "たどり"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "さつき", n: "さっき"}
+          - {t: "から", n: "から"}
+          - {t: "朱雀大路", n: "すじゃく・おほぢ", mod: "すざく・おおじ", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "ふる", n: "ふる"}
+          - {t: "雨", n: "あめ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "音", n: "おと", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を", p: "、"}
+      - tokens:
+          - {t: "聞くともなく", n: "きくともなく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "聞いて", n: "きいて", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "雨", n: "あめ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "羅生門", n: "らしゃうもん", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "つゝんで", n: "つつんで", p: "、"}
+          - {t: "遠く", n: "とほく", read: "as the 1917 book prints it beside the word"}
+          - {t: "から", n: "から", p: "、"}
+          - {t: "ざあつと", n: "ざあっと"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "音", n: "おと", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "あつめて", n: "あつめて"}
+          - {t: "來る", n: "くる", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "夕闇", n: "ゆふ・やみ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は"}
+          - {t: "次第に", n: "しだいに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "空", n: "そら", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "低く", n: "ひくく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "して", n: "して", p: "、"}
+      - tokens:
+          - {t: "見上げる", n: "み・あげる", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "屋根", n: "やね", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "斜に", n: "ななめに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "つき出した", n: "つき・だした", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "甍", n: "いらか", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "先", n: "さき", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に", p: "、"}
+      - tokens:
+          - {t: "重たく", n: "おもたく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "うす暗い", n: "うすくらい", mod: "うすぐらい", read: "as the 1917 book prints it beside the word"}
+          - {t: "雲", n: "くも", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "支へて", n: "ささへて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐる", n: "ゐる", p: "。"}
+      - tokens:
+          - {t: "どう", n: "どう"}
+          - {t: "に", n: "に"}
+          - {t: "も", n: "も"}
+          - {t: "ならない", n: "ならない"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "どうにか", n: "どうにか"}
+          - {t: "する", n: "する"}
+          - {t: "爲", n: "ため", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "手段", n: "しゅだん", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "選んで", n: "えらんで", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "遑", n: "いとま", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は"}
+          - {t: "ない", n: "ない", p: "。"}
+      - tokens:
+          - {t: "選んで", n: "えらんで", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐれば", n: "ゐれば", p: "、"}
+          - {t: "築土", n: "ついぢ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "下", n: "した", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "か", n: "か", p: "、"}
+          - {t: "道ばた", n: "みち・ばた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "土", n: "つち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "で", n: "で", p: "、"}
+          - {t: "饑死", n: "うゑ・じに", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "する", n: "する"}
+          - {t: "ばかり", n: "ばかり"}
+          - {t: "である", n: "である", p: "。"}
+      - ref: "p. 5"
+        tokens:
+          - {t: "さうして", n: "さうして", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "へ", n: "へ"}
+          - {t: "持つて", n: "もって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "來て", n: "きて", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "犬", n: "いぬ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "やうに", n: "やうに"}
+          - {t: "棄てられて", n: "すてられて", read: "as the 1917 book prints it beside the word"}
+          - {t: "しまふ", n: "しま'ふ"}
+          - {t: "ばかり", n: "ばかり"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "選ばない", n: "えらばない", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と"}
+          - {t: "すれば", n: "すれば", p: "――"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "考へ", n: "かんがへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "何度も", n: "なんども", read: "as the 1917 book prints it beside the word"}
+          - {t: "同じ", n: "おなじ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "道", n: "みち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "低徊した", n: "ていくゎいした", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "揚句", n: "あげく", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に", p: "、"}
+      - tokens:
+          - {t: "やつと", n: "やっと"}
+          - {t: "この", n: "この"}
+          - {t: "局所", n: "きょくしょ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "へ", n: "へ"}
+          - {t: "逢着した", n: "はうちゃくした", read: "as the 1917 book prints it beside the word", p: "。"}
+      - tokens:
+          - {t: "しかし", n: "しかし"}
+          - {t: "この", n: "この"}
+          - {t: "すれば", lead: "「", n: "すれば", p: "」"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "何時", n: "いつ", read: "as the 1917 book prints it beside the word"}
+          - {t: "まで", n: "まで"}
+          - {t: "たつて", n: "たって"}
+          - {t: "も", n: "も", p: "、"}
+          - {t: "結局", n: "けっきょく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "すれば", lead: "「", n: "すれば", p: "」"}
+          - {t: "であつた", n: "であった", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "手段", n: "しゅだん", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "選ばない", n: "えらばない", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と"}
+          - {t: "いふ", n: "いふ"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "肯定し", n: "こうていし", read: "as the 1917 book prints it beside the word"}
+          - {t: "ながら", n: "ながら"}
+          - {t: "も", n: "も", p: "、"}
+      - tokens:
+          - {t: "この", n: "この"}
+          - {t: "すれば", lead: "「", n: "すれば", p: "」"}
+          - {t: "の", n: "の"}
+          - {t: "かた", n: "かた"}
+          - {t: "を", n: "を"}
+          - {t: "つける", n: "つける"}
+          - {t: "爲", n: "ため", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "當然", n: "たうぜん", read: "as the 1917 book prints it beside the word", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "後", n: "のち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "來る", n: "くる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "可き", n: "べき", read: "supplied by Weft; the 1917 book prints none for this word"}
+      - tokens:
+          - {t: "盜人", lead: "「", n: "ぬすびと", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "なる", n: "なる"}
+          - {t: "より", n: "より"}
+          - {t: "外", n: "ほか", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "仕方", n: "し・かた", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "ない", n: "ない", p: "」"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を", p: "、"}
+      - tokens:
+          - {t: "積極的に", n: "せききょくてきに", mod: "せっきょくてきに", read: "as the 1917 book prints it beside the word"}
+          - {t: "肯定する", n: "こうていする", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "丈", n: "だけ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の", p: "、"}
+          - {t: "勇氣", n: "ゆうき", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "出ず", n: "でず", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "大きな", n: "おほきな", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "嚏", n: "くさめ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "して", n: "して", p: "、"}
+          - {t: "それから", n: "それから", p: "、"}
+          - {t: "大儀さうに", n: "たいぎさうに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "立上つた", n: "たち・あがった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "夕冷え", n: "ゆふ・ひえ", mod: "ゆうびえ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "する", n: "する"}
+          - {t: "京都", n: "きゃうと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "もう", n: "もう"}
+          - {t: "火桶", n: "ひ・をけ", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "欲しい", n: "ほしい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "程", n: "ほど", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "寒さ", n: "さむさ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "風", n: "かぜ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "柱", n: "はしら", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と"}
+          - {t: "柱", n: "はしら", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と"}
+          - {t: "の", n: "の"}
+          - {t: "間", n: "あひだ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "夕闇", n: "ゆふ・やみ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と"}
+          - {t: "共に", n: "ともに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "遠慮", n: "ゑんりょ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "なく", n: "なく", p: "、"}
+          - {t: "吹きぬける", n: "ふき・ぬける", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "丹塗", n: "に・ぬり", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "柱", n: "はしら", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "とまつて", n: "とまって"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "蟋蟀", n: "きりぎりす", read: "as the 1917 book prints it beside the word"}
+          - {t: "も", n: "も", p: "、"}
+          - {t: "もう", n: "もう"}
+          - {t: "どこか", n: "どこか"}
+          - {t: "へ", n: "へ"}
+          - {t: "行つて", n: "いって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "しまつた", n: "しまった", p: "。"}
+  - id: "2"
+    title: "The ladder"
+    lines:
+      - ref: "p. 6"
+        tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "頸", n: "くび", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "ちゞめ", n: "ちぢめ"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "山吹", n: "やまぶき", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "汗衫", n: "かざみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "重ねた", n: "かさねた", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+      - tokens:
+          - {t: "紺", n: "こん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "襖", n: "あを", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "肩", n: "かた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "高く", n: "たかく", read: "as the 1917 book prints it beside the word"}
+          - {t: "して", n: "して"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "まはり", n: "まはり"}
+          - {t: "を", n: "を"}
+          - {t: "見まはした", n: "み・まはした", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "雨風", n: "あめ・かぜ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "患", n: "うれへ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "ない", n: "ない", p: "、"}
+          - {t: "人目", n: "ひとめ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "かゝる", n: "かかる"}
+          - {t: "惧", n: "おそれ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "ない", n: "ない", p: "、"}
+      - tokens:
+          - {t: "一晚", n: "ひとばん", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "樂に", n: "らくに", read: "as the 1917 book prints it beside the word"}
+          - {t: "ねられさうな", n: "ねられさうな"}
+          - {t: "所", n: "ところ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が"}
+          - {t: "あれば", n: "あれば", p: "、"}
+      - tokens:
+          - {t: "そこ", n: "そこ"}
+          - {t: "で", n: "で"}
+          - {t: "ともかくも", n: "ともかくも", p: "、"}
+          - {t: "夜", n: "よ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "明かさう", n: "あかさう", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と"}
+          - {t: "思つた", n: "おもった", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "から", n: "から"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "すると", n: "すると", p: "、"}
+          - {t: "幸", n: "さいはひ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "樓", n: "ろう", read: "as the 1917 book prints it beside the word"}
+          - {t: "へ", n: "へ"}
+          - {t: "上る", n: "のぼる", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "幅", n: "はば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "廣い", n: "ひろい", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+      - tokens:
+          - {t: "之", n: "これ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "も", n: "も"}
+          - {t: "丹", n: "に", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "塗つた", n: "ぬった", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "梯子", n: "はしご", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "眼", n: "め", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "ついた", n: "ついた", p: "。"}
+      - tokens:
+          - {t: "上", n: "うへ", read: "as the 1917 book prints it beside the word"}
+          - {t: "なら", n: "なら", p: "、"}
+          - {t: "人", n: "ひと", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "に", n: "に"}
+          - {t: "して", n: "して"}
+          - {t: "も", n: "も", p: "、"}
+          - {t: "どうせ", n: "どうせ"}
+          - {t: "死人", n: "しにん", read: "as the 1917 book prints it beside the word"}
+          - {t: "ばかり", n: "ばかり"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "そこで", n: "そこで"}
+          - {t: "腰", n: "こし", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "さげた", n: "さげた"}
+          - {t: "聖柄", n: "ひぢり・づか", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "太刀", n: "たち", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "鞘走らない", n: "さや・ばしらない", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "やうに", n: "やうに"}
+          - {t: "氣", n: "き", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "つけ", n: "つけ"}
+          - {t: "ながら", n: "ながら", p: "、"}
+      - tokens:
+          - {t: "藁草履", n: "わら・ざうり", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "はいた", n: "はいた"}
+          - {t: "足", n: "あし", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "梯子", n: "はしご", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "一番", n: "いちばん", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "下", n: "した", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "段", n: "だん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "へ", n: "へ"}
+          - {t: "ふみかけた", n: "ふみ・かけた", p: "。"}
+      - tokens:
+          - {t: "それから", n: "それから", p: "、"}
+          - {t: "何分", n: "なんぷん", read: "as the 1917 book prints it beside the word"}
+          - {t: "か", n: "か"}
+          - {t: "の", n: "の"}
+          - {t: "後", n: "のち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "羅生門", n: "らしゃうもん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "樓", n: "ろう", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "へ", n: "へ"}
+          - {t: "出る", n: "でる", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "幅", n: "はば", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "廣い", n: "ひろい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "梯子", n: "はしご", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "中段", n: "ちゅう・だん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "一人", n: "ひとり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "男", n: "をとこ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が", p: "、"}
+      - tokens:
+          - {t: "猫", n: "ねこ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "やうに", n: "やうに"}
+          - {t: "身", n: "み", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "ちゞめて", n: "ちぢめて", p: "、"}
+          - {t: "息", n: "いき", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "殺し", n: "ころし", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "容子", n: "ようす", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "窺つて", n: "うかがって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "樓", n: "ろう", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "から", n: "から"}
+          - {t: "さす", n: "さす"}
+          - {t: "火", n: "ひ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "光", n: "ひかり", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "かすかに", n: "かすかに", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "男", n: "をとこ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "右", n: "みぎ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "頰", n: "ほほ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "ぬらして", n: "ぬらして"}
+          - {t: "ゐる", n: "ゐる", p: "。"}
+      - tokens:
+          - {t: "短い", n: "みじかい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "鬚", n: "ひげ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "中", n: "なか", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "赤く", n: "あかく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "膿", n: "うみ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "持つた", n: "もった", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "面皰", n: "にきび", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "ある", n: "ある"}
+          - {t: "頰", n: "ほほ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "である", n: "である", p: "。"}
+      - ref: "p. 7"
+        tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "始め", n: "はじめ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "から", n: "から", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "者", n: "もの", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "死人", n: "しにん", read: "as the 1917 book prints it beside the word"}
+          - {t: "ばかり", n: "ばかり"}
+          - {t: "だ", n: "だ"}
+          - {t: "と", n: "と"}
+          - {t: "高を括つて", n: "たかをくくって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "それが", n: "それが", p: "、"}
+          - {t: "梯子", n: "はしご", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "二三段", n: "に・さんだん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "上つて", n: "のぼって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "見る", n: "みる", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と", p: "、"}
+      - tokens:
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "で", n: "で"}
+          - {t: "は", n: "は"}
+          - {t: "誰か", n: "たれか", mod: "だれか", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "火", n: "ひ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "とぼして", n: "とぼして", p: "、"}
+          - {t: "しかも", n: "しかも"}
+          - {t: "その", n: "その"}
+          - {t: "火", n: "ひ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "其處此處", n: "そこ・ここ", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と"}
+          - {t: "動かして", n: "うごかして", read: "as the 1917 book prints it beside the word"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "らしい", n: "らしい", p: "。"}
+      - tokens:
+          - {t: "これ", n: "これ"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "濁つた", n: "にごった", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "黃いろい", n: "きいろい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "光", n: "ひかり", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が", p: "、"}
+      - tokens:
+          - {t: "隅々", n: "すみ・ずみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "蜘蛛", n: "くも", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "巢", n: "す", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "かけた", n: "かけた"}
+          - {t: "天井裏", n: "てんじゃう・うら", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "ゆれ", n: "ゆれ"}
+          - {t: "ながら", n: "ながら"}
+          - {t: "映つた", n: "うつった", read: "as the 1917 book prints it beside the word"}
+          - {t: "ので", n: "ので", p: "、"}
+      - tokens:
+          - {t: "すぐに", n: "すぐに"}
+          - {t: "それ", n: "それ"}
+          - {t: "と", n: "と"}
+          - {t: "知れた", n: "しれた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "この", n: "この"}
+          - {t: "雨", n: "あめ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "夜", n: "よ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "羅生門", n: "らしゃうもん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "で", n: "で", p: "、"}
+          - {t: "火", n: "ひ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "ともして", n: "ともして"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "からは", n: "からは", p: "、"}
+          - {t: "どうせ", n: "どうせ"}
+          - {t: "唯の", n: "ただの", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "者", n: "もの", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ではない", n: "ではない", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "守宮", n: "やもり", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "やうに", n: "やうに"}
+          - {t: "足音", n: "あし・おと", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "ぬすんで", n: "ぬすんで", p: "、"}
+      - tokens:
+          - {t: "やつと", n: "やっと"}
+          - {t: "急な", n: "きふな", read: "as the 1917 book prints it beside the word"}
+          - {t: "梯子", n: "はしご", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "一番", n: "いちばん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "段", n: "だん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "まで", n: "まで"}
+          - {t: "這ふ", n: "は'ふ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "やうに", n: "やうに"}
+          - {t: "して", n: "して"}
+          - {t: "上りつめた", n: "のぼり・つめた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "さうして", n: "さうして"}
+          - {t: "體", n: "からだ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "出來る", n: "できる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "丈", n: "だけ", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "平に", n: "たひらに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "し", n: "し"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "頸", n: "くび", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "出來る", n: "できる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "丈", n: "だけ", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "前", n: "まへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "へ", n: "へ"}
+          - {t: "出して", n: "だして", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+      - tokens:
+          - {t: "恐る恐る", n: "おそる・おそる", read: "printed in part beside the word in 1917; the rest supplied by Weft", p: "、"}
+          - {t: "樓", n: "ろう", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "內", n: "うち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "覗いて", n: "のぞいて", read: "as the 1917 book prints it beside the word"}
+          - {t: "見た", n: "みた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+  - id: "3"
+    title: "Above the gate"
+    lines:
+      - tokens:
+          - {t: "見る", n: "みる", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "樓", n: "ろう", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "內", n: "うち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "噂", n: "うはさ", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "聞いた", n: "きいた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "通り", n: "とほり", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "幾つか", n: "いくつか", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "屍骸", n: "しがい", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "無造作に", n: "むざうさに", read: "as the 1917 book prints it beside the word"}
+          - {t: "棄てゝ", n: "すてて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ある", n: "ある"}
+          - {t: "が", n: "が", p: "、"}
+      - ref: "p. 8"
+        tokens:
+          - {t: "火", n: "ひ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "光", n: "ひかり", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "及ぶ", n: "およぶ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "範圍", n: "はんゐ", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "思つた", n: "おもった", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "より", n: "より"}
+          - {t: "狹い", n: "せまい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ので", n: "ので", p: "、"}
+          - {t: "數", n: "かず", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は"}
+          - {t: "幾つ", n: "いくつ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と"}
+          - {t: "も", n: "も"}
+          - {t: "わからない", n: "わからない", p: "。"}
+      - tokens:
+          - {t: "唯", n: "ただ", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "おぼろげ", n: "おぼろげ"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "知れる", n: "しれる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "中", n: "なか", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "裸", n: "はだか", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "屍骸", n: "しがい", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "着物", n: "きもの", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "着た", n: "きた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "屍骸", n: "しがい", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と"}
+          - {t: "が", n: "が"}
+          - {t: "ある", n: "ある"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "勿論", n: "もちろん", read: "as the 1917 book prints it beside the word", p: "、"}
+          - {t: "中", n: "なか", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は"}
+          - {t: "女", n: "をんな", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "も", n: "も"}
+          - {t: "男", n: "をとこ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "も", n: "も"}
+          - {t: "まじつて", n: "まじって"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "らしい", n: "らしい", p: "。"}
+      - tokens:
+          - {t: "さうして", n: "さうして", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "屍骸", n: "しがい", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は"}
+          - {t: "皆", n: "みな", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "それ", n: "それ"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "甞", n: "かつて", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "生きて", n: "いきて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "人間", n: "にんげん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "だ", n: "だ"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "事實", n: "じじつ", read: "as the 1917 book prints it beside the word"}
+          - {t: "さへ", n: "さへ"}
+          - {t: "疑はれる", n: "うたがはれる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "程", n: "ほど", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+      - tokens:
+          - {t: "土", n: "つち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "捏ねて", n: "こねて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "造つた", n: "つくった", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "人形", n: "にんぎゃう", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "やうに", n: "やうに", p: "、"}
+          - {t: "口", n: "くち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "開いたり", n: "あいたり", read: "as the 1917 book prints it beside the word"}
+          - {t: "手", n: "て", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "延ばしたり", n: "のばしたり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "して", n: "して"}
+      - tokens:
+          - {t: "ごろごろ", n: "ごろ・ごろ"}
+          - {t: "床", n: "ゆか", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "ころがつて", n: "ころがって"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "しかも", n: "しかも", p: "、"}
+          - {t: "肩", n: "かた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "とか", n: "とか"}
+          - {t: "胸", n: "むね", read: "as the 1917 book prints it beside the word"}
+          - {t: "とか", n: "とか"}
+          - {t: "の", n: "の"}
+          - {t: "高く", n: "たかく", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "なつて", n: "なって"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "部分", n: "ぶぶん", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "ぼんやりした", n: "ぼんやりした"}
+          - {t: "火", n: "ひ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "光", n: "ひかり", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "うけて", n: "うけて", p: "、"}
+      - tokens:
+          - {t: "低く", n: "ひくく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "なつて", n: "なって"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "部分", n: "ぶぶん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "影", n: "かげ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "一層", n: "いっそう", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "暗く", n: "くらく", read: "as the 1917 book prints it beside the word"}
+          - {t: "し", n: "し"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "永久に", n: "えいきうに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "啞", n: "をし", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "如く", n: "ごとく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "默つて", n: "だまって", read: "as the 1917 book prints it beside the word"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "それら", n: "それら"}
+          - {t: "の", n: "の"}
+          - {t: "屍骸", n: "しがい", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "腐爛した", n: "ふらんした", read: "as the 1917 book prints it beside the word"}
+          - {t: "臭氣", n: "しうき", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "思はず", n: "おもはず", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "鼻", n: "はな", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "掩つた", n: "おほった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "しかし", n: "しかし", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "手", n: "て", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "次", n: "つぎ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "瞬間", n: "しゅんかん", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "もう", n: "もう"}
+          - {t: "鼻", n: "はな", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "掩ふ", n: "おほ'ふ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "忘れて", n: "わすれて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "或る", n: "ある", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "强い", n: "つよい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "感情", n: "かんじゃう", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "殆", n: "ほとんど", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "悉", n: "ことごとく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "この", n: "この"}
+          - {t: "男", n: "をとこ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "嗅覺", n: "きうかく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "奪つて", n: "うばって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "しまつた", n: "しまった"}
+          - {t: "から", n: "から"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "眼", n: "め", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "時", n: "とき", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "はじめて", n: "はじめて", p: "、"}
+          - {t: "其", n: "その", read: "as the 1917 book prints it beside the word"}
+          - {t: "屍骸", n: "しがい", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "中", n: "なか", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "蹲つて", n: "うずくまって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "人間", n: "にんげん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "見た", n: "みた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - ref: "p. 9"
+        tokens:
+          - {t: "檜肌色", n: "ひはだいろ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "着物", n: "きもの", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "著た", n: "きた", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "背", n: "せ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "低い", n: "ひくい", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "瘦せた", n: "やせた", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "白髮頭", n: "しらが・あたま", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の", p: "、"}
+          - {t: "猿", n: "さる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "やうな", n: "やうな"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "その", n: "その"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "右", n: "みぎ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "手", n: "て", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "火", n: "ひ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "ともした", n: "ともした"}
+          - {t: "松", n: "まつ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "木片", n: "きぎれ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "持つて", n: "もって", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "屍骸", n: "しがい", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "一つ", n: "ひとつ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "顏", n: "かほ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "覗きこむ", n: "のぞき・こむ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "やうに", n: "やうに"}
+          - {t: "眺めて", n: "ながめて", read: "as the 1917 book prints it beside the word"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "髮の毛", n: "かみのけ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "長い", n: "ながい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "所", n: "ところ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "見る", n: "みる", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "多分", n: "たぶん", read: "as the 1917 book prints it beside the word"}
+          - {t: "女", n: "をんな", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "屍骸", n: "しがい", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "であらう", n: "であらう", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "六分", n: "ろくぶ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "恐怖", n: "きょう・ふ", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と"}
+          - {t: "四分", n: "しぶ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "好奇心", n: "かうきしん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と"}
+          - {t: "に", n: "に"}
+          - {t: "動かされて", n: "うごかされて", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+      - tokens:
+          - {t: "暫時", n: "ざんじ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は"}
+          - {t: "呼吸", n: "いき", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "する", n: "する"}
+          - {t: "の", n: "の"}
+          - {t: "さへ", n: "さへ"}
+          - {t: "忘れて", n: "わすれて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "舊記", n: "きうき", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "記者", n: "きしゃ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "語", n: "ご", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "借りれば", n: "かりれば", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "頭身", lead: "「", n: "とうしん", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "毛", n: "け", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "も", n: "も"}
+          - {t: "太る", n: "ふとる", read: "supplied by Weft; the 1917 book prints none for this word", p: "」"}
+          - {t: "やうに", n: "やうに"}
+          - {t: "感じた", n: "かんじた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "すると", n: "すると", p: "、"}
+          - {t: "老婆", n: "らうば", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "松", n: "まつ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "木片", n: "きぎれ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "床板", n: "ゆか・いた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "間", n: "あひだ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "挿して", n: "さして", read: "as the 1917 book prints it beside the word", p: "、"}
+      - tokens:
+          - {t: "それから", n: "それから", p: "、"}
+          - {t: "今", n: "いま", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "まで", n: "まで"}
+          - {t: "眺めて", n: "ながめて", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "屍骸", n: "しがい", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "首", n: "くび", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "兩手", n: "りゃうて", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "かける", n: "かける"}
+          - {t: "と", n: "と", p: "、"}
+      - tokens:
+          - {t: "丁度", n: "ちゃうど", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "猿", n: "さる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "親", n: "おや", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が"}
+          - {t: "猿", n: "さる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "子", n: "こ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "虱", n: "しらみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "とる", n: "とる"}
+          - {t: "やうに", n: "やうに", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "長い", n: "ながい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "髮の毛", n: "かみのけ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "一本", n: "いっぽん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "づゝ", n: "づつ"}
+          - {t: "拔きはじめた", n: "ぬき・はじめた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "髮", n: "かみ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は"}
+          - {t: "手", n: "て", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "從つて", n: "したがって", read: "as the 1917 book prints it beside the word"}
+          - {t: "拔ける", n: "ぬける", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "らしい", n: "らしい", p: "。"}
+      - ref: "p. 10"
+        tokens:
+          - {t: "その", n: "その"}
+          - {t: "髮の毛", n: "かみのけ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "一本", n: "いっぽん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "づゝ", n: "づつ"}
+          - {t: "拔ける", n: "ぬける", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "に", n: "に"}
+          - {t: "從つて", n: "したがって", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "心", n: "こころ", read: "as the 1917 book prints it beside the word"}
+          - {t: "から", n: "から"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "恐怖", n: "きょう・ふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "少し", n: "すこし", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "づつ", n: "づつ"}
+          - {t: "消えて", n: "きえて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "行つた", n: "いった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "さうして", n: "さうして", p: "、"}
+          - {t: "それ", n: "それ"}
+          - {t: "と", n: "と"}
+          - {t: "同時に", n: "どうじに", read: "as the 1917 book prints it beside the word", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "對する", n: "たいする", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "はげしい", n: "はげしい"}
+          - {t: "憎惡", n: "ぞうを", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "少し", n: "すこし", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "づゝ", n: "づつ"}
+          - {t: "動いて", n: "うごいて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "來た", n: "きた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "いや", lead: "――", n: "いや", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "老婆", n: "らうば", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "對する", n: "たいする", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と"}
+          - {t: "云つて", n: "いって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "語弊", n: "ご・へい", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "ある", n: "ある"}
+          - {t: "かも", n: "かも"}
+          - {t: "知れない", n: "しれない", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "寧", n: "むしろ", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "あらゆる", n: "あらゆる"}
+          - {t: "惡", n: "あく", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "對する", n: "たいする", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "反感", n: "はんかん", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "一分每に", n: "いっぷんごとに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "强さ", n: "つよさ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "增して", n: "まして", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "來た", n: "きた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "この", n: "この"}
+          - {t: "時", n: "とき", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "誰か", n: "たれか", mod: "だれか", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "この", n: "この"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "さつき", n: "さっき"}
+          - {t: "門", n: "もん", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "下", n: "した", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "で", n: "で"}
+          - {t: "この", n: "この"}
+          - {t: "男", n: "をとこ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "考へて", n: "かんがへて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた", p: "、"}
+      - tokens:
+          - {t: "饑死", n: "うゑ・じに", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "する", n: "する"}
+          - {t: "か", n: "か"}
+          - {t: "盜人", n: "ぬすびと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "なる", n: "なる"}
+          - {t: "か", n: "か"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "問題", n: "もんだい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "改めて", n: "あらためて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "持出したら", n: "もち・だしたら", read: "as the 1917 book prints it beside the word", p: "、"}
+      - tokens:
+          - {t: "恐らく", n: "おそらく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "何", n: "なん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "未練", n: "みれん", read: "as the 1917 book prints it beside the word"}
+          - {t: "も", n: "も"}
+          - {t: "なく", n: "なく", p: "、"}
+          - {t: "饑死", n: "うゑ・じに", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "選んだ", n: "えらんだ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "であらう", n: "であらう", p: "。"}
+      - tokens:
+          - {t: "それほど", n: "それ・ほど", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "男", n: "をとこ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "惡", n: "あく", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "憎む", n: "にくむ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "心", n: "こころ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "床", n: "ゆか", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "挿した", n: "さした", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "松", n: "まつ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "木片", n: "きぎれ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "やうに", n: "やうに", p: "、"}
+          - {t: "勢よく", n: "いきほひよく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "燃え上り出して", n: "もえ・あがりだして", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "勿論", n: "もちろん", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "何故", n: "なぜ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "死人", n: "しにん", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "髮の毛", n: "かみのけ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "拔く", n: "ぬく", read: "as the 1917 book prints it beside the word"}
+          - {t: "か", n: "か"}
+          - {t: "わからなかつた", n: "わからなかった", p: "。"}
+      - tokens:
+          - {t: "從つて", n: "したがって", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "合理的に", n: "がふりてきに", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "それ", n: "それ"}
+          - {t: "を", n: "を"}
+          - {t: "善惡", n: "ぜんあく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "何れ", n: "いづれ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "片づけて", n: "かた・づけて", read: "as the 1917 book prints it beside the word"}
+          - {t: "よい", n: "よい"}
+          - {t: "か", n: "か"}
+          - {t: "知らなかつた", n: "しらなかった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - ref: "p. 11"
+        tokens:
+          - {t: "しかし", n: "しかし"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "とつて", n: "とって"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "雨", n: "あめ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "夜", n: "よ", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "羅生門", n: "らしゃうもん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "で", n: "で", p: "、"}
+          - {t: "死人", n: "しにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "髮の毛", n: "かみのけ", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "を", n: "を"}
+          - {t: "拔く", n: "ぬく", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が", p: "、"}
+      - tokens:
+          - {t: "それ", n: "それ"}
+          - {t: "丈", n: "だけ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "で", n: "で"}
+          - {t: "既に", n: "すでに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "許す可らざる", n: "ゆるすべからざる", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "惡", n: "あく", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "であつた", n: "であった", p: "。"}
+      - tokens:
+          - {t: "勿論", n: "もちろん", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "下人", n: "げにん", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "さつき", n: "さっき"}
+          - {t: "迄", n: "まで", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "自分", n: "じぶん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "盜人", n: "ぬすびと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "なる", n: "なる"}
+          - {t: "氣", n: "き", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "で", n: "で"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "なぞ", n: "なぞ"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "とうに", n: "とうに"}
+          - {t: "忘れて", n: "わすれて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+  - id: "4"
+    title: "Face to face"
+    lines:
+      - tokens:
+          - {t: "そこで", n: "そこで", p: "、"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "兩足", n: "りゃう・あし", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "力", n: "ちから", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "入れて", n: "いれて", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "いきなり", n: "いきなり", p: "、"}
+          - {t: "梯子", n: "はしご", read: "as the 1917 book prints it beside the word"}
+          - {t: "から", n: "から"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "へ", n: "へ"}
+          - {t: "飛び上つた", n: "とび・あがった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "さうして", n: "さうして"}
+          - {t: "聖柄", n: "ひぢり・づか", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "太刀", n: "たち", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "手", n: "て", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "かけ", n: "かけ"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "大股に", n: "おほ・またに", read: "as the 1917 book prints it beside the word"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "前", n: "まへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "へ", n: "へ"}
+          - {t: "步みよつた", n: "あゆみ・よった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "驚いた", n: "おどろいた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "迄", n: "まで", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "も", n: "も"}
+          - {t: "ない", n: "ない", p: "。"}
+      - tokens:
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "一目", n: "ひとめ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "見る", n: "みる", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "まるで", n: "まるで"}
+          - {t: "弩", n: "いしゆみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "でも", n: "でも"}
+          - {t: "彈かれた", n: "はじかれた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "やうに", n: "やうに", p: "、"}
+          - {t: "飛び上つた", n: "とび・あがった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "おのれ", lead: "「", n: "おのれ", p: "、"}
+          - {t: "どこ", n: "どこ"}
+          - {t: "へ", n: "へ"}
+          - {t: "行く", n: "ゆく", read: "supplied by Weft; the 1917 book prints none for this word", p: "。」"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "屍骸", n: "しがい", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "つまづき", n: "つまづき"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "慌てふためいて", n: "あはて・ふためいて", read: "as the 1917 book prints it beside the word"}
+          - {t: "逃げよう", n: "にげよう", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と"}
+          - {t: "する", n: "する"}
+          - {t: "行手", n: "ゆく・て", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "塞いで", n: "ふさいで", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "かう", n: "かう"}
+          - {t: "罵つた", n: "ののしった", read: "as the 1917 book prints it beside the word", p: "。"}
+      - tokens:
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "それでも", n: "それでも"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "つきのけて", n: "つき・のけて"}
+          - {t: "行かう", n: "ゆかう", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と"}
+          - {t: "する", n: "する", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は"}
+          - {t: "又", n: "また", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "それ", n: "それ"}
+          - {t: "を", n: "を"}
+          - {t: "行かすまい", n: "ゆかすまい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と"}
+          - {t: "して", n: "して", p: "、"}
+          - {t: "押しもどす", n: "おし・もどす", read: "as the 1917 book prints it beside the word", p: "。"}
+      - tokens:
+          - {t: "二人", n: "ふたり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は"}
+          - {t: "屍骸", n: "しがい", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "中", n: "なか", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "で", n: "で", p: "、"}
+          - {t: "暫", n: "しばらく", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "無言", n: "むごん", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "まゝ", n: "まま", p: "、"}
+          - {t: "つかみ合つた", n: "つかみ・あった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "しかし", n: "しかし"}
+          - {t: "勝敗", n: "しょう・はい", read: "as the 1917 book prints it beside the word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "はじめ", n: "はじめ"}
+          - {t: "から", n: "から", p: "、"}
+          - {t: "わかつて", n: "わかって"}
+          - {t: "ゐる", n: "ゐる", p: "。"}
+      - ref: "p. 12"
+        tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は"}
+          - {t: "とうとう", n: "たう・とう", p: "、"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "腕", n: "うで", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "つかんで", n: "つかんで", p: "、"}
+          - {t: "無理に", n: "むりに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "そこ", n: "そこ"}
+          - {t: "へ", n: "へ"}
+          - {t: "扭ぢ倒した", n: "ねぢ・たほした", read: "as the 1917 book prints it beside the word", p: "。"}
+      - tokens:
+          - {t: "丁度", n: "ちゃうど", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "鷄", n: "とり", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "脚", n: "あし", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "やうな", n: "やうな", p: "、"}
+          - {t: "骨", n: "ほね", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と"}
+          - {t: "皮", n: "かは", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ばかり", n: "ばかり"}
+          - {t: "の", n: "の"}
+          - {t: "腕", n: "うで", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "何", lead: "「", n: "なに", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "して", n: "して"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+          - {t: "さあ", n: "さあ"}
+          - {t: "何", n: "なに", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "して", n: "して"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+          - {t: "云へ", n: "いへ", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "云はぬ", n: "いはぬ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "これ", n: "これ"}
+          - {t: "だ", n: "だ"}
+          - {t: "ぞ", n: "ぞ"}
+          - {t: "よ", n: "よ", p: "。」"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "老婆", n: "らうば", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "つき放す", n: "つき・はなす", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "いきなり", n: "いきなり", p: "、"}
+          - {t: "太刀", n: "たち", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "鞘", n: "さや", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "拂つて", n: "はらって", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+      - tokens:
+          - {t: "白い", n: "しろい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "鋼", n: "はがね", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "色", n: "いろ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "その", n: "その"}
+          - {t: "眼", n: "め", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "前", n: "まへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "へ", n: "へ"}
+          - {t: "つきつけた", n: "つき・つけた", p: "。"}
+      - tokens:
+          - {t: "けれども", n: "けれども", p: "、"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は"}
+          - {t: "默つて", n: "だまって", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "ゐる", n: "ゐる", p: "。"}
+      - tokens:
+          - {t: "兩手", n: "りゃうて", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "わなわな", n: "わな・わな"}
+          - {t: "ふるはせて", n: "ふるはせて", p: "、"}
+          - {t: "肩", n: "かた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "で", n: "で"}
+          - {t: "息", n: "いき", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "切り", n: "きり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ながら", n: "ながら", p: "、"}
+      - tokens:
+          - {t: "眼", n: "め", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "眼球", n: "がんきう", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "眶", n: "まぶた", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "外", n: "そと", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "へ", n: "へ"}
+          - {t: "出さうに", n: "でさうに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "なる", n: "なる"}
+          - {t: "程", n: "ほど", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "見開いて", n: "み・ひらいて", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+      - tokens:
+          - {t: "啞", n: "をし", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "やうに", n: "やうに"}
+          - {t: "執拗く", n: "しうねく", read: "as the 1917 book prints it beside the word"}
+          - {t: "默つて", n: "だまって", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "ゐる", n: "ゐる", p: "。"}
+      - tokens:
+          - {t: "これ", n: "これ"}
+          - {t: "を", n: "を"}
+          - {t: "見る", n: "みる", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は"}
+          - {t: "始めて", n: "はじめて", read: "as the 1917 book prints it beside the word"}
+          - {t: "明白に", n: "めい・はくに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "この", n: "この"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "生死", n: "せいし", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が", p: "、"}
+      - tokens:
+          - {t: "全然", n: "ぜんぜん", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "自分", n: "じぶん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "意志", n: "いし", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "支配されて", n: "し・はいされて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "意識した", n: "いしきした", read: "as the 1917 book prints it beside the word", p: "。"}
+      - tokens:
+          - {t: "さうして", n: "さうして", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "意識", n: "いしき", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "今", n: "いま", read: "as the 1917 book prints it beside the word"}
+          - {t: "まで", n: "まで"}
+          - {t: "はげしく", n: "はげしく"}
+          - {t: "燃えて", n: "もえて", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "憎惡", n: "ぞうを", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "心", n: "こころ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "何時の間にか", n: "いつのまにか", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "冷まして", n: "さまして", read: "as the 1917 book prints it beside the word"}
+          - {t: "しまつた", n: "しまった", p: "。"}
+      - tokens:
+          - {t: "後", n: "あと", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "殘つた", n: "のこった", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "唯", n: "ただ", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "或", n: "ある", read: "as the 1917 book prints it beside the word"}
+          - {t: "仕事", n: "しごと", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "して", n: "して", p: "、"}
+          - {t: "それ", n: "それ"}
+          - {t: "が", n: "が"}
+          - {t: "圓滿に", n: "ゑんまんに", read: "as the 1917 book prints it beside the word"}
+          - {t: "成就した", n: "じゃうじゅした", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "時", n: "とき", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の", p: "、"}
+      - tokens:
+          - {t: "安らかな", n: "やすらかな", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "得意", n: "とくい", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と"}
+          - {t: "滿足", n: "まんぞく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と"}
+          - {t: "が", n: "が"}
+          - {t: "ある", n: "ある"}
+          - {t: "ばかり", n: "ばかり"}
+          - {t: "である", n: "である", p: "。"}
+      - ref: "p. 13"
+        tokens:
+          - {t: "そこで", n: "そこで", p: "、"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "老婆", n: "らうば", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "見下し", n: "み・おろし", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "少し", n: "すこし", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "聲", n: "こゑ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "柔げて", n: "やはらげて", read: "as the 1917 book prints it beside the word"}
+          - {t: "かう", n: "かう"}
+          - {t: "云つた", n: "いった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "己", lead: "「", n: "おれ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は"}
+          - {t: "檢非違使", n: "けびゐし", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "廳", n: "ちゃう", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "役人", n: "やくにん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "など", n: "など"}
+          - {t: "ではない", n: "ではない", p: "。"}
+      - tokens:
+          - {t: "今し方", n: "いましがた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "この", n: "この"}
+          - {t: "門", n: "もん", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "下", n: "した", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "通りかゝつた", n: "とほり・かかった", read: "as the 1917 book prints it beside the word"}
+          - {t: "旅", n: "たび", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "者", n: "もの", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "だ", n: "だ", p: "。"}
+      - tokens:
+          - {t: "だから", n: "だから"}
+          - {t: "お前", n: "おまへ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "繩", n: "なわ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "かけて", n: "かけて", p: "、"}
+          - {t: "どう", n: "どう"}
+          - {t: "しよう", n: "しよう"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "やうな", n: "やうな"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は"}
+          - {t: "ない", n: "ない", p: "。"}
+      - tokens:
+          - {t: "唯", n: "ただ", read: "as the 1917 book prints it beside the word", p: "、"}
+          - {t: "今時分", n: "いま・じぶん", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "で", n: "で", p: "、"}
+          - {t: "何", n: "なに", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "して", n: "して"}
+          - {t: "居た", n: "ゐた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "だ", n: "だ"}
+          - {t: "か", n: "か", p: "、"}
+          - {t: "それ", n: "それ"}
+          - {t: "を", n: "を"}
+          - {t: "己", n: "おれ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "話し", n: "はなし", read: "as the 1917 book prints it beside the word"}
+          - {t: "さへ", n: "さへ"}
+          - {t: "すれば", n: "すれば"}
+          - {t: "いい", n: "いい"}
+          - {t: "の", n: "の"}
+          - {t: "だ", n: "だ", p: "。」"}
+      - tokens:
+          - {t: "すると", n: "すると", p: "、"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "見開いて", n: "み・ひらいて", read: "as the 1917 book prints it beside the word"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "眼", n: "め", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "一層", n: "いっそう", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "大きく", n: "おほきく", read: "as the 1917 book prints it beside the word"}
+          - {t: "して", n: "して", p: "、"}
+          - {t: "ぢつと", n: "ぢっと"}
+          - {t: "その", n: "その"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "顏", n: "かほ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "見守つた", n: "み・まもった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "眶", n: "まぶた", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "赤く", n: "あかく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "なつた", n: "なった", p: "、"}
+          - {t: "肉食鳥", n: "にくしょくてう", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "やうな", n: "やうな", p: "、"}
+          - {t: "銳い", n: "するどい", read: "as the 1917 book prints it beside the word"}
+          - {t: "眼", n: "め", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "で", n: "で"}
+          - {t: "見た", n: "みた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "それから", n: "それから", p: "、"}
+          - {t: "皺", n: "しは", read: "as the 1917 book prints it beside the word"}
+          - {t: "で", n: "で", p: "、"}
+          - {t: "殆", n: "ほとんど", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "鼻", n: "はな", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と"}
+          - {t: "一つ", n: "ひとつ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "なつた", n: "なった"}
+          - {t: "唇", n: "くちびる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "何か", n: "なにか", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "物", n: "もの", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "でも", n: "でも"}
+          - {t: "嚙んで", n: "かんで", read: "as the 1917 book prints it beside the word"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "やうに", n: "やうに"}
+          - {t: "動かした", n: "うごかした", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "細い", n: "ほそい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "喉", n: "のど", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "で", n: "で", p: "、"}
+          - {t: "尖つた", n: "とがった", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "喉佛", n: "のど・ぼとけ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "動いて", n: "うごいて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "の", n: "の"}
+          - {t: "が", n: "が"}
+          - {t: "見える", n: "みえる", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "その", n: "その"}
+          - {t: "時", n: "とき", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "喉", n: "のど", read: "as the 1917 book prints it beside the word"}
+          - {t: "から", n: "から", p: "、"}
+          - {t: "鴉", n: "からす", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "啼く", n: "なく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "やうな", n: "やうな"}
+          - {t: "聲", n: "こゑ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "喘ぎ喘ぎ", n: "あへぎ・あへぎ", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "耳", n: "みみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "へ", n: "へ"}
+          - {t: "傳はつて", n: "つたはって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "來た", n: "きた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "この", lead: "「", n: "この"}
+          - {t: "髮", n: "かみ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "拔いて", n: "ぬいて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "な", n: "な", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "女", n: "をんな", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "髮", n: "かみ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "拔いて", n: "ぬいて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "な", n: "な", p: "、"}
+          - {t: "鬘", n: "かつら", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "せう", n: "せう"}
+          - {t: "と", n: "と"}
+          - {t: "思うた", n: "おもうた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "ぢや", n: "ぢゃ", p: "。」"}
+      - ref: "p. 14"
+        tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "答", n: "こたへ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が"}
+          - {t: "存外", n: "ぞんぐゎい", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "平凡な", n: "へいぼんな", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "に", n: "に"}
+          - {t: "失望した", n: "しつばうした", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "さうして", n: "さうして"}
+          - {t: "失望する", n: "しつばうする", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と"}
+          - {t: "同時に", n: "どうじに", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "又", n: "また", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "前", n: "まへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "憎惡", n: "ぞうを", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "冷な", n: "ひややかな", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "侮蔑", n: "ぶべつ", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と"}
+          - {t: "一しよに", n: "いっしょに", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "心", n: "こころ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "中", n: "なか", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "へ", n: "へ"}
+          - {t: "はいつて", n: "はいって"}
+          - {t: "來た", n: "きた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "すると", n: "すると", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "氣色", n: "けしき", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "先方", n: "せんぱう", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "へ", n: "へ"}
+          - {t: "も", n: "も"}
+          - {t: "通じた", n: "つうじた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "であらう", n: "であらう", p: "。"}
+      - tokens:
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "片手", n: "かたて", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "まだ", n: "まだ"}
+          - {t: "屍骸", n: "しがい", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "頭", n: "あたま", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "から", n: "から"}
+          - {t: "奪つた", n: "とった", read: "as the 1917 book prints it beside the word"}
+          - {t: "長い", n: "ながい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "拔け毛", n: "ぬけげ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "持つた", n: "もった", read: "as the 1917 book prints it beside the word"}
+          - {t: "なり", n: "なり", p: "、"}
+      - tokens:
+          - {t: "蟇", n: "ひき", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "つぶやく", n: "つぶやく"}
+          - {t: "やうな", n: "やうな"}
+          - {t: "聲", n: "こゑ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "で", n: "で", p: "、"}
+          - {t: "口ごもり", n: "くちごもり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "こんな", n: "こんな"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "云つた", n: "いった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "成程", n: "なる・ほど", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "死人", n: "しにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "髮の毛", n: "かみのけ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "拔く", n: "ぬく", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "惡い", n: "わるい", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "かも", n: "かも"}
+          - {t: "知れぬ", n: "しれぬ", read: "as the 1917 book prints it beside the word", p: "。"}
+      - tokens:
+          - {t: "しかし", n: "しかし", p: "、"}
+          - {t: "かう", n: "かう"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "死人", n: "しにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "多く", n: "おほく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "皆", n: "みな", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "位", n: "くらゐ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "な", n: "な"}
+          - {t: "事", n: "こと", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "されて", n: "されて"}
+          - {t: "も", n: "も"}
+          - {t: "いゝ", n: "いい"}
+          - {t: "人間", n: "にんげん", read: "as the 1917 book prints it beside the word"}
+          - {t: "ばかり", n: "ばかり"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "現に", n: "げんに", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "自分", n: "じぶん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "今", n: "いま", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "髮", n: "かみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "拔いた", n: "ぬいた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "女", n: "をんな", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "など", n: "など"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "蛇", n: "へび", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "四寸", n: "しすん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ばかり", n: "ばかり"}
+          - {t: "づゝ", n: "づつ"}
+          - {t: "に", n: "に"}
+          - {t: "切つて", n: "きって", read: "as the 1917 book prints it beside the word"}
+          - {t: "干した", n: "ほした", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "を", n: "を", p: "、"}
+      - tokens:
+          - {t: "干魚", n: "ほし・うを", read: "as the 1917 book prints it beside the word"}
+          - {t: "だ", n: "だ"}
+          - {t: "と", n: "と"}
+          - {t: "云つて", n: "いって", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "太刀帶", n: "たてはき", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "陣", n: "ぢん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "へ", n: "へ"}
+          - {t: "賣り", n: "うり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "行つた", n: "いった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "疫病", n: "えやみ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "かゝつて", n: "かかって"}
+          - {t: "死ななかつたなら", n: "しななかったなら", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "今", n: "いま", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "でも", n: "でも"}
+          - {t: "賣り", n: "うり", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "行つて", n: "いって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "かも", n: "かも"}
+          - {t: "しれない", n: "しれない", p: "。"}
+      - ref: "p. 15"
+        tokens:
+          - {t: "しかも", n: "しかも", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "女", n: "をんな", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "賣る", n: "うる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "干魚", n: "ほし・うを", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "味", n: "あぢ", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "よい", n: "よい"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "ので", n: "ので", p: "、"}
+          - {t: "太刀帶たち", n: "たてはきたち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "缺かさず", n: "かかさず", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "菜料", n: "さいれう", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "買つて", n: "かって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "自分", n: "じぶん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "女", n: "をんな", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "した", n: "した"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "惡い", n: "わるい", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と"}
+          - {t: "は", n: "は"}
+          - {t: "思はない", n: "おもはない", read: "the 1917 book prints it elsewhere in the story, not here", p: "。"}
+      - tokens:
+          - {t: "しなければ", n: "しなければ", p: "、"}
+          - {t: "饑死", n: "うゑ・じに", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "する", n: "する"}
+          - {t: "ので", n: "ので", p: "、"}
+          - {t: "仕方", n: "し・かた", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "なく", n: "なく"}
+          - {t: "した", n: "した"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "だ", n: "だ"}
+          - {t: "から", n: "から"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "だから", n: "だから", p: "、"}
+          - {t: "又", n: "また", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "今", n: "いま", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "自分", n: "じぶん", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "して", n: "して"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "も", n: "も"}
+          - {t: "惡い", n: "わるい", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と"}
+          - {t: "は", n: "は"}
+          - {t: "思はない", n: "おもはない", read: "as the 1917 book prints it beside the word", p: "。"}
+      - tokens:
+          - {t: "これ", n: "これ"}
+          - {t: "も", n: "も"}
+          - {t: "やはり", n: "や・はり"}
+          - {t: "しなければ", n: "しなければ", p: "、"}
+          - {t: "饑死", n: "うゑ・じに", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "する", n: "する"}
+          - {t: "ので", n: "ので", p: "、"}
+          - {t: "仕方", n: "し・かた", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "なく", n: "なく"}
+          - {t: "する", n: "する"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "だ", n: "だ"}
+          - {t: "から", n: "から"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "さうして", n: "さうして", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "仕方", n: "し・かた", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が"}
+          - {t: "ない", n: "ない"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "よく", n: "よく"}
+          - {t: "知つて", n: "しって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "この", n: "この"}
+          - {t: "女", n: "をんな", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+      - tokens:
+          - {t: "自分", n: "じぶん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "する", n: "する"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "許して", n: "ゆるして", read: "as the 1917 book prints it beside the word"}
+          - {t: "くれる", n: "くれる"}
+          - {t: "の", n: "の"}
+          - {t: "に", n: "に"}
+          - {t: "ちがひない", n: "ちがひない"}
+          - {t: "と", n: "と"}
+          - {t: "思ふ", n: "おも'ふ", read: "as the 1917 book prints it beside the word"}
+          - {t: "から", n: "から"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "老婆", lead: "――", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "大體", n: "だいたい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "こんな", n: "こんな"}
+          - {t: "意味", n: "いみ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "云つた", n: "いった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+  - id: "5"
+    title: "After she has spoken"
+    lines:
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "太刀", n: "たち", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "鞘", n: "さや", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "おさめて", n: "をさめて", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "太刀", n: "たち", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "柄", n: "つか", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "左", n: "ひだり", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "手", n: "て", read: "as the 1917 book prints it beside the word"}
+          - {t: "で", n: "で"}
+          - {t: "おさへ", n: "おさへ"}
+          - {t: "ながら", n: "ながら", p: "、"}
+      - tokens:
+          - {t: "冷然として", n: "れいぜんとして", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "話", n: "はなし", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "聞いて", n: "きいて", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "勿論", n: "もちろん", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "右", n: "みぎ", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "手", n: "て", read: "as the 1917 book prints it beside the word"}
+          - {t: "で", n: "で"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "赤く", n: "あかく", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "頰", n: "ほほ", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "膿", n: "うみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "持つた", n: "もった", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "大きな", n: "おほきな", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "面皰", n: "にきび", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "氣", n: "き", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "し", n: "し"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "聞いて", n: "きいて", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "の", n: "の"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "しかし", n: "しかし", p: "、"}
+          - {t: "之", n: "これ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "聞いて", n: "きいて", read: "as the 1917 book prints it beside the word"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "中", n: "うち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "心", n: "こころ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "或", n: "ある", read: "as the 1917 book prints it beside the word"}
+          - {t: "勇氣", n: "ゆうき", read: "as the 1917 book prints it beside the word"}
+          - {t: "が", n: "が"}
+          - {t: "生まれて", n: "うまれて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "來た", n: "きた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "それ", n: "それ"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "さつき", n: "さっき", p: "、"}
+          - {t: "門", n: "もん", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "下", n: "した", read: "as the 1917 book prints it beside the word"}
+          - {t: "で", n: "で"}
+          - {t: "この", n: "この"}
+          - {t: "男", n: "をとこ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "に", n: "に"}
+          - {t: "缺けて", n: "かけて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "勇氣", n: "ゆうき", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "である", n: "である", p: "。"}
+      - ref: "p. 16"
+        tokens:
+          - {t: "さうして", n: "さうして", p: "、"}
+          - {t: "又", n: "また", read: "as the 1917 book prints it beside the word"}
+          - {t: "さつき", n: "さっき", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "as the 1917 book prints it beside the word"}
+          - {t: "へ", n: "へ"}
+          - {t: "上つて", n: "あがって", read: "as the 1917 book prints it beside the word", p: "、"}
+          - {t: "この", n: "この"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "捕へた", n: "とらへた", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "時", n: "とき", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "勇氣", n: "ゆうき", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "と", n: "と"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "全然", n: "ぜんぜん", read: "as the 1917 book prints it beside the word", p: "、"}
+      - tokens:
+          - {t: "反對な", n: "はんたいな", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "方向", n: "はうかう", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "動かう", n: "うごかう", read: "as the 1917 book prints it beside the word"}
+          - {t: "と", n: "と"}
+          - {t: "する", n: "する"}
+          - {t: "勇氣", n: "ゆうき", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "饑死", n: "うゑ・じに", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "する", n: "する"}
+          - {t: "か", n: "か"}
+          - {t: "盜人", n: "ぬすびと", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "なる", n: "なる"}
+          - {t: "か", n: "か"}
+          - {t: "に", n: "に"}
+          - {t: "迷はなかつた", n: "まよはなかった", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ばかり", n: "ばかり"}
+          - {t: "ではない", n: "ではない", p: "。"}
+      - tokens:
+          - {t: "その", n: "その"}
+          - {t: "時", n: "とき", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "この", n: "この"}
+          - {t: "男", n: "をとこ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "心もち", n: "こころ・もち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "から", n: "から"}
+          - {t: "云へば", n: "いへば", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "饑死", n: "うゑ・じに", read: "as the 1917 book prints it beside the word"}
+          - {t: "など", n: "など"}
+          - {t: "と", n: "と"}
+          - {t: "云ふ", n: "いふ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+      - tokens:
+          - {t: "殆", n: "ほとんど", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "考へる", n: "かんがへる", read: "as the 1917 book prints it beside the word"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "さへ", n: "さへ"}
+          - {t: "出來ない", n: "できない", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "程", n: "ほど", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "意識", n: "いしき", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "外", n: "そと", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "追ひ出されて", n: "おひ・だされて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+      - tokens:
+          - {t: "きつと", lead: "「", n: "きっと", p: "、"}
+          - {t: "さう", n: "さう"}
+          - {t: "か", n: "か", p: "。」"}
+      - tokens:
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "話", n: "はなし", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が"}
+          - {t: "完る", n: "をはる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は"}
+          - {t: "嘲る", n: "あざける", read: "as the 1917 book prints it beside the word"}
+          - {t: "やうな", n: "やうな"}
+          - {t: "聲", n: "こゑ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "で", n: "で"}
+          - {t: "念", n: "ねん", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "押した", n: "おした", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "さうして", n: "さうして", p: "、"}
+          - {t: "一足", n: "ひと・あし", read: "printed in part beside the word in 1917; the rest supplied by Weft"}
+          - {t: "前", n: "まへ", read: "as the 1917 book prints it beside the word"}
+          - {t: "へ", n: "へ"}
+          - {t: "出る", n: "でる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "と", n: "と", p: "、"}
+          - {t: "不意に", n: "ふいに", read: "as the 1917 book prints it beside the word", p: "、"}
+          - {t: "右", n: "みぎ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "手", n: "て", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "面皰", n: "にきび", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "から", n: "から"}
+          - {t: "離して", n: "はなして", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "襟上", n: "えりがみ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "つかみ", n: "つかみ"}
+          - {t: "ながら", n: "ながら", p: "、"}
+          - {t: "かう", n: "かう"}
+          - {t: "云つた", n: "いった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "では", lead: "「", n: "では", p: "、"}
+          - {t: "己", n: "おれ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が"}
+          - {t: "引剝", n: "ひ・はぎ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "しよう", n: "しよう"}
+          - {t: "と", n: "と"}
+          - {t: "恨むまい", n: "うらむまい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "な", n: "な", p: "。"}
+      - tokens:
+          - {t: "己", n: "おれ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "も", n: "も"}
+          - {t: "さう", n: "さう"}
+          - {t: "しなければ", n: "しなければ", p: "、"}
+          - {t: "饑死", n: "うゑ・じに", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "する", n: "する"}
+          - {t: "體", n: "からだ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "な", n: "な"}
+          - {t: "の", n: "の"}
+          - {t: "だ", n: "だ", p: "。」"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "すばやく", n: "すばやく", p: "、"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "着物", n: "きもの", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "剝ぎとつた", n: "はぎ・とった", read: "the 1917 book prints it elsewhere in the story, not here", p: "。"}
+      - ref: "p. 17"
+        tokens:
+          - {t: "それから", n: "それから", p: "、"}
+          - {t: "足", n: "あし", read: "as the 1917 book prints it beside the word"}
+          - {t: "に", n: "に"}
+          - {t: "しがみつかう", n: "しがみ・つかう"}
+          - {t: "と", n: "と"}
+          - {t: "する", n: "する"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を", p: "、"}
+          - {t: "手荒く", n: "て・あらく", read: "as the 1917 book prints it beside the word"}
+          - {t: "屍骸", n: "しがい", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "上", n: "うへ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "へ", n: "へ"}
+          - {t: "蹴倒した", n: "け・たほした", read: "as the 1917 book prints it beside the word", p: "。"}
+      - tokens:
+          - {t: "梯子", n: "はしご", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "口", n: "くち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "まで", n: "まで"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "僅に", n: "わづかに", read: "as the 1917 book prints it beside the word"}
+          - {t: "五步", n: "ご・ほ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "數へる", n: "かぞへる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ばかり", n: "ばかり"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "剝ぎとつた", n: "はぎ・とった", read: "as the 1917 book prints it beside the word"}
+          - {t: "檜肌色", n: "ひはだいろ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "着物", n: "きもの", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "わき", n: "わき"}
+          - {t: "に", n: "に"}
+          - {t: "かゝへて", n: "かかへて", p: "、"}
+          - {t: "またゝく間に", n: "またたくまに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "急な", n: "きふな", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "梯子", n: "はしご", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "夜", n: "よる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "底", n: "そこ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "へ", n: "へ"}
+          - {t: "かけ下りた", n: "かけ・おりた", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "暫", n: "しばらく", read: "as the 1917 book prints it beside the word", p: "、"}
+          - {t: "死んだ", n: "しんだ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "やうに", n: "やうに"}
+          - {t: "倒れて", n: "たほれて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた"}
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "が", n: "が", p: "、"}
+          - {t: "屍骸", n: "しがい", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "中", n: "なか", read: "as the 1917 book prints it beside the word"}
+          - {t: "から", n: "から", p: "、"}
+          - {t: "その", n: "その"}
+          - {t: "裸", n: "はだか", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "體", n: "からだ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "起した", n: "おこした", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "の", n: "の"}
+          - {t: "は", n: "は", p: "、"}
+      - tokens:
+          - {t: "それから", n: "それから"}
+          - {t: "間もなく", n: "まもなく", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "事", n: "こと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "老婆", n: "らうば", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "つぶやく", n: "つぶやく"}
+          - {t: "やうな", n: "やうな", p: "、"}
+          - {t: "うめく", n: "うめく"}
+          - {t: "やうな", n: "やうな"}
+          - {t: "聲", n: "こゑ", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "立て", n: "たて", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ながら", n: "ながら", p: "、"}
+      - tokens:
+          - {t: "まだ", n: "まだ"}
+          - {t: "燃えて", n: "もえて", read: "as the 1917 book prints it beside the word"}
+          - {t: "ゐる", n: "ゐる"}
+          - {t: "火", n: "ひ", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "光", n: "ひかり", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "たより", n: "たより"}
+          - {t: "に", n: "に", p: "、"}
+          - {t: "梯子", n: "はしご", read: "as the 1917 book prints it beside the word"}
+          - {t: "の", n: "の"}
+          - {t: "口", n: "くち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "まで", n: "まで", p: "、"}
+          - {t: "這つて", n: "はって", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "行つた", n: "いった", read: "supplied by Weft; the 1917 book prints none for this word", p: "。"}
+      - tokens:
+          - {t: "さうして", n: "さうして", p: "、"}
+          - {t: "そこ", n: "そこ"}
+          - {t: "から", n: "から", p: "、"}
+          - {t: "短い", n: "みじかい", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "白髮", n: "しらが", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "倒に", n: "さかさまに", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "して", n: "して", p: "、"}
+          - {t: "門", n: "もん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "下", n: "した", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "を", n: "を"}
+          - {t: "覗きこんだ", n: "のぞき・こんだ", read: "as the 1917 book prints it beside the word", p: "。"}
+      - tokens:
+          - {t: "外", n: "そと", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "唯", n: "ただ", read: "the 1917 book prints it elsewhere in the story, not here", p: "、"}
+          - {t: "黑洞々たる", n: "こくとうとうたる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "夜", n: "よる", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "が", n: "が"}
+          - {t: "ある", n: "ある"}
+          - {t: "ばかり", n: "ばかり"}
+          - {t: "である", n: "である", p: "。"}
+      - tokens:
+          - {t: "下人", n: "げにん", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "は", n: "は", p: "、"}
+          - {t: "既に", n: "すでに", read: "supplied by Weft; the 1917 book prints none for this word", p: "、"}
+          - {t: "雨", n: "あめ", read: "as the 1917 book prints it beside the word"}
+          - {t: "を", n: "を"}
+          - {t: "冒して", n: "をかして", read: "as the 1917 book prints it beside the word", p: "、"}
+          - {t: "京都", n: "きゃうと", read: "the 1917 book prints it elsewhere in the story, not here"}
+          - {t: "の", n: "の"}
+          - {t: "町", n: "まち", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "へ", n: "へ"}
+          - {t: "强盜", n: "がうたう", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "を", n: "を"}
+          - {t: "働き", n: "はたらき", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "に", n: "に"}
+          - {t: "急いで", n: "いそいで", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "ゐた", n: "ゐた", p: "。"}
+          - {t: "四年", lead: "――", n: "よねん", read: "supplied by Weft; the 1917 book prints none for this word"}
+          - {t: "九月", n: "くぐゎつ", read: "supplied by Weft; the 1917 book prints none for this word", p: "――"}

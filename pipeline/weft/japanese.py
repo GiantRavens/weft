@@ -61,6 +61,24 @@ keicho-1615  Japanese of Kyoto and the Tokugawa court around 1600 to 1620, as th
 genroku-1703  Edo around 1700, on the edo-1686 conventions (ye, dji, dzu, h), with the long
            vowels of the fuller spelling: the open and closed long o had merged into ō; kwa had
            become ka in Edo speech (approximate).
+tokyo-1915 Educated speech of Tokyo about 1915. It rests on two descriptions of Tokyo
+           speech: E. R. Edwards, Étude phonétique de la langue japonaise (Leipzig, 1903), and
+           B. H. Chamberlain, A Handbook of Colloquial Japanese (4th ed., 1907; it largely repeats editions of 1888 to 1898), paragraphs 15 to 29.
+           The sounds are those of hepburn with two rules added. (1) g inside a word is the nasal of
+           English singer, written ng (Edwards 55 to 57: nagai with it in Tokyo, with plain g to the
+           south; Chamberlain 23), and so is the particle が, which leans on the word before it (Edwards
+           56). At the start of a word, or of a part marked off by ・ (the second half of a doubled word
+           such as ごろごろ, and the number 五 in 四五), g stays hard; Chamberlain (23)
+           says so of doubled words, while Edwards (40) has the nasal in kuniguni; hard g in 四五 is Weft's choice.
+           (2) Short i and u between two voiceless consonants are whispered (Edwards 25: very often, kita
+           against kiru; the scheme marks every case), written ĭ and ŭ, Chamberlain's own signs (17). Where two stand in a row only the first
+           is marked; that is a choice, since the sources give no rule. くゎ and ぐゎ are ka and ga
+           (Edwards 89 says kw and gw are not found in Tokyo; Chamberlain still spells them), え is e and
+           を is o (Edwards 21 hears ye and wo beside them). Left out: the whispered a and o of words
+           such as kokoro (Edwards 25), i and u whispered or dropped at the end of a word (-masu) or across
+           two words, hi said as shi (Chamberlain 23 calls it vulgar), ei said as a long e (Edwards
+           11 finds both), and pitch. Both authors hear a pitch or stress but call it slight and
+           variable, and give no more than a few pairs of words.
 hepburn    Modern Japanese, Hepburn romanization, reading the historical spelling the way it is
            read aloud today. A token may give `mod`, its reading in modern kana, where today's
            reading does not follow from the rules (たまふ is read tamau, not tamō).
@@ -152,10 +170,10 @@ def _ipa(m: str) -> str:
 
 
 # ---------------------------------------------------------------------------------------------
-# The fuller reader (schemes kakuichi-1371, keicho-1615, genroku-1703, hepburn)
+# The fuller reader (schemes heian-1008 to hepburn)
 
-NEW_SCHEMES = ("heian-1008", "teika-1235", "kakuichi-1371", "keicho-1615", "genroku-1703", "hepburn")
-_OLD = {"heian-1008": 1008, "teika-1235": 1235, "kakuichi-1371": 1371, "keicho-1615": 1615, "genroku-1703": 1703, "hepburn": 2000}
+NEW_SCHEMES = ("heian-1008", "teika-1235", "kakuichi-1371", "keicho-1615", "genroku-1703", "tokyo-1915", "hepburn")
+_OLD = {"heian-1008": 1008, "teika-1235": 1235, "kakuichi-1371": 1371, "keicho-1615": 1615, "genroku-1703": 1703, "tokyo-1915": 1915, "hepburn": 2000}
 _MEDIAL_W_FROM = 1050            # before this the h row is f inside a word too, and wi, we, wo stand apart from i, ye, o
 _LONG_FROM = 1300                # vowel pairs (au, eu, iu, ou) are still two vowels before about this date
 
@@ -318,9 +336,26 @@ def _vowel(u: dict, year: int, after_y: bool) -> tuple[str, str]:
     return {"o": "ō", "e": "ē", "a": "ā", "i": "ī"}[v], v + "ː"
 
 
+_VOICELESS = ("k", "s", "t", "h")          # the onsets k, s/sh, t/ch/ts, h/f, and each with y
+
+
+def _tokyo_1915(units: list[dict], kana: str) -> None:
+    """Mark the two sounds that tokyo-1915 adds: ng for g inside a word, and whispered i and u."""
+    def mute(u: dict | None) -> bool:                     # a voiceless consonant begins (or is) this unit
+        return bool(u) and (bool(u.get("q")) or u.get("c", "").startswith(_VOICELESS) or u.get("c", "").startswith("p"))
+    for k, u in enumerate(units):
+        if u.get("c", "").startswith("g") and ((k and not u["start"]) or kana == "が"):
+            u["ng"] = True
+        if (u.get("v") in ("i", "u") and not u.get("long") and mute(u) and k + 1 < len(units) and mute(units[k + 1])
+                and not (k and units[k - 1].get("whisper"))):
+            u["whisper"] = True
+
+
 def _render(kana: str, scheme: str, modern_kana: bool = False) -> dict:
     year = _OLD[scheme]
     units = _lengthen(_parse(kana, year), year, modern_kana)
+    if scheme == "tokyo-1915":
+        _tokyo_1915(units, kana)
     syl_r: list[str] = []
     syl_i: list[str] = []
     gem = None
@@ -340,6 +375,10 @@ def _render(kana: str, scheme: str, modern_kana: bool = False) -> dict:
         if u["c"] == "kw" and u["v"] != "a":
             o_r, o_i = "k", "k"
         v_r, v_i = _vowel(u, year, u["c"].endswith("y"))
+        if u.get("ng"):
+            o_r, o_i = "n" + o_r, o_i.replace("ɡ", "ŋ")
+        if u.get("whisper"):
+            v_r, v_i = {"i": "ĭ", "u": "ŭ"}[v_r], v_i + "\u0325"
         if gem and syl_r and o_r:
             syl_r[-1] += {"ch": "t", "sh": "s", "ts": "t"}.get(o_r, o_r[0])
             syl_i[-1] += o_i[0]
@@ -355,6 +394,8 @@ def mora_count(kana: str) -> int:
 
 def _new_phonemize(word: str, scheme: str, pick: dict | None = None) -> dict:
     pick = pick or {}
+    if pick.get("ipa"):                                      # a foreign word: its sound given outright
+        return {"ipa": pick["ipa"], "respell": pick["respell"], "syllables": 0}
     if pick.get("oki") or not word or not any(ch in KANA_OK for ch in word):
         return {"ipa": "", "respell": "(silent)", "syllables": 0}
     if word == "へ" and _OLD[scheme] >= _MEDIAL_W_FROM:      # the particle へ, "to", is said as え
@@ -464,6 +505,8 @@ def token_fields(surface: str, et: dict, group: dict) -> tuple[dict, list[tuple[
         bad = [ch for ch in et["n"] if ch not in KANA_OK]
         if bad:
             fails.append(("reading-not-kana", f"{surface} {et['n']}"))
+    if et.get("read"):                                       # where the reading comes from, for the word panel
+        fields["prov"] = {"text": et["read"]}
     if group.get("kunten"):
         if et.get("oki") and et.get("n"):
             fails.append(("okiji-has-reading", surface))
@@ -489,6 +532,8 @@ def token_fields(surface: str, et: dict, group: dict) -> tuple[dict, list[tuple[
 def line_metre(etoks: list[dict], edition: dict):
     """Language hook. A kunten line shows its yomikudashi in the line row, in place of a mora
     count (the count of a prose sentence is not a metre). Other lines keep the default."""
+    if edition.get("prose"):              # an edition that says it is prose: no mora count under its lines
+        return False, []
     ln = _find_line_in_edition(edition, etoks)
     if ln and ln.get("yomi"):
         return False, []      # a prose kunten line: no meter; its reading is the line's `reading`
@@ -737,6 +782,18 @@ KEY = {
         ("r", "a light tap, between r and l"),
         ("", "Silent marks a character the reader passes over (okiji). Pitch accent is not marked."),
     ],
+    "tokyo-1915": [
+        ("", "Hyphens divide syllables. A long vowel, a final n and a doubled consonant each take a beat of their own. From descriptions of Tokyo speech printed in 1903 and 1907."),
+        ("ng", "g inside a word, and the particle が: one nasal sound, as in singer, not as in finger"),
+        ("g", "at the start of a word: as in give"),
+        ("ĭ, ŭ", "whispered: the mouth makes the vowel but the voice is off, so shĭ-ta is nearly shta"),
+        ("ō, ū", "long vowels, two beats each: かう is kō, いふ yū"),
+        ("f", "ふ: made with the lips only, not the teeth"),
+        ("hi", "the h is the ch of German ich"),
+        ("u", "unrounded, lips spread"),
+        ("r", "a light tap, between r and l"),
+        ("", "Each word is sounded alone, so a vowel whispered at the end of a word is not shown. Pitch is not marked: the two sources call it slight and variable, and give only a few pairs of words."),
+    ],
     "hepburn": [
         ("", "Hepburn romanization of the reading as it is said aloud today; hyphens divide syllables."),
         ("ō, ū", "long vowels, two morae each: はふ is read hō, いふ yū"),
@@ -751,6 +808,7 @@ SCHEME_LABELS = {"edo-1686": "Edo, 1686: as Bashō's contemporaries spoke (appro
                  "kakuichi-1371": "Kyoto, late 14th century: as the biwa reciters spoke (approximate)",
                  "keicho-1615": "Kyoto and Fushimi, c. 1615: as the Jesuits recorded it (approximate)",
                  "genroku-1703": "Edo, c. 1700 (approximate)",
+                 "tokyo-1915": "Tokyo, c. 1915: educated speech",
                  "hepburn": "Modern Japanese reading (Hepburn)"}
 SCRIPT_LABEL = "Reading order (kunten)"
 SCRIPT_WORD = "reading order"
@@ -763,7 +821,7 @@ def phonemize(word: str, scheme: str = "edo-1686", quantities=None, etok: dict |
               surface: str | None = None, **_) -> dict:
     """`word` is the token's historical kana reading."""
     # the token's reading options apply when draft is sounding this token's own reading (n, or the print)
-    pick = ({k: etok[k] for k in ("oki", "mod") if k in etok}
+    pick = ({k: etok[k] for k in ("oki", "mod", "ipa", "respell") if k in etok}
             if etok is not None and (etok.get("n") or surface) == word else {})
     if scheme in NEW_SCHEMES:
         return _new_phonemize(word, scheme, pick)

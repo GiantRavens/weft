@@ -121,6 +121,7 @@ shows no invitation.
 | | | Diary of Murasaki Shikibu | heian-1008 (first), hepburn | low |
 | | | The Pillow Book of Sei Shōnagon | heian-1008 (first), hepburn | low |
 | | | Ogura Hyakunin Isshu | teika-1235 (first), hepburn | medium |
+| | | Akutagawa, Rashōmon (1915) | tokyo-1915 (first), hepburn | medium |
 | Franco-Italian | `oldfrench` | Marco Polo, Cipangu | fr1300 (first), it1300 | medium |
 | Middle French (early) | `oldfrench` | Christine de Pizan | fr1400 (only) | medium |
 | Italian | `italian` | Dante, Petrarch, Machiavelli | florentine (first), modern | medium |
@@ -1093,6 +1094,9 @@ sometimes omits a mark.
   as ti and tu; ぢ and づ as di and du, apart from じ zhi and ず zu; せ as she; お and を as wo. A pair of
   vowels left by a lost medial f stays two vowels and two morae (てふ is te-u, おもふ o-mo-u), because the
   long vowels of later Japanese are dated after about 1300.
+- `tokyo-1915`, labeled "Tokyo, c. 1915: educated speech", for Akutagawa's Rashōmon. It is `hepburn` with two things added: g inside
+  a word, and the particle が, as one nasal sound (written ng, as in singer), and short i and u whispered between two voiceless
+  consonants (written ĭ and ŭ: した is shĭ-ta). くゎ is ka, え e, を o.
 - `hepburn`, the modern reading in Hepburn, with long vowels (てふ is chō). An apostrophe in a token's
   reading keeps a verb's final ふ a separate vowel (おも'ふ is omou).
 
@@ -1117,6 +1121,16 @@ has は as わ between vowels, and お merged with を, by the 11th century, so 
 leaves the sound of early s and z open, so she and zhe are carried over from 1235 as a guess. A nasal that the
 kana leaves out (なめり) is not supplied in this row. The readings are Weft's, compared with the romanized text of the
 editor, Shibuya Eiichi.
+
+For `tokyo-1915` the sources are two descriptions of Tokyo speech: E. R. Edwards, *Étude phonétique de la langue japonaise* (1903), by a
+phonetician who used recording instruments, and B. H. Chamberlain, *A Handbook of Colloquial Japanese* (4th edition, 1907), which largely
+repeats editions of 1888 to 1898. Both hear g inside a word as a nasal in Tokyo (nagai), and Edwards the particle が too. Edwards finds i and u
+very often whispered between two voiceless consonants (kita against kiru); the row marks every case. Chamberlain says that i and u are often
+inaudible after f, h, k, s, sh and ts, and counts kita among the slighter cases. On g in doubled words they differ: Edwards has the nasal in
+kuniguni, Chamberlain hard g in gorogoro, and Chamberlain is followed. The row leaves out what they report as variable: a and o whispered (kokoro), a
+vowel whispered at the end of a word or across two words, ei said as a long e. Where two vowels in a row could be whispered only the first is
+marked, by Weft's choice. Pitch is the largest gap. Both call it slight and changeable, Chamberlain follows Edwards on it, and they give no more
+than a few pairs of words (ame, hashi, kiru); no accent dictionary of the time was opened.
 
 **What a specialist could improve.** The three uncertain rules in `japanese.py`; pitch accent, if a
 period source supports it; the kana readings in `texts/basho-furuike/edition.yaml`.

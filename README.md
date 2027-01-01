@@ -90,7 +90,7 @@ Each finished major work, and two collections, can be downloaded as an EPUB from
 
 ## Status
 
-One hundred and forty-seven works built across thirty-three languages, oldest first in the library:
+One hundred and forty-eight works built across thirty-three languages, oldest first in the library:
 
 | Work | Passage | Schemes | Translations |
 |---|---|---|---|
@@ -235,6 +235,7 @@ One hundred and forty-seven works built across thirty-three languages, oldest fi
 | General Act of the Berlin Conference | the preamble, chapter I (free trade in the Congo basin) and articles 34-35 (effective occupation) | diplomatic French of 1885, modern | Hertslet's Foreign Office translation, American Journal of International Law 1909 |
 | Zamenhof, the Unua Libro specimens | the Lord's Prayer, Mi'a pens'o, El Heine and Ho, mi'a kor’ (1887), in the print's divided spelling; the first invented language in the public library | as Zamenhof described it | Weft editorial (draft); the King James prayer |
 | Haiku of Bashō | 9 haiku, 1680-1694 | Edo (1680s-90s), modern | Chamberlain 1902, Aston 1899, Hearn 1898 and 1900, Noguchi 1914; Yuasa 1966 cited |
+| Akutagawa, Rashōmon | the whole story of 1915, as in his first book (1917): 212 lines, 2,690 words | Tokyo about 1915, modern (Hepburn) | Shaw 1930 (public domain in the US) |
 | Ogura Hyakunin Isshu | all 100 poems: one hundred poets, one poem each, chosen by Fujiwara no Teika about 1235 | Kyoto about 1235, modern (Hepburn) | Porter 1909, Noguchi 1907 |
 | Grettis saga | chapters 14-34 of 95, prose and twenty stanzas (draft) | Old Norse, modern Icelandic | Morris and Magnússon 1869, Hight 1914 |
 | Krákumál | all 29 stanzas: Ragnar Lothbrok's death song in King Ella's snake pit | Old Norse, modern Icelandic | Vigfusson and Powell 1883, Johnstone 1782, Schlauch 1930 (US public domain only) |
@@ -249,7 +250,7 @@ row, generated from the transliteration, and a labeled Weft translation where no
 modern one exists. The Rigveda page reads the accent strokes of the Devanagari back into pitch
 accents, checks them against the transliteration, and computes the gāyatrī meter.
 
-Each page and library card carries an extent pill: complete work (59 works, among them the seven
+Each page and library card carries an extent pill: complete work (60 works, among them the seven
 Eddic poems, the Zhouyi and the Wilhelmus), complete section (a canto, a chapter, a hymn: 52 works) or excerpt (36
 works). Every built line is glossed; the pill says how much of the work is built, and it changes as
 more lands. The field is `extent` in the manifest (`docs/schema.md`).
