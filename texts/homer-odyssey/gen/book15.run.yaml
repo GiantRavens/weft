@@ -1,0 +1,63 @@
+run:
+  weft: 0.1.0
+  book: 15
+  lines: 1-557
+counts:
+  lines: 557
+  tokens: 4024
+failures:
+  morph-empty-declinable: 10
+  form-mismatch: 3
+  metre-no-fit: 1
+  count-mismatch: 1
+  no-treebank-word: 6
+metre_licences:
+  metre-lengthening-final-consonant: 8
+  metre-lengthening-before-liquid: 5
+  metre-dichronon-long: 16
+  metre-synizesis-assumed: 3
+  metre-lengthening: 1
+quantity_sources:
+  none-needed: 2017
+  unmarked: 1778
+  lexicon: 206
+  table: 23
+phrase_links:
+  elision: 370
+  proclitic: 145
+  correption: 188
+  enclitic: 241
+samples:
+  morph-empty-declinable:
+  - 15.58 καλλικόμοιο (---------)
+  - 15.85 δύʼ (m--------)
+  - 15.95 Βοηθοΐδης (---------)
+  - 15.218 τὰ (l--------)
+  - 15.324 τοῖς (l--------)
+  form-mismatch:
+  - 15.346 μεῖναί|μεῖναι
+  - 15.351 ἀνδρῶν|ἀνδρὼν
+  - 15.486 Εὔμαιʼ|Εὔμαἰ
+  metre-no-fit:
+  - 15.477 ἀλλʼ ὅτε δὴ ἕβδομον ἦμαρ ἐπὶ Ζεὺς θῆκε Κρονίων,
+  count-mismatch:
+  - 15.557 6vs0
+  no-treebank-word:
+  - 15.557 ἐσθλὸς
+  - 15.557 ἐὼν
+  - 15.557 ἐνίαυεν
+  - 15.557 ἀνάκτεσιν
+  - 15.557 ἤπια
+failure_rate:
+  morph-empty-declinable: 0.002
+  form-mismatch: 0.001
+  metre-no-fit: 0.0
+  count-mismatch: 0.0
+  no-treebank-word: 0.001
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology

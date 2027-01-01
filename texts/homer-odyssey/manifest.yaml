@@ -9,9 +9,9 @@ urn: urn:cts:greekLit:tlg0012.tlg002
 unit: line
 written: {year: -700, display: "725–675 BC", label: "composed about 725–675 BC"}   # composition date; the library sorts by year
 status: phase-0
-extent: {is: section, of: "books 1, 5 to 14 and 19 to 24, whole: 8,258 of the poem's 12,107 lines in this edition; the Odyssey has 24 books"}
+extent: {is: section, of: "books 1, 5 to 16 and 19 to 24, whole: 9,295 of the poem's 12,107 lines in this edition; the Odyssey has 24 books"}
 # the books built: the first under pilot, each further one under also; `weft draft homer-odyssey` drafts them all
-pilot: {book: 1, first: 1, last: 444, also: [{book: 5, first: 1, last: 493}, {book: 6, first: 1, last: 331}, {book: 7, first: 1, last: 347}, {book: 8, first: 1, last: 586}, {book: 9, first: 1, last: 566}, {book: 10, first: 1, last: 574}, {book: 11, first: 1, last: 640}, {book: 12, first: 1, last: 453}, {book: 13, first: 1, last: 440}, {book: 14, first: 1, last: 533}, {book: 19, first: 1, last: 604}, {book: 20, first: 1, last: 394}, {book: 21, first: 1, last: 434}, {book: 22, first: 1, last: 501}, {book: 23, first: 1, last: 372}, {book: 24, first: 1, last: 548}]}
+pilot: {book: 1, first: 1, last: 444, also: [{book: 5, first: 1, last: 493}, {book: 6, first: 1, last: 331}, {book: 7, first: 1, last: 347}, {book: 8, first: 1, last: 586}, {book: 9, first: 1, last: 566}, {book: 10, first: 1, last: 574}, {book: 11, first: 1, last: 640}, {book: 12, first: 1, last: 453}, {book: 13, first: 1, last: 440}, {book: 14, first: 1, last: 533}, {book: 15, first: 1, last: 557}, {book: 16, first: 1, last: 481}, {book: 19, first: 1, last: 604}, {book: 20, first: 1, last: 394}, {book: 21, first: 1, last: 434}, {book: 22, first: 1, last: 501}, {book: 23, first: 1, last: 372}, {book: 24, first: 1, last: 548}]}
 pages:                           # one page per book; a section is a book, named by its number; `number` fixes the page's address
 - {label: "Book 1", first: '1', last: '1'}
 - {label: "Book 5", first: '5', last: '5', number: 5}
@@ -24,6 +24,8 @@ pages:                           # one page per book; a section is a book, named
 - {label: "Book 12", first: '12', last: '12', number: 12}
 - {label: "Book 13", first: '13', last: '13', number: 13}
 - {label: "Book 14", first: '14', last: '14', number: 14}
+- {label: "Book 15", first: '15', last: '15', number: 15}
+- {label: "Book 16", first: '16', last: '16', number: 16}
 - {label: "Book 19", first: '19', last: '19', number: 19}
 - {label: "Book 20", first: '20', last: '20', number: 20}
 - {label: "Book 21", first: '21', last: '21', number: 21}
@@ -75,7 +77,7 @@ translations:
     file: sources/butcher-lang1879.txt
     url: https://www.gutenberg.org/cache/epub/1728/pg1728.txt
     sha256: 5a2a08a8ff28cf500e8196c9e95a83af146792b4948bdc635c3db46bef922b41
-sources_extra:                   # the printed books, read where the files above have slips in books 5, 6, 7, 8, 10, 12, 13, 14 and 19 to 24 (see the comments on those books)
+sources_extra:                   # the printed books, read where the files above have slips in books 5, 6, 7, 8, 10, 12, 13, 14, 15, 16 and 19 to 24 (see the comments on those books)
 - id: butler1900-scan
   name: The Odyssey Rendered into English Prose (Butler, first edition, 1900), scan text, Internet Archive
   file: sources/butler1900-scan.txt
@@ -191,6 +193,30 @@ sound_confidence: medium
 # misprint "them", and at 14.429 "sprinkled" for "springled"; the file is kept. The Butcher and Lang file agrees with the printing of 1906 and differs from 1887 in the
 # wording of some twenty-five places, so the file is kept. At 14.279 the pinned source prints ὁδʼ as one word for ὁ δʼ, and at 14.441 ὅττι τε where Monro and Merry have ὅττι με;
 # the text is kept.
+# Book 15, in the same way. The text matches the pinned source, which prints every line of the book without a mark, with no gaps or repeats in the line
+# numbers. The draft reports morph-empty-declinable 10, no-treebank-word 6 and count-mismatch 1 (15.557, whose words the treebank lacks), form-mismatch 3 (15.346, 351, 486) and
+# metre-no-fit 1 (15.477). curated/book15.yaml corrects or supplies 234 of
+# the 4,024 parses and settles two scansions: 15.336, where ἔασιν has three syllables and a long α, and 15.477, the same line as 12.399, where δὴ ἕβδομον is
+# said with one syllable less. Two more lines (15.82, 201) are read with a synizesis that was read through and agreed. The vowel lengths of eighteen
+# words are in grc_quantities_odyssey.yaml. 15.295 is in no manuscript: it comes from Strabo, and the edition prints it with the rest. Ancient critics rejected
+# or doubted other lines (15.19, 45, 74, 78-85); notes there tell the reader. Both translation files were compared with scans of the printed books: no
+# passage is missing, and sixteen slips are put right from the page images (Butler 15.104, 160, 190, 303, 452, 475, 511; Butcher and Lang 15.86, 202, 243, 376,
+# 377-378, 390, 425, 471, 520). Butler's file spells "loath" at 15.192, "prophesied" at 15.255 and "Peloponnese" at 15.80 where the print has "loth", "prophecied" and
+# "Peleponese", and the Butcher and Lang file has "naught" at 15.374, "daughter" at 15.426 and "fulfill" at 15.524 for "nought", "daugher" and "fulfil"; the files are
+# kept. At 15.545 the pinned source prints μίμνοι where Monro and Merry have μίμνοις; the text is kept and the word is parsed as second person. The Butcher and Lang file agrees with the printing of 1906 and differs from 1887 in the wording of some places, so the file is kept.
+# Book 16, in the same way. The text matches the pinned source, which leaves out line 101 (ἔλθοι ἀλητεύων· ἔτι γὰρ καὶ ἐλπίδος αἶσα), so the book has
+# 480 lines numbered to 481 (line-missing-in-edition 1). The scholia mark the line as false and Monro prints it in brackets; both translators leave it out and
+# say so in a footnote, and a note at 16.100 tells the reader. The draft reports form-mismatch 9 (among them 16.8, 69, 99, 148, 153), morph-empty-declinable 11,
+# count-mismatch 1 and no-treebank-word 7 (16.481, whose words the treebank lacks) and phrase-words-differ-from-tokens 1 (16.377, where the edition prints a
+# dash). curated/book16.yaml corrects or supplies 212 of the 3,478 parses and settles two scansions: 16.250, where the scanner runs the εα of ἔασιν together,
+# and 16.297, where the long ι and υ of ἐπιθύω decide between two readings. Four more lines (16.185, 236, 319, 383) are read with a synizesis that was read
+# through and agreed. The vowel lengths of fourteen words are in grc_quantities_odyssey.yaml, keyed by form where no other published book has the form and by word id
+# elsewhere. Ancient critics doubted some other lines (16.104, 152-153, 281-298); notes tell the reader of the last two. The edition prints a full stop at the end of 16.46, inside
+# the sentence, and no mark at the end of 16.185, 308 and 332; the text is kept. Both translation files were compared with scans of the printed books: no passage is missing, and
+# twenty-one slips are put right from the page images (Butler 16.1, 91, 118, 243, 249, 277, 296, 335, 347, 370, 384, 399, 419, 435; Butcher and Lang 16.110, 113,
+# 114, 126, 188, 411, 427). At 16.60 Butler's file has "O swineherd" where the print has "oh swineherd", and at 16.423 a question mark where the print has a full stop after a
+# question; at 16.89 it has "for they will be too strong", and in the scanned copy a reader has written "for" over the printed "and". The file is kept in all three. The Butcher and Lang
+# file agrees with the printing of 1906 and differs from 1887 in the wording of some twenty places, so the file is kept.
 # Book 19, in the same way. The text matches the pinned source, with no gaps or repeats in the line numbers. The draft
 # reports morph-empty-declinable 36, form-mismatch 7 (among them 19.10, 134, 160, 182, 299), metre-no-fit 1 (19.314), count-mismatch 1,
 # no-treebank-word 6 (19.604, whose words the treebank lacks) and phrase-words-differ-from-tokens 1 (19.143). curated/book19.yaml

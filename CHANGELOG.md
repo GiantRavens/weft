@@ -9,6 +9,58 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Odyssey book 16, father and son
+
+The Odyssey now has book 16, all 480 lines, on its own page. Telemachus comes back from his journey and goes first to the hut of Eumaeus, the slave who
+keeps the pigs. An old beggar is sitting there. The beggar is his father Odysseus, who has been away for twenty years. When Eumaeus has gone to the town, the goddess Athena gives Odysseus back his own
+looks, and he tells his son who he is. Telemachus does not believe him at first. Then the two of them count the men they will have to fight.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of
+1879 stand under the lines. Sixty-one notes explain what a first reading trips on. Why do the dogs not bark? How many suitors are there? Why do a father and son who have just
+found each other weep like birds that have lost their young? Why do the line numbers jump from 100 to 102? A note that states a fact from outside the passage names its source.
+
+Our glosses and notes say slave where the Greek does. Butler says servant, and Butcher and Lang say thrall or handmaiden.
+
+The picture is an etching by Theodoor van Thulden, made in 1632 or 1633: two men eat by the fire in the swineherd's hut, and outside
+two men in armor embrace while Athena looks on.
+
+We compared both translation files with scans of the printed books. No passage was missing, and twenty-one small slips are mended, fourteen in Butler's
+and seven in Butcher and Lang's.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 212 of its 3,478 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 16, and go to line 4 for the dogs, line 157 for Athena at the gate, line 188 for the words "I am your father",
+or line 245 for the count of the suitors.
+
+### Names and words of Homer that now match from book to book
+
+The Epeians, a people of the western Peloponnese, and Epeius, who built the wooden horse, were each spelled two ways in the glosses. They now have one
+spelling. The dictionary form of the word for a young man, kouros, is kept apart from the word for surfeit, and the word for wise or warlike,
+daiphron, has one form.
+
+### The whole of Odyssey book 15, the story of Eumaeus
+
+The Odyssey now has book 15, all 557 lines, on its own page, so, with book 16 published on the same day, books 5 to 16 can be read without a gap. Telemachus, the son of Odysseus, leaves Sparta with
+gifts from Menelaus and Helen and sails home past the men who lie in wait for him. Meanwhile his father sits in the swineherd's hut, dressed as a beggar, and
+asks the swineherd Eumaeus how he came to be a slave. Eumaeus tells him: he was the small son of a king, a slave woman of the house took him to a Phoenician ship, and
+the traders sold him to Laertes on Ithaca.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of
+1879 stand under the lines. Seventy-nine notes explain what a first reading trips on. Why does Telemachus want to slip past old Nestor's house? Who was the woman who took
+the child, and how had she become a slave herself? Where is the island with the turnings of the sun? Which line of the book is in no manuscript? A note that states a
+fact from outside the passage names its source.
+
+Our glosses and notes say slave where the Greek does. Butler mostly says servant, and Butcher and Lang say thrall or maid.
+
+The picture is an 18th-century drawing by Tako Hajo Jelgersma: Telemachus and his friend leave Sparta in a chariot, Menelaus holds out a cup of wine, and an eagle flies over with a goose
+in its claws.
+
+We compared both translation files with scans of the printed books. No passage was missing, and sixteen small slips are mended, seven in Butler's and nine in Butcher and Lang's.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 234 of its 4,024 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 15, and go to line 125 for Helen's gift, line 160 for the eagle, or line 403 for the story of Eumaeus.
+
 ### The whole of Odyssey book 14, the swineherd's hut
 
 The Odyssey now has book 14, all 533 lines, on its own page. Odysseus is back on Ithaca after twenty years, disguised as an old beggar. The first man
