@@ -1,0 +1,65 @@
+run:
+  weft: 0.1.0
+  book: 18
+  lines: 1-428
+counts:
+  lines: 428
+  tokens: 3097
+failures:
+  morph-empty-declinable: 19
+  tb-line-borrow: 1
+  form-mismatch: 2
+  phrase-words-differ-from-tokens: 1
+  count-mismatch: 1
+  no-treebank-word: 8
+metre_licences:
+  metre-dichronon-long: 12
+  metre-lengthening-before-liquid: 4
+  metre-lengthening-final-consonant: 9
+  metre-synizesis-assumed: 3
+quantity_sources:
+  none-needed: 1519
+  unmarked: 1411
+  lexicon: 153
+  table: 14
+phrase_links:
+  elision: 298
+  enclitic: 171
+  correption: 118
+  proclitic: 104
+samples:
+  morph-empty-declinable:
+  - 18.14 πολύμητις (---------)
+  - 18.26 ὁ (l--------)
+  - 18.49 πτωχὸν (---------)
+  - 18.49 ἔσω (---------)
+  - 18.62 τῶν (l--------)
+  tb-line-borrow:
+  - 18.15 3 word(s) from line 16
+  form-mismatch:
+  - 18.91 ἐλάσειʼ|ἐλάσεἰ
+  - 18.381 ὑβρίζεις|ὑβρίξεις
+  phrase-words-differ-from-tokens:
+  - 18.358 7 words, 8 tokens
+  count-mismatch:
+  - 18.428 8vs0
+  no-treebank-word:
+  - 18.428 βάν
+  - 18.428 ῥʼ
+  - 18.428 ἴμεναι
+  - 18.428 κείοντες
+  - 18.428 ἑὰ
+failure_rate:
+  morph-empty-declinable: 0.006
+  tb-line-borrow: 0.0
+  form-mismatch: 0.001
+  phrase-words-differ-from-tokens: 0.0
+  count-mismatch: 0.0
+  no-treebank-word: 0.003
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology

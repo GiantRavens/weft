@@ -9,6 +9,51 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### The whole of Odyssey book 18, the two beggars
+
+The Odyssey now has book 18, all 428 lines, on its own page, and with book 17, published on the same day, books 5 to 24 can be read without a gap to the end of the poem. Odysseus sits in his own hall, dressed as an old
+beggar, and the men who want to marry his wife do not know him. Irus, the beggar of the town, tries to drive him from the door, and the suitors make the two of them fight
+with their fists for a stuffed goat's stomach. Then Penelope comes down to the suitors. She tells them that they have courted her badly, and they send for presents, while her husband
+listens and is glad.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of
+1879 stand under the lines. Sixty-seven notes explain what a first reading trips on. What does the name Irus mean? Why does Odysseus hit only lightly? Why does Penelope laugh without a
+reason? What were the ear-rings whose description already puzzled ancient readers? A note that states a fact from outside the passage names its source.
+
+Our glosses and notes say slave where the Greek does. Butler says servant or maid, and Butcher and Lang say thrall, maid or maiden.
+
+The picture is a painting by Lovis Corinth from 1903: Odysseus, an old man with a white beard, kicks and holds off Irus while the suitors laugh and shout.
+
+We compared both translation files with scans of the printed books. No passage was missing, and fifteen small slips are mended, twelve in Butler's and three in Butcher and Lang's. One of them
+changed the sense: Odysseus proposes to see who can fast the longer while mowing, and the file had "last the longer".
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 226 of its 3,097 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 18, and go to line 66 for the fight, line 130 for what Odysseus says about human life,
+or line 158 for Penelope's visit to the suitors.
+
+### The whole of Odyssey book 17, the beggar at his own door
+
+The Odyssey now has book 17, all 606 lines, on its own page. Odysseus has been away for twenty years. Now he walks to his own house dressed as a beggar, and only his
+son knows who he is. On the road a goatherd, one of his own slaves, kicks him. In front of the house his old dog Argos knows him, wags its tail and dies. Inside
+he begs from the men who are eating up his property, and one of them throws a footstool at him. His wife Penelope hears of it and sends for him.
+
+Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one by Butcher and Lang of
+1879 stand under the lines. Seventy-seven notes explain what a first reading trips on. Why does Telemachus speak so roughly about his own father? Can a dog live for twenty
+years? Who gets invited to a feast, and who does not? What does it mean when somebody sneezes? A note that states a fact from outside the passage names its source.
+
+Our glosses and notes say slave where the Greek does. Butler mostly says servant, and Butcher and Lang mostly say thrall or maiden.
+
+The picture is a print of 1885 by Frederick Stacpoole after a painting by Briton Rivière: Odysseus in his rags looks down at the dog.
+
+We compared both translation files with scans of the printed books. No passage was missing, and six small slips are mended, five in Butler's
+and one in Butcher and Lang's.
+
+The grammar starts from the Ancient Greek Dependency Treebank, with 261 of its 4,381 readings corrected or supplied in this book and the
+reason recorded beside each. The annotation is a draft: it was made by one model pass and checked by an independent reviewer pass, and no
+person has yet read it through. To try it, open the Odyssey, choose Book 17, and go to line 217 for the goatherd, line 291 for the dog, line 462 for the footstool,
+or line 541 for the sneeze.
+
 ### The whole of Odyssey book 16, father and son
 
 The Odyssey now has book 16, all 480 lines, on its own page. Telemachus comes back from his journey and goes first to the hut of Eumaeus, the slave who

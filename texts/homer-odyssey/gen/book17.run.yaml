@@ -1,0 +1,70 @@
+run:
+  weft: 0.1.0
+  book: 17
+  lines: 1-606
+counts:
+  lines: 606
+  tokens: 4381
+failures:
+  form-mismatch: 8
+  morph-empty-declinable: 20
+  phrase-words-differ-from-tokens: 2
+  metre-no-fit: 1
+  count-mismatch: 1
+  no-treebank-word: 7
+metre_licences:
+  metre-lengthening-final-consonant: 15
+  metre-synizesis-assumed: 6
+  metre-dichronon-long: 14
+  metre-lengthening-before-liquid: 2
+  metre-position-ignored: 1
+quantity_sources:
+  none-needed: 2185
+  unmarked: 1987
+  lexicon: 195
+  table: 14
+phrase_links:
+  elision: 421
+  enclitic: 232
+  correption: 180
+  proclitic: 162
+samples:
+  form-mismatch:
+  - 17.49 ὑπερῷʼ|ὑπερῷ̓
+  - 17.78 Πείραιʼ|Πείραἰ
+  - 17.173 καί|καὶ
+  - 17.218 ὁμοῖον|ὁμοῖν
+  - 17.248 οἷον|οἶον
+  morph-empty-declinable:
+  - 17.62 δύω (m--------)
+  - 17.126 ὡς (---------)
+  - 17.182 δαῖτʼ (---------)
+  - 17.214 δύω (m--------)
+  - 17.218 τὸν (l--------)
+  phrase-words-differ-from-tokens:
+  - 17.186 9 words, 10 tokens
+  - 17.424 6 words, 7 tokens
+  metre-no-fit:
+  - 17.376 ἤγαγες; ἦ οὐχ ἅλις ἧμιν ἀλήμονές εἰσι καὶ ἄλλοι,
+  count-mismatch:
+  - 17.606 7vs0
+  no-treebank-word:
+  - 17.606 τέρποντʼ
+  - 17.606 ἤδη
+  - 17.606 γὰρ
+  - 17.606 καὶ
+  - 17.606 ἐπήλυθε
+failure_rate:
+  form-mismatch: 0.002
+  morph-empty-declinable: 0.005
+  phrase-words-differ-from-tokens: 0.0
+  metre-no-fit: 0.0
+  count-mismatch: 0.0
+  no-treebank-word: 0.002
+shift_left: []
+predicted_gaps:
+- a/i/u vowel length not marked; the quantity table covers the lines of book 1 the scanner reads, others take the lengths LSJ gives for their lemma, and the rest are read short
+- treebank is on perseus-grc1, edition is grc2; expect form differences and elision-mark differences
+- Butler's Gutenberg preface quotes Butcher-Lang; anchor alignment on the chapter heading
+- both translations are prose; spans cover 1-4 lines each
+- treebank article tokens (postag l--------) carry no morphology
