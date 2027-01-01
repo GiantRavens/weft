@@ -9,11 +9,29 @@ someone reading or studying the texts.
 
 ## Unreleased
 
+### More notes in Odyssey book 1, where most readers begin
+
+Odyssey book 1 has 23 new reader's notes, 65 in all. Forty-three of them now stand after the opening ten lines, where there were twenty. They are written for someone who reads the
+poem for the first time and has no Greek. Who is Aegisthus, and how can Homer call a murderer blameless? What is the fence of the teeth? Why is a stranger fed before anyone asks his name? How much of what the
+disguised goddess tells Telemachus is true? Who are Laertes, Nestor, Menelaus and the old slave Eurycleia?
+
+Where the Greek can be read in two ways, or where ancient readers disagreed, the note says so and says who. Each note names what it rests on: the poem itself, the ancient notes called scholia,
+the commentary of Merry and Riddell (1886), the dictionary of Liddell and Scott, or another ancient author. The notes do not tell a first reader how the story ends.
+
+The notes are a draft. One model pass wrote them from the opened sources, and another, independent pass checked every claim and every line reference; no person has yet read them through. No word, gloss or translation
+changed. To try it, open the Odyssey and go to line 29 for Aegisthus, line 123 for the guest at the door, or line 331 for Penelope.
+
+### The opening ten lines of the Odyssey agree with the rest of the poem
+
+The first ten lines were the first passage ever made for this library. Thirteen of their words are corrected. Eleven had a wrong or incomplete grammar
+label: "his own" is a possessive, for example, and "he" a pronoun and not an article. Two lose a word that the line already has: in line 4
+"he suffered" is now "suffered", because the Greek has its own "he", and in line 9 "they ate" is now "ate".
+
 ### The Odyssey is complete, and with it both poems of Homer
 
 All 24 books of the Odyssey are now in the library: 12,107 lines and 87,193 words, from the young Telemachus and the suitors in his house to the
 peace on Ithaca. Every word has its sound, a gloss, its dictionary form and its grammar. Samuel Butler's translation of 1900 and the one
-by Butcher and Lang of 1879 stand under the Greek, and 1,618 notes explain what a first reading trips on. With the Iliad, which was
+by Butcher and Lang of 1879 stand under the Greek, and 1,641 notes explain what a first reading trips on. With the Iliad, which was
 completed on 31 December 2026, a reader can now go through the whole of both poems word by word.
 
 The whole Odyssey can also be downloaded as one EPUB book for an e-reader, with Butler's translation, the notes, and a line number at every

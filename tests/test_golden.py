@@ -83,6 +83,27 @@ def test_connected_speech():
     assert corr == [1]
 
 
+def test_the_proem_is_as_it_was_ruled():
+    """The golden passage, Odyssey 1.1-10: its English word by word, and the thirteen words ruled on 2027-01-01. Change it by hand only."""
+    from weft.build import assemble
+    by = {l["id"]: l["tokens"] for l in assemble(WORK)["lines"][:10]}
+    assert [" ".join(t["gloss"] for t in by[f"od.1.{n}"]) for n in range(1, 11)] == [
+        "man to-me tell O-Muse of-many-turns who very much",
+        "was-driven-wandering after of-Troy holy citadel he-sacked",
+        "of-many and of-men he-saw cities and mind he-came-to-know",
+        "many-things and he indeed on sea suffered pains his-own in heart",
+        "striving-to-win his-own both life and homecoming of-comrades",
+        "but not-even so comrades he-rescued eager though",
+        "of-themselves for by-their-own by-reckless-follies they-perished",
+        "fools who down cattle of-Hyperion of-the-Sun",
+        "ate but he from-them took-away of-return day",
+        "of-these-things from-somewhere at-least O-goddess O-daughter of-Zeus tell also to-us"]
+    tag = lambda i: (lambda t: (t["lemma"], t["morph"]))(by[i.rsplit(".", 1)[0]][int(i.rsplit(".", 1)[1]) - 1])
+    assert tag("od.1.4.9") == ("ἑός", "a-s---ma-") and tag("od.1.5.2") == ("ἑός", "a-s---fa-")
+    assert {tag(i)[1][0] for i in ("od.1.4.3", "od.1.9.3", "od.1.9.4", "od.1.10.1")} == {"p"} and tag("od.1.6.2")[1][0] == "d"
+    assert {tag(i)[1][5] for i in ("od.1.6.5", "od.1.7.5", "od.1.9.5")} == {"m"} and tag("od.1.6.6")[1][5] == "e"
+
+
 def test_check_passes():
     r = check.run(REPO, "homer-odyssey")
     assert r["ok"], r["problems"]
